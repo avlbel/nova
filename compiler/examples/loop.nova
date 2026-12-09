@@ -1,0 +1,12 @@
+fn @main() {
+    loop {
+        @read = keyboard.read()
+        @isEsc = (@read == Key.Escape)
+        if @isEsc {
+            return
+        }
+        console.print_line(
+            @read.name
+        )
+    }
+}

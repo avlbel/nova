@@ -1,0 +1,9 @@
+fn @key_name(key: Key) -> Text {
+    return key.name
+}
+
+fn @main() {
+    @pressed = keyboard.read()
+    @name = @key_name(@pressed)
+    console.print_line(@name)
+}

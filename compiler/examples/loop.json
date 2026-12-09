@@ -1,0 +1,67 @@
+{
+  "functions": {
+    "@main": {
+      "entry": "@read",
+      "returns": "Unit",
+      "nodes": {
+        "@read": {
+          "op": "keyboard.read",
+          "control": {
+            "out": {
+              "next": "@branch"
+            }
+          }
+        },
+        "@isEsc": {
+          "op": "eq",
+          "inputs": {
+            "left": {
+              "from": "@read.value"
+            },
+            "right": {
+              "key": "Escape"
+            }
+          }
+        },
+        "@branch": {
+          "op": "if",
+          "inputs": {
+            "condition": {
+              "from": "@isEsc.value"
+            }
+          },
+          "control": {
+            "out": {
+              "then": "@exit",
+              "else": "@print"
+            }
+          }
+        },
+        "@label": {
+          "op": "key.name",
+          "inputs": {
+            "key": {
+              "from": "@read.value"
+            }
+          }
+        },
+        "@print": {
+          "op": "console.print_line",
+          "inputs": {
+            "text": {
+              "from": "@label.value"
+            }
+          },
+          "control": {
+            "out": {
+              "next": "@read"
+            }
+          }
+        },
+        "@exit": {
+          "op": "return"
+        }
+      }
+    }
+  }
+}

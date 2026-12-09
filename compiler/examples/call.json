@@ -1,0 +1,68 @@
+{
+  "functions": {
+    "@main": {
+      "entry": "@pressed",
+      "returns": "Unit",
+      "nodes": {
+        "@pressed": {
+          "op": "keyboard.read",
+          "control": {
+            "out": {
+              "next": "@print"
+            }
+          }
+        },
+        "@name": {
+          "op": "call",
+          "callee": "@key_name",
+          "inputs": {
+            "key": {
+              "from": "@pressed.value"
+            }
+          }
+        },
+        "@print": {
+          "op": "console.print_line",
+          "inputs": {
+            "text": {
+              "from": "@name.value"
+            }
+          },
+          "control": {
+            "out": {
+              "next": "@exit"
+            }
+          }
+        },
+        "@exit": {
+          "op": "return"
+        }
+      }
+    },
+    "@key_name": {
+      "params": {
+        "key": "Key"
+      },
+      "returns": "Text",
+      "entry": "@exit",
+      "nodes": {
+        "@label": {
+          "op": "key.name",
+          "inputs": {
+            "key": {
+              "param": "key"
+            }
+          }
+        },
+        "@exit": {
+          "op": "return",
+          "inputs": {
+            "value": {
+              "from": "@label.value"
+            }
+          }
+        }
+      }
+    }
+  }
+}

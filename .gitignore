@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+compiler/loop
+compiler/hello
+compiler/*.o
+compiler/*.ll
+compiler/*.c.tmp
+compiler/*.graph.json
+compiler/.novagraph.lock/
