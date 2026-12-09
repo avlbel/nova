@@ -1,0 +1,13 @@
+fn @main() {
+    loop {
+        @read = keyboard.read()
+        @isEsc = (@read == Key.Q)
+        if @isEsc {
+            @goodbye: console.print_line("Выход")
+            return
+        }
+        console.print_line(
+            @read.name
+        )
+    }
+}

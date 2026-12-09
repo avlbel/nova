@@ -1,0 +1,26 @@
+{
+  "functions": {
+    "@main": {
+      "entry": "@print",
+      "returns": "Unit",
+      "nodes": {
+        "@print": {
+          "op": "console.print_line",
+          "inputs": {
+            "text": {
+              "text": "Hello, world!"
+            }
+          },
+          "control": {
+            "out": {
+              "next": "@exit"
+            }
+          }
+        },
+        "@exit": {
+          "op": "return"
+        }
+      }
+    }
+  }
+}
