@@ -48,7 +48,7 @@ def card(function, node_id):
     info.update(
         inputs={p: {"type": t, **node["inputs"][p]} for p, t in inputs.items()},
         outputs=outputs,
-        effects=[op] if op in {"keyboard.read", "console.print_line"} else [],
+        effects=[op] if op in {"keyboard.read", "console.print_line", "audit.print_line"} else [],
         control=control,
     )
     return info

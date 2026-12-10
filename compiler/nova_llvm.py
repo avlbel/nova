@@ -4,7 +4,8 @@ IR_TYPE = {"Bool": "i1", "Key": "i32", "Text": "ptr", "Unit": "void"}
 RUNTIME = """declare void @nova_rt_init_io()
 declare i32 @nova_rt_read_key()
 declare ptr @nova_rt_key_name(i32)
-declare void @nova_rt_print_line(ptr)"""
+declare void @nova_rt_print_line(ptr)
+declare void @nova_rt_audit_line(ptr)"""
 
 ENTRY = """define i32 @main() {
 entry:
@@ -89,8 +90,9 @@ def emit_function(fn, strings):
         else:
             if op == "keyboard.read":
                 lines.append(f"  %read.{nid[1:]} = call i32 @nova_rt_read_key()")
-            elif op == "console.print_line":
-                lines.append(f'  call void @nova_rt_print_line(ptr {args["text"]})')
+            elif op in ("console.print_line", "audit.print_line"):
+                output = "nova_rt_print_line" if op == "console.print_line" else "nova_rt_audit_line"
+                lines.append(f'  call void @{output}(ptr {args["text"]})')
             elif op != "jump":
                 raise ValueError(f"unsupported LLVM operation {op}")
             lines.append(f'  br label %node.{edges["next"][1:]}')
