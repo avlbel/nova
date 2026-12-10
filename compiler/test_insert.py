@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -26,7 +27,8 @@ class InsertTests(unittest.TestCase):
 
     def insert(self, *, target="@exit", name="@goodbye", dest=None, source=None, check=True):
         output = ["-o", dest] if dest else ["--in-place"]
-        return self.cli("insert-before", source or self.src, "--node", target, "--id", name,
+        base = hashlib.sha256((source or self.src).read_bytes()).hexdigest()
+        return self.cli("insert-before", source or self.src, "--base", base, "--node", target, "--id", name,
                         "--print", "Выход", *output, check=check)
 
     def test_only_selected_branch_changes_and_retry_is_a_noop(self):

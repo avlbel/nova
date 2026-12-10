@@ -1,5 +1,6 @@
 """Find, inspect, or edit a node in a checked Nova graph."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -9,6 +10,12 @@ import tempfile
 from nova_text import parse_graph
 from novac import GraphError, NAME, OPS, checked_functions, read_checked_graph, require, unique_fields
 from nova_insert import PrintInsertion, added_print
+
+
+class SelectionError(GraphError):
+    def __init__(self, code, message):
+        super().__init__(message)
+        self.code = code
 
 
 def card(function, node_id):
@@ -103,7 +110,8 @@ def write_result(path, data, original=None):
         except FileExistsError:
             raise GraphError(f"{path}: in-place edit locked by {lock.name}") from None
         try:
-            require(path.read_bytes() == original, f"{path}: source changed during edit")
+            if path.read_bytes() != original:
+                raise SelectionError("stale_selection", f"{path}: source changed during edit; select again")
             if original != data:
                 shutil.copymode(path, staged)
                 staged.replace(path)
@@ -163,17 +171,25 @@ def edit_binding(args, graph, revised, source, input_sites):
 def edit_program(args):
     output = args.input if args.in_place else args.output
     same_file = output.resolve() == args.input.resolve()
+    data = args.input.read_bytes()
+    base = getattr(args, "base", None)
+    if base is not None and hashlib.sha256(data).hexdigest() != base:
+        raise SelectionError("stale_selection", "source changed since selection; select the node again")
+    generated_nodes = set()
     source = None
     input_sites = {}
     control_sites = {}
     if output.suffix.lower() == ".nova":
         require(args.input.suffix.lower() == ".nova", "source write-back requires the original .nova input")
-        source = args.input.read_bytes().decode("utf-8")
+        source = data.decode("utf-8")
     else:
         require(not same_file, "output would overwrite input; in-place editing requires .nova")
         require(output.suffix.lower() == ".json", "output requires a .nova or .json file")
-    graph, _ = read_checked_graph(args.input, source=source, input_sites=input_sites if source is not None else None,
+    graph, _ = read_checked_graph(args.input, source=data.decode("utf-8"), generated_nodes=generated_nodes,
+                                  input_sites=input_sites if source is not None else None,
                                   control_sites=control_sites if source is not None else None)
+    if args.command in ("set-input", "insert-before") and (args.scope, args.node) in generated_nodes and base is None:
+        raise SelectionError("base_required", "generated node ID requires --base from the selection")
     revised = insertion = None
     if args.command == "apply":
         require(source is not None, "apply requires .nova output")
@@ -201,15 +217,24 @@ def edit_program(args):
 
 
 def query(args):
-    _, functions = read_checked_graph(args.input)
+    data = args.input.read_bytes()
+    generated_nodes = set()
+    _, functions = read_checked_graph(args.input, source=data.decode("utf-8"), generated_nodes=generated_nodes)
+    base = hashlib.sha256(data).hexdigest() if args.input.suffix.lower() == ".nova" else None
+
+    def selection(nid):
+        if base is None:
+            return {}
+        return {"base": base, "generated": (args.scope, nid) in generated_nodes}
+
     scopes = {f.name: f for f in functions}
     require(args.scope in scopes, f"unknown function {args.scope}")
     function = scopes[args.scope]
     if args.command == "find":
-        return [{"scope": args.scope, "id": nid, "op": args.op}
+        return [{"scope": args.scope, "id": nid, "op": args.op, **selection(nid)}
                 for nid in sorted(function.nodes) if function.nodes[nid]["op"] == args.op]
     require(args.node in function.nodes, f"{args.scope}/{args.node}: unknown node")
-    return card(function, args.node)
+    return {**card(function, args.node), **selection(args.node)}
 
 
 def main():
@@ -230,6 +255,8 @@ def main():
     find.add_argument("--op", required=True)
     for command in (inspect, edit, insert):
         command.add_argument("--node", required=True)
+    for command in (edit, insert):
+        command.add_argument("--base", help="SHA-256 from find or inspect; required for generated .nova IDs")
     edit.add_argument("--port", required=True)
     edit.add_argument("--to", required=True, help="new input source as JSON")
     edit.add_argument("--expect", help="apply only if the existing source equals this JSON")
@@ -242,6 +269,9 @@ def main():
     try:
         result = query(args) if args.command in ("find", "inspect") else edit_program(args)
         print(json.dumps(result, ensure_ascii=False, indent=2))
+    except SelectionError as error:
+        print(json.dumps({"file": str(args.input), "code": error.code, "error": str(error)}), file=sys.stderr)
+        return 3
     except (OSError, ValueError) as error:
         print(json.dumps({"file": str(args.input), "error": str(error)}), file=sys.stderr)
         return 1

@@ -281,11 +281,11 @@ def unique_fields(pairs):
     return obj
 
 
-def read_checked_graph(path, *, source=None, input_sites=None, control_sites=None):
+def read_checked_graph(path, *, source=None, input_sites=None, control_sites=None, generated_nodes=None):
     data = source if source is not None else path.read_text(encoding="utf-8")
     locations = {}
     if path.suffix.lower() == ".nova":
-        graph, locations = parse_graph(data, OPS, input_sites, control_sites)
+        graph, locations = parse_graph(data, OPS, input_sites, control_sites, generated_nodes)
     else:
         graph = json.loads(data, object_pairs_hook=unique_fields)
     try:

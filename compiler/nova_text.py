@@ -392,13 +392,16 @@ class Builder:
         return self.graph
 
 
-def parse_graph(source, ops, input_sites=None, control_sites=None):
+def parse_graph(source, ops, input_sites=None, control_sites=None, generated_nodes=None):
     definitions = Parser(source).program()
     graph = {"functions": {}}
     locations = {}
     for name, fn in definitions.items():
         builder = Builder(fn, definitions, ops, input_sites, control_sites)
         graph["functions"][name] = builder.build()
+        if generated_nodes is not None:
+            # Auto IDs are allocated outside the set of names reserved by the source.
+            generated_nodes.update((name, nid) for nid in builder.nodes if nid not in fn.reserved)
         locations.update(builder.locations)
     return graph, locations
 
