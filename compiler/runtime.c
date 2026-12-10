@@ -36,3 +36,10 @@ void nova_rt_print_line(const char *text) {
         exit(2);
     }
 }
+
+void nova_rt_audit_line(const char *text) {
+    if (fprintf(stderr, "%s\n", text) < 0 || fflush(stderr) == EOF) {
+        fputs("Nova: audit output error\n", stderr);
+        exit(2);
+    }
+}

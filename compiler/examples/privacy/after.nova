@@ -1,0 +1,34 @@
+fn @main() {
+    loop {
+        loop {
+            @public = keyboard.read()
+            if @public == Key.P {
+                console.print_line("toggle")
+                break
+            }
+            if @public == Key.Q {
+                audit.print_line("quit")
+                return
+            }
+            audit.print_line(@public.name)
+            if @public == Key.Escape {
+                console.print_line("cancel")
+            } else {
+                console.print_line(@public.name)
+            }
+        }
+        loop {
+            @private = keyboard.read()
+            if @private == Key.P {
+                console.print_line("toggle")
+                break
+            }
+            if @private == Key.Q {
+                audit.print_line("quit")
+                return
+            }
+            audit.print_line(@private.name)
+            console.print_line("Скрыто")
+        }
+    }
+}

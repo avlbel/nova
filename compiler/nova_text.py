@@ -154,6 +154,8 @@ class Parser:
 
     def statement(self):
         start = self.here
+        if self.accept("break"):
+            return Statement("break", start)
         if self.accept("loop"):
             return Statement("loop", start, body=self.block())
         if self.accept("if"):
@@ -174,8 +176,8 @@ class Parser:
             self.take()
             self.take()
             expr = self.expression()
-            if expr.op != "console.print_line":
-                start.fail("a statement label currently requires console.print_line")
+            if expr.op not in ("console.print_line", "audit.print_line"):
+                start.fail("a statement label currently requires console.print_line or audit.print_line")
             return Statement("label", start, expr)
         if start.kind == "node" and self.tokens[self.i + 1].text == "=":
             self.take()
@@ -229,13 +231,13 @@ class Parser:
                 dot = self.take()
                 member = self.take() if self.here.kind == "string" else self.named("word")
                 return Expr("key", member, key_prefix=(t, dot))
-            if t.text in ("console", "keyboard") and self.here.text == ".":
+            if t.text in ("console", "keyboard", "audit") and self.here.text == ".":
                 member = self.tokens[self.i + 1]
                 if member.text != "name":
                     self.take()
                     self.named("word")
                     op = t.text + "." + member.text
-                    if op not in ("keyboard.read", "console.print_line"):
+                    if op not in ("keyboard.read", "console.print_line", "audit.print_line"):
                         member.fail(f"unknown operation {op}")
                     return self.call(op, t)
             return Expr("param", t)
@@ -249,7 +251,7 @@ def connect(pending, target):
         ports[port] = target
 
 
-AUTO = {"keyboard.read": "read", "console.print_line": "print", "if": "branch",
+AUTO = {"keyboard.read": "read", "console.print_line": "print", "audit.print_line": "audit", "if": "branch",
         "eq": "cmp", "key.name": "label", "return": "exit", "call": "call", "jump": "loop"}
 
 
@@ -267,6 +269,7 @@ class Builder:
         self.input_sites = input_sites
         self.control_sites = control_sites
         self.statement_start = None
+        self.loop_exits = []
 
     def add(self, expr, args=None, name=None, extra=None):
         op = expr.op
@@ -345,12 +348,20 @@ class Builder:
             if stmt.kind == "loop":
                 header = {}
                 self.pending.append((header, "first"))
+                self.loop_exits.append([])
                 self.block(stmt.body, env.copy())
                 if "first" not in header:
                     self.statement_start = stmt.at
                     node = self.add(Expr("jump", stmt.at))
                     self.activate(node, ("next",))
                 connect(self.pending, header["first"])
+                self.pending = self.loop_exits.pop()
+            elif stmt.kind == "break":
+                if not self.loop_exits:
+                    stmt.at.fail("break outside loop")
+                jump = self.add(Expr("jump", stmt.at))
+                self.activate(jump, ("next",))
+                self.loop_exits[-1].extend(self.pending)
                 self.pending = []
             elif stmt.kind == "if":
                 cond, _ = self.value(stmt.expr, env)
@@ -376,7 +387,7 @@ class Builder:
             elif stmt.kind == "label":
                 self.value(stmt.expr, env, stmt.at.text)
             else:
-                if stmt.expr.op not in ("call", "keyboard.read", "console.print_line"):
+                if stmt.expr.op not in ("call", "keyboard.read", "console.print_line", "audit.print_line"):
                     stmt.at.fail("expected a call or a named definition")
                 self.value(stmt.expr, env)
 

@@ -22,11 +22,12 @@ OPS = {
     "key.name": ({"key": "Key"}, "Text", ()),
     "eq": ({"left": "Key", "right": "Key"}, "Bool", ()),
     "console.print_line": ({"text": "Text"}, None, ("next",)),
+    "audit.print_line": ({"text": "Text"}, None, ("next",)),
     "if": ({"condition": "Bool"}, None, ("then", "else")),
     "jump": ({}, None, ("next",)),
 }
 NAME = re.compile(r"[A-Za-z_][A-Za-z_0-9]*\Z")
-CONTROLLED = {"keyboard.read", "console.print_line", "if", "return", "jump"}
+CONTROLLED = {"keyboard.read", "console.print_line", "audit.print_line", "if", "return", "jump"}
 
 
 def require(condition, message):
@@ -243,8 +244,9 @@ class Function:
             else:
                 if op == "keyboard.read":
                     lines.append(f"    v_{n[1:]} = nova_rt_read_key();")
-                elif op == "console.print_line":
-                    lines.append(f'    nova_rt_print_line({a["text"]});')
+                elif op in ("console.print_line", "audit.print_line"):
+                    output = "nova_rt_print_line" if op == "console.print_line" else "nova_rt_audit_line"
+                    lines.append(f'    {output}({a["text"]});')
                 lines.append(f'    goto L_{edges["next"][1:]};')
         return "\n".join(lines + ["}"])
 

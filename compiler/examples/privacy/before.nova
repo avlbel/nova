@@ -1,0 +1,19 @@
+fn @main() {
+    loop {
+        @key = keyboard.read()
+        if @key == Key.P {
+            console.print_line("toggle")
+        } else {
+            if @key == Key.Q {
+                audit.print_line("quit")
+                return
+            }
+            audit.print_line(@key.name)
+            if @key == Key.Escape {
+                console.print_line("cancel")
+            } else {
+                console.print_line(@key.name)
+            }
+        }
+    }
+}
