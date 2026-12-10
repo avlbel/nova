@@ -1,4 +1,5 @@
 """End-to-end checks for source-preserving graph edits."""
+import hashlib
 import json
 from pathlib import Path
 import stat
@@ -25,6 +26,8 @@ class SourceEditTests(unittest.TestCase):
     def edit(self, node, port, value, *, scope="@main", source=None, dest=None, expect=None, check=True):
         args = [sys.executable, ROOT / "novagraph.py", "set-input", source or self.src,
                 "--scope", scope, "--node", node, "--port", port, "--to", json.dumps(value)]
+        if (source or self.src).suffix == ".nova":
+            args.extend(["--base", hashlib.sha256((source or self.src).read_bytes()).hexdigest()])
         if expect is not None:
             args.extend(["--expect", json.dumps(expect)])
         args.extend(["-o", dest] if dest is not None else ["--in-place"])

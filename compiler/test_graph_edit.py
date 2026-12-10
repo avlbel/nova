@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 import subprocess
@@ -34,7 +35,10 @@ class GraphEditTests(unittest.TestCase):
     def test_find_and_inspect(self):
         for source in (EXAMPLES / "loop.nova", EXAMPLES / "loop.json"):
             matches = json.loads(self.tool("find", source, "--op", "eq").stdout)
-            self.assertEqual(matches, [{"scope": "@main", "id": "@isEsc", "op": "eq"}])
+            expected = {"scope": "@main", "id": "@isEsc", "op": "eq"}
+            if source.suffix == ".nova":
+                expected.update(base=hashlib.sha256(source.read_bytes()).hexdigest(), generated=False)
+            self.assertEqual(matches, [expected])
             self.assertEqual(json.loads(self.tool("find", source, "--op", "call").stdout), [])
             eq = self.inspect(source, matches[0]["id"])
             self.assertEqual(eq["inputs"]["right"], {"type": "Key", "key": "Escape"})
