@@ -1,0 +1,29 @@
+struct Job {
+    value: usize
+}
+
+fn tickets(n: usize, seed: usize) -> usize {
+    var jobs = Pool<Job>()
+    var saved = Array<Link<Job>>()
+    var i: usize = 0
+    while i < n {
+        saved.push(jobs.insert(Job { value: (i * 13 + seed) % 1009 }))
+        i = i + 1
+    }
+    i = 0
+    while i < n {
+        jobs.remove(saved[i])
+        jobs.insert(Job { value: seed + i })
+        i = i + (seed % 7 + 2)
+    }
+    var sum: usize = 0
+    i = 0
+    while i < n {
+        if jobs.has(saved[i]) {
+            let job = jobs.get(saved[i])
+            sum = sum + (i + 1) * job.value
+        }
+        i = i + 1
+    }
+    return sum
+}
