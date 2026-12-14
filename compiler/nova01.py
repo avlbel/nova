@@ -1,0 +1,689 @@
+"""Experimental Nova 0.1 -> C11. Independent of the bootstrap graph frontend."""
+
+import argparse
+import json
+import subprocess
+import sys
+from dataclasses import dataclass
+from pathlib import Path
+from syntax01 import Parser, Error, Node, simple, prec
+
+
+def base(t):
+    return t.split("<", 1)[0]
+
+
+def inner(t):
+    return t.split("<", 1)[1][:-1]
+
+
+def owner(t):
+    return base(t) in ("Array", "Pool")
+
+
+def unique(t):
+    return t.startswith("&mut ")
+
+
+def deref(t):
+    return t[5:] if unique(t) else t[1:] if t.startswith("&") else t
+
+
+def ctype(t):
+    if t.startswith("&"):
+        return ctype(deref(t)) + " *"
+    if t in simple:
+        return {"i32": "int32_t", "bool": "bool", "usize": "size_t"}[t]
+    if t == "void":
+        return "void"
+    if base(t) == "Link":
+        return "NLink"
+    if owner(t):
+        elem = inner(t)
+        depth = 0
+        while base(elem) == "Link":
+            depth += 1
+            elem = inner(elem)
+        return f"{base(t)}_{depth}_{elem}"
+    return "S_" + t
+
+
+@dataclass(frozen=True)
+class Value:
+    t: str
+    c: str
+    roots: frozenset = frozenset()
+    via: str = ""
+    writable: bool = False
+    path: tuple = ()
+
+
+class Compiler:
+    def __init__(self, text):
+        self.program = Parser(text).parse()
+        self.records = self.program.records
+        self.fns = self.program.functions
+        self.types = {}
+        self.done = {}
+        self.info = {}
+        self.serial = 0
+
+    def validate(self, t, p, plain=False):
+        if t in simple or t in self.records:
+            return
+        if not plain or base(t) == "Link":
+            if t.startswith("&") and not deref(t).startswith("&"):
+                self.validate(deref(t), p)
+                return
+            if base(t) in ("Array", "Pool", "Link"):
+                self.validate(inner(t), p, True)
+                if owner(t):
+                    self.types[t] = None
+                return
+        raise Error(p, "invalid type " + t)
+
+    def declarations(self):
+        emitted = set()
+
+        def record(t, path):
+            if t not in self.records or t in emitted:
+                return ""
+            if t in path:
+                raise Error(t, "recursive value type")
+            fields = self.records[t]
+            prefix = ""
+            for u in fields.values():
+                self.validate(u, t, True)
+                prefix += record(u, path + [t])
+            members = (
+                "".join(f"{ctype(u)} f_{k};" for k, u in fields.items())
+                or "char dummy;"
+            )
+            emitted.add(t)
+            return prefix + "typedef struct {" + members + "} " + ctype(t) + ";\n"
+
+        code = "".join(record(t, []) for t in self.records)
+        for t in self.types:
+            fields = (
+                "size_t len;"
+                if base(t) == "Array"
+                else "uint32_t owner, gen[NOVA_CAP]; bool live[NOVA_CAP];"
+            )
+            code += (
+                "typedef struct {"
+                + fields
+                + ctype(inner(t))
+                + " data[NOVA_CAP];} "
+                + ctype(t)
+                + ";\n"
+            )
+        return code
+
+    def visit(self, k, path):
+        if k in path:
+            raise Error(k, "recursive call", "E_CYCLE")
+        if k in self.done:
+            return
+        p, params, ret, body = self.fns[k]
+        for t in params.values():
+            self.validate(t, p)
+        if ret != "void":
+            self.validate(ret, p)
+
+        # Visit actual calls only. A local may have the name of a function.
+        def calls(x):
+            if isinstance(x, Node):
+                if x.op == "call" and x.args[0].op == "id":
+                    yield x.args[0].args[0]
+                yield from calls(x.args)
+            elif isinstance(x, (tuple, list)):
+                for entry in x:
+                    yield from calls(entry)
+
+        for dep in sorted(set(calls(body)) & self.fns.keys()):
+            self.visit(dep, path + [k])
+        f = Function(self, k, params, ret)
+        if not f.block(body, set()) and ret != "void":
+            raise Error(p, "missing return")
+        args = ", ".join(ctype(t) + " v_" + x for x, t in params.items()) or "void"
+        self.done[k] = (
+            ctype(ret)
+            + " fn_"
+            + k
+            + "("
+            + args
+            + ") {\n"
+            + "\n".join(f.lines)
+            + "\n}\n"
+        )
+        self.info[k] = dict(
+            signature=f'({", ".join(params.values())}) -> {ret}',
+            reads=sorted(f.reads),
+            writes=sorted(f.writes),
+            returns_ref_from=sorted(f.returns),
+            may_trap=f.traps,
+            unknown_effects=False,
+        )
+
+    def build(self, library=False):
+        if not library and (
+            "main" not in self.fns or self.fns["main"][1:3] != ({}, "i32")
+        ):
+            raise Error("main", "expected fn main() -> i32")
+        for k in self.fns:
+            self.visit(k, [])
+        runtime = Path(__file__).with_name("runtime01.h").read_text()
+        return (
+            runtime
+            + self.declarations()
+            + "".join(self.done.values())
+            + ("" if library else "int main(void){return fn_main();}\n")
+        )
+
+
+class Function:
+    def __init__(self, comp, k, params, result):
+        self.comp = comp
+        self.params = params
+        self.result = result
+        self.env = {
+            x: Value(t, "v_" + x, frozenset([x]), x, unique(t))
+            for x, t in params.items()
+        }
+        self.lines = []
+        self.reads = set()
+        self.writes = set()
+        self.returns = set()
+        self.moved = set()
+        self.pending = []
+        self.loops = []
+        self.traps = False
+
+    def emit(self, s):
+        self.lines.append(s)
+
+    def temp(self, t, c, roots=frozenset(), path=()):
+        self.comp.serial += 1
+        name = "t" + str(self.comp.serial)
+        self.emit(f"{ctype(t)} {name} = {c};")
+        return Value(t, name, roots, path=path)
+
+    def guard(self, cond, msg, p):
+        self.traps = True
+        self.emit(f'check({cond},"{msg}","{p}");')
+
+    def require(self, t, u, p):
+        if t != u:
+            raise Error(p, f"expected {u}, got {t}")
+
+    def lookup(self, x, p):
+        if x not in self.env:
+            raise Error(p, "unknown variable " + x)
+        if x in self.moved:
+            raise Error(p, "use after move: " + x, "E_MOVE")
+        return self.env[x]
+
+    def touch(self, v, write, p, append=False):
+        # A known field or constant subscript can disprove overlap. An
+        # unknown subscript must conservatively overlap every element.
+
+        if write and not v.writable:
+            raise Error(p, "immutable destination", "E_MUT")
+        for root in v.roots:
+            if root in self.params:
+                (self.writes if write else self.reads).add(root)
+        for k, b in [
+            (k, b)
+            for k, b in self.env.items()
+            if k in self.live and k not in self.moved and k != v.via
+        ] + [("", b) for b in self.pending]:
+            if b.t.startswith("&") and v.roots & b.roots and (write or unique(b.t)):
+                if any(x != y and None not in (x, y) for x, y in zip(v.path, b.path)):
+                    continue
+                if append and b.path and b.path[0] != "len":
+                    continue
+                raise Error(
+                    p, "overlapping access through " + (k or "argument"), "E_BORROW"
+                )
+
+    def guess(self, x):
+        a = x.args
+        if x.op == "id":
+            return self.lookup(a[0], x.pos).t
+        if x.op == "literal":
+            return "bool" if a[0] in ("true", "false") else None
+        if x.op == "unary":
+            return "bool" if a[0] == "!" else "i32" if a[0] == "-" else None
+        if x.op == "binary":
+            return "bool" if prec[a[0]] <= 4 else self.guess(a[1]) or self.guess(a[2])
+        if x.op in ("field", "index"):
+            u = deref(self.guess(a[0]) or "")
+            if x.op == "index":
+                return inner(u) if base(u) == "Array" else None
+            if base(u) == "Array":
+                return "usize"
+            return self.comp.records.get(u, {}).get(a[1])
+        if x.op == "call" and a[0].op == "id":
+            fn = self.comp.fns.get(a[0].args[0])
+            return fn[2] if fn else None
+
+    def place(self, x):
+        p = x.pos
+        a = x.args
+        if x.op == "id":
+            v = self.lookup(a[0], p)
+            if v.t.startswith("&"):
+                return Value(
+                    deref(v.t), "(*" + v.c + ")", v.roots, v.via, unique(v.t), v.path
+                )
+            return v
+        if x.op not in ("field", "index"):
+            raise Error(p, "expected place")
+        v = self.place(a[0])
+        if x.op == "index":
+            if base(v.t) != "Array":
+                raise Error(p, "index needs array")
+            self.pending.append(Value("&" + v.t, "", v.roots))
+            i = self.value(a[1], "usize")
+            self.pending.pop()
+            self.traps = True
+            index = self.temp("usize", f'index_of({i.c},{v.c}.len,"{p}")')
+            offset = int(a[1].args[0]) if a[1].op == "literal" else None
+            return Value(
+                inner(v.t),
+                f"{v.c}.data[{index.c}]",
+                v.roots,
+                v.via,
+                v.writable,
+                v.path + (offset,),
+            )
+        if base(v.t) == "Array" and a[1] == "len":
+            return Value(
+                "usize", v.c + ".len", v.roots, v.via, False, v.path + ("len",)
+            )
+        t = self.comp.records.get(v.t, {}).get(a[1])
+        if not t:
+            raise Error(p, "unknown field " + a[1])
+        return Value(
+            t, v.c + ".f_" + a[1], v.roots, v.via, v.writable, v.path + (a[1],)
+        )
+
+    def value(self, x, want=None):
+        v = self.eval(x, want)
+        if want:
+            self.require(v.t, want, x.pos)
+        if v.t == "void":
+            raise Error(x.pos, "expected value")
+        return v
+
+    def eval(self, x, want=None):
+        p = x.pos
+        a = x.args
+        if x.op == "literal":
+            s = a[0]
+            if s in ("true", "false"):
+                return Value("bool", s)
+            t = "usize" if want == "usize" else "i32"
+            if len(s) > 100 or int(s) > (2**64 - 1 if t == "usize" else 2147483647):
+                raise Error(p, "literal out of range")
+            if t == "usize":
+                self.emit(
+                    f'_Static_assert(UINT64_C({int(s)})<=SIZE_MAX,"usize literal");'
+                )
+                return Value(t, f"((size_t)UINT64_C({int(s)}))")
+            return Value(t, str(int(s)))
+        if x.op == "unary":
+            op, b = a
+            if op.startswith("&"):
+                place = self.place(b)
+                self.touch(place, unique(op), p)
+                return self.temp(op + place.t, "&" + place.c, place.roots, place.path)
+            if op == "!":
+                return self.temp("bool", "!" + self.value(b, "bool").c)
+            if b.op == "literal" and b.args[0] == "2147483648":
+                return Value("i32", "INT32_MIN")
+            v = self.value(b, "i32")
+            self.traps = True
+            return self.temp("i32", f'narrow(-(int64_t){v.c},"{p}")')
+        if x.op == "binary":
+            return self.binary(x, want)
+        if x.op == "record":
+            t, fields = a
+            schema = self.comp.records.get(t)
+            if schema is None or sorted(k for k, _ in fields) != sorted(schema):
+                raise Error(p, "bad record fields " + t)
+            parts = [".f_" + k + "=" + self.value(b, schema[k]).c for k, b in fields]
+            return self.temp(t, "(" + ctype(t) + "){" + (",".join(parts) or "0") + "}")
+        if x.op == "init":
+            t = a[0]
+            self.comp.validate(t, p)
+            init = "0"
+            if base(t) == "Pool":
+                self.traps = True
+                init = f'.owner=fresh("{p}")'
+            return Value(t, "(" + ctype(t) + "){" + init + "}")
+        if x.op == "call":
+            return self.call(x)
+        if x.op == "id":
+            v = self.lookup(a[0], p)
+            if owner(v.t) or v.t.startswith("&"):
+                if v.t.startswith("&"):
+                    for pending in self.pending:
+                        if v.roots & pending.roots and (
+                            unique(v.t) or unique(pending.t)
+                        ):
+                            raise Error(p, "overlapping arguments", "E_BORROW")
+                else:
+                    self.touch(v, False, p)
+                if unique(v.t) or owner(v.t):
+                    if any(a[0] in loop for loop in self.loops):
+                        raise Error(p, "move across loop", "E_MOVE")
+                    if owner(v.t):
+                        self.touch(Value(v.t, v.c, v.roots, v.via, True), True, p)
+                    self.moved.add(a[0])
+                return self.temp(
+                    v.t, v.c, v.roots if v.t.startswith("&") else frozenset(), v.path
+                )
+        v = self.place(x)
+        self.touch(v, False, p)
+        return self.temp(v.t, v.c)
+
+    def binary(self, x, want):
+        p = x.pos
+        op, l, r = x.args
+        if op in ("&&", "||"):
+            left = self.value(l, "bool")
+            out = self.temp("bool", left.c)
+            self.emit("if (" + ("!" if op == "||" else "") + out.c + "){")
+            b = self.value(r, "bool")
+            self.emit(out.c + "=" + b.c + ";}")
+            return out
+        hint = self.guess(l) or self.guess(r) or (want if prec[op] > 4 else None)
+        left = self.value(l, hint)
+        t = left.t
+        right = self.value(r, t)
+        if t not in ("usize", "i32") and not (t == "bool" and op in ("==", "!=")):
+            raise Error(p, "invalid operands")
+        a, b = left.c, right.c
+        if prec[op] <= 4:
+            return self.temp("bool", f"{a} {op} {b}")
+        self.traps = True
+        if op in ("/", "%"):
+            self.guard(f"{b}!=0", "zero divisor", p)
+            if t == "i32":
+                self.guard(f"!({a}==INT32_MIN && {b} == -1)", "overflow", p)
+        elif t == "i32":
+            return self.temp(t, f'narrow((int64_t){a} {op} {b},"{p}")')
+        else:
+            self.guard(
+                {
+                    "+": f"{a}<=SIZE_MAX-{b}",
+                    "-": f"{a}>={b}",
+                    "*": f"{b}==0 || {a}<=SIZE_MAX/{b}",
+                }[op],
+                "overflow",
+                p,
+            )
+        return self.temp(t, f"{a} {op} {b}")
+
+    def call(self, x):
+        p = x.pos
+        head, arguments = x.args
+        if head.op == "field":
+            return self.method(self.place(head.args[0]), head.args[1], arguments, p)
+        if head.op != "id" or head.args[0] not in self.comp.fns:
+            raise Error(p, "unknown function (effects: unknown)", "E_UNKNOWN")
+        name = head.args[0]
+        _, params, t, _ = self.comp.fns[name]
+        if len(params) != len(arguments):
+            raise Error(p, "wrong argument count")
+        before = len(self.pending)
+        values = {}
+        for (k, u), arg in zip(params.items(), arguments):
+            v = self.value(arg, u)
+            values[k] = v
+            if u.startswith("&"):
+                self.pending.append(v)
+        del self.pending[before:]
+        info = self.comp.info[name]
+        self.traps |= info["may_trap"]
+        roots = set()
+        for k in info["returns_ref_from"]:
+            roots.update(values[k].roots)
+        for group, key in [(self.reads, "reads"), (self.writes, "writes")]:
+            for k in info[key]:
+                group.update(values[k].roots & self.params.keys())
+        c = "fn_" + name + "(" + ",".join(v.c for v in values.values()) + ")"
+        if t != "void":
+            return self.temp(t, c, frozenset(roots))
+        self.emit(c + ";")
+        return Value("void", "")
+
+    def method(self, v, m, args, p):
+        if not owner(v.t) or len(args) != 1:
+            raise Error(p, "expected container method with one argument")
+        t = inner(v.t)
+        link = "Link<" + t + ">"
+        b = v.c
+        array = base(v.t) == "Array"
+        if m not in (
+            ("push", "remove", "truncate")
+            if array
+            else ("insert", "remove", "has", "get", "get_mut")
+        ):
+            raise Error(p, "unknown method " + m)
+        self.pending.append(Value("&" + v.t, "", v.roots))
+        param = t if m in ("push", "insert") else ("usize" if array else link)
+        a = self.value(args[0], param).c
+        self.pending.pop()
+        self.touch(v, False, p, m == "push")
+        if m not in ("has", "get"):
+            self.touch(v, True, p, m == "push")
+        if array:
+            n = b + ".len"
+            if m == "push":
+                self.guard(n + "<NOVA_CAP", "capacity", p)
+                self.emit(f"{b}.data[{n}++]={a};")
+            elif m == "truncate":
+                self.guard(f"{a}<={n}", "truncate", p)
+                self.emit(f"{n}={a};")
+            else:
+                self.guard(f"{a}<{n}", "remove", p)
+                self.emit(
+                    f"--{n};memmove({b}.data+{a},{b}.data+{a}+1,({n}-{a})*sizeof({b}.data[0]));"
+                )
+            return Value("void", "")
+        if m == "insert":
+            i = self.temp("usize", "0").c
+            self.emit(
+                f"while({i}<NOVA_CAP && ({b}.live[{i}] || {b}.gen[{i}]==UINT32_MAX))++{i};"
+            )
+            self.guard(i + "<NOVA_CAP", "pool capacity", p)
+            self.emit(f"{b}.data[{i}]={a};{b}.live[{i}]=true;++{b}.gen[{i}];")
+            return self.temp(link, f"(NLink){{{b}.owner,(uint32_t){i},{b}.gen[{i}]}}")
+        a = "(" + a + ")"
+        i = a + ".slot"
+        valid = self.temp(
+            "bool",
+            f"{a}.owner=={b}.owner && {i}<NOVA_CAP && {b}.live[{i}] && {b}.gen[{i}]=={a}.generation",
+        )
+        if m == "has":
+            return valid
+        if m == "remove":
+            self.emit(f"if({valid.c}){b}.live[{i}]=false;")
+            return valid
+        self.guard(valid.c, "invalid link", p)
+        return self.temp(
+            ("&" if m == "get" else "&mut ") + t, f"&{b}.data[{i}]", v.roots
+        )
+
+    def block(self, body, after):
+        saved = self.env.copy()
+        live_after = self.live if hasattr(self, "live") else set()
+        exits = False
+        suffix = [after]
+        for statement in reversed(body):
+            suffix.append(suffix[-1] | set(statement.names()))
+        for i, s in enumerate(body):
+            p = s.pos
+            a = s.args
+            future = suffix[len(body) - 1 - i]
+            self.live = future | set(s.names())
+            if exits:
+                raise Error(p, "unreachable statement")
+            if s.op in ("var", "let"):
+                k, t, r = a
+                if k in self.env:
+                    raise Error(p, "shadowing " + k)
+                if t:
+                    self.comp.validate(t, p)
+                v = self.value(r, t)
+                t = v.t
+                c = "v_" + k
+                # Recursion and threads are excluded. Each local owner can
+                # therefore reserve a separate data area outside C's call stack.
+                if owner(t):
+                    self.emit(f"static {ctype(t)} {c};")
+                    if r.op == "init":
+                        self.emit(f"memset(&{c},0,sizeof {c});")
+                        if base(t) == "Pool":
+                            self.emit(f'{c}.owner=fresh("{p}");')
+                    else:
+                        self.emit(f"{c}={v.c};")
+                else:
+                    self.emit(f"{ctype(t)} {c}={v.c};")
+                self.env[k] = Value(
+                    t,
+                    c,
+                    v.roots if t.startswith("&") else frozenset([k]),
+                    k,
+                    unique(t) or s.op == "var",
+                    v.path,
+                )
+            elif s.op == "assign":
+                l, r = a
+                if (
+                    l.op == "id"
+                    and l.args[0] in self.env
+                    and self.env[l.args[0]].t.startswith("&")
+                ):
+                    raise Error(p, "reference rebinding unsupported")
+                rhs = self.value(r, self.guess(l))
+                dest = self.place(l)
+                if owner(dest.t):
+                    raise Error(p, "owner reassignment unsupported")
+                self.require(rhs.t, dest.t, p)
+                self.touch(dest, True, p)
+                self.emit(dest.c + "=" + rhs.c + ";")
+            elif s.op == "do":
+                self.eval(a[0])
+            elif s.op == "return":
+                if a[0] is None:
+                    self.require("void", self.result, p)
+                    self.emit("return;")
+                else:
+                    v = self.value(a[0], self.result)
+                    if v.t.startswith("&"):
+                        if not v.roots or any(
+                            not self.params.get(k, "").startswith("&") for k in v.roots
+                        ):
+                            raise Error(
+                                p, "reference escapes local storage", "E_ESCAPE"
+                            )
+                        self.returns.update(v.roots)
+                    self.emit("return " + v.c + ";")
+                exits = True
+            elif s.op in ("continue", "break"):
+                if not self.loops:
+                    raise Error(p, "outside loop")
+                self.emit(s.op + ";")
+                exits = True
+            elif s.op == "if":
+                cond = self.value(a[0], "bool")
+                self.emit("if(" + cond.c + "){")
+                old = self.moved.copy()
+                yes = self.block(a[1], future)
+                moved = self.moved
+                self.moved = old
+                self.emit("}else{")
+                no = self.block(a[2], future)
+                self.emit("}")
+                self.moved |= moved
+                exits = yes and no
+            else:
+                self.loops.append(set(self.env))
+                self.emit("for(;;){")
+                if a[0]:
+                    cond = self.value(a[0], "bool")
+                    self.emit("if(!" + cond.c + ")break;")
+                self.block(a[1], self.live)
+                self.emit("}")
+                self.loops.pop()
+
+                def breaks(rows):
+                    return any(
+                        r.op == "break"
+                        or (r.op == "if" and (breaks(r.args[1]) or breaks(r.args[2])))
+                        for r in rows
+                    )
+
+                exits = s.op == "loop" and not breaks(a[1])
+        self.env = saved
+        self.moved.intersection_update(saved)
+        self.live = live_after
+        return exits
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path)
+    parser.add_argument("-o", type=Path)
+    group = parser.add_mutually_exclusive_group()
+    for flag in ["check", "emit-c", "inspect"]:
+        group.add_argument("--" + flag, action="store_true")
+    parser.add_argument(
+        "--library",
+        action="store_true",
+        help="allow missing main when checking or emitting C",
+    )
+    args = parser.parse_args()
+    if args.library and not (args.check or args.emit_c or args.inspect):
+        parser.error("--library requires --check, --inspect or --emit-c")
+    try:
+        comp = Compiler(args.source.read_text(encoding="utf8"))
+        code = comp.build(args.library)
+        if args.check:
+            return 0
+        out = args.o
+        if out and out.resolve() == args.source.resolve():
+            parser.error("would overwrite source")
+        if args.inspect or args.emit_c:
+            text = json.dumps(comp.info, indent=2) + "\n" if args.inspect else code
+            if out:
+                out.write_text(text, encoding="utf8")
+            else:
+                sys.stdout.write(text)
+        else:
+            out = out or Path("a.out")
+            if out.resolve() == args.source.resolve():
+                parser.error("would overwrite source")
+            subprocess.run(
+                ["cc", "-std=c11", "-O2", "-x", "c", "-", "-o", str(out)],
+                input=code,
+                text=True,
+                check=True,
+            )
+    except (
+        Error,
+        subprocess.CalledProcessError,
+        OSError,
+        UnicodeError,
+        RecursionError,
+    ) as e:
+        print(f"{args.source}: {e}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

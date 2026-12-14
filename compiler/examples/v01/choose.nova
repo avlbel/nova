@@ -1,0 +1,8 @@
+struct Item { id: i32 }
+
+fn choose(a: &Item, b: &Item, left: bool) -> &Item {
+    if left {
+        return a
+    }
+    return b
+}
