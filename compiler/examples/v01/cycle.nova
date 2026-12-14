@@ -1,0 +1,21 @@
+struct Node {
+    value: i32
+    next: Link<Node>
+}
+
+fn cycle() -> bool {
+    var nodes = Pool<Node>()
+    let a = nodes.insert(Node { value: 1, next: Link<Node>() })
+    let b = nodes.insert(Node { value: 2, next: a })
+    let first = nodes.get_mut(a)
+    first.next = b
+    let removed = nodes.remove(b)
+    let c = nodes.insert(Node { value: 3, next: a })
+    let saved = nodes.get(a)
+    return removed && !nodes.has(saved.next) && nodes.has(c)
+}
+
+fn main() -> i32 {
+    if cycle() { return 0 }
+    return 1
+}

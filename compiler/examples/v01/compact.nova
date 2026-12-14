@@ -1,0 +1,34 @@
+struct Item {
+    id: i32
+    stock: i32
+}
+
+fn compact(items: &mut Array<Item>) -> usize {
+    var read: usize = 0
+    var write: usize = 0
+
+    while read < items.len {
+        let item = items[read]
+        if item.stock > 0 {
+            items[write] = item
+            write = write + 1
+        }
+        read = read + 1
+    }
+
+    items.truncate(write)
+    return write
+}
+
+fn main() -> i32 {
+    var items = Array<Item>()
+    items.push(Item { id: 7, stock: 3 })
+    items.push(Item { id: 8, stock: 0 })
+    items.push(Item { id: 9, stock: 2 })
+
+    let count = compact(&mut items)
+    if count == 2 && items[0].id == 7 && items[1].id == 9 {
+        return 0
+    }
+    return 1
+}
