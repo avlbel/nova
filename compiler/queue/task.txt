@@ -1,0 +1,10 @@
+Extend run to support dependencies and saved cancellation handles. Keep signature, event generator, hash and existing results. Each call is independent. 64-bit, n=0..5000000, width=1..4096, seed=0..2147483646. Each live job has a unique key a, and immutable id i+1. Zero means no job. Store live jobs dynamically, reclaim on cancellation/completion/replacement, reuse storage. Total auxiliary memory O(width) even under arbitrarily long churn. No global mutable state. Standard library only.
+0 enqueue if absent, no dependency, return new id or 0 if occupied.
+1 replace: remove any live job at key a, THEN look up key b. Enqueue a new job under a at the FRONT if i is even, otherwise at the tail, blocked only while that exact job at b is live. If absent no dependency. Return new id. Never rebind to later jobs. a==b creates no dependency.
+2 cancel key a, return removed id or 0.
+3 complete oldest ready job, skipping blocked jobs without reordering. Return removed id or 0. Any removal releases direct dependents immediately. Dependents are not cancelled.
+4 overwrite bookmark b with current job at key a (or empty). Return saved id or 0. Bookmarks persist independently of jobs.
+5 consume bookmark b (clear it). Cancel exactly that saved job if still live, return removed id or 0. Ignore a. A stale bookmark must never cancel a replacement, even after storage reuse.
+6 look up key a, return current id or 0 even if blocked.
+7 inspect bookmark b, return saved id if still live else 0, without clearing. Ignore a.
+A rejected operation returns 0. Preserve relative order of all other jobs. No hardcoded answers.
