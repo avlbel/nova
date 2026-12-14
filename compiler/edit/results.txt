@@ -1,0 +1,8 @@
+sample read added removed old_failed new_failed
+c1 1918 545 88 0 0
+c2 1918 635 56 0 0
+nova1 1812 599 29 0 0
+nova2 1812 566 29 0 0
+rs1 1831 412 11 0 0
+rs2 1831 567 11 0 0
+cases 102 203
