@@ -1,0 +1,114 @@
+fn scan(n: usize, seed: usize) -> usize {
+    var a = Array<usize>()
+    var i: usize = 0
+    while i < n {
+        a.push((i + seed) % 251)
+        i = i + 1
+    }
+    var sum: usize = 0
+    i = 0
+    while i < n {
+        sum = sum + a[i]
+        i = i + 1
+    }
+    return sum
+}
+
+fn compact(n: usize, seed: usize) -> usize {
+    var a = Array<usize>()
+    var i: usize = 0
+    while i < n {
+        a.push((i + seed) % 251)
+        i = i + 1
+    }
+    var w: usize = 0
+    i = 0
+    while i < n {
+        let v = a[i]
+        if v % 2 == 0 {
+            a[w] = v
+            w = w + 1
+        }
+        i = i + 1
+    }
+    a.truncate(w)
+    var sum: usize = 0
+    i = 0
+    while i < a.len {
+        sum = sum + a[i]
+        i = i + 1
+    }
+    return sum
+}
+
+fn pair(n: usize, seed: usize) -> usize {
+    var a = Array<usize>()
+    var b = Array<usize>()
+    var i: usize = 0
+    while i < n {
+        a.push((i + seed) % 251)
+        b.push((i + seed) % 127)
+        i = i + 1
+    }
+    var sum: usize = 0
+    i = 0
+    while i < n {
+        sum = sum + a[i] * b[n - i - 1]
+        i = i + 1
+    }
+    return sum
+}
+
+fn scratch(n: usize, seed: usize) -> usize {
+    var out = Array<usize>()
+    var i: usize = 0
+    while i < n {
+        var sum: usize = 0
+        var tmp = Array<usize>()
+        var j: usize = 0
+        while j < 256 {
+            tmp.push((i + j + seed) % 251)
+            j = j + 1
+        }
+        j = 0
+        while j < 256 {
+            sum = sum + tmp[j]
+            j = j + 1
+        }
+        out.push(sum)
+        i = i + 1
+    }
+    var total: usize = 0
+    i = 0
+    while i < n {
+        total = total + out[i]
+        i = i + 1
+    }
+    return total
+}
+
+struct Item { value: usize }
+
+fn pool(n: usize, seed: usize) -> usize {
+    var p = Pool<Item>()
+    var links = Array<Link<Item>>()
+    var i: usize = 0
+    while i < n {
+        links.push(p.insert(Item { value: i + seed }))
+        i = i + 1
+    }
+    i = 0
+    while i < n {
+        p.remove(links[i])
+        links[i] = p.insert(Item { value: i + seed + 1 })
+        i = i + 2
+    }
+    var sum: usize = 0
+    i = 0
+    while i < n {
+        let item = p.get(links[i])
+        sum = sum + item.value
+        i = i + 1
+    }
+    return sum
+}
