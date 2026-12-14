@@ -2,6 +2,7 @@
 
 import argparse
 from collections import Counter
+from ranges01 import analyze
 from memory01 import container_code, pool_methods
 import json
 import subprocess
@@ -61,7 +62,8 @@ class Value:
 
 
 class Compiler:
-    def __init__(self, text):
+    def __init__(self, text, opt_ranges=False):
+        self.opt_ranges = opt_ranges
         self.program = Parser(text).parse()
         self.records = self.program.records
         self.fns = self.program.functions
@@ -152,6 +154,16 @@ class Compiler:
             + "\n".join(f.lines)
             + "\n}\n"
         )
+        guards = analyze(params, ret, body, f.placement) if self.opt_ranges else None
+        if guards and f.fast:
+            slow = self.done[k].replace(" fn_" + k + "(", " slow_" + k + "(", 1)
+            inputs = ", ".join("v_" + x for x in params)
+            lines = [f.fast.get(i, line) for i, line in enumerate(f.lines)]
+            self.done[k] = (
+                "static " + slow + f"{ctype(ret)} fn_{k}({args}){{\n"
+                + "if (!(" + " && ".join(guards) + f")) return slow_{k}({inputs});\n"
+                + "\n".join(lines) + "\n}\n"
+            )
         self.info[k] = dict(
             signature=f'({", ".join(params.values())}) -> {ret}',
             reads=sorted(f.reads),
@@ -161,6 +173,9 @@ class Compiler:
             unknown_effects=False,
             placement=f.placement,
         )
+
+        if self.opt_ranges:
+            self.info[k]["range_guards"] = guards or []
 
     def build(self, library=False):
         if not library and (
@@ -188,6 +203,7 @@ class Function:
             for x, t in params.items()
         }
         self.lines = []
+        self.fast = {}  # Alternative lines used only after whole-function proof.
         self.reads = set()
         self.writes = set()
         self.returns = set()
@@ -320,6 +336,7 @@ class Function:
             self.pending.pop()
             self.traps = True
             index = self.temp("usize", f'index_of({i.c},{v.c}.len,"{p}")')
+            self.fast[len(self.lines) - 1] = f"size_t {index.c} = {i.c};"
             offset = int(a[1].args[0]) if a[1].op == "literal" else None
             return Value(
                 inner(v.t),
@@ -457,6 +474,7 @@ class Function:
                 "overflow",
                 p,
             )
+            self.fast[len(self.lines) - 1] = ""
         return self.temp(t, f"{a} {op} {b}")
 
     def call(self, x):
@@ -522,6 +540,7 @@ class Function:
             if m == "push":
                 self.traps = True
                 self.emit(f'resize_frame({b}.frame,{n}+1,"{p}");')
+                self.fast[len(self.lines) - 1] = f"{b}.frame.stack->top = {n}+1;"
                 self.emit(f"{b}.data[{n}++]={a};")
             elif m == "truncate":
                 self.guard(f"{a}<={n}", "truncate", p)
@@ -691,11 +710,13 @@ def main():
         action="store_true",
         help="allow missing main when checking or emitting C",
     )
+    parser.add_argument("--opt-ranges", action="store_true",
+                        help="specialize proved counted loops with a checked fallback")
     args = parser.parse_args()
     if args.library and not (args.check or args.emit_c or args.inspect):
         parser.error("--library requires --check, --inspect or --emit-c")
     try:
-        comp = Compiler(args.source.read_text(encoding="utf8"))
+        comp = Compiler(args.source.read_text(encoding="utf8"), args.opt_ranges)
         code = comp.build(args.library)
         if args.check:
             return 0
