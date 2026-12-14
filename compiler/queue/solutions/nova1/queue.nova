@@ -1,0 +1,91 @@
+struct Job {
+    id: usize
+    dependency: usize
+    dependency_id: usize
+    prev: usize
+    next: usize
+}
+
+struct Bookmark {
+    key: usize
+    id: usize
+}
+
+fn run(n: usize, seed: usize, width: usize) -> usize {
+    var q = Array<Job>()
+    var marks = Array<Bookmark>()
+    // Each key owns one reusable slot. The last slot links the tail and head.
+    while q.len <= width {
+        q.push(Job { id: 0, dependency: width, dependency_id: 0, prev: width, next: width })
+        marks.push(Bookmark { key: width, id: 0 })
+    }
+    var hash: usize = 0
+    var i: usize = 0
+    var r = seed
+    while i < n {
+        r = (r * 48271 + 1) % 2147483647
+        let op = r % 8
+        let a = r / 8 % width
+        let b = r / 65536 % width
+        var result: usize = 0
+        var remove_key = width
+        if op == 1 || op == 2 {
+            remove_key = a
+        }
+        if op == 3 {
+            var key = q[width].next
+            while key != width && remove_key == width {
+                let dep = q[key].dependency
+                if q[key].dependency_id == 0 || q[dep].id != q[key].dependency_id {
+                    remove_key = key
+                }
+                key = q[key].next
+            }
+        }
+        if op == 4 {
+            result = q[a].id
+            marks[b] = Bookmark { key: a, id: result }
+        }
+        if op == 5 || op == 7 {
+            let saved = marks[b].key
+            if marks[b].id == q[saved].id {
+                result = marks[b].id
+                if op == 5 {
+                    remove_key = saved
+                }
+            }
+            if op == 5 {
+                marks[b] = Bookmark { key: width, id: 0 }
+            }
+        }
+        if op == 6 {
+            result = q[a].id
+        }
+        if q[remove_key].id != 0 {
+            result = q[remove_key].id
+            let left = q[remove_key].prev
+            let right = q[remove_key].next
+            q[left].next = right
+            q[right].prev = left
+            q[remove_key].id = 0
+        }
+        if op == 1 || (op == 0 && q[a].id == 0) {
+            var dep_id: usize = 0
+            var right = width
+            if op == 1 {
+                dep_id = q[b].id
+                if i % 2 == 0 {
+                    right = q[width].next
+                }
+            }
+            let left = q[right].prev
+            result = i + 1
+            q[a] = Job { id: result, dependency: b, dependency_id: dep_id, prev: left, next: right }
+            q[left].next = a
+            q[right].prev = a
+        }
+        hash = (hash * 65537 + result) % 1000000007
+        i = i + 1
+    }
+    return hash
+}

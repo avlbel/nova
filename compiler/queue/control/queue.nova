@@ -1,0 +1,105 @@
+struct Job {
+    key: usize
+    id: usize
+    dep: Link<Job>
+    prev: usize
+    next: usize
+}
+
+fn read_job(pool: &Pool<Job>, h: Link<Job>) -> Job {
+    let v = pool.get(h)
+    return Job { key: v.key, id: v.id, dep: v.dep, prev: v.prev, next: v.next }
+}
+
+fn set_next(pool: &mut Pool<Job>, h: Link<Job>, k: usize) {
+    let v = pool.get_mut(h)
+    v.next = k
+}
+
+fn set_prev(pool: &mut Pool<Job>, h: Link<Job>, k: usize) {
+    let v = pool.get_mut(h)
+    v.prev = k
+}
+
+fn run(n: usize, seed: usize, width: usize) -> usize {
+    var pool = Pool<Job>()
+    var keys = Array<Link<Job>>()
+    var marks = Array<Link<Job>>()
+    while keys.len < width {
+        keys.push(Link<Job>())
+        marks.push(Link<Job>())
+    }
+    keys.push(pool.insert(Job { key: width, id: 0, dep: Link<Job>(), prev: width, next: width }))
+    var hash: usize = 0
+    var i: usize = 0
+    var r = seed
+    while i < n {
+        r = (r * 48271 + 1) % 2147483647
+        let op = r % 8
+        let a = r / 8 % width
+        let b = r / 65536 % width
+        var result: usize = 0
+        var victim = Link<Job>()
+        if op == 1 || op == 2 {
+            victim = keys[a]
+        }
+        if op == 3 {
+            let root = pool.get(keys[width])
+            var key = root.next
+            while key != width {
+                let item = pool.get(keys[key])
+                if !pool.has(item.dep) {
+                    victim = keys[key]
+                    break
+                }
+                key = item.next
+            }
+        }
+        if op == 4 {
+            marks[b] = keys[a]
+        }
+        if op == 5 {
+            victim = marks[b]
+            marks[b] = Link<Job>()
+        }
+        if op == 4 || op == 6 || op == 7 {
+            var h = marks[b]
+            if op == 6 {
+                h = keys[a]
+            }
+            if pool.has(h) {
+                let found = pool.get(h)
+                result = found.id
+            }
+        }
+        if pool.has(victim) {
+            let dead = read_job(&pool, victim)
+            let left = dead.prev
+            let right = dead.next
+            result = dead.id
+            set_next(&mut pool, keys[left], right)
+            set_prev(&mut pool, keys[right], left)
+            pool.remove(victim)
+        }
+        if op == 1 || (op == 0 && !pool.has(keys[a])) {
+            var dep = Link<Job>()
+            let end = read_job(&pool, keys[width])
+            var left = end.prev
+            if op == 1 {
+                dep = keys[b]
+                if i % 2 == 0 {
+                    left = width
+                }
+            }
+            let before = read_job(&pool, keys[left])
+            let right = before.next
+            result = i + 1
+            keys[a] = pool.insert(Job { key: a, id: result, dep: dep, prev: left, next: right })
+            set_next(&mut pool, keys[left], a)
+            set_prev(&mut pool, keys[right], a)
+        }
+        hash = (hash * 65537 + result) % 1000000007
+        i = i + 1
+    }
+    return hash
+}

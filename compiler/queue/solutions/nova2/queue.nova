@@ -1,0 +1,109 @@
+struct Job {
+    key: usize
+    id: usize
+    dependency: usize
+    dependency_id: usize
+    prev: usize
+    next: usize
+}
+
+fn run(n: usize, seed: usize, width: usize) -> usize {
+    var q = Array<Job>()
+    var slots = Array<usize>()
+    var bookmarks = Array<usize>()
+    var saved = Array<usize>()
+    var j: usize = 0
+    while j < width {
+        slots.push(0)
+        bookmarks.push(0)
+        saved.push(0)
+        j = j + 1
+    }
+    q.push(Job { key: 0, id: 0, dependency: 0, dependency_id: 0, prev: 0, next: 0 })
+    var unused: usize = 0
+    var hash: usize = 0
+    var i: usize = 0
+    var r = seed
+    while i < n {
+        r = (r * 48271 + 1) % 2147483647
+        let op = r % 8
+        let a = r / 8 % width
+        let b = r / 65536 % width
+        var result: usize = 0
+        let at = slots[a]
+        var victim: usize = 0
+        if op == 1 || op == 2 {
+            victim = at
+        }
+        if op == 3 {
+            var cursor = q[0].next
+            while cursor != 0 && victim == 0 {
+                let dep = q[cursor].dependency
+                if q[dep].id != q[cursor].dependency_id || dep == 0 {
+                    victim = cursor
+                }
+                cursor = q[cursor].next
+            }
+        }
+        if op == 4 {
+            bookmarks[b] = at
+            result = q[at].id
+            saved[b] = result
+        }
+        if op == 5 || op == 7 {
+            let mark = bookmarks[b]
+            if q[mark].id == saved[b] {
+                result = saved[b]
+                if op == 5 {
+                    victim = mark
+                }
+            }
+            if op == 5 {
+                bookmarks[b] = 0
+                saved[b] = 0
+            }
+        }
+        if op == 6 {
+            result = q[at].id
+        }
+        if victim != 0 {
+            result = q[victim].id
+            let key = q[victim].key
+            slots[key] = 0
+            let left = q[victim].prev
+            let right = q[victim].next
+            q[left].next = right
+            q[right].prev = left
+            q[victim].id = 0
+            q[victim].next = unused
+            unused = victim
+        }
+        if op == 1 || (op == 0 && at == 0) {
+            var dep: usize = 0
+            var right: usize = 0
+            if op == 1 {
+                dep = slots[b]
+                if i % 2 == 0 {
+                    right = q[0].next
+                }
+            }
+            let left = q[right].prev
+            result = i + 1
+            let job = Job { key: a, id: result, dependency: dep, dependency_id: q[dep].id, prev: left, next: right }
+            var slot = unused
+            if slot == 0 {
+                slot = q.len
+                q.push(job)
+            } else {
+                unused = q[slot].next
+                q[slot] = job
+            }
+            q[left].next = slot
+            q[right].prev = slot
+            slots[a] = slot
+        }
+        hash = (hash * 65537 + result) % 1000000007
+        i = i + 1
+    }
+    return hash
+}
