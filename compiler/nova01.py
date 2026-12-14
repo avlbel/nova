@@ -1,6 +1,8 @@
 """Experimental Nova 0.1 -> C11. Independent of the bootstrap graph frontend."""
 
 import argparse
+from collections import Counter
+from memory01 import container_code, pool_methods
 import json
 import subprocess
 import sys
@@ -64,6 +66,7 @@ class Compiler:
         self.records = self.program.records
         self.fns = self.program.functions
         self.types = {}
+        self.lanes = Counter()
         self.done = {}
         self.info = {}
         self.serial = 0
@@ -104,19 +107,12 @@ class Compiler:
 
         code = "".join(record(t, []) for t in self.records)
         for t in self.types:
-            fields = (
-                "size_t len;"
-                if base(t) == "Array"
-                else "uint32_t owner, gen[NOVA_CAP]; bool live[NOVA_CAP];"
-            )
-            code += (
-                "typedef struct {"
-                + fields
-                + ctype(inner(t))
-                + " data[NOVA_CAP];} "
-                + ctype(t)
-                + ";\n"
-            )
+            name = ctype(t)
+            elem = ctype(inner(t))
+            pool = base(t) == "Pool"
+            code += container_code(name, elem, pool, self.lanes[t])
+            if pool:
+                code += pool_methods(name, elem)
         return code
 
     def visit(self, k, path):
@@ -163,6 +159,7 @@ class Compiler:
             returns_ref_from=sorted(f.returns),
             may_trap=f.traps,
             unknown_effects=False,
+            placement=f.placement,
         )
 
     def build(self, library=False):
@@ -198,6 +195,41 @@ class Function:
         self.pending = []
         self.loops = []
         self.traps = False
+        self.frames = []
+        self.placement = []
+        self.loop_frames = []
+
+    def unwind(self, start=0):
+        # The emitted move clears the source frame, so either branch can
+        # move an owner without requiring path-specific cleanup here.
+        for frame in reversed(self.frames[start:]):
+            for k in reversed(frame):
+                self.emit(f"leave_frame(&v_{k}.frame);")
+
+    def open_owner(self, t, p, parent=None):
+        self.traps = True
+        if not parent:
+            self.comp.lanes[t] += 1
+        stack = f"v_{parent}.frame.stack" if parent else "NULL"
+        self.placement.append(dict(site=p, type=t, above=parent))
+        return self.temp(t, f'open_{ctype(t)}({stack},"{p}")')
+
+    def frozen_parent(self, t, remaining):
+        # Only the first owner in a nested scope can borrow a lane.
+        # It cannot escape, and neither the parent nor a derived alias
+        # may be used for the rest of the nested scope.
+        if len(self.frames) < 2 or self.frames[-1] or owner(self.result):
+            return None
+        for k in reversed(self.frames[-2]):
+            v = self.env[k]
+            if v.t != t or k in self.moved:
+                continue
+            if any(
+                name in remaining and b.roots & v.roots for name, b in self.env.items()
+            ):
+                continue
+            return k
+        return None
 
     def emit(self, s):
         self.lines.append(s)
@@ -357,11 +389,9 @@ class Function:
         if x.op == "init":
             t = a[0]
             self.comp.validate(t, p)
-            init = "0"
-            if base(t) == "Pool":
-                self.traps = True
-                init = f'.owner=fresh("{p}")'
-            return Value(t, "(" + ctype(t) + "){" + init + "}")
+            if owner(t):
+                return self.open_owner(t, p)
+            return Value(t, "(NLink){0}")
         if x.op == "call":
             return self.call(x)
         if x.op == "id":
@@ -381,9 +411,12 @@ class Function:
                     if owner(v.t):
                         self.touch(Value(v.t, v.c, v.roots, v.via, True), True, p)
                     self.moved.add(a[0])
-                return self.temp(
+                result = self.temp(
                     v.t, v.c, v.roots if v.t.startswith("&") else frozenset(), v.path
                 )
+                if owner(v.t):
+                    self.emit(f"{v.c}.frame.stack=NULL;")
+                return result
         v = self.place(x)
         self.touch(v, False, p)
         return self.temp(v.t, v.c)
@@ -454,6 +487,11 @@ class Function:
             for k in info[key]:
                 group.update(values[k].roots & self.params.keys())
         c = "fn_" + name + "(" + ",".join(v.c for v in values.values()) + ")"
+        if owner(t):
+            # A previous invocation's result may still occupy a lane.
+            # At most one extra live result per syntactic call site:
+            # no recursion, owner reassignment or escapes via fields.
+            self.comp.lanes[t] += 1
         if t != "void":
             return self.temp(t, c, frozenset(roots))
         self.emit(c + ";")
@@ -482,7 +520,8 @@ class Function:
         if array:
             n = b + ".len"
             if m == "push":
-                self.guard(n + "<NOVA_CAP", "capacity", p)
+                self.traps = True
+                self.emit(f'resize_frame({b}.frame,{n}+1,"{p}");')
                 self.emit(f"{b}.data[{n}++]={a};")
             elif m == "truncate":
                 self.guard(f"{a}<={n}", "truncate", p)
@@ -492,32 +531,24 @@ class Function:
                 self.emit(
                     f"--{n};memmove({b}.data+{a},{b}.data+{a}+1,({n}-{a})*sizeof({b}.data[0]));"
                 )
+            if m != "push":
+                self.emit(f'resize_frame({b}.frame,{n},"{p}");')
             return Value("void", "")
         if m == "insert":
-            i = self.temp("usize", "0").c
-            self.emit(
-                f"while({i}<NOVA_CAP && ({b}.live[{i}] || {b}.gen[{i}]==UINT32_MAX))++{i};"
-            )
-            self.guard(i + "<NOVA_CAP", "pool capacity", p)
-            self.emit(f"{b}.data[{i}]={a};{b}.live[{i}]=true;++{b}.gen[{i}];")
-            return self.temp(link, f"(NLink){{{b}.owner,(uint32_t){i},{b}.gen[{i}]}}")
-        a = "(" + a + ")"
-        i = a + ".slot"
-        valid = self.temp(
-            "bool",
-            f"{a}.owner=={b}.owner && {i}<NOVA_CAP && {b}.live[{i}] && {b}.gen[{i}]=={a}.generation",
-        )
-        if m == "has":
-            return valid
-        if m == "remove":
-            self.emit(f"if({valid.c}){b}.live[{i}]=false;")
-            return valid
-        self.guard(valid.c, "invalid link", p)
+            self.traps = True
+            return self.temp(link, f'insert_{ctype(v.t)}(&{b},{a},"{p}")')
+        if m in ("has", "remove"):
+            return self.temp("bool", f"{m}_{ctype(v.t)}(&{b},{a})")
+        self.guard(f"has_{ctype(v.t)}(&{b},{a})", "invalid link", p)
         return self.temp(
-            ("&" if m == "get" else "&mut ") + t, f"&{b}.data[{i}]", v.roots
+            ("&" if m == "get" else "&mut ") + t,
+            f"&{b}.data[({a}).slot].value",
+            v.roots,
         )
 
     def block(self, body, after):
+        owned = [] if self.frames else [k for k, t in self.params.items() if owner(t)]
+        self.frames.append(owned)
         saved = self.env.copy()
         live_after = self.live if hasattr(self, "live") else set()
         exits = False
@@ -537,21 +568,25 @@ class Function:
                     raise Error(p, "shadowing " + k)
                 if t:
                     self.comp.validate(t, p)
-                v = self.value(r, t)
+                if r.op == "init" and owner(r.args[0]):
+                    u = r.args[0]
+                    self.comp.validate(u, p)
+                    if t:
+                        self.require(u, t, p)
+                    v = self.open_owner(
+                        u,
+                        p,
+                        self.frozen_parent(
+                            u, set().union(*(row.names() for row in body[i + 1 :]))
+                        ),
+                    )
+                else:
+                    v = self.value(r, t)
                 t = v.t
                 c = "v_" + k
-                # Recursion and threads are excluded. Each local owner can
-                # therefore reserve a separate data area outside C's call stack.
+                self.emit(f"{ctype(t)} {c}={v.c};")
                 if owner(t):
-                    self.emit(f"static {ctype(t)} {c};")
-                    if r.op == "init":
-                        self.emit(f"memset(&{c},0,sizeof {c});")
-                        if base(t) == "Pool":
-                            self.emit(f'{c}.owner=fresh("{p}");')
-                    else:
-                        self.emit(f"{c}={v.c};")
-                else:
-                    self.emit(f"{ctype(t)} {c}={v.c};")
+                    owned.append(k)
                 self.env[k] = Value(
                     t,
                     c,
@@ -576,10 +611,13 @@ class Function:
                 self.touch(dest, True, p)
                 self.emit(dest.c + "=" + rhs.c + ";")
             elif s.op == "do":
-                self.eval(a[0])
+                discarded = self.eval(a[0])
+                if owner(discarded.t):
+                    self.emit(f"leave_frame(&{discarded.c}.frame);")
             elif s.op == "return":
                 if a[0] is None:
                     self.require("void", self.result, p)
+                    self.unwind()
                     self.emit("return;")
                 else:
                     v = self.value(a[0], self.result)
@@ -591,11 +629,13 @@ class Function:
                                 p, "reference escapes local storage", "E_ESCAPE"
                             )
                         self.returns.update(v.roots)
+                    self.unwind()
                     self.emit("return " + v.c + ";")
                 exits = True
             elif s.op in ("continue", "break"):
                 if not self.loops:
                     raise Error(p, "outside loop")
+                self.unwind(self.loop_frames[-1])
                 self.emit(s.op + ";")
                 exits = True
             elif s.op == "if":
@@ -612,6 +652,7 @@ class Function:
                 exits = yes and no
             else:
                 self.loops.append(set(self.env))
+                self.loop_frames.append(len(self.frames))
                 self.emit("for(;;){")
                 if a[0]:
                     cond = self.value(a[0], "bool")
@@ -619,6 +660,7 @@ class Function:
                 self.block(a[1], self.live)
                 self.emit("}")
                 self.loops.pop()
+                self.loop_frames.pop()
 
                 def breaks(rows):
                     return any(
@@ -628,6 +670,9 @@ class Function:
                     )
 
                 exits = s.op == "loop" and not breaks(a[1])
+        if not exits:
+            self.unwind(len(self.frames) - 1)
+        self.frames.pop()
         self.env = saved
         self.moved.intersection_update(saved)
         self.live = live_after

@@ -1,0 +1,28 @@
+// The caller receives the descriptor, not a copy of the elements.
+fn sequence(count: usize) -> Array<usize> {
+    var values = Array<usize>()
+    while values.len < count {
+        values.push(values.len)
+    }
+    return values
+}
+
+fn main() -> i32 {
+    var left = sequence(100000)
+    var right = Array<usize>()
+    var step: usize = 0
+
+    while step < 1000 {
+        // left is frozen here. scratch can use the space above it.
+        var scratch = Array<usize>()
+        scratch.push(step)
+        right.push(scratch[0])
+        step = step + 1
+    }
+
+    left.push(right[999])
+    if left[99999] == 99999 && left[100000] == 999 {
+        return 0
+    }
+    return 1
+}
