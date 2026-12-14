@@ -1,0 +1,23 @@
+fn peak(n: usize, seed: usize) -> usize {
+    let width = seed % 64 + 1
+    var ring = Array<usize>()
+    var total: usize = 0
+    var best: usize = 0
+    var i: usize = 0
+    while i < n {
+        let x = (i * 73 + seed) % 997
+        if i < width {
+            ring.push(x)
+        } else {
+            let slot = i % width
+            total = total - ring[slot]
+            ring[slot] = x
+        }
+        total = total + x
+        i = i + 1
+        if i >= width && total > best {
+            best = total
+        }
+    }
+    return best
+}

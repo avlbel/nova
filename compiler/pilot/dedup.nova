@@ -1,0 +1,18 @@
+fn dedup(n: usize, seed: usize) -> usize {
+    var last = Array<usize>()
+    while last.len < 257 {
+        last.push(0)
+    }
+    let ttl = seed % 300 + 100
+    var sum: usize = 0
+    var i: usize = 0
+    while i < n {
+        let key = (i * 37 + i / 7 + seed) % 257
+        if last[key] == 0 || i + 1 - last[key] >= ttl {
+            last[key] = i + 1
+            sum = sum + (i + 1) * (key + 1)
+        }
+        i = i + 1
+    }
+    return sum
+}
