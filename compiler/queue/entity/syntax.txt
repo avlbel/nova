@@ -1,0 +1,19 @@
+Use the experimental entity API to manage job identity. Example (choose your own fields):
+entity Job {
+    key: usize
+    id: usize
+    dep: Job?
+}
+var jobs = Store<Job>(width)
+var bookmarks = Array<Job?>()
+while bookmarks.len < width {
+    bookmarks.push(none)
+}
+let h = jobs.create(Job { key: a, id: i + 1, dep: none })
+let ref = jobs.find(a)
+if jobs.has(ref) {
+    let v = jobs.read(ref)
+    jobs.set_dep(h, v.dep)
+    jobs.delete(h)
+}
+One local Store only, declared inside run. Capacity argument is a name or number. Keys 0..capacity-1. Key is unique and immutable. Delete before creating at occupied key. Job? is a copyable, generation-checked identity, none denotes empty. jobs.has(h) tests validity (also for find results). No equality operator on handles. jobs.read(h) returns a snapshot by value, jobs.set_FIELD(h, value) updates one field. Invalid read or update traps, delete returns false on stale. All fields required, only usize and Job? supported. No special queue operations. Use one statement per line, no semicolons. Arrays have push, remove(index), .len, indexed assignment. No direct Pool or Link.
