@@ -1,0 +1,94 @@
+entity Job {
+    key: usize
+    id: usize
+    dep: Job?
+    prev: Job?
+    next: Job?
+}
+
+fn run(n: usize, seed: usize, width: usize) -> usize {
+    var jobs = Store<Job>(width)
+    var bookmarks = Array<Job?>()
+    while bookmarks.len < width {
+        bookmarks.push(none)
+    }
+    var head: Job? = none
+    var tail: Job? = none
+    var hash: usize = 0
+    var i: usize = 0
+    var r = seed
+    while i < n {
+        r = (r * 48271 + 1) % 2147483647
+        let op = r % 8
+        let a = r / 8 % width
+        let b = r / 65536 % width
+        var result: usize = 0
+        var at = jobs.find(a)
+        if op == 4 {
+            bookmarks[b] = at
+        }
+        if op == 5 || op == 7 {
+            at = bookmarks[b]
+        }
+        if op == 5 {
+            bookmarks[b] = none
+        }
+        if op == 3 {
+            at = head
+            var scanning: usize = 1
+            while jobs.has(at) && scanning == 1 {
+                let current = jobs.read(at)
+                if jobs.has(current.dep) {
+                    at = current.next
+                } else {
+                    scanning = 0
+                }
+            }
+        }
+        if op != 0 && jobs.has(at) {
+            let v = jobs.read(at)
+            result = v.id
+            if op == 1 || op == 2 || op == 3 || op == 5 {
+                if jobs.has(v.prev) {
+                    jobs.set_next(v.prev, v.next)
+                } else {
+                    head = v.next
+                }
+                if jobs.has(v.next) {
+                    jobs.set_prev(v.next, v.prev)
+                } else {
+                    tail = v.prev
+                }
+                jobs.delete(at)
+            }
+        }
+        if op == 1 || (op == 0 && !jobs.has(at)) {
+            result = i + 1
+            var dep: Job? = none
+            if op == 1 {
+                dep = jobs.find(b)
+            }
+            let h = jobs.create(Job { key: a, id: result, dep: dep, prev: none, next: none })
+            if op == 1 && i % 2 == 0 {
+                jobs.set_next(h, head)
+                if jobs.has(head) {
+                    jobs.set_prev(head, h)
+                } else {
+                    tail = h
+                }
+                head = h
+            } else {
+                jobs.set_prev(h, tail)
+                if jobs.has(tail) {
+                    jobs.set_next(tail, h)
+                } else {
+                    head = h
+                }
+                tail = h
+            }
+        }
+        hash = (hash * 65537 + result) % 1000000007
+        i = i + 1
+    }
+    return hash
+}
