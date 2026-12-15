@@ -70,11 +70,11 @@ def build(d):
     ).replace(
         "        }\n        hash", "            j = j + 1\n        }\n        hash"
     )
-    code = Compiler(src, opt_ranges=True).build(True) + "\n#define CELL_BYTES 8\n"
+    code = Compiler(src, opt_ranges=False).build(True) + "\n#define CELL_BYTES 8\n"
     apps["nova_flat"] = app(d, "nova_flat", code)
     # Independent sweep on the original reverse-order, two-array workload.
     base = (
-        Compiler(source("nova", False), opt_ranges=True).build(True)
+        Compiler(source("nova", False), opt_ranges=False).build(True)
         + "\n#define CELL_BYTES 8\n"
     )
     apps["nova"] = app(d, "nova", base)

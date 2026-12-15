@@ -52,6 +52,7 @@ class Proof:
         self.guards = ["SIZE_MAX == UINT64_MAX"]
         self.guards.extend(f"v_{k} <= {LIMIT}" for k in params)
         self.loops = 0
+        self.reservations = {}
 
     def bound(self, x, arrays):
         if x.op == "field":
@@ -151,6 +152,7 @@ class Proof:
                 need(isinstance(length, (int, str)))
                 bound = str(length) if isinstance(length, int) else "v_" + length
                 self.guards.append(f"{bound} <= NOVA_LIMIT(size_t)")
+                self.reservations[k] = bound
                 arrays[k] = (length, count, high)
         elif last.op == "assign":
             k = name(last.args[0])
@@ -185,7 +187,7 @@ class Proof:
         values[i] = count
 
 
-def analyze(params, ret, body, placement):
+def analyze(params, ret, body, placement, reservations=None):
     try:
         need(ret == "usize" and all(t == "usize" for t in params.values()))
         need(body and body[-1].op == "return")
@@ -194,6 +196,9 @@ def analyze(params, ret, body, placement):
         values = dict.fromkeys(params, LIMIT)
         proof.block(body[:-1], values, {}, {}, set())
         need(proof.loops and name(body[-1].args[0]) in values)
+        # One allocation per name, each filled by one proved loop.
+        if reservations is not None and len(proof.reservations) == len(placement):
+            reservations.update(proof.reservations)
         return list(dict.fromkeys(proof.guards))
     except (Unknown, KeyError):
         return None

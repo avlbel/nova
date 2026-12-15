@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 from ranges01 import analyze
+from batches01 import batches
 from intervals01 import (Facts, FULL, arithmetic, bounds, check_write, intersect,
                          ranged, scalar, stable, storage)
 from compact01 import payload_order, plan_store, birth_plan
@@ -215,7 +216,14 @@ class Compiler:
             + "\n".join(f.lines)
             + "\n}\n"
         )
-        guards = analyze(params, ret, body, f.placement) if self.opt_ranges else None
+        reservations = {}
+        guards = analyze(params, ret, body, f.placement, reservations) if self.opt_ranges else None
+        batch = None
+        if self.opt_ranges and not guards:
+            batch = batches(params, ret, body, f.placement, f.local_types)
+            if batch:
+                guards = batch.guards
+                reservations = batch.reserve
         plan = plan_store(params, ret, body, self.records) if self.compact else None
         if self.birth:
             plan = birth_plan(plan, params, body, self.records)
@@ -229,8 +237,19 @@ class Compiler:
         else:
             local = f
         if plan or checks:
-            lines = [local.fast.get(i, line) if guards else line
-                     for i, line in enumerate(local.lines)]
+            if batch:
+                lines = local.batch_lines(batch)
+            else:
+                lines = [local.fast.get(i, line) if guards else line
+                         for i, line in enumerate(local.lines)]
+                # The original counted-loop proof already guards capacity
+                # and excludes shared lanes. Publish the exact upper bound once.
+                for array, count in reservations.items():
+                    index = local.array_sites[array]
+                    lines[index] += f"\nv_{array}.frame.stack->top = v_{array}.frame.mark + {count};"
+                if reservations:
+                    for index in local.push_sites:
+                        lines[index] = ""
             prefix = ""
             if checks:
                 slow = self.done[k].replace(" fn_" + k + "(", " slow_" + k + "(", 1)
@@ -265,6 +284,11 @@ class Compiler:
             )
         if self.opt_ranges:
             self.info[k]["range_guards"] = guards or []
+            if reservations:
+                self.info[k]["reservations"] = reservations
+            if batch:
+                self.info[k]["proved_arithmetic"] = sum(
+                    key in batch.safe for key in f.arithmetic_sites.values())
 
     def build(self, library=False):
         if not library and (
@@ -293,6 +317,11 @@ class Function:
             for x, t in params.items()
         }
         self.lines = []
+        self.local_types = []
+        self.array_sites = {}
+        self.clear_sites = {}
+        self.push_sites = set()
+        self.arithmetic_sites = {}
         self.fast = {}  # Alternative lines used only after whole-function proof.
         self.reads = set()
         self.writes = set()
@@ -309,6 +338,22 @@ class Function:
         for name, t in params.items():
             if ranged(t):
                 check_write(t, FULL, "v_" + name, comp.fns[k][0], self.guard)
+
+    def batch_lines(self, batch):
+        # Keep all index checks and any arithmetic sites without a proof.
+        lines = list(self.lines)
+        for k, size in batch.reserve.items():
+            if k in batch.reset:
+                index = self.clear_sites[k]
+            else:
+                index = self.array_sites[k]
+            lines[index] += f'\nresize_frame(v_{k}.frame,{size},"batch");'
+        for i in self.push_sites:
+            lines[i] = ""
+        for i, expr in self.arithmetic_sites.items():
+            if expr in batch.safe:
+                lines[i] = ""
+        return lines
 
     def ct(self, t):
         if self.local:
@@ -632,6 +677,7 @@ class Function:
                 "overflow",
                 p,
             )
+            self.arithmetic_sites[len(self.lines) - 1] = id(x)
             self.fast[len(self.lines) - 1] = ""
         return self.temp(t, f"{a} {op} {b}")
 
@@ -700,6 +746,7 @@ class Function:
             if m == "push":
                 self.traps = True
                 self.emit(f'resize_frame({b}.frame,{n}+1,"{p}");')
+                self.push_sites.add(len(self.lines) - 1)
                 self.fast[len(self.lines) - 1] = f"{b}.frame.stack->top = {n}+1;"
                 self.emit(f"{b}.data[{n}++]={a};")
             elif m == "truncate":
@@ -712,6 +759,8 @@ class Function:
                 )
             if m != "push":
                 self.emit(f'resize_frame({b}.frame,{n},"{p}");')
+                if m == "truncate":
+                    self.clear_sites[v.via] = len(self.lines) - 1
             return Value("void", "")
         if m == "insert":
             self.traps = True
@@ -851,7 +900,9 @@ class Function:
                     self.facts.known[(k,)] = self.intervals[id(r)]
                 c = "v_" + k
                 self.emit(f"{self.ct(t)} {c}={v.c};")
+                self.local_types.append(t)
                 if owner(t):
+                    self.array_sites[k] = len(self.lines) - 1
                     owned.append(k)
                 self.env[k] = Value(
                     t,
