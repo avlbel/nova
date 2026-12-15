@@ -143,6 +143,34 @@ int main(void){
 """,
         )
 
+    def test_guard_does_not_authorize_later_invalid_access(self):
+        for body in [
+            """if jobs.has(h) {
+    jobs.delete(h)
+    jobs.create(Job { key: 0, cost: 0, parent: none })
+    jobs.set_cost(h, 55)
+}""",
+            """var selected = h
+if let job = jobs[selected] {
+    selected = none
+    jobs.read(selected)
+}""",
+            """var other = Store<Job>(2)
+other.create(jobs.read(h))
+if jobs.has(h) { other.set_cost(h, 55) }""",
+            """if let job = jobs[h] {
+    remove(&mut jobs, h)
+    jobs.read(h)
+}""",
+        ]:
+            with self.subTest(body=body):
+                self.execute(
+                    main(SETUP + body) + """
+fn remove(s: &mut Store<Job>, x: Job?) { s.delete(x) }
+""",
+                    trap="invalid entity handle",
+                )
+
     def test_traps(self):
         for line, reason in [
             ("jobs.read(h)\njobs.delete(h)\njobs.read(h)", "invalid entity handle"),
