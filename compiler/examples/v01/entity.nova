@@ -1,0 +1,27 @@
+entity Job {
+    key: usize
+    cost: usize
+    parent: Job?
+}
+
+fn main() -> i32 {
+    var jobs = Store<Job>(2)
+    let first = jobs.create(Job { key: 0, cost: 10, parent: none })
+    let child = jobs.create(Job { key: 1, cost: 20, parent: first })
+    jobs.delete(first)
+    let fresh = jobs.create(Job { key: 0, cost: 30, parent: none })
+
+    // A snapshot survives updates. The old parent never resolves to fresh.
+    if let job = jobs[child] {
+        if jobs.has(job.parent) {
+            return 1
+        }
+        jobs.set_parent(child, fresh)
+        if let parent = jobs[jobs.read(child).parent] {
+            if parent.cost == 30 && !jobs.has(job.parent) {
+                return 0
+            }
+        }
+    }
+    return 2
+}

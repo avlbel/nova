@@ -36,10 +36,10 @@ prec = {
     for op in group.split()
 }
 simple = {"i32", "bool", "usize"}
-generic = {"Array", "Link", "Pool"}
+generic = {"Array", "Link", "Pool", "Store"}
 reserved = (
     set(
-        "struct fn let var return if else while loop break continue true false mut void".split()
+        "struct entity none fn let var return if else while loop break continue true false mut void".split()
     )
     | simple
     | generic
@@ -67,6 +67,7 @@ class Parser:
                 self.items.append(("\n", f"{line}:{len(row)+1}"))
         self.items.append(("", "EOF"))
         self.i = 0
+        self.entities = set()
         self.records = {}
         self.functions = {}
 
@@ -124,7 +125,8 @@ class Parser:
             else:
                 self.need(">")
             return name + "<" + arg + ">"
-        return self.take() if self.tok in simple else self.name()
+        t = self.take() if self.tok in simple else self.name()
+        return t + "?" if self.eat("?") else t
 
     def fields(self, stop, record=False):
         result = {}
@@ -153,7 +155,9 @@ class Parser:
             name = self.name()
             if name in self.records or name in self.functions:
                 self.fail("duplicate " + name)
-            if kind == "struct":
+            if kind in ("struct", "entity"):
+                if kind == "entity":
+                    self.entities.add(name)
                 self.need("{")
                 self.records[name] = self.fields("}", True)
             elif kind == "fn":
@@ -162,7 +166,7 @@ class Parser:
                 result = self.typ() if self.eat("->") else "void"
                 self.functions[name] = (p, params, result, self.block())
             else:
-                self.fail("expected fn or struct")
+                self.fail("expected fn, struct or entity")
             self.end()
         return self
 
@@ -210,7 +214,13 @@ class Parser:
         def node(op, *args):
             return Node(p, op, args)
 
-        if self.eat("("):
+        if condition and self.eat("let"):
+            binding = self.name()
+            self.need("=")
+            x = node("bind", binding, self.expr(7, True))
+        elif self.eat("none"):
+            x = node("none")
+        elif self.eat("("):
             x = self.expr()
             self.need(")")
         elif t in ("-", "!", "&"):
@@ -221,8 +231,8 @@ class Parser:
         elif t in generic:
             typ = self.typ()
             self.need("(")
+            x = node("init", typ, self.expr()) if t == "Store" else node("init", typ)
             self.need(")")
-            x = node("init", typ)
         elif t.isdecimal() or t in ("true", "false"):
             x = node("literal", self.take())
         else:
