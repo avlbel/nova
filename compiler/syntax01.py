@@ -1,5 +1,6 @@
 """Nova 0.1 lexer and expression parser. Preserve source positions for diagnostics."""
 
+import json
 import re
 from dataclasses import dataclass
 
@@ -41,11 +42,13 @@ reserved = (
     set(
         "struct entity none fn let var return if else while loop break continue true false mut void".split()
     )
+    | {"String"}
     | simple
     | generic
 )
 ident = r"[a-zA-Z_][a-zA-Z_0-9]*"
 tokens = re.compile(
+    r'"(?:[^"\\]|\\.)*"|'
     r"//.*|[ \t]+|"
     + ident
     + r"|[0-9]+|->|==|!=|<=|>=|&&|\|\||[(){}\[\]<>:,.=+*/%!&-]|."
@@ -56,7 +59,7 @@ class Parser:
     def __init__(self, text):
         self.items = []
         depth = 0
-        for line, row in enumerate(text.splitlines(), 1):
+        for line, row in enumerate(text.replace("\r\n", "\n").replace("\r", "\n").split("\n"), 1):
             for m in tokens.finditer(row):
                 t = m[0]
                 if t.startswith("//") or t[0] in " \t":
@@ -144,7 +147,7 @@ class Parser:
             else:
                 self.need(">")
             return name + "<" + arg + ">"
-        t = self.take() if self.tok in simple else self.name()
+        t = self.take() if self.tok in simple or self.tok == "String" else self.name()
         return t + "?" if self.eat("?") else t
 
     def fields(self, stop, record=False):
@@ -252,6 +255,13 @@ class Parser:
             self.need("(")
             x = node("init", typ, self.expr()) if t == "Store" else node("init", typ)
             self.need(")")
+        elif t.startswith('"'):
+            try:
+                raw = json.loads(t).encode("utf-8")
+            except (ValueError, UnicodeError):
+                self.fail("invalid UTF-8 string literal")
+            self.take()
+            x = node("string", raw)
         elif t.isdecimal() or t in ("true", "false"):
             x = node("literal", self.take())
         else:

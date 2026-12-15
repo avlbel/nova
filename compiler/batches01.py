@@ -1,4 +1,4 @@
-"""Checked loop specialization for private, append-only Array<usize> buffers.
+"""Checked loop specialization for private buffers and immutable UTF-8 reads.
 
 Bounds refer only to immutable function arguments. A successful entry guard
 makes the reservation and each marked arithmetic operation safe. Subscripts
@@ -35,7 +35,10 @@ def constant(n):
 class Batch:
     def __init__(self, params):
         self.params = params
-        self.guards = ["SIZE_MAX == UINT64_MAX"] + [f"v_{k} <= {LIMIT}" for k in params]
+        self.strings = {k for k, t in params.items() if t == "String"}
+        self.guards = ["SIZE_MAX == UINT64_MAX"] + [
+            f"{self.input_size(k)} <= {LIMIT}" for k in params
+        ]
         self.init = {}
         self.scope = {}
         self.arrays = set()
@@ -49,6 +52,16 @@ class Batch:
         self.visiting = set()
         self.safe = set()
         self.reserve = {}
+
+    def input_size(self, k):
+        return f"v_{k}.len" if k in self.strings else f"v_{k}"
+
+    def byte_read(self, x):
+        head, args = x.args
+        need(head.op == "field" and head.args[1] == "byte" and len(args) == 1)
+        need(name(head.args[0]) in self.strings)
+        # A successful checked read is an unsigned byte, regardless of index.
+        return constant(255)
 
     def scan(self, rows, path=()):
         for row in rows:
@@ -167,6 +180,8 @@ class Batch:
         if x.op == "field":
             need(a[1] == "len")
             return self.bound(name(a[0]))
+        if x.op == "call":
+            return self.byte_read(x)
         if x.op == "index":
             return self.upper(self.push[name(a[0])][0])
         need(x.op == "binary")
@@ -180,7 +195,7 @@ class Batch:
 
     def prove(self, body):
         self.scan(body)
-        need(self.push.keys() == self.arrays and self.arrays)
+        need(self.push.keys() == self.arrays and (self.arrays or self.strings))
         need(self.loops)
         # Keep the existing single-loop indexing proof responsible for scans.
         if any(s.op == "index" for s in nodes(body)):
@@ -188,8 +203,8 @@ class Batch:
         # No aliases, user calls, other methods, escaped owners or i32 inputs.
         allowed = {id(s.args[0]) for s in nodes(body) if s.op == "do"}
         for x in nodes(body):
-            if x.op == "call":
-                need(id(x) in allowed)
+            if x.op == "call" and id(x) not in allowed:
+                self.byte_read(x)
             if x.op == "unary":
                 raise Unknown
             if x.op in ("var", "let") and x.args[2].op == "id":
@@ -218,8 +233,13 @@ class Batch:
 
 def batches(params, ret, body, placement, types):
     try:
-        need(ret == "usize" and all(t == "usize" for t in params.values()))
-        need(placement and all(p["above"] is None for p in placement))
+        need(ret == "usize" and all(t in ("usize", "String") for t in params.values()))
+        if "String" in params.values():
+            # Only scalar locals and immutable text inputs. Keep the two
+            # specialization domains separate until mixed loops are proved.
+            need(not placement)
+        else:
+            need(placement and all(p["above"] is None for p in placement))
         need(all(t in ("Array<usize>", "usize") for t in types))
         return Batch(params).prove(body)
     except (Unknown, KeyError, RecursionError):
