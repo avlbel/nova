@@ -1,0 +1,43 @@
+entity Actor {
+    key: usize
+    id: usize
+    leader: Actor?
+    x: usize
+    energy: usize
+}
+
+fn run(n: usize, seed: usize, width: usize) -> usize {
+    var world = Store<Actor>(width)
+    var i: usize = 0
+    var r = seed
+    var hash: usize = 0
+    while i < n {
+        r = (r * 48271 + 1) % 2147483647
+        let a = r % width
+        let b = r / 32768 % width
+        let h = world.find(a)
+        var score: usize = 0
+        if let actor = world[h] {
+            var step: usize = 1
+            if let guide = world[actor.leader] {
+                step = guide.energy % 5 + 2
+            } else {
+                world.set_leader(h, world.find(b))
+            }
+            let pos = (actor.x + step) % 4096
+            score = actor.id + pos + actor.energy * 4096
+            if actor.energy == 1 {
+                world.delete(h)
+            } else {
+                world.set_x(h, pos)
+                world.set_energy(h, actor.energy - 1)
+            }
+        } else {
+            let guide = world.find(b)
+            world.create(Actor { key: a, id: i + 1, leader: guide, x: b % 4096, energy: 7 })
+        }
+        hash = (hash * 65537 + score) % 1000000007
+        i = i + 1
+    }
+    return hash
+}
