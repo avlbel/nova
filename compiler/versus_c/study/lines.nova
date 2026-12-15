@@ -1,0 +1,33 @@
+fn run(n: usize, seed: usize, w: usize) -> usize {
+    var hash: usize = 0
+    var i: usize = 0
+    while i < n {
+        var ends = Array<usize>()
+        var text = Array<usize>()
+        var j: usize = 0
+        while j < 8 {
+            let count = w + (seed + i + j) % 4
+            var k: usize = 0
+            while k < count {
+                text.push(65 + (seed + i + j + k) % 26)
+                k = k + 1
+            }
+            ends.push(text.len)
+            j = j + 1
+        }
+        var score: usize = 0
+        while j > 0 {
+            j = j - 1
+            var pos = ends[j]
+            var start: usize = 0
+            if j > 0 { start = ends[j - 1] }
+            while pos > start {
+                pos = pos - 1
+                score = score + text[pos] * (j + 1)
+            }
+        }
+        hash = (hash * 65537 + score) % 1000000007
+        i = i + 1
+    }
+    return hash
+}
