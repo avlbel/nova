@@ -24,6 +24,14 @@ class Plan:
     bounds: tuple
 
 
+def payload_order(fields):
+    """Stable groups for the C11 backend. Keep the two u32 header words adjacent."""
+    # size_t first, then 4-byte aligned local links and i32, then byte flags.
+    rank = {"usize": 0, "i32": 1, "bool": 2}
+    payload = (k for k in fields if k not in ("key", "id"))
+    return sorted(payload, key=lambda k: rank.get(fields[k], 1))
+
+
 def plan_store(params, ret, body, records):
     """Run after type checking. No calls, aliases or external handle sources."""
     if ret not in simple | {"void"} or not set(params.values()) <= simple:
@@ -36,7 +44,7 @@ def plan_store(params, ret, body, records):
     entity = store.args[0][6:-1]
     fields = records[entity]
     if fields.get("id") != "usize" or any(
-        t != entity + "?" for k, t in fields.items() if k not in ("key", "id")
+        t not in simple and t != entity + "?" for t in fields.values()
     ):
         return None
     creates = {}
