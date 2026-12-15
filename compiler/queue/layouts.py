@@ -80,21 +80,27 @@ def run(d, modes=MODES, transform=layout):
     apps = {}
     for i in (1, 2):
         name = f"bind{i}"
-        build(HERE / f"entity/access/{name}.nova", d)
-        original = (d / "q.c").read_text()
+        source = HERE / f"entity/access/{name}.nova"
+        if transform is not None:
+            build(source, d, compact=False)
+            original = (d / "q.c").read_text()
         for m in modes:
             path = d / f"{name}-{m}"
             path.mkdir()
             src = HERE / f"solutions/nova{i}/queue.nova"
-            if m != "array":
+            if transform is None and m != "array":
+                src = source
+            elif m != "array":
                 src = path / "variant.c"
                 src.write_text(transform(name, original, m) +
                                "\nsize_t run(size_t a,size_t b,size_t c){return fn_run(a,b,c);}\n")
-            f = build(src, path)
+            f = build(src, path, compact=m != "base")
             for args, expected in cases:
                 if f(*args) != expected:
                     raise ValueError((name, m, args))
-            code = (path / "q.c").read_text() if m == "array" else src.read_text()
+            code = (path / "q.c").read_text() if src.suffix == ".nova" else src.read_text()
+            if m == "auto" and "NLocalLink" not in code:
+                raise ValueError(f"{name} unexpectedly used the ordinary layout")
             exe = path / "app"
             sp.run(CC + ["-x", "c", "-", "-o", exe], input=code + DRIVER, text=True, check=True)
             apps[i,m] = exe
@@ -120,4 +126,7 @@ def run(d, modes=MODES, transform=layout):
 
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as tmp:
-        run(Path(tmp))
+        if sys.argv[1:] == ["--compiler"]:
+            run(Path(tmp), ("base", "auto", "array"), transform=None)
+        else:
+            run(Path(tmp))

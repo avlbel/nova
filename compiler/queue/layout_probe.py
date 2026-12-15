@@ -54,7 +54,7 @@ def run(d):
     out = csv.writer(sys.stdout, lineterminator="\n")
     out.writerow("kernel mode width link_bytes cell_bytes store_resident bookmark_resident".split())
     for name in ("bind1", "bind2"):
-        build(HERE / f"entity/access/{name}.nova", d)
+        build(HERE / f"entity/access/{name}.nova", d, compact=False)
         original = (d / "q.c").read_text()
         for m in MODES[:-1]:
             code = layout(name, original, m)
