@@ -1,0 +1,34 @@
+fn scan(rows: Array<String>, queries: Array<usize>) -> usize {
+    var hash: usize = 0
+    var i: usize = 0
+    while i < rows.len {
+        hash = digest(rows[i], hash)
+        i = i + 1
+    }
+    return hash
+}
+
+fn one(rows: Array<String>, queries: Array<usize>) -> usize {
+    var hash: usize = 0
+    var i: usize = 0
+    while i < rows.len {
+        hash = digest(rows[i], hash)
+        i = i + 1
+    }
+    var j: usize = 0
+    while j < queries.len {
+        hash = digest(rows[queries[j]], hash)
+        j = j + 1
+    }
+    return hash
+}
+
+fn lookup(rows: Array<String>, queries: Array<usize>) -> usize {
+    var hash: usize = 0
+    var j: usize = 0
+    while j < queries.len {
+        hash = digest(rows[queries[j]], hash)
+        j = j + 1
+    }
+    return hash
+}
