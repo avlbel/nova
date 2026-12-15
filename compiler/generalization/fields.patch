@@ -1,0 +1,25 @@
+--- compact01.py
++++ compact01.py
+@@ -36,7 +36,7 @@
+     entity = store.args[0][6:-1]
+     fields = records[entity]
+     if fields.get("id") != "usize" or any(
+-        t != entity + "?" for k, t in fields.items() if k not in ("key", "id")
++        t not in (entity + "?", "usize") for k, t in fields.items() if k not in ("key", "id")
+     ):
+         return None
+     creates = {}
+--- nova01.py
++++ nova01.py
+@@ -142,7 +142,10 @@
+             entity = inner(t)
+             elem = "Local_" + ctype(entity)
+             links = [k for k in self.records[entity] if k not in ("key", "id")]
+-            members = "".join(f"NLocalLink f_{k};" for k in links)
++            members = "".join(
++                ("size_t" if self.records[entity][k] == "usize" else "NLocalLink")
++                + f" f_{k};" for k in links
++            )
+             code += f"typedef struct {{ size_t f_key, f_id; {members} }} {elem};\n"
+             code += container_code(name, elem, False, lanes, True,
+                                    compact_fields=members, limit_type="Slot_" + ctype(t))

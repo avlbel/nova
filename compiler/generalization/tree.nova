@@ -1,0 +1,36 @@
+entity Branch {
+    key: usize
+    id: usize
+    parent: Branch?
+}
+
+fn run(n: usize, seed: usize, width: usize) -> usize {
+    var tree = Store<Branch>(width)
+    var k: usize = 0
+    while k < width {
+        var up: Branch? = none
+        if k != 0 { up = tree.find((k - 1) / 2) }
+        tree.create(Branch { key: k, id: k + 1, parent: up })
+        k = k + 1
+    }
+    var r = seed
+    var hash: usize = 0
+    var i: usize = 0
+    while i < n {
+        r = (r * 48271 + 1) % 2147483647
+        let a = r % width
+        let start = tree.find(a)
+        // Moving under a smaller key cannot introduce a cycle.
+        if a != 0 && r / 65536 % 4 == 0 {
+            let parent = tree.find(r / width % a)
+            tree.set_parent(start, parent)
+        }
+        var cursor = start
+        while let node = tree[cursor] {
+            hash = (hash * 65537 + node.id) % 1000000007
+            cursor = node.parent
+        }
+        i = i + 1
+    }
+    return hash
+}

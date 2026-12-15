@@ -1,0 +1,62 @@
+entity Entry {
+    key: usize
+    id: usize
+    value: usize
+    prev: Entry?
+    next: Entry?
+}
+
+fn run(n: usize, seed: usize, width: usize) -> usize {
+    var cache = Store<Entry>(width * 2)
+    var head: Entry? = none
+    var tail: Entry? = none
+    var size: usize = 0
+    var i: usize = 0
+    var r = seed
+    var hash: usize = 0
+    while i < n {
+        r = (r * 48271 + 1) % 2147483647
+        let a = r % (width * 2)
+        var h = cache.find(a)
+        var score: usize = 0
+        if let hit = cache[h] {
+            score = hit.value + hit.id
+            if cache.has(hit.prev) {
+                cache.set_next(hit.prev, hit.next)
+            } else {
+                head = hit.next
+            }
+            if cache.has(hit.next) {
+                cache.set_prev(hit.next, hit.prev)
+            } else {
+                tail = hit.prev
+            }
+        } else {
+            if size == width {
+                let old = cache.read(tail)
+                score = old.key
+                cache.delete(tail)
+                tail = old.prev
+                if cache.has(tail) {
+                    cache.set_next(tail, none)
+                } else {
+                    head = none
+                }
+            } else {
+                size = size + 1
+            }
+            h = cache.create(Entry { key: a, id: i + 1, value: (a * 97 + 11) % 65521, prev: none, next: none })
+        }
+        cache.set_prev(h, none)
+        cache.set_next(h, head)
+        if cache.has(head) {
+            cache.set_prev(head, h)
+        } else {
+            tail = h
+        }
+        head = h
+        hash = (hash * 65537 + score) % 1000000007
+        i = i + 1
+    }
+    return hash
+}
