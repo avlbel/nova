@@ -182,12 +182,12 @@ _Static_assert(sizeof(Slot_Local_Store_0_Sample)==32, "mixed layout");
 
     def test_generalization_programs(self):
         for kind, entity, size in [
-            ("tree", "Branch", 4), ("world", "Actor", 32), ("cache", "Entry", 32)
+            ("tree", "Branch", 4), ("world", "Actor", 32), ("cache", "Entry", 24)
         ]:
             with self.subTest(kind=kind):
                 src = (HERE / f"generalization/{kind}.nova").read_text()
                 code = Compiler(src, opt_ranges=True).build(True)
-                layout = "Dense" if kind == "tree" else "Local"
+                layout = {"tree":"Dense", "world":"Birth", "cache":"Birth48"}[kind]
                 self.execute(code, f"""
 _Static_assert(sizeof(Slot_{layout}_Store_0_{entity})=={size}, "layout");
 int main(void){{
@@ -196,6 +196,78 @@ int main(void){{
     return 0;
 }}
 """, ["-DNOVA_CAP=32"])
+
+    def test_birth_requires_unique_monotone_ids(self):
+        src = (HERE / "generalization/world.nova").read_text()
+        birth = next(row for row in src.splitlines() if "world.create" in row)
+        for old, new in [
+            ("id: i + 1", "id: 1"),
+            ("i = i + 1", "i = 0"),
+            ("let a = r", "i = 0\n        let a = r"),
+            ("let a = r", "if r == 1 { continue }\n        let a = r"),
+            ("world.set_x(h, pos)", "world.set_id(h, pos)"),
+            (birth, birth + "\n" + birth),
+            (birth, "            loop {\n" + birth + "\n                break\n            }"),
+        ]:
+            with self.subTest(new=new):
+                c = Compiler(src.replace(old,new))
+                c.build(True)
+                self.assertNotIn("Birth", c.info["run"].get("compact_store", {}).get("layout",""))
+
+    def test_birth48_dispatch_and_identity(self):
+        src = (HERE / "generalization/cache.nova").read_text().replace(
+            "value: usize", "value: int[0..65520]")
+        comp = Compiler(src)
+        code = comp.build(True)
+        plan = comp.info["run"]["compact_store"]
+        self.assertEqual(plan["generation"], "id")
+        self.assertIn("v_width <= 32768", plan["guards"])
+        self.execute(code, """
+_Static_assert(sizeof(Slot_Birth48_Store_0_Entry)==20,"packed");
+int main(void) {
+    if(fn_run(100000,7,32768)==0 || lanes_Store_0_Entry[0].data) return 1;
+    if(fn_run(100000,7,32769)!=slow_run(100000,7,32769)) return 2;
+    Birth48_Store_0_Entry s=open_Birth48_Store_0_Entry(NULL,65536,"test");
+    Birth48_S_Entry e={.f_id=UINT32_MAX-2,.f_key=65535};
+    NLocalLink old=create_Birth48_Store_0_Entry(&s,e,"test");
+    e.f_prev=old; e.f_key=0; e.f_id++;
+    NLocalLink keep=create_Birth48_Store_0_Entry(&s,e,"test");
+    NLocalLink saved=snapshot_Birth48_Store_0_Entry(&s,keep).f_prev;
+    if(saved.slot!=65535 || saved.generation!=UINT32_MAX-2) return 3;
+    if(!delete_Birth48_Store_0_Entry(&s,saved)) return 4;
+    e.f_id++; e.f_key=65535;
+    NLocalLink newer=create_Birth48_Store_0_Entry(&s,e,"test");
+    if(delete_Birth48_Store_0_Entry(&s,saved)) return 5;
+    if(!has_Birth48_Store_0_Entry(&s,newer)) return 6;
+    leave_frame(&s.frame);
+    return 0;
+}
+""")
+
+    def test_birth_capacity_variants(self):
+        src = (HERE / "generalization/cache.nova").read_text()
+        for capacity, layout in [("65536","Birth48"), ("65537","Birth"),
+                                 ("width + 1","Birth"), ("width","Birth48"),
+                                 ("2 * width","Birth48")]:
+            comp = Compiler(src.replace("Store<Entry>(width * 2)", "Store<Entry>(" + capacity + ")"))
+            comp.build(True)
+            self.assertEqual(comp.info["run"]["compact_store"]["layout"],layout)
+
+    def test_birth_and_local_coexist(self):
+        src = (HERE / "generalization/cache.nova").read_text()
+        plain = src[src.index("fn run"):].replace("fn run","fn plain").replace("id: i + 1","id: 1")
+        wide = src[src.index("fn run"):].replace("fn run","fn wide").replace(
+            "Store<Entry>(width * 2)", "Store<Entry>(width + width)")
+        comp = Compiler(src + "\n" + plain + "\n" + wide)
+        code = comp.build(True)
+        self.assertEqual([comp.info[x]["compact_store"]["layout"] for x in ("run","plain","wide")],
+                         ["Birth48","Local","Birth"])
+        self.execute(code, """
+int main(void){
+    return fn_run(3000,7,32)!=fn_wide(3000,7,32) ||
+           fn_plain(3000,7,32)==0;
+}
+""")
 
     def test_sparse_index_and_absent_keys(self):
         src = TYPE + """fn sparse() -> usize {

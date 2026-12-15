@@ -5,8 +5,8 @@ from collections import Counter
 from ranges01 import analyze
 from intervals01 import (Facts, FULL, arithmetic, bounds, check_write, intersect,
                          ranged, scalar, stable, storage)
-from compact01 import payload_order, plan_store
-from memory01 import container_code, pool_methods, store_methods
+from compact01 import payload_order, plan_store, birth_plan
+from memory01 import container_code, pool_methods, store_methods, write_link
 import json
 import subprocess
 import sys
@@ -68,7 +68,8 @@ class Value:
 
 
 class Compiler:
-    def __init__(self, text, opt_ranges=False, *, compact=True):
+    def __init__(self, text, opt_ranges=False, *, compact=True, birth=True):
+        self.birth = birth
         self.compact = compact
         self.local_lanes = Counter()
         self.opt_ranges = opt_ranges
@@ -142,13 +143,13 @@ class Compiler:
             if pool:
                 code += pool_methods(name, elem)
         layouts = {layout for layout, _ in self.local_lanes}
-        if "Local" in layouts:
+        if layouts & {"Local", "Birth", "Birth48"}:
             code += "typedef struct { uint32_t slot, generation; } NLocalLink;\n"
-        if layouts - {"Local"}:
+        if layouts & {"Index", "Dense"}:
             code += "typedef struct { uint32_t slot; } NIndex;\n"
         for (layout, t), lanes in self.local_lanes.items():
             name = layout + "_" + ctype(t)
-            link = "NLocalLink" if layout == "Local" else "NIndex"
+            link = "NLocalLink" if layout in ("Local", "Birth", "Birth48") else "NIndex"
             if base(t) == "Array":
                 code += container_code(name, link, False, lanes, limit_type="NLink")
                 continue
@@ -163,9 +164,16 @@ class Compiler:
 
             members = "".join(f"{member_type(schema[k])} f_{k};" for k in fields)
             code += f"typedef struct {{ size_t f_key, f_id; {members} }} {elem};\n"
+            packed = []
+            if layout == "Birth48":
+                packed = [k for k in fields if schema[k] == entity + "?"]
+                members = "".join(f"uint32_t tag_{k};" for k in packed)
+                members += "".join(f"uint16_t key_{k};" for k in packed)
+                members += "".join(f"{member_type(schema[k])} f_{k};"
+                                   for k in fields if k not in packed)
             code += container_code(name, elem, False, lanes, True, layout=layout,
                                    compact_fields=members, limit_type="Slot_" + ctype(t))
-            code += store_methods(name, elem, fields, layout)
+            code += store_methods(name, elem, fields, layout, packed)
         if self.max_bound >= 2**32:
             code += f'_Static_assert(SIZE_MAX>=UINT64_C({self.max_bound}),"usize range");\n'
         return code
@@ -209,11 +217,15 @@ class Compiler:
         )
         guards = analyze(params, ret, body, f.placement) if self.opt_ranges else None
         plan = plan_store(params, ret, body, self.records) if self.compact else None
+        if self.birth:
+            plan = birth_plan(plan, params, body, self.records)
         checks = list(guards) if guards and f.fast else []
         if plan:
             local = Function(self, k, params, ret, plan)
             local.block(body, set())
             checks.extend(f"v_{x} <= UINT32_MAX" for x in plan.bounds)
+            if plan.capacity_guard:
+                checks.append(plan.capacity_guard)
         else:
             local = f
         if plan or checks:
@@ -246,7 +258,8 @@ class Compiler:
         if plan:
             self.info[k]["compact_store"] = dict(
                 entity=plan.entity, layout=plan.layout, guards=checks,
-                generation="independent" if plan.layout == "Local" else "omitted",
+                generation=("id" if plan.layout.startswith("Birth") else
+                            "independent" if plan.layout == "Local" else "omitted"),
                 derived_id=plan.layout == "Dense",
                 payload_order=payload_order(self.records[plan.entity]),
             )
@@ -747,7 +760,10 @@ class Function:
         slot = f"{obj}.data[({a}).slot].value"
         if method == "read":
             return self.temp(entity, self.snapshot(v, a))
-        self.emit(f"{slot}.f_{field}={values[1]};")
+        if self.local and self.local.layout == "Birth48" and schema[field] == handle:
+            self.emit(write_link(slot, field, values[1]))
+        else:
+            self.emit(f"{slot}.f_{field}={values[1]};")
         return Value("void", "")
 
     def condition(self, expr):

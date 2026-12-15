@@ -10,7 +10,7 @@ from nova01 import Compiler
 source = compare.source
 
 
-def build(kind, mode):
+def build(kind, mode, *, birth=True):
     if mode != "nova":
         return source(kind, "nova" if mode == "usize" else mode)
     text = (compare.ROOT / "generalization" / (kind + ".nova")).read_text()
@@ -20,7 +20,7 @@ def build(kind, mode):
         old = f"    {field}: usize\n"
         assert text.count(old) == 1
         text = text.replace(old, f"    {field}: int[{interval}]\n")
-    comp = Compiler(text, opt_ranges=True)
+    comp = Compiler(text, opt_ranges=True, birth=birth)
     code = comp.build(library=True)
     assert '"range int[' not in code
     return compare.instrument(code, kind, comp.info["run"]["compact_store"]["layout"])

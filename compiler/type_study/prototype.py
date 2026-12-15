@@ -76,7 +76,7 @@ def compile_study(text, mode):
         return f"    {k}: usize"
 
     text = re.sub(r"^    (\w+): (u(8|16|32)|int\[0\.\.(\d+)\])$", lower, text, flags=re.M)
-    c = nova01.Compiler(text, opt_ranges=True)
+    c = nova01.Compiler(text, opt_ranges=True, birth=False)
     if len(c.entities) != 1 or list(c.fns) != ["run"]:
         raise ValueError("single kernel required")
     entity = next(iter(c.entities))

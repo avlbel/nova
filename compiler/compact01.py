@@ -2,7 +2,7 @@
 
 from dataclasses import dataclass
 from syntax01 import Node, simple
-from intervals01 import ranged
+from intervals01 import ranged, storage
 
 
 def nodes(x):
@@ -24,10 +24,11 @@ class Plan:
     entity: str
     bounds: tuple
     layout: str = "Local"
+    capacity_guard: str = ""
 
     @property
     def link(self):
-        return "NLocalLink" if self.layout == "Local" else "NIndex"
+        return "NLocalLink" if self.layout in ("Local", "Birth", "Birth48") else "NIndex"
 
 
 def dense_keys(body, creates):
@@ -164,3 +165,106 @@ def plan_store(params, ret, body, records):
 
     visit(body)
     return None if creates else Plan(entity, tuple(sorted(bounds)), layout)
+
+
+def birth_bound(params, body):
+    """After plan_store excludes mutation through references and set_id."""
+    ast = list(nodes(body))
+    loops = [x for x in ast if x.op in ("loop", "while")]
+    if len(loops) != 1 or any(x.op == "continue" for x in ast):
+        return None
+    loop = loops[0]
+    if loop.op != "while" or loop not in body:
+        return None
+    cond, rows, _ = loop.args
+    if not rows or cond.op != "binary" or cond.args[0] != "<":
+        return None
+    _, counter, limit = cond.args
+    if counter.op != "id" or limit.op != "id":
+        return None
+    i, n = counter.args[0], limit.args[0]
+    if params.get(n) != "usize" or n in writes(body) or i in writes(rows[:-1]):
+        return None
+    # The counter is usize by comparison with n. Its starting value may be
+    # nonzero. Strict increment, i<n and the entry guard n<=UINT32_MAX suffice.
+    def successor(x):
+        return (x.op == "binary" and x.args[0] == "+" and
+                x.args[1].op == "id" and x.args[1].args == (i,) and
+                x.args[2].op == "literal" and x.args[2].args == ("1",))
+
+    last = rows[-1]
+    if (last.op != "assign" or last.args[0].op != "id" or
+            last.args[0].args != (i,) or not successor(last.args[1])):
+        return None
+    births = [x for x in ast if x.op == "call" and x.args[0].op == "field"
+              and x.args[0].args[1] == "create"]
+    if len(births) != 1 or not any(x is births[0] for x in nodes(rows[:-1])):
+        return None
+    record = births[0].args[1][0]
+    if record.op != "record" or not successor(dict(record.args[1])["id"]):
+        return None
+    return n
+
+
+def capacity_guard(x, params):
+    """Guard the original capacity without multiplying before overflow checks."""
+    factor = 1
+    if x.op == "binary" and x.args[0] == "*":
+        _, x, m = x.args
+        if x.op == "literal":
+            x, m = m, x
+        if m.op != "literal" or not 1 <= int(m.args[0]) <= 65536:
+            return None
+        factor = int(m.args[0])
+    if x.op == "id" and params.get(x.args[0]) == "usize":
+        return f"v_{x.args[0]} <= {65536 // factor}"
+    if x.op == "literal" and int(x.args[0]) * factor <= 65536:
+        return ""
+    return None
+
+
+def packing_saves_space(fields, entity):
+    """Estimate both slot strides under the LP64 backend alignment rules."""
+    payload = payload_order(fields)
+    links = [k for k in payload if fields[k] == entity + "?"]
+    if len(links) < 2:
+        return False
+
+    def stride(packed):
+        offset, alignment = 4, 4  # id
+        if packed:
+            offset += 6 * len(links)  # all u32 versions, then all u16 keys
+        for k in payload:
+            if k in links:
+                if packed:
+                    continue
+                size, align = 8, 4
+            else:
+                t = fields[k]
+                if ranged(t):
+                    t = storage(t)
+                size = align = {"usize": 8, "i32": 4, "bool": 1, "uint8_t": 1,
+                                "uint16_t": 2, "uint32_t": 4, "uint64_t": 8}[t]
+            offset += (-offset) % align + size
+            alignment = max(alignment, align)
+        return offset + (-offset) % alignment
+
+    return stride(True) < stride(False)
+
+
+def birth_plan(plan, params, body, records):
+    if not plan or plan.layout != "Local":
+        return plan
+    bound = birth_bound(params, body)
+    if not bound:
+        return plan
+    entity = plan.entity
+    bounds = tuple(sorted(set(plan.bounds) | {bound}))
+    fields = records[entity]
+    if packing_saves_space(fields, entity):
+        store = next(x for x in nodes(body) if x.op == "init" and
+                     x.args[0] == f"Store<{entity}>")
+        guard = capacity_guard(store.args[1], params)
+        if guard is not None:
+            return Plan(entity, bounds, "Birth48", guard)
+    return Plan(entity, bounds, "Birth")

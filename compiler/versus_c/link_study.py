@@ -27,7 +27,7 @@ def build(kind, mode):
     text = (compare.ROOT / "generalization" / (kind + ".nova")).read_bytes()
     if hashlib.sha256(text).hexdigest() != DIGEST[kind] or mode not in MODES:
         raise ValueError("unverified kernel or mode")
-    code = intervals.build(kind, "nova")
+    code = intervals.build(kind, "nova", birth=False)
     if mode == "nova":
         return code
     if prove(text.decode()) != "n":
