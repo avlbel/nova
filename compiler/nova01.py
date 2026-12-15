@@ -3,7 +3,7 @@
 import argparse
 from collections import Counter
 from ranges01 import analyze
-from compact01 import plan_store
+from compact01 import payload_order, plan_store
 from memory01 import container_code, pool_methods, store_methods
 import json
 import subprocess
@@ -141,12 +141,16 @@ class Compiler:
                 continue
             entity = inner(t)
             elem = "Local_" + ctype(entity)
-            links = [k for k in self.records[entity] if k not in ("key", "id")]
-            members = "".join(f"NLocalLink f_{k};" for k in links)
+            schema = self.records[entity]
+            fields = payload_order(schema)
+            members = "".join(
+                f"{ctype(schema[k]) if schema[k] in simple else 'NLocalLink'} f_{k};"
+                for k in fields
+            )
             code += f"typedef struct {{ size_t f_key, f_id; {members} }} {elem};\n"
             code += container_code(name, elem, False, lanes, True,
                                    compact_fields=members, limit_type="Slot_" + ctype(t))
-            code += store_methods(name, elem, links)
+            code += store_methods(name, elem, fields)
         return code
 
     def visit(self, k, path):
@@ -224,7 +228,9 @@ class Compiler:
 
         if plan:
             self.info[k]["compact_store"] = dict(
-                entity=plan.entity, generation="independent", guards=checks)
+                entity=plan.entity, generation="independent", guards=checks,
+                payload_order=payload_order(self.records[plan.entity]),
+            )
         if self.opt_ranges:
             self.info[k]["range_guards"] = guards or []
 

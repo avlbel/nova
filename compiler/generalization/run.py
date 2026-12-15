@@ -4,7 +4,6 @@ import ctypes
 import json
 from pathlib import Path
 import random
-import shutil
 import statistics
 import subprocess as sp
 import sys
@@ -44,20 +43,10 @@ int main(int argc, char **argv) {
 """
 
 
-def compilers(d):
-    temp = d / "compiler"
-    temp.mkdir()
-    for f in ("nova01.py", "compact01.py", "memory01.py", "syntax01.py",
-              "ranges01.py", "runtime01.h"):
-        shutil.copy(HERE.parent / f, temp)
-    for mode in ("base", "auto", "fields", "adjacent"):
-        if mode in ("fields", "adjacent"):
-            sp.run(["patch", "-s", "-p0", "-i", HERE / (mode + ".patch")],
-                   cwd=temp, check=True)
+def compilers():
+    for mode in ("base", "auto"):
         for kind in TYPES:
-            if kind == "tree" and mode in ("fields", "adjacent"):
-                continue
-            cmd = [sys.executable, temp / "nova01.py", "--library", "--opt-ranges",
+            cmd = [sys.executable, HERE.parent / "nova01.py", "--library", "--opt-ranges",
                    HERE / (kind + ".nova")]
             if mode == "base":
                 cmd.append("--no-compact")
@@ -79,14 +68,9 @@ def cases(kind):
 def prepare(d, long):
     refs = {k: cases(k) for k in TYPES}
     apps = {k: {} for k in TYPES}
-    base = {}
-    for kind, mode, local, code in compilers(d):
-        if mode == "base":
-            base[kind] = code
-        if mode == "auto" and not local and code != base[kind]:
-            raise ValueError("unexpected fallback change")
-        if mode in ("fields", "adjacent") and not local:
-            raise ValueError("prototype failed to specialize")
+    for kind, mode, local, code in compilers():
+        if local != (mode == "auto"):
+            raise ValueError(f"{kind}: unexpected Store layout in {mode}")
         exe = d / (kind + "-" + mode)
         so = exe.with_suffix(".so")
         sp.run(CC + ["-shared", "-fPIC", "-x", "c", "-", "-o", so],

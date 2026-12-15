@@ -89,7 +89,7 @@ int main(void){
         self.execute(code, """
 int main(void){
     Local_Store_0_Task s=open_Local_Store_0_Task(NULL,1,"test");
-    s.data[0].generation=UINT32_MAX;
+    s.data[0].value.generation=UINT32_MAX;
     create_Local_Store_0_Task(&s,(Local_S_Task){.f_id=1},"test");
     return 0;
 }
@@ -124,3 +124,72 @@ int main(void){return fn_first((size_t)UINT32_MAX+1)!=(size_t)UINT32_MAX+1;}
 """)
         self.execute(Compiler(LOOP.replace("id: v", "id: 0")).build(True),
                      "int main(void){return fn_first(2)!=1;}")
+
+    def test_mixed_payload_and_reused_id(self):
+        src = """entity Sample {
+    active: bool
+    key: usize
+    offset: i32
+    parent: Sample?
+    count: usize
+    id: usize
+    generation: bool
+}
+fn probe() -> i32 {
+    var s = Store<Sample>(2)
+    let h = s.create(Sample {
+        key: 1, id: 5, active: true, offset: -2147483648,
+        parent: none, count: 4294967297, generation: false
+    })
+    let before = s.read(h)
+    s.set_count(h, 8589934593)
+    s.set_active(h, false)
+    s.set_generation(h, true)
+    s.set_offset(h, 2147483647)
+    s.set_parent(h, h)
+    if before.offset != -2147483648 || !before.active || before.generation { return 1 }
+    if before.count != 4294967297 || s.has(before.parent) { return 2 }
+    if let after = s[s.find(1)] {
+        if after.active || !after.generation || after.offset != 2147483647 { return 3 }
+        if after.count != 8589934593 || !s.has(after.parent) { return 4 }
+    } else { return 5 }
+    s.delete(h)
+    let next = s.create(Sample { key: 1, id: 5, active: false, offset: 0, parent: h, count: 0, generation: false })
+    if s.has(h) || s.delete(h) || !s.has(next) { return 6 }
+    if s.read(next).count != 0 || s.read(next).generation { return 7 }
+    return 0
+}
+"""
+        c = Compiler(src)
+        code = c.build(True)
+        self.assertEqual(c.info["probe"]["compact_store"]["payload_order"],
+                         ["count", "offset", "parent", "active", "generation"])
+        main = "int main(void){return fn_probe();}"
+        self.execute(code, """
+_Static_assert(sizeof(Slot_Local_Store_0_Sample)==32, "mixed layout");
+""" + main, ["-DNOVA_STATIC_STACKS", "-DNOVA_CAP=2"])
+        self.execute(Compiler(src, compact=False).build(True), main)
+
+    def test_nested_record_falls_back(self):
+        src = "struct Data { value: usize }\n" + LOOP.replace(
+            "parent: Task?", "parent: Task?\n    extra: Data"
+        ).replace("parent: none", "parent: none, extra: Data { value: 7 }")
+        code = Compiler(src).build(True)
+        self.assertNotIn("NLocalLink", code)
+        self.execute(code, "int main(void){return fn_first(1)!=1;}")
+
+    def test_generalization_programs(self):
+        for kind, entity, size in [
+            ("tree", "Branch", 16), ("world", "Actor", 32), ("cache", "Entry", 32)
+        ]:
+            with self.subTest(kind=kind):
+                src = (HERE / f"generalization/{kind}.nova").read_text()
+                code = Compiler(src, opt_ranges=True).build(True)
+                self.execute(code, f"""
+_Static_assert(sizeof(Slot_Local_Store_0_{entity})=={size}, "layout");
+int main(void){{
+    for(size_t w=1;w<=16;w++)
+        if(fn_run(1000,123,w)!=slow_run(1000,123,w)) return 1;
+    return 0;
+}}
+""", ["-DNOVA_CAP=32"])

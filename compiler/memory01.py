@@ -26,8 +26,7 @@ typedef struct {{
         if compact_fields is not None:
             prefix = f"""
 typedef struct {{
-    struct {{ uint32_t f_id; {compact_fields} }} value;
-    uint32_t generation;
+    struct {{ uint32_t f_id, generation; {compact_fields} }} value;
 }} {cell};
 """
         extra = "uint32_t owner;"
@@ -106,7 +105,7 @@ static inline bool remove_{name}({name} *p, NLink h) {{
 """
 
 
-def store_methods(name, element, links=None):
+def store_methods(name, element, fields=None):
     """The key is the slot. Ownership and generations are independent of keys."""
     inline = """
 #ifndef NOVA_STORE_INLINE
@@ -117,8 +116,8 @@ def store_methods(name, element, links=None):
 #endif
 #endif
 """
-    if links is not None:
-        return inline + compact_methods(name, element, links)
+    if fields is not None:
+        return inline + compact_methods(name, element, fields)
     return inline + f"""NOVA_STORE_INLINE bool has_{name}(const {name} *s, NLink h) {{
     return h.owner == s->owner && h.slot < s->len &&
            s->data[h.slot].live && s->data[h.slot].generation == h.generation;
@@ -147,29 +146,29 @@ NOVA_STORE_INLINE bool delete_{name}({name} *s, NLink h) {{
 """
 
 
-def compact_methods(name, element, links):
+def compact_methods(name, element, fields):
     # The full source value is reconstructed only at snapshot boundaries.
-    copy = "".join(f"slot->value.f_{k} = value.f_{k};\n    " for k in links)
-    load = "".join(f", .f_{k}=slot->value.f_{k}" for k in links)
+    copy = "".join(f"slot->value.f_{k} = value.f_{k};\n    " for k in fields)
+    load = "".join(f", .f_{k}=slot->value.f_{k}" for k in fields)
     return f"""
 NOVA_STORE_INLINE bool has_{name}(const {name} *s, NLocalLink h) {{
     return h.slot < s->len && s->data[h.slot].value.f_id != 0 &&
-           s->data[h.slot].generation == h.generation;
+           s->data[h.slot].value.generation == h.generation;
 }}
 NOVA_STORE_INLINE NLocalLink find_{name}(const {name} *s, size_t k, const char *site) {{
     check(k < s->len, "store key out of range", site);
     const Slot_{name} *slot = &s->data[k];
     if (!slot->value.f_id) return (NLocalLink){{0}};
-    return (NLocalLink){{(uint32_t)k, slot->generation}};
+    return (NLocalLink){{(uint32_t)k, slot->value.generation}};
 }}
 NOVA_STORE_INLINE NLocalLink create_{name}({name} *s, {element} value, const char *site) {{
     size_t k = value.f_key;
     check(k < s->len, "store key out of range", site);
     Slot_{name} *slot = &s->data[k];
     check(!slot->value.f_id, "occupied store key", site);
-    check(slot->generation < UINT32_MAX, "store generation exhausted", site);
+    check(slot->value.generation < UINT32_MAX, "store generation exhausted", site);
     slot->value.f_id = (uint32_t)value.f_id;
-    {copy}return (NLocalLink){{(uint32_t)k, ++slot->generation}};
+    {copy}return (NLocalLink){{(uint32_t)k, ++slot->value.generation}};
 }}
 NOVA_STORE_INLINE bool delete_{name}({name} *s, NLocalLink h) {{
     if (!has_{name}(s, h)) return false;
