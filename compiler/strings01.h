@@ -13,10 +13,30 @@ static inline bool text_boundary(NString s, size_t i) {
     return i == s.len || (s.data[i] & 0xc0) != 0x80;
 }
 
-static inline NString text_slice(NString s, size_t lo, size_t hi, const char *site) {
+/* Valid UTF-8 has exactly one non-continuation byte per scalar value. */
+static inline size_t text_len(NString s) {
+    size_t count = 0;
+    for (size_t i = 0; i < s.len; ++i)
+        count += text_boundary(s, i);
+    return count;
+}
+
+static inline NString text_slice_bytes(NString s, size_t lo, size_t hi, const char *site) {
     check(lo <= hi && hi <= s.len, "string slice bounds", site);
     check(text_boundary(s, lo) && text_boundary(s, hi), "UTF-8 boundary", site);
     return (NString){s.data + lo, hi - lo};
+}
+
+/* Walk the prefix only once, remembering the start of the selected range. */
+static inline NString text_slice(NString s, size_t lo, size_t hi, const char *site) {
+    check(lo <= hi && hi <= s.len, "string slice bounds", site);
+    size_t start = 0, pos = 0;
+    for (size_t n = 0; n < hi; ++n) {
+        check(pos < s.len, "string slice bounds", site);
+        do { ++pos; } while (!text_boundary(s, pos));
+        if (n + 1 == lo) start = pos;
+    }
+    return (NString){s.data + start, pos - start};
 }
 
 typedef struct {

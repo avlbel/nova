@@ -14,7 +14,7 @@ ROWS = 'var a = Array<String>()\na.push("abc")\n'
 SUM = """fn sum(s: String, seed: usize) -> usize {
     var i: usize = 0
     var acc = seed
-    while i < s.len {
+    while i < s.byte_len {
         acc = acc + s.byte(i)
         i = i + 1
     }
@@ -41,13 +41,42 @@ fn main() -> i32 {
     let a: String = "\u0000\n\"\\//\t"
     if a.len != 7 || a.byte(0) != 0 || a.byte(1) != 10 { return 1 }
     if a.slice(2, 6) != "\"\\//" { return 2 }
-    if literal() != "\ud83e\ude90" || literal().len != 4 { return 3 }
-    if "e\u0301" == "é" || "中".slice(3,3) != "" { return 4 }
+    if literal() != "\ud83e\ude90" || literal().len != 1 || literal().byte_len != 4 { return 3 }
+    if "e\u0301" == "é" || "中".slice(1,1) != "" { return 4 }
     if "a\u0000b" == "a\u0000c" { return 5 }
     return 0
 }""")
         for bad in [r'"\q"', r'"\ud800"', r'"\u110"', '"missing', '"a\nb"']:
             self.reject("fn bad() -> String { return " + bad + " }", "E_SYNTAX")
+
+    def test_unicode_slices(self):
+        # Include every UTF-8 width, an embedded NUL and a combining mark.
+        lines = []
+        for i, text in enumerate(["", "a\0я中🌿e\u0301", "Москва 🌿"]):
+            s = f"s{i}"
+            lines.append(f"let {s} = {json.dumps(text)}")
+            offsets = [len(text[:j].encode()) for j in range(len(text) + 1)]
+            lines.append(f"if {s}.len != {len(text)} || {s}.byte_len != {offsets[-1]} {{ return 1 }}")
+            for lo, start in enumerate(offsets):
+                for hi in range(lo, len(offsets)):
+                    expected = json.dumps(text[lo:hi])
+                    lines.append(f"if {s}.slice({lo},{hi}) != {expected} {{ return 2 }}")
+                    lines.append(f"if {s}.slice_bytes({start},{offsets[hi]}) != {expected} {{ return 3 }}")
+        lines.append('if s2.slice_bytes(0,12).slice(1,3) != "ос" { return 4 }')
+        lines.append('if s2.slice(7,8).byte_len != 4 { return 5 }')
+        lines.append("return 0")
+        self.execute(test_nova01.wrap("\n".join(lines)))
+
+    def test_optimized_string_lengths(self):
+        import test_ranges01
+
+        # A scalar count is bounded by the byte length, but may be smaller.
+        src = SUM.replace("s.byte_len", "s.len").replace("s.byte(i)", "1")
+        test_ranges01.RangeTests.execute(self, src, """
+            NString s={(const uint8_t*)"Москва 🌿",17};
+            assert(fn_sum(s,0)==8);
+            assert(fn_sum(s,0)==slow_sum(s,0));
+        """)
 
     def test_type_errors(self):
         for body in [
@@ -58,6 +87,8 @@ fn main() -> i32 {
             'let s = a[0] + "a"',
             "let s=a[0].byte(true)",
             "a[0].slice(0)",
+            "let n=a.byte_len",
+            "a[0].slice_bytes(0,true)",
             'let s="a"\nlet t=s[0]',
             "let s=Pool<String>()",
             "let s=Link<String>()",
@@ -71,6 +102,7 @@ fn main() -> i32 {
     def test_escape(self):
         for src in [
             "fn bad(a: Array<String>) -> String { return a[0] }",
+            "fn bad(a: Array<String>) -> String { return a[0].slice_bytes(0,1) }",
             "fn bad() -> String {\n" + ROWS + "return a[0].slice(0,1)\n}",
             """fn relay(s: String) -> String { return s }
 fn choose(a: &Array<String>, b: bool) -> String {
@@ -108,6 +140,8 @@ fn bad(){
             "let res=a[0] == reset(&mut a)",
             "a[0].byte(pop(&mut a))",
             "a[0].slice(0,pop(&mut a))",
+            "a[0].slice_bytes(0,pop(&mut a))",
+            "let s=a[0].slice_bytes(0,1)\na.remove(0)\nlet n=s.byte_len",
             "use(a[0],&mut a)",
             "a[0]=a[0]",
             'let s=a[0]\na[1]="x"\nlet n=s.len',
@@ -140,8 +174,13 @@ fn main() -> i32 {
             ("a[0].byte(3)", "index out of range"),
             ("a[0].slice(2,1)", "slice bounds"),
             ("a[0].slice(0,4)", "slice bounds"),
-            ('"ки".slice(0,1)', "UTF-8 boundary"),
-            ('"ки".slice(1,2)', "UTF-8 boundary"),
+            ('"ки".slice_bytes(0,1)', "UTF-8 boundary"),
+            ('"ки".slice_bytes(1,2)', "UTF-8 boundary"),
+            ('"ки".slice_bytes(1,1)', "UTF-8 boundary"),
+            ('"ки".slice_bytes(2,5)', "slice bounds"),
+            ('"ки".slice(0,3)', "slice bounds"),
+            ('"ки".slice(3,3)', "slice bounds"),
+            ('"".slice(0,1)', "slice bounds"),
             ("a.truncate(2)", "truncate"),
             ('a[0]="12345"', "stack capacity"),
             ('a[1]=""', "index out of range"),
