@@ -3,7 +3,7 @@
 import argparse
 from collections import Counter
 from ranges01 import analyze
-from memory01 import container_code, pool_methods
+from memory01 import container_code, pool_methods, store_methods
 import json
 import subprocess
 import sys
@@ -21,7 +21,7 @@ def inner(t):
 
 
 def owner(t):
-    return base(t) in ("Array", "Pool")
+    return base(t) in ("Array", "Pool", "Store")
 
 
 def unique(t):
@@ -39,7 +39,7 @@ def ctype(t):
         return {"i32": "int32_t", "bool": "bool", "usize": "size_t"}[t]
     if t == "void":
         return "void"
-    if base(t) == "Link":
+    if base(t) == "Link" or t.endswith("?"):
         return "NLink"
     if owner(t):
         elem = inner(t)
@@ -47,6 +47,8 @@ def ctype(t):
         while base(elem) == "Link":
             depth += 1
             elem = inner(elem)
+        if elem.endswith("?"):
+            return f"{base(t)}_ref_{depth}_{elem[:-1]}"
         return f"{base(t)}_{depth}_{elem}"
     return "S_" + t
 
@@ -66,6 +68,10 @@ class Compiler:
         self.opt_ranges = opt_ranges
         self.program = Parser(text).parse()
         self.records = self.program.records
+        self.entities = self.program.entities
+        for name in self.entities:
+            if self.records[name].get("key") != "usize":
+                raise Error(name, "entity requires key: usize", "E_ENTITY")
         self.fns = self.program.functions
         self.types = {}
         self.lanes = Counter()
@@ -76,9 +82,14 @@ class Compiler:
     def validate(self, t, p, plain=False):
         if t in simple or t in self.records:
             return
+        if t.endswith("?") and t[:-1] in self.entities:
+            return
         if not plain or base(t) == "Link":
             if t.startswith("&") and not deref(t).startswith("&"):
                 self.validate(deref(t), p)
+                return
+            if base(t) == "Store" and inner(t) in self.entities:
+                self.types[t] = None
                 return
             if base(t) in ("Array", "Pool", "Link"):
                 self.validate(inner(t), p, True)
@@ -112,7 +123,10 @@ class Compiler:
             name = ctype(t)
             elem = ctype(inner(t))
             pool = base(t) == "Pool"
-            code += container_code(name, elem, pool, self.lanes[t])
+            store = base(t) == "Store"
+            code += container_code(name, elem, pool, self.lanes[t], store)
+            if store:
+                code += store_methods(name, elem)
             if pool:
                 code += pool_methods(name, elem)
         return code
@@ -160,9 +174,14 @@ class Compiler:
             inputs = ", ".join("v_" + x for x in params)
             lines = [f.fast.get(i, line) for i, line in enumerate(f.lines)]
             self.done[k] = (
-                "static " + slow + f"{ctype(ret)} fn_{k}({args}){{\n"
-                + "if (!(" + " && ".join(guards) + f")) return slow_{k}({inputs});\n"
-                + "\n".join(lines) + "\n}\n"
+                "static "
+                + slow
+                + f"{ctype(ret)} fn_{k}({args}){{\n"
+                + "if (!("
+                + " && ".join(guards)
+                + f")) return slow_{k}({inputs});\n"
+                + "\n".join(lines)
+                + "\n}\n"
             )
         self.info[k] = dict(
             signature=f'({", ".join(params.values())}) -> {ret}',
@@ -222,12 +241,14 @@ class Function:
             for k in reversed(frame):
                 self.emit(f"leave_frame(&v_{k}.frame);")
 
-    def open_owner(self, t, p, parent=None):
+    def open_owner(self, t, p, parent=None, capacity=None):
         self.traps = True
         if not parent:
             self.comp.lanes[t] += 1
         stack = f"v_{parent}.frame.stack" if parent else "NULL"
         self.placement.append(dict(site=p, type=t, above=parent))
+        if capacity is not None:
+            stack += "," + self.value(capacity, "usize").c
         return self.temp(t, f'open_{ctype(t)}({stack},"{p}")')
 
     def frozen_parent(self, t, remaining):
@@ -368,6 +389,20 @@ class Function:
     def eval(self, x, want=None):
         p = x.pos
         a = x.args
+        if x.op == "none":
+            if (
+                not want
+                or not want.endswith("?")
+                or want[:-1] not in self.comp.entities
+            ):
+                raise Error(p, "none needs an entity handle type", "E_ENTITY")
+            return Value(want, "(NLink){0}")
+        if x.op == "field" and a[0].op == "call":
+            obj = self.value(a[0])
+            field = self.comp.records.get(obj.t, {}).get(a[1])
+            if not field:
+                raise Error(p, "unknown field " + a[1])
+            return self.temp(field, f"{obj.c}.f_{a[1]}")
         if x.op == "literal":
             s = a[0]
             if s in ("true", "false"):
@@ -407,7 +442,7 @@ class Function:
             t = a[0]
             self.comp.validate(t, p)
             if owner(t):
-                return self.open_owner(t, p)
+                return self.open_owner(t, p, capacity=a[1] if len(a) > 1 else None)
             return Value(t, "(NLink){0}")
         if x.op == "call":
             return self.call(x)
@@ -516,6 +551,8 @@ class Function:
         return Value("void", "")
 
     def method(self, v, m, args, p):
+        if base(v.t) == "Store":
+            return self.store_method(v, m, args, p)
         if not owner(v.t) or len(args) != 1:
             raise Error(p, "expected container method with one argument")
         t = inner(v.t)
@@ -565,6 +602,88 @@ class Function:
             v.roots,
         )
 
+    def store_method(self, v, method, args, p):
+        entity = inner(v.t)
+        handle = entity + "?"
+        types = {
+            "create": [entity],
+            "find": ["usize"],
+            "has": [handle],
+            "read": [handle],
+            "delete": [handle],
+        }
+        if method.startswith("set_"):
+            field = method[4:]
+            if field == "key":
+                raise Error(p, "cannot change store key", "E_ENTITY")
+            schema = self.comp.records[entity]
+            if field in schema:
+                types[method] = [handle, schema[field]]
+        if method not in types or len(args) != len(types[method]):
+            raise Error(p, "invalid Store operation or arity: " + method)
+        self.pending.append(Value("&" + v.t, "", v.roots))
+        values = [self.value(x, t).c for x, t in zip(args, types[method])]
+        self.pending.pop()
+        self.touch(v, False, p)
+        if method not in ("find", "has", "read"):
+            self.touch(v, True, p)
+        name, obj, a = ctype(v.t), v.c, values[0]
+        if method in ("has", "delete"):
+            return self.temp("bool", f"{method}_{name}(&{obj},{a})")
+        if method in ("create", "find"):
+            self.traps = True
+            return self.temp(handle, f'{method}_{name}(&{obj},{a},"{p}")')
+        self.guard(f"has_{name}(&{obj},{a})", "invalid entity handle", p)
+        slot = f"{obj}.data[({a}).slot].value"
+        if method == "read":
+            return self.temp(entity, slot)
+        self.emit(f"{slot}.f_{field}={values[1]};")
+        return Value("void", "")
+
+    def condition(self, expr):
+        # Bindings are allowed only as terms of a top-level conjunction.
+        # Each successful lookup copies the value before the next term runs.
+        def terms(node):
+            if node.op == "binary" and node.args[0] == "&&":
+                yield from terms(node.args[1])
+                yield from terms(node.args[2])
+            else:
+                yield node
+
+        parts = list(terms(expr))
+        if not any(x.op == "bind" for x in parts):
+            return self.value(expr, "bool"), []
+        names = []
+        ok = self.temp("bool", "true")
+        for term in parts:
+            if term.op != "bind":
+                self.emit(f"if ({ok.c}){{")
+                cond = self.value(term, "bool")
+                self.emit(f"{ok.c}={cond.c};}}")
+                continue
+            k, index = term.args
+            if k in self.env:
+                raise Error(term.pos, "shadowing " + k)
+            if index.op != "index" or index.args[0].op != "id":
+                raise Error(term.pos, "expected store[handle]", "E_ENTITY")
+            store = self.place(index.args[0])
+            if base(store.t) != "Store":
+                raise Error(term.pos, "expected Store", "E_ENTITY")
+            t = inner(store.t)
+            snapshot = self.temp(t, f"({ctype(t)}){{0}}")
+            self.emit(f"if ({ok.c}){{")
+            self.pending.append(Value("&" + store.t, "", store.roots))
+            handle = self.value(index.args[1], t + "?")
+            self.pending.pop()
+            self.touch(store, False, term.pos)
+            self.emit(f"{ok.c}=has_{ctype(store.t)}(&{store.c},{handle.c});")
+            self.emit(
+                f"if ({ok.c}) {snapshot.c}={store.c}.data[({handle.c}).slot].value;}}"
+            )
+            self.env[k] = Value(t, snapshot.c, frozenset([k]), k)
+            names.append(k)
+        return ok, names
+
     def block(self, body, after):
         owned = [] if self.frames else [k for k, t in self.params.items() if owner(t)]
         self.frames.append(owned)
@@ -587,7 +706,7 @@ class Function:
                     raise Error(p, "shadowing " + k)
                 if t:
                     self.comp.validate(t, p)
-                if r.op == "init" and owner(r.args[0]):
+                if r.op == "init" and base(r.args[0]) in ("Array", "Pool"):
                     u = r.args[0]
                     self.comp.validate(u, p)
                     if t:
@@ -658,10 +777,12 @@ class Function:
                 self.emit(s.op + ";")
                 exits = True
             elif s.op == "if":
-                cond = self.value(a[0], "bool")
+                cond, bindings = self.condition(a[0])
                 self.emit("if(" + cond.c + "){")
                 old = self.moved.copy()
                 yes = self.block(a[1], future)
+                for key in bindings:
+                    del self.env[key]
                 moved = self.moved
                 self.moved = old
                 self.emit("}else{")
@@ -673,10 +794,13 @@ class Function:
                 self.loops.append(set(self.env))
                 self.loop_frames.append(len(self.frames))
                 self.emit("for(;;){")
+                bindings = []
                 if a[0]:
-                    cond = self.value(a[0], "bool")
+                    cond, bindings = self.condition(a[0])
                     self.emit("if(!" + cond.c + ")break;")
                 self.block(a[1], self.live)
+                for key in bindings:
+                    del self.env[key]
                 self.emit("}")
                 self.loops.pop()
                 self.loop_frames.pop()
@@ -710,8 +834,11 @@ def main():
         action="store_true",
         help="allow missing main when checking or emitting C",
     )
-    parser.add_argument("--opt-ranges", action="store_true",
-                        help="specialize proved counted loops with a checked fallback")
+    parser.add_argument(
+        "--opt-ranges",
+        action="store_true",
+        help="specialize proved counted loops with a checked fallback",
+    )
     args = parser.parse_args()
     if args.library and not (args.check or args.emit_c or args.inspect):
         parser.error("--library requires --check, --inspect or --emit-c")
