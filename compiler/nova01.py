@@ -3,6 +3,8 @@
 import argparse
 from collections import Counter
 from ranges01 import analyze
+from intervals01 import (Facts, FULL, arithmetic, bounds, check_write, intersect,
+                         ranged, scalar, stable, storage)
 from compact01 import payload_order, plan_store
 from memory01 import container_code, pool_methods, store_methods
 import json
@@ -34,6 +36,7 @@ def deref(t):
 
 
 def ctype(t):
+    t = scalar(t)
     if t.startswith("&"):
         return ctype(deref(t)) + " *"
     if t in simple:
@@ -77,12 +80,16 @@ class Compiler:
                 raise Error(name, "entity requires key: usize", "E_ENTITY")
         self.fns = self.program.functions
         self.types = {}
+        self.max_bound = 0
         self.lanes = Counter()
         self.done = {}
         self.info = {}
         self.serial = 0
 
     def validate(self, t, p, plain=False):
+        if ranged(t):
+            self.max_bound = max(self.max_bound, bounds(t)[1])
+            return
         if t in simple or t in self.records:
             return
         if t.endswith("?") and t[:-1] in self.entities:
@@ -95,6 +102,8 @@ class Compiler:
                 self.types[t] = None
                 return
             if base(t) in ("Array", "Pool", "Link"):
+                if ranged(inner(t)):
+                    raise Error(p, "wrap range elements in a struct", "E_RANGE_TYPE")
                 self.validate(inner(t), p, True)
                 if owner(t):
                     self.types[t] = None
@@ -147,14 +156,18 @@ class Compiler:
             elem = layout + "_" + ctype(entity)
             schema = self.records[entity]
             fields = payload_order(schema)
-            members = "".join(
-                f"{ctype(schema[k]) if schema[k] in simple else link} f_{k};"
-                for k in fields
-            )
+            def member_type(t):
+                if ranged(t):
+                    return storage(t)
+                return ctype(t) if t in simple else link
+
+            members = "".join(f"{member_type(schema[k])} f_{k};" for k in fields)
             code += f"typedef struct {{ size_t f_key, f_id; {members} }} {elem};\n"
             code += container_code(name, elem, False, lanes, True, layout=layout,
                                    compact_fields=members, limit_type="Slot_" + ctype(t))
             code += store_methods(name, elem, fields, layout)
+        if self.max_bound >= 2**32:
+            code += f'_Static_assert(SIZE_MAX>=UINT64_C({self.max_bound}),"usize range");\n'
         return code
 
     def visit(self, k, path):
@@ -278,6 +291,11 @@ class Function:
         self.frames = []
         self.placement = []
         self.loop_frames = []
+        self.facts = Facts()
+        self.intervals = {}
+        for name, t in params.items():
+            if ranged(t):
+                check_write(t, FULL, "v_" + name, comp.fns[k][0], self.guard)
 
     def ct(self, t):
         if self.local:
@@ -439,10 +457,23 @@ class Function:
             t, v.c + ".f_" + a[1], v.roots, v.via, v.writable, v.path + (a[1],)
         )
 
-    def value(self, x, want=None):
-        v = self.eval(x, want)
+    def value(self, x, want=None, *, checked_by_callee=False):
+        v = self.eval(x, want if x.op == "binary" else scalar(want))
         if want:
-            self.require(v.t, want, x.pos)
+            self.require(scalar(v.t), scalar(want), x.pos)
+        if scalar(v.t) == "usize":
+            key = stable(x, self.env)
+            interval = self.intervals.get(id(x), bounds(v.t))
+            if x.op == "literal":
+                interval = (int(x.args[0]),) * 2
+            if key:
+                interval = intersect(interval, self.facts.known.get(key, FULL))
+            if ranged(want):
+                interval = check_write(want, interval, v.c, x.pos, self.guard,
+                                       checked_by_callee=checked_by_callee)
+            self.intervals[id(x)] = interval
+            # An inferred copy has the arithmetic type, never an implicit contract.
+            v = Value(want or "usize", v.c)
         if v.t == "void":
             raise Error(x.pos, "expected value")
         return v
@@ -547,7 +578,7 @@ class Function:
             self.emit(out.c + "=" + b.c + ";}")
             return out
         hint = self.guess(l) or self.guess(r) or (want if prec[op] > 4 else None)
-        left = self.value(l, hint)
+        left = self.value(l, scalar(hint))
         t = left.t
         right = self.value(r, t)
         if t not in ("usize", "i32") and not (t == "bool" and op in ("==", "!=")):
@@ -555,6 +586,22 @@ class Function:
         a, b = left.c, right.c
         if prec[op] <= 4:
             return self.temp("bool", f"{a} {op} {b}")
+        if t == "usize":
+            lhs, rhs = self.intervals[id(l)], self.intervals[id(r)]
+            ordered = (stable(l, self.env), stable(r, self.env)) in self.facts.ge
+            lo, hi = arithmetic(op, lhs, rhs, ordered)
+            # Only successful evaluations reach a write. Preserve checked usize
+            # semantics even when the destination would fit after wrapping.
+            if hi < 0 or lo > FULL[1] or (op in ("/", "%") and rhs[1] == 0):
+                if ranged(want) or ranged(self.guess(l)) or ranged(self.guess(r)):
+                    if op in ("/", "%"):
+                        raise Error(p, "zero divisor", "E_RANGE_WRITE")
+                    raise Error(p, f"usize result outside bounds: {lo}..{hi}", "E_RANGE_WRITE")
+            self.intervals[id(x)] = intersect(FULL, (lo, hi))
+            if op in ("/", "%") and rhs[0] > 0:
+                return self.temp(t, f"{a} {op} {b}")
+            if (op == "-" and lo >= 0) or (op in ("+", "*") and hi < 2**32):
+                return self.temp(t, f"{a} {op} {b}")
         self.traps = True
         if op in ("/", "%"):
             self.guard(f"{b}!=0", "zero divisor", p)
@@ -589,7 +636,7 @@ class Function:
         before = len(self.pending)
         values = {}
         for (k, u), arg in zip(params.items(), arguments):
-            v = self.value(arg, u)
+            v = self.value(arg, u, checked_by_callee=True)
             values[k] = v
             if u.startswith("&"):
                 self.pending.append(v)
@@ -784,6 +831,8 @@ class Function:
                 else:
                     v = self.value(r, t)
                 t = v.t
+                if s.op == "let" and scalar(t) == "usize":
+                    self.facts.known[(k,)] = self.intervals[id(r)]
                 c = "v_" + k
                 self.emit(f"{self.ct(t)} {c}={v.c};")
                 if owner(t):
@@ -840,16 +889,20 @@ class Function:
                 self.emit(s.op + ";")
                 exits = True
             elif s.op == "if":
+                parent = self.facts
                 cond, bindings = self.condition(a[0])
                 self.emit("if(" + cond.c + "){")
                 old = self.moved.copy()
+                self.facts = parent.branch(a[0], True, self.env, self.intervals)
                 yes = self.block(a[1], future)
                 for key in bindings:
                     del self.env[key]
                 moved = self.moved
                 self.moved = old
                 self.emit("}else{")
+                self.facts = parent.branch(a[0], False, self.env, self.intervals)
                 no = self.block(a[2], future)
+                self.facts = parent
                 self.emit("}")
                 self.moved |= moved
                 exits = yes and no
@@ -858,10 +911,13 @@ class Function:
                 self.loop_frames.append(len(self.frames))
                 self.emit("for(;;){")
                 bindings = []
+                parent = self.facts
                 if a[0]:
                     cond, bindings = self.condition(a[0])
                     self.emit("if(!" + cond.c + ")break;")
+                self.facts = parent.branch(a[0], True, self.env, self.intervals)
                 self.block(a[1], self.live)
+                self.facts = parent
                 for key in bindings:
                     del self.env[key]
                 self.emit("}")

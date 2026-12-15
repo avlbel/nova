@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from syntax01 import Node, simple
+from intervals01 import ranged
 
 
 def nodes(x):
@@ -82,7 +83,7 @@ def plan_store(params, ret, body, records):
     entity = store.args[0][6:-1]
     fields = records[entity]
     if fields.get("id") != "usize" or any(
-        t not in simple and t != entity + "?" for t in fields.values()
+        t not in simple and not ranged(t) and t != entity + "?" for t in fields.values()
     ):
         return None
     creates = {}
