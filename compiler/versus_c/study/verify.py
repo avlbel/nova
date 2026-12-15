@@ -30,7 +30,7 @@ def verify(tmp, code):
 
 with tempfile.TemporaryDirectory() as name:
     tmp = Path(name)
-    base = Compiler(source("nova", False), opt_ranges=True).build(True)
+    base = Compiler(source("nova", False), opt_ranges=False).build(True)
     prefix, fn = base.split("size_t fn_run(")
     for mask in range(1, 8):
         code = specialize(base, mask)
