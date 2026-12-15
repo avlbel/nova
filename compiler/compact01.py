@@ -22,6 +22,44 @@ def writes(tree):
 class Plan:
     entity: str
     bounds: tuple
+    layout: str = "Local"
+
+    @property
+    def link(self):
+        return "NLocalLink" if self.layout == "Local" else "NIndex"
+
+
+def dense_keys(body, creates):
+    """Prove that live keys are exactly [0, filled) and id == key + 1."""
+    if len(creates) != 1:
+        return False
+
+    def successor(x, k):
+        return (x.op == "binary" and x.args[0] == "+"
+                and x.args[1].op == "id" and x.args[1].args == (k,)
+                and x.args[2].op == "literal" and x.args[2].args == ("1",))
+
+    for init, loop in zip(body, body[1:]):
+        if init.op != "var" or loop.op != "while":
+            continue
+        k, _, start = init.args
+        rows = loop.args[1]
+        if start.op != "literal" or start.args != ("0",) or len(rows) < 2:
+            continue
+        if k in writes(rows[:-1]) or any(x.op == "continue" for x in nodes(rows)):
+            continue
+        step = rows[-1]
+        if (step.op != "assign" or step.args[0].op != "id"
+                or step.args[0].args != (k,) or not successor(step.args[1], k)):
+            continue
+        # A direct statement executes once on every iteration reaching step.
+        for row in rows[:-1]:
+            if row.op != "do" or id(row.args[0]) not in creates:
+                continue
+            fields = creates[id(row.args[0])]
+            key = fields["key"]
+            return key.op == "id" and key.args == (k,) and successor(fields["id"], k)
+    return False
 
 
 def payload_order(fields):
@@ -48,6 +86,7 @@ def plan_store(params, ret, body, records):
     ):
         return None
     creates = {}
+    deletes = False
     for x in nodes(body):
         if x.op == "init" and x is not store and x.args[0] != f"Array<{entity}?>":
             return None
@@ -59,12 +98,20 @@ def plan_store(params, ret, body, records):
             head, args = x.args
             if head.op != "field" or head.args[1] == "set_id":
                 return None
+            if head.args[1] == "delete":
+                deletes = True
             if head.args[1] == "create":
                 if args[0].op != "record":
                     return None
-                creates[id(x)] = dict(args[0].args[1])["id"]
+                creates[id(x)] = dict(args[0].args[1])
     if not creates:
         return None
+
+    layout = "Local"
+    if not deletes:
+        layout = "Index"
+        if len(fields) > 2 and dense_keys(body, creates):
+            layout = "Dense"
 
     bounds = set()
     unchanged = {k for k, t in params.items() if t == "usize"} - writes(body)
@@ -105,7 +152,7 @@ def plan_store(params, ret, body, records):
                 continue
             for x in nodes(s):
                 if id(x) in creates:
-                    result = proof(creates[id(x)])
+                    result = proof(creates[id(x)]["id"])
                     if result is not None:
                         bounds.update(result)
                         del creates[id(x)]
@@ -115,4 +162,4 @@ def plan_store(params, ret, body, records):
                 known[a[0].args[0]] = proof(a[1])
 
     visit(body)
-    return None if creates else Plan(entity, tuple(sorted(bounds)))
+    return None if creates else Plan(entity, tuple(sorted(bounds)), layout)

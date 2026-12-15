@@ -132,25 +132,29 @@ class Compiler:
                 code += store_methods(name, elem)
             if pool:
                 code += pool_methods(name, elem)
-        if self.local_lanes:
+        layouts = {layout for layout, _ in self.local_lanes}
+        if "Local" in layouts:
             code += "typedef struct { uint32_t slot, generation; } NLocalLink;\n"
-        for t, lanes in self.local_lanes.items():
-            name = "Local_" + ctype(t)
+        if layouts - {"Local"}:
+            code += "typedef struct { uint32_t slot; } NIndex;\n"
+        for (layout, t), lanes in self.local_lanes.items():
+            name = layout + "_" + ctype(t)
+            link = "NLocalLink" if layout == "Local" else "NIndex"
             if base(t) == "Array":
-                code += container_code(name, "NLocalLink", False, lanes, limit_type="NLink")
+                code += container_code(name, link, False, lanes, limit_type="NLink")
                 continue
             entity = inner(t)
-            elem = "Local_" + ctype(entity)
+            elem = layout + "_" + ctype(entity)
             schema = self.records[entity]
             fields = payload_order(schema)
             members = "".join(
-                f"{ctype(schema[k]) if schema[k] in simple else 'NLocalLink'} f_{k};"
+                f"{ctype(schema[k]) if schema[k] in simple else link} f_{k};"
                 for k in fields
             )
             code += f"typedef struct {{ size_t f_key, f_id; {members} }} {elem};\n"
-            code += container_code(name, elem, False, lanes, True,
+            code += container_code(name, elem, False, lanes, True, layout=layout,
                                    compact_fields=members, limit_type="Slot_" + ctype(t))
-            code += store_methods(name, elem, fields)
+            code += store_methods(name, elem, fields, layout)
         return code
 
     def visit(self, k, path):
@@ -194,7 +198,7 @@ class Compiler:
         plan = plan_store(params, ret, body, self.records) if self.compact else None
         checks = list(guards) if guards and f.fast else []
         if plan:
-            local = Function(self, k, params, ret, plan.entity)
+            local = Function(self, k, params, ret, plan)
             local.block(body, set())
             checks.extend(f"v_{x} <= UINT32_MAX" for x in plan.bounds)
         else:
@@ -228,7 +232,9 @@ class Compiler:
 
         if plan:
             self.info[k]["compact_store"] = dict(
-                entity=plan.entity, generation="independent", guards=checks,
+                entity=plan.entity, layout=plan.layout, guards=checks,
+                generation="independent" if plan.layout == "Local" else "omitted",
+                derived_id=plan.layout == "Dense",
                 payload_order=payload_order(self.records[plan.entity]),
             )
         if self.opt_ranges:
@@ -275,10 +281,10 @@ class Function:
 
     def ct(self, t):
         if self.local:
-            if t == self.local + "?":
-                return "NLocalLink"
-            if owner(t) or t == self.local:
-                return "Local_" + ctype(t)
+            if t == self.local.entity + "?":
+                return self.local.link
+            if owner(t) or t == self.local.entity:
+                return self.local.layout + "_" + ctype(t)
         return ctype(t)
 
     def snapshot(self, v, h):
@@ -296,8 +302,10 @@ class Function:
     def open_owner(self, t, p, parent=None, capacity=None):
         self.traps = True
         if not parent:
-            lanes = self.comp.local_lanes if self.local else self.comp.lanes
-            lanes[t] += 1
+            if self.local:
+                self.comp.local_lanes[self.local.layout, t] += 1
+            else:
+                self.comp.lanes[t] += 1
         stack = f"v_{parent}.frame.stack" if parent else "NULL"
         self.placement.append(dict(site=p, type=t, above=parent))
         if capacity is not None:
@@ -449,6 +457,8 @@ class Function:
                 or want[:-1] not in self.comp.entities
             ):
                 raise Error(p, "none needs an entity handle type", "E_ENTITY")
+            if self.ct(want) == "NIndex":
+                return Value(want, "(NIndex){UINT32_MAX}")
             return Value(want, f"({self.ct(want)}){{0}}")
         if x.op == "field" and a[0].op == "call":
             obj = self.value(a[0])

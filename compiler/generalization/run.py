@@ -52,7 +52,7 @@ def compilers():
                 cmd.append("--no-compact")
             info = json.loads(sp.check_output(cmd + ["--inspect"]))["run"]
             code = sp.check_output(cmd + ["--emit-c"], text=True)
-            yield kind, mode, "compact_store" in info, code
+            yield kind, mode, info.get("compact_store", {}).get("layout"), code
 
 
 def cases(kind):
@@ -68,7 +68,8 @@ def cases(kind):
 def prepare(d, long):
     refs = {k: cases(k) for k in TYPES}
     apps = {k: {} for k in TYPES}
-    for kind, mode, local, code in compilers():
+    for kind, mode, layout, code in compilers():
+        local = layout is not None
         if local != (mode == "auto"):
             raise ValueError(f"{kind}: unexpected Store layout in {mode}")
         exe = d / (kind + "-" + mode)
@@ -81,7 +82,7 @@ def prepare(d, long):
         for args, expected in refs[kind]:
             if fn(*args) != expected:
                 raise ValueError((kind, mode, args))
-        store = ("Local_" if local else "") + "Store_0_" + TYPES[kind]
+        store = (layout + "_" if local else "") + "Store_0_" + TYPES[kind]
         sp.run(CC + ["-x", "c", "-", "-o", exe], text=True, check=True,
                input=code + DRIVER.replace("STORENAME", store).replace(
                    "EVENTS", "2000000" if long else "500000"))

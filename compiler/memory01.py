@@ -1,7 +1,7 @@
 """Generate typed, non-moving lanes. Only descriptors travel through the C ABI."""
 
 
-def container_code(name, element, pool, lanes, store=False, *, compact_fields=None, limit_type=None):
+def container_code(name, element, pool, lanes, store=False, *, compact_fields=None, limit_type=None, layout=None):
     cell = f"Slot_{name}" if pool else element
     prefix = ""
     if pool:
@@ -24,12 +24,14 @@ typedef struct {{
 }} {cell};
 """
         if compact_fields is not None:
+            header = {"Local": "uint32_t f_id, generation;",
+                      "Index": "uint32_t f_id;", "Dense": ""}[layout]
             prefix = f"""
 typedef struct {{
-    struct {{ uint32_t f_id, generation; {compact_fields} }} value;
+    struct {{ {header} {compact_fields} }} value;
 }} {cell};
 """
-        extra = "uint32_t owner;"
+        extra = "uint32_t owner;" + (" size_t filled;" if layout == "Dense" else "")
         init = f"""v.owner = fresh(site);
     resize_frame(v.frame, capacity, site);
     v.len = capacity;
@@ -105,7 +107,7 @@ static inline bool remove_{name}({name} *p, NLink h) {{
 """
 
 
-def store_methods(name, element, fields=None):
+def store_methods(name, element, fields=None, layout=None):
     """The key is the slot. Ownership and generations are independent of keys."""
     inline = """
 #ifndef NOVA_STORE_INLINE
@@ -116,6 +118,8 @@ def store_methods(name, element, fields=None):
 #endif
 #endif
 """
+    if layout in ("Dense", "Index"):
+        return inline + index_methods(name, element, fields, layout == "Dense")
     if fields is not None:
         return inline + compact_methods(name, element, fields)
     return inline + f"""NOVA_STORE_INLINE bool has_{name}(const {name} *s, NLink h) {{
@@ -178,5 +182,44 @@ NOVA_STORE_INLINE bool delete_{name}({name} *s, NLocalLink h) {{
 NOVA_STORE_INLINE {element} snapshot_{name}(const {name} *s, NLocalLink h) {{
     const Slot_{name} *slot = &s->data[h.slot];
     return ({element}){{.f_key=h.slot, .f_id=slot->value.f_id{load}}};
+}}
+"""
+
+
+def index_methods(name, element, fields, dense):
+    # Only find/create can mint an index. No deletion, escape or slot reuse.
+    # UINT32_MAX cannot be a key, even when capacity == UINT32_MAX.
+    copy = "".join(f"slot->value.f_{k} = value.f_{k};\n    " for k in fields)
+    load = "".join(f", .f_{k}=slot->value.f_{k}" for k in fields)
+    if dense:
+        valid = "h.slot < s->filled"
+        available = "k == s->filled"
+        publish = "++s->filled;"
+        ident = "(size_t)h.slot + 1"
+    else:
+        valid = "h.slot < s->len && s->data[h.slot].value.f_id != 0"
+        available = "!slot->value.f_id"
+        publish = "slot->value.f_id = (uint32_t)value.f_id;"
+        ident = "slot->value.f_id"
+    return f"""
+NOVA_STORE_INLINE bool has_{name}(const {name} *s, NIndex h) {{
+    return {valid};
+}}
+NOVA_STORE_INLINE NIndex find_{name}(const {name} *s, size_t k, const char *site) {{
+    check(k < s->len, "store key out of range", site);
+    NIndex h = {{(uint32_t)k}};
+    return has_{name}(s, h) ? h : (NIndex){{UINT32_MAX}};
+}}
+NOVA_STORE_INLINE NIndex create_{name}({name} *s, {element} value, const char *site) {{
+    size_t k = value.f_key;
+    check(k < s->len, "store key out of range", site);
+    Slot_{name} *slot = &s->data[k];
+    check({available}, "occupied store key", site);
+    {copy}{publish}
+    return (NIndex){{(uint32_t)k}};
+}}
+NOVA_STORE_INLINE {element} snapshot_{name}(const {name} *s, NIndex h) {{
+    const Slot_{name} *slot = &s->data[h.slot];
+    return ({element}){{.f_key=h.slot, .f_id={ident}{load}}};
 }}
 """

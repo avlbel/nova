@@ -115,7 +115,9 @@ int main(void){
             "fn helper(x: usize) -> usize { return x }",
         ]:
             with self.subTest(src=src):
-                self.assertNotIn("NLocalLink", Compiler(src).build(True))
+                code = Compiler(src).build(True)
+                self.assertNotIn("NLocalLink", code)
+                self.assertNotIn("NIndex", code)
 
     def test_zero_and_wide_ids_keep_full_value(self):
         src = LOOP.replace("id: v", "id: limit").replace("read(h).key", "read(h).id")
@@ -180,16 +182,98 @@ _Static_assert(sizeof(Slot_Local_Store_0_Sample)==32, "mixed layout");
 
     def test_generalization_programs(self):
         for kind, entity, size in [
-            ("tree", "Branch", 16), ("world", "Actor", 32), ("cache", "Entry", 32)
+            ("tree", "Branch", 4), ("world", "Actor", 32), ("cache", "Entry", 32)
         ]:
             with self.subTest(kind=kind):
                 src = (HERE / f"generalization/{kind}.nova").read_text()
                 code = Compiler(src, opt_ranges=True).build(True)
+                layout = "Dense" if kind == "tree" else "Local"
                 self.execute(code, f"""
-_Static_assert(sizeof(Slot_Local_Store_0_{entity})=={size}, "layout");
+_Static_assert(sizeof(Slot_{layout}_Store_0_{entity})=={size}, "layout");
 int main(void){{
     for(size_t w=1;w<=16;w++)
         if(fn_run(1000,123,w)!=slow_run(1000,123,w)) return 1;
     return 0;
 }}
 """, ["-DNOVA_CAP=32"])
+
+    def test_sparse_index_and_absent_keys(self):
+        src = TYPE + """fn sparse() -> usize {
+    var tasks = Store<Task>(4)
+    var refs = Array<Task?>()
+    refs.push(none)
+    refs.push(tasks.find(0))
+    let first = tasks.create(Task { key: 0, id: 8, parent: none })
+    refs.push(first)
+    let last = tasks.create(Task { key: 3, id: 8, parent: refs[2] })
+    if tasks.has(refs[0]) || tasks.has(refs[1]) || tasks.has(tasks.find(1)) { return 1 }
+    if tasks.has(tasks.read(first).parent) { return 2 }
+    if let child = tasks[last] && let parent = tasks[child.parent] {
+        if parent.key == 0 && parent.id == 8 && child.key == 3 { return 0 }
+    }
+    return 3
+}
+"""
+        c = Compiler(src)
+        code = c.build(True)
+        self.assertEqual(c.info["sparse"]["compact_store"]["layout"], "Index")
+        self.execute(code, """
+_Static_assert(sizeof(Slot_Index_Store_0_Task) == 8, "sparse");
+_Static_assert(sizeof(NIndex) == 4, "index");
+int main(void){return fn_sparse() || fn_sparse();}
+""", ["-DNOVA_STATIC_STACKS", "-DNOVA_CAP=4"])
+        duplicate = src.replace("key: 3", "key: 0")
+        self.execute(Compiler(duplicate).build(True), "int main(void){return fn_sparse();}",
+                     error="occupied store key")
+
+    def test_dense_initialization_and_holes(self):
+        src = TYPE + """fn fill(n: usize) -> usize {
+    var tasks = Store<Task>(n)
+    var i: usize = 0
+    while i < n {
+        if tasks.has(tasks.find(i)) { return 10 }
+        tasks.create(Task { key: i, id: i + 1, parent: none })
+        i = i + 1
+    }
+    if tasks.has(none) { return 11 }
+    return tasks.read(tasks.find(0)).id
+}
+"""
+        c = Compiler(src)
+        code = c.build(True)
+        self.assertTrue(c.info["fill"]["compact_store"]["derived_id"])
+        self.execute(code, """
+int main(void){return fn_fill(8)!=1 || fn_fill(3)!=1;}
+""", ["-DNOVA_CAP=8"])
+        self.execute(code, "int main(void){return fn_fill(0);}", error="store key out of range")
+        for changed in [
+            src.replace("id: i + 1", "id: 5"),
+            src.replace("key: i", "key: n - 1 - i"),
+            src.replace("i = i + 1", "i = i + 2"),
+            src.replace("tasks.create", "if i == 2 { i = i + 1\ncontinue }\ntasks.create"),
+            src.replace("tasks.create", "if i != 3 { tasks.create").replace("none })", "none }) }"),
+        ]:
+            with self.subTest(changed=changed):
+                variant = Compiler(changed)
+                variant.build(True)
+                self.assertNotEqual(variant.info["fill"].get("compact_store", {}).get("layout"), "Dense")
+
+    def test_conditional_delete_keeps_generations_in_same_module(self):
+        src = LOOP + """fn reuse(flag: bool) -> usize {
+    var tasks = Store<Task>(1)
+    let h = tasks.create(Task { key: 0, id: 7, parent: none })
+    if flag {
+        tasks.delete(h)
+        tasks.create(Task { key: 0, id: 7, parent: none })
+        if tasks.has(h) { return 1 }
+    }
+    return 0
+}
+"""
+        c = Compiler(src)
+        code = c.build(True)
+        self.assertEqual(c.info["first"]["compact_store"]["layout"], "Index")
+        self.assertEqual(c.info["reuse"]["compact_store"]["layout"], "Local")
+        self.execute(code, """
+int main(void){return fn_first(2)!=1 || fn_reuse(true) || fn_reuse(false);}
+""")
