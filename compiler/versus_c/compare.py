@@ -1,6 +1,7 @@
 """Linux x86-64, CPython 3.9+, GCC. Run pinned to one logical CPU."""
 import csv
 import ctypes
+import json
 from pathlib import Path
 import random
 import runpy
@@ -29,18 +30,30 @@ def cases(kind):
             for a in args]
 
 
+def instrument(code, kind, layout):
+    name = layout + "_Store_0_" + ENTITIES[kind]
+    code += f"""
+#define CELL_BYTES sizeof(Slot_{name})
+#define ROW_PAGES pages(lanes_{name}[0].data, lanes_{name}[0].capacity * CELL_BYTES)
+"""
+    if kind == "queue":
+        marks = f"lanes_{layout}_Array_ref_0_Job[0]"
+        link = "NLocalLink" if layout == "Local" else "NIndex"
+        code += f"""
+#define QUEUE
+#define MARK_PAGES pages({marks}.data, {marks}.capacity * sizeof({link}))
+"""
+    return code
+
+
 def source(kind, mode):
     if mode == "nova":
         src = (ROOT / "queue/entity/access/bind1.nova" if kind == "queue"
                else ROOT / "generalization" / (kind + ".nova"))
-        code = sp.check_output([sys.executable, ROOT / "nova01.py", "--library",
-                                "--opt-ranges", "--emit-c", src], text=True)
-        name = "Local_Store_0_" + ENTITIES[kind]
-        code += f"""
-#define CELL_BYTES sizeof(Slot_{name})
-#define ROW_PAGES pages(lanes_{name}[0].data, lanes_{name}[0].capacity * CELL_BYTES)
-#define MARK_PAGES pages(lanes_Local_Array_ref_0_Job[0].data, lanes_Local_Array_ref_0_Job[0].capacity * sizeof(NLocalLink))
-"""
+        cmd = [sys.executable, ROOT / "nova01.py", "--library", "--opt-ranges", src]
+        layout = json.loads(sp.check_output(cmd + ["--inspect"]))["run"]["compact_store"]["layout"]
+        code = sp.check_output(cmd + ["--emit-c"], text=True)
+        return instrument(code, kind, layout)
     else:
         code = "#define MATCHED\n" if mode == "matched" else ""
         code += f"""
