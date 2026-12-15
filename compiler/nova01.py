@@ -36,10 +36,16 @@ def deref(t):
     return t[5:] if unique(t) else t[1:] if t.startswith("&") else t
 
 
+def borrowed(t):
+    return t == "String" or t.startswith("&")
+
+
 def ctype(t):
     t = scalar(t)
     if t.startswith("&"):
         return ctype(deref(t)) + " *"
+    if t == "String":
+        return "NString"
     if t in simple:
         return {"i32": "int32_t", "bool": "bool", "usize": "size_t"}[t]
     if t == "void":
@@ -82,6 +88,7 @@ class Compiler:
                 raise Error(name, "entity requires key: usize", "E_ENTITY")
         self.fns = self.program.functions
         self.types = {}
+        self.text = False
         self.max_bound = 0
         self.lanes = Counter()
         self.done = {}
@@ -92,12 +99,17 @@ class Compiler:
         if ranged(t):
             self.max_bound = max(self.max_bound, bounds(t)[1])
             return
+        if t == "String" and not plain:
+            self.text = True
+            return
         if t in simple or t in self.records:
             return
         if t.endswith("?") and t[:-1] in self.entities:
             return
         if not plain or base(t) == "Link":
             if t.startswith("&") and not deref(t).startswith("&"):
+                if deref(t) == "String":
+                    raise Error(p, "String is already an immutable view")
                 self.validate(deref(t), p)
                 return
             if base(t) == "Store" and inner(t) in self.entities:
@@ -106,7 +118,7 @@ class Compiler:
             if base(t) in ("Array", "Pool", "Link"):
                 if ranged(inner(t)):
                     raise Error(p, "wrap range elements in a struct", "E_RANGE_TYPE")
-                self.validate(inner(t), p, True)
+                self.validate(inner(t), p, t != "Array<String>")
                 if owner(t):
                     self.types[t] = None
                 return
@@ -133,7 +145,13 @@ class Compiler:
             return prefix + "typedef struct {" + members + "} " + ctype(t) + ";\n"
 
         code = "".join(record(t, []) for t in self.records)
+        if self.text:
+            lanes = self.lanes["Array<String>"]
+            code += f"#define NOVA_TEXT_LANES {lanes}\n"
+            code += Path(__file__).with_name("strings01.h").read_text()
         for t in self.types:
+            if t == "Array<String>":
+                continue
             name = ctype(t)
             elem = ctype(inner(t))
             pool = base(t) == "Pool"
@@ -373,7 +391,13 @@ class Function:
         # move an owner without requiring path-specific cleanup here.
         for frame in reversed(self.frames[start:]):
             for k in reversed(frame):
-                self.emit(f"leave_frame(&v_{k}.frame);")
+                self.close(self.env[k])
+
+    def close(self, v):
+        if v.t == "Array<String>":
+            self.emit(f"text_close(&{v.c});")
+        else:
+            self.emit(f"leave_frame(&{v.c}.frame);")
 
     def open_owner(self, t, p, parent=None, capacity=None):
         self.traps = True
@@ -384,6 +408,9 @@ class Function:
                 self.comp.lanes[t] += 1
         stack = f"v_{parent}.frame.stack" if parent else "NULL"
         self.placement.append(dict(site=p, type=t, above=parent))
+        if t == "Array<String>":
+            stack = f"&v_{parent}" if parent else "NULL"
+            self.placement[-1]["layout"] = "utf8+u32"
         if capacity is not None:
             stack += "," + self.value(capacity, "usize").c
         return self.temp(t, f'open_{self.ct(t)}({stack},"{p}")')
@@ -443,7 +470,9 @@ class Function:
             for k, b in self.env.items()
             if k in self.live and k not in self.moved and k != v.via
         ] + [("", b) for b in self.pending]:
-            if b.t.startswith("&") and v.roots & b.roots and (write or unique(b.t)):
+            if borrowed(b.t) and v.roots & b.roots and (write or unique(b.t)):
+                if append and b.t == "String":
+                    continue
                 if any(x != y and None not in (x, y) for x, y in zip(v.path, b.path)):
                     continue
                 if append and b.path and b.path[0] != "len":
@@ -456,6 +485,8 @@ class Function:
         a = x.args
         if x.op == "id":
             return self.lookup(a[0], x.pos).t
+        if x.op == "string":
+            return "String"
         if x.op == "literal":
             return "bool" if a[0] in ("true", "false") else None
         if x.op == "unary":
@@ -466,9 +497,11 @@ class Function:
             u = deref(self.guess(a[0]) or "")
             if x.op == "index":
                 return inner(u) if base(u) == "Array" else None
-            if base(u) == "Array":
+            if base(u) == "Array" or u == "String":
                 return "usize"
             return self.comp.records.get(u, {}).get(a[1])
+        if x.op == "call" and a[0].op == "field":
+            return {"byte": "usize", "slice": "String"}.get(a[0].args[1])
         if x.op == "call" and a[0].op == "id":
             fn = self.comp.fns.get(a[0].args[0])
             return fn[2] if fn else None
@@ -496,6 +529,9 @@ class Function:
             index = self.temp("usize", f'index_of({i.c},{v.c}.len,"{p}")')
             self.fast[len(self.lines) - 1] = f"size_t {index.c} = {i.c};"
             offset = int(a[1].args[0]) if a[1].op == "literal" else None
+            if v.t == "Array<String>":
+                return Value("String", f"text_at(&{v.c},{index.c})", v.roots,
+                             v.via, False, v.path + (offset,))
             return Value(
                 inner(v.t),
                 f"{v.c}.data[{index.c}]",
@@ -549,6 +585,15 @@ class Function:
             if self.ct(want) == "NIndex":
                 return Value(want, "(NIndex){UINT32_MAX}")
             return Value(want, f"({self.ct(want)}){{0}}")
+        if x.op == "string":
+            self.comp.text = True
+            raw = a[0]
+            encoded = "".join(f"\\{byte:03o}" for byte in raw)
+            return self.temp("String", f'(NString){{(const uint8_t *)"{encoded}",{len(raw)}}}')
+        if x.op == "field" and self.guess(a[0]) == "String":
+            if a[1] != "len":
+                raise Error(p, "unknown string field " + a[1])
+            return self.temp("usize", self.value(a[0], "String").c + ".len")
         if x.op == "field" and a[0].op == "call":
             obj = self.value(a[0])
             field = self.comp.records.get(obj.t, {}).get(a[1])
@@ -572,6 +617,8 @@ class Function:
             op, b = a
             if op.startswith("&"):
                 place = self.place(b)
+                if place.t == "String":
+                    raise Error(p, "String is already an immutable view")
                 self.touch(place, unique(op), p)
                 return self.temp(op + place.t, "&" + place.c, place.roots, place.path)
             if op == "!":
@@ -600,6 +647,9 @@ class Function:
             return self.call(x)
         if x.op == "id":
             v = self.lookup(a[0], p)
+            if v.t == "String":
+                self.reads.update(v.roots & self.params.keys())
+                return v
             if owner(v.t) or v.t.startswith("&"):
                 if v.t.startswith("&"):
                     for pending in self.pending:
@@ -612,6 +662,8 @@ class Function:
                 if unique(v.t) or owner(v.t):
                     if any(a[0] in loop for loop in self.loops):
                         raise Error(p, "move across loop", "E_MOVE")
+                    if unique(v.t) and deref(v.t) == "Array<String>":
+                        self.touch(v, True, p)
                     if owner(v.t):
                         self.touch(Value(v.t, v.c, v.roots, v.via, True), True, p)
                     self.moved.add(a[0])
@@ -623,6 +675,8 @@ class Function:
                 return result
         v = self.place(x)
         self.touch(v, False, p)
+        if v.t == "String":
+            return self.temp(v.t, v.c, v.roots, v.path)
         return self.temp(v.t, v.c)
 
     def binary(self, x, want):
@@ -638,6 +692,14 @@ class Function:
         hint = self.guess(l) or self.guess(r) or (want if prec[op] > 4 else None)
         left = self.value(l, scalar(hint))
         t = left.t
+        if t == "String":
+            if op not in ("==", "!="):
+                raise Error(p, "strings support == and !=")
+            self.pending.append(left)
+            right = self.value(r, t)
+            self.pending.pop()
+            negate = "!" if op == "!=" else ""
+            return self.temp("bool", f"{negate}text_equal({left.c},{right.c})")
         right = self.value(r, t)
         if t not in ("usize", "i32") and not (t == "bool" and op in ("==", "!=")):
             raise Error(p, "invalid operands")
@@ -685,6 +747,21 @@ class Function:
         p = x.pos
         head, arguments = x.args
         if head.op == "field":
+            obj, method = head.args
+            if self.guess(obj) == "String":
+                text = self.value(obj, "String")
+                self.pending.append(text)
+                self.traps = True
+                if method == "byte" and len(arguments) == 1:
+                    i = self.value(arguments[0], "usize")
+                    self.pending.pop()
+                    return self.temp("usize", f'{text.c}.data[index_of({i.c},{text.c}.len,"{p}")]')
+                if method == "slice" and len(arguments) == 2:
+                    lo, hi = [self.value(arg, "usize").c for arg in arguments]
+                    self.pending.pop()
+                    return self.temp("String", f'text_slice({text.c},{lo},{hi},"{p}")',
+                                     text.roots, text.path)
+                raise Error(p, "expected byte(index) or slice(start, end)")
             return self.method(self.place(head.args[0]), head.args[1], arguments, p)
         if head.op != "id" or head.args[0] not in self.comp.fns:
             raise Error(p, "unknown function (effects: unknown)", "E_UNKNOWN")
@@ -697,7 +774,7 @@ class Function:
         for (k, u), arg in zip(params.items(), arguments):
             v = self.value(arg, u, checked_by_callee=True)
             values[k] = v
-            if u.startswith("&"):
+            if borrowed(u):
                 self.pending.append(v)
         del self.pending[before:]
         info = self.comp.info[name]
@@ -741,6 +818,10 @@ class Function:
         self.touch(v, False, p, m == "push")
         if m not in ("has", "get"):
             self.touch(v, True, p, m == "push")
+        if v.t == "Array<String>":
+            self.traps = True
+            self.emit(f'text_{m}(&{b},{a},"{p}");')
+            return Value("void", "")
         if array:
             n = b + ".len"
             if m == "push":
@@ -773,6 +854,20 @@ class Function:
             f"&{b}.data[({a}).slot].value",
             v.roots,
         )
+
+    def replace_string(self, target, rhs, p):
+        # A longer replacement may shift the entire suffix. Require exclusive
+        # access to the whole owner, even for statically different indexes.
+        array, subscript = target.args
+        v = self.place(array)
+        self.require(v.t, "Array<String>", p)
+        self.pending.extend([rhs, Value("&" + v.t, "", v.roots)])
+        i = self.value(subscript, "usize")
+        self.pending.pop()
+        self.touch(v, True, p)
+        self.pending.pop()
+        self.traps = True
+        self.emit(f'text_replace(&{v.c},{i.c},{rhs.c},"{p}");')
 
     def store_method(self, v, method, args, p):
         entity = inner(v.t)
@@ -907,7 +1002,7 @@ class Function:
                 self.env[k] = Value(
                     t,
                     c,
-                    v.roots if t.startswith("&") else frozenset([k]),
+                    v.roots if borrowed(t) else frozenset([k]),
                     k,
                     unique(t) or s.op == "var",
                     v.path,
@@ -921,7 +1016,12 @@ class Function:
                 ):
                     raise Error(p, "reference rebinding unsupported")
                 rhs = self.value(r, self.guess(l))
+                if l.op == "index" and rhs.t == "String":
+                    self.replace_string(l, rhs, p)
+                    continue
                 dest = self.place(l)
+                if dest.t == "String":
+                    raise Error(p, "String is immutable", "E_MUT")
                 if owner(dest.t):
                     raise Error(p, "owner reassignment unsupported")
                 self.require(rhs.t, dest.t, p)
@@ -930,7 +1030,7 @@ class Function:
             elif s.op == "do":
                 discarded = self.eval(a[0])
                 if owner(discarded.t):
-                    self.emit(f"leave_frame(&{discarded.c}.frame);")
+                    self.close(discarded)
             elif s.op == "return":
                 if a[0] is None:
                     self.require("void", self.result, p)
@@ -938,7 +1038,11 @@ class Function:
                     self.emit("return;")
                 else:
                     v = self.value(a[0], self.result)
-                    if v.t.startswith("&"):
+                    if v.t == "String":
+                        if any(not borrowed(self.params.get(k, "")) for k in v.roots):
+                            raise Error(p, "string escapes local storage", "E_ESCAPE")
+                        self.returns.update(v.roots)
+                    elif v.t.startswith("&"):
                         if not v.roots or any(
                             not self.params.get(k, "").startswith("&") for k in v.roots
                         ):

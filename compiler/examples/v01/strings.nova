@@ -1,0 +1,17 @@
+fn first(rows: &Array<String>) -> String {
+    return rows[0]
+}
+
+fn main() -> i32 {
+    var rows = Array<String>()
+    rows.push("Москва 🌿")
+    rows.push("")
+    let city = first(&rows).slice(0, 12)
+    rows.push(city)
+    if city != "Москва" || rows[2] != city { return 1 }
+    rows.remove(0)
+    if rows.len != 2 || rows[0].len != 0 { return 2 }
+    if rows[1].byte(0) != 208 { return 3 }
+    rows.truncate(0)
+    return 0
+}

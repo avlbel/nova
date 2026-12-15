@@ -1,0 +1,40 @@
+fn copy_rows(input: &Array<String>) -> Array<String> {
+    var rows = Array<String>()
+    var i: usize = 0
+    while i < input.len {
+        rows.push(input[i])
+        i = i + 1
+    }
+    return rows
+}
+
+fn sum_bytes(row: String) -> usize {
+    var i: usize = 0
+    var total: usize = 0
+    while i < row.len {
+        total = total + row.byte(i)
+        i = i + 1
+    }
+    return total
+}
+
+fn digest(row: String, hash: usize) -> usize {
+    return (hash * 65537 + sum_bytes(row) + row.len * 257) % 1000000007
+}
+
+fn read_rows(rows: &Array<String>, queries: &Array<usize>, scan: bool) -> usize {
+    var hash: usize = 0
+    if scan {
+        var i: usize = 0
+        while i < rows.len {
+            hash = digest(rows[i], hash)
+            i = i + 1
+        }
+    }
+    var j: usize = 0
+    while j < queries.len {
+        hash = digest(rows[queries[j]], hash)
+        j = j + 1
+    }
+    return hash
+}
