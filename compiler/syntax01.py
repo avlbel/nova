@@ -116,6 +116,25 @@ class Parser:
     def typ(self):
         if self.eat("&"):
             return ("&mut " if self.eat("mut") else "&") + self.typ()
+        if self.tok == "int" and self.items[self.i+1][0] == "[":
+            pos = self.pos
+            self.take()
+            self.take()
+
+            def number():
+                token = self.take()
+                if not token.isdecimal() or len(token) > 100 or int(token) >= 2**64:
+                    raise Error(pos, "expected usize bound", "E_RANGE_TYPE")
+                return int(token)
+
+            low = number()
+            self.need(".")
+            self.need(".")
+            high = number()
+            self.need("]")
+            if low > high:
+                raise Error(pos, "empty integer range", "E_RANGE_TYPE")
+            return f"int[{low}..{high}]"
         if self.tok in generic:
             name = self.take()
             self.need("<")
