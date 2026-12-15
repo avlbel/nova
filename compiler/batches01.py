@@ -178,8 +178,10 @@ class Batch:
         if x.op == "id":
             return self.bound(name(x))
         if x.op == "field":
-            need(a[1] == "len")
-            return self.bound(name(a[0]))
+            # UTF-8 byte length bounds both the byte and scalar counts.
+            k = name(a[0])
+            need(a[1] == "len" or (a[1] == "byte_len" and k in self.strings))
+            return self.bound(k)
         if x.op == "call":
             return self.byte_read(x)
         if x.op == "index":

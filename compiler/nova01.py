@@ -501,7 +501,7 @@ class Function:
                 return "usize"
             return self.comp.records.get(u, {}).get(a[1])
         if x.op == "call" and a[0].op == "field":
-            return {"byte": "usize", "slice": "String"}.get(a[0].args[1])
+            return {"byte": "usize", "slice": "String", "slice_bytes": "String"}.get(a[0].args[1])
         if x.op == "call" and a[0].op == "id":
             fn = self.comp.fns.get(a[0].args[0])
             return fn[2] if fn else None
@@ -591,9 +591,10 @@ class Function:
             encoded = "".join(f"\\{byte:03o}" for byte in raw)
             return self.temp("String", f'(NString){{(const uint8_t *)"{encoded}",{len(raw)}}}')
         if x.op == "field" and self.guess(a[0]) == "String":
-            if a[1] != "len":
+            if a[1] not in ("len", "byte_len"):
                 raise Error(p, "unknown string field " + a[1])
-            return self.temp("usize", self.value(a[0], "String").c + ".len")
+            text = self.value(a[0], "String").c
+            return self.temp("usize", f"text_len({text})" if a[1] == "len" else text + ".len")
         if x.op == "field" and a[0].op == "call":
             obj = self.value(a[0])
             field = self.comp.records.get(obj.t, {}).get(a[1])
@@ -756,12 +757,12 @@ class Function:
                     i = self.value(arguments[0], "usize")
                     self.pending.pop()
                     return self.temp("usize", f'{text.c}.data[index_of({i.c},{text.c}.len,"{p}")]')
-                if method == "slice" and len(arguments) == 2:
+                if method in ("slice", "slice_bytes") and len(arguments) == 2:
                     lo, hi = [self.value(arg, "usize").c for arg in arguments]
                     self.pending.pop()
-                    return self.temp("String", f'text_slice({text.c},{lo},{hi},"{p}")',
+                    return self.temp("String", f'text_{method}({text.c},{lo},{hi},"{p}")',
                                      text.roots, text.path)
-                raise Error(p, "expected byte(index) or slice(start, end)")
+                raise Error(p, "expected byte(index), slice(start, end) or slice_bytes(start, end)")
             return self.method(self.place(head.args[0]), head.args[1], arguments, p)
         if head.op != "id" or head.args[0] not in self.comp.fns:
             raise Error(p, "unknown function (effects: unknown)", "E_UNKNOWN")

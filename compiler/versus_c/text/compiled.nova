@@ -11,7 +11,7 @@ fn copy_rows(input: &Array<String>) -> Array<String> {
 fn sum_bytes(row: String) -> usize {
     var i: usize = 0
     var total: usize = 0
-    while i < row.len {
+    while i < row.byte_len {
         total = total + row.byte(i)
         i = i + 1
     }
@@ -19,7 +19,7 @@ fn sum_bytes(row: String) -> usize {
 }
 
 fn digest(row: String, hash: usize) -> usize {
-    return (hash * 65537 + sum_bytes(row) + row.len * 257) % 1000000007
+    return (hash * 65537 + sum_bytes(row) + row.byte_len * 257) % 1000000007
 }
 
 fn read_rows(rows: &Array<String>, queries: &Array<usize>, scan: bool) -> usize {
