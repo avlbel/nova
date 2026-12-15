@@ -64,31 +64,31 @@ def layout(name, c, mode):
     return c.replace("slot->generation < UINT32_MAX", "slot->generation < 262143")
 
 
-def report(rows):
+def report(rows, modes):
     for w in (32, 4096, 16384):
         for i in (1, 2):
             a = {(r, m): ns for width, k, r, m, ns, h in rows if (width, k) == (w, i)}
-            for m in MODES:
+            for m in modes:
                 ratios = [a[r, m] / a[r, "base"] for r in range(21)]
                 print(w, i, m, round(statistics.median(a[r,m] for r in range(21))/1e6, 3),
                       round(100*(statistics.median(ratios)-1), 2),
                       sum(x < 1 for x in ratios), file=sys.stderr)
 
 
-def run(d):
+def run(d, modes=MODES, transform=layout):
     cases = [(a, model(*a)) for a in inputs()] + [((5000000, 1741, 7), 339602863)]
     apps = {}
     for i in (1, 2):
         name = f"bind{i}"
         build(HERE / f"entity/access/{name}.nova", d)
         original = (d / "q.c").read_text()
-        for m in MODES:
+        for m in modes:
             path = d / f"{name}-{m}"
             path.mkdir()
             src = HERE / f"solutions/nova{i}/queue.nova"
             if m != "array":
                 src = path / "variant.c"
-                src.write_text(layout(name, original, m) +
+                src.write_text(transform(name, original, m) +
                                "\nsize_t run(size_t a,size_t b,size_t c){return fn_run(a,b,c);}\n")
             f = build(src, path)
             for args, expected in cases:
@@ -107,7 +107,7 @@ def run(d):
         for r in range(21):
             hashes = set()
             for i in rng.sample([1, 2], 2):
-                for m in rng.sample(MODES, len(MODES)):
+                for m in rng.sample(modes, len(modes)):
                     ns, h = map(int, sp.check_output(
                         [apps[i,m], str(width), str(617 + r)]).split())
                     hashes.add(h)
@@ -115,7 +115,7 @@ def run(d):
                     out.writerow(rows[-1])
             if len(hashes) != 1:
                 raise ValueError((width, r))
-    report(rows)
+    report(rows, modes)
 
 
 if __name__ == "__main__":
