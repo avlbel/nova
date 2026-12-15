@@ -1,0 +1,53 @@
+kind,edit,mode,result,bits
+world,energy: 7 } => energy: 8 },usize,accepted,64
+world,energy: 7 } => energy: 8 },auto,accepted,8
+world,energy: 7 } => energy: 8 },fixed,accepted,8
+world,energy: 7 } => energy: 8 },range,rejected,
+world,energy: 7 } => energy: 8 },range,after extension,8
+world,energy: 7 } => energy: 256 },usize,accepted,64
+world,energy: 7 } => energy: 256 },auto,accepted,16
+world,energy: 7 } => energy: 256 },fixed,rejected,
+world,energy: 7 } => energy: 256 },fixed,after extension,16
+world,energy: 7 } => energy: 256 },range,rejected,
+world,energy: 7 } => energy: 256 },range,after extension,16
+world,x: b % 4096 => x: 4096,usize,accepted,64
+world,x: b % 4096 => x: 4096,auto,accepted,16
+world,x: b % 4096 => x: 4096,fixed,accepted,16
+world,x: b % 4096 => x: 4096,range,rejected,
+world,x: b % 4096 => x: 4096,range,after extension,16
+world,x: b % 4096 => x: 65536,usize,accepted,64
+world,x: b % 4096 => x: 65536,auto,accepted,32
+world,x: b % 4096 => x: 65536,fixed,rejected,
+world,x: b % 4096 => x: 65536,fixed,after extension,32
+world,x: b % 4096 => x: 65536,range,rejected,
+world,x: b % 4096 => x: 65536,range,after extension,32
+world,actor.energy - 1 => 8,usize,accepted,64
+world,actor.energy - 1 => 8,auto,accepted,8
+world,actor.energy - 1 => 8,fixed,accepted,8
+world,actor.energy - 1 => 8,range,rejected,
+world,actor.energy - 1 => 8,range,after extension,8
+cache,(a * 97 + 11) % 65521 => 65521,usize,accepted,64
+cache,(a * 97 + 11) % 65521 => 65521,auto,accepted,16
+cache,(a * 97 + 11) % 65521 => 65521,fixed,accepted,16
+cache,(a * 97 + 11) % 65521 => 65521,range,rejected,
+cache,(a * 97 + 11) % 65521 => 65521,range,after extension,16
+input,7,usize,accepted,64
+input,7,auto,accepted,64
+input,7,fixed,accepted,8
+input,7,range,accepted,8
+input,8,usize,accepted,64
+input,8,auto,accepted,64
+input,8,fixed,accepted,8
+input,8,range,trap,8
+input,255,usize,accepted,64
+input,255,auto,accepted,64
+input,255,fixed,accepted,8
+input,255,range,trap,8
+input,256,usize,accepted,64
+input,256,auto,accepted,64
+input,256,fixed,trap,8
+input,256,range,trap,8
+input,4294967297,usize,accepted,64
+input,4294967297,auto,accepted,64
+input,4294967297,fixed,trap,8
+input,4294967297,range,trap,8
