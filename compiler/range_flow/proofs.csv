@@ -1,0 +1,16 @@
+name,energy,condition,expr,target,plain,flow,lo,hi,actual_min,actual_max,writes,invalid
+subtract,"(0, 7)",,e-d,"(0, 7)",check,check,-3,7,-3,7,32,6
+guard,"(0, 7)",e>=d,e-d,"(0, 7)",check,safe,0,7,0,7,26,0
+wrong_guard,"(0, 7)",e>=1,e-d,"(0, 7)",check,check,-2,7,-2,7,28,3
+world_zero,"(0, 7)",e!=1,e-1,"(0, 7)",check,check,-1,6,-1,6,28,4
+world_live,"(1, 7)",e!=1,e-1,"(1, 7)",check,safe,1,6,1,6,24,0
+world_fix,"(0, 7)",e>=1,e-1,"(0, 7)",check,safe,0,6,0,6,28,0
+heal,"(0, 7)",,e+d,"(0, 7)",check,check,0,10,0,10,32,6
+heal_guard,"(0, 7)",e<=4,e+d,"(0, 7)",check,safe,0,7,0,7,20,0
+scale,"(0, 7)",,e*2+d,"(0, 17)",safe,safe,0,17,0,17,32,0
+level,"(0, 7)",,(e+d)%8,"(0, 7)",safe,safe,0,7,0,7,32,0
+bad_high,"(0, 7)",,e+8,"(0, 7)",reject,reject,8,15,8,15,32,32
+bad_low,"(0, 7)",,d-4,"(0, 7)",reject,reject,-4,-1,-4,-1,32,32
+cancel,"(0, 7)",,(e+d)-d,"(0, 7)",check,check,-3,10,0,7,32,0
+correlated,"(0, 7)",,e-e,"(0, 7)",check,check,-7,7,0,0,32,0
+world_step,"(0, 4095)",,(e+(d%5+2))%4096,"(0, 4095)",safe,safe,0,4095,0,4095,32768,0
