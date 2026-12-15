@@ -15,7 +15,7 @@ def run(d):
     apps = {}
     for trial in (1, 2):
         name = f"bind{trial}"
-        build(HERE / f"entity/access/{name}.nova", d)
+        build(HERE / f"entity/access/{name}.nova", d, compact=False)
         original = (d / "q.c").read_text()
         for m in ("base", "local8", "padded"):
             path = d / f"{name}-{m}"

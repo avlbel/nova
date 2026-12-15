@@ -4,7 +4,7 @@ import subprocess as sp
 import sys
 
 
-def build(src, d, cap=None):
+def build(src, d, cap=None, *, compact=True):
     target = d / "q.so"
     nova = src.suffix == ".nova"
     if src.suffix == ".rs":
@@ -14,7 +14,8 @@ def build(src, d, cap=None):
         if nova:
             c = d / "q.c"
             sp.run([sys.executable, Path(__file__).resolve().parents[1]/"nova01.py",
-                    "--library", "--opt-ranges", "--emit-c", src, "-o", c], check=True)
+                    "--library", "--opt-ranges", *([] if compact else ["--no-compact"]),
+                    "--emit-c", src, "-o", c], check=True)
             src = c
         options = [f"-DNOVA_CAP={cap}"] if cap else []
         sp.run(["cc", "-std=c11", "-O3", "-march=native", "-shared", "-fPIC",

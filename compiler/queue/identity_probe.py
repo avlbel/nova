@@ -40,7 +40,7 @@ def main(d):
     out = csv.writer(sys.stdout, lineterminator="\n")
     out.writerow("kernel mode width link cell store_bytes bookmark_bytes revived_if_reused".split())
     for name in ("bind1", "bind2"):
-        build(HERE / f"entity/access/{name}.nova", d)
+        build(HERE / f"entity/access/{name}.nova", d, compact=False)
         original = (d / "q.c").read_text()
         for mode in (*SIZES, "separate"):
             code = specialize(name, original, mode)

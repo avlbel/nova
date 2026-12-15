@@ -60,7 +60,7 @@ def run(d):
         i = name[-1]
         src = HERE / "entity" / (f"access/bind{i}.nova" if name.startswith("bind")
                                  else f"trial{i}/queue.nova")
-        build(src, d)
+        build(src, d, compact=False)
         original = (d / "q.c").read_text()
         for mode in MODES:
             exe = d / f"{name}-{mode}"

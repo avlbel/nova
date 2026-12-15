@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 from ranges01 import analyze
+from compact01 import plan_store
 from memory01 import container_code, pool_methods, store_methods
 import json
 import subprocess
@@ -64,7 +65,9 @@ class Value:
 
 
 class Compiler:
-    def __init__(self, text, opt_ranges=False):
+    def __init__(self, text, opt_ranges=False, *, compact=True):
+        self.compact = compact
+        self.local_lanes = Counter()
         self.opt_ranges = opt_ranges
         self.program = Parser(text).parse()
         self.records = self.program.records
@@ -129,6 +132,21 @@ class Compiler:
                 code += store_methods(name, elem)
             if pool:
                 code += pool_methods(name, elem)
+        if self.local_lanes:
+            code += "typedef struct { uint32_t slot, generation; } NLocalLink;\n"
+        for t, lanes in self.local_lanes.items():
+            name = "Local_" + ctype(t)
+            if base(t) == "Array":
+                code += container_code(name, "NLocalLink", False, lanes, limit_type="NLink")
+                continue
+            entity = inner(t)
+            elem = "Local_" + ctype(entity)
+            links = [k for k in self.records[entity] if k not in ("key", "id")]
+            members = "".join(f"NLocalLink f_{k};" for k in links)
+            code += f"typedef struct {{ size_t f_key, f_id; {members} }} {elem};\n"
+            code += container_code(name, elem, False, lanes, True,
+                                   compact_fields=members, limit_type="Slot_" + ctype(t))
+            code += store_methods(name, elem, links)
         return code
 
     def visit(self, k, path):
@@ -169,20 +187,31 @@ class Compiler:
             + "\n}\n"
         )
         guards = analyze(params, ret, body, f.placement) if self.opt_ranges else None
-        if guards and f.fast:
-            slow = self.done[k].replace(" fn_" + k + "(", " slow_" + k + "(", 1)
-            inputs = ", ".join("v_" + x for x in params)
-            lines = [f.fast.get(i, line) for i, line in enumerate(f.lines)]
-            self.done[k] = (
-                "static "
-                + slow
-                + f"{ctype(ret)} fn_{k}({args}){{\n"
-                + "if (!("
-                + " && ".join(guards)
-                + f")) return slow_{k}({inputs});\n"
-                + "\n".join(lines)
-                + "\n}\n"
-            )
+        plan = plan_store(params, ret, body, self.records) if self.compact else None
+        checks = list(guards) if guards and f.fast else []
+        if plan:
+            local = Function(self, k, params, ret, plan.entity)
+            local.block(body, set())
+            checks.extend(f"v_{x} <= UINT32_MAX" for x in plan.bounds)
+        else:
+            local = f
+        if plan or checks:
+            lines = [local.fast.get(i, line) if guards else line
+                     for i, line in enumerate(local.lines)]
+            prefix = ""
+            if checks:
+                slow = self.done[k].replace(" fn_" + k + "(", " slow_" + k + "(", 1)
+                inputs = ", ".join("v_" + x for x in params)
+                prefix = "static " + slow
+                fallback = f"slow_{k}({inputs});"
+                fallback = "return " + fallback if ret != "void" else fallback + "return;"
+                if ret == "void":
+                    fallback = "{" + fallback + "}"
+                else:
+                    fallback = " " + fallback
+                lines.insert(0, "if (!(" + " && ".join(checks) + "))" + fallback)
+            self.done[k] = (prefix + f"{ctype(ret)} fn_{k}({args}){{\n"
+                            + "\n".join(lines) + "\n}\n")
         self.info[k] = dict(
             signature=f'({", ".join(params.values())}) -> {ret}',
             reads=sorted(f.reads),
@@ -193,6 +222,9 @@ class Compiler:
             placement=f.placement,
         )
 
+        if plan:
+            self.info[k]["compact_store"] = dict(
+                entity=plan.entity, generation="independent", guards=checks)
         if self.opt_ranges:
             self.info[k]["range_guards"] = guards or []
 
@@ -213,7 +245,8 @@ class Compiler:
 
 
 class Function:
-    def __init__(self, comp, k, params, result):
+    def __init__(self, comp, k, params, result, local=None):
+        self.local = local
         self.comp = comp
         self.params = params
         self.result = result
@@ -234,6 +267,19 @@ class Function:
         self.placement = []
         self.loop_frames = []
 
+    def ct(self, t):
+        if self.local:
+            if t == self.local + "?":
+                return "NLocalLink"
+            if owner(t) or t == self.local:
+                return "Local_" + ctype(t)
+        return ctype(t)
+
+    def snapshot(self, v, h):
+        if self.local:
+            return f"snapshot_{self.ct(v.t)}(&{v.c},{h})"
+        return f"{v.c}.data[({h}).slot].value"
+
     def unwind(self, start=0):
         # The emitted move clears the source frame, so either branch can
         # move an owner without requiring path-specific cleanup here.
@@ -244,12 +290,13 @@ class Function:
     def open_owner(self, t, p, parent=None, capacity=None):
         self.traps = True
         if not parent:
-            self.comp.lanes[t] += 1
+            lanes = self.comp.local_lanes if self.local else self.comp.lanes
+            lanes[t] += 1
         stack = f"v_{parent}.frame.stack" if parent else "NULL"
         self.placement.append(dict(site=p, type=t, above=parent))
         if capacity is not None:
             stack += "," + self.value(capacity, "usize").c
-        return self.temp(t, f'open_{ctype(t)}({stack},"{p}")')
+        return self.temp(t, f'open_{self.ct(t)}({stack},"{p}")')
 
     def frozen_parent(self, t, remaining):
         # Only the first owner in a nested scope can borrow a lane.
@@ -274,7 +321,7 @@ class Function:
     def temp(self, t, c, roots=frozenset(), path=()):
         self.comp.serial += 1
         name = "t" + str(self.comp.serial)
-        self.emit(f"{ctype(t)} {name} = {c};")
+        self.emit(f"{self.ct(t)} {name} = {c};")
         return Value(t, name, roots, path=path)
 
     def guard(self, cond, msg, p):
@@ -396,7 +443,7 @@ class Function:
                 or want[:-1] not in self.comp.entities
             ):
                 raise Error(p, "none needs an entity handle type", "E_ENTITY")
-            return Value(want, "(NLink){0}")
+            return Value(want, f"({self.ct(want)}){{0}}")
         if x.op == "field" and a[0].op == "call":
             obj = self.value(a[0])
             field = self.comp.records.get(obj.t, {}).get(a[1])
@@ -437,7 +484,7 @@ class Function:
             if schema is None or sorted(k for k, _ in fields) != sorted(schema):
                 raise Error(p, "bad record fields " + t)
             parts = [".f_" + k + "=" + self.value(b, schema[k]).c for k, b in fields]
-            return self.temp(t, "(" + ctype(t) + "){" + (",".join(parts) or "0") + "}")
+            return self.temp(t, "(" + self.ct(t) + "){" + (",".join(parts) or "0") + "}")
         if x.op == "init":
             t = a[0]
             self.comp.validate(t, p)
@@ -592,10 +639,10 @@ class Function:
             return Value("void", "")
         if m == "insert":
             self.traps = True
-            return self.temp(link, f'insert_{ctype(v.t)}(&{b},{a},"{p}")')
+            return self.temp(link, f'insert_{self.ct(v.t)}(&{b},{a},"{p}")')
         if m in ("has", "remove"):
-            return self.temp("bool", f"{m}_{ctype(v.t)}(&{b},{a})")
-        self.guard(f"has_{ctype(v.t)}(&{b},{a})", "invalid link", p)
+            return self.temp("bool", f"{m}_{self.ct(v.t)}(&{b},{a})")
+        self.guard(f"has_{self.ct(v.t)}(&{b},{a})", "invalid link", p)
         return self.temp(
             ("&" if m == "get" else "&mut ") + t,
             f"&{b}.data[({a}).slot].value",
@@ -627,7 +674,7 @@ class Function:
         self.touch(v, False, p)
         if method not in ("find", "has", "read"):
             self.touch(v, True, p)
-        name, obj, a = ctype(v.t), v.c, values[0]
+        name, obj, a = self.ct(v.t), v.c, values[0]
         if method in ("has", "delete"):
             return self.temp("bool", f"{method}_{name}(&{obj},{a})")
         if method in ("create", "find"):
@@ -636,7 +683,7 @@ class Function:
         self.guard(f"has_{name}(&{obj},{a})", "invalid entity handle", p)
         slot = f"{obj}.data[({a}).slot].value"
         if method == "read":
-            return self.temp(entity, slot)
+            return self.temp(entity, self.snapshot(v, a))
         self.emit(f"{slot}.f_{field}={values[1]};")
         return Value("void", "")
 
@@ -670,15 +717,15 @@ class Function:
             if base(store.t) != "Store":
                 raise Error(term.pos, "expected Store", "E_ENTITY")
             t = inner(store.t)
-            snapshot = self.temp(t, f"({ctype(t)}){{0}}")
+            snapshot = self.temp(t, f"({self.ct(t)}){{0}}")
             self.emit(f"if ({ok.c}){{")
             self.pending.append(Value("&" + store.t, "", store.roots))
             handle = self.value(index.args[1], t + "?")
             self.pending.pop()
             self.touch(store, False, term.pos)
-            self.emit(f"{ok.c}=has_{ctype(store.t)}(&{store.c},{handle.c});")
+            self.emit(f"{ok.c}=has_{self.ct(store.t)}(&{store.c},{handle.c});")
             self.emit(
-                f"if ({ok.c}) {snapshot.c}={store.c}.data[({handle.c}).slot].value;}}"
+                f"if ({ok.c}) {snapshot.c}={self.snapshot(store, handle.c)};}}"
             )
             self.env[k] = Value(t, snapshot.c, frozenset([k]), k)
             names.append(k)
@@ -722,7 +769,7 @@ class Function:
                     v = self.value(r, t)
                 t = v.t
                 c = "v_" + k
-                self.emit(f"{ctype(t)} {c}={v.c};")
+                self.emit(f"{self.ct(t)} {c}={v.c};")
                 if owner(t):
                     owned.append(k)
                 self.env[k] = Value(
@@ -839,11 +886,14 @@ def main():
         action="store_true",
         help="specialize proved counted loops with a checked fallback",
     )
+    parser.add_argument("--no-compact", action="store_true",
+                        help="disable automatic local Store specialization")
     args = parser.parse_args()
     if args.library and not (args.check or args.emit_c or args.inspect):
         parser.error("--library requires --check, --inspect or --emit-c")
     try:
-        comp = Compiler(args.source.read_text(encoding="utf8"), args.opt_ranges)
+        comp = Compiler(args.source.read_text(encoding="utf8"), args.opt_ranges,
+                        compact=not args.no_compact)
         code = comp.build(args.library)
         if args.check:
             return 0
