@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 from ranges01 import analyze
+from writer01 import string_output
 from batches01 import batches
 from intervals01 import (Facts, FULL, arithmetic, bounds, check_write, intersect,
                          ranged, scalar, stable, storage)
@@ -149,6 +150,8 @@ class Compiler:
             lanes = self.lanes["Array<String>"]
             code += f"#define NOVA_TEXT_LANES {lanes}\n"
             code += Path(__file__).with_name("strings01.h").read_text()
+            if any("text_writer" in entry for entry in self.info.values()):
+                code += Path(__file__).with_name("writer01.h").read_text()
         for t in self.types:
             if t == "Array<String>":
                 continue
@@ -245,6 +248,9 @@ class Compiler:
         plan = plan_store(params, ret, body, self.records) if self.compact else None
         if self.birth:
             plan = birth_plan(plan, params, body, self.records)
+        writer = None
+        if self.opt_ranges and not guards and not plan:
+            writer = string_output(params, body, ret, self.fns)
         checks = list(guards) if guards and f.fast else []
         if plan:
             local = Function(self, k, params, ret, plan)
@@ -252,6 +258,10 @@ class Compiler:
             checks.extend(f"v_{x} <= UINT32_MAX" for x in plan.bounds)
             if plan.capacity_guard:
                 checks.append(plan.capacity_guard)
+        elif writer:
+            checks.append(f"text_writable(v_{writer})")
+            local = Function(self, k, params, ret, writer=writer)
+            local.block(body, set())
         else:
             local = f
         if plan or checks:
@@ -300,6 +310,8 @@ class Compiler:
                 derived_id=plan.layout == "Dense",
                 payload_order=payload_order(self.records[plan.entity]),
             )
+        if writer:
+            self.info[k]["text_writer"] = dict(output=writer, guards=checks)
         if self.opt_ranges:
             self.info[k]["range_guards"] = guards or []
             if reservations:
@@ -325,7 +337,7 @@ class Compiler:
 
 
 class Function:
-    def __init__(self, comp, k, params, result, local=None):
+    def __init__(self, comp, k, params, result, local=None, *, writer=None):
         self.local = local
         self.comp = comp
         self.params = params
@@ -335,6 +347,9 @@ class Function:
             for x, t in params.items()
         }
         self.lines = []
+        self.writer = writer
+        if writer:
+            self.emit(f"NTextWriter out = text_begin(v_{writer});")
         self.local_types = []
         self.array_sites = {}
         self.clear_sites = {}
@@ -389,6 +404,8 @@ class Function:
     def unwind(self, start=0):
         # The emitted move clears the source frame, so either branch can
         # move an owner without requiring path-specific cleanup here.
+        if start == 0 and self.writer:
+            self.emit(f"text_finish(v_{self.writer},out);")
         for frame in reversed(self.frames[start:]):
             for k in reversed(frame):
                 self.close(self.env[k])
@@ -542,7 +559,8 @@ class Function:
             )
         if base(v.t) == "Array" and a[1] == "len":
             return Value(
-                "usize", v.c + ".len", v.roots, v.via, False, v.path + ("len",)
+                "usize", "out.len" if self.writer == v.via else v.c + ".len",
+                v.roots, v.via, False, v.path + ("len",)
             )
         t = self.comp.records.get(v.t, {}).get(a[1])
         if not t:
@@ -822,7 +840,10 @@ class Function:
             self.touch(v, True, p, m == "push")
         if v.t == "Array<String>":
             self.traps = True
-            self.emit(f'text_{m}(&{b},{a},"{p}");')
+            if self.writer == v.via:
+                self.emit(f'write_{m}(&out,{a},"{p}");')
+            else:
+                self.emit(f'text_{m}(&{b},{a},"{p}");')
             return Value("void", "")
         if array:
             n = b + ".len"

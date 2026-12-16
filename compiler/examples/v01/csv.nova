@@ -50,19 +50,17 @@ fn csv_into(text: String, fields: &mut Array<String>, ends: &mut Array<usize>) -
             loop {
                 if i < n && text.byte(i) == 34 {
                     i = i + 1
-                    var first = true
+                    fields.push("")
                     loop {
-                        let rest = text.slice_bytes(i, n)
-                        let at = find_bytes(rest, "\"")
-                        if at == rest.byte_len { return false }
-                        let piece = rest.slice_bytes(0, at)
-                        if first {
-                            fields.push(piece)
-                            first = false
-                        } else {
-                            fields.append_last(piece)
+                        if i == n { return false }
+                        if text.byte(i) != 34 {
+                            let start = i
+                            i = i + 1
+                            while i < n && text.byte(i) != 34 { i = i + 1 }
+                            if i == n { return false }
+                            fields.append_last(text.slice_bytes(start, i))
                         }
-                        i = i + at + 1
+                        i = i + 1
                         if i == n || text.byte(i) != 34 { break }
                         fields.append_last("\"")
                         i = i + 1
