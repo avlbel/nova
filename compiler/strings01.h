@@ -94,15 +94,25 @@ static inline NString text_at(const Array_0_String *a, size_t i) {
     return (NString){a->data + a->cuts[i], a->cuts[i+1] - a->cuts[i]};
 }
 
-static inline void text_push(Array_0_String *a, NString s, const char *site) {
+static inline uint32_t text_append_bytes(Array_0_String *a, NString s, const char *site) {
     size_t start = a->cuts[a->len];
     check(s.len <= UINT32_MAX - start, "string offset overflow", site);
     size_t end = start + s.len;
-    resize_frame(a->frame, a->len + 2, site);
     resize_frame(a->bytes, end, site);
     /* Even self-append only reads bytes before the current end. */
     if (s.len) memcpy(a->data + start, s.data, s.len);
-    a->cuts[++a->len] = (uint32_t)end;
+    return (uint32_t)end;
+}
+
+static inline void text_push(Array_0_String *a, NString s, const char *site) {
+    resize_frame(a->frame, a->len + 2, site);
+    uint32_t end = text_append_bytes(a, s, site);
+    a->cuts[++a->len] = end;
+}
+
+static inline void text_append_last(Array_0_String *a, NString s, const char *site) {
+    check(a->len != 0, "append_last on empty array", site);
+    a->cuts[a->len] = text_append_bytes(a, s, site);
 }
 
 static inline void text_truncate(Array_0_String *a, size_t n, const char *site) {

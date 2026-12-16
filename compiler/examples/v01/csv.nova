@@ -1,0 +1,115 @@
+// The end position means no match. An empty needle matches at zero.
+fn find_bytes(text: String, needle: String) -> usize {
+    if needle.byte_len == 0 { return 0 }
+    if needle.byte_len > text.byte_len { return text.byte_len }
+    let last = text.byte_len - needle.byte_len
+    let first = needle.byte(0)
+    var i: usize = 0
+    while i <= last {
+        if text.byte(i) == first {
+            var j: usize = 1
+            while j < needle.byte_len && text.byte(i + j) == needle.byte(j) {
+                j = j + 1
+            }
+            if j == needle.byte_len { return i }
+        }
+        i = i + 1
+    }
+    return text.byte_len
+}
+
+fn find(text: String, needle: String) -> usize {
+    return text.slice_bytes(0, find_bytes(text, needle)).len
+}
+
+// Plain text only. Keep empty pieces, including the final one.
+fn split(text: String, sep: String) -> Array<String> {
+    var parts = Array<String>()
+    var start: usize = 0
+    loop {
+        if sep.byte_len == 0 {
+            parts.push(text)
+            break
+        }
+        let rest = text.slice_bytes(start, text.byte_len)
+        let at = find_bytes(rest, sep)
+        parts.push(rest.slice_bytes(0, at))
+        if at == rest.byte_len { break }
+        start = start + at + sep.byte_len
+    }
+    return parts
+}
+
+// Decode comma-separated records. Each row end is the cumulative field count.
+// A blank record has zero fields. A trailing comma adds an empty field.
+fn csv_into(text: String, fields: &mut Array<String>, ends: &mut Array<usize>) -> bool {
+    let n = text.byte_len
+    var i: usize = 0
+    while i < n {
+        if text.byte(i) != 10 && text.byte(i) != 13 {
+            loop {
+                if i < n && text.byte(i) == 34 {
+                    i = i + 1
+                    var first = true
+                    loop {
+                        let rest = text.slice_bytes(i, n)
+                        let at = find_bytes(rest, "\"")
+                        if at == rest.byte_len { return false }
+                        let piece = rest.slice_bytes(0, at)
+                        if first {
+                            fields.push(piece)
+                            first = false
+                        } else {
+                            fields.append_last(piece)
+                        }
+                        i = i + at + 1
+                        if i == n || text.byte(i) != 34 { break }
+                        fields.append_last("\"")
+                        i = i + 1
+                    }
+                } else {
+                    let start = i
+                    while i < n {
+                        let b = text.byte(i)
+                        if b == 44 || b == 10 || b == 13 { break }
+                        if b == 34 { return false }
+                        i = i + 1
+                    }
+                    fields.push(text.slice_bytes(start, i))
+                }
+                if i == n || text.byte(i) != 44 { break }
+                i = i + 1
+            }
+        }
+        ends.push(fields.len)
+        if i < n {
+            let b = text.byte(i)
+            if b != 10 && b != 13 { return false }
+            i = i + 1
+            if b == 13 && i < n && text.byte(i) == 10 { i = i + 1 }
+        }
+    }
+    return true
+}
+
+fn parse_csv(text: String, fields: &mut Array<String>, ends: &mut Array<usize>) -> bool {
+    fields.truncate(0)
+    ends.truncate(0)
+    if csv_into(text, &mut fields, &mut ends) { return true }
+    fields.truncate(0)
+    ends.truncate(0)
+    return false
+}
+
+fn main() -> i32 {
+    let parts = split("Москва🌿Казань🌿", "🌿")
+    if parts.len != 3 || parts[1] != "Казань" || parts[2] != "" { return 1 }
+    if find("Москва🌿", "🌿") != 6 || find_bytes("Москва🌿", "🌿") != 12 { return 2 }
+    var values = Array<String>()
+    var rows = Array<usize>()
+    let data = "id,city,note\r\n1,Москва,\"a,b\"\r\n2,,\"\"\"да\"\"\nещё\""
+    if !parse_csv(data, &mut values, &mut rows) { return 3 }
+    if rows.len != 3 || rows[2] != 9 || values[5] != "a,b" { return 4 }
+    if values[7] != "" || values[8] != "\"да\"\nещё" { return 5 }
+    return 0
+}
