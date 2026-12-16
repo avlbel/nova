@@ -1,4 +1,4 @@
-"""Experimental byte scans for the checked string writer pass."""
+"""Experimental byte scans over immutable String parameters."""
 
 from compact01 import nodes
 
@@ -37,7 +37,7 @@ def exits_on(stmt, op):
 def scan_loop(stmt, lengths):
     # Only skip iterations whose sole effect is incrementing a usize.
     cond, body, _ = stmt.args
-    if len(body) not in (1, 4) or body[-1].op != "assign":
+    if len(body) not in (1, 3, 4) or body[-1].op != "assign":
         return
     dst, rhs = body[-1].args
     if dst.op != "id":
@@ -46,6 +46,7 @@ def scan_loop(stmt, lengths):
     left, step = binary(rhs, "+")
     if not named(left, index) or step.op != "literal" or step.args != ("1",):
         return
+    below = None
     if len(body) == 1:
         limit, test = binary(cond, "&&")
         if test is None:
@@ -56,12 +57,8 @@ def scan_loop(stmt, lengths):
         values = [value]
     else:
         limit = cond
-        load, stop, error, _ = body
-        if (
-            load.op != "let"
-            or not exits_on(stop, "break")
-            or not exits_on(error, "return")
-        ):
+        load, stop = body[:2]
+        if load.op != "let" or not exits_on(stop, "break"):
             return
         name, typ, read = load.args
         pair, third = binary(stop.args[0], "||")
@@ -71,7 +68,19 @@ def scan_loop(stmt, lengths):
         if first is None:
             return
         values = []
-        for test in (first, second, third, error.args[0]):
+        if len(body) == 4:
+            if not exits_on(body[2], "return"):
+                return
+            tests = (first, second, third, body[2].args[0])
+        else:
+            local, value = binary(third, "<")
+            if not named(local, name) or value.op != "literal":
+                return
+            below = value.args[0]
+            if not below.isdecimal() or not 0 < int(below) <= 255:
+                return
+            tests = (first, second)
+        for test in tests:
             local, value = binary(test, "==")
             if not named(local, name):
                 return
@@ -89,7 +98,10 @@ def scan_loop(stmt, lengths):
         return
     stops = [int(x.args[0]) for x in values]
     if len(set(stops)) == len(stops):
-        return {"text": text, "index": index, "stops": stops, "site": stmt.pos}
+        plan = {"text": text, "index": index, "stops": stops, "site": stmt.pos}
+        if below is not None:
+            plan["below"] = int(below)
+        return plan
 
 
 def scans(params, body):

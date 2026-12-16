@@ -153,7 +153,7 @@ class Compiler:
             code += Path(__file__).with_name("strings01.h").read_text()
             if any("text_writer" in entry for entry in self.info.values()):
                 code += Path(__file__).with_name("writer01.h").read_text()
-            if any("byte_scans" in entry for entry in self.info.values()):
+            if self.opt_ranges and self.opt_scans:
                 code += Path(__file__).with_name("scan01.h").read_text()
         for t in self.types:
             if t == "Array<String>":
@@ -267,7 +267,16 @@ class Compiler:
             local.block(body, set())
         else:
             local = f
-        if plan or checks:
+            # Reuse byte scans for read-only consumers after ordinary validation.
+            if (self.opt_ranges and self.opt_scans and not guards
+                    and ret == "usize" and "String" in params.values()
+                    and all(t in ("String", "usize") for t in params.values())):
+                from scan01 import scans
+                candidates = scans(params, body)
+                if candidates:
+                    local = Function(self, k, params, ret, byte_scans=candidates)
+                    local.block(body, set())
+        if plan or checks or local.scans:
             if batch:
                 lines = local.batch_lines(batch)
             else:
@@ -313,9 +322,9 @@ class Compiler:
                 derived_id=plan.layout == "Dense",
                 payload_order=payload_order(self.records[plan.entity]),
             )
+        if local.scans:
+            self.info[k]["byte_scans"] = list(local.scans.values())
         if writer:
-            if local.scans:
-                self.info[k]["byte_scans"] = list(local.scans.values())
             self.info[k]["text_writer"] = dict(output=writer, guards=checks)
         if self.opt_ranges:
             self.info[k]["range_guards"] = guards or []
@@ -342,7 +351,7 @@ class Compiler:
 
 
 class Function:
-    def __init__(self, comp, k, params, result, local=None, *, writer=None):
+    def __init__(self, comp, k, params, result, local=None, *, writer=None, byte_scans=None):
         self.local = local
         self.comp = comp
         self.params = params
@@ -353,10 +362,11 @@ class Function:
         }
         self.lines = []
         self.writer = writer
-        self.scans = {}
+        self.scans = byte_scans or {}
         if writer and comp.opt_scans:
             from scan01 import scans
             self.scans = scans(params, comp.fns[k][3])
+        if self.scans:
             for plan in self.scans.values():
                 if len(plan["stops"]) == 4:
                     self.emit(f"#ifdef NOVA_SCAN_AVX2\nNMatches {plan['cache']} = {{0}};\n#endif")
@@ -624,7 +634,11 @@ class Function:
             if a[1] not in ("len", "byte_len"):
                 raise Error(p, "unknown string field " + a[1])
             text = self.value(a[0], "String").c
-            return self.temp("usize", f"text_len({text})" if a[1] == "len" else text + ".len")
+            if a[1] == "byte_len":
+                return self.temp("usize", text + ".len")
+            fast = self.comp.opt_ranges and self.comp.opt_scans
+            name = "scan_text_len" if fast else "text_len"
+            return self.temp("usize", f"{name}({text})")
         if x.op == "field" and a[0].op == "call":
             obj = self.value(a[0])
             field = self.comp.records.get(obj.t, {}).get(a[1])
@@ -995,6 +1009,9 @@ class Function:
         self.emit("#ifdef NOVA_SCAN_AVX2")
         if len(stops) == 1:
             self.emit(f"{i}=scan_one({s},{i},{stops[0]});")
+        elif len(stops) == 2:
+            args = ",".join(map(str, stops))
+            self.emit(f"{i}=scan_pair_below({s},{i},{args},{plan['below']});")
         else:
             args = ",".join(map(str, stops))
             self.emit(f"{i}=scan_four({s},{i},&{plan['cache']},{args});")
