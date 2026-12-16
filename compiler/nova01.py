@@ -76,7 +76,8 @@ class Value:
 
 
 class Compiler:
-    def __init__(self, text, opt_ranges=False, *, compact=True, birth=True):
+    def __init__(self, text, opt_ranges=False, *, compact=True, birth=True, opt_scans=False):
+        self.opt_scans = opt_scans
         self.birth = birth
         self.compact = compact
         self.local_lanes = Counter()
@@ -152,6 +153,8 @@ class Compiler:
             code += Path(__file__).with_name("strings01.h").read_text()
             if any("text_writer" in entry for entry in self.info.values()):
                 code += Path(__file__).with_name("writer01.h").read_text()
+            if any("byte_scans" in entry for entry in self.info.values()):
+                code += Path(__file__).with_name("scan01.h").read_text()
         for t in self.types:
             if t == "Array<String>":
                 continue
@@ -311,6 +314,8 @@ class Compiler:
                 payload_order=payload_order(self.records[plan.entity]),
             )
         if writer:
+            if local.scans:
+                self.info[k]["byte_scans"] = list(local.scans.values())
             self.info[k]["text_writer"] = dict(output=writer, guards=checks)
         if self.opt_ranges:
             self.info[k]["range_guards"] = guards or []
@@ -348,6 +353,13 @@ class Function:
         }
         self.lines = []
         self.writer = writer
+        self.scans = {}
+        if writer and comp.opt_scans:
+            from scan01 import scans
+            self.scans = scans(params, comp.fns[k][3])
+            for plan in self.scans.values():
+                if len(plan["stops"]) == 4:
+                    self.emit(f"#ifdef NOVA_SCAN_AVX2\nNMatches {plan['cache']} = {{0}};\n#endif")
         if writer:
             self.emit(f"NTextWriter out = text_begin(v_{writer});")
         self.local_types = []
@@ -977,6 +989,20 @@ class Function:
             names.append(k)
         return ok, names
 
+    def scan(self, plan):
+        i, s = "v_" + plan["index"], "v_" + plan["text"]
+        stops = plan["stops"]
+        self.emit("#ifdef NOVA_SCAN_AVX2")
+        if len(stops) == 1:
+            self.emit(f"{i}=scan_one({s},{i},{stops[0]});")
+        else:
+            args = ",".join(map(str, stops))
+            self.emit(f"{i}=scan_four({s},{i},&{plan['cache']},{args});")
+            self.emit(f"if({i}<{s}.len && {s}.data[{i}]=={stops[-1]}){{")
+            self.unwind()
+            self.emit("return false;}")
+        self.emit("#else")
+
     def block(self, body, after):
         owned = [] if self.frames else [k for k, t in self.params.items() if owner(t)]
         self.frames.append(owned)
@@ -1101,6 +1127,12 @@ class Function:
                 self.moved |= moved
                 exits = yes and no
             else:
+                scan = self.scans.get(id(s))
+                if scan and self.env[scan["index"]].t != "usize":
+                    del self.scans[id(s)]
+                    scan = None
+                if scan:
+                    self.scan(scan)
                 self.loops.append(set(self.env))
                 self.loop_frames.append(len(self.frames))
                 self.emit("for(;;){")
@@ -1117,6 +1149,8 @@ class Function:
                 self.emit("}")
                 self.loops.pop()
                 self.loop_frames.pop()
+                if scan:
+                    self.emit("#endif")
 
                 def breaks(rows):
                     return any(
