@@ -1,0 +1,105 @@
+fn space(x: usize) -> bool {
+    return x == 32 || x == 9 || x == 10 || x == 13
+}
+
+// JSON array of strings. Zero means invalid, otherwise count plus one.
+fn strings(s: String) -> usize {
+    let n = s.byte_len
+    var i: usize = 0
+    var result: usize = 1
+    while i < n && space(s.byte(i)) { i = i + 1 }
+    if i == n || s.byte(i) != 91 { return 0 }
+    i = i + 1
+    loop {
+        while i < n && space(s.byte(i)) { i = i + 1 }
+        if i == n { return 0 }
+        if result == 1 && s.byte(i) == 93 { break }
+        if s.byte(i) != 34 { return 0 }
+        i = i + 1
+        loop {
+            while i < n {
+                let b = s.byte(i)
+                if b == 34 || b == 92 || b < 32 { break }
+                i = i + 1
+            }
+            if i == n || s.byte(i) < 32 { return 0 }
+            let ch = s.byte(i)
+            i = i + 1
+            if ch == 34 { break }
+            if i == n { return 0 }
+            let e = s.byte(i)
+            i = i + 1
+            if e == 117 {
+                var j: usize = 0
+                while j < 4 {
+                    if i == n { return 0 }
+                    let h = s.byte(i)
+                    if !(h >= 48 && h <= 57 || h >= 65 && h <= 70 || h >= 97 && h <= 102) { return 0 }
+                    j = j + 1
+                    i = i + 1
+                }
+            } else {
+                if e != 34 && e != 92 && e != 47 && e != 98 && e != 102 && e != 110 && e != 114 && e != 116 { return 0 }
+            }
+        }
+        result = result + 1
+        while i < n && space(s.byte(i)) { i = i + 1 }
+        if i == n { return 0 }
+        if s.byte(i) == 93 { break }
+        if s.byte(i) != 44 { return 0 }
+        i = i + 1
+    }
+    i = i + 1
+    while i < n && space(s.byte(i)) { i = i + 1 }
+    if i == n { return result }
+    return 0
+}
+
+// Count records starting with "ERR ".
+fn logs(s: String) -> usize {
+    let n = s.byte_len
+    var i: usize = 0
+    var count: usize = 0
+    while i < n {
+        if n - i >= 4 && s.byte(i) == 69 && s.byte(i + 1) == 82 && s.byte(i + 2) == 82 && s.byte(i + 3) == 32 {
+            count = count + 1
+        }
+        while i < n && s.byte(i) != 10 { i = i + 1 }
+        if i < n { i = i + 1 }
+    }
+    return count
+}
+
+// Count all occurrences of "ERR " in the byte stream.
+fn matches(s: String) -> usize {
+    let n = s.byte_len
+    var i: usize = 0
+    var count: usize = 0
+    while i < n {
+        while i < n && s.byte(i) != 69 { i = i + 1 }
+        if n - i < 4 { break }
+        if s.byte(i + 1) == 82 && s.byte(i + 2) == 82 && s.byte(i + 3) == 32 {
+            count = count + 1
+        }
+        i = i + 1
+    }
+    return count
+}
+
+fn scalars(s: String) -> usize {
+    return s.len
+}
+
+fn keep(xs: &Array<i32>, dst: &mut Array<i32>) -> usize {
+    var used: usize = 0
+    var i: usize = 0
+    while i < xs.len {
+        let v = xs[i]
+        if v >= 0 {
+            dst[used] = v
+            used = used + 1
+        }
+        i = i + 1
+    }
+    return used
+}
