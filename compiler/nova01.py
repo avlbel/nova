@@ -806,14 +806,15 @@ class Function:
         link = "Link<" + t + ">"
         b = v.c
         array = base(v.t) == "Array"
-        if m not in (
+        extend = v.t == "Array<String>" and m == "append_last"
+        if not extend and m not in (
             ("push", "remove", "truncate")
             if array
             else ("insert", "remove", "has", "get", "get_mut")
         ):
             raise Error(p, "unknown method " + m)
         self.pending.append(Value("&" + v.t, "", v.roots))
-        param = t if m in ("push", "insert") else ("usize" if array else link)
+        param = t if extend or m in ("push", "insert") else ("usize" if array else link)
         a = self.value(args[0], param).c
         self.pending.pop()
         self.touch(v, False, p, m == "push")
