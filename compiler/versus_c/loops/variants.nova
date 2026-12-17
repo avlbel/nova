@@ -1,0 +1,77 @@
+fn first(input: &Array<i32>) -> usize {
+    let end = input.len
+    var pos: usize = 0
+    while end > pos && input[pos] != 17 { pos = 1 + pos }
+    return pos
+}
+
+fn count(input: &Array<i32>) -> usize {
+    let end = input.len
+    var pos: usize = 0
+    var total: usize = 0
+    while pos < end {
+        let item = input[pos]
+        if 0 <= item { total = 1 + total }
+        pos = 1 + pos
+    }
+    return total
+}
+
+fn keep(input: &Array<i32>, output: &mut Array<i32>) -> usize {
+    let end = input.len
+    var pos: usize = 0
+    var cursor: usize = 0
+    while end > pos {
+        if 0 <= input[pos] {
+            output[cursor] = input[pos]
+            cursor = 1 + cursor
+        }
+        pos = 1 + pos
+    }
+    return cursor
+}
+
+fn shift(input: &Array<i32>, output: &mut Array<i32>) -> usize {
+    let end = input.len
+    let amount = 7
+    var pos: usize = 0
+    while end > pos {
+        let value = input[pos]
+        output[pos] = amount + value
+        pos = 1 + pos
+    }
+    return end
+}
+
+fn peak(input: &Array<i32>) -> i32 {
+    let end = input.len
+    var pos: usize = 0
+    var maximum: i32 = 0
+    while pos < end {
+        if maximum < input[pos] { maximum = input[pos] }
+        pos = 1 + pos
+    }
+    return maximum
+}
+
+fn newline(text: String) -> usize {
+    var pos: usize = 0
+    while pos < text.byte_len {
+        let ch = text.byte(pos)
+        if ch == 10 { break }
+        pos = 1 + pos
+    }
+    return pos
+}
+
+fn lines(text: String) -> usize {
+    let end = text.byte_len
+    var n: usize = 0
+    var pos: usize = 0
+    while end > pos {
+        let ch = text.byte(pos)
+        if 10 == ch { n = 1 + n }
+        pos = 1 + pos
+    }
+    return n
+}

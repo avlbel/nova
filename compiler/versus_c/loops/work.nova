@@ -1,0 +1,69 @@
+fn first(xs: &Array<i32>) -> usize {
+    var i: usize = 0
+    while i < xs.len {
+        if xs[i] == 17 { return i }
+        i = i + 1
+    }
+    return xs.len
+}
+
+fn count(xs: &Array<i32>) -> usize {
+    var n: usize = 0
+    var i: usize = 0
+    while i < xs.len {
+        if xs[i] >= 0 { n = n + 1 }
+        i = i + 1
+    }
+    return n
+}
+
+fn keep(xs: &Array<i32>, dst: &mut Array<i32>) -> usize {
+    var used: usize = 0
+    var i: usize = 0
+    while i < xs.len {
+        let v = xs[i]
+        if v >= 0 {
+            dst[used] = v
+            used = used + 1
+        }
+        i = i + 1
+    }
+    return used
+}
+
+fn shift(xs: &Array<i32>, dst: &mut Array<i32>) -> usize {
+    var i: usize = 0
+    while i < xs.len {
+        dst[i] = xs[i] + 7
+        i = i + 1
+    }
+    return i
+}
+
+fn peak(xs: &Array<i32>) -> i32 {
+    var best: i32 = 0
+    var i: usize = 0
+    while i < xs.len {
+        let v = xs[i]
+        if v > best { best = v }
+        i = i + 1
+    }
+    return best
+}
+
+fn newline(s: String) -> usize {
+    let n = s.byte_len
+    var i: usize = 0
+    while i < n && s.byte(i) != 10 { i = i + 1 }
+    return i
+}
+
+fn lines(s: String) -> usize {
+    var i: usize = 0
+    var total: usize = 0
+    while i < s.byte_len {
+        if s.byte(i) == 10 { total = total + 1 }
+        i = i + 1
+    }
+    return total
+}
