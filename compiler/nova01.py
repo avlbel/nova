@@ -76,7 +76,11 @@ class Value:
 
 
 class Compiler:
-    def __init__(self, text, opt_ranges=False, *, compact=True, birth=True, opt_scans=False):
+    def __init__(self, text, opt_ranges=False, *, compact=True, birth=True,
+                 opt_scans=False, loop_ir=None):
+        if loop_ir not in (None, "portable", "avx2", "auto"):
+            raise ValueError("unexpected loop IR backend")
+        self.loop_ir = loop_ir
         self.opt_scans = opt_scans
         self.birth = birth
         self.compact = compact
@@ -334,6 +338,15 @@ class Compiler:
                 self.info[k]["proved_arithmetic"] = sum(
                     key in batch.safe for key in f.arithmetic_sites.values())
 
+        if self.loop_ir:
+            from dataclasses import asdict
+            from loopir01 import recognize
+            from loopcode01 import emit
+            loop = recognize(params, ret, body)
+            if loop:
+                self.info[k]["loop_ir"] = asdict(loop)
+                self.done[k] = emit(loop, params, self.loop_ir, k, ctype(ret), args, self.done[k])
+
     def build(self, library=False):
         if not library and (
             "main" not in self.fns or self.fns["main"][1:3] != ({}, "i32")
@@ -342,6 +355,10 @@ class Compiler:
         for k in self.fns:
             self.visit(k, [])
         runtime = Path(__file__).with_name("runtime01.h").read_text()
+        loops = [e["loop_ir"] for e in self.info.values() if "loop_ir" in e]
+        if self.loop_ir in ("avx2", "auto") and loops:
+            from loopcode01 import prologue
+            runtime += prologue(any(plan["op"] == "filter" for plan in loops))
         return (
             runtime
             + self.declarations()
