@@ -77,7 +77,8 @@ class Value:
 
 class Compiler:
     def __init__(self, text, opt_ranges=False, *, compact=True, birth=True,
-                 opt_scans=False, loop_ir=None):
+                 opt_scans=False, loop_ir=None, fuse_loops=False):
+        self.fuse_loops = fuse_loops
         if loop_ir not in (None, "portable", "avx2", "auto"):
             raise ValueError("unexpected loop IR backend")
         self.loop_ir = loop_ir
@@ -347,6 +348,13 @@ class Compiler:
                 self.info[k]["loop_ir"] = asdict(loop)
                 self.done[k] = emit(loop, params, self.loop_ir, k, ctype(ret), args, self.done[k])
 
+        if self.fuse_loops:
+            from fusion01 import pipeline, emit_fused
+            chain = pipeline(params, ret, body, self.fns)
+            if chain:
+                self.info[k]["fusion"] = chain.describe()
+                self.done[k] = emit_fused(chain, k, self.loop_ir, self.done[k])
+
     def build(self, library=False):
         if not library and (
             "main" not in self.fns or self.fns["main"][1:3] != ({}, "i32")
@@ -356,7 +364,8 @@ class Compiler:
             self.visit(k, [])
         runtime = Path(__file__).with_name("runtime01.h").read_text()
         loops = [e["loop_ir"] for e in self.info.values() if "loop_ir" in e]
-        if self.loop_ir in ("avx2", "auto") and loops:
+        fused = any("fusion" in e for e in self.info.values())
+        if self.loop_ir in ("avx2", "auto") and (loops or fused):
             from loopcode01 import prologue
             runtime += prologue(any(plan["op"] == "filter" for plan in loops))
         return (
