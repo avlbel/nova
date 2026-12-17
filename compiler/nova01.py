@@ -1267,7 +1267,8 @@ class Function:
 
                 exits = s.op == "loop" and not breaks(a[1])
             if ((self.comp.array_math and s.op in ("var", "while")) or
-                    ((self.comp.fuse_loops or self.track_statements) and s.op in ("var", "while", "do", "assign"))):
+                    self.track_statements or
+                    (self.comp.fuse_loops and s.op in ("var", "while", "do", "assign"))):
                 self.statement_lines[id(s)] = start_line, len(self.lines)
         if not exits:
             self.unwind(len(self.frames) - 1)

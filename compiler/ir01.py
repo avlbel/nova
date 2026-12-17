@@ -1,6 +1,6 @@
 """Opt-in structured analysis IR. No rewriting before ordinary validation."""
 
-from collections import Counter
+from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass, field
 from functools import cache
 
@@ -54,6 +54,8 @@ class Op:
     may_diverge: bool = False
     proof: str = ""
     guard: int | None = None
+    less_than_len: tuple | None = None
+    total_call: bool = False
 
 
 class IR:
@@ -70,6 +72,7 @@ class IR:
         self.arithmetic = set(self.f.arithmetic_sites.values())
         site, params, self.result, body = inference.base.fns[name]
         self.ops, self.sites, self.regions = [], {}, []
+        self.uses = defaultdict(list)
         env = {}
         for k, t in params.items():
             p = self.add(site, "param", t, 0, k)
@@ -154,6 +157,7 @@ class IR:
                 v.risks = ("contract",)
         elif kind == "id":
             v.root = env[tag]
+            self.uses[v.root].append(v.id)
             v.reads = (v.root,)
         elif kind in ("index", "field", "method", "unary"):
             v.root = args[0].root
@@ -189,7 +193,8 @@ class IR:
             e = self.effects[tag]
             v.reads = ("*",) if e["reads"] else ()
             v.writes = ("*",) if e["writes"] else ()
-            if not self.facts.calls.get(id(x), {}).get("total"):
+            v.total_call = self.facts.calls.get(id(x), {}).get("total", False)
+            if not v.total_call:
                 v.risks = ("callee",) if e["may_trap"] else ()
                 v.may_diverge = e["may_diverge"]
         elif kind == "init":
@@ -328,7 +333,8 @@ def checks(ir, plan, normalize):
                     if not snapshot or (
                         bound.op == "param" and bound.type.startswith("&Array<")
                     ):
-                        facts[index.root, upper.root] = test.id
+                        test.less_than_len = (index.root, upper.root)
+                        facts[test.less_than_len] = test.id
                 return facts
         if (
             test.tag in (">=", ">", "==")
@@ -396,7 +402,9 @@ def checks(ir, plan, normalize):
     block(0, {})
 
 
-def optimize(source, *, pack=True, eliminate=True, normalize=True, budget=128):
+def optimize(
+    source, *, pack=True, eliminate=True, normalize=True, budget=128, fuse_lookup=False
+):
     front = Frontend(source, compact=False)
     front.typed, front.functions = {}, {}
     front.build(library=True)
@@ -405,8 +413,8 @@ def optimize(source, *, pack=True, eliminate=True, normalize=True, budget=128):
     final.program, final.fns = front.program, front.fns
     final.records, final.entities = front.records, front.entities
     final.narrow, final.trace, final.plans = Counter(), {}, {}
-    final.eliminate, final.lookup = eliminate, False
     graphs = {}
+    final.eliminate, final.lookup = eliminate, graphs if fuse_lookup else {}
     for name in front.done:
         facts = inference.analyze(name, {}, Plan())
         inference.plans[name] = facts
