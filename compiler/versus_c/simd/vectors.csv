@@ -1,0 +1,31 @@
+case,mode,vpaddd,scan_fill_reverse_bytes_per_group
+one,reserve,0,
+one,recheck,0,64 0 0
+one,scalar,0,0 0 0
+one,plain,18,64 64 64
+one,simd,18,64 64 64
+six,reserve,0,
+six,recheck,0,64 0 0
+six,scalar,0,0 0 0
+six,plain,61,64 0 64
+six,simd,73,64 64 64
+twenty,reserve,0,
+twenty,recheck,0,64 0 0
+twenty,scalar,0,0 0 0
+twenty,plain,67,64 0 64
+twenty,simd,107,64 64 64
+branches,reserve,0,
+branches,recheck,0,64 0 0 64 0 0
+branches,scalar,0,0 0 0 0 0 0
+branches,plain,38,64 0 64 64 0 64
+branches,simd,62,64 64 64 64 64 64
+nested,reserve,0,
+nested,recheck,0,64 0 0
+nested,scalar,0,0 0 0
+nested,plain,61,64 0 64
+nested,simd,73,64 64 64
+shared,reserve,0,
+shared,recheck,0,
+shared,scalar,0,
+shared,plain,0,
+shared,simd,0,

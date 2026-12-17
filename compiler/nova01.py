@@ -78,7 +78,10 @@ class Value:
 class Compiler:
     def __init__(self, text, opt_ranges=False, *, compact=True, birth=True,
                  opt_scans=False, loop_ir=None, fuse_loops=False, elide_frames=False,
-                 static_lanes=False, array_layout=None):
+                 static_lanes=False, array_layout=None, array_math=False):
+        if array_math and array_layout != "reserve":
+            raise ValueError("array_math requires reserve layout")
+        self.array_math = array_math
         if array_layout not in (None, "offset", "hoist", "auto", "reserve"):
             raise ValueError("unexpected array layout")
         self.array_layout = array_layout
@@ -427,6 +430,7 @@ class Function:
         self.array_sites = {}
         self.clear_sites = {}
         self.push_sites = set()
+        self.statement_lines = {}
         self.buffer_sites = {}
         self.buffer_pushes = {}
         self.arithmetic_sites = {}
@@ -1088,6 +1092,7 @@ class Function:
         for statement in reversed(body):
             suffix.append(suffix[-1] | set(statement.names()))
         for i, s in enumerate(body):
+            start_line = len(self.lines)
             p = s.pos
             a = s.args
             future = suffix[len(body) - 1 - i]
@@ -1237,6 +1242,8 @@ class Function:
                     )
 
                 exits = s.op == "loop" and not breaks(a[1])
+            if self.comp.array_math and s.op in ("var", "while"):
+                self.statement_lines[id(s)] = start_line, len(self.lines)
         if not exits:
             self.unwind(len(self.frames) - 1)
         self.frames.pop()
