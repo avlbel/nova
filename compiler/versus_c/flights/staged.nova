@@ -1,0 +1,22 @@
+struct Flight {
+    hour: usize
+    miles: usize
+}
+
+fn report(rows: &Array<Flight>, totals: &mut Array<usize>) {
+    var selected = Array<Flight>()
+    var i: usize = 0
+    while i < rows.len {
+        let flight = rows[i]
+        if flight.miles >= 1000 {
+            selected.push(flight)
+        }
+        i = i + 1
+    }
+    var j: usize = 0
+    while j < selected.len {
+        let flight = selected[j]
+        totals[flight.hour] = totals[flight.hour] + flight.miles
+        j = j + 1
+    }
+}

@@ -1,0 +1,35 @@
+// Fixed 20-column nycflights13 export. The harness verifies the schema.
+fn decimal(s: String) -> usize {
+    if s.byte_len == 0 || s.byte_len > 5 { return 100000 }
+    var value: usize = 0
+    var i: usize = 0
+    while i < s.byte_len {
+        let digit = s.byte(i)
+        if digit < 48 || digit > 57 { return 100000 }
+        value = value * 10 + (digit - 48)
+        i = i + 1
+    }
+    return value
+}
+
+fn query(text: String, totals: &mut Array<usize>) -> bool {
+    var fields = Array<String>()
+    var ends = Array<usize>()
+    if !parse_csv(text, &mut fields, &mut ends) { return false }
+    var rows = Array<Flight>()
+    var i: usize = 0
+    var start: usize = 0
+    while i < ends.len {
+        if ends[i] != start + 20 { return false }
+        if fields[start + 4].byte_len != 0 {
+            let miles = decimal(fields[start + 16])
+            let hour = decimal(fields[start + 17])
+            if hour > 23 || miles >= 100000 { return false }
+            rows.push(Flight { hour: hour, miles: miles })
+        }
+        start = ends[i]
+        i = i + 1
+    }
+    report(&rows, &mut totals)
+    return true
+}
