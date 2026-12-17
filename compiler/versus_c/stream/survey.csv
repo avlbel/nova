@@ -1,0 +1,68 @@
+group,source,base,lookup,stream,functions,decisions
+file,bench01/work.nova,ok,0,2,5,scan 4:5 10:5 forward a | compact 20:5 26:5 keep loop dependence | compact 26:5 37:5 keep earlier counter use | pair 48:5 55:5 keep producer shape | scratch 65:5 83:5 keep producer shape | scratch 69:9 74:9 forward tmp | pool 96:5 101:5 keep stride | pool 101:5 108:5 keep earlier counter use
+file,examples/v01/choose.nova,ok,0,0,1,
+file,examples/v01/compact.nova,ok,0,0,2,
+file,examples/v01/csv.nova,ok,0,0,6,
+file,examples/v01/cycle.nova,ok,0,0,2,
+file,examples/v01/stacks.nova,ok,0,0,2,
+file,examples/v01/strings.nova,ok,0,0,2,
+file,generalization/cache.nova,ok,0,0,1,
+file,generalization/tree.nova,ok,0,0,1,run 10:5 19:5 keep intervening effect
+file,generalization/world.nova,ok,0,0,1,
+file,queue/entity/access/bind1.nova,ok,0,0,1,run 12:5 20:5 keep counter
+file,queue/entity/access/bind2.nova,ok,0,0,1,run 12:5 20:5 keep counter
+file,versus_c/chains/work.nova,ok,0,0,19,
+file,versus_c/csv/study/before.nova,E_UNKNOWN,0,0,0,
+file,versus_c/demand/app.nova,E_TYPE,0,0,0,
+file,versus_c/demand/columns.nova,ok,0,0,1,
+file,versus_c/demand/native/clock.nova,ok,0,0,3,
+file,versus_c/demand/native/csv.nova,E_TYPE,0,0,0,
+file,versus_c/demand/native/fixed.nova,E_TYPE,0,0,0,
+file,versus_c/demand/native/reader.nova,E_TYPE,0,0,0,
+file,versus_c/demand/schema.nova,ok,0,0,0,
+file,versus_c/effects/flags/work.nova,ok,0,0,4,
+file,versus_c/effects/work.nova,ok,0,0,4,
+file,versus_c/flights/direct.nova,ok,0,0,1,
+file,versus_c/flights/projected.nova,E_UNKNOWN,0,0,0,
+file,versus_c/flights/query.nova,E_UNKNOWN,0,0,0,
+file,versus_c/flights/staged.nova,ok,0,1,1,report 9:5 17:5 forward selected
+file,versus_c/fusion/work.nova,ok,0,0,4,
+file,versus_c/loops/variants.nova,ok,0,0,7,
+file,versus_c/loops/work.nova,ok,0,0,7,
+file,versus_c/scan/work.nova,ok,0,0,6,strings 10:5 53:5 keep condition | strings 14:9 46:9 keep condition
+file,versus_c/study/lines.nova,ok,0,0,1,run 8:9 19:9 keep counter
+file,versus_c/text/compiled.nova,ok,0,0,4,
+file,versus_c/text/readers.nova,E_UNKNOWN,0,0,0,
+assembly,assembly/csv_before,ok,0,0,6,
+assembly,assembly/text,ok,0,0,6,one 38:5 43:5 keep mutable input
+assembly,assembly/flights,ok,0,1,10,report 110:5 118:5 forward selected
+assembly,assembly/reader_csv,ok,0,1,12,report 253:5 261:5 forward selected
+assembly,assembly/reader_fixed,ok,0,1,6,report 69:5 77:5 forward selected
+prior,original,ok,1,1,4,report 17:9 23:9 forward ids
+prior,reversed,ok,1,1,4,report 17:9 23:9 forward ids
+prior,cached,ok,1,1,4,report 18:9 24:9 forward ids
+prior,unit_left,ok,1,1,4,report 17:9 23:9 forward ids
+prior,reordered,ok,1,1,4,report 19:9 23:9 forward ids
+prior,inline,ok,1,1,4,report 17:9 23:9 forward ids
+prior,nested_calls,ok,1,1,4,report 17:9 23:9 forward ids
+prior,producer_let,ok,1,1,4,report 17:9 24:9 forward ids
+prior,commuted_sum,ok,1,1,4,report 17:9 23:9 forward ids
+prior,nested_branch,ok,1,1,4,report 18:9 24:9 forward ids
+prior,seed,ok,1,1,4,report 17:9 23:9 forward ids
+prior,final_counters,ok,1,1,4,report 17:9 23:9 forward ids
+prior,no_table,ok,1,1,4,report 17:9 23:9 forward ids
+prior_decline,extra_use,ok,0,0,4,report 17:9 23:9 keep other buffer use
+prior_decline,borrow,ok,0,0,4,report 17:9 23:9 keep other buffer use
+prior_decline,offset,ok,0,0,4,report 17:9 23:9 keep nonlocal index
+prior_decline,stride,ok,0,0,4,report 17:9 23:9 keep stride
+prior_decline,early_stop,ok,0,0,4,report 17:9 23:9 keep condition
+prior_decline,reset,ok,0,0,4,report 17:9 24:9 keep intervening effect
+prior_decline,first_counter_dependency,ok,0,0,4,report 17:9 23:9 keep final producer counter
+prior_decline,possible_trap,ok,0,0,4,report 17:9 23:9 keep producer call or borrow
+prior_decline,divergence,ok,0,0,4,report 18:9 24:9 keep producer call or borrow
+prior_decline,short_table,ok,0,1,4,report 17:9 23:9 forward ids
+prior_decline,mutable_table,ok,0,1,4,report 17:9 23:9 forward ids
+prior_decline,between,ok,0,0,4,report 17:9 24:9 keep intervening effect
+prior_decline,nonzero_start,ok,0,0,4,report 17:9 23:9 keep counter start
+prior_decline,preexisting_elements,ok,0,0,4,report 18:9 24:9 keep other buffer use
+new,summary,ok,0,1,1,summary 5:5 13:5 forward keys
