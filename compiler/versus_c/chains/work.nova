@@ -1,0 +1,158 @@
+fn keep(xs: &Array<i32>) -> Array<i32> {
+    var output = Array<i32>()
+    var i: usize = 0
+    while i < xs.len {
+        let v = xs[i]
+        if v >= 0 { output.push(v) }
+        i = i + 1
+    }
+    return output
+}
+
+fn shift(xs: &Array<i32>) -> Array<i32> {
+    var output = Array<i32>()
+    var i: usize = 0
+    while i < xs.len {
+        output.push(xs[i] + 7)
+        i = i + 1
+    }
+    return output
+}
+
+fn sum(xs: &Array<i32>) -> i32 {
+    var value: i32 = 0
+    var i: usize = 0
+    while i < xs.len {
+        value = value + xs[i]
+        i = i + 1
+    }
+    return value
+}
+
+fn below(xs: &Array<i32>) -> Array<i32> {
+    var output = Array<i32>()
+    var i: usize = 0
+    while i < xs.len {
+        let v = xs[i]
+        if v < 200 { output.push(v) }
+        i = i + 1
+    }
+    return output
+}
+
+fn plus21(xs: &Array<i32>) -> Array<i32> {
+    var output = Array<i32>()
+    var i: usize = 0
+    while i < xs.len {
+        output.push(xs[i] + 21)
+        i = i + 1
+    }
+    return output
+}
+
+fn first(xs: &Array<i32>) -> usize {
+    var i: usize = 0
+    while i < xs.len {
+        if xs[i] == 17 { return i }
+        i = i + 1
+    }
+    return xs.len
+}
+
+fn count(xs: &Array<i32>) -> usize {
+    var n: usize = 0
+    var i: usize = 0
+    while i < xs.len {
+        if xs[i] >= 0 { n = n + 1 }
+        i = i + 1
+    }
+    return n
+}
+
+fn peak(xs: &Array<i32>) -> i32 {
+    var best: i32 = 0
+    var i: usize = 0
+    while i < xs.len {
+        let v = xs[i]
+        if v > best { best = v }
+        i = i + 1
+    }
+    return best
+}
+
+fn low(xs: &Array<i32>) -> i32 {
+    var best: i32 = 0
+    var i: usize = 0
+    while i < xs.len {
+        let v = xs[i]
+        if v < best { best = v }
+        i = i + 1
+    }
+    return best
+}
+
+fn short(xs: &Array<i32>) -> i32 {
+    let a = keep(&xs)
+    return sum(&a)
+}
+
+fn classic(xs: &Array<i32>) -> i32 {
+    let a = keep(&xs)
+    let b = shift(&a)
+    return sum(&b)
+}
+
+fn compact(xs: &Array<i32>) -> i32 {
+    let a = keep(&xs)
+    let b = plus21(&a)
+    return sum(&b)
+}
+
+fn split(xs: &Array<i32>) -> i32 {
+    let a = keep(&xs)
+    let b = shift(&a)
+    let c = shift(&b)
+    let d = keep(&c)
+    let e = shift(&d)
+    let f = keep(&e)
+    return sum(&f)
+}
+
+fn window(xs: &Array<i32>) -> i32 {
+    let a = shift(&xs)
+    let b = keep(&a)
+    let c = below(&b)
+    let d = shift(&c)
+    return sum(&d)
+}
+
+fn tally(xs: &Array<i32>) -> usize {
+    let a = shift(&xs)
+    let b = below(&a)
+    return count(&b)
+}
+
+fn highest(xs: &Array<i32>) -> i32 {
+    let a = keep(&xs)
+    let b = shift(&a)
+    let c = below(&b)
+    return peak(&c)
+}
+
+fn lowest(xs: &Array<i32>) -> i32 {
+    let a = below(&xs)
+    let b = shift(&a)
+    return low(&b)
+}
+
+fn search(xs: &Array<i32>) -> usize {
+    let a = shift(&xs)
+    let b = keep(&a)
+    return first(&b)
+}
+
+fn signed_sum(xs: &Array<i32>) -> i32 {
+    let a = below(&xs)
+    let b = shift(&a)
+    return sum(&b)
+}
