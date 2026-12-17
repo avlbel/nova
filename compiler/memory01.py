@@ -1,7 +1,7 @@
 """Generate typed, non-moving lanes. Only descriptors travel through the C ABI."""
 
 
-def container_code(name, element, pool, lanes, store=False, *, probe=False, compact_fields=None, limit_type=None, layout=None):
+def container_code(name, element, pool, lanes, store=False, *, probe=False, compact_fields=None, limit_type=None, layout=None, offset=False):
     cell = f"Slot_{name}" if pool else element
     prefix = ""
     if pool:
@@ -56,11 +56,24 @@ _Static_assert(NOVA_LIMIT({limit}) > 0 && NOVA_LIMIT({limit}) < SIZE_MAX &&
 static NStack lanes_{name}[{lanes}];
 """
     # Real opens and dry runs must share one backing array in static builds.
+    reserve = f"reserve_stack(s, NOVA_BASE(i), NOVA_LIMIT({limit}), sizeof({cell}), site);"
+    if offset:
+        reserve = """#if defined(__linux__) && !defined(NOVA_STATIC_STACKS)
+    if (!s->data) {
+        size_t count = NOVA_LIMIT(int32_t), pad = (i % 64) * 16;
+        if (count > SIZE_MAX / sizeof(int32_t) - pad) pad = 0;
+        reserve_stack(s, NULL, count + pad, sizeof(int32_t), site);
+        s->data = (int32_t *)s->data + pad;
+        s->capacity = count;
+    }
+#else
+    """ + reserve + """
+#endif"""
     code += f"""
 static inline NStack *at_{name}(size_t i, const char *site) {{
     NOVA_STORAGE({cell}, {lanes}, NOVA_LIMIT({limit}))
     NStack *s = &lanes_{name}[i];
-    reserve_stack(s, NOVA_BASE(i), NOVA_LIMIT({limit}), sizeof({cell}), site);
+    {reserve}
     return s;
 }}
 static inline NStack *root_{name}(size_t *next, const char *site) {{

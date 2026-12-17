@@ -78,7 +78,10 @@ class Value:
 class Compiler:
     def __init__(self, text, opt_ranges=False, *, compact=True, birth=True,
                  opt_scans=False, loop_ir=None, fuse_loops=False, elide_frames=False,
-                 static_lanes=False):
+                 static_lanes=False, array_layout=None):
+        if array_layout not in (None, "offset", "hoist", "auto", "reserve"):
+            raise ValueError("unexpected array layout")
+        self.array_layout = array_layout
         self.static_lanes = static_lanes
         self.array_moves = {}
         self.elide_frames = elide_frames
@@ -174,7 +177,8 @@ class Compiler:
             probe = (self.elide_frames and t == "Array<i32>" and
                      any("fusion" in e for e in self.info.values()))
             count = peak if peak is not None and t == "Array<i32>" else self.lanes[t]
-            code += container_code(name, elem, pool, count, store, probe=probe)
+            code += container_code(name, elem, pool, count, store, probe=probe,
+                                   offset=bool(self.array_layout and t == "Array<i32>"))
             if store:
                 code += store_methods(name, elem)
             if pool:
@@ -367,6 +371,11 @@ class Compiler:
                 self.done[k] = emit_fused(chain, k, self.loop_ir, self.done[k],
                                           elide=self.elide_frames)
 
+        if (self.array_layout in ("auto", "hoist", "reserve") and not (plan or checks or local.scans)
+                and "loop_ir" not in self.info[k] and "fusion" not in self.info[k]):
+            from arrays01 import specialize
+            specialize(self, k, f, args)
+
     def build(self, library=False):
         if not library and (
             "main" not in self.fns or self.fns["main"][1:3] != ({}, "i32")
@@ -418,6 +427,8 @@ class Function:
         self.array_sites = {}
         self.clear_sites = {}
         self.push_sites = set()
+        self.buffer_sites = {}
+        self.buffer_pushes = {}
         self.arithmetic_sites = {}
         self.fast = {}  # Alternative lines used only after whole-function proof.
         self.reads = set()
@@ -922,6 +933,8 @@ class Function:
                 self.traps = True
                 self.emit(f'resize_frame({b}.frame,{n}+1,"{p}");')
                 self.push_sites.add(len(self.lines) - 1)
+                if v.t == "Array<i32>":
+                    self.buffer_pushes[p] = len(self.lines) - 1
                 self.fast[len(self.lines) - 1] = f"{b}.frame.stack->top = {n}+1;"
                 self.emit(f"{b}.data[{n}++]={a};")
             elif m == "truncate":
@@ -1106,6 +1119,8 @@ class Function:
                     self.facts.known[(k,)] = self.intervals[id(r)]
                 c = "v_" + k
                 self.emit(f"{self.ct(t)} {c}={v.c};")
+                if t == "Array<i32>":
+                    self.buffer_sites[p] = len(self.lines) - 1
                 self.local_types.append(t)
                 if owner(t):
                     self.array_sites[k] = len(self.lines) - 1
