@@ -1,0 +1,30 @@
+fn channel(code: usize) -> usize {
+    return code % 65
+}
+
+fn slot(x: usize) -> usize {
+    return x * 3
+}
+
+fn encode(code: usize) -> usize {
+    return slot(channel(code)) + 1
+}
+
+fn report(events: &Array<usize>, weights: &Array<usize>) -> usize {
+    if weights.len >= 194 {
+        var ids = Array<usize>()
+        var i: usize = 0
+        while i < events.len {
+            ids.push(encode(events[i]))
+            i = i + 1
+        }
+        var sum: usize = 0
+        var j: usize = 0
+        while j < ids.len {
+            sum = sum + weights[ids[j]]
+            j = j + 1
+        }
+        return sum
+    }
+    return 0
+}
