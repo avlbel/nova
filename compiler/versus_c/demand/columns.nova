@@ -1,0 +1,13 @@
+// Fixed-width bytes. Offsets need not be UTF-8 boundaries.
+// Non-digits map to the same sentinel as decimal().
+fn column(text: String, start: usize) -> usize {
+    var value: usize = 0
+    var i: usize = 0
+    while i < 5 {
+        let digit = text.byte(start + i)
+        if digit < 48 || digit > 57 { return 100000 }
+        value = value * 10 + (digit - 48)
+        i = i + 1
+    }
+    return value
+}

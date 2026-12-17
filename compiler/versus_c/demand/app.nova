@@ -1,0 +1,20 @@
+fn query(text: String, totals: &mut Array<usize>) -> bool {
+    var rows = Array<Flight>()
+    if !readFlights(text, &mut rows) { return false }
+    report(&rows, &mut totals)
+    return true
+}
+
+fn daily(text: String, totals: &mut Array<usize>) -> bool {
+    var rows = Array<Flight>()
+    if !readFlights(text, &mut rows) { return false }
+    var i: usize = 0
+    while i < rows.len {
+        let flight = rows[i]
+        if flight.number < 1000 {
+            totals[flight.day] = totals[flight.day] + flight.miles
+        }
+        i = i + 1
+    }
+    return true
+}
