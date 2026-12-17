@@ -59,15 +59,54 @@ class ArrayMath(unittest.TestCase):
     def compare(self, text, cases, traps=(), **options):
         with tempfile.TemporaryDirectory() as d:
             base = compile_app(Path(d) / "base", text, False, **options)
-            fast = compile_app(Path(d) / "fast", text, True, **options)
             expected = execute(base, cases)
             self.assertEqual((expected[0], expected[2]), (0, b""))
-            self.assertEqual(execute(fast, cases), expected)
+            refs = []
             for xs, reason in traps:
                 ref = execute(base, [xs])
                 self.assertLess(ref[0], 0)
                 self.assertIn(reason, ref[2])
-                self.assertEqual(execute(fast, [xs]), ref)
+                refs.append((xs, ref))
+            for mode in (True, "inline", "fold"):
+                with self.subTest(mode=mode):
+                    fast = compile_app(Path(d) / "fast", text, mode, **options)
+                    self.assertEqual(execute(fast, cases), expected)
+                    for xs, ref in refs:
+                        self.assertEqual(execute(fast, [xs]), ref)
+
+    def test_fold_or_keep(self):
+        for suffix, folded in (
+            ("return total", True),
+            ("return total + a1[0]", False),
+            ("if a0.len > 0 { return total + a1[0] }\nreturn total", False),
+        ):
+            text = nova("six").replace("return total", suffix)
+            c = Compiler(text, array_layout="reserve", array_math="fold")
+            code = c.build()
+            self.assertEqual("uint32_t subtotal" in code, folded)
+            self.assertEqual("uint32_t bits_a0" in code, not folded)
+        # One negative shift, nonzero accumulator, post-loop reads from
+        # two different outputs, and replay followed by fast re-entry.
+        text = (
+            nova("six")
+            .replace("x + 2", "x - 99")
+            .replace("var total: i32 = 0", "var total: i32 = 7")
+        )
+        cases = [[-7, 0, 3], [50_000_000, -50_000_000] * 64, [-50] * 31]
+        self.compare(text, cases, [([LO], b"overflow")])
+        live = text.replace("return total", "return total + a1[0] + a5[1]")
+        self.compare(live, cases, [([LO], b"overflow")])
+
+    def test_proof_boundary(self):
+        # For two additions of x+1 the bound permits x up to HI//2-1.
+        x = HI // 2 - 1
+        self.compare(
+            nova("one"),
+            [[x, x], [x + 1, -x], [-x, -x], [1]],
+            [([x + 1, x + 1], b"overflow")],
+        )
+        with self.assertRaises(ValueError):
+            Compiler(nova("one"), array_layout="reserve", array_math="unknown")
 
     def test_tails_and_reuse(self):
         rng = random.Random(5271)

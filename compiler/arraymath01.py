@@ -59,50 +59,84 @@ INDEPENDENT = """#if defined(__GNUC__) && !defined(__clang__)
 #endif"""
 
 
-def emit(source, total, outputs, reads, original):
-    # NOVA_LIMIT is at most UINT32_MAX. Peak plus |delta| fits uint32_t,
-    # even for INT32_MIN. Divide the budget by the constant width before
-    # comparing, so the guard cannot overflow even at maximum stack size.
+def emit(source, total, outputs, reads, original, mode):
+    # The proof covers *every* original prefix, including the fill itself.
+    # A speculative result is never published before this proof succeeds.
+    width = len(outputs)
     peak = max(map(abs, outputs.values()))
-    pointers = []
-    stores = []
-    lengths = []
+    pointers, stores, lengths = [], [], []
     for key, delta in outputs.items():
         pointers.append(f"int32_t *restrict out_{key} = v_{key}.data;")
-        stores.append(f"out_{key}[j] = {add('in[j]', str(delta))};")
+        if mode == "inline":
+            # Use modulo 2^32 even on inputs which would trap. Copy bits so
+            # out-of-range unsigned-to-signed casts are never required.
+            stores.append(f"uint32_t bits_{key} = (uint32_t)in[j] + {delta % 2**32}u;")
+            stores.append(f"memcpy(&out_{key}[j], &bits_{key}, sizeof(int32_t));")
+        else:
+            stores.append(f"out_{key}[j] = {add('in[j]', str(delta))};")
         lengths.append(f"v_{key}.len = count;")
     expr = "acc"
     for key in reads:
         expr = add(expr, f"out_{key}[j-1]")
-    return f"""{{
-size_t count = v_{source}->len;
-const int32_t *in = v_{source}->data;
-uint32_t peak = 0;
+    scan = """uint32_t mag = in[j]<0 ? 0u-(uint32_t)in[j] : (uint32_t)in[j];
+    if (mag>peak) peak=mag;"""
+    reverse = f"""for (size_t j=count; j>0; --j) {{
+        acc = {expr};
+    }}
+    {chr(10).join(lengths)}
+    v_{total}=acc;"""
+    if mode == "fold":
+        # No later read of these roots. Still open and reserve every stack.
+        # Each input occurs once per output, with a known additive shift.
+        shifts = sum(outputs.values()) % 2**32
+        before = f"""uint32_t subtotal = 0;
 for (size_t j=0; j<count; ++j) {{
-    uint32_t mag = in[j]<0 ? 0u-(uint32_t)in[j] : (uint32_t)in[j];
-    if (mag>peak) peak=mag;
-}}
-int32_t acc = v_{total};
-uint32_t initial = acc<0 ? 0u-(uint32_t)acc : (uint32_t)acc;
-if (initial <= INT32_MAX &&
-    (uint64_t)count * (peak + {peak}u) <= (INT32_MAX - initial) / {len(outputs)}u) {{
+    {scan}
+    subtotal += (uint32_t)in[j];
+}}"""
+        success = f"""uint32_t bits = (uint32_t)acc + subtotal * {width}u + (uint32_t)count * {shifts}u;
+    memcpy(&v_{total}, &bits, sizeof(int32_t));"""
+    elif mode == "inline":
+        # End the restrict scope before a replay via the original descriptors.
+        # Descriptors still have length zero until the check commits.
+        before = f"""{{
     {chr(10).join(pointers)}
+{INDEPENDENT}
+    for (size_t j=0; j<count; ++j) {{
+        {scan}
+        {chr(10).join(stores)}
+    }}
+}}"""
+        success = chr(10).join(pointers) + "\n    " + reverse
+    else:
+        before = f"""for (size_t j=0; j<count; ++j) {{
+    {scan}
+}}"""
+        success = f"""{chr(10).join(pointers)}
 {INDEPENDENT}
     for (size_t j=0; j<count; ++j) {{
         {chr(10).join(stores)}
     }}
-    for (size_t j=count; j>0; --j) {{
-        acc = {expr};
-    }}
-    {chr(10).join(lengths)}
-    v_{total}=acc;
+    {reverse}"""
+    # NOVA_LIMIT is at most UINT32_MAX. Peak plus |delta| fits uint32_t,
+    # even for INT32_MIN. Divide by the constant width before comparing.
+    return f"""{{
+size_t count = v_{source}->len;
+const int32_t *in = v_{source}->data;
+uint32_t peak = 0;
+{before}
+int32_t acc = v_{total};
+uint32_t initial = acc<0 ? 0u-(uint32_t)acc : (uint32_t)acc;
+if (initial <= INT32_MAX &&
+    (uint64_t)count * (peak + {peak}u) <= (INT32_MAX - initial) / {width}u) {{
+    {success}
 }} else {{
 {original}
 }}
 }}"""
 
 
-def lower(lines, spans, source, fills):
+def lower(lines, spans, source, fills, mode):
     replacements = []
     for rows, pos in fills:
         try:
@@ -111,7 +145,14 @@ def lower(lines, spans, source, fills):
             continue
         begin = spans[id(rows[pos])][0]
         end = spans[id(rows[pos + 3])][1]
-        code = emit(source, total, outputs, reads, "\n".join(lines[begin:end]))
+        selected = mode
+        if mode == "fold" and any(
+            outputs.keys() & set(s.names()) for s in rows[pos + 4 :]
+        ):
+            selected = "inline"
+        code = emit(
+            source, total, outputs, reads, "\n".join(lines[begin:end]), selected
+        )
         replacements.append((begin, end, code, len(outputs)))
     for begin, end, code, _ in sorted(replacements, reverse=True):
         lines[begin:end] = [code]

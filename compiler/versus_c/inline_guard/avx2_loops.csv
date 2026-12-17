@@ -1,0 +1,10 @@
+case,mode,bytes_per_loop
+one,scan,32 32 32
+one,inline,32 32
+one,fold,32
+six,scan,32 32 32
+six,inline,32 32
+six,fold,32
+twenty,scan,32 32 32
+twenty,inline,32 32
+twenty,fold,32
