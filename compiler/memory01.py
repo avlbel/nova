@@ -57,15 +57,18 @@ static NStack lanes_{name}[{lanes}];
 """
     # Real opens and dry runs must share one backing array in static builds.
     code += f"""
-static inline NStack *root_{name}(size_t *next, const char *site) {{
+static inline NStack *at_{name}(size_t i, const char *site) {{
     NOVA_STORAGE({cell}, {lanes}, NOVA_LIMIT({limit}))
+    NStack *s = &lanes_{name}[i];
+    reserve_stack(s, NOVA_BASE(i), NOVA_LIMIT({limit}), sizeof({cell}), site);
+    return s;
+}}
+static inline NStack *root_{name}(size_t *next, const char *site) {{
     size_t i = *next;
     while (i < {lanes} && lanes_{name}[i].depth) ++i;
     check(i < {lanes}, "no free data stack", site);
-    NStack *s = &lanes_{name}[i];
-    reserve_stack(s, NOVA_BASE(i), NOVA_LIMIT({limit}), sizeof({cell}), site);
     *next = i + 1;
-    return s;
+    return at_{name}(i, site);
 }}
 """
     if probe:

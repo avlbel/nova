@@ -77,7 +77,10 @@ class Value:
 
 class Compiler:
     def __init__(self, text, opt_ranges=False, *, compact=True, birth=True,
-                 opt_scans=False, loop_ir=None, fuse_loops=False, elide_frames=False):
+                 opt_scans=False, loop_ir=None, fuse_loops=False, elide_frames=False,
+                 static_lanes=False):
+        self.static_lanes = static_lanes
+        self.array_moves = {}
         self.elide_frames = elide_frames
         self.fuse_loops = fuse_loops
         if loop_ir not in (None, "portable", "avx2", "auto"):
@@ -132,7 +135,7 @@ class Compiler:
                 return
         raise Error(p, "invalid type " + t)
 
-    def declarations(self):
+    def declarations(self, peak=None):
         emitted = set()
 
         def record(t, path):
@@ -170,7 +173,8 @@ class Compiler:
             store = base(t) == "Store"
             probe = (self.elide_frames and t == "Array<i32>" and
                      any("fusion" in e for e in self.info.values()))
-            code += container_code(name, elem, pool, self.lanes[t], store, probe=probe)
+            count = peak if peak is not None and t == "Array<i32>" else self.lanes[t]
+            code += container_code(name, elem, pool, count, store, probe=probe)
             if store:
                 code += store_methods(name, elem)
             if pool:
@@ -237,6 +241,8 @@ class Compiler:
         f = Function(self, k, params, ret)
         if not f.block(body, set()) and ret != "void":
             raise Error(p, "missing return")
+        if self.static_lanes:
+            self.array_moves[k] = f.array_moves
         args = ", ".join(ctype(t) + " v_" + x for x, t in params.items()) or "void"
         self.done[k] = (
             ctype(ret)
@@ -368,6 +374,10 @@ class Compiler:
             raise Error("main", "expected fn main() -> i32")
         for k in self.fns:
             self.visit(k, [])
+        bodies, peak = self.done.values(), None
+        if self.static_lanes:
+            from lanes01 import lower
+            bodies, peak = lower(self, library)
         runtime = Path(__file__).with_name("runtime01.h").read_text()
         loops = [e["loop_ir"] for e in self.info.values() if "loop_ir" in e]
         fused = any("fusion" in e for e in self.info.values())
@@ -376,8 +386,8 @@ class Compiler:
             runtime += prologue(any(plan["op"] == "filter" for plan in loops))
         return (
             runtime
-            + self.declarations()
-            + "".join(self.done.values())
+            + self.declarations(peak)
+            + "".join(bodies)
             + ("" if library else "int main(void){return fn_main();}\n")
         )
 
@@ -414,6 +424,7 @@ class Function:
         self.writes = set()
         self.returns = set()
         self.moved = set()
+        self.array_moves = []
         self.pending = []
         self.loops = []
         self.traps = False
@@ -748,6 +759,8 @@ class Function:
                     v.t, v.c, v.roots if v.t.startswith("&") else frozenset(), v.path
                 )
                 if owner(v.t):
+                    if self.comp.static_lanes and v.t == "Array<i32>":
+                        self.array_moves.append(x)
                     self.emit(f"{v.c}.frame.stack=NULL;")
                 return result
         v = self.place(x)
