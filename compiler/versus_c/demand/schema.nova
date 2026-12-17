@@ -1,0 +1,9 @@
+struct Flight {
+    year: usize
+    month: usize
+    day: usize
+    number: usize
+    miles: usize
+    hour: usize
+    minute: usize
+}

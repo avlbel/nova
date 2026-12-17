@@ -1,0 +1,261 @@
+{
+  "graphs": {
+    "report:Flight": {
+      "types": {
+        "0": "Array<Flight>",
+        "1": "Array<Flight>",
+        "2": "Flight",
+        "3": "Flight",
+        "4": "Flight",
+        "5": "Flight"
+      },
+      "ops": [
+        {
+          "kind": "input",
+          "site": "149:1",
+          "value": 0,
+          "source": null,
+          "fields": []
+        },
+        {
+          "kind": "buffer",
+          "site": "150:5",
+          "value": 1,
+          "source": null,
+          "fields": []
+        },
+        {
+          "kind": "length",
+          "site": "152:15",
+          "value": 0,
+          "source": null,
+          "fields": []
+        },
+        {
+          "kind": "element",
+          "site": "153:22",
+          "value": 2,
+          "source": 0,
+          "fields": []
+        },
+        {
+          "kind": "copy",
+          "site": "153:9",
+          "value": 3,
+          "source": 2,
+          "fields": []
+        },
+        {
+          "kind": "read",
+          "site": "154:12",
+          "value": 3,
+          "source": null,
+          "fields": [
+            "miles"
+          ]
+        },
+        {
+          "kind": "append",
+          "site": "155:13",
+          "value": 1,
+          "source": 3,
+          "fields": []
+        },
+        {
+          "kind": "length",
+          "site": "160:15",
+          "value": 1,
+          "source": null,
+          "fields": []
+        },
+        {
+          "kind": "element",
+          "site": "161:22",
+          "value": 4,
+          "source": 1,
+          "fields": []
+        },
+        {
+          "kind": "copy",
+          "site": "161:9",
+          "value": 5,
+          "source": 4,
+          "fields": []
+        },
+        {
+          "kind": "read",
+          "site": "162:16",
+          "value": 5,
+          "source": null,
+          "fields": [
+            "hour"
+          ]
+        },
+        {
+          "kind": "read",
+          "site": "162:38",
+          "value": 5,
+          "source": null,
+          "fields": [
+            "hour"
+          ]
+        },
+        {
+          "kind": "read",
+          "site": "162:53",
+          "value": 5,
+          "source": null,
+          "fields": [
+            "miles"
+          ]
+        }
+      ]
+    },
+    "query:Flight": {
+      "types": {
+        "0": "Array<Flight>"
+      },
+      "ops": [
+        {
+          "kind": "buffer",
+          "site": "167:5",
+          "value": 0,
+          "source": null,
+          "fields": []
+        },
+        {
+          "kind": "produce",
+          "site": "168:9",
+          "value": 0,
+          "source": null,
+          "fields": []
+        },
+        {
+          "kind": "call",
+          "site": "169:5",
+          "value": 0,
+          "source": null,
+          "fields": [
+            "hour",
+            "miles"
+          ]
+        }
+      ]
+    },
+    "daily:Flight": {
+      "types": {
+        "0": "Array<Flight>",
+        "1": "Flight",
+        "2": "Flight"
+      },
+      "ops": [
+        {
+          "kind": "buffer",
+          "site": "174:5",
+          "value": 0,
+          "source": null,
+          "fields": []
+        },
+        {
+          "kind": "produce",
+          "site": "175:9",
+          "value": 0,
+          "source": null,
+          "fields": []
+        },
+        {
+          "kind": "length",
+          "site": "177:15",
+          "value": 0,
+          "source": null,
+          "fields": []
+        },
+        {
+          "kind": "element",
+          "site": "178:22",
+          "value": 1,
+          "source": 0,
+          "fields": []
+        },
+        {
+          "kind": "copy",
+          "site": "178:9",
+          "value": 2,
+          "source": 1,
+          "fields": []
+        },
+        {
+          "kind": "read",
+          "site": "179:12",
+          "value": 2,
+          "source": null,
+          "fields": [
+            "number"
+          ]
+        },
+        {
+          "kind": "read",
+          "site": "180:20",
+          "value": 2,
+          "source": null,
+          "fields": [
+            "day"
+          ]
+        },
+        {
+          "kind": "read",
+          "site": "180:41",
+          "value": 2,
+          "source": null,
+          "fields": [
+            "day"
+          ]
+        },
+        {
+          "kind": "read",
+          "site": "180:55",
+          "value": 2,
+          "source": null,
+          "fields": [
+            "miles"
+          ]
+        }
+      ]
+    }
+  },
+  "sites": [
+    {
+      "caller": "query",
+      "site": "168:9",
+      "producer": "readFlights",
+      "fields": [
+        "hour",
+        "miles"
+      ],
+      "target": "novaSpec0_readFlights",
+      "library_columns": [
+        4,
+        16,
+        17
+      ]
+    },
+    {
+      "caller": "daily",
+      "site": "175:9",
+      "producer": "readFlights",
+      "fields": [
+        "day",
+        "miles",
+        "number"
+      ],
+      "target": "novaSpec1_readFlights",
+      "library_columns": [
+        3,
+        4,
+        11,
+        16,
+        17
+      ]
+    }
+  ]
+}
