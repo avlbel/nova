@@ -31,6 +31,7 @@ def analyze(body, source, f):
         and all(p["type"] == ARRAY and p["above"] is None for p in f.placement)
     )
     groups = []
+    fills = []
     calls = set()
     owners = set()
     allowed = set()
@@ -76,6 +77,7 @@ def analyze(body, source, f):
                 allowed.add(id(call.args[0].args[0]))
                 calls.add(id(call))
                 groups.append((key, sites.pop(key), call.pos))
+            fills.append((rows, i))
             i += 2
 
     visit(body)
@@ -87,7 +89,7 @@ def analyze(body, source, f):
             allowed.add(id(n.args[0]))
         if n.op == "id" and n.args[0] in owners:
             need(id(n) in allowed)
-    return groups
+    return groups, fills
 
 
 def specialize(c, key, f, args):
@@ -96,7 +98,7 @@ def specialize(c, key, f, args):
         return
     source = next(iter(params))
     try:
-        plan = analyze(body, source, f)
+        plan, fills = analyze(body, source, f)
     except Unknown:
         return
     bound = source_limit(body[0], source)
@@ -125,6 +127,12 @@ def specialize(c, key, f, args):
         # Root, no aliases. The original open/leave and all numeric traps stay.
         lines[decl] += f'\nresize_frame(v_{owner}.frame,{n},"{push}");'
         lines[f.buffer_pushes[push]] = ""
+    if c.array_math:
+        from arraymath01 import lower
+
+        optimized = lower(lines, f.statement_lines, source, fills)
+        if optimized:
+            c.info[key]["array_math"] = optimized
     slow = c.done[key].replace(f" fn_{key}(", f" grow_{key}(", 1)
     c.done[key] = (
         "static "
