@@ -1,0 +1,43 @@
+struct Status {
+    low: usize
+    active: usize
+}
+
+fn count(value: usize) -> usize {
+    var rest: usize = value
+    var sum: usize = 0
+    var i: usize = 0
+    while i < 64 {
+        sum = sum + rest % 2
+        rest = rest / 2
+        i = i + 1
+    }
+    return sum
+}
+
+fn describe(value: usize) -> Status {
+    let n = count(value)
+    return Status {low: value % 256, active: n}
+}
+
+fn prefixes(xs: &Array<usize>) -> usize {
+    var sum: usize = 0
+    var i: usize = 0
+    while i < xs.len {
+        let product = describe(xs[i])
+        sum = sum + product.low
+        i = i + 1
+    }
+    return sum
+}
+
+fn both(xs: &Array<usize>) -> usize {
+    var sum: usize = 0
+    var i: usize = 0
+    while i < xs.len {
+        let product = describe(xs[i])
+        sum = sum + product.low + product.active
+        i = i + 1
+    }
+    return sum
+}

@@ -1,0 +1,46 @@
+struct Product {
+    prefix: usize
+    digit: usize
+}
+
+// EAN-13, twelve input digits. Leading zeros are implicit.
+fn checksum(payload: usize) -> usize {
+    var rest: usize = payload
+    var sum: usize = 0
+    var i: usize = 0
+    while i < 6 {
+        sum = sum + rest % 10 * 3
+        rest = rest / 10
+        sum = sum + rest % 10
+        rest = rest / 10
+        i = i + 1
+    }
+    return (10 - sum % 10) % 10
+}
+
+fn describe(payload: usize) -> Product {
+    let check = checksum(payload)
+    return Product {prefix: payload / 1000000000 % 1000, digit: check}
+}
+
+fn prefixes(xs: &Array<usize>) -> usize {
+    var sum: usize = 0
+    var i: usize = 0
+    while i < xs.len {
+        let product = describe(xs[i])
+        sum = sum + product.prefix
+        i = i + 1
+    }
+    return sum
+}
+
+fn both(xs: &Array<usize>) -> usize {
+    var sum: usize = 0
+    var i: usize = 0
+    while i < xs.len {
+        let product = describe(xs[i])
+        sum = sum + product.prefix + product.digit
+        i = i + 1
+    }
+    return sum
+}

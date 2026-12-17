@@ -110,6 +110,7 @@ class Compiler:
         self.text = False
         self.max_bound = 0
         self.lanes = Counter()
+        self._proved_scalar_arithmetic = frozenset()
         self.done = {}
         self.info = {}
         self.serial = 0
@@ -250,6 +251,11 @@ class Compiler:
         f = Function(self, k, params, ret)
         if not f.block(body, set()) and ret != "void":
             raise Error(p, "missing return")
+        # Only the experimental, validated interval pass supplies these
+        # names. Preserve div/mod, index, range and memory checks.
+        if k in self._proved_scalar_arithmetic:
+            for index in f.arithmetic_sites:
+                f.lines[index] = ""
         if self.static_lanes:
             self.array_moves[k] = f.array_moves
         args = ", ".join(ctype(t) + " v_" + x for x, t in params.items()) or "void"
