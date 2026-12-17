@@ -1,0 +1,16 @@
+struct Wanted {
+    year: bool
+    month: bool
+    day: bool
+    number: bool
+    miles: bool
+    hour: bool
+    minute: bool
+}
+
+fn readFlights(text: String, rows: &mut Array<Flight>) -> bool {
+    return selected(text, &mut rows, Wanted {
+        year: true, month: true, day: true, number: true,
+        miles: true, hour: true, minute: true
+    })
+}

@@ -1,0 +1,109 @@
+// The same scanner serves every request. Bit i selects physical column i.
+fn scanFields(text: String, fields: &mut Array<String>, bits: usize, width: usize) -> bool {
+    let n = text.byte_len
+    let limit = 100000 * width
+    var i: usize = 0
+    while i < n {
+        if fields.len >= limit { return false }
+        var keep = bits
+        var col: usize = 0
+        loop {
+            let start = i
+            while i < n {
+                let b = text.byte(i)
+                if b == 44 || b == 10 || b == 13 { break }
+                if b == 34 { return false }
+                i = i + 1
+            }
+            if keep % 2 == 1 { fields.push(text.slice_bytes(start, i)) }
+            keep = keep / 2
+            if i == n || text.byte(i) != 44 { break }
+            col = col + 1
+            if col >= 20 { return false }
+            i = i + 1
+        }
+        if col != 19 { return false }
+        if i < n {
+            let b = text.byte(i)
+            i = i + 1
+            if b == 13 && i < n && text.byte(i) == 10 { i = i + 1 }
+        }
+    }
+    return true
+}
+
+fn selected(text: String, rows: &mut Array<Flight>, need: Wanted) -> bool {
+    var fields = Array<String>()
+    var ends = Array<usize>()
+    // dep_time, distance and hour are mandatory for filtering and validation.
+    var bits: usize = 196624
+    var width: usize = 0
+    var y: usize = 0
+    if need.year {
+        bits = bits + 2
+        width = width + 1
+    }
+    var m = width
+    if need.month {
+        bits = bits + 4
+        width = width + 1
+    }
+    var d = width
+    if need.day {
+        bits = bits + 8
+        width = width + 1
+    }
+    var dep = width
+    width = width + 1
+    var num = width
+    if need.number {
+        bits = bits + 2048
+        width = width + 1
+    }
+    var dist = width
+    var h = width + 1
+    width = width + 2
+    var mins = width
+    if need.minute {
+        bits = bits + 262144
+        width = width + 1
+    }
+    let fast = width < 8 && text.byte_len <= 4194304 && scanFields(text, &mut fields, bits, width)
+    if !fast {
+        if !parse_csv(text, &mut fields, &mut ends) { return false }
+        y = 1
+        m = 2
+        d = 3
+        dep = 4
+        num = 11
+        dist = 16
+        h = 17
+        mins = 18
+        width = 20
+    }
+    var start: usize = 0
+    var i: usize = 0
+    while (fast && start < fields.len) || (!fast && i < ends.len) {
+        if !fast && ends[i] != start + 20 { return false }
+        if fields[start + dep].byte_len != 0 {
+            let miles = decimal(fields[start + dist])
+            let hour = decimal(fields[start + h])
+            if hour > 23 || miles >= 100000 { return false }
+            var year: usize = 0
+            var month: usize = 0
+            var day: usize = 0
+            var number: usize = 0
+            var minute: usize = 0
+            if need.year { year = decimal(fields[start + y]) }
+            if need.month { month = decimal(fields[start + m]) }
+            if need.day { day = decimal(fields[start + d]) }
+            if need.number { number = decimal(fields[start + num]) }
+            if need.minute { minute = decimal(fields[start + mins]) }
+            rows.push(Flight { year: year, month: month, day: day, number: number,
+                              miles: miles, hour: hour, minute: minute })
+        }
+        start = start + width
+        i = i + 1
+    }
+    return true
+}

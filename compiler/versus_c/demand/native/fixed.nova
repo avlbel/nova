@@ -1,0 +1,27 @@
+fn selected(text: String, rows: &mut Array<Flight>, need: Wanted) -> bool {
+    if text.byte_len % 40 != 0 { return false }
+    var start: usize = 0
+    while start < text.byte_len {
+        let active = column(text, start)
+        if active > 1 { return false }
+        if active == 1 {
+            let miles = column(text, start + 25)
+            let hour = column(text, start + 30)
+            if hour > 23 || miles >= 100000 { return false }
+            var year: usize = 0
+            var month: usize = 0
+            var day: usize = 0
+            var number: usize = 0
+            var minute: usize = 0
+            if need.year { year = column(text, start + 5) }
+            if need.month { month = column(text, start + 10) }
+            if need.day { day = column(text, start + 15) }
+            if need.number { number = column(text, start + 20) }
+            if need.minute { minute = column(text, start + 35) }
+            rows.push(Flight { year: year, month: month, day: day, number: number,
+                              miles: miles, hour: hour, minute: minute })
+        }
+        start = start + 40
+    }
+    return true
+}

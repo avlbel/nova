@@ -1,0 +1,28 @@
+struct Clock {
+    hour: usize
+    minute: usize
+    second: usize
+}
+struct Parts {
+    second: bool
+    minute: bool
+    hour: bool
+}
+fn split(seconds: usize, out: &mut Array<Clock>) -> bool {
+    return parts(seconds, &mut out, Parts {hour: true, minute: true, second: true})
+}
+fn parts(seconds: usize, out: &mut Array<Clock>, need: Parts) -> bool {
+    var h: usize = 0
+    var m: usize = 0
+    var s: usize = 0
+    if need.hour { h = seconds / 3600 % 24 }
+    if need.minute { m = seconds / 60 % 60 }
+    if need.second { s = seconds % 60 }
+    out.push(Clock {hour: h, minute: m, second: s})
+    return true
+}
+fn minutes(seconds: usize) -> usize {
+    var rows = Array<Clock>()
+    if !split(seconds, &mut rows) { return 60 }
+    return rows[0].minute
+}
