@@ -376,6 +376,14 @@ class Compiler:
                 self.done[k] = emit_fused(chain, k, self.loop_ir, self.done[k],
                                           elide=self.elide_frames)
 
+            elif not (guards or plan or checks or local.scans):
+                from recordfusion01 import lower as fuse_records
+                merged = fuse_records(params, ret, body, self.records, f)
+                if merged:
+                    self.info[k]["record_fusion"] = True
+                    self.done[k] = (f"void fn_{k}({args}) {{\n"
+                                    + "\n".join(merged) + "\n}\n")
+
         if (self.array_layout in ("auto", "hoist", "reserve") and not (plan or checks or local.scans)
                 and "loop_ir" not in self.info[k] and "fusion" not in self.info[k]):
             from arrays01 import specialize
@@ -1244,7 +1252,8 @@ class Function:
                     )
 
                 exits = s.op == "loop" and not breaks(a[1])
-            if self.comp.array_math and s.op in ("var", "while"):
+            if ((self.comp.array_math and s.op in ("var", "while")) or
+                    (self.comp.fuse_loops and s.op in ("var", "while", "do", "assign"))):
                 self.statement_lines[id(s)] = start_line, len(self.lines)
         if not exits:
             self.unwind(len(self.frames) - 1)

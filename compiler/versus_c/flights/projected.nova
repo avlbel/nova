@@ -1,0 +1,48 @@
+// Manual control for the 20-column snapshot. Fall back on quoted CSV.
+fn project(text: String, fields: &mut Array<String>) -> bool {
+    let n = text.byte_len
+    var i: usize = 0
+    while i < n {
+        var col: usize = 0
+        loop {
+            let start = i
+            while i < n {
+                let b = text.byte(i)
+                if b == 44 || b == 10 || b == 13 { break }
+                if b == 34 { return false }
+                i = i + 1
+            }
+            if col == 4 || col == 16 || col == 17 {
+                fields.push(text.slice_bytes(start, i))
+            }
+            if i == n || text.byte(i) != 44 { break }
+            col = col + 1
+            i = i + 1
+        }
+        if col != 19 { return false }
+        if i < n {
+            let b = text.byte(i)
+            i = i + 1
+            if b == 13 && i < n && text.byte(i) == 10 { i = i + 1 }
+        }
+    }
+    return true
+}
+
+fn projected(text: String, totals: &mut Array<usize>) -> bool {
+    var fields = Array<String>()
+    if !project(text, &mut fields) { return query(text, &mut totals) }
+    var rows = Array<Flight>()
+    var start: usize = 0
+    while start < fields.len {
+        if fields[start].byte_len != 0 {
+            let miles = decimal(fields[start + 1])
+            let hour = decimal(fields[start + 2])
+            if hour > 23 || miles >= 100000 { return false }
+            rows.push(Flight { hour: hour, miles: miles })
+        }
+        start = start + 3
+    }
+    report(&rows, &mut totals)
+    return true
+}
