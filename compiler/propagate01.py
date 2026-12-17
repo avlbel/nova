@@ -269,8 +269,16 @@ class Local(Function):
     track_statements = True
 
     def __init__(self, comp, k, params, ret, width):
+        self.values = {}
         self.width = width
         super().__init__(comp, k, params, ret)
+
+    def eval(self, x, want=None):
+        start = len(self.lines)
+        v = super().eval(x, want)
+        if self.comp.lookup and v.t == "usize":
+            self.values[id(x)] = start, len(self.lines), v.c
+        return v
 
     def ct(self, t):
         if self.width and t == ARRAY:
@@ -300,7 +308,7 @@ class Output(Compiler):
             if site in plan.indices and self.eliminate:
                 f.lines[i] = f.fast[i]
                 indices.append(site)
-        fused = self.lookup and self.eliminate and fuse(body, params, ret, plan, f)
+        fused = self.eliminate and k in self.lookup and fuse(self.lookup[k], f)
         self.trace[k] = {
             "fused": fused,
             "result": plan.result if scalar(ret) == "usize" else None,
@@ -328,7 +336,13 @@ class Output(Compiler):
 
 def optimize(source, *, pack=True, eliminate=True, budget=128, fuse_lookup=False):
     """No entry assumptions. Contexts refine results only at individual calls."""
-    base = Capture(source, compact=False)
+    if fuse_lookup:
+        from ir01 import IR, Frontend, checks
+
+        base = Frontend(source, compact=False)
+        base.functions = {}
+    else:
+        base = Capture(source, compact=False)
     base.typed = {}
     base.build(library=True)
     inference = Inference(base, budget)
@@ -338,7 +352,14 @@ def optimize(source, *, pack=True, eliminate=True, budget=128, fuse_lookup=False
     final.program, final.fns = base.program, base.fns
     final.records, final.entities = base.records, base.entities
     final.plans, final.eliminate = plans, eliminate
-    final.lookup = fuse_lookup
+    final.lookup = {}
+    if fuse_lookup and eliminate:
+        # Keep the original API's storage and guard counters. Use IR proofs
+        # only to decide whether the two loops may share an iteration.
+        for name, plan in plans.items():
+            if plan.array:
+                graph = final.lookup[name] = IR(inference, name)
+                checks(graph, Plan(), normalize=True)
     final.narrow, final.trace = Counter(), {}
     final.build(library=True)
     return final, {

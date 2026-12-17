@@ -1,75 +1,121 @@
-"""Fuse an independent scalar map and checked table sum on the proven path."""
+"""Forward a private array element from a total map to its only fold."""
 
-from ranges01 import Unknown, binary, increment, method, name, need, number
+from itertools import pairwise
 
-
-def zero(row):
-    need(row.op == "var" and row.args[1] == "usize" and number(row.args[2]) == 0)
-    return row.args[0]
+from ranges01 import Unknown, need
 
 
-def each(loop, counter):
-    need(loop.op == "while")
-    cond, steps, _ = loop.args
-    left, right = binary(cond, "<")
-    need(name(left) == counter and right.op == "field" and right.args[1] == "len")
-    need(len(steps) == 2)
-    increment(steps[1], counter)
-    return name(right.args[0]), steps[0]
+def literal_var(ir, v):
+    return v.op == "var" and v.type == "usize" and ir.ops[v.inputs[0]].op == "literal"
 
 
-def recognize(rows, params, plan):
-    need(len(rows) == 7)
-    decl, i, first, total, j, second, ret = rows
-    need(decl.op == "var" and decl.args[0] == plan.array and decl.args[2].op == "init")
-    source, action = each(first, zero(i))
-    need(params.get(source) == "&Array<usize>")
-    target, call = method(action, "push")
-    need(target == plan.array and call.op == "call")
-    head, args = call.args
-    need(head.op == "id" and len(args) == 1 and args[0].op == "index")
-    need(name(args[0].args[0]) == source and name(args[0].args[1]) == zero(i))
-    need(plan.calls.get(id(call), {}).get("total"))
-    tmp, add = each(second, zero(j))
-    acc = zero(total)
-    need(tmp == target and add.op == "assign" and name(add.args[0]) == acc)
-    left, read = binary(add.args[1], "+")
-    need(name(left) == acc and read.op == "index" and id(read) in plan.indices)
-    table, index = read.args
-    need(params.get(name(table)) == "&Array<usize>" and index.op == "index")
-    need(name(index.args[0]) == tmp and name(index.args[1]) == zero(j))
-    need(ret.op == "return" and ret.args[0] and name(ret.args[0]) == acc)
-    return source, name(head), name(table), acc, add.args[1].pos
+def counted(ir, loop):
+    """Use the same comparison witness as the overflow proof for the step."""
+    (test,) = ir.inputs(loop)
+    need(test.less_than_len)
+    counter, bound = test.less_than_len
+    start = ir.ops[counter]
+    need(literal_var(ir, start) and start.scope == loop.scope)
+    need(int(ir.ops[start.inputs[0]].tag) == 0)
+    # First reference is in the test. No initialization via an alias.
+    need(ir.uses[counter][0] in test.inputs)
+    body = [ir.ops[k] for k in ir.regions[loop.regions[0]]]
+    need(len(body) >= 2 and body[-1].op == "assign" and body[-1].root == start.id)
+    step, dst = ir.inputs(body[-1])
+    need(dst.op == "id" and step.tag == "+" and step.guard == test.id)
+    need(any(x.op == "literal" and int(x.tag) == 1 for x in ir.inputs(step)))
+    return counter, ir.ops[bound], body
 
 
-def fuse(body, params, ret, plan, f):
-    if not plan.array or ret != "usize":
-        return False
-    # Match the entire branch. No subsequent use of the buffer or counters.
-    blocks = [body] + [r.args[1] for r in body if r.op == "if"]
-    for rows in blocks:
-        try:
-            src, mapper, table, acc, pos = recognize(rows, params, plan)
-        except Unknown:
-            continue
-        _, i, _, total, _, second, _ = rows
-        spans = f.statement_lines
-        start = spans[id(i)][0]
-        stop = spans[id(second)][1]
-        a, b = spans[id(total)]
-        lines = f.lines
-        # The original frame still opens. On insufficient capacity the original
-        # producer must trap before the consumer can overflow its accumulator.
-        frame = f"v_{plan.array}.frame"
-        fast = f"""
-if (v_{src}->len <= {frame}.stack->capacity - {frame}.mark) {{
-    for (size_t cursor=0; cursor<v_{src}->len; ++cursor) {{
-        size_t key=fn_{mapper}(v_{src}->data[cursor]);
-        size_t weight=v_{table}->data[key];
-        check(v_{acc} <= SIZE_MAX-weight,"overflow","{pos}");
-        v_{acc} += weight;
-    }}
-}} else {{"""
-        lines[start:stop] = lines[a:b] + [fast] + lines[start:a] + lines[b:stop] + ["}"]
-        return True
+def scalar(ir, v, allowed):
+    """Only independent, terminating scalar computations may cross the fold."""
+    need(v.type in ("usize", "Array<usize>"))
+    need(not (v.risks or v.writes or v.may_diverge))
+    if v.op == "id":
+        binding = ir.ops[v.root]
+        need(
+            v.root in allowed
+            or (binding.op == "param" and binding.type in ("usize", "&Array<usize>"))
+        )
+    if v.op == "call":
+        need(v.total_call)
+    for arg in ir.inputs(v):
+        scalar(ir, arg, allowed)
+
+
+def recognize(ir, first, second):
+    i, src, producer = counted(ir, first)
+    j, tmp, consumer = counted(ir, second)
+    need(src.op == "param" and src.type == "&Array<usize>")
+    need(tmp.op == "var" and tmp.scope == first.scope and tmp.type == "Array<usize>")
+    need(ir.ops[tmp.inputs[0]].op == "init")
+    local = {i}
+    for binding in producer[:-2]:
+        need(binding.op == "let" and binding.type == "usize")
+        scalar(ir, ir.ops[binding.inputs[0]], local)
+        local.add(binding.id)
+    need(producer[-2].op == "do")
+    (push,) = ir.inputs(producer[-2])
+    need(push.op == "method" and push.tag == "push" and push.root == tmp.id)
+    value = ir.ops[push.inputs[1]]
+    scalar(ir, value, local)
+    need(len(consumer) == 2 and consumer[0].op == "assign")
+    seed = ir.ops[consumer[0].root]
+    need(seed.op == "var" and seed.type == "usize" and seed.id not in (i, j))
+    fold, dst = ir.inputs(consumer[0])
+    need(dst.op == "id" and fold.op == "binary" and fold.tag == "+")
+    for arg in ir.inputs(fold):
+        scalar(ir, arg, {seed.id, j, tmp.id})
+    # Exactly push, len and a single indexed read. No aliases or later uses.
+    need(len(ir.uses[tmp.id]) == 3)
+    reads = [v for v in ir.ops if v.op == "index" and v.root == tmp.id]
+    need(len(reads) == 1 and reads[0].guard == second.inputs[0])
+    return src, tmp, producer, consumer, value, reads[0]
+
+
+def fuse(ir, f):
+    def span(v):
+        return f.statement_lines[ir.sites[v.id]]
+
+    for region in ir.regions:
+        # Scalar literal declarations can move before either loop.
+        rows = (ir.ops[k] for k in region if not literal_var(ir, ir.ops[k]))
+        for first, second in pairwise(rows):
+            if first.op != "while" or second.op != "while":
+                continue
+            try:
+                src, tmp, producer, consumer, value, read = recognize(ir, first, second)
+            except Unknown:
+                continue
+            start, end = span(first)
+            other, stop = span(second)
+            _, p, key = f.values[ir.sites[value.id]]
+            a, b, out = f.values[ir.sites[read.id]]
+            lines = f.lines
+            # Keep each loop's own locals and both final counter values.
+            fast = (
+                lines[start : span(producer[0])[0]]
+                + ["size_t forwarded; {"]
+                + lines[span(producer[0])[0] : p]
+                + [f"forwarded={key}; }}"]
+                + lines[span(consumer[0])[0] : a]
+                + [f"size_t {out}=forwarded;"]
+                + lines[b : span(consumer[-1])[1]]
+                + lines[span(producer[-1])[0] : end]
+            )
+            # A capacity trap must still precede any failure in the fold.
+            frame = f"v_{tmp.tag}.frame"
+            guard = (
+                f"if (v_{src.tag}->len <= {frame}.stack->capacity - {frame}.mark) {{"
+            )
+            lines[start:stop] = (
+                lines[end:other]
+                + [guard]
+                + fast
+                + ["} else {"]
+                + lines[start:end]
+                + lines[other:stop]
+                + ["}"]
+            )
+            return True
     return False
