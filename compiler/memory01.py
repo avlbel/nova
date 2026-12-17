@@ -1,7 +1,7 @@
 """Generate typed, non-moving lanes. Only descriptors travel through the C ABI."""
 
 
-def container_code(name, element, pool, lanes, store=False, *, compact_fields=None, limit_type=None, layout=None):
+def container_code(name, element, pool, lanes, store=False, *, probe=False, compact_fields=None, limit_type=None, layout=None):
     cell = f"Slot_{name}" if pool else element
     prefix = ""
     if pool:
@@ -54,15 +54,40 @@ _Static_assert(NOVA_LIMIT({limit}) > 0 && NOVA_LIMIT({limit}) < SIZE_MAX &&
                NOVA_LIMIT({limit}) <= UINT32_MAX,
                "invalid data stack capacity");
 static NStack lanes_{name}[{lanes}];
-static inline {name} open_{name}(NStack *parent, {capacity}const char *site) {{
+"""
+    # Real opens and dry runs must share one backing array in static builds.
+    code += f"""
+static inline NStack *root_{name}(size_t *next, const char *site) {{
     NOVA_STORAGE({cell}, {lanes}, NOVA_LIMIT({limit}))
+    size_t i = *next;
+    while (i < {lanes} && lanes_{name}[i].depth) ++i;
+    check(i < {lanes}, "no free data stack", site);
+    NStack *s = &lanes_{name}[i];
+    reserve_stack(s, NOVA_BASE(i), NOVA_LIMIT({limit}), sizeof({cell}), site);
+    *next = i + 1;
+    return s;
+}}
+"""
+    if probe:
+        # A lower bound, never a count of all idle lanes. Releasing a frame
+        # can only increase availability. Every real open invalidates it.
+        code += f"""
+static size_t ready_{name};
+static void ensure_{name}(size_t need, const char *const *sites) {{
+    size_t next = 0;
+    for (size_t j = 0; j < need; ++j)
+        root_{name}(&next, sites[j]);
+    ready_{name} = need;
+}}
+"""
+    invalidate = f"ready_{name} = 0;" if probe else ""
+    code += f"""
+static inline {name} open_{name}(NStack *parent, {capacity}const char *site) {{
+    {invalidate}
     NStack *s = parent;
     if (!s) {{
-        size_t i = 0;
-        while (i < {lanes} && lanes_{name}[i].depth) ++i;
-        check(i < {lanes}, "no free data stack", site);
-        s = &lanes_{name}[i];
-        reserve_stack(s, NOVA_BASE(i), NOVA_LIMIT({limit}), sizeof({cell}), site);
+        size_t next = 0;
+        s = root_{name}(&next, site);
     }}
     {name} v = {{0}};
     v.frame = enter_frame(s);

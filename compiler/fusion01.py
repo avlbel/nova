@@ -227,18 +227,28 @@ for (;i<n;++i) {{
 }}"""
 
 
-def emit_fused(chain, name, backend, original):
+def frame_checks(sites, elide):
+    if elide:
+        locations = ", ".join(f'"{site}"' for site in sites)
+        return f"""if (ready_Array_0_i32 < {len(sites)}) {{
+    static const char *const sites[] = {{{locations}}};
+    ensure_Array_0_i32({len(sites)}, sites);
+}}"""
+    opens = "\n".join(
+        f'Array_0_i32 a{j}=open_Array_0_i32(NULL,"{site}");'
+        for j, site in enumerate(sites)
+    )
+    closes = "\n".join(
+        f"leave_frame(&a{j}.frame);" for j in reversed(range(len(sites)))
+    )
+    return opens + "\n" + closes
+
+
+def emit_fused(chain, name, backend, original, *, elide=False):
     ret = "size_t" if chain.stages[-1].op in ("scan", "count") else "int32_t"
     old = original.replace(f"{ret} fn_{name}(", f"static {ret} staged_{name}(", 1)
     # Speculate on pure reads first. On any failure replay before opening
     # frames, so earlier stack errors and earlier stages take priority.
-    opens = "\n".join(
-        f'Array_0_i32 a{j}=open_Array_0_i32(NULL,"{site}");'
-        for j, site in enumerate(chain.sites)
-    )
-    closes = "\n".join(
-        f"leave_frame(&a{j}.frame);" for j in reversed(range(len(chain.sites)))
-    )
     return (
         old
         + f"""{ret} fn_{name}(Array_0_i32 *src) {{
@@ -248,8 +258,7 @@ const int32_t *data=src->data;
 int bad=0;
 {loop_code(chain, backend)}
 if (bad) return staged_{name}(src);
-{opens}
-{closes}
+{frame_checks(chain.sites, elide)}
 return ({ret})total;
 }}
 """
