@@ -77,7 +77,8 @@ class Value:
 
 class Compiler:
     def __init__(self, text, opt_ranges=False, *, compact=True, birth=True,
-                 opt_scans=False, loop_ir=None, fuse_loops=False):
+                 opt_scans=False, loop_ir=None, fuse_loops=False, elide_frames=False):
+        self.elide_frames = elide_frames
         self.fuse_loops = fuse_loops
         if loop_ir not in (None, "portable", "avx2", "auto"):
             raise ValueError("unexpected loop IR backend")
@@ -167,7 +168,9 @@ class Compiler:
             elem = ctype(inner(t))
             pool = base(t) == "Pool"
             store = base(t) == "Store"
-            code += container_code(name, elem, pool, self.lanes[t], store)
+            probe = (self.elide_frames and t == "Array<i32>" and
+                     any("fusion" in e for e in self.info.values()))
+            code += container_code(name, elem, pool, self.lanes[t], store, probe=probe)
             if store:
                 code += store_methods(name, elem)
             if pool:
@@ -353,7 +356,10 @@ class Compiler:
             chain = pipeline(params, ret, body, self.fns)
             if chain:
                 self.info[k]["fusion"] = chain.describe()
-                self.done[k] = emit_fused(chain, k, self.loop_ir, self.done[k])
+                if self.elide_frames:
+                    self.info[k]["fusion"]["empty_frames"] = len(chain.sites)
+                self.done[k] = emit_fused(chain, k, self.loop_ir, self.done[k],
+                                          elide=self.elide_frames)
 
     def build(self, library=False):
         if not library and (

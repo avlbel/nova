@@ -110,6 +110,7 @@ def build(root, mode):
         if mode == "portable"
         else "auto",
         fuse_loops=mode != "staged",
+        elide_frames=mode == "cached",
     )
     code = c.build(True)
     if mode != "staged":
@@ -232,7 +233,7 @@ class Chains(unittest.TestCase):
             ("short", [0] * 65, None, "6:21: Nova trap: stack capacity"),
         ]
         with tempfile.TemporaryDirectory() as d:
-            for mode in ("staged", "auto", "portable", "static"):
+            for mode in ("staged", "auto", "portable", "static", "cached"):
                 app = build(Path(d), mode)
                 actual = sp.check_output(
                     [app],
