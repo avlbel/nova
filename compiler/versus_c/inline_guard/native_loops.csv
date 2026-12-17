@@ -1,0 +1,19 @@
+case,mode,bytes_per_loop
+one,scan,64 64 64
+one,inline,64 64
+one,fold,64
+six,scan,64 64 64
+six,inline,64 64
+six,fold,64
+twenty,scan,64 64 64
+twenty,inline,64 64
+twenty,fold,64
+branches,scan,64 64 64 64 64 64
+branches,inline,64 64 64 64
+branches,fold,64 64
+nested,scan,64 64 64
+nested,inline,64 64
+nested,fold,64
+shared,scan,
+shared,inline,
+shared,fold,

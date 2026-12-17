@@ -79,6 +79,8 @@ class Compiler:
     def __init__(self, text, opt_ranges=False, *, compact=True, birth=True,
                  opt_scans=False, loop_ir=None, fuse_loops=False, elide_frames=False,
                  static_lanes=False, array_layout=None, array_math=False):
+        if array_math not in (False, True, "inline", "fold"):
+            raise ValueError("unexpected array math mode")
         if array_math and array_layout != "reserve":
             raise ValueError("array_math requires reserve layout")
         self.array_math = array_math

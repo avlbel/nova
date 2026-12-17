@@ -130,7 +130,7 @@ def specialize(c, key, f, args):
     if c.array_math:
         from arraymath01 import lower
 
-        optimized = lower(lines, f.statement_lines, source, fills)
+        optimized = lower(lines, f.statement_lines, source, fills, c.array_math)
         if optimized:
             c.info[key]["array_math"] = optimized
     slow = c.done[key].replace(f" fn_{key}(", f" grow_{key}(", 1)
