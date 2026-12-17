@@ -152,6 +152,8 @@ def line(**fields):
 
 
 class Readers(unittest.TestCase):
+    compile_reader = staticmethod(compile_app)
+
     def compare(self, fmt, inputs, flags=(), trap=False):
         if os.getenv("LANE_SANITIZE"):
             flags = (
@@ -160,7 +162,7 @@ class Readers(unittest.TestCase):
                 "-fno-sanitize-recover=all",
                 "-no-pie",
             )
-        full, auto, trace = compile_app(fmt)
+        full, auto, trace = self.compile_reader(fmt)
         self.assertEqual(
             [x["fields"] for x in trace["sites"]],
             [["hour", "miles"], ["day", "miles", "number"]],

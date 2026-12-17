@@ -174,28 +174,18 @@ class Flow:
         return inputs, solve(self.ops)
 
 
-def specialize(source, providers, *, budget=8, **options):
-    """Compile a library with a bounded set of call-site variants.
-
-    Providers are explicitly supplied by the build host. No loading from
-    source code. Generated source passes through the normal frontend again.
-    """
-    base = Compiler(source, **options)
-    base.build(library=True)
+def analysis(base, records, trace):
+    """Yield producer call sites, demanded fields and original schema."""
     by_record = defaultdict(set)
-    for key, p in providers.items():
+    for key, record in records.items():
         params = list(base.fns[key][1].values())
         if (
-            p.record not in base.records
+            record not in base.records
             or not params
-            or params[-1] != f"&mut Array<{p.record}>"
+            or params[-1] != f"&mut Array<{record}>"
         ):
             raise ValueError(f"invalid provider {key}")
-        by_record[p.record].add(key)
-    extra = []
-    changes = {}
-    cache = {}
-    trace = {"graphs": {}, "sites": []}
+        by_record[record].add(key)
     for record, producers in by_record.items():
         summaries = {}
         fields = base.records[record]
@@ -212,30 +202,51 @@ def specialize(source, providers, *, budget=8, **options):
             for head, value in flow.calls:
                 key = head.args[0]
                 wanted = frozenset(needs[value])
-                signature = key, wanted
-                if signature not in cache:
-                    variant = key
-                    if wanted < fields.keys() and len(extra) < budget:
-                        symbol = f"novaSpec{len(extra)}_{key}"
-                        if symbol in base.fns:
-                            raise ValueError("specialization name collision")
-                        code = providers[key].emit(symbol, wanted)
-                        if code:
-                            extra.append(code)
-                            variant = symbol
-                    cache[signature] = variant
-                target = cache[signature]
-                trace["sites"].append(
-                    {
-                        "caller": name,
-                        "site": head.pos,
-                        "producer": key,
-                        "fields": sorted(wanted),
-                        "target": target,
-                    }
-                )
-                if target != key:
-                    changes[head.pos] = (key, target)
+                yield name, head, key, wanted, fields
+
+
+def log_site(trace, name, head, key, wanted, target):
+    trace["sites"].append(
+        {
+            "caller": name,
+            "site": head.pos,
+            "producer": key,
+            "fields": sorted(wanted),
+            "target": target,
+        }
+    )
+
+
+def specialize(source, providers, *, budget=8, **options):
+    """Compile a library with a bounded set of call-site variants.
+
+    Providers are explicitly supplied by the build host. No loading from
+    source code. Generated source passes through the normal frontend again.
+    """
+    base = Compiler(source, **options)
+    base.build(library=True)
+    extra = []
+    changes = {}
+    cache = {}
+    trace = {"graphs": {}, "sites": []}
+    records = {key: p.record for key, p in providers.items()}
+    for name, head, key, wanted, fields in analysis(base, records, trace):
+        signature = key, wanted
+        if signature not in cache:
+            variant = key
+            if wanted < fields.keys() and len(extra) < budget:
+                symbol = f"novaSpec{len(extra)}_{key}"
+                if symbol in base.fns:
+                    raise ValueError("specialization name collision")
+                code = providers[key].emit(symbol, wanted)
+                if code:
+                    extra.append(code)
+                    variant = symbol
+            cache[signature] = variant
+        target = cache[signature]
+        log_site(trace, name, head, key, wanted, target)
+        if target != key:
+            changes[head.pos] = (key, target)
     if not changes:
         return base, trace
     final = Compiler(source + "\n" + "\n".join(extra), **options)
