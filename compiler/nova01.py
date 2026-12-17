@@ -225,6 +225,12 @@ class Compiler:
             code += f'_Static_assert(SIZE_MAX>=UINT64_C({self.max_bound}),"usize range");\n'
         return code
 
+    def checked_function(self, k, params, ret, body):
+        f = Function(self, k, params, ret)
+        if not f.block(body, set()) and ret != "void":
+            raise Error(self.fns[k][0], "missing return")
+        return f
+
     def visit(self, k, path):
         if k in path:
             raise Error(k, "recursive call", "E_CYCLE")
@@ -248,9 +254,7 @@ class Compiler:
 
         for dep in sorted(set(calls(body)) & self.fns.keys()):
             self.visit(dep, path + [k])
-        f = Function(self, k, params, ret)
-        if not f.block(body, set()) and ret != "void":
-            raise Error(p, "missing return")
+        f = self.checked_function(k, params, ret, body)
         # Only the experimental, validated interval pass supplies these
         # names. Preserve div/mod, index, range and memory checks.
         if k in self._proved_scalar_arithmetic:
@@ -421,6 +425,8 @@ class Compiler:
 
 
 class Function:
+    track_statements = False
+
     def __init__(self, comp, k, params, result, local=None, *, writer=None, byte_scans=None):
         self.local = local
         self.comp = comp
@@ -450,6 +456,7 @@ class Function:
         self.buffer_sites = {}
         self.buffer_pushes = {}
         self.arithmetic_sites = {}
+        self.index_sites = {}
         self.fast = {}  # Alternative lines used only after whole-function proof.
         self.reads = set()
         self.writes = set()
@@ -641,6 +648,7 @@ class Function:
             self.traps = True
             index = self.temp("usize", f'index_of({i.c},{v.c}.len,"{p}")')
             self.fast[len(self.lines) - 1] = f"size_t {index.c} = {i.c};"
+            self.index_sites[len(self.lines) - 1] = id(x)
             offset = int(a[1].args[0]) if a[1].op == "literal" else None
             if v.t == "Array<String>":
                 return Value("String", f"text_at(&{v.c},{index.c})", v.roots,
@@ -1259,7 +1267,7 @@ class Function:
 
                 exits = s.op == "loop" and not breaks(a[1])
             if ((self.comp.array_math and s.op in ("var", "while")) or
-                    (self.comp.fuse_loops and s.op in ("var", "while", "do", "assign"))):
+                    ((self.comp.fuse_loops or self.track_statements) and s.op in ("var", "while", "do", "assign"))):
                 self.statement_lines[id(s)] = start_line, len(self.lines)
         if not exits:
             self.unwind(len(self.frames) - 1)

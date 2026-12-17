@@ -1,0 +1,108 @@
+{
+  "functions": {
+    "channel": {
+      "fused": false,
+      "result": [
+        0,
+        64
+      ],
+      "calls": [],
+      "overflow_checks_removed": 0,
+      "index_checks_removed": 0,
+      "local": null,
+      "element_range": null,
+      "storage_bits": null
+    },
+    "slot": {
+      "fused": false,
+      "result": [
+        0,
+        18446744073709551615
+      ],
+      "calls": [],
+      "overflow_checks_removed": 0,
+      "index_checks_removed": 0,
+      "local": null,
+      "element_range": null,
+      "storage_bits": null
+    },
+    "encode": {
+      "fused": false,
+      "result": [
+        1,
+        193
+      ],
+      "calls": [
+        {
+          "site": "10:17",
+          "callee": "channel",
+          "arguments": [
+            [
+              0,
+              18446744073709551615
+            ]
+          ],
+          "result": [
+            0,
+            64
+          ],
+          "total": true
+        },
+        {
+          "site": "10:12",
+          "callee": "slot",
+          "arguments": [
+            [
+              0,
+              64
+            ]
+          ],
+          "result": [
+            0,
+            192
+          ],
+          "total": true
+        }
+      ],
+      "overflow_checks_removed": 1,
+      "index_checks_removed": 0,
+      "local": null,
+      "element_range": null,
+      "storage_bits": null
+    },
+    "report": {
+      "fused": true,
+      "result": [
+        0,
+        18446744073709551615
+      ],
+      "calls": [
+        {
+          "site": "18:22",
+          "callee": "encode",
+          "arguments": [
+            [
+              0,
+              18446744073709551615
+            ]
+          ],
+          "result": [
+            1,
+            193
+          ],
+          "total": true
+        }
+      ],
+      "overflow_checks_removed": 0,
+      "index_checks_removed": 1,
+      "local": "ids",
+      "element_range": [
+        1,
+        193
+      ],
+      "storage_bits": 8
+    }
+  },
+  "contexts": 1,
+  "fallbacks": 0
+}
