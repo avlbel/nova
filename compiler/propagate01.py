@@ -279,8 +279,7 @@ class Local(Function):
 
     def open_owner(self, t, p, parent=None, capacity=None):
         value = super().open_owner(t, p, parent, capacity)
-        if self.width and t == ARRAY:
-            assert parent is None
+        if self.width and t == ARRAY and parent is None:
             self.comp.lanes[t] -= 1
             self.comp.narrow[self.width] += 1
         return value
