@@ -1,8 +1,23 @@
-"""Forward a private array element from a total map to its only fold."""
+"""Recognize checked table sums and emit shared loop forwarding plans."""
 
+from dataclasses import dataclass
 from itertools import pairwise
 
 from ranges01 import Unknown, need
+
+
+@dataclass
+class Pipeline:
+    extent: str
+    buffer: object
+    producer: list
+    consumer: list
+    value: object
+    reads: list
+    action: object
+    filtered: bool = False
+    reset: object = None
+    guards: tuple = ()
 
 
 def literal_var(ir, v):
@@ -70,12 +85,12 @@ def recognize(ir, first, second):
     need(len(ir.uses[tmp.id]) == 3)
     reads = [v for v in ir.ops if v.op == "index" and v.root == tmp.id]
     need(len(reads) == 1 and reads[0].guard == second.inputs[0])
-    return src, tmp, producer, consumer, value, reads[0]
+    return Pipeline(
+        f"v_{src.tag}->len", tmp, producer, consumer, value, reads, producer[-2]
+    )
 
 
-def fuse(ir, f):
-    def span(v):
-        return f.statement_lines[ir.sites[v.id]]
+def select(ir):
 
     for region in ir.regions:
         # Scalar literal declarations can move before either loop.
@@ -84,38 +99,64 @@ def fuse(ir, f):
             if first.op != "while" or second.op != "while":
                 continue
             try:
-                src, tmp, producer, consumer, value, read = recognize(ir, first, second)
+                return first, second, recognize(ir, first, second)
             except Unknown:
                 continue
-            start, end = span(first)
-            other, stop = span(second)
-            _, p, key = f.values[ir.sites[value.id]]
-            a, b, out = f.values[ir.sites[read.id]]
-            lines = f.lines
-            # Keep each loop's own locals and both final counter values.
-            fast = (
-                lines[start : span(producer[0])[0]]
-                + ["size_t forwarded; {"]
-                + lines[span(producer[0])[0] : p]
-                + [f"forwarded={key}; }}"]
-                + lines[span(consumer[0])[0] : a]
-                + [f"size_t {out}=forwarded;"]
-                + lines[b : span(consumer[-1])[1]]
-                + lines[span(producer[-1])[0] : end]
-            )
-            # A capacity trap must still precede any failure in the fold.
-            frame = f"v_{tmp.tag}.frame"
-            guard = (
-                f"if (v_{src.tag}->len <= {frame}.stack->capacity - {frame}.mark) {{"
-            )
-            lines[start:stop] = (
-                lines[end:other]
-                + [guard]
-                + fast
-                + ["} else {"]
-                + lines[start:end]
-                + lines[other:stop]
-                + ["}"]
-            )
-            return True
-    return False
+    return None
+
+
+def fuse(ir, f):
+    def span(v):
+        return f.statement_lines[ir.sites[v.id]]
+
+    selected = ir.pipeline if ir.flow is not None else select(ir)
+    if not selected:
+        return False
+
+    first, second, p = selected
+    lines = f.lines
+    start, end = span(first)
+    other, stop = span(second)
+    _, cut, key = f.values[ir.sites[p.value.id]]
+    typ = f.ct(p.value.type)
+    signal = "bool sent=false; " if p.filtered else ""
+    send = "sent=true;" if p.filtered else ""
+    receive = "if(sent)" if p.filtered else ""
+    begin = span(p.producer[0])[0]
+    step = span(p.producer[-1])[0]
+    # Keep producer locals out of the consumer's lexical scope.
+    fast = lines[start:begin] + [f"{typ} forwarded;", signal + "{"] + lines[begin:cut]
+    fast += (
+        [f"forwarded={key};{send}"]
+        + lines[span(p.action)[1] : step]
+        + ["} " + receive + "{"]
+    )
+    cursor = span(p.consumer[0])[0]
+    for read in p.reads:
+        a, b, out = f.values[ir.sites[read.id]]
+        fast += lines[cursor:a] + [f"{typ} {out}=forwarded;"]
+        cursor = b
+    # A reset means both loops use the same induction variable.
+    last = span(p.consumer[-1])[0 if p.reset else 1]
+    fast += lines[cursor:last] + ["}"] + lines[step:end]
+    frame = f"v_{p.buffer.tag}.frame"
+    guard = f"{p.extent} <= {frame}.stack->capacity - {frame}.mark"
+    if p.guards:
+        guard += f" && ({p.extent}==0 || (" + " && ".join(p.guards) + "))"
+    declarations = lines[end:other]
+    reset = []
+    if p.reset:
+        a, b = span(p.reset)
+        declarations = lines[end:a] + lines[b:other]
+        reset = lines[a:b]
+    lines[start:stop] = (
+        declarations
+        + [f"if ({guard}) {{"]
+        + fast
+        + ["} else {"]
+        + lines[start:end]
+        + reset
+        + lines[other:stop]
+        + ["}"]
+    )
+    return True

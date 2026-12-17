@@ -1,0 +1,20 @@
+// One produced value, multiple uses with different control flow and arithmetic.
+fn summary(events: &Array<usize>) -> usize {
+    var keys = Array<usize>()
+    var i: usize = 0
+    while i < events.len {
+        keys.push(events[i] % 251)
+        i = i + 1
+    }
+    var high: usize = 0
+    var count: usize = 0
+    var hash: usize = 0
+    var j: usize = 0
+    while j < keys.len {
+        if keys[j] > high { high = keys[j] }
+        if keys[j] >= 100 { count = count + 1 }
+        hash = (hash * 31 + keys[j]) % 1000003
+        j = j + 1
+    }
+    return high + count + hash
+}

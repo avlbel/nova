@@ -276,7 +276,7 @@ class Local(Function):
     def eval(self, x, want=None):
         start = len(self.lines)
         v = super().eval(x, want)
-        if self.comp.lookup and v.t == "usize":
+        if self.comp.lookup:
             self.values[id(x)] = start, len(self.lines), v.c
         return v
 

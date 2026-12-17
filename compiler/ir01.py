@@ -73,6 +73,7 @@ class IR:
         site, params, self.result, body = inference.base.fns[name]
         self.ops, self.sites, self.regions = [], {}, []
         self.uses = defaultdict(list)
+        self.pipeline, self.flow = None, None
         env = {}
         for k, t in params.items():
             p = self.add(site, "param", t, 0, k)
@@ -218,6 +219,7 @@ class IR:
 
     def dump(self):
         return {
+            "flow": self.flow,
             "lifetimes": self.lifetimes,
             "regions": self.regions,
             "ops": [asdict(v) for v in self.ops],
@@ -403,7 +405,14 @@ def checks(ir, plan, normalize):
 
 
 def optimize(
-    source, *, pack=True, eliminate=True, normalize=True, budget=128, fuse_lookup=False
+    source,
+    *,
+    pack=True,
+    eliminate=True,
+    normalize=True,
+    budget=128,
+    fuse_lookup=False,
+    stream=False,
 ):
     front = Frontend(source, compact=False)
     front.typed, front.functions = {}, {}
@@ -414,7 +423,7 @@ def optimize(
     final.records, final.entities = front.records, front.entities
     final.narrow, final.trace, final.plans = Counter(), {}, {}
     graphs = {}
-    final.eliminate, final.lookup = eliminate, graphs if fuse_lookup else {}
+    final.eliminate, final.lookup = eliminate, graphs if (fuse_lookup or stream) else {}
     for name in front.done:
         facts = inference.analyze(name, {}, Plan())
         inference.plans[name] = facts
@@ -428,5 +437,9 @@ def optimize(
                     (w for w in (8, 16, 32) if plan.elements[1] < 2**w), None
                 )
         checks(ir, plan, normalize)
+        if stream and eliminate:
+            from flow01 import plan as stream_plan
+
+            ir.pipeline = stream_plan(ir)
     final.build(library=True)
     return final, graphs
