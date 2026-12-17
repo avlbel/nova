@@ -33,7 +33,7 @@ def recognize(params, result, body):
         return None
 
 
-def normalize(params, result, body):
+def normalize(params, result, body, *, stage=False):
     types = list(params.values())
     require(len(types) in (1, 2) and types[0] in ("String", "&Array<i32>"))
     byte = types[0] == "String"
@@ -41,7 +41,13 @@ def normalize(params, result, body):
     write = len(types) == 2
     require(not write or (not byte and types[1] == "&mut Array<i32>"))
     require(len(body) >= 3 and body[-2].op == "while" and body[-1].op == "return")
-    require(result in ("usize", "i32"))
+    producer = stage and result == "Array<i32>"
+    require(producer or result in ("usize", "i32"))
+    if producer:
+        require(types == ["&Array<i32>"] and body[0].op == "var")
+        output, _, init = body[0].args
+        require(init.op == "init" and init.args == ("Array<i32>",))
+        body = body[1:]
     src = next(iter(params))
     dest = list(params)[1] if write else None
     length = "byte_len" if byte else "len"
@@ -143,17 +149,39 @@ def normalize(params, result, body):
         )
         return expr(rhs)
 
+    if producer:
+        require(stop is None and not acc and final == output and len(actions) == 1)
+        action = actions[0]
+        if action.op == "if":
+            cond, yes, no = action.args
+            require(not no and len(yes) == 1)
+            pred = predicate("filter", expr(cond))
+            action = yes[0]
+        else:
+            pred = None
+        require(action.op == "do" and action.args[0].op == "call")
+        method, args = action.args[0].args
+        require(method.op == "field" and method.args[1] == "push" and len(args) == 1)
+        require(expr(method.args[0]) == output)
+        rhs = expr(args[0])
+        if pred:
+            require(rhs == "$x")
+            return pred
+        return addition(rhs)
+
     if stop is not None:
         require(not actions and not acc and not write and final == "$i")
         return predicate("scan", stop, True)
     require(len(actions) == 1)
     action = actions[0]
     if action.op == "assign":
+        if stage and result == "i32" and acc and not byte and not write:
+            lhs, rhs = action.args
+            require(final == "$acc" and lhs.op == "id" and lhs.args[0] == acc)
+            require(expr(rhs) in (("+", "$acc", "$x"), ("+", "$x", "$acc")))
+            return Loop("reduce", elem, "checked_sum")
         require(not acc and final in ("$i", "$n"))
-        rhs = store(action, "$i")
-        require(isinstance(rhs, tuple) and rhs[:2] == ("+", "$x"))
-        require(isinstance(rhs[2], int) and 0 <= rhs[2] <= 2147483647)
-        return Loop("map", elem, "add", rhs[2])
+        return addition(store(action, "$i"))
 
     require(action.op == "if" and not action.args[2])
     condition = expr(action.args[0])
@@ -183,3 +211,9 @@ def normalize(params, result, body):
     if write:
         require(store(block[0], "$acc") == "$x")
     return predicate("filter" if write else "count", condition)
+
+
+def addition(rhs):
+    require(isinstance(rhs, tuple) and rhs[:2] == ("+", "$x"))
+    require(isinstance(rhs[2], int) and 0 <= rhs[2] <= 2147483647)
+    return Loop("map", "i32", "add", rhs[2])

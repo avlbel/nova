@@ -1,0 +1,36 @@
+fn keep(xs: &Array<i32>) -> Array<i32> {
+    var output = Array<i32>()
+    var i: usize = 0
+    while i < xs.len {
+        let v = xs[i]
+        if v >= 0 { output.push(v) }
+        i = i + 1
+    }
+    return output
+}
+
+fn shift(xs: &Array<i32>) -> Array<i32> {
+    var output = Array<i32>()
+    var i: usize = 0
+    while i < xs.len {
+        output.push(xs[i] + 7)
+        i = i + 1
+    }
+    return output
+}
+
+fn sum(xs: &Array<i32>) -> i32 {
+    var value: i32 = 0
+    var i: usize = 0
+    while i < xs.len {
+        value = value + xs[i]
+        i = i + 1
+    }
+    return value
+}
+
+fn pipeline(xs: &Array<i32>) -> i32 {
+    let selected = keep(&xs)
+    let shifted = shift(&selected)
+    return sum(&shifted)
+}
