@@ -1,0 +1,103 @@
+{
+  "effects": {
+    "count": {
+      "reads": [
+        "value"
+      ],
+      "writes": [],
+      "may_trap": false,
+      "may_diverge": false,
+      "blocked": [],
+      "proof": "intervals",
+      "range": [
+        0,
+        64
+      ]
+    },
+    "describe": {
+      "reads": [
+        "value"
+      ],
+      "writes": [],
+      "may_trap": true,
+      "may_diverge": false,
+      "blocked": [
+        "unsupported_signature",
+        "may_trap"
+      ],
+      "proof": null,
+      "range": [
+        0,
+        18446744073709551615
+      ]
+    },
+    "prefixes": {
+      "reads": [
+        "xs"
+      ],
+      "writes": [],
+      "may_trap": true,
+      "may_diverge": true,
+      "blocked": [
+        "unsupported_signature",
+        "may_trap",
+        "may_diverge"
+      ],
+      "proof": null,
+      "range": [
+        0,
+        18446744073709551615
+      ]
+    },
+    "both": {
+      "reads": [
+        "xs"
+      ],
+      "writes": [],
+      "may_trap": true,
+      "may_diverge": true,
+      "blocked": [
+        "unsupported_signature",
+        "may_trap",
+        "may_diverge"
+      ],
+      "proof": null,
+      "range": [
+        0,
+        18446744073709551615
+      ]
+    }
+  },
+  "sites": [
+    {
+      "caller": "prefixes",
+      "site": "27:23",
+      "producer": "describe",
+      "fields": [
+        "low"
+      ],
+      "target": "novaEffects0_describe",
+      "skipped": [
+        "active",
+        "let n"
+      ],
+      "kept": {}
+    },
+    {
+      "caller": "both",
+      "site": "38:23",
+      "producer": "describe",
+      "fields": [
+        "active",
+        "low"
+      ],
+      "target": "describe",
+      "skipped": [],
+      "kept": {}
+    }
+  ],
+  "certified_arithmetic": [],
+  "guard_only": [
+    "count"
+  ]
+}
