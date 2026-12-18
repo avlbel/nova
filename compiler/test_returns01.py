@@ -78,3 +78,12 @@ class ReturnTests(unittest.TestCase):
         src = render(dict(core="return x", relay="return core(x)", out=out))
         check(run(src, "out", [8], single=True)[8], Trap("range int[0..7]", "8:20"))
         self.assertIn("range write", pair(out).before.reason)
+
+    def test_bypass_may_still_trap_in_caller(self):
+        from impact.returns.native import run, check
+        out = "return relay(x) / (x % 2)"
+        relay = "if x == 0 { return 7 }\nreturn core(x)"
+        for shift in (0, 1):
+            src = render(dict(core="return x" + "\n"*shift, relay=relay, out=out))
+            check(run(src, "out", [0], single=True)[0], Trap("zero divisor", f"{9+shift}:8"))
+        self.assertIn("bypass", pair(out, relay, "return x\n").before.reason)

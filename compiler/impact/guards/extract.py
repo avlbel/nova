@@ -170,6 +170,9 @@ class Walker:
                     for guard in live:
                         self.enter(callee, path, guard, actual)
                     self.pending = outer
+                elif self.pending:
+                    # An outer operation could trap even on a path missing the target.
+                    raise Unsupported("arithmetic after target bypass")
                 return []
             elif stmt.op == "if":
                 cond, yes, no = stmt.args
