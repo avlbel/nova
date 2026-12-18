@@ -52,3 +52,31 @@ class GateTests(unittest.TestCase):
     def test_reject_unsupported(self):
         with self.assertRaises(ValueError):
             prepare(analyze(*prior.sources("branch")))
+
+    def test_native_traps(self):
+        from unittest.mock import patch
+        from impact.staged import traps
+
+        decisions = []
+        def observed(plan, method, cap, fetch):
+            if method == "split":
+                decisions.append(prepare(plan).decide(cap))
+            return schedule(plan, method, cap, fetch)
+
+        with patch.object(traps, "schedule", observed):
+            controls = traps.verify()
+        self.assertEqual(list(controls), ["moved", "between", "late"])
+        self.assertEqual(decisions, ["same-set"]*3)
+        for control in controls.values():
+            def key(method):
+                s = control["methods"][method]
+                return ({a for batch in s["batches"] for a in batch},
+                        s["visible"], s["xs"], s["coverage"])
+            self.assertEqual(key("packed"), key("split"))
+
+    def test_zero_and_invalid_limit(self):
+        gate = prepare(analyze(*prior.sources("double")))
+        self.assertEqual(gate.decide(0), "same-set")
+        for cap in (True, -1, 1.5, None):
+            with self.assertRaises(ValueError):
+                gate.decide(cap)
