@@ -65,3 +65,41 @@ class AuditTests(unittest.TestCase):
         self.assertEqual((code, r["status"], r["changed"]), (1, "same-on-domain", 0))
         self.assertEqual(r["processes"], [1, 1])
         self.assertNotIn("x", r)
+
+    def test_file_protocol(self):
+        from hashlib import sha256
+        import json
+        from pathlib import Path
+        import subprocess
+        import sys
+        import tempfile
+        from impact.audit import verify
+
+        with tempfile.TemporaryDirectory() as folder:
+            paths = [Path(folder)/f"{n}.nova" for n in (1, 2)]
+            raw = [s.encode() for s in texts("renamed")]
+            for path, data in zip(paths, raw):
+                path.write_bytes(data)
+            command = [sys.executable, verify.__file__, *paths, "--entry", "total", "--target", "fee"]
+            for flags, code in (([], 2), (["--run"], 0)):
+                p = subprocess.run(command+flags, text=True, capture_output=True, timeout=40)
+                self.assertEqual((p.returncode, p.stderr), (code, ""))
+                r = json.loads(p.stdout)
+                self.assertEqual(r["sources"], [sha256(s).hexdigest() for s in raw])
+                self.assertEqual([path.read_bytes() for path in paths], raw)
+                if flags:
+                    self.assertEqual((r["x"], r["before"], r["after"]), (3, "1", "4"))
+                else:
+                    self.assertEqual(r["status"], "unknown")
+
+    def test_last_input_and_order(self):
+        from impact.audit.verify import summarize
+        from impact.guards.study import DOMAIN
+        left = list(DOMAIN)
+        right = left.copy()
+        right[-1] = Trap("overflow", "7:1")
+        code, r = summarize((left, 1), (right, 1))
+        self.assertEqual((code, r["x"], r["changed"]), (0, 2047, 1))
+        self.assertEqual(r["after"], {"trap": "overflow", "site": "7:1"})
+        with self.assertRaises(Failure):
+            summarize((left, 1), (right[:-1], 1))
