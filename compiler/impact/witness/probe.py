@@ -10,12 +10,10 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
-from impact.direct.study import orders
 from impact.guards.study import DOMAIN
 from impact.returns.effects import MAX, Trap
 from impact.returns.native import compiled
-from impact.reuse.plan import analyze
-from impact.staged.order import schedule
+from impact.witness.routes import route
 from impact.witness.examples import NAMES, texts
 
 
@@ -49,7 +47,7 @@ def ask(left, right, args):
     return {x: (outcome(a[x]), outcome(b[x])) for x in args}
 
 
-def review(raw, entry, target, method, execute, budget, probes, details):
+def review(raw, entry, target, method, execute, budget, probes, details, chains):
     if method not in ("direct", "packed", "split"):
         raise Failure("unknown method")
     if type(probes) is not int or not 1 <= probes <= (64 if method == "direct" else 3):
@@ -63,24 +61,26 @@ def review(raw, entry, target, method, execute, budget, probes, details):
     if budget is not None and (type(budget) is not int or not 1 <= budget <= len(DOMAIN)):
         raise Failure("invalid target budget")
     a, b = (s.decode("utf-8") for s in raw)
-    plan = analyze(a, b, entry, target)
+    plan = route(a, b, entry, target, chains)
     if plan.reason:
         raise Failure(plan.reason)
     predictions, batches, answers = {}, [], {}
     if method == "direct":
-        xs = orders(plan)["spread"][:probes]
+        xs = plan.direct()[:probes]
     else:
         with compiled(a, target) as old, compiled(b, target) as new:
-            r = schedule(plan, method, budget, lambda args: ask(old, new, args))
+            r = plan.request(method, budget, lambda args: ask(old, new, args))
         xs, predictions = r.selection.xs[:probes], r.selection.predictions
         batches, answers = r.batches, r.answers
 
     result = dict(domain=[DOMAIN.start, DOMAIN.stop-1], budget=budget or 0,
                   batches=[len(batch) for batch in batches], probes=xs)
+    if plan.delta is not None:
+        result["path"] = "chain"
     if details:
         result["detail"] = dict(orders=[list(map(str, batch)) for batch in batches],
                                 answers={str(k): list(map(encoded, pair)) for k, pair in answers.items()},
-                                inputs=[dict(x=x, possible=[str(e.value(x)) for e in plan.before.arguments],
+                                inputs=[dict(x=x, possible=[str(a) for a in plan.arguments(x)],
                                              prediction=list(map(encoded, predictions[x]))
                                              if x in predictions else None) for x in xs])
     if not execute:
@@ -102,11 +102,11 @@ def review(raw, entry, target, method, execute, budget, probes, details):
 
 
 def inspect(before, after, *, entry="output", target="core", method="direct", execute=False,
-            budget=None, probes=3, details=False):
+            budget=None, probes=3, details=False, chains=False):
     raw = before, after
     meta = dict(sources=[sha256(s).hexdigest() for s in raw], entry=entry, target=target, method=method)
     try:
-        code, result = review(raw, entry, target, method, execute, budget, probes, details)
+        code, result = review(raw, entry, target, method, execute, budget, probes, details, chains)
         return code, dict(**meta, **result)
     except Failure as exc:
         reason = str(exc)
@@ -128,6 +128,7 @@ def main():
     parser.add_argument("--method", choices=("direct", "packed", "split"), default="direct")
     parser.add_argument("--budget", type=int, help="target arguments for packed or split, 1..2048, default 64")
     parser.add_argument("--probes", type=int, default=3, help="1..3, up to 64 for direct")
+    parser.add_argument("--chains", action="store_true", help="try a guarded single-call path after refusal")
     parser.add_argument("--details", action="store_true", help="include orders and observations")
     parser.add_argument("--run", action="store_true", help="compile and run trusted sources with cc")
     args = parser.parse_args()
@@ -144,7 +145,7 @@ def main():
             print(json.dumps(dict(status="unknown", reason="source read failed")))
             return 2
     code, result = inspect(*raw, entry=args.entry, target=args.target, method=args.method,
-                           execute=args.run, budget=args.budget, probes=args.probes, details=args.details)
+                           execute=args.run, budget=args.budget, probes=args.probes, details=args.details, chains=args.chains)
     print(json.dumps(result, separators=(",", ":"), ensure_ascii=False))
     return code
 

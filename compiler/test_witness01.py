@@ -95,9 +95,9 @@ class WitnessTests(unittest.TestCase):
     def test_bypass_and_zero(self):
         from trials.tasks import render
         src = [render(dict(core=f"return x % {n}", relay="return core(x % 3)",
-                           output="if x == 1 { return 7 }\nreturn relay(x)")).encode() for n in (2, 4)]
+                           output="if x == 1 || x > 3 { return 7 }\nreturn relay(x)")).encode() for n in (2, 4)]
         code, r = inspect(*src, chains=True, method="split", execute=True, details=True)
-        self.assertEqual((code, r["x"], r["batches"]), (0, 2, [3]))
+        self.assertEqual((code, r["x"], r["batches"]), (0, 2, [2]))
         items = {v["x"]: v["possible"] for v in r["detail"]["inputs"]}
         self.assertEqual(items[0], ["0"])
         self.assertEqual(items[1], [])
