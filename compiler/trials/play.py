@@ -113,16 +113,18 @@ def handle(log, mode, review, args, data):
     raise ValueError("проверь порядок команд")
 
 
-def play(seat, path, args):
+def play(seat, path, args, handler=handle, cells=CELLS):
     now = time.time_ns()
     log = [json.loads(line) for line in path.read_text().splitlines()] if path.exists() else []
     if len(log) >= 6 or (log and now - log[0]["end"] > 240*10**9):
         sys.exit("лимит сессии")
-    raw = sys.stdin.read() if args[0] in ("contract", "first", "final") else ""
+    needs_data = args[0] in ("contract", "first", "final") or (
+        args[0] == "check" and cells[seat][0] == "self")
+    raw = sys.stdin.read() if needs_data else ""
     data = None
     try:
         data = json.loads(raw) if raw else None
-        reply = handle(log, *CELLS[seat], args, data)
+        reply = handler(log, *cells[seat], args, data)
         ok = True
     except (ValueError, KeyError, TypeError) as exc:
         ok, reply = False, str(exc)

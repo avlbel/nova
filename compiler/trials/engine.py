@@ -16,8 +16,12 @@ MAX = 2**64 - 1
 
 def observe(task, edits, probes):
     text = source(task, edits)
-    c = Compiler(text)
     names = list(TASKS[task][1] | TASKS[task][2])
+    return run(text, names, probes)
+
+
+def run(text, names, probes):
+    c = Compiler(text)
     if list(c.fns) != names or c.records or any(
         p != {"x": "usize"} or ret != "usize" for _, p, ret, _ in c.fns.values()
     ):
