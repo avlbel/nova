@@ -93,3 +93,9 @@ class StagedTests(unittest.TestCase):
             s = schedule(p, mode, 1, lambda xs: {0: (0, 0)}).selection
             self.assertEqual(s.visible, [0])
             self.assertEqual(s.predictions[0], (Trap("zero divisor", "6:8"), Trap("zero divisor", "7:8")))
+
+    def test_native_diagnostic_prefixes(self):
+        from impact.staged.traps import verify
+        data = verify()
+        self.assertEqual(data["late"]["methods"]["confirm"]["coverage"], "partial")
+        self.assertEqual(data["between"]["actual"][0]["calls"], (1,))
