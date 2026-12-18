@@ -1,0 +1,15 @@
+fn fee(x: usize) -> usize {
+    if x % 113 == 17 { return x % 31 + 9 }
+    return x % 31 + 1
+}
+fn summary(events: &Array<usize>) -> usize {
+    var total: usize = 0
+    var i: usize = 0
+    while i < events.len {
+        let x = events[i]
+        let v = fee(x)
+        total = total + (v + v)
+        i = i + 1
+    }
+    return total
+}
