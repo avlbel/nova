@@ -1,5 +1,15 @@
 # Исследования Nova — передача в Codex
 
+## 18 декабря 2026 года. P3, выбор в два этапа проверен
+
+База `6663418` после [#79](https://github.com/avlbel/nova/pull/79), ветка `research/p3-two-stage`. План `3ff3feb`, контроли `3964a0c`, выбор `1483979`, стенд `4db73c4`, матрица `32c2c11`, задержки `4cf39cc`. [Отчёт](compiler/impact/staged/README.md) · [заказы](compiler/impact/staged/matrix.csv) · [вызовы](compiler/impact/staged/traces.json) · [остановки](compiler/impact/staged/traps.json) · [время](compiler/impact/staged/latency.csv).
+
+- На распознанных путях #79 и в pressure при 64 запросах одной партии packed достаточно для всех находок split. На 16 новых контролях с 13 изменениями flat дал 4 прогноза, joint 5, packed 6, confirm 11 и split 13. При двух запросах split потерял случай pressure без лишних кандидатов. Перенос позиции ошибки при равных ответах цели на входе 317 пропустили все методы при лимите 64.
+- Дополнительная партия на тех же аргументах стоила 2,638…3,254 мс по медианам парных разностей четырёх примеров. Каждый раз заново запускались обе версии цели. Нативная скорость и работа агентов здесь не измерялись. Обязательные проверки и компилятор сохранены.
+- Из `compiler/` — `python3 impact/staged/study.py --verify`, `python3 impact/staged/latency.py` и `python3 -m unittest test_staged01 test_reuse01 test_paths01 test_delta01 test_transfer01 test_budget01 test_returns01 test_arguments01 test_guardtrial01 test_guards01 test_rare01 test_trials01 test_impact01`. Для чтения убрать `--verify`. Данные сверены с GCC 14.2, Clang 19.1.7 и GCC с ASan/UBSan. Прошли 377 тестов, отдельно 95 с флагом санитайзеров. Перепроверены #79 и хеши 141 прежнего CSV.
+
+**Далее — [P3, перенос двухэтапного выбора](ROADMAP.md).** Сравнить пять порядков на новых шаблонах и распределениях правок без изменения алгоритмов. Считать приобретённые и потерянные прогнозы и вторые обращения.
+
 ## 18 декабря 2026 года. P3, повторное чтение и второй вызов проверены
 
 База `c306457` после [#78](https://github.com/avlbel/nova/pull/78), ветка `research/p3-result-reuse`. План `64a5f24`, новые пары `49ba5a2`, тесты `2abc5f9`, анализ и проверка вызовов `82629b2`, стенд `4b6cef4`, данные `1bb220d`, дополнительный план `b04d563` и проверка `4baa778`. [Отчёт](compiler/impact/reuse/README.md) · [заказы](compiler/impact/reuse/matrix.csv) · [операции и вызовы](compiler/impact/reuse/evidence.json) · [остановки](compiler/impact/reuse/traps.json) · [контрпример](compiler/impact/reuse/pressure.csv).
@@ -8,7 +18,7 @@
 - На 16 новых парах с 14 изменениями простая очередь дала 4 прогноза, совместная 8, полная таблица с расширением 9 и ещё 4 находки резервом. Пять обоснованных отказов. На отдельном семействе с лишними кандидатами при лимите 64 простой порядок дал 33 прогноза из 33, совместный 18. Единого победителя нет. Эксперимент изолирован, обязательные проверки сохранены. Новых опытов с агентами и замеров нативной скорости нет.
 - Из `compiler/` — `python3 impact/reuse/study.py --verify`, `python3 impact/reuse/pressure.py --verify` и `python3 -m unittest test_reuse01 test_paths01 test_delta01 test_transfer01 test_budget01 test_returns01 test_arguments01 test_guardtrial01 test_guards01 test_rare01 test_trials01 test_impact01`. Для чтения убрать `--verify`. Для пересчёта нужны cc с C11 и tiktoken с o200k_base. Обе серии совпали с GCC 14.2, Clang 19.1.7 и GCC с ASan/UBSan. Прошли 369 тестов, отдельно 87 с флагом санитайзеров. Перепроверены #78 и хеши 138 прежних CSV.
 
-**Далее — [P3, запросы в два этапа](ROADMAP.md).** Сравнить flat и joint с выбором второй партии по подтверждённым изменениям цели. Считать запросы двух партий вместе и отдельно цену дополнительного обращения. Не пропускать обязательные проверки при равных ответах цели.
+См. [проверку двух партий](compiler/impact/staged/README.md).
 
 ## 18 декабря 2026 года. P3, исследование путей shift и local завершено
 

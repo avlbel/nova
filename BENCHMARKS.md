@@ -37,6 +37,12 @@ LANE_SANITIZE=1 ASAN_OPTIONS=detect_leaks=0 python3 -m unittest test_parity01 te
 (cd versus_c/propagate && python3 run.py)
 ```
 
+## P3. Выбор в два этапа
+
+[Отчёт](compiler/impact/staged/README.md) · [матрица](compiler/impact/staged/matrix.csv) · [время](compiler/impact/staged/latency.csv). Из `compiler/` — `python3 impact/staged/study.py` и `python3 impact/staged/latency.py`. Для проверки исходов добавить `--verify` к study.py. Считать отдельно суммарное число парных запросов и число партий. При B = 64 на распознанных путях #79 и в pressure packed и split дали одинаковое число прогнозов. На новых контролях packed дал 6 из 13, split 13. При B = 2 есть потеря у split.
+
+Один и тот же заказ на 64 аргументах в двух партиях занял на 2,638…3,254 мс больше по медианам парных разностей четырёх задач. Внешний таймер включает запуск двух дополнительных процессов и обмен с ними. Сборка и запуск потребителя исключены. Это стоимость локального драйвера. Работа агентов и нативная скорость не измерялись.
+
 ## P3. Повторное чтение и второй вызов
 
 [Отчёт](compiler/impact/reuse/README.md) · [основная серия](compiler/impact/reuse/matrix.csv) · [лишние кандидаты](compiler/impact/reuse/pressure.csv). Из `compiler/` — `python3 impact/reuse/study.py` и `python3 impact/reuse/pressure.py`, для пересчёта добавить `--verify`. Различать число парных запросов на уникальных аргументах и последовательность вызовов при исполнении. Проверять последнюю и при досрочной остановке.
