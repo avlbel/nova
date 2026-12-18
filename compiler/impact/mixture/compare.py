@@ -30,7 +30,10 @@ def dataset(cap):
             assert int(row[m+"_found3"]) <= bool(int(task["observed"]))
         cases[i] = {**task, **row}
         first = unique.setdefault((src["before"], src["after"]), i)
-        assert task["orders_sha256"] == tasks[first]["orders_sha256"]
+        # orders_sha256 includes the row label. Compare data columns here and
+        # replay the complete labeled transcripts separately with --duplicates.
+        assert all(row[k] == rows[first][k] for k in row if k != "number")
+        assert all(task[k] == tasks[first][k] for k in task if k not in ("number", "orders_sha256"))
     return cases, set(unique.values())
 
 
@@ -85,7 +88,36 @@ def report(cap):
         print("split vs", mode, "gains", len(gains), gains[:5], "losses", len(losses), losses[:5])
 
 
+def duplicates():
+    from impact.mixture.study import measure, corpus
+    meta = read(HERE/"manifest.csv")
+    tasks = read(HERE/"tasks.csv")
+    programs = list(corpus())
+    groups = {}
+    for i, r in enumerate(meta):
+        groups.setdefault((r["before"], r["after"]), []).append(i)
+    for ids in groups.values():
+        if len(ids) == 1:
+            continue
+        records = []
+        for n in ids:
+            info, _, transcripts = measure(programs[n])
+            assert info["orders_sha256"] == tasks[n]["orders_sha256"]
+            assert all(row.pop("name") == str(n) for row in transcripts)
+            records.append(transcripts)
+        assert all(item == records[0] for item in records)
+        print("identical orders and probes", ids)
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cap", type=int, choices=LIMITS, default=64)
-    report(parser.parse_args().cap)
+    parser.add_argument("--duplicates", action="store_true", help="execute and compare duplicate pairs")
+    args = parser.parse_args()
+    if not __debug__:
+        parser.error("verification needs Python assertions")
+    if args.duplicates:
+        verify_inputs()
+        duplicates()
+    else:
+        report(args.cap)
