@@ -21,7 +21,7 @@ SCORES = ("seat task mode paths read n excluded initial_bad mismatches public_ok
           "verdict edited final_ok clean_ok approved sha256")
 
 
-def replay(events, mode, paths):
+def replay(events, mode, paths, handler=handle):
     assert events[0]["args"] == ["start"] and events[0]["end"] == 0
     assert len(events) <= 6 and events[-1]["args"] == ["final"]
     history = []
@@ -30,7 +30,7 @@ def replay(events, mode, paths):
         if history:
             assert history[-1]["end"] <= row["start"]
         data = json.loads(row["raw"]) if row["raw"] else None
-        assert handle(history, mode, paths, row["args"], data) == row["reply"]
+        assert handler(history, mode, paths, row["args"], data) == row["reply"]
         history.append(dict(row, data=data))
     return history[1]["data"] or {}, history[-1]["data"]
 
@@ -56,35 +56,39 @@ def resources(seat, events, mode, paths):
 
 
 def generate(logs):
-    assert set(logs) == set(CELLS)
-    assert hashlib.sha256((HERE/"oracle.py").read_bytes()).hexdigest() == (HERE/"oracle.sha256").read_text().split()[0]
+    return evaluate(logs, HERE, CELLS, TASKS, bodies, handle, resources, probes, expected, REPAIRS)
+
+
+def evaluate(logs, here, cells, tasks, source, handler, stats, inputs, model, repairs):
+    assert set(logs) == set(cells)
+    assert hashlib.sha256((here/"oracle.py").read_bytes()).hexdigest() == (here/"oracle.sha256").read_text().split()[0]
     records, scores, answers, reports = [], [], {}, {}
-    for seat, (mode, paths) in CELLS.items():
+    for seat, (mode, paths) in cells.items():
         events = logs[seat]
-        answers[seat] = replay(events, mode, paths)
+        answers[seat] = replay(events, mode, paths, handler)
         reports[seat] = json.loads(events[1]["reply"].splitlines()[-1])
-        records.append(resources(seat, events, mode, paths))
-    xs = probes()
-    for name in TASKS:
-        public_x, public_y = TASKS[name][-1]
-        assert public_x not in xs and public_y == expected(name, public_x)[0]
-        hidden = [(fn, x, y) for x in xs for fn, y in zip(("live", "legacy"), expected(name, x))]
+        records.append(stats(seat, events, mode, paths))
+    xs = inputs()
+    for name in tasks:
+        public_x, public_y = tasks[name][-1]
+        assert public_x not in xs and public_y == model(name, public_x)[0]
+        hidden = [(fn, x, y) for x in xs for fn, y in zip(("live", "legacy"), model(name, x))]
         chosen = {x for c, _ in answers.values() for x in c.get(name, [])}
         clean = [p for p in hidden if p[1] not in chosen]
-        proposed = bodies(name)
+        proposed = source(name)
         names = list(proposed)
-        original = render(bodies(name, False))
+        original = render(source(name, False))
         old = run(original, names, hidden)["fail"]
         assert {f for f, *_ in old} == {"live"}
         assert run(render(proposed), names, [("live", public_x, public_y)]) == {"fail": []}
         failures = run(render(proposed), names, hidden)["fail"]
         assert all(f == "legacy" for f, *_ in failures)
-        assert bool(failures) == (name in REPAIRS)
-        assert run(render(proposed | REPAIRS.get(name, {})), names, hidden) == {"fail": []}
+        assert bool(failures) == (name in repairs)
+        assert run(render(proposed | repairs.get(name, {})), names, hidden) == {"fail": []}
         # Verify the union of author-selected expectations against the independent specification.
-        assert run(original, names, [("legacy", x, expected(name, x)[1]) for x in sorted(chosen)]) == {"fail": []}
+        assert run(original, names, [("legacy", x, model(name, x)[1]) for x in sorted(chosen)]) == {"fail": []}
         cache = {}
-        for seat, (mode, paths) in CELLS.items():
+        for seat, (mode, paths) in cells.items():
             _, final = answers[seat]
             code = render(proposed | final["patch"].get(name, {}))
             if code not in cache:
@@ -98,14 +102,14 @@ def generate(logs):
     return records, scores
 
 
-def report(root):
+def report(root, modes=("local", "before", "after"), factor="paths", count=72):
     with (root/"seats.csv").open() as f:
         seats = list(csv.DictReader(f))
     with (root/"scores.csv").open() as f:
         rows = list(csv.DictReader(f))
-    assert len(seats) == 12 and len(rows) == 72
+    assert len(seats) == 12 and len(rows) == count
     print("group n bad test_hits bad_pass/test_pass detected repaired false_alarm edited_safe unknown final_ok good_release bad_release held_good")
-    for field in ("mode", "paths", "task", "seat"):
+    for field in ("mode", factor, "task", "seat"):
         for value in dict.fromkeys(r[field] for r in rows):
             batch = [r for r in rows if r[field] == value]
             bad = [r for r in batch if r["initial_bad"] == "1"]
@@ -120,28 +124,32 @@ def report(root):
                   sum(r["verdict"] == "unknown" for r in batch), len(correct),
                   sum(r in correct for r in released), sum(r not in correct for r in released),
                   sum(r not in released for r in correct))
-    for mode in ("local", "before", "after"):
+    for mode in modes:
         group = [s for s in seats if s["mode"] == mode]
         print(mode, "medians", {k: round(median(float(s[k]) for s in group), 3)
                                for k in ("seconds", "author_s", "review_s", "input_tokens",
                                          "output_tokens", "contract_tokens") if group[0][k]})
 
 
-if __name__ == "__main__":
+def main(here, cells, build, show, seat_fields, score_fields):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--verify", action="store_true")
     parser.add_argument("--collect", type=Path, help="directory with A.jsonl through L.jsonl")
     parser.add_argument("--out", type=Path)
     args = parser.parse_args()
-    root = args.out or HERE
+    root = args.out or here
     if args.collect:
         if not args.out:
             parser.error("--collect requires --out")
         root.mkdir()
-        logs = {k: transcript(args.collect / (k+".jsonl")) for k in CELLS}
+        logs = {k: transcript(args.collect / (k+".jsonl")) for k in cells}
         (root/"sessions.json").write_text(json.dumps(logs, indent=2, ensure_ascii=False)+"\n")
     if args.collect or args.verify:
-        records, scores = generate(json.loads((root/"sessions.json").read_text()))
-        table(root/"seats.csv", SEATS, records, args.collect)
-        table(root/"scores.csv", SCORES, scores, args.collect)
-    report(root)
+        records, scores = build(json.loads((root/"sessions.json").read_text()))
+        table(root/"seats.csv", seat_fields, records, args.collect)
+        table(root/"scores.csv", score_fields, scores, args.collect)
+    show(root)
+
+
+if __name__ == "__main__":
+    main(HERE, CELLS, generate, report, SEATS, SCORES)

@@ -1,0 +1,327 @@
+[
+  {
+    "name": "arch",
+    "summary": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "legacy",
+            "link",
+            "unit"
+          ],
+          "when": "!(((x / 80) % 7) != 5)"
+        }
+      ]
+    },
+    "changed": 26,
+    "output": 3,
+    "overlap": 3,
+    "orders": {
+      "base": [
+        23,
+        103,
+        183
+      ],
+      "guard": [
+        423,
+        983,
+        1543
+      ],
+      "spread": [
+        423,
+        983,
+        1543
+      ]
+    },
+    "witnesses": {
+      "base": [],
+      "guard": [
+        423,
+        983,
+        1543
+      ],
+      "spread": [
+        423,
+        983,
+        1543
+      ]
+    }
+  },
+  {
+    "name": "bay",
+    "summary": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "legacy",
+            "link",
+            "unit"
+          ],
+          "when": "true"
+        }
+      ]
+    },
+    "changed": 43,
+    "output": 0,
+    "overlap": 0,
+    "orders": {
+      "base": [
+        9,
+        57,
+        105
+      ],
+      "guard": [
+        9,
+        57,
+        105
+      ],
+      "spread": [
+        9,
+        57,
+        105
+      ]
+    },
+    "witnesses": {
+      "base": [],
+      "guard": [],
+      "spread": []
+    }
+  },
+  {
+    "name": "coil",
+    "summary": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "legacy",
+            "link",
+            "unit"
+          ],
+          "when": "(((x / 40) % 9) == 6)"
+        },
+        {
+          "path": [
+            "legacy",
+            "link",
+            "unit"
+          ],
+          "when": "!(((x / 40) % 9) == 6)"
+        }
+      ]
+    },
+    "changed": 51,
+    "output": 5,
+    "overlap": 5,
+    "orders": {
+      "base": [
+        11,
+        51,
+        91
+      ],
+      "guard": [
+        11,
+        51,
+        91
+      ],
+      "spread": [
+        11,
+        251,
+        51
+      ]
+    },
+    "witnesses": {
+      "base": [],
+      "guard": [],
+      "spread": [
+        251
+      ]
+    }
+  },
+  {
+    "name": "drum",
+    "summary": {
+      "status": "unknown",
+      "reason": "transformed argument or indirect call"
+    },
+    "changed": 22,
+    "output": 0,
+    "overlap": 0,
+    "orders": {
+      "base": [
+        72,
+        162,
+        252
+      ],
+      "guard": [
+        72,
+        162,
+        252
+      ],
+      "spread": [
+        72,
+        162,
+        252
+      ]
+    },
+    "witnesses": {
+      "base": [],
+      "guard": [],
+      "spread": []
+    }
+  },
+  {
+    "name": "elm",
+    "summary": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "legacy",
+            "link",
+            "unit"
+          ],
+          "when": "!((x % 120) > 60)"
+        }
+      ]
+    },
+    "changed": 17,
+    "output": 0,
+    "overlap": 0,
+    "orders": {
+      "base": [
+        82,
+        202,
+        322
+      ],
+      "guard": [
+        82,
+        202,
+        322
+      ],
+      "spread": [
+        82,
+        202,
+        322
+      ]
+    },
+    "witnesses": {
+      "base": [],
+      "guard": [],
+      "spread": []
+    }
+  },
+  {
+    "name": "flint",
+    "summary": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "legacy",
+            "link",
+            "unit"
+          ],
+          "when": "((x % 480) >= 384) && !(((x / 96) % 3) != 1)"
+        }
+      ]
+    },
+    "changed": 21,
+    "output": 2,
+    "overlap": 2,
+    "orders": {
+      "base": [
+        53,
+        149,
+        245
+      ],
+      "guard": [
+        437,
+        1877,
+        53
+      ],
+      "spread": [
+        437,
+        1877,
+        53
+      ]
+    },
+    "witnesses": {
+      "base": [],
+      "guard": [
+        437,
+        1877
+      ],
+      "spread": [
+        437,
+        1877
+      ]
+    }
+  },
+  {
+    "name": "glow",
+    "summary": {
+      "status": "known",
+      "routes": []
+    },
+    "changed": 40,
+    "output": 0,
+    "overlap": 0,
+    "orders": {
+      "base": [
+        19,
+        71,
+        123
+      ],
+      "guard": [
+        19,
+        71,
+        123
+      ],
+      "spread": [
+        19,
+        71,
+        123
+      ]
+    },
+    "witnesses": {
+      "base": [],
+      "guard": [],
+      "spread": []
+    }
+  },
+  {
+    "name": "hull",
+    "summary": {
+      "status": "unknown",
+      "reason": "transformed argument or indirect call"
+    },
+    "changed": 29,
+    "output": 30,
+    "overlap": 0,
+    "orders": {
+      "base": [
+        17,
+        89,
+        161
+      ],
+      "guard": [
+        17,
+        89,
+        161
+      ],
+      "spread": [
+        17,
+        89,
+        161
+      ]
+    },
+    "witnesses": {
+      "base": [],
+      "guard": [],
+      "spread": []
+    }
+  }
+]
