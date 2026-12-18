@@ -1,6 +1,10 @@
 # Порядок продолжения проекта
 
-Обновлено 18 декабря 2026 года. Выполнены P0, [P1](compiler/versus_c/count/README.md), [P2.1](compiler/versus_c/bounds/README.md), [P2.2](compiler/versus_c/forward/README.md), [исследование P2.3](compiler/versus_c/parity/README.md), [техническая часть P3](compiler/impact/README.md) и [пилот с агентами](compiler/trials/README.md). Завершены [повторное ревью](compiler/trials/rare/README.md), [проверка условий вызова](compiler/impact/guards/README.md), [сравнение условий агентами](compiler/trials/guards/README.md), [проверка аргументов](compiler/impact/arguments/README.md), [обработка возврата](compiler/impact/returns/README.md), [проверка лимитов запросов](compiler/impact/budget/README.md), [проверка переноса](compiler/impact/transfer/README.md) и [условия правки](compiler/impact/delta/README.md). Проверены [пути shift и local](compiler/impact/paths/README.md) и [повторное использование результата](compiler/impact/reuse/README.md). Завершены [выбор в два этапа](compiler/impact/staged/README.md), [его перенос](compiler/impact/mixture/README.md) и [прямой контроль](compiler/impact/direct/README.md). Проверена [утилита для двух файлов](compiler/impact/witness/README.md). Сопоставлена [нативная цена повторного вызова](compiler/versus_c/calls/README.md). Завершён [контроль диапазона](compiler/impact/audit/README.md). База компилятора `cd25602`, данные P3 `4944f35` и `ede525e`, контроль позиции `946dbb7`. См. [состояние](RESEARCH_STATE.md) и [долгосрочную цель](VISION.md).
+Обновлено 18 декабря 2026 года. См. [состояние](RESEARCH_STATE.md) и [долгосрочную цель](VISION.md). База компилятора `cd25602`, данные раннего P3 `4944f35` и `ede525e`, контроль позиции `946dbb7`.
+
+- Выполнены P0, [P1](compiler/versus_c/count/README.md), [P2.1](compiler/versus_c/bounds/README.md), [P2.2](compiler/versus_c/forward/README.md) и [исследование P2.3](compiler/versus_c/parity/README.md).
+- В P3 проверены методы поиска различий и [короткий отчёт для ревью](compiler/impact/witness/README.md). Доступна отдельная [проверка всех входов 0…2047](compiler/impact/audit/README.md). Польза для качества решения агента остаётся открытой.
+- Проверены [нативная цена повторного вызова](compiler/versus_c/calls/README.md) и [сумма ограниченных слагаемых](compiler/versus_c/sums/README.md). Эксперименты изолированы.
 
 ## Итог P2. Ограничения на объединение проходов
 
@@ -42,7 +46,9 @@
 
 [Полный контроль диапазона](compiler/impact/audit/README.md) подтверждает перенос деления на ноль с 7:8 на 8:8 на входе 317. Полный поиск даёт дополнительную находку в wide и возвращает отказ при исчерпании лимита процессов.
 
-- **Следующий опыт.** Проверить, позволяет ли верхняя граница слагаемого вынести проверку суммы перед циклом в изолированном варианте. Требовать проверяемый вход в быстрый путь и неизменённый резерв. Учитывать стоимость и отказы на ранее написанных программах.
+[Сумма ограниченных слагаемых](compiler/versus_c/sums/README.md) с проверкой длины перед циклом ускорила repeat на двух C-компиляторах. В different GCC замедлился. Применений на старом корпусе нет. Дальнейшую работу над оптимизацией привязать к независимому примеру и проверке потерь в different.
+
+- **Следующий опыт.** Проверить, помогает ли конкретный вход из утилит #82 и #84 принять верное решение при ревью. Заранее зафиксировать новые задачи и скрытую оценку. Включить намеренные изменения, регрессии, замаскированную правку, перенос диагностики и случай вне диапазона. Сравнить обычное ревью, короткие пробы и полный контроль при равном доступе к условиям задачи. Зафиксировать первую и последнюю оценку, ошибочные одобрения и отклонения, контекст, число команд, время и стоимость подготовки. Подтверждённое различие само по себе не доказывает ошибку.
 - **Граница инструмента.** Оставить сводку и контракты на исследовательском стенде. [#2](https://github.com/avlbel/nova/issues/2) и [#11](https://github.com/avlbel/nova/issues/11) содержат предложения об интерфейсе.
 - **Старый редактор.** [#3](https://github.com/avlbel/nova/issues/3), [#5](https://github.com/avlbel/nova/issues/5), [#8](https://github.com/avlbel/nova/issues/8) и [#9](https://github.com/avlbel/nova/issues/9) сохраняют самостоятельную ценность. Возвращаться при задаче, где поиск по зависимостям должен окупиться. Не делать старый CLI обязательным для 0.1.
 
@@ -60,7 +66,7 @@
 ## Стартовый запрос для следующей сессии
 
 ```text
-Продолжаем Nova на русском. Изучи AGENTS.md, материалы передачи и compiler/versus_c/calls/README.md. Сверь Git и окружение. Из compiler запусти python3 impact/audit/study.py, python3 versus_c/calls/pairs.py и python3 -m unittest test_audit01 test_witness01 test_callcost01.
+Продолжаем Nova на русском. Изучи AGENTS.md, материалы передачи и отчёты compiler/impact/witness, compiler/impact/audit и compiler/versus_c/sums. Сверь Git и окружение. Из compiler запусти python3 impact/audit/study.py, python3 versus_c/sums/measure.py, python3 versus_c/sums/survey.py и python3 -m unittest test_audit01 test_witness01 test_callcost01 test_sumguard01.
 
-Продолжи P3 с проверки суммы ограниченных слагаемых. До реализации зафиксируй гипотезу, базу, измерения и критерии отказа. Сохрани защиту и обычный путь. Сравни исполнение и стоимость с исходным IR и ручными программами. Обнови передачу.
+Продолжи P3 отдельным опытом с независимыми программирующими агентами. Сравни обычное ревью, короткие пробы и полный контроль диапазона. До запуска закрепи гипотезу, скрытые проверки, баланс вариантов, лимиты контекста и критерии отказа. Оцени правильность решения по контракту, пропуски, ложные тревоги и стоимость. Сохрани результаты и обнови передачу. Стабильный CLI и семантику языка не меняй.
 ```
