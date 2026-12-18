@@ -86,3 +86,37 @@ int main(void){
                 self.assertFalse(optimize(src, fuse_lookup=True)[0].trace["report"]["fused"])
                 self.assertEqual(optimize(src, stream=True)[0].trace["report"]["fused"],
                                  name in ("short_table", "mutable_table", "repeat"))
+
+    def test_declined_results(self):
+        # Independent arithmetic for events [1,3,1]. Encoded slots [4,10,4]
+        # have weights [5,11,5]. The divergent helper terminates on this input.
+        answers = {
+            "extra_use": 24, "borrow": 24, "stride": 10, "early_stop": 21,
+            "reset": 16, "first_counter_dependency": 8, "possible_trap": 582,
+            "divergence": 18, "short_table": 21, "mutable_table": 21,
+            "between": 0, "nonzero_start": 16, "preexisting_elements": 23,
+            "repeat": 36, "reverse": 21, "recurrence": 0, "conditional_end": 21,
+            "consumer_break": 16,
+        }
+        for name, src in (*rejected(), *mutations()):
+            with self.subTest(case=name):
+                compilers = [Compiler(src), optimize(src, fuse_lookup=True)[0],
+                             optimize(src, stream=True)[0]]
+                outputs = list(dict.fromkeys(c.build(True) for c in compilers))
+                if name == "offset":
+                    call = report_call(3, 194, events="1,3,1")
+                    before = trapped(outputs[0], call)
+                    self.assertLess(before[0], 0)
+                    self.assertIn(b"index out of range", before[1])
+                    for code in outputs[1:]:
+                        self.assertEqual(before, trapped(code, call))
+                    continue
+                for code in outputs:
+                    execute(code, """
+int main(void){
+    size_t x[]={1,3,1}, w[194];
+    for(size_t i=0;i<194;i++) w[i]=i+1;
+    Array_0_usize xs={.data=x,.len=3}, table={.data=w,.len=194};
+    if(fn_report(&xs,&table)!=EXPECTED) abort();
+    return 0;
+}""".replace("EXPECTED", str(answers[name])))

@@ -1,5 +1,6 @@
 """Time the shared lookup and a competition for the single fusion slot."""
 import argparse
+import csv
 import hashlib
 import os
 import random
