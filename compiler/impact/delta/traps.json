@@ -1,0 +1,224 @@
+{
+  "moved_target": {
+    "x": 0,
+    "candidate": true,
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "true",
+          "before": "(9 /@2:8 x)",
+          "after": "(9 /@3:8 x)"
+        }
+      ]
+    },
+    "target": [
+      [
+        -6,
+        "",
+        "2:8: Nova trap: zero divisor\n"
+      ],
+      [
+        -6,
+        "",
+        "3:8: Nova trap: zero divisor\n"
+      ]
+    ],
+    "output": [
+      [
+        -6,
+        "",
+        "2:8: Nova trap: zero divisor\n"
+      ],
+      [
+        -6,
+        "",
+        "3:8: Nova trap: zero divisor\n"
+      ]
+    ],
+    "steps": 0
+  },
+  "moved_caller": {
+    "x": 0,
+    "candidate": false,
+    "delta": {
+      "status": "candidates",
+      "regions": []
+    },
+    "target": [
+      [
+        0,
+        "0\n",
+        ""
+      ],
+      [
+        0,
+        "0\n",
+        ""
+      ]
+    ],
+    "output": [
+      [
+        -6,
+        "",
+        "5:8: Nova trap: zero divisor\n"
+      ],
+      [
+        -6,
+        "",
+        "6:8: Nova trap: zero divisor\n"
+      ]
+    ],
+    "steps": 2
+  },
+  "inner_first": {
+    "x": 0,
+    "candidate": true,
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "true",
+          "before": "(x -@2:8 1)",
+          "after": "x"
+        }
+      ]
+    },
+    "target": [
+      [
+        -6,
+        "",
+        "2:8: Nova trap: overflow\n"
+      ],
+      [
+        0,
+        "0\n",
+        ""
+      ]
+    ],
+    "output": [
+      [
+        -6,
+        "",
+        "2:8: Nova trap: overflow\n"
+      ],
+      [
+        -6,
+        "",
+        "5:8: Nova trap: zero divisor\n"
+      ]
+    ],
+    "steps": 1
+  },
+  "order": {
+    "x": 0,
+    "candidate": true,
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "true",
+          "before": "((9 /@2:9 x) +@2:8 (x -@2:19 1))",
+          "after": "((x -@2:9 1) +@2:8 (9 /@2:19 x))"
+        }
+      ]
+    },
+    "target": [
+      [
+        -6,
+        "",
+        "2:9: Nova trap: zero divisor\n"
+      ],
+      [
+        -6,
+        "",
+        "2:9: Nova trap: overflow\n"
+      ]
+    ],
+    "output": [
+      [
+        -6,
+        "",
+        "2:9: Nova trap: zero divisor\n"
+      ],
+      [
+        -6,
+        "",
+        "2:9: Nova trap: overflow\n"
+      ]
+    ],
+    "steps": 0
+  },
+  "maximum": {
+    "x": 18446744073709551615,
+    "candidate": true,
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "true",
+          "before": "x",
+          "after": "(x +@2:8 1)"
+        }
+      ]
+    },
+    "target": [
+      [
+        0,
+        "18446744073709551615\n",
+        ""
+      ],
+      [
+        -6,
+        "",
+        "2:8: Nova trap: overflow\n"
+      ]
+    ],
+    "output": [
+      [
+        0,
+        "18446744073709551615\n",
+        ""
+      ],
+      [
+        -6,
+        "",
+        "2:8: Nova trap: overflow\n"
+      ]
+    ],
+    "steps": 0
+  },
+  "short": {
+    "x": 0,
+    "candidate": null,
+    "delta": {
+      "status": "unknown",
+      "reason": "divisor must be a positive literal"
+    },
+    "target": [
+      [
+        0,
+        "7\n",
+        ""
+      ],
+      [
+        0,
+        "7\n",
+        ""
+      ]
+    ],
+    "output": [
+      [
+        0,
+        "7\n",
+        ""
+      ],
+      [
+        0,
+        "7\n",
+        ""
+      ]
+    ],
+    "steps": 0
+  }
+}

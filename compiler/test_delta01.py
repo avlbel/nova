@@ -47,3 +47,34 @@ class DeltaTests(unittest.TestCase):
             self.assertNotIn("regions", p.summary())
             with self.assertRaises(ValueError):
                 p.matches(0)
+
+    def test_identical_multiple_paths_have_no_regions(self):
+        src = "if x % 7 == 1 { return 12 }\nif x == 3 { return 15 }\nreturn 20"
+        self.assertEqual(pair(src, src).summary(), dict(status="candidates", regions=[]))
+
+    def test_preserve_priority_inside_large_region(self):
+        from impact.delta.cases import sources
+        from impact.delta.selection import rank
+        from impact.returns.effects import analyze
+        a, b, e, t = sources("window")
+        effects = analyze(a, b, e, t)
+        delta = compare(a, b, t)
+
+        def fetch(args):
+            return {x: (1, 5 if x >= 128 else 1) for x in args}
+
+        simple, _ = rank(effects, delta, fetch, 64, False)
+        combined, stats = rank(effects, delta, fetch, 64, True)
+        self.assertEqual(simple.queries, list(range(128, 192)))
+        self.assertFalse(simple.visible)
+        self.assertEqual(combined.queries[0], 901)
+        self.assertEqual(combined.visible, [901])
+        self.assertEqual(stats["tested"], 2048)
+
+    def test_native_first_trap(self):
+        from impact.delta.traps import verify
+        records = verify()
+        self.assertEqual(len(records), 6)
+        self.assertEqual(records["order"]["steps"], 0)
+        self.assertFalse(records["moved_caller"]["candidate"])
+        self.assertNotEqual(*records["moved_caller"]["output"])
