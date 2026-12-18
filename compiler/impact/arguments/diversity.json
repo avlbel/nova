@@ -1,0 +1,480 @@
+[
+  {
+    "name": "arch",
+    "mapped": {
+      "xs": [
+        423,
+        983,
+        1543
+      ],
+      "arguments": [
+        423,
+        983,
+        1543
+      ],
+      "found": [
+        423,
+        983,
+        1543
+      ]
+    },
+    "diverse": {
+      "xs": [
+        423,
+        983,
+        1543
+      ],
+      "arguments": [
+        423,
+        983,
+        1543
+      ],
+      "found": [
+        423,
+        983,
+        1543
+      ]
+    }
+  },
+  {
+    "name": "bay",
+    "mapped": {
+      "xs": [
+        9,
+        57,
+        105
+      ],
+      "arguments": [
+        9,
+        57,
+        105
+      ],
+      "found": []
+    },
+    "diverse": {
+      "xs": [
+        9,
+        57,
+        105
+      ],
+      "arguments": [
+        9,
+        57,
+        105
+      ],
+      "found": []
+    }
+  },
+  {
+    "name": "coil",
+    "mapped": {
+      "xs": [
+        11,
+        251,
+        51
+      ],
+      "arguments": [
+        11,
+        251,
+        51
+      ],
+      "found": [
+        251
+      ]
+    },
+    "diverse": {
+      "xs": [
+        11,
+        251,
+        51
+      ],
+      "arguments": [
+        11,
+        251,
+        51
+      ],
+      "found": [
+        251
+      ]
+    }
+  },
+  {
+    "name": "drum",
+    "mapped": {
+      "xs": [
+        72,
+        162,
+        252
+      ],
+      "arguments": [
+        12,
+        42,
+        12
+      ],
+      "found": []
+    },
+    "diverse": {
+      "xs": [
+        72,
+        162,
+        252
+      ],
+      "arguments": [
+        12,
+        42,
+        12
+      ],
+      "found": []
+    }
+  },
+  {
+    "name": "elm",
+    "mapped": {
+      "xs": [
+        82,
+        202,
+        322
+      ],
+      "arguments": [
+        null,
+        null,
+        null
+      ],
+      "found": []
+    },
+    "diverse": {
+      "xs": [
+        82,
+        202,
+        322
+      ],
+      "arguments": [
+        null,
+        null,
+        null
+      ],
+      "found": []
+    }
+  },
+  {
+    "name": "flint",
+    "mapped": {
+      "xs": [
+        437,
+        1877,
+        53
+      ],
+      "arguments": [
+        437,
+        1877,
+        null
+      ],
+      "found": [
+        437,
+        1877
+      ]
+    },
+    "diverse": {
+      "xs": [
+        437,
+        1877,
+        53
+      ],
+      "arguments": [
+        437,
+        1877,
+        null
+      ],
+      "found": [
+        437,
+        1877
+      ]
+    }
+  },
+  {
+    "name": "glow",
+    "mapped": {
+      "xs": [
+        19,
+        71,
+        123
+      ],
+      "arguments": [
+        null,
+        null,
+        null
+      ],
+      "found": []
+    },
+    "diverse": {
+      "xs": [
+        19,
+        71,
+        123
+      ],
+      "arguments": [
+        null,
+        null,
+        null
+      ],
+      "found": []
+    }
+  },
+  {
+    "name": "hull",
+    "mapped": {
+      "xs": [
+        51,
+        52,
+        53
+      ],
+      "arguments": [
+        17,
+        17,
+        17
+      ],
+      "found": [
+        51,
+        52,
+        53
+      ]
+    },
+    "diverse": {
+      "xs": [
+        51,
+        52,
+        53
+      ],
+      "arguments": [
+        17,
+        17,
+        17
+      ],
+      "found": [
+        51,
+        52,
+        53
+      ]
+    }
+  },
+  {
+    "name": "cascade",
+    "mapped": {
+      "xs": [
+        30,
+        31,
+        32
+      ],
+      "arguments": [
+        5,
+        5,
+        5
+      ],
+      "found": [
+        30,
+        31,
+        32
+      ]
+    },
+    "diverse": {
+      "xs": [
+        30,
+        31,
+        32
+      ],
+      "arguments": [
+        5,
+        5,
+        5
+      ],
+      "found": [
+        30,
+        31,
+        32
+      ]
+    }
+  },
+  {
+    "name": "fork",
+    "mapped": {
+      "xs": [
+        20,
+        296,
+        21
+      ],
+      "arguments": [
+        5,
+        5,
+        5
+      ],
+      "found": [
+        296
+      ]
+    },
+    "diverse": {
+      "xs": [
+        20,
+        296,
+        21
+      ],
+      "arguments": [
+        5,
+        5,
+        5
+      ],
+      "found": [
+        296
+      ]
+    }
+  },
+  {
+    "name": "alias",
+    "mapped": {
+      "xs": [
+        25,
+        26,
+        27
+      ],
+      "arguments": [
+        5,
+        5,
+        5
+      ],
+      "found": [
+        25,
+        26,
+        27
+      ]
+    },
+    "diverse": {
+      "xs": [
+        25,
+        26,
+        27
+      ],
+      "arguments": [
+        5,
+        5,
+        5
+      ],
+      "found": [
+        25,
+        26,
+        27
+      ]
+    }
+  },
+  {
+    "name": "cover",
+    "mapped": {
+      "xs": [
+        5,
+        37,
+        69
+      ],
+      "arguments": [
+        5,
+        37,
+        5
+      ],
+      "found": []
+    },
+    "diverse": {
+      "xs": [
+        5,
+        37,
+        69
+      ],
+      "arguments": [
+        5,
+        37,
+        5
+      ],
+      "found": []
+    }
+  },
+  {
+    "name": "opaque",
+    "mapped": {
+      "xs": [
+        5,
+        37,
+        69
+      ],
+      "arguments": null,
+      "found": []
+    },
+    "diverse": {
+      "xs": [
+        5,
+        37,
+        69
+      ],
+      "arguments": null,
+      "found": []
+    }
+  },
+  {
+    "name": "crowd",
+    "mapped": {
+      "xs": [
+        0,
+        1,
+        2
+      ],
+      "arguments": [
+        0,
+        0,
+        0
+      ],
+      "found": []
+    },
+    "diverse": {
+      "xs": [
+        0,
+        32,
+        1024
+      ],
+      "arguments": [
+        0,
+        1,
+        32
+      ],
+      "found": [
+        32
+      ]
+    }
+  },
+  {
+    "name": "factor",
+    "mapped": {
+      "xs": [
+        0,
+        1,
+        2
+      ],
+      "arguments": [
+        0,
+        0,
+        0
+      ],
+      "found": [
+        1,
+        2
+      ]
+    },
+    "diverse": {
+      "xs": [
+        0,
+        4,
+        8
+      ],
+      "arguments": [
+        0,
+        1,
+        2
+      ],
+      "found": []
+    }
+  }
+]
