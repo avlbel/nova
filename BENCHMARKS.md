@@ -37,6 +37,12 @@ LANE_SANITIZE=1 ASAN_OPTIONS=detect_leaks=0 python3 -m unittest test_parity01 te
 (cd versus_c/propagate && python3 run.py)
 ```
 
+## P3. Перенос двухэтапного выбора и прямой контроль
+
+[Перенос](compiler/impact/mixture/README.md) · [прямые пробы](compiler/impact/direct/README.md). Из `compiler/` — `python3 impact/mixture/compare.py`, `python3 impact/mixture/gate.py`, `python3 impact/direct/study.py`. На 256 базовых примерах с четырьмя вариантами записи считать также разности внутри примера. На 948 изменениях при 64 запросах split дал 758 прогнозов, packed 675. У split 35 потерь относительно объединения трёх одноэтапных порядков. После просмотра таблиц проверены два условия исключения второй партии на 345 парах из 1024 без потерь на этом наборе.
+
+При одинаковых 66 парных вызовах цели split с одной пробой нашёл 760 различий, прямой spread с 33 пробами 647. При четырёх вызовах соответственно 316 и 329. Работа потребителя и время не уравнены. Подсчёт опирается на журнал двух вызовов на каждом входе. Шаблоны связаны, частоты на пользовательских программах неизвестны.
+
 ## P3. Выбор в два этапа
 
 [Отчёт](compiler/impact/staged/README.md) · [матрица](compiler/impact/staged/matrix.csv) · [время](compiler/impact/staged/latency.csv). Из `compiler/` — `python3 impact/staged/study.py` и `python3 impact/staged/latency.py`. Для проверки исходов добавить `--verify` к study.py. Считать отдельно суммарное число парных запросов и число партий. При B = 64 на распознанных путях #79 и в pressure packed и split дали одинаковое число прогнозов. На новых контролях packed дал 6 из 13, split 13. При B = 2 есть потеря у split.

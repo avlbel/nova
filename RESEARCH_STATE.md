@@ -1,5 +1,15 @@
 # Исследования Nova — передача в Codex
 
+## 18 декабря 2026 года. P3, перенос двухэтапного выбора и прямой контроль
+
+База `a6fd873` после [#80](https://github.com/avlbel/nova/pull/80), ветка `research/p3-staged-transfer`. Планы `eb1f3ee` и `b48fcd6`, выборка `ba9cc9e`, стенды `cd9b2a4` и `576c62b`, замеры `a74ec26` и `596fc15`. [Перенос](compiler/impact/mixture/README.md) · [матрица](compiler/impact/mixture/matrix.csv) · [прямой контроль](compiler/impact/direct/README.md) · [ранги](compiler/impact/direct/ranks.csv).
+
+- Из 1024 открытых пар 1022 уникальны, 948 меняют выход на 0…2047. При B = 64 у split 758 верных прогнозов против 675 у packed. Относительно объединения трёх одноэтапных порядков есть 38 приобретений и 35 потерь. При одной пробе split находит 760 изменений, прямой spread при 33 пробах с тем же числом парных вызовов цели находит 647. При B = 2 преимущество у прямых проб.
+- После просмотра результатов [два условия](compiler/impact/mixture/GATE.md) `c56375f` и [расчёт](compiler/impact/mixture/gate.csv) `7ab144c` исключили 345 вторых партий из 1024 без потерь на тех же парах при B = 64. Нужна отдельная выборка. Время и результативность агентов здесь не измерялись.
+- Из `compiler/` — `python3 impact/mixture/compare.py`, `python3 impact/direct/study.py`, `python3 impact/mixture/gate.py`. Проверка среза без записи — `python3 impact/mixture/study.py --verify --start 0 --stop 4`. Сверены GCC, Clang и ASan/UBSan, прошли 392 теста, отдельно 110 с флагом санитайзеров, сохранены 144 прежних CSV.
+
+**Далее — [P3, короткая проверка пары файлов](ROADMAP.md).** Дать агенту воспроизводимый вход с обоими фактическими исходами и коротким отчётом об ограничениях. При неполном поиске не заключать о равенстве.
+
 ## 18 декабря 2026 года. P3, выбор в два этапа проверен
 
 База `6663418` после [#79](https://github.com/avlbel/nova/pull/79), ветка `research/p3-two-stage`. План `3ff3feb`, контроли `3964a0c`, выбор `1483979`, стенд `4db73c4`, матрица `32c2c11`, задержки `4cf39cc`. [Отчёт](compiler/impact/staged/README.md) · [заказы](compiler/impact/staged/matrix.csv) · [вызовы](compiler/impact/staged/traces.json) · [остановки](compiler/impact/staged/traps.json) · [время](compiler/impact/staged/latency.csv).
@@ -8,7 +18,7 @@
 - Дополнительная партия на тех же аргументах стоила 2,638…3,254 мс по медианам парных разностей четырёх примеров. Каждый раз заново запускались обе версии цели. Нативная скорость и работа агентов здесь не измерялись. Обязательные проверки и компилятор сохранены.
 - Из `compiler/` — `python3 impact/staged/study.py --verify`, `python3 impact/staged/latency.py` и `python3 -m unittest test_staged01 test_reuse01 test_paths01 test_delta01 test_transfer01 test_budget01 test_returns01 test_arguments01 test_guardtrial01 test_guards01 test_rare01 test_trials01 test_impact01`. Для чтения убрать `--verify`. Данные сверены с GCC 14.2, Clang 19.1.7 и GCC с ASan/UBSan. Прошли 377 тестов, отдельно 95 с флагом санитайзеров. Перепроверены #79 и хеши 141 прежнего CSV.
 
-**Далее — [P3, перенос двухэтапного выбора](ROADMAP.md).** Сравнить пять порядков на новых шаблонах и распределениях правок без изменения алгоритмов. Считать приобретённые и потерянные прогнозы и вторые обращения.
+См. [перенос двухэтапного выбора](compiler/impact/mixture/README.md).
 
 ## 18 декабря 2026 года. P3, повторное чтение и второй вызов проверены
 
