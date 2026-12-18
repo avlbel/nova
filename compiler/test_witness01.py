@@ -80,3 +80,32 @@ class WitnessTests(unittest.TestCase):
             for args in (dict(method="split"), dict(probes=0), dict(budget=1),
                          dict(method="packed", execute=True, budget=-1)):
                 self.assertEqual(example("same", **args)[0], 2)
+
+    def test_explicit_chain_support(self):
+        from impact.returns import cases
+        for name in cases.PRIOR + cases.EXTRA:
+            a, b, entry, target = cases.sources(name)
+            args = dict(entry=entry, target=target)
+            direct, base = inspect(a.encode(), b.encode(), **args)
+            code, r = inspect(a.encode(), b.encode(), chains=True, **args)
+            self.assertEqual((code, r["status"]), (0, "planned"), name)
+            if direct == 0:
+                self.assertEqual(base, r)
+
+    def test_bypass_and_zero(self):
+        from trials.tasks import render
+        src = [render(dict(core=f"return x % {n}", relay="return core(x % 3)",
+                           output="if x == 1 { return 7 }\nreturn relay(x)")).encode() for n in (2, 4)]
+        code, r = inspect(*src, chains=True, method="split", execute=True, details=True)
+        self.assertEqual((code, r["x"], r["batches"]), (0, 2, [3]))
+        items = {v["x"]: v["possible"] for v in r["detail"]["inputs"]}
+        self.assertEqual(items[0], ["0"])
+        self.assertEqual(items[1], [])
+
+    def test_chain_refusals(self):
+        from impact.reuse import cases
+        with patch("subprocess.run", side_effect=AssertionError):
+            for name in cases.NEGATIVE:
+                a, b, *_ = cases.sources(name)
+                code, r = inspect(a.encode(), b.encode(), execute=True, chains=True)
+                self.assertEqual((code, r["status"]), (2, "unknown"), name)
