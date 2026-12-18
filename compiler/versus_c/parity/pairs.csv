@@ -1,0 +1,62 @@
+group,source,name,first,second,lookup,stream,lookup_selected,stream_selected
+file,bench01/work.nova,scan,4:5,10:5,intervening code,accept,0,1
+file,bench01/work.nova,compact,20:5,26:5,intervening code,loop dependence,0,0
+file,bench01/work.nova,compact,26:5,37:5,intervening code,earlier counter use,0,0
+file,bench01/work.nova,pair,48:5,55:5,intervening code,producer shape,0,0
+file,bench01/work.nova,scratch,65:5,83:5,intervening code,producer shape,0,0
+file,bench01/work.nova,scratch,69:9,74:9,intervening code,accept,0,1
+file,bench01/work.nova,pool,96:5,101:5,intervening code,stride,0,0
+file,bench01/work.nova,pool,101:5,108:5,intervening code,earlier counter use,0,0
+file,generalization/tree.nova,run,10:5,19:5,intervening code,intervening effect,0,0
+file,queue/entity/access/bind1.nova,run,12:5,20:5,intervening code,counter,0,0
+file,queue/entity/access/bind2.nova,run,12:5,20:5,intervening code,counter,0,0
+file,versus_c/flights/staged.nova,report,9:5,17:5,counted:40,accept,0,1
+file,versus_c/scan/work.nova,strings,10:5,53:5,intervening code,condition,0,0
+file,versus_c/scan/work.nova,strings,14:9,46:9,intervening code,condition,0,0
+file,versus_c/study/lines.nova,run,8:9,19:9,counted:30,counter,0,0
+assembly,assembly/text,one,38:5,43:5,recognize:64,mutable input,0,0
+assembly,assembly/flights,report,110:5,118:5,counted:40,accept,0,1
+assembly,assembly/reader_csv,report,253:5,261:5,counted:40,accept,0,1
+assembly,assembly/reader_fixed,report,69:5,77:5,counted:40,accept,0,1
+prior,original,report,17:9,23:9,accept,accept,1,1
+prior,reversed,report,17:9,23:9,accept,accept,1,1
+prior,cached,report,18:9,24:9,accept,accept,1,1
+prior,unit_left,report,17:9,23:9,accept,accept,1,1
+prior,reordered,report,19:9,23:9,accept,accept,1,1
+prior,inline,report,17:9,23:9,accept,accept,1,1
+prior,nested_calls,report,17:9,23:9,accept,accept,1,1
+prior,producer_let,report,17:9,24:9,accept,accept,1,1
+prior,commuted_sum,report,17:9,23:9,accept,accept,1,1
+prior,nested_branch,report,18:9,24:9,accept,accept,1,1
+prior,seed,report,17:9,23:9,accept,accept,1,1
+prior,final_counters,report,17:9,23:9,accept,accept,1,1
+prior,no_table,report,17:9,23:9,accept,accept,1,1
+prior_decline,extra_use,report,17:9,23:9,recognize:85,other buffer use,0,0
+prior_decline,borrow,report,17:9,23:9,scalar:48,other buffer use,0,0
+prior_decline,offset,report,17:9,23:9,scalar:48,nonlocal index,0,0
+prior_decline,stride,report,17:9,23:9,counted:40,stride,0,0
+prior_decline,early_stop,report,17:9,23:9,counted:30,condition,0,0
+prior_decline,reset,report,17:9,24:9,intervening code,intervening effect,0,0
+prior_decline,first_counter_dependency,report,17:9,23:9,scalar:51,final producer counter,0,0
+prior_decline,possible_trap,report,17:9,23:9,scalar:48,producer call or borrow,0,0
+prior_decline,divergence,report,18:9,24:9,scalar:48,producer call or borrow,0,0
+prior_decline,short_table,report,17:9,23:9,scalar:48,accept,0,1
+prior_decline,mutable_table,report,17:9,23:9,scalar:51,accept,0,1
+prior_decline,between,report,17:9,24:9,intervening code,intervening effect,0,0
+prior_decline,nonzero_start,report,17:9,23:9,counted:34,counter start,0,0
+prior_decline,preexisting_elements,report,18:9,24:9,recognize:85,other buffer use,0,0
+new,summary,summary,5:5,13:5,recognize:77,accept,0,1
+mutation,repeat,report,17:9,23:9,scalar:48,accept,0,1
+mutation,reverse,report,17:9,23:9,scalar:48,nonlocal index,0,0
+mutation,recurrence,report,18:9,24:9,scalar:51,loop dependence,0,0
+mutation,conditional_end,report,17:9,23:9,counted:30,condition,0,0
+mutation,consumer_break,report,17:9,23:9,recognize:77,unsupported operation,0,0
+competition,filter_first,report,17:9,23:9,recognize:72,accept,0,1
+competition,filter_first,report,23:9,29:9,intervening code,intervening effect,0,0
+competition,filter_first,report,29:9,35:9,accept,accept,1,0
+competition,filter_last,report,17:9,23:9,accept,accept,1,1
+competition,filter_last,report,23:9,29:9,intervening code,intervening effect,0,0
+competition,filter_last,report,29:9,35:9,recognize:72,accept,0,0
+competition,two_sums,report,17:9,23:9,accept,accept,1,1
+competition,two_sums,report,23:9,29:9,intervening code,intervening effect,0,0
+competition,two_sums,report,29:9,35:9,accept,accept,0,0

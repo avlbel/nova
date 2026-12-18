@@ -1,0 +1,269 @@
+group,source,name,ir_sha256,status,lookup,stream,bits,sites,ir_bytes,lookup_bytes,stream_bytes
+file,bench01/work.nova,scan,a58734dce173c53ae3136bd6a67c101e838096111eecc19f67531c6f867f0824,extra,-,4:5/10:5 a v_n reads=11:21 filter=0 reset=1 guards=(v_n-1) <= SIZE_MAX - v_seed,8,"[(20, '6:13', 'overflow'), (41, '12:13', 'overflow')]",1302,1302,1978
+file,bench01/work.nova,compact,2b793b8f3256331821e658c996d76a380188d310d7cd91e8ba016cc8a4619f64,none,-,-,8,"[(20, '22:13', 'overflow'), (54, '32:13', 'overflow'), (80, '39:13', 'overflow'), (74, '38:21', 'index')]",2417,2417,2417
+file,bench01/work.nova,pair,941390ac1ed5c6082a9a01f4f792689bf32aa85100d99a534bd58ec55a1d4528,none,-,-,8,"[(30, '51:13', 'overflow'), (59, '57:13', 'overflow')]",2100,2100,2100
+file,bench01/work.nova,scratch,66d74a7efd69737f77c90b2e619929a1722652cc8034a2733c87af5d7973b5d2,extra,-,69:9/74:9 tmp ((size_t)UINT64_C(256)) reads=75:25 filter=0 reset=1 guards=v_i <= SIZE_MAX - (((size_t)UINT64_C(256))-1) && (v_i+(((size_t)UINT64_C(256))-1)) <= SIZE_MAX - v_seed,-,"[(32, '71:17', 'overflow'), (51, '76:17', 'overflow'), (60, '79:13', 'overflow'), (81, '85:13', 'overflow')]",2702,2702,3690
+file,bench01/work.nova,pool,f809216a18cf91da6abb763d23011fbc26114248f349d37b1c38bb19eb7d7247,none,-,-,-,"[(23, '98:13', 'overflow'), (79, '111:13', 'overflow')]",2623,2623,2623
+file,examples/v01/choose.nova,choose,0d8c654154fc219da2b94a1829f01a3bbb4c453911921bc0e72b3cdf7bce36b4,none,-,-,-,[],159,159,159
+file,examples/v01/compact.nova,compact,1c9b4590d8d9c8a7a60ad5da2f1d309357f4d7a55387ba6ec6bd61cec5f6f4ea,none,-,-,-,"[(12, '11:20', 'index')]",1156,1156,1156
+file,examples/v01/compact.nova,main,1b3b4afa30e3d0696761eb122550df383aff3c3db30a59b90fec4fef2b061588,none,-,-,-,[],1208,1208,1208
+file,examples/v01/csv.nova,find_bytes,c5f4788dc341424ebde8108e5e39e2c54fb76e974ffbe1d24e99b13ecaec335c,none,-,-,-,"[(59, '12:21', 'overflow')]",1950,1950,1950
+file,examples/v01/csv.nova,find,9efd7d6589038855454290dbd01ba81a4353b136b6ebb9fb857b83d460cd08ba,none,-,-,-,[],267,267,267
+file,examples/v01/csv.nova,split,b4f788bb79cc2f26c2415d86b0d29228677efa5148976f8010d9ba9b6195b1e1,none,-,-,-,[],1187,1187,1187
+file,examples/v01/csv.nova,csv_into,46cd16fb0978f4e7768cb2250a75dfff66b490567a3a824be373d41053fe710b,none,-,-,-,"[(37, '52:25', 'overflow'), (76, '59:69', 'overflow'), (148, '74:29', 'overflow'), (199, '86:17', 'overflow'), (218, '87:61', 'overflow')]",6163,6163,6163
+file,examples/v01/csv.nova,parse_csv,58a037fc5ead63daa950bbda5255bb2c4cd17de8ebc2b5897e7d0c63b3d510f5,none,-,-,-,[],891,891,891
+file,examples/v01/csv.nova,main,727a9f03ecc7f6a7732eea71f25b4df61ca8527425cebe444bfd8804696bc7b0,none,-,-,-,[],4164,4164,4164
+file,examples/v01/cycle.nova,cycle,45de798d3927cb674cac38489f5ebfc45d40f11a502e39db0180efa25028aaf9,none,-,-,-,[],1167,1167,1167
+file,examples/v01/cycle.nova,main,6309d3575009cb5db777f6213b383d6afd1cfd7b075c0fa2b4cd19e1c59c5870,none,-,-,-,[],87,87,87
+file,examples/v01/stacks.nova,sequence,dba5458ce60ccba593a761dc6c472b10166268dabbd9a9b9d3b2606d3d8d8369,none,-,-,-,[],423,423,423
+file,examples/v01/stacks.nova,main,db9d8b59ffb8a301cc38566590a906943898237518740c0021463c40dfd1f57e,none,-,-,-,"[(25, '20:16', 'overflow')]",2044,2044,2044
+file,examples/v01/strings.nova,first,9d56fef0a5d1c251862f150326bd82635226607b00bac2d556098dd57e98c812,none,-,-,-,[],215,215,215
+file,examples/v01/strings.nova,main,bec7a45e38f8a9c1f6787e4c5813d8a489818b52bce2ff910f92c65b128fb782,none,-,-,-,[],2974,2974,2974
+file,generalization/cache.nova,run,68e8aaf740847b1e3e56802ce30b22f0d996bd4a24f559ae25e32e67ff880384,none,-,-,-,"[(130, '48:50', 'overflow'), (180, '59:13', 'overflow')]",5452,5452,5452
+file,generalization/tree.nova,run,82fe162b098fc6ef4b9c9b38d83dc9c6411a321ebb9266815c7a599710b0944e,none,-,-,-,"[(31, '13:42', 'overflow'), (38, '14:13', 'overflow'), (116, '33:13', 'overflow')]",3983,3983,3983
+file,generalization/world.nova,run,a2ebc3a0bc226aa475b38163439a4a51f435c0fe6bca0723ebdb6b2da8dc75cc,none,-,-,-,"[(59, '23:24', 'overflow'), (117, '37:46', 'overflow'), (137, '40:13', 'overflow')]",4893,4893,4893
+file,queue/entity/access/bind1.nova,run,f9366e4a0cb83caca144552acdaeca40f8a974384e921f1931fd8805b0c09106,none,-,-,-,"[(213, '71:22', 'overflow'), (286, '92:13', 'overflow')]",8005,8005,8005
+file,queue/entity/access/bind2.nova,run,7276f390b4496ba3b92f61e7d0d899807ac41b2e2d3b5505ecabb1ce70224286,none,-,-,-,"[(203, '64:22', 'overflow'), (287, '89:13', 'overflow')]",8225,8225,8225
+file,versus_c/chains/work.nova,keep,cf654a48e6ea13e1add43ebbc221624726af43f36e63d6b5999e46776ff1ef89,none,-,-,-,"[(24, '7:13', 'overflow'), (12, '5:17', 'index')]",753,753,753
+file,versus_c/chains/work.nova,shift,0560eef4875fdbf5963ad03d1d82b9d30c149d1b773f299ccded4a1e8b9b2aa8,none,-,-,-,"[(20, '17:13', 'overflow'), (13, '16:21', 'index')]",727,727,727
+file,versus_c/chains/work.nova,sum,f4e15f11bd937d14f7b5a8edc8943a04268b292dc1d5f7ae95b369da65dc93c0,none,-,-,-,"[(19, '27:13', 'overflow'), (13, '26:25', 'index')]",554,554,554
+file,versus_c/chains/work.nova,below,60da6b439e988e201db076d46e0d21abfbc2692af2aa9718e7b30a108f9841e5,none,-,-,-,"[(24, '38:13', 'overflow'), (12, '36:17', 'index')]",775,775,775
+file,versus_c/chains/work.nova,plus21,4705e6224bda78d2f92531205c659f8617cdc802927646b328c924ed01713c21,none,-,-,-,"[(20, '48:13', 'overflow'), (13, '47:21', 'index')]",729,729,729
+file,versus_c/chains/work.nova,first,5f795b534694e31b53185837c221931a84db750b98eb7a27cb5e5efbf34b90fd,none,-,-,-,"[(18, '57:13', 'overflow'), (10, '56:12', 'index')]",523,523,523
+file,versus_c/chains/work.nova,count,498e369630ee9a69f28936886a3cf28f5a83c191f0c7f6f9484542cc6f246df3,none,-,-,-,"[(23, '67:13', 'overflow'), (12, '66:12', 'index')]",760,760,760
+file,versus_c/chains/work.nova,peak,d79b2b9cdb1094aae1e67f9b790ed6c2b2fc56704447ce3c8bca0bbfccc611a3,none,-,-,-,"[(23, '78:13', 'overflow'), (12, '76:17', 'index')]",596,596,596
+file,versus_c/chains/work.nova,low,57f0b685d05ca609a2404bacef5e0fd8919ef29fc767c2ba462158158d4c79a6,none,-,-,-,"[(23, '89:13', 'overflow'), (12, '87:17', 'index')]",613,613,613
+file,versus_c/chains/work.nova,short,0e7a1d3fcc9cd449f4a9d7010296dd9e5f8ac1520e54fc5dbc35a7ba6567bcf6,none,-,-,-,[],222,222,222
+file,versus_c/chains/work.nova,classic,60b961ea5d2acd686e86c395433fd26b78fa4336364d1cea5833294e4099e1d3,none,-,-,-,[],333,333,333
+file,versus_c/chains/work.nova,compact,d899830f4bf46abb88a7331af60fae7cc1caf5cdb789f6780da35fbf006e10cb,none,-,-,-,[],334,334,334
+file,versus_c/chains/work.nova,split,62ca9b9e00208acbf23cc291bd35a084f3bdf44843548f9acbd8091d8caf9b74,none,-,-,-,[],765,765,765
+file,versus_c/chains/work.nova,window,dbeddeb9e58492af85b4417bae6df0a046ca5cc531b4075a5dbe924b66c13d24,none,-,-,-,[],550,550,550
+file,versus_c/chains/work.nova,tally,5c27fcfa0064db98dee85ac85e8464491b2b31b1bb5bd8d804813f6ba1ce11af,none,-,-,-,[],332,332,332
+file,versus_c/chains/work.nova,highest,5b1da8ceb3ae59953e89a81a8bb4319f432f40550e154e7fc6a10ddd8a7bb3dd,none,-,-,-,[],443,443,443
+file,versus_c/chains/work.nova,lowest,8f1ac686378045d9446dc8851070c2642bd7c35171f9d5fc37252489dfbbdb2b,none,-,-,-,[],333,333,333
+file,versus_c/chains/work.nova,search,1f0bee81bf67020643683073afa628ded5177b334208e1c7cad20df284a102d5,none,-,-,-,[],332,332,332
+file,versus_c/chains/work.nova,signed_sum,4960fbcf78f8203916e817575c93b0af11542ca3465ce7690cdadb45e33e188c,none,-,-,-,[],337,337,337
+file,versus_c/demand/columns.nova,column,60e65e4d4e8340a7d3c7880a9110463fce89fa5efa789feeb52718b020a2e4ca,none,-,-,-,"[(37, '10:13', 'overflow')]",1555,1555,1555
+file,versus_c/demand/native/clock.nova,parts,b70b22106fc1c61552f595d6683aa083bc61adc991e9412f60fb049185e908e3,none,-,-,-,[],1278,1278,1278
+file,versus_c/demand/native/clock.nova,split,107d6fce6c1b97e29cd225840f0d3585bc0a852f7fecc51fd4bfae2d74eb32c0,none,-,-,-,[],231,231,231
+file,versus_c/demand/native/clock.nova,minutes,672bf32db228963bc39244e247d881936f7b0a06948d284460027dde1fd1e1d3,none,-,-,-,[],554,554,554
+file,versus_c/effects/flags/work.nova,count,5d40312a18da7e2fef39a663d752a4ee3d04e0edc094a2ae5c2e6e56ef2d7f99,none,-,-,-,"[(25, '13:13', 'overflow')]",883,883,883
+file,versus_c/effects/flags/work.nova,describe,3910d1e709ebe4136d43f627458073ff8da5e770a0e7191a838ad68820de88dc,none,-,-,-,[],313,313,313
+file,versus_c/effects/flags/work.nova,prefixes,0b45e9f963e9c54074e2461aa6efec2e56e7a32194e5ba628d41c20943213b29,none,-,-,-,"[(23, '29:13', 'overflow'), (12, '27:32', 'index')]",729,729,729
+file,versus_c/effects/flags/work.nova,both,de44fc61dac452ae727125c302d8facd7b65d118481debfac51ae2400088c67b,none,-,-,-,"[(26, '40:13', 'overflow'), (12, '38:32', 'index')]",827,827,827
+file,versus_c/effects/work.nova,checksum,5cf3311676fc16ccbfc489f750df165f2a9d18939bc47b4188d9f8b47de1ba3b,none,-,-,-,"[(16, '12:21', 'overflow'), (39, '16:13', 'overflow'), (46, '18:13', 'overflow')]",1638,1638,1638
+file,versus_c/effects/work.nova,describe,39b4f49fc60a83b305c1974d45c1a8f5fc41fbfdc486565b8905e99a1184275f,none,-,-,-,[],452,452,452
+file,versus_c/effects/work.nova,prefixes,259c88473e37c064f39645a6801d2292e1af55cc4058da0ffdd50367b5f3aebb,none,-,-,-,"[(23, '32:13', 'overflow'), (12, '30:32', 'index')]",734,734,734
+file,versus_c/effects/work.nova,both,7d3554da747b97acc6a4bc323ab9e8df40a5ef96e251a43f82dee0829b7bdcad,none,-,-,-,"[(26, '43:13', 'overflow'), (12, '41:32', 'index')]",831,831,831
+file,versus_c/flights/direct.nova,report,8150114d65daa28b5701f91697fa9382712808c8ee5c03d2a4eea637ff78c4ce,none,-,-,-,"[(11, '9:22', 'index')]",995,995,995
+file,versus_c/flights/staged.nova,report,19728edca624afe051157b95ac9c83637902df58824a23535c324d0340818f39,extra,-,9:5/17:5 selected v_rows->len reads=18:22 filter=1 reset=0 guards=-,-,"[(26, '14:13', 'overflow'), (13, '10:22', 'index'), (38, '18:22', 'index')]",1637,1637,2839
+file,versus_c/fusion/work.nova,keep,cf654a48e6ea13e1add43ebbc221624726af43f36e63d6b5999e46776ff1ef89,none,-,-,-,"[(24, '7:13', 'overflow'), (12, '5:17', 'index')]",753,753,753
+file,versus_c/fusion/work.nova,shift,0560eef4875fdbf5963ad03d1d82b9d30c149d1b773f299ccded4a1e8b9b2aa8,none,-,-,-,"[(20, '17:13', 'overflow'), (13, '16:21', 'index')]",727,727,727
+file,versus_c/fusion/work.nova,sum,f4e15f11bd937d14f7b5a8edc8943a04268b292dc1d5f7ae95b369da65dc93c0,none,-,-,-,"[(19, '27:13', 'overflow'), (13, '26:25', 'index')]",554,554,554
+file,versus_c/fusion/work.nova,pipeline,29b49a3bac6770857aa8ffe5e5b7d5b02da646633f98929e7a3c5f7dc88131b1,none,-,-,-,[],361,361,361
+file,versus_c/loops/variants.nova,first,a7f04395c9adc533d8b04e212cc1c00729e5541b7e333f232147ae4755f62143,none,-,-,-,"[(18, '4:49', 'overflow'), (11, '4:24', 'index')]",542,542,542
+file,versus_c/loops/variants.nova,count,5fa9c902b8ab0043da5ff38449c19ef5f411e869efe3fee28e32a26810545b5e,none,-,-,-,"[(27, '15:15', 'overflow'), (14, '13:20', 'index')]",875,875,875
+file,versus_c/loops/variants.nova,keep,88d9c4fa3fc99873852b97796e0550d9391f8e205a18951ef4dd1742603c6ed0,none,-,-,-,"[(16, '25:17', 'index'), (21, '26:30', 'index')]",1098,1098,1098
+file,versus_c/loops/variants.nova,shift,1cf06b9f4e9d861973a521a3ec1ceac0ce236239d0c47a7554248ad48e83e3eb,none,-,-,-,"[(15, '39:21', 'index')]",826,826,826
+file,versus_c/loops/variants.nova,peak,60e70e34cac9801e449edd3b22dea750a6edbf6f70ce11f114612995c0370f7c,none,-,-,-,"[(25, '52:15', 'overflow'), (15, '51:22', 'index'), (20, '51:45', 'index')]",684,684,684
+file,versus_c/loops/variants.nova,newline,2cc83ea9b9b77724d0357cb8fe44fc3410a8a50acfadbc58b40a16adb2e7505d,none,-,-,-,"[(19, '62:15', 'overflow')]",622,622,622
+file,versus_c/loops/variants.nova,lines,59f5363304e19185601706070a83ac27d4792068b45e792035eef12d63f78804,none,-,-,-,"[(27, '74:15', 'overflow')]",925,925,925
+file,versus_c/loops/work.nova,first,0913b558d4535a31aca8bd96cec3015c8f496a652b348fcb0da7a6bf020c1744,none,-,-,-,"[(18, '5:13', 'overflow'), (10, '4:12', 'index')]",505,505,505
+file,versus_c/loops/work.nova,count,40379de415b357870f71ac05bbfcd747c132f8f7b024b3bb080c758657a7de0d,none,-,-,-,"[(23, '15:13', 'overflow'), (12, '14:12', 'index')]",760,760,760
+file,versus_c/loops/work.nova,keep,c261e1f821be61ba495a0f924f19417b5d9fbbe33593df90d57c6b389a2a6703,none,-,-,-,"[(13, '24:17', 'index')]",1003,1003,1003
+file,versus_c/loops/work.nova,shift,ebc5d86df423395d52c4b65052b2d97a2b3a4c36278063c4d864db1c95fb8610,none,-,-,-,"[(11, '37:18', 'index')]",666,666,666
+file,versus_c/loops/work.nova,peak,0c30b0ff65532cb798907d6aca120b9df528b5cb8ada5642ff117be8ae814de6,none,-,-,-,"[(23, '49:13', 'overflow'), (12, '47:17', 'index')]",596,596,596
+file,versus_c/loops/work.nova,newline,94884744390bac628c86693416e8916d12d23b4411ba57d46f55d6ef5a2efc44,none,-,-,-,"[(18, '57:42', 'overflow')]",607,607,607
+file,versus_c/loops/work.nova,lines,773c3cb6cb58cac302998b290e32cd0f294e65f927fcaa000889347385639425,none,-,-,-,"[(23, '66:13', 'overflow')]",845,845,845
+file,versus_c/scan/work.nova,space,e6aecbc6f7caf43097e07c7fa6e270fdc403d906abe753a74e1e5c52f6cf2e36,none,-,-,-,[],591,591,591
+file,versus_c/scan/work.nova,strings,bcdbc7379e77f853aa433c6a67235cf18eabb22fa001b9e3c65e434fc0044833,none,-,-,-,"[(19, '10:43', 'overflow'), (51, '14:47', 'overflow'), (108, '23:21', 'overflow'), (201, '38:25', 'overflow'), (259, '46:47', 'overflow'), (304, '53:43', 'overflow')]",9949,9949,9949
+file,versus_c/scan/work.nova,logs,8630d4793eed91165dfb3e9097454a28b70603bb3bc47c0a0ed077b1fe8d0500,none,-,-,-,"[(26, '64:52', 'overflow'), (65, '67:46', 'overflow'), (74, '68:24', 'overflow')]",2736,2736,2736
+file,versus_c/scan/work.nova,matches,aeeea3362bc2c08b9ff0dfb091a26174861fb53e7bec0f6360f7816c0713dc86,none,-,-,-,"[(24, '79:46', 'overflow')]",2551,2551,2551
+file,versus_c/scan/work.nova,scalars,0a61374326ea9be833940d880c2bb072625fa10d8ea84f13fcf3781cc9d87200,none,-,-,-,[],77,77,77
+file,versus_c/scan/work.nova,keep,8f3f142ddb84037bd2edd1fb18d06bcb424ca2c30cd77b8aab8f4d99bab78b0e,none,-,-,-,"[(13, '97:17', 'index')]",1039,1039,1039
+file,versus_c/study/lines.nova,run,1718f0d76eadcd001a8ce9810935c6df6a101878bf2e4405477e6e1813cd09d1,none,-,-,-,"[(48, '12:27', 'overflow'), (53, '13:21', 'overflow'), (63, '16:17', 'overflow'), (125, '30:13', 'overflow')]",4570,4570,4570
+file,versus_c/text/compiled.nova,copy_rows,539e84340c1acb10cb4b0e10c8a0ac3d34121955c190e80a99c08bd34976bef4,none,-,-,-,"[(18, '6:13', 'overflow'), (13, '5:19', 'index')]",623,623,623
+file,versus_c/text/compiled.nova,sum_bytes,b3898bd6a552908527522319fbf2258fc0e07c01bcbced021fed2719783654c2,none,-,-,-,"[(19, '16:13', 'overflow')]",650,650,650
+file,versus_c/text/compiled.nova,digest,905d520492d8643e6d90411937f0d2a38f4acc151d4c50c86af88dc46e27bbda,none,-,-,-,[],795,795,795
+file,versus_c/text/compiled.nova,read_rows,bab52056097159327b939aea4e35ae9f057dc852f0a6e326d37762877744d280,none,-,-,-,"[(23, '31:17', 'overflow'), (44, '37:13', 'overflow'), (16, '30:27', 'index'), (36, '36:28', 'index')]",1239,1239,1239
+assembly,assembly/csv_before,find_bytes,c5f4788dc341424ebde8108e5e39e2c54fb76e974ffbe1d24e99b13ecaec335c,none,-,-,-,"[(59, '12:21', 'overflow')]",1950,1950,1950
+assembly,assembly/csv_before,find,9efd7d6589038855454290dbd01ba81a4353b136b6ebb9fb857b83d460cd08ba,none,-,-,-,[],267,267,267
+assembly,assembly/csv_before,split,b4f788bb79cc2f26c2415d86b0d29228677efa5148976f8010d9ba9b6195b1e1,none,-,-,-,[],1187,1187,1187
+assembly,assembly/csv_before,csv_into,63f28d1745033f6301b1896be25d287ebe927f4094efb485fcfde5de5595960b,none,-,-,-,"[(37, '52:25', 'overflow'), (135, '76:29', 'overflow'), (186, '88:17', 'overflow'), (205, '89:61', 'overflow')]",5627,5627,5627
+assembly,assembly/csv_before,parse_csv,91abbf4ca29d0e2c42e544c8f2c7339162423a415718853e155f2cf85e54ac9a,none,-,-,-,[],893,893,893
+assembly,assembly/csv_before,main,278dad22c5a53770a835b23b02deaee5cb8817b8028f92813bb6b570a0538cbe,none,-,-,-,[],4164,4164,4164
+assembly,assembly/text,copy_rows,539e84340c1acb10cb4b0e10c8a0ac3d34121955c190e80a99c08bd34976bef4,none,-,-,-,"[(18, '6:13', 'overflow'), (13, '5:19', 'index')]",623,623,623
+assembly,assembly/text,sum_bytes,b3898bd6a552908527522319fbf2258fc0e07c01bcbced021fed2719783654c2,none,-,-,-,"[(19, '16:13', 'overflow')]",650,650,650
+assembly,assembly/text,digest,905d520492d8643e6d90411937f0d2a38f4acc151d4c50c86af88dc46e27bbda,none,-,-,-,[],795,795,795
+assembly,assembly/text,scan,0fc769fa1ba6c4703400d1f16d24255afaa9d2bebb4ce637e2437ca6f43ea31d,none,-,-,-,"[(20, '30:13', 'overflow'), (13, '29:23', 'index')]",687,687,687
+assembly,assembly/text,one,918436c42e168977b6799ae5c3f813aff8c832f2dde2ab8c333e1b10d21851b3,none,-,-,-,"[(20, '40:13', 'overflow'), (41, '45:13', 'overflow'), (13, '39:23', 'index'), (33, '44:28', 'index')]",1213,1213,1213
+assembly,assembly/text,lookup,e239e829b619aa19ca9ed70eb15587bcf054f9632ed2148a668218b335952e80,none,-,-,-,"[(22, '55:13', 'overflow'), (14, '54:28', 'index')]",773,773,773
+assembly,assembly/flights,find_bytes,c5f4788dc341424ebde8108e5e39e2c54fb76e974ffbe1d24e99b13ecaec335c,none,-,-,-,"[(59, '12:21', 'overflow')]",1950,1950,1950
+assembly,assembly/flights,find,9efd7d6589038855454290dbd01ba81a4353b136b6ebb9fb857b83d460cd08ba,none,-,-,-,[],267,267,267
+assembly,assembly/flights,split,b4f788bb79cc2f26c2415d86b0d29228677efa5148976f8010d9ba9b6195b1e1,none,-,-,-,[],1187,1187,1187
+assembly,assembly/flights,csv_into,46cd16fb0978f4e7768cb2250a75dfff66b490567a3a824be373d41053fe710b,none,-,-,-,"[(37, '52:25', 'overflow'), (76, '59:69', 'overflow'), (148, '74:29', 'overflow'), (199, '86:17', 'overflow'), (218, '87:61', 'overflow')]",6163,6163,6163
+assembly,assembly/flights,parse_csv,58a037fc5ead63daa950bbda5255bb2c4cd17de8ebc2b5897e7d0c63b3d510f5,none,-,-,-,[],891,891,891
+assembly,assembly/flights,report,ce550148da5f27acaa4ab30a9c500c8d22adc00a22bdfea2b029b03522f05e55,extra,-,110:5/118:5 selected v_rows->len reads=119:22 filter=1 reset=0 guards=-,-,"[(26, '115:13', 'overflow'), (13, '111:22', 'index'), (38, '119:22', 'index')]",1719,1719,2986
+assembly,assembly/flights,decimal,3ed3b0a49c492cc9de1bef5ab040f118e65d398182560e70b1405240687f54dc,none,-,-,-,"[(47, '133:13', 'overflow')]",1859,1859,1859
+assembly,assembly/flights,query,176af228016ded9211ab8fb16e3e61494a1cca4b1e7135d56329cd106f0d2ee7,none,-,-,-,"[(83, '154:13', 'overflow'), (29, '146:12', 'index'), (78, '153:17', 'index')]",3284,3284,3284
+assembly,assembly/flights,project,0c5f3bfa7a71320ff7cffdeb8e987b2e51bafebd484a1af432ed7ad23808fc2a,none,-,-,-,"[(45, '171:21', 'overflow'), (104, '183:17', 'overflow'), (123, '184:61', 'overflow')]",3744,3744,3744
+assembly,assembly/flights,projected,3b9e2586c470f41e6d5cfb8affad842be955e4f8e18eba6c1b55c31eb3bea5da,none,-,-,-,"[(34, '197:40', 'overflow'), (26, '196:12', 'index')]",2391,2391,2391
+assembly,assembly/reader_csv,find_bytes,89d8f53b1e123b3a853e6dabe9c757f2b22d3f6eb70c5cb41d533c049c55d1f7,none,-,-,-,"[(59, '21:21', 'overflow')]",1953,1953,1953
+assembly,assembly/reader_csv,find,613b2ea8fd12a5faa21a656f77d8f6d20ead74c62138f7d1fb726b6623f25269,none,-,-,-,[],267,267,267
+assembly,assembly/reader_csv,split,655de62750e1ec900fc9ad2bc9c1a3f4df7afab3564d8cc9c8a87bb04b0f7d30,none,-,-,-,[],1187,1187,1187
+assembly,assembly/reader_csv,csv_into,c9dc81ff54c8f1f0bd3c1e50804e6f0780edbc01bbae46c0c81cb5d368280911,none,-,-,-,"[(37, '61:25', 'overflow'), (76, '68:69', 'overflow'), (148, '83:29', 'overflow'), (199, '95:17', 'overflow'), (218, '96:61', 'overflow')]",6163,6163,6163
+assembly,assembly/reader_csv,parse_csv,f6e46b534553249fb9b14b1f531159960480a9066914ea78333448fee49dab39,none,-,-,-,[],897,897,897
+assembly,assembly/reader_csv,decimal,f66c5c3cd8bf159bb6b8a82e56df4ad7493cd3b3f36aa5e34e35dab3217fa28a,none,-,-,-,"[(47, '120:13', 'overflow')]",1859,1859,1859
+assembly,assembly/reader_csv,scanFields,f15a7f10b3fdbe08a315c9ca5346044c8b2fb6539d9add6e72eec52cc7f392e4,none,-,-,-,"[(60, '156:21', 'overflow'), (124, '168:17', 'overflow'), (143, '169:61', 'overflow')]",4229,4229,4229
+assembly,assembly/reader_csv,selected,fa18399c23b3bd70f29c79fa69c8aa8829c4010cdb3b21732fd54f1959fd3205,none,-,-,-,[],10189,10189,10189
+assembly,assembly/reader_csv,readFlights,c936ae89d5a9704a06bba5697a9fce27aad128b7f9ed39c568a52953db52cdf4,none,-,-,-,[],282,282,282
+assembly,assembly/reader_csv,report,9a350cc2dc5d2e5a370fcb7fc7bf1527f9008627f16ee375eb683ad1137b7219,extra,-,253:5/261:5 selected v_rows->len reads=262:22 filter=1 reset=0 guards=-,-,"[(26, '258:13', 'overflow'), (13, '254:22', 'index'), (38, '262:22', 'index')]",1719,1719,2986
+assembly,assembly/reader_csv,query,a72f814f313d6362234809d9a8606ce765ddb272cfeacc150f9b2ed060866011,none,-,-,-,[],432,432,432
+assembly,assembly/reader_csv,daily,b12194ee31701669fa9be0934f855e2591d4730837c698e6ae79a4a877abdf89,none,-,-,-,"[(21, '279:22', 'index')]",1316,1316,1316
+assembly,assembly/reader_fixed,column,3eaba31e9b698c8362932d2d69ee0afffcd949d8b72d617a65e92f1a1d56a6b0,none,-,-,-,"[(37, '19:13', 'overflow')]",1560,1560,1560
+assembly,assembly/reader_fixed,selected,87a22a1a4564742d703ab67581c6c25b4dc0d9b65b39348b0219b6b0a28e23c9,none,-,-,-,[],4107,4107,4107
+assembly,assembly/reader_fixed,readFlights,34c4bcdaa356ef517822b1f1d5b468b153dfbd523952d7b94d5d5aa14b2b11be,none,-,-,-,[],276,276,276
+assembly,assembly/reader_fixed,report,e7aee1a5e49846d33084401f5cf0c0e89ac297ec0e9e8413b3985a5603becbb3,extra,-,69:5/77:5 selected v_rows->len reads=78:22 filter=1 reset=0 guards=-,-,"[(26, '74:13', 'overflow'), (13, '70:22', 'index'), (38, '78:22', 'index')]",1663,1663,2888
+assembly,assembly/reader_fixed,query,7640b1c8b7c3d098f11f92a606927a4a14d47bb7b24c3f9c358b9077a5394cd5,none,-,-,-,[],431,431,431
+assembly,assembly/reader_fixed,daily,f51df54bd820341deb6362074b09c0fa3a702c9e40d15d68bd6044c576133391,none,-,-,-,"[(21, '95:22', 'index')]",1311,1311,1311
+prior,original,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+prior,original,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+prior,original,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+prior,original,report,131bf4b3a0c1930fdaf27e94d44a5c075089698d7fb840382ef59d358ef5c9b9,same,17:9/23:9 ids v_events->len reads=24:33 filter=0 reset=0 guards=-,17:9/23:9 ids v_events->len reads=24:33 filter=0 reset=0 guards=-,8,"[(25, '19:17', 'overflow'), (48, '25:17', 'overflow'), (19, '18:29', 'index'), (41, '24:33', 'index'), (42, '24:25', 'index')]",1546,2293,2293
+prior,reversed,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+prior,reversed,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+prior,reversed,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+prior,reversed,report,1d2842c2e30df3003c02816611e3385884c6c288eeb13f5249ead032de77e216,same,17:9/23:9 ids v_events->len reads=24:33 filter=0 reset=0 guards=-,17:9/23:9 ids v_events->len reads=24:33 filter=0 reset=0 guards=-,8,"[(25, '19:17', 'overflow'), (48, '25:17', 'overflow'), (19, '18:29', 'index'), (41, '24:33', 'index'), (42, '24:25', 'index')]",1546,2293,2293
+prior,cached,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+prior,cached,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+prior,cached,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+prior,cached,report,9fc0c35f85c5e39c5733e3da62aebfa318c638d221b67206a60de2a8c3898cf4,same,18:9/24:9 ids v_events->len reads=25:33 filter=0 reset=0 guards=-,18:9/24:9 ids v_events->len reads=25:33 filter=0 reset=0 guards=-,8,"[(27, '20:17', 'overflow'), (50, '26:17', 'overflow'), (21, '19:29', 'index'), (43, '25:33', 'index'), (44, '25:25', 'index')]",1580,2315,2315
+prior,unit_left,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+prior,unit_left,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+prior,unit_left,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+prior,unit_left,report,428bbe9c2e27069a77b60652a672d14e199691337644999524b3b1a9e40791d4,same,17:9/23:9 ids v_events->len reads=24:33 filter=0 reset=0 guards=-,17:9/23:9 ids v_events->len reads=24:33 filter=0 reset=0 guards=-,8,"[(25, '19:17', 'overflow'), (48, '25:17', 'overflow'), (19, '18:29', 'index'), (41, '24:33', 'index'), (42, '24:25', 'index')]",1546,2293,2293
+prior,reordered,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+prior,reordered,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+prior,reordered,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+prior,reordered,report,6683b6c7653f93ccee22ab100e15ec12f6b69c10aab4cb0f70ce89478267d594,same,19:9/23:9 ids v_events->len reads=24:33 filter=0 reset=0 guards=-,19:9/23:9 ids v_events->len reads=24:33 filter=0 reset=0 guards=-,8,"[(29, '21:17', 'overflow'), (48, '25:17', 'overflow'), (23, '20:29', 'index'), (41, '24:33', 'index'), (42, '24:25', 'index')]",1546,2293,2293
+prior,inline,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+prior,inline,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+prior,inline,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+prior,inline,report,03de34f92559c86e0cf0cca37179385897fa66d4c1e6eb2ee07f267654737163,same,17:9/23:9 ids v_events->len reads=24:33 filter=0 reset=0 guards=-,17:9/23:9 ids v_events->len reads=24:33 filter=0 reset=0 guards=-,8,"[(23, '18:22', 'overflow'), (25, '18:22', 'overflow'), (30, '19:17', 'overflow'), (53, '25:17', 'overflow'), (19, '18:23', 'index'), (46, '24:33', 'index'), (47, '24:25', 'index')]",1810,2821,2821
+prior,nested_calls,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+prior,nested_calls,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+prior,nested_calls,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+prior,nested_calls,report,023eb4e336d717301e7281eb38d2f6a29141a55015190f2d6700b21ac8397b56,same,17:9/23:9 ids v_events->len reads=24:33 filter=0 reset=0 guards=-,17:9/23:9 ids v_events->len reads=24:33 filter=0 reset=0 guards=-,8,"[(23, '18:22', 'overflow'), (28, '19:17', 'overflow'), (51, '25:17', 'overflow'), (19, '18:35', 'index'), (44, '24:33', 'index'), (45, '24:25', 'index')]",1672,2545,2545
+prior,producer_let,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+prior,producer_let,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+prior,producer_let,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+prior,producer_let,report,efac65faea1b5c29458d593166e402fba72292184bb3edf14bdaed4f5728bc9e,same,17:9/24:9 ids v_events->len reads=25:33 filter=0 reset=0 guards=-,17:9/24:9 ids v_events->len reads=25:33 filter=0 reset=0 guards=-,8,"[(27, '20:17', 'overflow'), (50, '26:17', 'overflow'), (18, '18:30', 'index'), (43, '25:33', 'index'), (44, '25:25', 'index')]",1584,2369,2369
+prior,commuted_sum,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+prior,commuted_sum,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+prior,commuted_sum,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+prior,commuted_sum,report,d9fa0b8ef8acff4619cb1131985ff5e8c94233870a632384491f185e711a7a36,same,17:9/23:9 ids v_events->len reads=24:27 filter=0 reset=0 guards=-,17:9/23:9 ids v_events->len reads=24:27 filter=0 reset=0 guards=-,8,"[(25, '19:17', 'overflow'), (48, '25:17', 'overflow'), (19, '18:29', 'index'), (40, '24:27', 'index'), (41, '24:19', 'index')]",1546,2293,2293
+prior,nested_branch,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+prior,nested_branch,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+prior,nested_branch,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+prior,nested_branch,report,3af801e750615125d861c2abfe11e4c2dd92861b13e963c58f04847c08475e47,same,18:9/24:9 ids v_events->len reads=25:33 filter=0 reset=0 guards=-,18:9/24:9 ids v_events->len reads=25:33 filter=0 reset=0 guards=-,8,"[(30, '20:17', 'overflow'), (53, '26:17', 'overflow'), (24, '19:29', 'index'), (46, '25:33', 'index'), (47, '25:25', 'index')]",1695,2442,2442
+prior,seed,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+prior,seed,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+prior,seed,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+prior,seed,report,c0f2de86918ca95a4a9fca81681650efbd1ea7b6fa40ec1314d62fe892d488ed,same,17:9/23:9 ids v_events->len reads=24:33 filter=0 reset=0 guards=-,17:9/23:9 ids v_events->len reads=24:33 filter=0 reset=0 guards=-,8,"[(25, '19:17', 'overflow'), (48, '25:17', 'overflow'), (19, '18:29', 'index'), (41, '24:33', 'index'), (42, '24:25', 'index')]",1546,2293,2293
+prior,final_counters,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+prior,final_counters,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+prior,final_counters,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+prior,final_counters,report,b0a180a7fd711d521fa607caa93db4a52a1647da3e17a372b68a7fed1951fff0,same,17:9/23:9 ids v_events->len reads=24:33 filter=0 reset=0 guards=-,17:9/23:9 ids v_events->len reads=24:33 filter=0 reset=0 guards=-,8,"[(25, '19:17', 'overflow'), (48, '25:17', 'overflow'), (19, '18:29', 'index'), (41, '24:33', 'index'), (42, '24:25', 'index')]",1720,2467,2467
+prior,no_table,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+prior,no_table,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+prior,no_table,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+prior,no_table,report,bcacf4fc0db8868f33b9750bc4e00fd748b76bf1de0368d991c4aad9458a1081,same,17:9/23:9 ids v_events->len reads=24:25 filter=0 reset=0 guards=-,17:9/23:9 ids v_events->len reads=24:25 filter=0 reset=0 guards=-,8,"[(25, '19:17', 'overflow'), (46, '25:17', 'overflow'), (19, '18:29', 'index'), (40, '24:25', 'index')]",1491,2183,2183
+prior_decline,extra_use,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+prior_decline,extra_use,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+prior_decline,extra_use,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+prior_decline,extra_use,report,2abec0765f68670c97b7e15c76f301d5b5174c3b0795641aace64fa68679cd98,none,-,-,8,"[(25, '19:17', 'overflow'), (48, '25:17', 'overflow'), (19, '18:29', 'index'), (41, '24:33', 'index'), (42, '24:25', 'index')]",1639,1639,1639
+prior_decline,borrow,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+prior_decline,borrow,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+prior_decline,borrow,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+prior_decline,borrow,report,485ad11b017e249aca2b71b81c09118aad504452ae14f60c3e18361673ca870c,none,-,-,-,"[(25, '19:17', 'overflow'), (48, '25:17', 'overflow'), (19, '18:29', 'index'), (41, '24:33', 'index')]",1730,1730,1730
+prior_decline,offset,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+prior_decline,offset,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+prior_decline,offset,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+prior_decline,offset,report,401333e8650cb34206477f52634095cdf5b2b12d6f7397eaf10138592938ec29,none,-,-,8,"[(25, '19:17', 'overflow'), (42, '24:37', 'overflow'), (50, '25:17', 'overflow'), (19, '18:29', 'index'), (44, '24:25', 'index')]",1672,1672,1672
+prior_decline,stride,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+prior_decline,stride,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+prior_decline,stride,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+prior_decline,stride,report,f2e805520201ddc9788a9564121a13ad2648c79c79c1002c0228c08ae26607ad,none,-,-,8,"[(48, '25:17', 'overflow'), (19, '18:29', 'index'), (41, '24:33', 'index'), (42, '24:25', 'index')]",1608,1608,1608
+prior_decline,early_stop,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+prior_decline,early_stop,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+prior_decline,early_stop,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+prior_decline,early_stop,report,3d6be4464d435ab9f5a35dedd749390a3072be8afd569d413da50848ef86fb07,none,-,-,8,"[(29, '19:17', 'overflow'), (52, '25:17', 'overflow'), (23, '18:29', 'index'), (45, '24:33', 'index'), (46, '24:25', 'index')]",1697,1697,1697
+prior_decline,reset,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+prior_decline,reset,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+prior_decline,reset,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+prior_decline,reset,report,490bc18a651d007c95a6d4c38b8ae2bf0fdb0da2c61ed59cb1ec6dac5bb774a6,none,-,-,8,"[(25, '19:17', 'overflow'), (51, '26:17', 'overflow'), (19, '18:29', 'index'), (44, '25:33', 'index'), (45, '25:25', 'index')]",1628,1628,1628
+prior_decline,first_counter_dependency,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+prior_decline,first_counter_dependency,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+prior_decline,first_counter_dependency,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+prior_decline,first_counter_dependency,report,76a3d2a557b3749b5a0d66f5c0679ac67f06cec0d4cd8f846983bbf30721b40d,none,-,-,8,"[(25, '19:17', 'overflow'), (48, '25:17', 'overflow'), (19, '18:29', 'index'), (41, '24:31', 'index'), (42, '24:23', 'index')]",1544,1544,1544
+prior_decline,possible_trap,channel,8d769bb8a4073070109d9915532ceb4695d19843eca39108478f7be474cc2c79,none,-,-,-,[],296,296,296
+prior_decline,possible_trap,slot,8d1fbe10271ae5680e58cdde96f49f483894634e6c83a5bbedc5b7144112559d,none,-,-,-,[],243,243,243
+prior_decline,possible_trap,encode,ae4cb200e113a305eb752a46c473f75d70c463f24b85cba30031a17a73461d41,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+prior_decline,possible_trap,report,b781f2e7b8a0b5c0e69f1e50219d004dfd38a78d70ba6a8fb89127521ab8d1c3,none,-,-,8,"[(25, '19:17', 'overflow'), (48, '25:17', 'overflow'), (19, '18:29', 'index'), (41, '24:33', 'index'), (42, '24:25', 'index')]",1548,1548,1548
+prior_decline,divergence,channel,5b21957aa6d7d6606b364601577d9d3bf9bf53c818e6453ba129949972710f12,none,-,-,-,[],313,313,313
+prior_decline,divergence,slot,9dbf2fcaff652abee721b99d270618960809f05fc27d9de4fef835901d4cb24f,none,-,-,-,[],243,243,243
+prior_decline,divergence,encode,65870a0ccb936cf5ead653ee31be1e77ab9416dfa785eff14fdce42f090b3f82,none,-,-,-,"[(5, '11:12', 'overflow')]",218,218,218
+prior_decline,divergence,report,ee49dd512ba3b37658083361ed8e26b91fdeb260a2389ce72d2b0b1e77aac593,none,-,-,8,"[(25, '20:17', 'overflow'), (46, '26:17', 'overflow'), (19, '19:29', 'index'), (40, '25:25', 'index')]",1493,1493,1493
+prior_decline,short_table,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+prior_decline,short_table,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+prior_decline,short_table,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+prior_decline,short_table,report,7fa6ad7b56381547915b425ea07d029ee84c66220ea6422413fe5b6142216bbf,extra,-,17:9/23:9 ids v_events->len reads=24:33 filter=0 reset=0 guards=-,8,"[(25, '19:17', 'overflow'), (48, '25:17', 'overflow'), (19, '18:29', 'index'), (41, '24:33', 'index')]",1581,1581,2363
+prior_decline,mutable_table,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+prior_decline,mutable_table,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+prior_decline,mutable_table,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+prior_decline,mutable_table,report,131bf4b3a0c1930fdaf27e94d44a5c075089698d7fb840382ef59d358ef5c9b9,extra,-,17:9/23:9 ids v_events->len reads=24:33 filter=0 reset=0 guards=-,8,"[(25, '19:17', 'overflow'), (48, '25:17', 'overflow'), (19, '18:29', 'index'), (41, '24:33', 'index'), (42, '24:25', 'index')]",1546,1546,2293
+prior_decline,between,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+prior_decline,between,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+prior_decline,between,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+prior_decline,between,report,d5bb1c2acd8202e0d8cf1cb7091d22260f4ac6ed3033ca9019457cdc7f2e621b,none,-,-,8,"[(25, '19:17', 'overflow'), (52, '26:17', 'overflow'), (19, '18:29', 'index'), (45, '25:33', 'index'), (46, '25:25', 'index')]",1737,1737,1737
+prior_decline,nonzero_start,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+prior_decline,nonzero_start,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+prior_decline,nonzero_start,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+prior_decline,nonzero_start,report,a102acfb638253198f758e2b09e5ebca73acaa798026f0f2804e385087348285,none,-,-,8,"[(25, '19:17', 'overflow'), (48, '25:17', 'overflow'), (19, '18:29', 'index'), (41, '24:33', 'index'), (42, '24:25', 'index')]",1546,1546,1546
+prior_decline,preexisting_elements,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+prior_decline,preexisting_elements,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+prior_decline,preexisting_elements,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+prior_decline,preexisting_elements,report,34dc896bb8094bed03a2b2280ea9195457a67c2c91e64971a52cfffa040458fa,none,-,-,8,"[(29, '20:17', 'overflow'), (52, '26:17', 'overflow'), (23, '19:29', 'index'), (45, '25:33', 'index'), (46, '25:25', 'index')]",1694,1694,1694
+new,summary,summary,e34ec70f7ee15492797ea8fc68a47c0f5014a6c4c8ced9955bd05fcfed00e17c,extra,-,"5:5/13:5 keys v_events->len reads=14:12,14:36,15:12,16:29 filter=0 reset=0 guards=-",8,"[(20, '7:13', 'overflow'), (71, '17:13', 'overflow'), (13, '6:19', 'index'), (38, '14:12', 'index'), (44, '14:36', 'index'), (49, '15:12', 'index'), (63, '16:29', 'index')]",2550,2550,4055
+mutation,repeat,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+mutation,repeat,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+mutation,repeat,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+mutation,repeat,report,e24e005dcc6ebc244fb8c3584e8f0a1f748dd300798bd40d9f3e36bf67b75681,extra,-,"17:9/23:9 ids v_events->len reads=24:25,24:34 filter=0 reset=0 guards=-",8,"[(25, '19:17', 'overflow'), (50, '25:17', 'overflow'), (19, '18:29', 'index'), (40, '24:25', 'index'), (44, '24:34', 'index')]",1626,1626,2409
+mutation,reverse,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+mutation,reverse,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+mutation,reverse,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+mutation,reverse,report,fdde12ee0b9a255c25d6e30db8c7d91d3b3aaf3834581d33a923b91a5c438ff6,none,-,-,8,"[(25, '19:17', 'overflow'), (53, '25:17', 'overflow'), (19, '18:29', 'index'), (47, '24:25', 'index')]",1809,1809,1809
+mutation,recurrence,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+mutation,recurrence,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+mutation,recurrence,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+mutation,recurrence,report,3138ea669a4df485593f50ec8a74e018b41ac7b2062161684b14779f6c759d6f,none,-,-,-,"[(24, '20:17', 'overflow'), (47, '26:17', 'overflow'), (40, '25:35', 'index')]",1595,1595,1595
+mutation,conditional_end,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+mutation,conditional_end,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+mutation,conditional_end,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+mutation,conditional_end,report,4b4703291b1e3399a0440755e811e0623d802e16406f49e22e5a5b60d2e8c5ff,none,-,-,8,"[(25, '19:17', 'overflow'), (52, '25:17', 'overflow'), (19, '18:29', 'index'), (45, '24:33', 'index'), (46, '24:25', 'index')]",1697,1697,1697
+mutation,consumer_break,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+mutation,consumer_break,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+mutation,consumer_break,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+mutation,consumer_break,report,e42aa455bb589aaea28451f55641789ff182f4a14eaeff79817f683c52c93a54,none,-,-,8,"[(25, '19:17', 'overflow'), (53, '26:17', 'overflow'), (19, '18:29', 'index'), (46, '25:33', 'index'), (47, '25:25', 'index')]",1684,1684,1684
+competition,filter_first,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+competition,filter_first,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+competition,filter_first,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+competition,filter_first,report,a511719da7d2ea7cd1af332a6afba27860d427ec54a0548a7101b895b417ba59,different,29:9/35:9 ids v_events->len reads=36:33 filter=0 reset=0 guards=-,17:9/23:9 bits v_events->len reads=24:27 filter=1 reset=0 guards=-,8,"[(34, '19:17', 'overflow'), (55, '25:17', 'overflow'), (76, '31:17', 'overflow'), (99, '37:17', 'overflow'), (18, '18:16', 'index'), (27, '18:47', 'index'), (49, '24:27', 'index'), (70, '30:29', 'index'), (92, '36:33', 'index'), (93, '36:25', 'index')]",3151,3898,4233
+competition,filter_last,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+competition,filter_last,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+competition,filter_last,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+competition,filter_last,report,f5bd14f8bcc44bde74221ec531af8726d6749f9162bce0869469af110e3b54b5,same,17:9/23:9 ids v_events->len reads=24:33 filter=0 reset=0 guards=-,17:9/23:9 ids v_events->len reads=24:33 filter=0 reset=0 guards=-,8,"[(25, '19:17', 'overflow'), (48, '25:17', 'overflow'), (78, '31:17', 'overflow'), (99, '37:17', 'overflow'), (19, '18:29', 'index'), (41, '24:33', 'index'), (42, '24:25', 'index'), (62, '30:16', 'index'), (71, '30:47', 'index'), (93, '36:27', 'index')]",3151,3898,3898
+competition,two_sums,channel,ac6b846fe20c5e6c2ea9bb609eb5f8331073623ad949012c7715bedb4dbbc40b,none,-,-,-,[],165,165,165
+competition,two_sums,slot,472139183d239cb89c64bfe1154cf3e7f9c4ad4f1ebc7108a223be1e2b1a0d2f,none,-,-,-,[],243,243,243
+competition,two_sums,encode,065628dc61710e2b9053c425e7b423f903b8d54128a60416f8c285a86c43cc98,none,-,-,-,"[(5, '10:12', 'overflow')]",216,216,216
+competition,two_sums,report,b3f43c1e92e0f87e0acbb4fddbba7ce515bafbd3129e6acb7839c3732993bcc7,same,17:9/23:9 bits v_events->len reads=24:27 filter=0 reset=0 guards=-,17:9/23:9 bits v_events->len reads=24:27 filter=0 reset=0 guards=-,8,"[(26, '19:17', 'overflow'), (47, '25:17', 'overflow'), (68, '31:17', 'overflow'), (91, '37:17', 'overflow'), (19, '18:23', 'index'), (41, '24:27', 'index'), (62, '30:29', 'index'), (84, '36:33', 'index'), (85, '36:25', 'index')]",2868,3632,3632
