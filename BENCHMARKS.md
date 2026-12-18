@@ -37,6 +37,12 @@ LANE_SANITIZE=1 ASAN_OPTIONS=detect_leaks=0 python3 -m unittest test_parity01 te
 (cd versus_c/propagate && python3 run.py)
 ```
 
+## P3. Преобразования аргумента по цепочке вызовов
+
+[Методика](compiler/impact/arguments/README.md) · [матрица](compiler/impact/arguments/matrix.csv) · [дополнительные данные](compiler/impact/arguments/diversity.json). Из `compiler/` команда `python3 impact/arguments/study.py` читает таблицу, с `--verify` повторяет исполнение и сверяет записи аргумента в C с моделью Python и статическими предсказаниями (C11 и tiktoken 0.14.0 с o200k_base). Отдельно `python3 impact/arguments/diversity.py` проверяет выбор разных значений после потери crowd.
+
+Из 14 открытых пар анализ известен в 13, на них 106 496 предсказаний на конфигурацию совпали с исполнением. При одной и трёх пробах прежний выбор по ветвям нашёл 2 и 4 из 9 дефектов, с подстановкой аргумента 5 и 7. Оба используют различия цели на 2048 входах каждой ревизии. Выбор разных аргументов после разбора пропуска дал 8/9, но потерял дополнительный контроль factor. Для 14 пар размер сводок вырос с 323 до 536 токенов. Нативную скорость и работу новых агентов не измеряли.
+
 ## P3. Сравнение путей и условий у независимых агентов
 
 [Методика](compiler/trials/guards/README.md) · [оценки](compiler/trials/guards/scores.csv) · [затраты](compiler/trials/guards/seats.csv). Из `compiler/` команда `python3 trials/guards/score.py` читает таблицы, с `--verify` повторяет исполнение и сверку (C11, tiktoken 0.14.0 и o200k_base). Отдельно `python3 trials/guards/automatic.py` проверяет алгоритмы #71 на новых задачах.
