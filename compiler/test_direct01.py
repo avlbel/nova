@@ -6,7 +6,8 @@ from impact.guards.study import DOMAIN
 from impact.mixture.cases import corpus
 from impact.paths import cases as paths
 from impact.reuse.plan import analyze
-from impact.staged import cases
+from impact.reuse import cases
+from impact.staged import cases as staged
 from trials.tasks import render
 
 
@@ -24,6 +25,9 @@ class DirectTests(unittest.TestCase):
         for xs in choices.values():
             self.assertEqual(sorted(xs), list(DOMAIN))
         self.assertEqual(choices["spread"][:3], [97, 225, 353])
+        noisy = orders(analyze(*staged.sources("outside")))
+        self.assertEqual(noisy["spread"][:3], [50, 51, 52])
+        self.assertEqual(noisy["spread"][35], 100)
 
     def test_fresh_candidates_before_repeats(self):
         def source(v):
