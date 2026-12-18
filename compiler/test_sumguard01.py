@@ -49,3 +49,54 @@ class SumGuardTests(unittest.TestCase):
             with self.subTest(src=src):
                 baseline = optimize(src)[0].build(True)
                 self.assertEqual(generate(src), (baseline, {}))
+
+    def test_native_boundaries_and_precedence(self):
+        import os
+        from pathlib import Path
+        import signal
+        import subprocess
+        import tempfile
+        from nova01 import Compiler
+
+        driver = r"""
+int main(void) {
+    size_t items[8], n = 0;
+    while (n < 8 && scanf("%zu", &items[n]) == 1) ++n;
+    Array_0_usize a = {.data=items, .len=n};
+    printf("%zu\n", fn_count(&a));
+}
+"""
+        flags = []
+        if os.getenv("LANE_SANITIZE"):
+            flags = ["-fsanitize=address,undefined", "-fno-sanitize-recover=all", "-no-pie"]
+        k = 1 << 63
+        def abort(msg):
+            return -signal.SIGABRT, "", msg+"\n"
+        overflow = abort("7:5: Nova trap: overflow")
+        zero = abort("6:9: Nova trap: zero divisor")
+        with tempfile.TemporaryDirectory() as d:
+            exe = Path(d)/"run"
+            for extra in ("", "let z = 1 / x"):
+                src = body("x % 9223372036854775808", extra=extra)
+                guarded, sites = generate(src)
+                self.assertEqual(bool(sites), not extra)
+                cases = [[], [MAX], [MAX, MAX], [MAX, MAX, 1], [1, 2, 3], [k, k+1, 1],
+                         [MAX, MAX, MAX], [MAX, MAX, 2, 0], [MAX, MAX, 0, 2], [0, MAX, MAX, 2]]
+                for variant in (Compiler(src).build(True), optimize(src)[0].build(True), guarded):
+                    subprocess.run(["cc", "-std=c11", "-O2", *flags, "-x", "c", "-", "-o", exe],
+                                   input=variant+driver, cwd=d, text=True, timeout=15, check=True)
+                    for data in cases:
+                        value = 0
+                        for x in data:
+                            if extra and x == 0:
+                                expected = zero
+                                break
+                            value += x & (k-1)
+                            if value > MAX:
+                                expected = overflow
+                                break
+                        else:
+                            expected = (0, f"{value}\n", "")
+                        p = subprocess.run([exe], cwd=d, input=" ".join(map(str, data)),
+                                           capture_output=True, text=True, timeout=5)
+                        self.assertEqual((p.returncode, p.stdout, p.stderr), expected, (extra, data))
