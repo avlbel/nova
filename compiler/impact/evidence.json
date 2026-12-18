@@ -1,0 +1,2057 @@
+{
+  "tariff": {
+    "cli": [
+      {
+        "exit": 0,
+        "stdout": {
+          "stable": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "rate": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "invoice": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "quote": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "refund": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "prepaid": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          }
+        },
+        "stderr": ""
+      },
+      {
+        "exit": 0,
+        "stdout": {
+          "stable": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "rate": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "invoice": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "quote": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "refund": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "prepaid": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          }
+        },
+        "stderr": ""
+      }
+    ],
+    "diff": {
+      "before": "e8eb586a63f5ed116587a2378c6d347498696827a66ea2fa8a3f0348276ed58a",
+      "after": "d6569a577634ac7bf9dbf63387c2bc1c735b7d15a459d49973484ad16369d2cf",
+      "status": "compared",
+      "edited": [
+        "rate"
+      ],
+      "types_changed": false,
+      "facts": {},
+      "review": {
+        "rate": [
+          "rate"
+        ],
+        "invoice": [
+          "rate",
+          "invoice"
+        ],
+        "prepaid": [
+          "rate",
+          "prepaid"
+        ],
+        "refund": [
+          "rate",
+          "refund"
+        ],
+        "quote": [
+          "rate",
+          "invoice",
+          "quote"
+        ]
+      }
+    }
+  },
+  "invoice": {
+    "cli": [
+      {
+        "exit": 0,
+        "stdout": {
+          "stable": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "rate": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "invoice": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "quote": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "refund": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "prepaid": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          }
+        },
+        "stderr": ""
+      },
+      {
+        "exit": 0,
+        "stdout": {
+          "stable": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "rate": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "invoice": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "quote": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "refund": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "prepaid": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          }
+        },
+        "stderr": ""
+      }
+    ],
+    "diff": {
+      "before": "e8eb586a63f5ed116587a2378c6d347498696827a66ea2fa8a3f0348276ed58a",
+      "after": "45089bef5dbd5ff52394f686a2aea6fad8849fbb53429ae2035fd3fb9f6dfadc",
+      "status": "compared",
+      "edited": [
+        "invoice"
+      ],
+      "types_changed": false,
+      "facts": {
+        "invoice": {
+          "may_trap": [
+            true,
+            false
+          ]
+        },
+        "quote": {
+          "may_trap": [
+            true,
+            false
+          ]
+        }
+      },
+      "review": {
+        "invoice": [
+          "invoice"
+        ],
+        "quote": [
+          "invoice",
+          "quote"
+        ]
+      }
+    }
+  },
+  "read": {
+    "cli": [
+      {
+        "exit": 0,
+        "stdout": {
+          "stable": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "leaf": {
+            "signature": "(&Item, &Item) -> i32",
+            "reads": [
+              "a"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "relay": {
+            "signature": "(&Item, &Item) -> i32",
+            "reads": [
+              "a"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "top": {
+            "signature": "(&Item, &Item) -> i32",
+            "reads": [
+              "a"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          }
+        },
+        "stderr": ""
+      },
+      {
+        "exit": 0,
+        "stdout": {
+          "stable": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "leaf": {
+            "signature": "(&Item, &Item) -> i32",
+            "reads": [
+              "b"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "relay": {
+            "signature": "(&Item, &Item) -> i32",
+            "reads": [
+              "b"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "top": {
+            "signature": "(&Item, &Item) -> i32",
+            "reads": [
+              "b"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          }
+        },
+        "stderr": ""
+      }
+    ],
+    "diff": {
+      "before": "81e30146d4115ddd96f5f9650e5c9ff32d72ced43870378059738ca686fbce9e",
+      "after": "b8dec0e783a2cbba10ee8e2e9465af332663772012551af46a1e15cc61b0727c",
+      "status": "compared",
+      "edited": [
+        "leaf"
+      ],
+      "types_changed": false,
+      "facts": {
+        "leaf": {
+          "reads": [
+            [
+              "a"
+            ],
+            [
+              "b"
+            ]
+          ]
+        },
+        "relay": {
+          "reads": [
+            [
+              "a"
+            ],
+            [
+              "b"
+            ]
+          ]
+        },
+        "top": {
+          "reads": [
+            [
+              "a"
+            ],
+            [
+              "b"
+            ]
+          ]
+        }
+      },
+      "review": {
+        "leaf": [
+          "leaf"
+        ],
+        "relay": [
+          "leaf",
+          "relay"
+        ],
+        "top": [
+          "leaf",
+          "relay",
+          "top"
+        ]
+      }
+    }
+  },
+  "origin": {
+    "cli": [
+      {
+        "exit": 0,
+        "stdout": {
+          "stable": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "leaf": {
+            "signature": "(&Item, &Item) -> &Item",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [
+              "a"
+            ],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "relay": {
+            "signature": "(&Item, &Item) -> &Item",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [
+              "a"
+            ],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "top": {
+            "signature": "(&Item, &Item) -> &Item",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [
+              "a"
+            ],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          }
+        },
+        "stderr": ""
+      },
+      {
+        "exit": 0,
+        "stdout": {
+          "stable": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "leaf": {
+            "signature": "(&Item, &Item) -> &Item",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [
+              "b"
+            ],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "relay": {
+            "signature": "(&Item, &Item) -> &Item",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [
+              "b"
+            ],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "top": {
+            "signature": "(&Item, &Item) -> &Item",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [
+              "b"
+            ],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          }
+        },
+        "stderr": ""
+      }
+    ],
+    "diff": {
+      "before": "22d842299164a05852de53a0893ccc25e373322c362163ceeb3566460939da15",
+      "after": "383dc42ee2452bd0a1a3bd0cc8fb2d920538484c1c8504864e2d872c8ca84080",
+      "status": "compared",
+      "edited": [
+        "leaf"
+      ],
+      "types_changed": false,
+      "facts": {
+        "leaf": {
+          "returns_ref_from": [
+            [
+              "a"
+            ],
+            [
+              "b"
+            ]
+          ]
+        },
+        "relay": {
+          "returns_ref_from": [
+            [
+              "a"
+            ],
+            [
+              "b"
+            ]
+          ]
+        },
+        "top": {
+          "returns_ref_from": [
+            [
+              "a"
+            ],
+            [
+              "b"
+            ]
+          ]
+        }
+      },
+      "review": {
+        "leaf": [
+          "leaf"
+        ],
+        "relay": [
+          "leaf",
+          "relay"
+        ],
+        "top": [
+          "leaf",
+          "relay",
+          "top"
+        ]
+      }
+    }
+  },
+  "write": {
+    "cli": [
+      {
+        "exit": 0,
+        "stdout": {
+          "stable": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "leaf": {
+            "signature": "(&mut Array<usize>) -> usize",
+            "reads": [
+              "a"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "relay": {
+            "signature": "(&mut Array<usize>) -> usize",
+            "reads": [
+              "a"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "top": {
+            "signature": "(&mut Array<usize>) -> usize",
+            "reads": [
+              "a"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          }
+        },
+        "stderr": ""
+      },
+      {
+        "exit": 0,
+        "stdout": {
+          "stable": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "leaf": {
+            "signature": "(&mut Array<usize>) -> usize",
+            "reads": [
+              "a"
+            ],
+            "writes": [
+              "a"
+            ],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "relay": {
+            "signature": "(&mut Array<usize>) -> usize",
+            "reads": [
+              "a"
+            ],
+            "writes": [
+              "a"
+            ],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "top": {
+            "signature": "(&mut Array<usize>) -> usize",
+            "reads": [
+              "a"
+            ],
+            "writes": [
+              "a"
+            ],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          }
+        },
+        "stderr": ""
+      }
+    ],
+    "diff": {
+      "before": "725f5d13ff5b23345ddb4b40de531a7d384af49799d5e94bc30424cbb7b660de",
+      "after": "08c39d15b1e84b2e44cb2c57e3f1db725db1c4aa63599d419f55a2d5ebf28f54",
+      "status": "compared",
+      "edited": [
+        "leaf"
+      ],
+      "types_changed": false,
+      "facts": {
+        "leaf": {
+          "may_trap": [
+            false,
+            true
+          ],
+          "writes": [
+            [],
+            [
+              "a"
+            ]
+          ]
+        },
+        "relay": {
+          "may_trap": [
+            false,
+            true
+          ],
+          "writes": [
+            [],
+            [
+              "a"
+            ]
+          ]
+        },
+        "top": {
+          "may_trap": [
+            false,
+            true
+          ],
+          "writes": [
+            [],
+            [
+              "a"
+            ]
+          ]
+        }
+      },
+      "review": {
+        "leaf": [
+          "leaf"
+        ],
+        "relay": [
+          "leaf",
+          "relay"
+        ],
+        "top": [
+          "leaf",
+          "relay",
+          "top"
+        ]
+      }
+    }
+  },
+  "overflow": {
+    "cli": [
+      {
+        "exit": 0,
+        "stdout": {
+          "stable": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "leaf": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "relay": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "top": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          }
+        },
+        "stderr": ""
+      },
+      {
+        "exit": 0,
+        "stdout": {
+          "stable": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "leaf": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "relay": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "top": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          }
+        },
+        "stderr": ""
+      }
+    ],
+    "diff": {
+      "before": "6cbd5f9310b44b502e8b0863536d5685d81c950018126221d6bba6246e4d01c9",
+      "after": "cf63257b9890fdc19aaf53aac3fc9cedbe04d78a1ac0dca1d9ef0f293302fc4b",
+      "status": "compared",
+      "edited": [
+        "leaf"
+      ],
+      "types_changed": false,
+      "facts": {
+        "leaf": {
+          "may_trap": [
+            false,
+            true
+          ]
+        },
+        "relay": {
+          "may_trap": [
+            false,
+            true
+          ]
+        },
+        "top": {
+          "may_trap": [
+            false,
+            true
+          ]
+        }
+      },
+      "review": {
+        "leaf": [
+          "leaf"
+        ],
+        "relay": [
+          "leaf",
+          "relay"
+        ],
+        "top": [
+          "leaf",
+          "relay",
+          "top"
+        ]
+      }
+    }
+  },
+  "priority": {
+    "cli": [
+      {
+        "exit": 0,
+        "stdout": {
+          "stable": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "leaf": {
+            "signature": "(usize, usize) -> usize",
+            "reads": [
+              "d",
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "relay": {
+            "signature": "(usize, usize) -> usize",
+            "reads": [
+              "d",
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "top": {
+            "signature": "(usize, usize) -> usize",
+            "reads": [
+              "d",
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          }
+        },
+        "stderr": ""
+      },
+      {
+        "exit": 0,
+        "stdout": {
+          "stable": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "leaf": {
+            "signature": "(usize, usize) -> usize",
+            "reads": [
+              "d",
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "relay": {
+            "signature": "(usize, usize) -> usize",
+            "reads": [
+              "d",
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "top": {
+            "signature": "(usize, usize) -> usize",
+            "reads": [
+              "d",
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          }
+        },
+        "stderr": ""
+      }
+    ],
+    "diff": {
+      "before": "e173f0607f28280cae3ca1f406ace110619e8b45dfa9eb7993124d3e52547939",
+      "after": "16a52d8dd08a99f8e9b2af86e77dc3f87be1ebca341e202c715aac84f47a3f37",
+      "status": "compared",
+      "edited": [
+        "leaf"
+      ],
+      "types_changed": false,
+      "facts": {},
+      "review": {
+        "leaf": [
+          "leaf"
+        ],
+        "relay": [
+          "leaf",
+          "relay"
+        ],
+        "top": [
+          "leaf",
+          "relay",
+          "top"
+        ]
+      }
+    }
+  },
+  "capacity": {
+    "cli": [
+      {
+        "exit": 0,
+        "stdout": {
+          "stable": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "leaf": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": [
+              {
+                "site": "3:5",
+                "type": "Array<usize>",
+                "above": null
+              }
+            ]
+          },
+          "relay": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "top": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          }
+        },
+        "stderr": ""
+      },
+      {
+        "exit": 0,
+        "stdout": {
+          "stable": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "leaf": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": [
+              {
+                "site": "3:5",
+                "type": "Array<usize>",
+                "above": null
+              }
+            ]
+          },
+          "relay": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "top": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          }
+        },
+        "stderr": ""
+      }
+    ],
+    "diff": {
+      "before": "c9129de50d7c25c65a2c45b307652319bc14a9ae891f28ef736f8191773f54b0",
+      "after": "7262829ab70ace2eccb169291fc96bd934c15d0b3e3a287df77ebe1b86052c34",
+      "status": "compared",
+      "edited": [
+        "leaf"
+      ],
+      "types_changed": false,
+      "facts": {},
+      "review": {
+        "leaf": [
+          "leaf"
+        ],
+        "relay": [
+          "leaf",
+          "relay"
+        ],
+        "top": [
+          "leaf",
+          "relay",
+          "top"
+        ]
+      }
+    }
+  },
+  "layout": {
+    "cli": [
+      {
+        "exit": 0,
+        "stdout": {
+          "stable": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "leaf": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": [
+              {
+                "site": "8:17",
+                "type": "Store<Task>",
+                "above": null
+              }
+            ],
+            "compact_store": {
+              "entity": "Task",
+              "layout": "Index",
+              "guards": [],
+              "generation": "omitted",
+              "derived_id": false,
+              "payload_order": [
+                "parent"
+              ]
+            }
+          },
+          "relay": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "top": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          }
+        },
+        "stderr": ""
+      },
+      {
+        "exit": 0,
+        "stdout": {
+          "stable": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "leaf": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": [
+              {
+                "site": "8:17",
+                "type": "Store<Task>",
+                "above": null
+              }
+            ]
+          },
+          "relay": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "top": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          }
+        },
+        "stderr": ""
+      }
+    ],
+    "diff": {
+      "before": "3114d34e48cdc509015ee610e6bc174786e9ea3ddd2c1c0ae368d842e643cd9d",
+      "after": "93e4122713e7d975084dad43929abb8b2abb49e8715fd3e095fd45f36bdb24d7",
+      "status": "compared",
+      "edited": [
+        "leaf"
+      ],
+      "types_changed": false,
+      "facts": {
+        "leaf": {
+          "compact_store": [
+            {
+              "entity": "Task",
+              "layout": "Index",
+              "guards": [],
+              "generation": "omitted",
+              "derived_id": false,
+              "payload_order": [
+                "parent"
+              ]
+            },
+            null
+          ]
+        }
+      },
+      "review": {
+        "leaf": [
+          "leaf"
+        ],
+        "relay": [
+          "leaf",
+          "relay"
+        ],
+        "top": [
+          "leaf",
+          "relay",
+          "top"
+        ]
+      }
+    }
+  },
+  "rename": {
+    "cli": [
+      {
+        "exit": 0,
+        "stdout": {
+          "stable": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "leaf": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "relay": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "top": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          }
+        },
+        "stderr": ""
+      },
+      {
+        "exit": 0,
+        "stdout": {
+          "stable": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "leaf": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "value"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "relay": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "top": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          }
+        },
+        "stderr": ""
+      }
+    ],
+    "diff": {
+      "before": "6cbd5f9310b44b502e8b0863536d5685d81c950018126221d6bba6246e4d01c9",
+      "after": "8f3dd79f0f5b187b58799356f98e039134c9ab2a82d7e3c8a0658176f03f9c5c",
+      "status": "compared",
+      "edited": [
+        "leaf"
+      ],
+      "types_changed": false,
+      "facts": {
+        "leaf": {
+          "reads": [
+            [
+              "n"
+            ],
+            [
+              "value"
+            ]
+          ]
+        }
+      },
+      "review": {
+        "leaf": [
+          "leaf"
+        ],
+        "relay": [
+          "leaf",
+          "relay"
+        ],
+        "top": [
+          "leaf",
+          "relay",
+          "top"
+        ]
+      }
+    }
+  },
+  "neutral": {
+    "cli": [
+      {
+        "exit": 0,
+        "stdout": {
+          "stable": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "leaf": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "relay": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "top": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          }
+        },
+        "stderr": ""
+      },
+      {
+        "exit": 0,
+        "stdout": {
+          "stable": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "leaf": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "relay": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "top": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          }
+        },
+        "stderr": ""
+      }
+    ],
+    "diff": {
+      "before": "6cbd5f9310b44b502e8b0863536d5685d81c950018126221d6bba6246e4d01c9",
+      "after": "ef7d93a1686787dabb8056437a1571d79b5149d2ad64ca4a6ef7cd6d4c85ed10",
+      "status": "compared",
+      "edited": [
+        "leaf"
+      ],
+      "types_changed": false,
+      "facts": {
+        "leaf": {
+          "may_trap": [
+            false,
+            true
+          ]
+        },
+        "relay": {
+          "may_trap": [
+            false,
+            true
+          ]
+        },
+        "top": {
+          "may_trap": [
+            false,
+            true
+          ]
+        }
+      },
+      "review": {
+        "leaf": [
+          "leaf"
+        ],
+        "relay": [
+          "leaf",
+          "relay"
+        ],
+        "top": [
+          "leaf",
+          "relay",
+          "top"
+        ]
+      }
+    }
+  },
+  "comment": {
+    "cli": [
+      {
+        "exit": 0,
+        "stdout": {
+          "stable": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "leaf": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": [
+              {
+                "site": "3:5",
+                "type": "Array<usize>",
+                "above": null
+              }
+            ]
+          },
+          "relay": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "top": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          }
+        },
+        "stderr": ""
+      },
+      {
+        "exit": 0,
+        "stdout": {
+          "stable": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "leaf": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": [
+              {
+                "site": "4:5",
+                "type": "Array<usize>",
+                "above": null
+              }
+            ]
+          },
+          "relay": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "top": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          }
+        },
+        "stderr": ""
+      }
+    ],
+    "diff": {
+      "before": "c9129de50d7c25c65a2c45b307652319bc14a9ae891f28ef736f8191773f54b0",
+      "after": "2fe985efba57c8181ca5dc171ee3f2fd8f74299c72afb747b3960602a0810b34",
+      "status": "compared",
+      "edited": [],
+      "types_changed": false,
+      "facts": {
+        "leaf": {
+          "placement": [
+            [
+              {
+                "site": "3:5",
+                "type": "Array<usize>",
+                "above": null
+              }
+            ],
+            [
+              {
+                "site": "4:5",
+                "type": "Array<usize>",
+                "above": null
+              }
+            ]
+          ]
+        }
+      },
+      "review": {}
+    }
+  },
+  "unknown": {
+    "cli": [
+      {
+        "exit": 0,
+        "stdout": {
+          "stable": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "leaf": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "relay": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "top": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          }
+        },
+        "stderr": ""
+      },
+      {
+        "exit": 1,
+        "stdout": null,
+        "stderr": "3:12: E_UNKNOWN: unknown function (effects: unknown)"
+      }
+    ],
+    "diff": {
+      "before": "6cbd5f9310b44b502e8b0863536d5685d81c950018126221d6bba6246e4d01c9",
+      "after": "185c322aa528e2bb7524267654fd230e2086801c05f9ae5b9a96b0ec3fc90b43",
+      "status": "unknown",
+      "review": null,
+      "facts": null,
+      "errors": {
+        "before": null,
+        "after": {
+          "code": "E_UNKNOWN",
+          "site": "3:12",
+          "message": "unknown function (effects: unknown)"
+        }
+      }
+    }
+  },
+  "borrow": {
+    "cli": [
+      {
+        "exit": 0,
+        "stdout": {
+          "stable": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "leaf": {
+            "signature": "() -> i32",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": [
+              {
+                "site": "4:5",
+                "type": "Array<Item>",
+                "above": null
+              }
+            ]
+          },
+          "relay": {
+            "signature": "() -> i32",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": true,
+            "unknown_effects": false,
+            "placement": []
+          }
+        },
+        "stderr": ""
+      },
+      {
+        "exit": 1,
+        "stdout": null,
+        "stderr": "7:5: E_BORROW: overlapping access through r"
+      }
+    ],
+    "diff": {
+      "before": "cf09d203485dca8126c1f7afd5a2015654be724f85d2ec3d9c730da9b7ee8b6f",
+      "after": "6307ef060e42eaf49413ff738ed46d2303897ac51aad20375afe2762cdc018a2",
+      "status": "unknown",
+      "review": null,
+      "facts": null,
+      "errors": {
+        "before": null,
+        "after": {
+          "code": "E_BORROW",
+          "site": "7:5",
+          "message": "overlapping access through r"
+        }
+      }
+    }
+  },
+  "escape": {
+    "cli": [
+      {
+        "exit": 0,
+        "stdout": {
+          "stable": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "leaf": {
+            "signature": "(&Item) -> &Item",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [
+              "x"
+            ],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          }
+        },
+        "stderr": ""
+      },
+      {
+        "exit": 1,
+        "stdout": null,
+        "stderr": "4:5: E_ESCAPE: reference escapes local storage"
+      }
+    ],
+    "diff": {
+      "before": "6a17229c0ed3458b2dc297beaf092b5ee8471dc3c86dbd2122c6f4948cf4e54e",
+      "after": "d8360f483fac5b30c41acdb7006390e19f6368ab64a169c0b9c12b62ba222903",
+      "status": "unknown",
+      "review": null,
+      "facts": null,
+      "errors": {
+        "before": null,
+        "after": {
+          "code": "E_ESCAPE",
+          "site": "4:5",
+          "message": "reference escapes local storage"
+        }
+      }
+    }
+  },
+  "syntax": {
+    "cli": [
+      {
+        "exit": 0,
+        "stdout": {
+          "stable": {
+            "signature": "() -> usize",
+            "reads": [],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "leaf": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "relay": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          },
+          "top": {
+            "signature": "(usize) -> usize",
+            "reads": [
+              "n"
+            ],
+            "writes": [],
+            "returns_ref_from": [],
+            "may_trap": false,
+            "unknown_effects": false,
+            "placement": []
+          }
+        },
+        "stderr": ""
+      },
+      {
+        "exit": 1,
+        "stdout": null,
+        "stderr": "3:12: E_SYNTAX: expected name"
+      }
+    ],
+    "diff": {
+      "before": "6cbd5f9310b44b502e8b0863536d5685d81c950018126221d6bba6246e4d01c9",
+      "after": "b3077613619536b1d4620fb0b05302fa36eeb1fb4eb69f7b359a79a6d6cf9bd4",
+      "status": "unknown",
+      "review": null,
+      "facts": null,
+      "errors": {
+        "before": null,
+        "after": {
+          "code": "E_SYNTAX",
+          "site": "3:12",
+          "message": "expected name"
+        }
+      }
+    }
+  }
+}
