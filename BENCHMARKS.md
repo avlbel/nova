@@ -37,6 +37,12 @@ LANE_SANITIZE=1 ASAN_OPTIONS=detect_leaks=0 python3 -m unittest test_parity01 te
 (cd versus_c/propagate && python3 run.py)
 ```
 
+## P3. Условия вызова у потребителя
+
+[Методика](compiler/impact/guards/README.md) · [матрица](compiler/impact/guards/matrix.csv) · [дополнительный опыт](compiler/impact/guards/followup.json). Из `compiler/` команда `python3 impact/guards/study.py` читает таблицу. С `--verify` повторяет исполнение двух версий с обычным и диагностическим C, проверяет условия по факту вызова, ответы и размер JSON. `python3 impact/guards/followup.py` повторяет дополнительную проверку. Для исполнения нужны C11 и tiktoken 0.14.0 с o200k_base.
+
+На десяти открытых парах 81 920 сверок на конфигурацию без расхождений. При одной пробе потребителя простой порядок и порядок с условием нашли 2 и 5 из 6 регрессий, при трёх пробах 4 и 5. В обоих случаях известны результаты цели на 2048 входах каждой ревизии. Выбор разных ветвей после разбора пропуска дал 6/6 на том же наборе. На шести модулях прежнего ревью пути заняли 98 токенов, с условиями 154, дополнительные тела 237. Нативную скорость и работу новых агентов не измеряли.
+
 ## P3. Ревью с редкими регрессиями
 
 [Описание](compiler/trials/rare/README.md) · [журналы](compiler/trials/rare/sessions.json) · [оценки](compiler/trials/rare/scores.csv) · [затраты](compiler/trials/rare/seats.csv). Из `compiler/` команда `python3 trials/rare/score.py` читает таблицы. С `--verify` она повторяет исполнение и сверяет данные, нужны C11 и tiktoken 0.14.0 с o200k_base. Команда `python3 trials/rare/trace.py` проверяет изменение общей функции и соседнего выхода на полном периоде и на выбранных агентами входах.
