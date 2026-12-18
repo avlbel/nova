@@ -37,6 +37,12 @@ LANE_SANITIZE=1 ASAN_OPTIONS=detect_leaks=0 python3 -m unittest test_parity01 te
 (cd versus_c/propagate && python3 run.py)
 ```
 
+## P3. Ограничение запросов к изменённой функции
+
+[Методика](compiler/impact/budget/README.md) · [матрица](compiler/impact/budget/matrix.csv) · [контроли](compiler/impact/budget/controls.csv) · [приоритет](compiler/impact/budget/priority.csv). Из `compiler/` команда `python3 impact/budget/study.py` читает таблицы, с `--verify` повторяет выбор, исполнение и сверку (C11). Для дополнительной проверки — `python3 impact/budget/priority.py`. Каждая партия запросов запускается в отдельном процессе. Один запрос даёт оба ответа цели на одном аргументе. Выбор завершается до запуска потребителя.
+
+На 19 открытых парах с 14 регрессиями при лимите 32 на задачу последовательный порядок предсказал 10 регрессий, разбиение диапазона 9. С тремя пробами, включая резерв, оба обнаружили 11. После разбора coil при лимите 64 приоритет путей дал 12 прогнозов и 13 находок первой пробой, как полный поиск, при 994 парных запросах вместо 38 912. Дополнительный контроль window показал потерю прогноза при сохранении находки за счёт резерва. Перебор 2048 входов для группировки остаётся. Нативная скорость, время подготовки и работа агентов не измерялись.
+
 ## P3. Обработка возвращённого значения
 
 [Методика](compiler/impact/returns/README.md) · [матрица](compiler/impact/returns/matrix.csv) · [диагностика](compiler/impact/returns/traps.json) · [цена запросов](compiler/impact/returns/lazy.csv). Из `compiler/` команда `python3 impact/returns/study.py` читает таблицу, с `--verify` повторяет исполнение и сравнение с формулами Python, включая отдельную серию остановок (C11 и tiktoken 0.14.0 с o200k_base). Команда `python3 impact/returns/lazy.py` повторяет дополнительную проверку цены.

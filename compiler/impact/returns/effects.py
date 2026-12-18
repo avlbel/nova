@@ -76,6 +76,19 @@ def predict(effects, x, values):
     return (a, b), n + m
 
 
+def injective_steps(steps, x):
+    """Sufficient condition for distinct successful outputs. Traps may coincide."""
+    count = 0
+    for op, left, other, _ in steps:
+        count += 1
+        if op in ("+", "-") or (op == "*" and other.value(x) != 0):
+            continue
+        if op == "/" and left and other.value(x) == 1:
+            continue
+        return False, count
+    return True, count
+
+
 def rank_bit(effects, changed):
     """Only a difference bit. Prefer operations injective on successful inputs."""
     plan = effects.before
@@ -87,16 +100,9 @@ def rank_bit(effects, changed):
             call = plan.call_at(x)
             if call is None or call[1] not in changed:
                 continue
-            for op, left, other, _ in plan.returns[call[0]]:
-                count += 1
-                if op in ("+", "-") or (op == "*" and other.value(x) != 0):
-                    continue
-                if op == "/" and left and other.value(x) == 1:
-                    continue
-                rest.append(x)
-                break
-            else:
-                first.append(x)
+            ok, n = injective_steps(plan.returns[call[0]], x)
+            count += n
+            (first if ok else rest).append(x)
     return list(dict.fromkeys(first + rest + prior))[:3], count
 
 
