@@ -1,4 +1,5 @@
 """Run generated C on the public fixtures. Target and consumer use separate drivers."""
+from contextlib import contextmanager
 import os
 from pathlib import Path
 import signal
@@ -10,6 +11,13 @@ from impact.returns.effects import Trap
 
 
 def run(text, function, inputs, *, single=False):
+    with compiled(text, function) as batch:
+        return batch(inputs, single=single)
+
+
+@contextmanager
+def compiled(text, function):
+    """Reuse the executable across batches, with fresh processes and stdin."""
     code = Compiler(text).build(library=True)
     driver = r"""
 _Static_assert(sizeof(size_t) == 8, "expected 64-bit usize");
@@ -30,11 +38,15 @@ int main(void) {
         def invoke(xs):
             return subprocess.run([exe], cwd=tmp, input="".join(f"{x}\n" for x in xs),
                                   capture_output=True, timeout=10, text=True)
-        if single:
-            return {x: invoke([x]) for x in inputs}
-        p = invoke(inputs)
-        assert p.returncode == 0 and not p.stderr, (p.returncode, p.stderr)
-        return dict(zip(inputs, map(int, p.stdout.splitlines()), strict=True))
+
+        def batch(inputs, *, single=False):
+            if single:
+                return {x: invoke([x]) for x in inputs}
+            p = invoke(inputs)
+            assert p.returncode == 0 and not p.stderr, (p.returncode, p.stderr)
+            return dict(zip(inputs, map(int, p.stdout.splitlines()), strict=True))
+
+        yield batch
 
 
 def check(p, expected):
