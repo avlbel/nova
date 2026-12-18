@@ -60,3 +60,21 @@ class PathTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             predict(both, 0, {0: (1, 2)})
         self.assertEqual(predict(both, 0, {3010: (5, 6)})[0], (1, 2))
+
+    def test_native_traps(self):
+        from impact.paths.traps import verify
+        records = verify()
+        self.assertEqual(len(records), 7)
+        self.assertEqual(records["target"]["steps"], 1)
+        self.assertEqual(records["two"]["steps"], 3)
+        self.assertIn("overflow", records["sum"]["refusal"])
+
+    def test_mixed_use_and_guards(self):
+        def source(n):
+            return render(dict(core=f"return x % {n}",
+                               relay="if x == 11 { return 12 }\nlet a = core(x / 2)\nreturn 9 - a",
+                               out="return relay(11 + (x % 100))"))
+        p = analyze(source(2), source(3), "out", "core", offsets=True, bindings=True)
+        self.assertIsNone(p.before.argument_at(0))
+        self.assertEqual(p.before.argument_at(1), 6)
+        self.assertEqual(predict(p, 1, {6: (1, 2)})[0], (8, 7))
