@@ -1,0 +1,7 @@
+seat,mode,paths,commands,read,seconds,check_s,contract_gap_s,input_bytes,output_bytes,input_tokens,output_tokens,contract_tokens,paths_tokens
+A,fixed,0,5,loom+lab,14.06999361,2.247318099,0,3709,310,917,113,9,0
+B,self,0,5,kiln+quay,22.79728951,3.395170946,3.395170946,3915,343,970,130,44,0
+C,fixed,1,5,lab+quay,12.01155732,2.235809016,0,4137,262,1049,93,9,136
+D,plain,1,5,kiln+lab,12.792617788,3.599957423,0,4028,184,1017,63,0,136
+E,self,1,5,lab+kiln,14.509743815,4.567918667,4.567918667,4351,368,1113,145,35,136
+F,plain,0,5,quay+lab,12.181402988,2.184855219,0,3570,202,864,68,0,0

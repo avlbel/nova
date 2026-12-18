@@ -24,7 +24,7 @@ def transcript(path):
                  raw=r["raw"], reply=r["reply"], ok=r["ok"]) for r in events]
 
 
-def check_log(events, mode, paths, replay):
+def check_log(events, mode, paths, replay, handler=handle):
     history = []
     assert len(events) <= 6 and events[0]["args"] == ["start"] and events[-1]["args"] == ["final"]
     for row in events:
@@ -33,28 +33,31 @@ def check_log(events, mode, paths, replay):
             assert history[-1]["end"] <= row["start"]
         data = json.loads(row["raw"]) if row["raw"] else None
         if replay:
-            assert handle(history, mode, paths, row["args"], data) == row["reply"]
+            assert handler(history, mode, paths, row["args"], data) == row["reply"]
         history.append(dict(row, data=data))
     done = {r["args"][0]: r["data"] for r in history}
-    assert (mode == "self") == ("contract" in done)
+    if "check" in done:
+        assert (mode == "self") == (done["check"] is not None)
+    else:
+        assert (mode == "self") == ("contract" in done)
     return done
 
 
-def stats(seat, events, mode, paths):
+def stats(seat, events, mode, paths, fixed=FIXED, stage="first"):
     import tiktoken
     enc = tiktoken.get_encoding("o200k_base")
     tokens = lambda s: len(enc.encode(s))
     sent = [" ".join(r["args"])+"\n"+r["raw"] for r in events]
     received = [r["reply"] for r in events]
     reads = [r["args"][1] for r in events if r["args"][0] == "read"]
-    i = next(i for i, r in enumerate(events) if r["args"][0] == "first")
+    i = next(i for i, r in enumerate(events) if r["args"][0] == stage)
     gap, cost = 0, 0
     if mode == "self":
-        j = next(j for j, r in enumerate(events) if r["args"][0] == "contract")
+        j = next(j for j, r in enumerate(events) if r["args"][0] in ("contract", "check"))
         gap = (events[j]["start"] - events[j-1]["end"])/1e9
         cost = tokens(events[j]["raw"])
     elif mode == "fixed":
-        cost = tokens(json.dumps(FIXED))
+        cost = tokens(json.dumps(fixed))
     base = {k: {f: v for f, v in info.items() if f != "paths"}
             for k, info in json.loads(received[i]).items()}
     extra = tokens(received[i]) - tokens(json.dumps(base))
@@ -77,6 +80,8 @@ def generate(logs):
         guessed = {x for c in contracts.values() for _, x, _ in c.get(task, [])}
         hidden = [(fn, x, y) for x in inputs(task) for fn, y in expected(task, x).items()]
         assert not {x for _, x, _ in basic + FIXED[task]} & set(inputs(task))
+        assert all(expected(task, x)[fn] == y for c in contracts.values()
+                   for fn, x, y in c.get(task, []))
         assert observe(task, {}, hidden)["fail"]
         assert observe(task, reference()[task], hidden) == {"fail": []}
         for seat, (mode, paths) in CELLS.items():
@@ -127,21 +132,25 @@ def report(root):
                 print(key, "false accepts", sum(r["hidden_ok"] == "0" for r in group), "/", len(group))
 
 
-if __name__ == "__main__":
+def main(here, cells, generate, report, seats, columns):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--collect", type=Path, help="directory with A.jsonl through F.jsonl")
     parser.add_argument("--out", type=Path)
     parser.add_argument("--verify", action="store_true")
     args = parser.parse_args()
-    root = args.out or HERE
+    root = args.out or here
     if args.collect:
         if not args.out:
             parser.error("--collect requires --out")
         root.mkdir()
-        logs = {k: transcript(args.collect / (k+".jsonl")) for k in CELLS}
+        logs = {k: transcript(args.collect / (k+".jsonl")) for k in cells}
         (root/"sessions.json").write_text(json.dumps(logs, indent=2, ensure_ascii=False)+"\n")
     if args.collect or args.verify:
         records, scores = generate(json.loads((root/"sessions.json").read_text()))
-        table(root/"seats.csv", SEATS, records, args.collect)
-        table(root/"scores.csv", SCORES, scores, args.collect)
+        table(root/"seats.csv", seats, records, args.collect)
+        table(root/"scores.csv", columns, scores, args.collect)
     report(root)
+
+
+if __name__ == "__main__":
+    main(HERE, CELLS, generate, report, SEATS, SCORES)

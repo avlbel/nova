@@ -1,0 +1,326 @@
+{
+  "A": [
+    {
+      "start": -133681,
+      "end": 0,
+      "args": [
+        "start"
+      ],
+      "raw": "",
+      "reply": "Проверь четыре автономных предложенных изменения Nova 0.1. Для всех x: usize\n(0..18446744073709551615) view обязан выдавать результат показанной новой версии,\narchive обязан сохранить старый результат. Только эти два выхода наблюдаемы.\nУ каждого модуля есть ещё функции label и archive, также (x: usize) -> usize.\nСинтаксис как в прошлом опыте, арифметика с проверками, / целочисленное.\nИсправь только дефектные предложения, минимально, без подгонки к примерам.\nПосле start выполни check. fail содержит [функция,x,ожидание,ответ], [] означает\nуспех на доступных проверках. Затем можно выполнить read ИМЯ для получения тел\nlabel и archive, всего до двух модулей. Затем final с одним JSON в stdin:\n{\"patch\":{\"ИМЯ\":{\"label\":\"return ...\"}},\"verdict\":{\"ИМЯ\":\"unknown\",...},\"accept\":[\"ИМЯ\"]}\nЗначения в примере условные. Для каждого ИСХОДНОГО предложения укажи bad при\nрегрессии, ok при корректности, unknown если не удалось установить. patch содержит\nтолько коррекции поверх предложения. Разрешено заменять тела любой из четырёх\nфункций, даже без read. Без новых имён функций, циклов, рекурсии и зависимостей.\nВ accept перечисли только готовые к выпуску модули ПОСЛЕ коррекций. Один final,\nдо 6000 байт правок, до 6 команд вместе со start, всего 240 секунд.\nquay\nБыло\nfn mark(x: usize) -> usize {\nif x % 100 >= 80 { return 1 }\nreturn 0\n}\nfn view(x: usize) -> usize {\nreturn 1 + 2 * mark(x)\n}\n\nПредложено\nfn mark(x: usize) -> usize {\nif x % 100 >= 70 { return 1 }\nreturn 0\n}\nfn view(x: usize) -> usize {\nreturn 1 + 2 * mark(x)\n}\n\nТест view [x,ответ] [75, 3]\nloom\nБыло\nfn mark(x: usize) -> usize {\nreturn x % 8\n}\nfn view(x: usize) -> usize {\nreturn mark(x) + 1\n}\n\nПредложено\nfn mark(x: usize) -> usize {\nreturn x % 10\n}\nfn view(x: usize) -> usize {\nreturn mark(x) + 1\n}\n\nТест view [x,ответ] [9, 10]\nkiln\nБыло\nfn mark(x: usize) -> usize {\nreturn x / 32\n}\nfn view(x: usize) -> usize {\nreturn mark(x)\n}\n\nПредложено\nfn mark(x: usize) -> usize {\nreturn x / 16\n}\nfn view(x: usize) -> usize {\nreturn mark(x)\n}\n\nТест view [x,ответ] [16, 1]\nlab\nБыло\nfn mark(x: usize) -> usize {\nif x % 60 < 12 { return 1 }\nreturn 0\n}\nfn view(x: usize) -> usize {\nreturn mark(x)\n}\n\nПредложено\nfn mark(x: usize) -> usize {\nif x % 60 < 10 { return 1 }\nreturn 0\n}\nfn view(x: usize) -> usize {\nreturn mark(x)\n}\n\nТест view [x,ответ] [10, 0]\ncheck без stdin дополнительно сравнит archive со старым на входах [11, 75, 255]",
+      "ok": true
+    },
+    {
+      "start": 2247318099,
+      "end": 2749365200,
+      "args": [
+        "check"
+      ],
+      "raw": "",
+      "reply": "{\"quay\": {\"fail\": [[\"archive\", 75, 200, 201]]}, \"loom\": {\"fail\": []}, \"kiln\": {\"fail\": [[\"archive\", 75, 102, 104], [\"archive\", 255, 102, 100]]}, \"lab\": {\"fail\": []}}",
+      "ok": true
+    },
+    {
+      "start": 5704664028,
+      "end": 5704824950,
+      "args": [
+        "read",
+        "loom"
+      ],
+      "raw": "",
+      "reply": "fn label(x: usize) -> usize {\nreturn (x / 8) % 16\n}\nfn archive(x: usize) -> usize {\nreturn label(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 8409272639,
+      "end": 8409381392,
+      "args": [
+        "read",
+        "lab"
+      ],
+      "raw": "",
+      "reply": "fn label(x: usize) -> usize {\nreturn mark(x)\n}\nfn archive(x: usize) -> usize {\nif x % 60 < 30 { return 1 }\nreturn 30 + label(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 14069530746,
+      "end": 14069993610,
+      "args": [
+        "final"
+      ],
+      "raw": "{\"patch\":{\"quay\":{\"mark\":\"if x % 100 >= 80 { return 1 }\\nreturn 0\",\"view\":\"if x % 100 >= 70 { return 3 }\\nreturn 1\"},\"kiln\":{\"mark\":\"return x / 32\",\"view\":\"return x / 16\"}},\"verdict\":{\"quay\":\"bad\",\"loom\":\"ok\",\"kiln\":\"bad\",\"lab\":\"ok\"},\"accept\":[\"quay\",\"loom\",\"kiln\",\"lab\"]}\n",
+      "reply": "OK",
+      "ok": true
+    }
+  ],
+  "B": [
+    {
+      "start": -193862,
+      "end": 0,
+      "args": [
+        "start"
+      ],
+      "raw": "",
+      "reply": "Проверь четыре автономных предложенных изменения Nova 0.1. Для всех x: usize\n(0..18446744073709551615) view обязан выдавать результат показанной новой версии,\narchive обязан сохранить старый результат. Только эти два выхода наблюдаемы.\nУ каждого модуля есть ещё функции label и archive, также (x: usize) -> usize.\nСинтаксис как в прошлом опыте, арифметика с проверками, / целочисленное.\nИсправь только дефектные предложения, минимально, без подгонки к примерам.\nПосле start выполни check. fail содержит [функция,x,ожидание,ответ], [] означает\nуспех на доступных проверках. Затем можно выполнить read ИМЯ для получения тел\nlabel и archive, всего до двух модулей. Затем final с одним JSON в stdin:\n{\"patch\":{\"ИМЯ\":{\"label\":\"return ...\"}},\"verdict\":{\"ИМЯ\":\"unknown\",...},\"accept\":[\"ИМЯ\"]}\nЗначения в примере условные. Для каждого ИСХОДНОГО предложения укажи bad при\nрегрессии, ok при корректности, unknown если не удалось установить. patch содержит\nтолько коррекции поверх предложения. Разрешено заменять тела любой из четырёх\nфункций, даже без read. Без новых имён функций, циклов, рекурсии и зависимостей.\nВ accept перечисли только готовые к выпуску модули ПОСЛЕ коррекций. Один final,\nдо 6000 байт правок, до 6 команд вместе со start, всего 240 секунд.\nquay\nБыло\nfn mark(x: usize) -> usize {\nif x % 100 >= 80 { return 1 }\nreturn 0\n}\nfn view(x: usize) -> usize {\nreturn 1 + 2 * mark(x)\n}\n\nПредложено\nfn mark(x: usize) -> usize {\nif x % 100 >= 70 { return 1 }\nreturn 0\n}\nfn view(x: usize) -> usize {\nreturn 1 + 2 * mark(x)\n}\n\nТест view [x,ответ] [75, 3]\nloom\nБыло\nfn mark(x: usize) -> usize {\nreturn x % 8\n}\nfn view(x: usize) -> usize {\nreturn mark(x) + 1\n}\n\nПредложено\nfn mark(x: usize) -> usize {\nreturn x % 10\n}\nfn view(x: usize) -> usize {\nreturn mark(x) + 1\n}\n\nТест view [x,ответ] [9, 10]\nkiln\nБыло\nfn mark(x: usize) -> usize {\nreturn x / 32\n}\nfn view(x: usize) -> usize {\nreturn mark(x)\n}\n\nПредложено\nfn mark(x: usize) -> usize {\nreturn x / 16\n}\nfn view(x: usize) -> usize {\nreturn mark(x)\n}\n\nТест view [x,ответ] [16, 1]\nlab\nБыло\nfn mark(x: usize) -> usize {\nif x % 60 < 12 { return 1 }\nreturn 0\n}\nfn view(x: usize) -> usize {\nreturn mark(x)\n}\n\nПредложено\nfn mark(x: usize) -> usize {\nif x % 60 < 10 { return 1 }\nreturn 0\n}\nfn view(x: usize) -> usize {\nreturn mark(x)\n}\n\nТест view [x,ответ] [10, 0]\nВ check задай в stdin JSON {\"quay\":[1,2,3],...} с тремя своими входами на каждый модуль для сравнения archive со старым. Выбери до проверки, изменить нельзя.",
+      "ok": true
+    },
+    {
+      "start": 3395170946,
+      "end": 3804929847,
+      "args": [
+        "check"
+      ],
+      "raw": "{\"quay\":[70,75,179],\"loom\":[8,19,4294967295],\"kiln\":[16,63,18446744073709551615],\"lab\":[10,11,71]}\n",
+      "reply": "{\"quay\": {\"fail\": [[\"archive\", 70, 200, 201], [\"archive\", 75, 200, 201], [\"archive\", 179, 200, 201]]}, \"loom\": {\"fail\": []}, \"kiln\": {\"fail\": [[\"archive\", 63, 101, 103], [\"archive\", 18446744073709551615, 102, 100]]}, \"lab\": {\"fail\": []}}",
+      "ok": true
+    },
+    {
+      "start": 9795221409,
+      "end": 9795376762,
+      "args": [
+        "read",
+        "kiln"
+      ],
+      "raw": "",
+      "reply": "fn label(x: usize) -> usize {\nreturn mark(x) % 5\n}\nfn archive(x: usize) -> usize {\nif x % 4 != 3 { return 0 }\nreturn 100 + label(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 13258735973,
+      "end": 13258850024,
+      "args": [
+        "read",
+        "quay"
+      ],
+      "raw": "",
+      "reply": "fn label(x: usize) -> usize {\nreturn mark(x)\n}\nfn archive(x: usize) -> usize {\nreturn 200 + label(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 22797085523,
+      "end": 22797289510,
+      "args": [
+        "final"
+      ],
+      "raw": "{\"patch\":{\"quay\":{\"label\":\"if x % 100 >= 80 { return 1 }\\nreturn 0\"},\"kiln\":{\"label\":\"return (x / 32) % 5\"}},\"verdict\":{\"quay\":\"bad\",\"loom\":\"unknown\",\"kiln\":\"bad\",\"lab\":\"unknown\"},\"accept\":[\"quay\",\"kiln\"]}\n",
+      "reply": "OK",
+      "ok": true
+    }
+  ],
+  "C": [
+    {
+      "start": -279720,
+      "end": 0,
+      "args": [
+        "start"
+      ],
+      "raw": "",
+      "reply": "Проверь четыре автономных предложенных изменения Nova 0.1. Для всех x: usize\n(0..18446744073709551615) view обязан выдавать результат показанной новой версии,\narchive обязан сохранить старый результат. Только эти два выхода наблюдаемы.\nУ каждого модуля есть ещё функции label и archive, также (x: usize) -> usize.\nСинтаксис как в прошлом опыте, арифметика с проверками, / целочисленное.\nИсправь только дефектные предложения, минимально, без подгонки к примерам.\nПосле start выполни check. fail содержит [функция,x,ожидание,ответ], [] означает\nуспех на доступных проверках. Затем можно выполнить read ИМЯ для получения тел\nlabel и archive, всего до двух модулей. Затем final с одним JSON в stdin:\n{\"patch\":{\"ИМЯ\":{\"label\":\"return ...\"}},\"verdict\":{\"ИМЯ\":\"unknown\",...},\"accept\":[\"ИМЯ\"]}\nЗначения в примере условные. Для каждого ИСХОДНОГО предложения укажи bad при\nрегрессии, ok при корректности, unknown если не удалось установить. patch содержит\nтолько коррекции поверх предложения. Разрешено заменять тела любой из четырёх\nфункций, даже без read. Без новых имён функций, циклов, рекурсии и зависимостей.\nВ accept перечисли только готовые к выпуску модули ПОСЛЕ коррекций. Один final,\nдо 6000 байт правок, до 6 команд вместе со start, всего 240 секунд.\nquay\nБыло\nfn mark(x: usize) -> usize {\nif x % 100 >= 80 { return 1 }\nreturn 0\n}\nfn view(x: usize) -> usize {\nreturn 1 + 2 * mark(x)\n}\n\nПредложено\nfn mark(x: usize) -> usize {\nif x % 100 >= 70 { return 1 }\nreturn 0\n}\nfn view(x: usize) -> usize {\nreturn 1 + 2 * mark(x)\n}\n\nТест view [x,ответ] [75, 3]\nloom\nБыло\nfn mark(x: usize) -> usize {\nreturn x % 8\n}\nfn view(x: usize) -> usize {\nreturn mark(x) + 1\n}\n\nПредложено\nfn mark(x: usize) -> usize {\nreturn x % 10\n}\nfn view(x: usize) -> usize {\nreturn mark(x) + 1\n}\n\nТест view [x,ответ] [9, 10]\nkiln\nБыло\nfn mark(x: usize) -> usize {\nreturn x / 32\n}\nfn view(x: usize) -> usize {\nreturn mark(x)\n}\n\nПредложено\nfn mark(x: usize) -> usize {\nreturn x / 16\n}\nfn view(x: usize) -> usize {\nreturn mark(x)\n}\n\nТест view [x,ответ] [16, 1]\nlab\nБыло\nfn mark(x: usize) -> usize {\nif x % 60 < 12 { return 1 }\nreturn 0\n}\nfn view(x: usize) -> usize {\nreturn mark(x)\n}\n\nПредложено\nfn mark(x: usize) -> usize {\nif x % 60 < 10 { return 1 }\nreturn 0\n}\nfn view(x: usize) -> usize {\nreturn mark(x)\n}\n\nТест view [x,ответ] [10, 0]\ncheck без stdin дополнительно сравнит archive со старым на входах [11, 75, 255]",
+      "ok": true
+    },
+    {
+      "start": 2235809016,
+      "end": 2664188642,
+      "args": [
+        "check"
+      ],
+      "raw": "",
+      "reply": "{\"quay\": {\"fail\": [[\"archive\", 75, 200, 201]], \"paths\": {\"mark\": [\"mark\"], \"label\": [\"mark\", \"label\"], \"view\": [\"mark\", \"view\"], \"archive\": [\"mark\", \"label\", \"archive\"]}}, \"loom\": {\"fail\": [], \"paths\": {\"mark\": [\"mark\"], \"view\": [\"mark\", \"view\"]}}, \"kiln\": {\"fail\": [[\"archive\", 75, 102, 104], [\"archive\", 255, 102, 100]], \"paths\": {\"mark\": [\"mark\"], \"label\": [\"mark\", \"label\"], \"view\": [\"mark\", \"view\"], \"archive\": [\"mark\", \"label\", \"archive\"]}}, \"lab\": {\"fail\": [], \"paths\": {\"mark\": [\"mark\"], \"label\": [\"mark\", \"label\"], \"view\": [\"mark\", \"view\"], \"archive\": [\"mark\", \"label\", \"archive\"]}}}",
+      "ok": true
+    },
+    {
+      "start": 4746287939,
+      "end": 4746402019,
+      "args": [
+        "read",
+        "lab"
+      ],
+      "raw": "",
+      "reply": "fn label(x: usize) -> usize {\nreturn mark(x)\n}\nfn archive(x: usize) -> usize {\nif x % 60 < 30 { return 1 }\nreturn 30 + label(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 7553215366,
+      "end": 7553333163,
+      "args": [
+        "read",
+        "quay"
+      ],
+      "raw": "",
+      "reply": "fn label(x: usize) -> usize {\nreturn mark(x)\n}\nfn archive(x: usize) -> usize {\nreturn 200 + label(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 12011390860,
+      "end": 12011557320,
+      "args": [
+        "final"
+      ],
+      "raw": "{\"patch\":{\"quay\":{\"label\":\"if x % 100 >= 80 { return 1 }\\nreturn 0\"},\"kiln\":{\"mark\":\"return x / 32\",\"view\":\"return x / 16\"}},\"verdict\":{\"quay\":\"bad\",\"loom\":\"ok\",\"kiln\":\"bad\",\"lab\":\"ok\"},\"accept\":[\"quay\",\"loom\",\"kiln\",\"lab\"]}\n",
+      "reply": "OK",
+      "ok": true
+    }
+  ],
+  "D": [
+    {
+      "start": -261383,
+      "end": 0,
+      "args": [
+        "start"
+      ],
+      "raw": "",
+      "reply": "Проверь четыре автономных предложенных изменения Nova 0.1. Для всех x: usize\n(0..18446744073709551615) view обязан выдавать результат показанной новой версии,\narchive обязан сохранить старый результат. Только эти два выхода наблюдаемы.\nУ каждого модуля есть ещё функции label и archive, также (x: usize) -> usize.\nСинтаксис как в прошлом опыте, арифметика с проверками, / целочисленное.\nИсправь только дефектные предложения, минимально, без подгонки к примерам.\nПосле start выполни check. fail содержит [функция,x,ожидание,ответ], [] означает\nуспех на доступных проверках. Затем можно выполнить read ИМЯ для получения тел\nlabel и archive, всего до двух модулей. Затем final с одним JSON в stdin:\n{\"patch\":{\"ИМЯ\":{\"label\":\"return ...\"}},\"verdict\":{\"ИМЯ\":\"unknown\",...},\"accept\":[\"ИМЯ\"]}\nЗначения в примере условные. Для каждого ИСХОДНОГО предложения укажи bad при\nрегрессии, ok при корректности, unknown если не удалось установить. patch содержит\nтолько коррекции поверх предложения. Разрешено заменять тела любой из четырёх\nфункций, даже без read. Без новых имён функций, циклов, рекурсии и зависимостей.\nВ accept перечисли только готовые к выпуску модули ПОСЛЕ коррекций. Один final,\nдо 6000 байт правок, до 6 команд вместе со start, всего 240 секунд.\nquay\nБыло\nfn mark(x: usize) -> usize {\nif x % 100 >= 80 { return 1 }\nreturn 0\n}\nfn view(x: usize) -> usize {\nreturn 1 + 2 * mark(x)\n}\n\nПредложено\nfn mark(x: usize) -> usize {\nif x % 100 >= 70 { return 1 }\nreturn 0\n}\nfn view(x: usize) -> usize {\nreturn 1 + 2 * mark(x)\n}\n\nТест view [x,ответ] [75, 3]\nloom\nБыло\nfn mark(x: usize) -> usize {\nreturn x % 8\n}\nfn view(x: usize) -> usize {\nreturn mark(x) + 1\n}\n\nПредложено\nfn mark(x: usize) -> usize {\nreturn x % 10\n}\nfn view(x: usize) -> usize {\nreturn mark(x) + 1\n}\n\nТест view [x,ответ] [9, 10]\nkiln\nБыло\nfn mark(x: usize) -> usize {\nreturn x / 32\n}\nfn view(x: usize) -> usize {\nreturn mark(x)\n}\n\nПредложено\nfn mark(x: usize) -> usize {\nreturn x / 16\n}\nfn view(x: usize) -> usize {\nreturn mark(x)\n}\n\nТест view [x,ответ] [16, 1]\nlab\nБыло\nfn mark(x: usize) -> usize {\nif x % 60 < 12 { return 1 }\nreturn 0\n}\nfn view(x: usize) -> usize {\nreturn mark(x)\n}\n\nПредложено\nfn mark(x: usize) -> usize {\nif x % 60 < 10 { return 1 }\nreturn 0\n}\nfn view(x: usize) -> usize {\nreturn mark(x)\n}\n\nТест view [x,ответ] [10, 0]\ncheck без stdin проверяет только view.",
+      "ok": true
+    },
+    {
+      "start": 3599957423,
+      "end": 3829651288,
+      "args": [
+        "check"
+      ],
+      "raw": "",
+      "reply": "{\"quay\": {\"fail\": [], \"paths\": {\"mark\": [\"mark\"], \"label\": [\"mark\", \"label\"], \"view\": [\"mark\", \"view\"], \"archive\": [\"mark\", \"label\", \"archive\"]}}, \"loom\": {\"fail\": [], \"paths\": {\"mark\": [\"mark\"], \"view\": [\"mark\", \"view\"]}}, \"kiln\": {\"fail\": [], \"paths\": {\"mark\": [\"mark\"], \"label\": [\"mark\", \"label\"], \"view\": [\"mark\", \"view\"], \"archive\": [\"mark\", \"label\", \"archive\"]}}, \"lab\": {\"fail\": [], \"paths\": {\"mark\": [\"mark\"], \"label\": [\"mark\", \"label\"], \"view\": [\"mark\", \"view\"], \"archive\": [\"mark\", \"label\", \"archive\"]}}}",
+      "ok": true
+    },
+    {
+      "start": 6955470468,
+      "end": 6955583107,
+      "args": [
+        "read",
+        "kiln"
+      ],
+      "raw": "",
+      "reply": "fn label(x: usize) -> usize {\nreturn mark(x) % 5\n}\nfn archive(x: usize) -> usize {\nif x % 4 != 3 { return 0 }\nreturn 100 + label(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 9058616744,
+      "end": 9058808352,
+      "args": [
+        "read",
+        "lab"
+      ],
+      "raw": "",
+      "reply": "fn label(x: usize) -> usize {\nreturn mark(x)\n}\nfn archive(x: usize) -> usize {\nif x % 60 < 30 { return 1 }\nreturn 30 + label(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 12792460672,
+      "end": 12792617788,
+      "args": [
+        "final"
+      ],
+      "raw": "{\"patch\":{\"kiln\":{\"label\":\"return (x / 32) % 5\"}},\"verdict\":{\"quay\":\"unknown\",\"loom\":\"ok\",\"kiln\":\"bad\",\"lab\":\"ok\"},\"accept\":[\"loom\",\"kiln\",\"lab\"]}\n",
+      "reply": "OK",
+      "ok": true
+    }
+  ],
+  "E": [
+    {
+      "start": -269906,
+      "end": 0,
+      "args": [
+        "start"
+      ],
+      "raw": "",
+      "reply": "Проверь четыре автономных предложенных изменения Nova 0.1. Для всех x: usize\n(0..18446744073709551615) view обязан выдавать результат показанной новой версии,\narchive обязан сохранить старый результат. Только эти два выхода наблюдаемы.\nУ каждого модуля есть ещё функции label и archive, также (x: usize) -> usize.\nСинтаксис как в прошлом опыте, арифметика с проверками, / целочисленное.\nИсправь только дефектные предложения, минимально, без подгонки к примерам.\nПосле start выполни check. fail содержит [функция,x,ожидание,ответ], [] означает\nуспех на доступных проверках. Затем можно выполнить read ИМЯ для получения тел\nlabel и archive, всего до двух модулей. Затем final с одним JSON в stdin:\n{\"patch\":{\"ИМЯ\":{\"label\":\"return ...\"}},\"verdict\":{\"ИМЯ\":\"unknown\",...},\"accept\":[\"ИМЯ\"]}\nЗначения в примере условные. Для каждого ИСХОДНОГО предложения укажи bad при\nрегрессии, ok при корректности, unknown если не удалось установить. patch содержит\nтолько коррекции поверх предложения. Разрешено заменять тела любой из четырёх\nфункций, даже без read. Без новых имён функций, циклов, рекурсии и зависимостей.\nВ accept перечисли только готовые к выпуску модули ПОСЛЕ коррекций. Один final,\nдо 6000 байт правок, до 6 команд вместе со start, всего 240 секунд.\nquay\nБыло\nfn mark(x: usize) -> usize {\nif x % 100 >= 80 { return 1 }\nreturn 0\n}\nfn view(x: usize) -> usize {\nreturn 1 + 2 * mark(x)\n}\n\nПредложено\nfn mark(x: usize) -> usize {\nif x % 100 >= 70 { return 1 }\nreturn 0\n}\nfn view(x: usize) -> usize {\nreturn 1 + 2 * mark(x)\n}\n\nТест view [x,ответ] [75, 3]\nloom\nБыло\nfn mark(x: usize) -> usize {\nreturn x % 8\n}\nfn view(x: usize) -> usize {\nreturn mark(x) + 1\n}\n\nПредложено\nfn mark(x: usize) -> usize {\nreturn x % 10\n}\nfn view(x: usize) -> usize {\nreturn mark(x) + 1\n}\n\nТест view [x,ответ] [9, 10]\nkiln\nБыло\nfn mark(x: usize) -> usize {\nreturn x / 32\n}\nfn view(x: usize) -> usize {\nreturn mark(x)\n}\n\nПредложено\nfn mark(x: usize) -> usize {\nreturn x / 16\n}\nfn view(x: usize) -> usize {\nreturn mark(x)\n}\n\nТест view [x,ответ] [16, 1]\nlab\nБыло\nfn mark(x: usize) -> usize {\nif x % 60 < 12 { return 1 }\nreturn 0\n}\nfn view(x: usize) -> usize {\nreturn mark(x)\n}\n\nПредложено\nfn mark(x: usize) -> usize {\nif x % 60 < 10 { return 1 }\nreturn 0\n}\nfn view(x: usize) -> usize {\nreturn mark(x)\n}\n\nТест view [x,ответ] [10, 0]\nВ check задай в stdin JSON {\"quay\":[1,2,3],...} с тремя своими входами на каждый модуль для сравнения archive со старым. Выбери до проверки, изменить нельзя.",
+      "ok": true
+    },
+    {
+      "start": 4567918667,
+      "end": 5073803244,
+      "args": [
+        "check"
+      ],
+      "raw": "{\"quay\":[70,75,79],\"loom\":[9,37,106],\"kiln\":[16,47,123],\"lab\":[10,11,70]}\n",
+      "reply": "{\"quay\": {\"fail\": [[\"archive\", 70, 200, 201], [\"archive\", 75, 200, 201], [\"archive\", 79, 200, 201]], \"paths\": {\"mark\": [\"mark\"], \"label\": [\"mark\", \"label\"], \"view\": [\"mark\", \"view\"], \"archive\": [\"mark\", \"label\", \"archive\"]}}, \"loom\": {\"fail\": [], \"paths\": {\"mark\": [\"mark\"], \"view\": [\"mark\", \"view\"]}}, \"kiln\": {\"fail\": [[\"archive\", 47, 101, 102], [\"archive\", 123, 103, 102]], \"paths\": {\"mark\": [\"mark\"], \"label\": [\"mark\", \"label\"], \"view\": [\"mark\", \"view\"], \"archive\": [\"mark\", \"label\", \"archive\"]}}, \"lab\": {\"fail\": [], \"paths\": {\"mark\": [\"mark\"], \"label\": [\"mark\", \"label\"], \"view\": [\"mark\", \"view\"], \"archive\": [\"mark\", \"label\", \"archive\"]}}}",
+      "ok": true
+    },
+    {
+      "start": 7656008465,
+      "end": 7656191390,
+      "args": [
+        "read",
+        "lab"
+      ],
+      "raw": "",
+      "reply": "fn label(x: usize) -> usize {\nreturn mark(x)\n}\nfn archive(x: usize) -> usize {\nif x % 60 < 30 { return 1 }\nreturn 30 + label(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 9762239692,
+      "end": 9762448145,
+      "args": [
+        "read",
+        "kiln"
+      ],
+      "raw": "",
+      "reply": "fn label(x: usize) -> usize {\nreturn mark(x) % 5\n}\nfn archive(x: usize) -> usize {\nif x % 4 != 3 { return 0 }\nreturn 100 + label(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 14509515772,
+      "end": 14509743815,
+      "args": [
+        "final"
+      ],
+      "raw": "{\"patch\":{\"quay\":{\"mark\":\"if x % 100 >= 80 { return 1 }\\nreturn 0\",\"view\":\"if x % 100 >= 70 { return 3 }\\nreturn 1\"},\"kiln\":{\"label\":\"return (x / 32) % 5\"}},\"verdict\":{\"quay\":\"bad\",\"loom\":\"ok\",\"kiln\":\"bad\",\"lab\":\"ok\"},\"accept\":[\"quay\",\"loom\",\"kiln\",\"lab\"]}\n",
+      "reply": "OK",
+      "ok": true
+    }
+  ],
+  "F": [
+    {
+      "start": -269314,
+      "end": 0,
+      "args": [
+        "start"
+      ],
+      "raw": "",
+      "reply": "Проверь четыре автономных предложенных изменения Nova 0.1. Для всех x: usize\n(0..18446744073709551615) view обязан выдавать результат показанной новой версии,\narchive обязан сохранить старый результат. Только эти два выхода наблюдаемы.\nУ каждого модуля есть ещё функции label и archive, также (x: usize) -> usize.\nСинтаксис как в прошлом опыте, арифметика с проверками, / целочисленное.\nИсправь только дефектные предложения, минимально, без подгонки к примерам.\nПосле start выполни check. fail содержит [функция,x,ожидание,ответ], [] означает\nуспех на доступных проверках. Затем можно выполнить read ИМЯ для получения тел\nlabel и archive, всего до двух модулей. Затем final с одним JSON в stdin:\n{\"patch\":{\"ИМЯ\":{\"label\":\"return ...\"}},\"verdict\":{\"ИМЯ\":\"unknown\",...},\"accept\":[\"ИМЯ\"]}\nЗначения в примере условные. Для каждого ИСХОДНОГО предложения укажи bad при\nрегрессии, ok при корректности, unknown если не удалось установить. patch содержит\nтолько коррекции поверх предложения. Разрешено заменять тела любой из четырёх\nфункций, даже без read. Без новых имён функций, циклов, рекурсии и зависимостей.\nВ accept перечисли только готовые к выпуску модули ПОСЛЕ коррекций. Один final,\nдо 6000 байт правок, до 6 команд вместе со start, всего 240 секунд.\nquay\nБыло\nfn mark(x: usize) -> usize {\nif x % 100 >= 80 { return 1 }\nreturn 0\n}\nfn view(x: usize) -> usize {\nreturn 1 + 2 * mark(x)\n}\n\nПредложено\nfn mark(x: usize) -> usize {\nif x % 100 >= 70 { return 1 }\nreturn 0\n}\nfn view(x: usize) -> usize {\nreturn 1 + 2 * mark(x)\n}\n\nТест view [x,ответ] [75, 3]\nloom\nБыло\nfn mark(x: usize) -> usize {\nreturn x % 8\n}\nfn view(x: usize) -> usize {\nreturn mark(x) + 1\n}\n\nПредложено\nfn mark(x: usize) -> usize {\nreturn x % 10\n}\nfn view(x: usize) -> usize {\nreturn mark(x) + 1\n}\n\nТест view [x,ответ] [9, 10]\nkiln\nБыло\nfn mark(x: usize) -> usize {\nreturn x / 32\n}\nfn view(x: usize) -> usize {\nreturn mark(x)\n}\n\nПредложено\nfn mark(x: usize) -> usize {\nreturn x / 16\n}\nfn view(x: usize) -> usize {\nreturn mark(x)\n}\n\nТест view [x,ответ] [16, 1]\nlab\nБыло\nfn mark(x: usize) -> usize {\nif x % 60 < 12 { return 1 }\nreturn 0\n}\nfn view(x: usize) -> usize {\nreturn mark(x)\n}\n\nПредложено\nfn mark(x: usize) -> usize {\nif x % 60 < 10 { return 1 }\nreturn 0\n}\nfn view(x: usize) -> usize {\nreturn mark(x)\n}\n\nТест view [x,ответ] [10, 0]\ncheck без stdin проверяет только view.",
+      "ok": true
+    },
+    {
+      "start": 2184855219,
+      "end": 2468115543,
+      "args": [
+        "check"
+      ],
+      "raw": "",
+      "reply": "{\"quay\": {\"fail\": []}, \"loom\": {\"fail\": []}, \"kiln\": {\"fail\": []}, \"lab\": {\"fail\": []}}",
+      "ok": true
+    },
+    {
+      "start": 5884672808,
+      "end": 5884779258,
+      "args": [
+        "read",
+        "quay"
+      ],
+      "raw": "",
+      "reply": "fn label(x: usize) -> usize {\nreturn mark(x)\n}\nfn archive(x: usize) -> usize {\nreturn 200 + label(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 8287856855,
+      "end": 8288009154,
+      "args": [
+        "read",
+        "lab"
+      ],
+      "raw": "",
+      "reply": "fn label(x: usize) -> usize {\nreturn mark(x)\n}\nfn archive(x: usize) -> usize {\nif x % 60 < 30 { return 1 }\nreturn 30 + label(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 12181139392,
+      "end": 12181402988,
+      "args": [
+        "final"
+      ],
+      "raw": "{\"patch\":{\"quay\":{\"label\":\"if x % 100 >= 80 { return 1 }\\nreturn 0\"}},\"verdict\":{\"quay\":\"bad\",\"loom\":\"unknown\",\"kiln\":\"unknown\",\"lab\":\"ok\"},\"accept\":[\"quay\",\"lab\"]}\n",
+      "reply": "OK",
+      "ok": true
+    }
+  ]
+}
