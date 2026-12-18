@@ -54,7 +54,7 @@ class Selection:
     xs: list
 
 
-def select(effects, method, limit, fetch, *, preferred=None):
+def select(effects, method, limit, fetch, *, preferred=None, candidate=None):
     """fetch receives a single tuple of arguments and returns paired target outcomes."""
     if type(limit) is not int or limit < 0:
         raise ValueError("nonnegative integer cap required")
@@ -72,6 +72,8 @@ def select(effects, method, limit, fetch, *, preferred=None):
         order = ordering(groups, method)
         if preferred is not None:
             order.sort(key=lambda a: a not in preferred)
+        if candidate is not None:
+            order.sort(key=lambda a: not candidate(a))
         queries = order[:limit]
         coverage = "complete" if reachable <= limit else "partial"
 

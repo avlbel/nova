@@ -1,0 +1,1819 @@
+{
+  "tariff/13/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 13)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "tariff/13/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 13)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "tariff/34/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 34)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "tariff/34/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 34)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "tariff/127/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 127)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "tariff/127/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 127)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "tariff/110/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 110)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "tariff/110/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 110)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "tariff/156/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 156)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "tariff/156/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 156)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "tariff/132/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 132)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "tariff/132/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 132)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "tariff/254/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 254)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "tariff/254/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 254)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "tariff/217/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 217)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "tariff/217/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 217)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "bucket/62/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 62)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "bucket/62/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 62)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "bucket/44/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 44)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "bucket/44/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 44)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "bucket/122/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 122)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "bucket/122/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 122)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "bucket/104/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 104)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "bucket/104/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 104)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "bucket/168/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 168)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "bucket/168/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 168)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "bucket/128/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 128)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "bucket/128/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 128)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "bucket/194/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 194)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "bucket/194/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 194)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "bucket/201/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 201)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "bucket/201/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 201)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "prefix/14/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 14)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "prefix/14/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 14)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "prefix/38/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 38)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "prefix/38/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 38)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "prefix/124/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 124)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "prefix/124/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 124)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "prefix/79/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 79)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "prefix/79/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 79)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "prefix/172/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 172)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "prefix/172/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 172)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "prefix/146/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 146)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "prefix/146/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 146)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "prefix/194/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 194)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "prefix/194/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 194)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "prefix/243/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 243)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "prefix/243/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 243)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "stride/43/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 43)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "stride/43/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 43)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "stride/58/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 58)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "stride/58/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 58)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "stride/120/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 120)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "stride/120/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 120)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "stride/82/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 82)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "stride/82/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 82)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "stride/181/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 181)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "stride/181/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 181)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "stride/171/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 171)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "stride/171/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 171)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "stride/202/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 202)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "stride/202/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 202)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "stride/239/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 239)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "stride/239/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 239)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "mixed/58/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 58)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "mixed/58/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 58)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "mixed/41/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 41)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "mixed/41/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 41)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "mixed/117/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 117)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "mixed/117/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 117)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "mixed/75/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 75)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "mixed/75/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 75)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "mixed/153/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 153)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "mixed/153/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 153)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "mixed/142/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 142)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "mixed/142/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 142)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "mixed/232/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 232)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "mixed/232/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 232)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "mixed/221/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 221)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "mixed/221/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 221)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "blocked/62/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 62)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "blocked/62/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 62)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "blocked/42/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 42)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "blocked/42/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 42)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "blocked/97/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 97)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "blocked/97/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 97)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "blocked/65/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 65)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "blocked/65/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 65)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "blocked/143/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 143)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "blocked/143/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 143)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "blocked/155/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 155)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "blocked/155/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 155)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "blocked/204/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 204)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "blocked/204/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 204)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "blocked/206/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 206)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "blocked/206/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 206)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "shift/61/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 61)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 1)"
+        }
+      ]
+    },
+    "consumer_refusal": "unsupported or potentially trapping expression at 5:13"
+  },
+  "shift/61/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 61)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 8)"
+        }
+      ]
+    },
+    "consumer_refusal": "unsupported or potentially trapping expression at 5:13"
+  },
+  "shift/9/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 9)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:26 1)"
+        }
+      ]
+    },
+    "consumer_refusal": "unsupported or potentially trapping expression at 5:13"
+  },
+  "shift/9/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 9)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:26 8)"
+        }
+      ]
+    },
+    "consumer_refusal": "unsupported or potentially trapping expression at 5:13"
+  },
+  "shift/83/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 83)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 1)"
+        }
+      ]
+    },
+    "consumer_refusal": "unsupported or potentially trapping expression at 5:13"
+  },
+  "shift/83/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 83)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 8)"
+        }
+      ]
+    },
+    "consumer_refusal": "unsupported or potentially trapping expression at 5:13"
+  },
+  "shift/124/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 124)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": "unsupported or potentially trapping expression at 5:13"
+  },
+  "shift/124/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 124)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": "unsupported or potentially trapping expression at 5:13"
+  },
+  "shift/166/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 166)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": "unsupported or potentially trapping expression at 5:13"
+  },
+  "shift/166/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 166)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": "unsupported or potentially trapping expression at 5:13"
+  },
+  "shift/143/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 143)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": "unsupported or potentially trapping expression at 5:13"
+  },
+  "shift/143/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 143)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": "unsupported or potentially trapping expression at 5:13"
+  },
+  "shift/244/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 244)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": "unsupported or potentially trapping expression at 5:13"
+  },
+  "shift/244/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 244)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": "unsupported or potentially trapping expression at 5:13"
+  },
+  "shift/234/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 234)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": "unsupported or potentially trapping expression at 5:13"
+  },
+  "shift/234/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 234)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": "unsupported or potentially trapping expression at 5:13"
+  },
+  "local/42/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 42)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 1)"
+        }
+      ]
+    },
+    "consumer_refusal": "unsupported or potentially trapping expression at 5:9"
+  },
+  "local/42/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 42)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 8)"
+        }
+      ]
+    },
+    "consumer_refusal": "unsupported or potentially trapping expression at 5:9"
+  },
+  "local/14/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 14)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 1)"
+        }
+      ]
+    },
+    "consumer_refusal": "unsupported or potentially trapping expression at 5:9"
+  },
+  "local/14/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 14)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:27 8)"
+        }
+      ]
+    },
+    "consumer_refusal": "unsupported or potentially trapping expression at 5:9"
+  },
+  "local/125/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 125)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": "unsupported or potentially trapping expression at 5:9"
+  },
+  "local/125/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 125)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": "unsupported or potentially trapping expression at 5:9"
+  },
+  "local/106/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 106)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": "unsupported or potentially trapping expression at 5:9"
+  },
+  "local/106/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 106)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": "unsupported or potentially trapping expression at 5:9"
+  },
+  "local/160/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 160)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": "unsupported or potentially trapping expression at 5:9"
+  },
+  "local/160/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 160)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": "unsupported or potentially trapping expression at 5:9"
+  },
+  "local/134/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 134)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": "unsupported or potentially trapping expression at 5:9"
+  },
+  "local/134/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 134)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": "unsupported or potentially trapping expression at 5:9"
+  },
+  "local/207/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 207)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": "unsupported or potentially trapping expression at 5:9"
+  },
+  "local/207/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 207)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": "unsupported or potentially trapping expression at 5:9"
+  },
+  "local/238/1": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 238)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 1)"
+        }
+      ]
+    },
+    "consumer_refusal": "unsupported or potentially trapping expression at 5:9"
+  },
+  "local/238/8": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 256) == 238)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 8)"
+        }
+      ]
+    },
+    "consumer_refusal": "unsupported or potentially trapping expression at 5:9"
+  },
+  "widen": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 512) < 199) && !((x % 512) < 202)",
+          "before": "9",
+          "after": "4"
+        },
+        {
+          "when": "!((x % 512) < 199) && ((x % 512) < 202)",
+          "before": "4",
+          "after": "9"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "remove": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "(x == 805)",
+          "before": "8",
+          "after": "1"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "nested": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 511) >= 173) && (((x % 511) / 5) == 34)",
+          "before": "10",
+          "after": "11"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "swap": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 521) >= 250) && ((x % 521) <= 252)",
+          "before": "7",
+          "after": "9"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "islands": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "(x == 311)",
+          "before": "1",
+          "after": "5"
+        },
+        {
+          "when": "!(x == 311) && (x == 910)",
+          "before": "2",
+          "after": "3"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "equal": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 512) == 432)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 0)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "masked": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "((x % 512) == 431)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@2:28 4)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "broad": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "(x == 901)",
+          "before": "(x % 32)",
+          "after": "13"
+        },
+        {
+          "when": "!(x == 901)",
+          "before": "(x % 32)",
+          "after": "((x % 32) +@3:8 0)"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "window": {
+    "delta": {
+      "status": "candidates",
+      "regions": [
+        {
+          "when": "(x >= 128)",
+          "before": "1",
+          "after": "5"
+        }
+      ]
+    },
+    "consumer_refusal": ""
+  },
+  "helper": {
+    "delta": {
+      "status": "unknown",
+      "reason": "unsupported or potentially trapping expression at 2:22"
+    },
+    "consumer_refusal": ""
+  },
+  "mutable": {
+    "delta": {
+      "status": "unknown",
+      "reason": "unsupported target statement var"
+    },
+    "consumer_refusal": ""
+  },
+  "divisor": {
+    "delta": {
+      "status": "unknown",
+      "reason": "divisor must be a positive literal"
+    },
+    "consumer_refusal": ""
+  }
+}
