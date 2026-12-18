@@ -9,6 +9,7 @@ from typing import Callable
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from impact.compare import calls, shape
+from intervals01 import ranged
 from nova01 import Compiler, Error
 
 OPS = {"%": operator.mod, "/": operator.floordiv, "<": operator.lt, ">": operator.gt,
@@ -38,6 +39,7 @@ class Plan:
     routes: list
     reason: str = ""
     arguments: list | None = None
+    returns: list | None = None
 
     def call_at(self, x):
         """Return (route index, actual value), or None for a known bypass."""
@@ -93,7 +95,7 @@ def pure(node, env):
     raise Unsupported("unsupported or potentially trapping expression at " + node.pos)
 
 
-def return_call(node, env, arguments):
+def return_call(node, env, arguments, steps=None):
     """Follow one call in a return expression. Outer arithmetic runs after the call."""
     if node.op == "call":
         name, args = node.args
@@ -104,22 +106,25 @@ def return_call(node, env, arguments):
             raise Unsupported("transformed argument or indirect call")
         return name.args[0], actual
     if node.op == "binary" and node.args[0] in ("+", "-", "*", "/", "%"):
-        _, a, b = node.args
-        if any(calls(a)):
-            pure(b, env)
-            return return_call(a, env, arguments)
-        if any(calls(b)):
-            pure(a, env)
-            return return_call(b, env, arguments)
+        op, a, b = node.args
+        for inside, outside, left in ((a, b, True), (b, a, False)):
+            if any(calls(inside)):
+                other = pure(outside, env)
+                call = return_call(inside, env, arguments, steps)
+                if steps is not None:
+                    steps.append((op, left, other, node.pos))
+                return call
     pure(node, env)
     return None
 
 
 class Walker:
-    def __init__(self, functions, target, arguments):
+    def __init__(self, functions, target, arguments, returns=False):
         self.functions, self.target = functions, target
         self.routes = []
         self.arguments = [] if arguments else None
+        self.returns = [] if returns else None
+        self.pending = ()
         self.remaining = 256
 
     def enter(self, name, path, terms, actual):
@@ -135,6 +140,8 @@ class Walker:
             self.routes.append((path, terms))
             if self.arguments is not None:
                 self.arguments.append(actual)
+            if self.returns is not None:
+                self.returns.append(self.pending)
         elif self.block(body, {next(iter(params)): actual}, path, terms):
             raise Unsupported("incomplete return")
 
@@ -148,14 +155,21 @@ class Walker:
             if self.remaining < 0:
                 raise Unsupported("path budget")
             if stmt.op == "let":
-                name, _, value = stmt.args
+                name, annotation, value = stmt.args
+                if self.returns is not None and ranged(annotation):
+                    raise Unsupported("possible range write trap at " + stmt.pos)
                 env[name] = pure(value, env)
             elif stmt.op == "return":
-                call = return_call(stmt.args[0], env, self.arguments is not None)
+                steps = [] if self.returns is not None else None
+                call = return_call(stmt.args[0], env, self.arguments is not None, steps)
                 if call:
                     callee, actual = call
+                    outer = self.pending
+                    if steps:
+                        self.pending = tuple(steps) + outer
                     for guard in live:
                         self.enter(callee, path, guard, actual)
+                    self.pending = outer
                 return []
             elif stmt.op == "if":
                 cond, yes, no = stmt.args
@@ -170,7 +184,7 @@ class Walker:
         return live
 
 
-def extract(before, after, entry, target, *, arguments=False):
+def extract(before, after, entry, target, *, arguments=False, returns=False):
     """Only consumer chains unchanged across the two validated revisions."""
     try:
         old, new = Compiler(before), Compiler(after)
@@ -186,9 +200,9 @@ def extract(before, after, entry, target, *, arguments=False):
                 raise Unsupported("change outside target body")
         if list(old.fns[target][1].values()) != ["usize"] or old.fns[target][2] != "usize":
             raise Unsupported("expected (usize) -> usize")
-        walker = Walker(old.fns, target, arguments)
+        walker = Walker(old.fns, target, arguments, returns)
         walker.enter(entry, (), (), INPUT)
-        return Plan(walker.routes, arguments=walker.arguments)
+        return Plan(walker.routes, arguments=walker.arguments, returns=walker.returns)
     except Error as err:
         return Plan([], f"{err.code} at {err.pos}")
     except Unsupported as err:

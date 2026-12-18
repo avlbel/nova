@@ -1,0 +1,1291 @@
+{
+  "arch": {
+    "summary": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "legacy",
+            "link",
+            "unit"
+          ],
+          "when": "!(((x / 80) % 7) != 5)",
+          "argument": "x",
+          "return": [
+            [
+              "+",
+              "right",
+              "10",
+              "12:8",
+              "13:8"
+            ]
+          ]
+        }
+      ]
+    },
+    "samples": [
+      {
+        "x": 423,
+        "output": [
+          33,
+          34
+        ],
+        "actual": 423,
+        "target": [
+          23,
+          24
+        ]
+      },
+      {
+        "x": 983,
+        "output": [
+          33,
+          34
+        ],
+        "actual": 983,
+        "target": [
+          23,
+          24
+        ]
+      },
+      {
+        "x": 1543,
+        "output": [
+          33,
+          34
+        ],
+        "actual": 1543,
+        "target": [
+          23,
+          24
+        ]
+      }
+    ]
+  },
+  "bay": {
+    "summary": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "legacy",
+            "link",
+            "unit"
+          ],
+          "when": "true",
+          "argument": "x",
+          "return": [
+            [
+              "%",
+              "left",
+              "8",
+              "8:8",
+              "9:8"
+            ],
+            [
+              "+",
+              "right",
+              "40",
+              "11:8",
+              "12:8"
+            ]
+          ]
+        }
+      ]
+    },
+    "samples": [
+      {
+        "x": 9,
+        "output": [
+          41,
+          41
+        ],
+        "actual": 9,
+        "target": [
+          9,
+          25
+        ]
+      },
+      {
+        "x": 57,
+        "output": [
+          41,
+          41
+        ],
+        "actual": 57,
+        "target": [
+          9,
+          25
+        ]
+      },
+      {
+        "x": 105,
+        "output": [
+          41,
+          41
+        ],
+        "actual": 105,
+        "target": [
+          9,
+          25
+        ]
+      }
+    ]
+  },
+  "coil": {
+    "summary": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "legacy",
+            "link",
+            "unit"
+          ],
+          "when": "(((x / 40) % 9) == 6)",
+          "argument": "x",
+          "return": [
+            [
+              "+",
+              "right",
+              "100",
+              "11:31",
+              "12:31"
+            ]
+          ]
+        },
+        {
+          "path": [
+            "legacy",
+            "link",
+            "unit"
+          ],
+          "when": "!(((x / 40) % 9) == 6)",
+          "argument": "x",
+          "return": [
+            [
+              "%",
+              "left",
+              "4",
+              "12:8",
+              "13:8"
+            ]
+          ]
+        }
+      ]
+    },
+    "samples": [
+      {
+        "x": 11,
+        "output": [
+          3,
+          3
+        ],
+        "actual": 11,
+        "target": [
+          11,
+          15
+        ]
+      },
+      {
+        "x": 51,
+        "output": [
+          3,
+          3
+        ],
+        "actual": 51,
+        "target": [
+          11,
+          15
+        ]
+      },
+      {
+        "x": 251,
+        "output": [
+          111,
+          115
+        ],
+        "actual": 251,
+        "target": [
+          11,
+          15
+        ]
+      },
+      {
+        "x": 611,
+        "output": [
+          111,
+          115
+        ],
+        "actual": 611,
+        "target": [
+          11,
+          15
+        ]
+      },
+      {
+        "x": 971,
+        "output": [
+          111,
+          115
+        ],
+        "actual": 971,
+        "target": [
+          11,
+          15
+        ]
+      }
+    ]
+  },
+  "drum": {
+    "summary": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "legacy",
+            "link",
+            "unit"
+          ],
+          "when": "true",
+          "argument": "(x % 60)",
+          "return": [
+            [
+              "+",
+              "right",
+              "300",
+              "11:8",
+              "12:8"
+            ]
+          ]
+        }
+      ]
+    },
+    "samples": [
+      {
+        "x": 72,
+        "output": [
+          312,
+          312
+        ],
+        "actual": 12,
+        "target": [
+          12,
+          12
+        ]
+      },
+      {
+        "x": 162,
+        "output": [
+          342,
+          342
+        ],
+        "actual": 42,
+        "target": [
+          42,
+          42
+        ]
+      },
+      {
+        "x": 252,
+        "output": [
+          312,
+          312
+        ],
+        "actual": 12,
+        "target": [
+          12,
+          12
+        ]
+      }
+    ]
+  },
+  "elm": {
+    "summary": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "legacy",
+            "link",
+            "unit"
+          ],
+          "when": "!((x % 120) > 60)",
+          "argument": "x",
+          "return": [
+            [
+              "+",
+              "right",
+              "33",
+              "13:8",
+              "13:8"
+            ]
+          ]
+        }
+      ]
+    },
+    "samples": [
+      {
+        "x": 82,
+        "output": [
+          30,
+          30
+        ],
+        "actual": null
+      },
+      {
+        "x": 202,
+        "output": [
+          30,
+          30
+        ],
+        "actual": null
+      },
+      {
+        "x": 322,
+        "output": [
+          30,
+          30
+        ],
+        "actual": null
+      }
+    ]
+  },
+  "flint": {
+    "summary": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "legacy",
+            "link",
+            "unit"
+          ],
+          "when": "((x % 480) >= 384) && !(((x / 96) % 3) != 1)",
+          "argument": "x",
+          "return": []
+        }
+      ]
+    },
+    "samples": [
+      {
+        "x": 53,
+        "output": [
+          20,
+          20
+        ],
+        "actual": null
+      },
+      {
+        "x": 437,
+        "output": [
+          0,
+          1
+        ],
+        "actual": 437,
+        "target": [
+          0,
+          1
+        ]
+      },
+      {
+        "x": 1877,
+        "output": [
+          0,
+          1
+        ],
+        "actual": 1877,
+        "target": [
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  "glow": {
+    "summary": {
+      "status": "known",
+      "routes": []
+    },
+    "samples": [
+      {
+        "x": 19,
+        "output": [
+          2,
+          2
+        ],
+        "actual": null
+      },
+      {
+        "x": 71,
+        "output": [
+          8,
+          8
+        ],
+        "actual": null
+      },
+      {
+        "x": 123,
+        "output": [
+          15,
+          15
+        ],
+        "actual": null
+      }
+    ]
+  },
+  "hull": {
+    "summary": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "legacy",
+            "link",
+            "unit"
+          ],
+          "when": "true",
+          "argument": "((x / 3) % 72)",
+          "return": [
+            [
+              "+",
+              "right",
+              "500",
+              "11:8",
+              "12:8"
+            ]
+          ]
+        }
+      ]
+    },
+    "samples": [
+      {
+        "x": 51,
+        "output": [
+          517,
+          522
+        ],
+        "actual": 17,
+        "target": [
+          17,
+          22
+        ]
+      },
+      {
+        "x": 52,
+        "output": [
+          517,
+          522
+        ],
+        "actual": 17,
+        "target": [
+          17,
+          22
+        ]
+      },
+      {
+        "x": 53,
+        "output": [
+          517,
+          522
+        ],
+        "actual": 17,
+        "target": [
+          17,
+          22
+        ]
+      }
+    ]
+  },
+  "cascade": {
+    "summary": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "output",
+            "relay",
+            "core"
+          ],
+          "when": "!(((x / 3) % 2) == 1)",
+          "argument": "(((x / 3) / 2) % 32)",
+          "return": []
+        }
+      ]
+    },
+    "samples": [
+      {
+        "x": 30,
+        "output": [
+          5,
+          9
+        ],
+        "actual": 5,
+        "target": [
+          5,
+          9
+        ]
+      },
+      {
+        "x": 31,
+        "output": [
+          5,
+          9
+        ],
+        "actual": 5,
+        "target": [
+          5,
+          9
+        ]
+      },
+      {
+        "x": 32,
+        "output": [
+          5,
+          9
+        ],
+        "actual": 5,
+        "target": [
+          5,
+          9
+        ]
+      }
+    ]
+  },
+  "fork": {
+    "summary": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "output",
+            "relay",
+            "core"
+          ],
+          "when": "(x < 128)",
+          "argument": "((x / 4) % 32)",
+          "return": [
+            [
+              "%",
+              "left",
+              "4",
+              "8:21",
+              "9:21"
+            ]
+          ]
+        },
+        {
+          "path": [
+            "output",
+            "relay",
+            "core"
+          ],
+          "when": "!(x < 128)",
+          "argument": "((x / 8) % 32)",
+          "return": []
+        }
+      ]
+    },
+    "samples": [
+      {
+        "x": 20,
+        "output": [
+          1,
+          1
+        ],
+        "actual": 5,
+        "target": [
+          5,
+          9
+        ]
+      },
+      {
+        "x": 21,
+        "output": [
+          1,
+          1
+        ],
+        "actual": 5,
+        "target": [
+          5,
+          9
+        ]
+      },
+      {
+        "x": 296,
+        "output": [
+          5,
+          9
+        ],
+        "actual": 5,
+        "target": [
+          5,
+          9
+        ]
+      },
+      {
+        "x": 297,
+        "output": [
+          5,
+          9
+        ],
+        "actual": 5,
+        "target": [
+          5,
+          9
+        ]
+      },
+      {
+        "x": 298,
+        "output": [
+          5,
+          9
+        ],
+        "actual": 5,
+        "target": [
+          5,
+          9
+        ]
+      }
+    ]
+  },
+  "alias": {
+    "summary": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "output",
+            "relay",
+            "core"
+          ],
+          "when": "true",
+          "argument": "((x % 150) / 5)",
+          "return": []
+        }
+      ]
+    },
+    "samples": [
+      {
+        "x": 25,
+        "output": [
+          5,
+          9
+        ],
+        "actual": 5,
+        "target": [
+          5,
+          9
+        ]
+      },
+      {
+        "x": 26,
+        "output": [
+          5,
+          9
+        ],
+        "actual": 5,
+        "target": [
+          5,
+          9
+        ]
+      },
+      {
+        "x": 27,
+        "output": [
+          5,
+          9
+        ],
+        "actual": 5,
+        "target": [
+          5,
+          9
+        ]
+      }
+    ]
+  },
+  "cover": {
+    "summary": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "output",
+            "relay",
+            "core"
+          ],
+          "when": "true",
+          "argument": "(x % 64)",
+          "return": [
+            [
+              "%",
+              "left",
+              "4",
+              "8:8",
+              "9:8"
+            ]
+          ]
+        }
+      ]
+    },
+    "samples": [
+      {
+        "x": 5,
+        "output": [
+          1,
+          1
+        ],
+        "actual": 5,
+        "target": [
+          5,
+          9
+        ]
+      },
+      {
+        "x": 37,
+        "output": [
+          1,
+          1
+        ],
+        "actual": 37,
+        "target": [
+          5,
+          9
+        ]
+      },
+      {
+        "x": 69,
+        "output": [
+          1,
+          1
+        ],
+        "actual": 5,
+        "target": [
+          5,
+          9
+        ]
+      }
+    ]
+  },
+  "opaque": {
+    "summary": {
+      "status": "unknown",
+      "reason": "unsupported or potentially trapping expression at 5:13"
+    },
+    "samples": [
+      {
+        "x": 5,
+        "output": [
+          6,
+          6
+        ]
+      },
+      {
+        "x": 37,
+        "output": [
+          6,
+          6
+        ]
+      },
+      {
+        "x": 69,
+        "output": [
+          6,
+          6
+        ]
+      }
+    ]
+  },
+  "crowd": {
+    "summary": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "output",
+            "relay",
+            "core"
+          ],
+          "when": "true",
+          "argument": "(x / 32)",
+          "return": [
+            [
+              "/",
+              "left",
+              "2",
+              "8:8",
+              "9:8"
+            ]
+          ]
+        }
+      ]
+    },
+    "samples": [
+      {
+        "x": 0,
+        "output": [
+          0,
+          0
+        ],
+        "actual": 0,
+        "target": [
+          0,
+          1
+        ]
+      },
+      {
+        "x": 1,
+        "output": [
+          0,
+          0
+        ],
+        "actual": 0,
+        "target": [
+          0,
+          1
+        ]
+      },
+      {
+        "x": 2,
+        "output": [
+          0,
+          0
+        ],
+        "actual": 0,
+        "target": [
+          0,
+          1
+        ]
+      },
+      {
+        "x": 32,
+        "output": [
+          0,
+          1
+        ],
+        "actual": 1,
+        "target": [
+          1,
+          2
+        ]
+      },
+      {
+        "x": 33,
+        "output": [
+          0,
+          1
+        ],
+        "actual": 1,
+        "target": [
+          1,
+          2
+        ]
+      },
+      {
+        "x": 34,
+        "output": [
+          0,
+          1
+        ],
+        "actual": 1,
+        "target": [
+          1,
+          2
+        ]
+      },
+      {
+        "x": 1024,
+        "output": [
+          0,
+          0
+        ],
+        "actual": 32,
+        "target": [
+          0,
+          1
+        ]
+      }
+    ]
+  },
+  "factor": {
+    "summary": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "output",
+            "core"
+          ],
+          "when": "true",
+          "argument": "(x / 4)",
+          "return": [
+            [
+              "*",
+              "left",
+              "(x % 4)",
+              "5:8",
+              "6:8"
+            ]
+          ]
+        }
+      ]
+    },
+    "samples": [
+      {
+        "x": 0,
+        "output": [
+          0,
+          0
+        ],
+        "actual": 0,
+        "target": [
+          0,
+          1
+        ]
+      },
+      {
+        "x": 1,
+        "output": [
+          0,
+          1
+        ],
+        "actual": 0,
+        "target": [
+          0,
+          1
+        ]
+      },
+      {
+        "x": 2,
+        "output": [
+          0,
+          2
+        ],
+        "actual": 0,
+        "target": [
+          0,
+          1
+        ]
+      },
+      {
+        "x": 3,
+        "output": [
+          0,
+          3
+        ],
+        "actual": 0,
+        "target": [
+          0,
+          1
+        ]
+      },
+      {
+        "x": 4,
+        "output": [
+          0,
+          0
+        ],
+        "actual": 1,
+        "target": [
+          1,
+          2
+        ]
+      },
+      {
+        "x": 8,
+        "output": [
+          0,
+          0
+        ],
+        "actual": 2,
+        "target": [
+          2,
+          3
+        ]
+      }
+    ]
+  },
+  "twins0": {
+    "summary": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "output",
+            "core"
+          ],
+          "when": "true",
+          "argument": "x",
+          "return": [
+            [
+              "/",
+              "left",
+              "2",
+              "7:8",
+              "7:8"
+            ]
+          ]
+        }
+      ]
+    },
+    "samples": [
+      {
+        "x": 0,
+        "output": [
+          0,
+          1
+        ],
+        "actual": 0,
+        "target": [
+          1,
+          2
+        ]
+      },
+      {
+        "x": 1,
+        "output": [
+          0,
+          0
+        ],
+        "actual": 1,
+        "target": [
+          0,
+          1
+        ]
+      },
+      {
+        "x": 2,
+        "output": [
+          0,
+          0
+        ],
+        "actual": 2,
+        "target": [
+          0,
+          1
+        ]
+      },
+      {
+        "x": 8,
+        "output": [
+          0,
+          1
+        ],
+        "actual": 8,
+        "target": [
+          1,
+          2
+        ]
+      },
+      {
+        "x": 16,
+        "output": [
+          0,
+          1
+        ],
+        "actual": 16,
+        "target": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  "twins3": {
+    "summary": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "output",
+            "core"
+          ],
+          "when": "true",
+          "argument": "x",
+          "return": [
+            [
+              "/",
+              "left",
+              "2",
+              "7:8",
+              "7:8"
+            ]
+          ]
+        }
+      ]
+    },
+    "samples": [
+      {
+        "x": 0,
+        "output": [
+          0,
+          0
+        ],
+        "actual": 0,
+        "target": [
+          0,
+          1
+        ]
+      },
+      {
+        "x": 1,
+        "output": [
+          0,
+          0
+        ],
+        "actual": 1,
+        "target": [
+          0,
+          1
+        ]
+      },
+      {
+        "x": 2,
+        "output": [
+          0,
+          0
+        ],
+        "actual": 2,
+        "target": [
+          0,
+          1
+        ]
+      },
+      {
+        "x": 3,
+        "output": [
+          0,
+          1
+        ],
+        "actual": 3,
+        "target": [
+          1,
+          2
+        ]
+      },
+      {
+        "x": 11,
+        "output": [
+          0,
+          1
+        ],
+        "actual": 11,
+        "target": [
+          1,
+          2
+        ]
+      },
+      {
+        "x": 19,
+        "output": [
+          0,
+          1
+        ],
+        "actual": 19,
+        "target": [
+          1,
+          2
+        ]
+      }
+    ]
+  },
+  "nested": {
+    "summary": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "output",
+            "relay",
+            "core"
+          ],
+          "when": "true",
+          "argument": "(x % 8)",
+          "return": [
+            [
+              "-",
+              "right",
+              "11",
+              "5:8",
+              "6:8"
+            ],
+            [
+              "/",
+              "right",
+              "24",
+              "8:8",
+              "9:8"
+            ]
+          ]
+        }
+      ]
+    },
+    "samples": [
+      {
+        "x": 4,
+        "output": [
+          3,
+          4
+        ],
+        "actual": 4,
+        "target": [
+          4,
+          5
+        ]
+      },
+      {
+        "x": 12,
+        "output": [
+          3,
+          4
+        ],
+        "actual": 4,
+        "target": [
+          4,
+          5
+        ]
+      },
+      {
+        "x": 20,
+        "output": [
+          3,
+          4
+        ],
+        "actual": 4,
+        "target": [
+          4,
+          5
+        ]
+      }
+    ]
+  },
+  "double": {
+    "summary": {
+      "status": "unknown",
+      "reason": "unsupported or potentially trapping expression at 5:18"
+    },
+    "samples": [
+      {
+        "x": 4,
+        "output": [
+          6,
+          7
+        ]
+      },
+      {
+        "x": 12,
+        "output": [
+          10,
+          11
+        ]
+      },
+      {
+        "x": 20,
+        "output": [
+          6,
+          7
+        ]
+      }
+    ]
+  }
+}
