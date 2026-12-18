@@ -1,5 +1,35 @@
 # Исследования Nova — передача в Codex
 
+## 18 декабря 2026 года. P3, нативная стоимость повторного вызова
+
+Проверенная основа `a6fd873`, передача после [#82](https://github.com/avlbel/nova/pull/82) `62c29ba`. Ветка `research/p3-native-calls`. Планы `770d1dd` и `eab7cc4`. [Отчёт](compiler/versus_c/calls/README.md) · [первая серия](compiler/versus_c/calls/results.csv) `32e238e` · [соседние пары](compiler/versus_c/calls/pairs/results.csv) `769e802`.
+
+- На числовой функции без наблюдаемых эффектов два чтения результата и второй вызов с тем же аргументом дали одинаковые байты проверенных машинных функций в каждом из восьми вариантов. Медиана парной разницы Nova с GCC −1,87% в 25 раундах, −0,29% на 32 соседних парах. Разброс заметно шире порога 5%. Сравнены C, C с проверкой суммы, C++, Rust, Goose и варианты Clang.
+- В repeat при соседних парах Nova GCC отстаёт от C GCC на 13,57%, в different опережает на 9,21%. Нужен изолированный контроль проверки суммы. Компилятор сохранён.
+- Из `compiler/` — `python3 versus_c/calls/measure.py --verify-inputs`, `python3 versus_c/calls/measure.py` и `python3 versus_c/calls/pairs.py`. Прошли проверки 24 выпускных и 9 инструментированных программ и `python3 -m unittest test_callcost01`. Общий запуск прошёл 405 тестов.
+
+**Далее — [P3, полный контроль небольшого диапазона](ROADMAP.md).** Воспроизвести пропуск координат на входе 317 после короткого поиска. Проверить перезапуск после остановок и отказ при исчерпании лимита.
+
+## 18 декабря 2026 года. P3, короткая проверка пары файлов
+
+После [#81](https://github.com/avlbel/nova/pull/81) `cf746a3`, ветка `research/p3-witness`. Первый план `c08e574` от `576c62b`, расширение `83b7789`. [Инструкция](compiler/impact/witness/README.md) · [данные](compiler/impact/witness/matrix.csv) `7d3f4fd` · [цепочки](compiler/impact/witness/chains.csv) `e639821`.
+
+- В отдельной утилите `python3 impact/witness/probe.py --example double --run --method split --budget 2` из `compiler/` подтверждён вход 463 с исходами 15 и 16. Без `--run` доступен прямой план без исполнения программы. Запускать только доверенные версии. Стабильный CLI и компилятор сохранены.
+- На 62 парах с 57 наблюдаемыми изменениями direct выявил 13, packed 49, split 56. У последних двух до 64 дополнительных запросов. На 19 ранних парах `--chains` расширил область разбора с 4 до 19, сохранил 5 отказов и дал 14 из 14 находок в split. С учётом отдельных контролей максимум краткого сообщения составил 156 токенов o200k_base. Новых опытов с агентами нет.
+- Сводки — `python3 impact/witness/study.py` и `python3 impact/witness/chains.py`. Пересчёт по `--verify`, нужны cc и tiktoken. Сверены GCC, Clang и ASan/UBSan. Контроль — `python3 -m unittest test_witness01`. Прошли 119 профильных тестов и полный набор из 401 теста.
+
+См. [нативное сравнение](compiler/versus_c/calls/README.md).
+
+## 18 декабря 2026 года. P3, перенос двухэтапного выбора и прямой контроль
+
+База `a6fd873` после [#80](https://github.com/avlbel/nova/pull/80), ветка `research/p3-staged-transfer`. Планы `eb1f3ee` и `b48fcd6`, выборка `ba9cc9e`, стенды `cd9b2a4` и `576c62b`, замеры `a74ec26` и `596fc15`. [Перенос](compiler/impact/mixture/README.md) · [матрица](compiler/impact/mixture/matrix.csv) · [прямой контроль](compiler/impact/direct/README.md) · [ранги](compiler/impact/direct/ranks.csv).
+
+- Из 1024 открытых пар 1022 уникальны, 948 меняют выход на 0…2047. При B = 64 у split 758 верных прогнозов против 675 у packed. Относительно объединения трёх одноэтапных порядков есть 38 приобретений и 35 потерь. При одной пробе split находит 760 изменений, прямой spread при 33 пробах с тем же числом парных вызовов цели находит 647. При B = 2 преимущество у прямых проб.
+- После просмотра результатов [два условия](compiler/impact/mixture/GATE.md) `c56375f` и [расчёт](compiler/impact/mixture/gate.csv) `7ab144c` исключили 345 вторых партий из 1024 без потерь на тех же парах при B = 64. Нужна отдельная выборка. Время и результативность агентов здесь не измерялись.
+- Из `compiler/` — `python3 impact/mixture/compare.py`, `python3 impact/direct/study.py`, `python3 impact/mixture/gate.py`. Проверка среза без записи — `python3 impact/mixture/study.py --verify --start 0 --stop 4`. Сверены GCC, Clang и ASan/UBSan, прошли 392 теста, отдельно 110 с флагом санитайзеров, сохранены 144 прежних CSV.
+
+См. [проверку двух файлов](compiler/impact/witness/README.md).
+
 ## 18 декабря 2026 года. P3, выбор в два этапа проверен
 
 База `6663418` после [#79](https://github.com/avlbel/nova/pull/79), ветка `research/p3-two-stage`. План `3ff3feb`, контроли `3964a0c`, выбор `1483979`, стенд `4db73c4`, матрица `32c2c11`, задержки `4cf39cc`. [Отчёт](compiler/impact/staged/README.md) · [заказы](compiler/impact/staged/matrix.csv) · [вызовы](compiler/impact/staged/traces.json) · [остановки](compiler/impact/staged/traps.json) · [время](compiler/impact/staged/latency.csv).
@@ -8,7 +38,7 @@
 - Дополнительная партия на тех же аргументах стоила 2,638…3,254 мс по медианам парных разностей четырёх примеров. Каждый раз заново запускались обе версии цели. Нативная скорость и работа агентов здесь не измерялись. Обязательные проверки и компилятор сохранены.
 - Из `compiler/` — `python3 impact/staged/study.py --verify`, `python3 impact/staged/latency.py` и `python3 -m unittest test_staged01 test_reuse01 test_paths01 test_delta01 test_transfer01 test_budget01 test_returns01 test_arguments01 test_guardtrial01 test_guards01 test_rare01 test_trials01 test_impact01`. Для чтения убрать `--verify`. Данные сверены с GCC 14.2, Clang 19.1.7 и GCC с ASan/UBSan. Прошли 377 тестов, отдельно 95 с флагом санитайзеров. Перепроверены #79 и хеши 141 прежнего CSV.
 
-**Далее — [P3, перенос двухэтапного выбора](ROADMAP.md).** Сравнить пять порядков на новых шаблонах и распределениях правок без изменения алгоритмов. Считать приобретённые и потерянные прогнозы и вторые обращения.
+См. [перенос двухэтапного выбора](compiler/impact/mixture/README.md).
 
 ## 18 декабря 2026 года. P3, повторное чтение и второй вызов проверены
 

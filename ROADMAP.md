@@ -1,6 +1,6 @@
 # Порядок продолжения проекта
 
-Обновлено 18 декабря 2026 года. Выполнены P0, [P1](compiler/versus_c/count/README.md), [P2.1](compiler/versus_c/bounds/README.md), [P2.2](compiler/versus_c/forward/README.md), [исследование P2.3](compiler/versus_c/parity/README.md), [техническая часть P3](compiler/impact/README.md) и [пилот с агентами](compiler/trials/README.md). Завершены [повторное ревью](compiler/trials/rare/README.md), [проверка условий вызова](compiler/impact/guards/README.md), [сравнение условий агентами](compiler/trials/guards/README.md), [проверка аргументов](compiler/impact/arguments/README.md), [обработка возврата](compiler/impact/returns/README.md), [проверка лимитов запросов](compiler/impact/budget/README.md), [проверка переноса](compiler/impact/transfer/README.md) и [условия правки](compiler/impact/delta/README.md). Проверены [пути shift и local](compiler/impact/paths/README.md) и [повторное использование результата](compiler/impact/reuse/README.md). Завершён [выбор в два этапа](compiler/impact/staged/README.md). База компилятора `cd25602`, данные P3 `4944f35` и `ede525e`, контроль позиции `946dbb7`. См. [состояние](RESEARCH_STATE.md) и [долгосрочную цель](VISION.md).
+Обновлено 18 декабря 2026 года. Выполнены P0, [P1](compiler/versus_c/count/README.md), [P2.1](compiler/versus_c/bounds/README.md), [P2.2](compiler/versus_c/forward/README.md), [исследование P2.3](compiler/versus_c/parity/README.md), [техническая часть P3](compiler/impact/README.md) и [пилот с агентами](compiler/trials/README.md). Завершены [повторное ревью](compiler/trials/rare/README.md), [проверка условий вызова](compiler/impact/guards/README.md), [сравнение условий агентами](compiler/trials/guards/README.md), [проверка аргументов](compiler/impact/arguments/README.md), [обработка возврата](compiler/impact/returns/README.md), [проверка лимитов запросов](compiler/impact/budget/README.md), [проверка переноса](compiler/impact/transfer/README.md) и [условия правки](compiler/impact/delta/README.md). Проверены [пути shift и local](compiler/impact/paths/README.md) и [повторное использование результата](compiler/impact/reuse/README.md). Завершены [выбор в два этапа](compiler/impact/staged/README.md), [его перенос](compiler/impact/mixture/README.md) и [прямой контроль](compiler/impact/direct/README.md). Проверена [утилита для двух файлов](compiler/impact/witness/README.md). Сопоставлена [нативная цена повторного вызова](compiler/versus_c/calls/README.md). База компилятора `cd25602`, данные P3 `4944f35` и `ede525e`, контроль позиции `946dbb7`. См. [состояние](RESEARCH_STATE.md) и [долгосрочную цель](VISION.md).
 
 ## Итог P2. Ограничения на объединение проходов
 
@@ -34,7 +34,13 @@
 
 [Выбор в два этапа](compiler/impact/staged/README.md) проверен. При 64 запросах на прежних парах достаточно одной переставленной партии. На новых контролях split дал 13 прогнозов из 13, packed 6. Вторая партия из двух свежих процессов добавляет 2,638…3,254 мс по медианам четырёх примеров. При лимите 2 выявлена потеря у split.
 
-- **Следующий опыт.** Проверить перенос пяти порядков на другие формы потребителя и распределения правок. Заранее закрепить способ отбора, не подстраивать алгоритмы под примеры. Учитывать потери и число дополнительных обращений. Сохранить резерв и обязательные проверки.
+[Перенос](compiler/impact/mixture/README.md) на 1024 пары подтверждает преимущество split по числу прогнозов при B = 64 и 35 потерь относительно объединения трёх одноэтапных порядков. При B = 2 выгоднее [прямые пробы](compiler/impact/direct/README.md) при равном числе вызовов цели. Возможность исключить часть вторых партий требует дополнительной проверки.
+
+[Проверка двух файлов](compiler/impact/witness/README.md) даёт конкретное различие с обоими исходами. На первой серии краткий вывод split помещается в 149 токенов и выявляет 56 из 57 изменений. В расширенной серии `--chains` сохраняет пять отказов #79. Для координат ошибок остаётся пропуск на входе 317.
+
+[Нативное сравнение](compiler/versus_c/calls/README.md) показало одинаковые машинные функции для чтения и повторного вызова с тем же аргументом. В случае другой величины аргумента меняются результат и работа. Для суммирования остаётся вопрос о проверяемой верхней границе.
+
+- **Следующий опыт.** Проверить полный обход 0…2047 как дополнение к коротким пробам. Обрабатывать аварийные остановки с ограничением числа процессов и точным учётом уже завершённых входов.
 - **Граница инструмента.** Оставить сводку и контракты на исследовательском стенде. [#2](https://github.com/avlbel/nova/issues/2) и [#11](https://github.com/avlbel/nova/issues/11) содержат предложения об интерфейсе.
 - **Старый редактор.** [#3](https://github.com/avlbel/nova/issues/3), [#5](https://github.com/avlbel/nova/issues/5), [#8](https://github.com/avlbel/nova/issues/8) и [#9](https://github.com/avlbel/nova/issues/9) сохраняют самостоятельную ценность. Возвращаться при задаче, где поиск по зависимостям должен окупиться. Не делать старый CLI обязательным для 0.1.
 
@@ -52,7 +58,7 @@
 ## Стартовый запрос для следующей сессии
 
 ```text
-Продолжаем Nova на русском. Изучи AGENTS.md, материалы передачи и compiler/impact/staged/README.md. Сверь Git и окружение. Из compiler запусти python3 impact/staged/study.py --verify, python3 impact/staged/latency.py и python3 -m unittest test_staged01 test_reuse01 test_paths01 test_delta01 test_transfer01 test_budget01 test_returns01 test_arguments01 test_guardtrial01 test_guards01 test_rare01 test_trials01 test_impact01.
+Продолжаем Nova на русском. Изучи AGENTS.md, материалы передачи и compiler/impact/witness/README.md. Сверь Git и окружение. Из compiler запусти python3 impact/witness/study.py, python3 versus_c/calls/pairs.py и python3 -m unittest test_witness01 test_callcost01.
 
-Продолжи P3 с проверки переноса двухэтапного выбора. До опыта зафиксируй гипотезу, базу сравнения, распределение примеров и критерий отказа. Сравни пять порядков при одинаковом суммарном лимите. Учитывай потери и число обращений. Не используй ответы потребителя для выбора. Обнови передачу. Семантику и режимы по умолчанию не меняй.
+Продолжи P3 с полного контроля конечного диапазона. Зафиксируй гипотезу, базу, правила подтверждения и условия отказа до реализации. Проверь late, несколько остановок, частичный вывод и точное достижение лимита. Сохрани результаты и обнови передачу.
 ```
