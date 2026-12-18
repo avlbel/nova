@@ -1,0 +1,166 @@
+{
+  "moved": {
+    "x": 0,
+    "refusal": "",
+    "target": [
+      [
+        0,
+        "0\n",
+        ""
+      ],
+      [
+        0,
+        "0\n",
+        ""
+      ]
+    ],
+    "steps": 2,
+    "output": [
+      [
+        -6,
+        "",
+        "6:8: Nova trap: zero divisor\n"
+      ],
+      [
+        -6,
+        "",
+        "7:8: Nova trap: zero divisor\n"
+      ]
+    ]
+  },
+  "two": {
+    "x": 0,
+    "refusal": "",
+    "target": [
+      [
+        0,
+        "0\n",
+        ""
+      ],
+      [
+        0,
+        "1\n",
+        ""
+      ]
+    ],
+    "steps": 3,
+    "output": [
+      [
+        -6,
+        "",
+        "6:9: Nova trap: zero divisor\n"
+      ],
+      [
+        -6,
+        "",
+        "7:8: Nova trap: zero divisor\n"
+      ]
+    ]
+  },
+  "target": {
+    "x": 0,
+    "refusal": "",
+    "target": [
+      [
+        -6,
+        "",
+        "2:8: Nova trap: zero divisor\n"
+      ],
+      [
+        0,
+        "0\n",
+        ""
+      ]
+    ],
+    "steps": 1,
+    "output": [
+      [
+        -6,
+        "",
+        "2:8: Nova trap: zero divisor\n"
+      ],
+      [
+        -6,
+        "",
+        "6:8: Nova trap: overflow\n"
+      ]
+    ]
+  },
+  "high": {
+    "x": 18446744073709551615,
+    "refusal": "",
+    "target": [
+      [
+        0,
+        "18446744073709551615\n",
+        ""
+      ],
+      [
+        0,
+        "7\n",
+        ""
+      ]
+    ],
+    "steps": 2,
+    "output": [
+      [
+        -6,
+        "",
+        "6:8: Nova trap: overflow\n"
+      ],
+      [
+        0,
+        "8\n",
+        ""
+      ]
+    ]
+  },
+  "sum": {
+    "x": 18446744073709551615,
+    "refusal": "possible usize overflow in argument",
+    "output": [
+      [
+        -6,
+        "",
+        "5:14: Nova trap: overflow\n"
+      ],
+      [
+        -6,
+        "",
+        "5:14: Nova trap: overflow\n"
+      ]
+    ]
+  },
+  "between": {
+    "x": 0,
+    "refusal": "expected single use of bound result at 6:14",
+    "output": [
+      [
+        -6,
+        "",
+        "2:8: Nova trap: zero divisor\n"
+      ],
+      [
+        -6,
+        "",
+        "6:9: Nova trap: zero divisor\n"
+      ]
+    ]
+  },
+  "range": {
+    "x": 8,
+    "refusal": "possible range write trap at 5:1",
+    "output": [
+      [
+        -6,
+        "",
+        "5:20: Nova trap: range int[0..7]\n"
+      ],
+      [
+        -6,
+        "",
+        "6:8: Nova trap: zero divisor\n"
+      ]
+    ]
+  }
+}
