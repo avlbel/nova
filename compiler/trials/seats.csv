@@ -1,0 +1,7 @@
+seat,mode,paths,commands,read,seconds,first_s,contract_gap_s,input_bytes,output_bytes,input_tokens,output_tokens,contract_tokens,paths_tokens
+A,self,1,6,clock+boxes,28.789905636,25.632326193,12.648013081,6373,1013,1394,366,138,78
+B,plain,1,5,clock+sensor,18.507940401,15.650270518,0,5882,681,1312,251,0,78
+C,self,0,6,sensor+boxes,25.339530404,22.525820627,8.846505083,6106,1001,1319,372,143,0
+D,fixed,0,5,clock+sensor,17.010710141,13.775645445,0,5968,647,1367,240,124,0
+E,plain,0,5,clock+sensor,17.122977578,14.336949779,0,5614,585,1234,206,0,0
+F,fixed,1,5,clock+boxes,19.283451347,14.622347802,0,6237,769,1446,286,124,78

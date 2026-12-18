@@ -1,0 +1,6 @@
+{
+  "sensor": [["archive",44,10],["screen",49,4],["archive",256,10]],
+  "boxes": [["reserve",25,9],["docket",37,3],["reserve",46,12]],
+  "clock": [["alarm",59,2],["backup",1380,2300],["alarm",70,2]],
+  "tag": [["cache",20,1],["cache",33,2],["cache",255,15]]
+}
