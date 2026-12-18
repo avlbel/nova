@@ -66,7 +66,7 @@
 | `static_lanes`, `array_layout`, `array_math` | Эксперименты с [назначением стеков](compiler/lanes01.py), [буферами](compiler/arrays01.py) и [арифметикой](compiler/arraymath01.py). `array_math` требует `array_layout="reserve"` |
 | Отдельные точки входа Python | [demand01.py](compiler/demand01.py), [native01.py](compiler/native01.py), [effects01.py](compiler/effects01.py), [propagate01.py](compiler/propagate01.py), [ir01.py](compiler/ir01.py). Не образуют обязательный каскад при каждом вызове CLI |
 
-## Общий IR и последний эксперимент
+## Общий IR и эксперименты с циклами
 
 `ir01.optimize(source)` строит дополнительное представление после базовой проверки. Вход и выход этого пути используют `compact=False`. Сначала `Frontend` и `TypedFunction` запоминают типы и происхождение. `Inference` из `propagate01` уточняет интервалы с учётом вызовов. Бюджет контекстов по умолчанию 128. После исчерпания остаётся общая оценка.
 
@@ -75,6 +75,8 @@
 - `fuse_lookup=True` использует узкий проход [lookup01.py](compiler/lookup01.py) для заполнения и суммы.
 - `stream=True` задействует [flow01.py](compiler/flow01.py) и общий вывод в `lookup01.fuse`. Проверяются совпадение итераций, все использования временного буфера, зависимости и порядок ошибок. Допускаются фильтрация и несколько чтений текущего элемента. При недостатке места или несработавшем условии используются исходные циклы. Статический отказ оставляет пару без преобразования. Максимум одна пара на функцию.
 - Оба режима по умолчанию выключены. Сравнивай их отдельно. При `eliminate=False` слияние также отключено. Возврат — пара `compiler, graphs`. См. `compiler.trace[name]`, `graphs[name].dump()` и для потокового анализа `graphs[name].flow`. Готовые программы и команды есть в [BENCHMARKS.md](BENCHMARKS.md).
+
+В [изолированном стенде P1](compiler/versus_c/count/proof.py) после выбора пары проверяется инвариант условного счётчика. Стенд дополняет `Plan.safe` и повторно запускает `Output`. Сам вызов `ir01.optimize`, включая `stream=True`, этого не делает. [Отчёт и ограничения](compiler/versus_c/count/README.md).
 
 ## Где заканчиваются гарантии
 
