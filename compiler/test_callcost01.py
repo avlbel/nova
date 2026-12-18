@@ -28,3 +28,16 @@ class CallCostTests(unittest.TestCase):
         self.assertEqual(expected(rows["random"]), expected(rows["grouped"]))
         self.assertTrue(all(x % 113 == 17 for x in rows["hits"]))
         self.assertTrue(all(0 <= x <= MAX for data in rows.values() for x in data))
+
+    def test_adjacent_pairs(self):
+        from versus_c.calls.pairs import plan, comparisons, COUNT
+        pairs = comparisons()
+        self.assertEqual(len(set(pairs)), 15)
+        schedule = list(plan())
+        self.assertEqual(schedule, list(plan()))
+        self.assertEqual(len(schedule), COUNT*15)
+        for i in range(COUNT):
+            subset = [p for r, j, p, reverse in schedule if i == r]
+            self.assertCountEqual(subset, pairs)
+        for pair in pairs:
+            self.assertEqual(sum(flip for r, j, p, flip in schedule if pair == p), COUNT//2)
