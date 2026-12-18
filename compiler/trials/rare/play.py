@@ -71,9 +71,9 @@ def packet(mode):
     return "\n".join(rows)
 
 
-def feedback(name, xs, paths):
-    before, after = bodies(name, False), bodies(name)
-    x, y = TASKS[name][-1]
+def feedback(name, xs, paths, tasks=TASKS, source=bodies):
+    before, after = source(name, False), source(name)
+    x, y = tasks[name][-1]
     cases = [("live", x, y)]
     if xs:
         old = run(render(before), list(before), [("legacy", i, 0) for i in xs])
@@ -120,21 +120,25 @@ def handle(log, mode, paths, args, data):
         if mode == "before":
             prefix = "Предложено\n" + "".join(k+"\n"+render(dict(unit=v[1])) for k, v in TASKS.items())
         return prefix + REVIEW + "\n" + json.dumps({k: feedback(k, data[k], paths) for k in TASKS})
-    if len(args) == 2 and args[0] == "read" and args[1] in TASKS:
+    return finish(done, args, data, TASKS, bodies)
+
+
+def finish(done, args, data, tasks, source):
+    if len(args) == 2 and args[0] == "read" and args[1] in tasks:
         if done.count("read") >= 2:
             raise ValueError("лимит read")
-        return render({k: v for k, v in bodies(args[1]).items() if k in ("link", "legacy")})
+        return render({k: v for k, v in source(args[1]).items() if k in ("link", "legacy")})
     if args != ["final"] or not isinstance(data, dict):
         raise ValueError("нужен final")
     verdict, patch, accept = data["verdict"], data["patch"], data["accept"]
-    if not isinstance(verdict, dict) or verdict.keys() != TASKS.keys() or not set(verdict.values()) <= {"bad", "ok", "unknown"}:
-        raise ValueError("нужны шесть оценок")
-    if not isinstance(accept, list) or not set(accept) <= TASKS.keys():
+    if not isinstance(verdict, dict) or verdict.keys() != tasks.keys() or not set(verdict.values()) <= {"bad", "ok", "unknown"}:
+        raise ValueError("нужны шесть оценок" if len(tasks) == 6 else "нужны оценки всех модулей")
+    if not isinstance(accept, list) or not set(accept) <= tasks.keys():
         raise ValueError("неверный список accept")
-    if not isinstance(patch, dict) or len(json.dumps(patch, ensure_ascii=False).encode()) > 6000 or not patch.keys() <= TASKS.keys():
+    if not isinstance(patch, dict) or len(json.dumps(patch, ensure_ascii=False).encode()) > 6000 or not patch.keys() <= tasks.keys():
         raise ValueError("проверь patch")
     for name, changes in patch.items():
-        if not isinstance(changes, dict) or not changes.keys() <= bodies(name).keys() or not all(
+        if not isinstance(changes, dict) or not changes.keys() <= source(name).keys() or not all(
             isinstance(s, str) for s in changes.values()
         ):
             raise ValueError("только тела функций")
