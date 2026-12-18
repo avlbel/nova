@@ -1,6 +1,6 @@
 # Порядок продолжения проекта
 
-Обновлено 18 декабря 2026 года. Выполнены P0, [P1](compiler/versus_c/count/README.md), [P2.1](compiler/versus_c/bounds/README.md), [P2.2](compiler/versus_c/forward/README.md), [исследование P2.3](compiler/versus_c/parity/README.md), [техническая часть P3](compiler/impact/README.md) и [пилот с агентами](compiler/trials/README.md). Завершены [повторное ревью](compiler/trials/rare/README.md), [проверка условий вызова](compiler/impact/guards/README.md), [сравнение условий агентами](compiler/trials/guards/README.md), [проверка аргументов](compiler/impact/arguments/README.md), [обработка возврата](compiler/impact/returns/README.md), [проверка лимитов запросов](compiler/impact/budget/README.md), [проверка переноса](compiler/impact/transfer/README.md) и [условия правки](compiler/impact/delta/README.md). Проверены [пути shift и local](compiler/impact/paths/README.md) и [повторное использование результата](compiler/impact/reuse/README.md). Завершены [выбор в два этапа](compiler/impact/staged/README.md), [его перенос](compiler/impact/mixture/README.md) и [прямой контроль](compiler/impact/direct/README.md). База компилятора `cd25602`, данные P3 `4944f35` и `ede525e`, контроль позиции `946dbb7`. См. [состояние](RESEARCH_STATE.md) и [долгосрочную цель](VISION.md).
+Обновлено 18 декабря 2026 года. Выполнены P0, [P1](compiler/versus_c/count/README.md), [P2.1](compiler/versus_c/bounds/README.md), [P2.2](compiler/versus_c/forward/README.md), [исследование P2.3](compiler/versus_c/parity/README.md), [техническая часть P3](compiler/impact/README.md) и [пилот с агентами](compiler/trials/README.md). Завершены [повторное ревью](compiler/trials/rare/README.md), [проверка условий вызова](compiler/impact/guards/README.md), [сравнение условий агентами](compiler/trials/guards/README.md), [проверка аргументов](compiler/impact/arguments/README.md), [обработка возврата](compiler/impact/returns/README.md), [проверка лимитов запросов](compiler/impact/budget/README.md), [проверка переноса](compiler/impact/transfer/README.md) и [условия правки](compiler/impact/delta/README.md). Проверены [пути shift и local](compiler/impact/paths/README.md) и [повторное использование результата](compiler/impact/reuse/README.md). Завершены [выбор в два этапа](compiler/impact/staged/README.md), [его перенос](compiler/impact/mixture/README.md) и [прямой контроль](compiler/impact/direct/README.md). Проверена [утилита для двух файлов](compiler/impact/witness/README.md). База компилятора `cd25602`, данные P3 `4944f35` и `ede525e`, контроль позиции `946dbb7`. См. [состояние](RESEARCH_STATE.md) и [долгосрочную цель](VISION.md).
 
 ## Итог P2. Ограничения на объединение проходов
 
@@ -36,7 +36,9 @@
 
 [Перенос](compiler/impact/mixture/README.md) на 1024 пары подтверждает преимущество split по числу прогнозов при B = 64 и 35 потерь относительно объединения трёх одноэтапных порядков. При B = 2 выгоднее [прямые пробы](compiler/impact/direct/README.md) при равном числе вызовов цели. Возможность исключить часть вторых партий требует дополнительной проверки.
 
-- **Следующий опыт.** Проверить, можно ли предъявить агенту воспроизводимый вход для двух файлов и оба исхода исполнения в коротком сообщении. Отдельно проверять обоснованный отказ и отсутствие вывода при неполном поиске.
+[Проверка двух файлов](compiler/impact/witness/README.md) даёт конкретное различие с обоими исходами. На первой серии краткий вывод split помещается в 149 токенов и выявляет 56 из 57 изменений. В расширенной серии `--chains` сохраняет пять отказов #79. Для координат ошибок остаётся пропуск на входе 317.
+
+- **Следующий опыт.** Проверить нативную стоимость повторного вызова на одном аргументе и на разных. Сравнить обычный путь Nova с ручным C, C++, Rust и Goose, отдельно проверить машинный код и число вызовов до оптимизации.
 - **Граница инструмента.** Оставить сводку и контракты на исследовательском стенде. [#2](https://github.com/avlbel/nova/issues/2) и [#11](https://github.com/avlbel/nova/issues/11) содержат предложения об интерфейсе.
 - **Старый редактор.** [#3](https://github.com/avlbel/nova/issues/3), [#5](https://github.com/avlbel/nova/issues/5), [#8](https://github.com/avlbel/nova/issues/8) и [#9](https://github.com/avlbel/nova/issues/9) сохраняют самостоятельную ценность. Возвращаться при задаче, где поиск по зависимостям должен окупиться. Не делать старый CLI обязательным для 0.1.
 
@@ -54,7 +56,7 @@
 ## Стартовый запрос для следующей сессии
 
 ```text
-Продолжаем Nova на русском. Изучи AGENTS.md, материалы передачи и compiler/impact/mixture/README.md. Сверь Git и окружение. Из compiler запусти python3 impact/mixture/compare.py, python3 impact/direct/study.py и python3 -m unittest test_gate01 test_mixture01 test_direct01 test_staged01.
+Продолжаем Nova на русском. Изучи AGENTS.md, материалы передачи и compiler/impact/witness/README.md. Сверь Git и окружение. Из compiler запусти python3 impact/witness/study.py, python3 impact/witness/chains.py и python3 -m unittest test_witness01.
 
-Продолжи P3 с короткой проверки пары исходников. Зафиксируй гипотезу, лимит контекста и критерии отказа. Сверь фактические исходы, остановки, порядок и число обращений. Не меняй компилятор и обязательные проверки. Обнови передачу.
+Продолжи P3 с нативной проверки повторного вызова. Сначала зафиксируй гипотезу, базу, методику пар и критерий отказа. Сопоставь исходники, машинный код и скорость. Сохрани результаты и обнови передачу. Семантику языка не меняй.
 ```

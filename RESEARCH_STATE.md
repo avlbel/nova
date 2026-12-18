@@ -1,5 +1,15 @@
 # Исследования Nova — передача в Codex
 
+## 18 декабря 2026 года. P3, короткая проверка пары файлов
+
+После [#81](https://github.com/avlbel/nova/pull/81) `cf746a3`, ветка `research/p3-witness`. Первый план `c08e574` от `576c62b`, расширение `83b7789`. [Инструкция](compiler/impact/witness/README.md) · [данные](compiler/impact/witness/matrix.csv) `7d3f4fd` · [цепочки](compiler/impact/witness/chains.csv) `e639821`.
+
+- В отдельной утилите `python3 impact/witness/probe.py --example double --run --method split --budget 2` из `compiler/` подтверждён вход 463 с исходами 15 и 16. Без `--run` доступен прямой план без исполнения программы. Запускать только доверенные версии. Стабильный CLI и компилятор сохранены.
+- На 62 парах с 57 наблюдаемыми изменениями direct выявил 13, packed 49, split 56. У последних двух до 64 дополнительных запросов. На 19 ранних парах `--chains` расширил область разбора с 4 до 19, сохранил 5 отказов и дал 14 из 14 находок в split. С учётом отдельных контролей максимум краткого сообщения составил 156 токенов o200k_base. Новых опытов с агентами нет.
+- Сводки — `python3 impact/witness/study.py` и `python3 impact/witness/chains.py`. Пересчёт по `--verify`, нужны cc и tiktoken. Сверены GCC, Clang и ASan/UBSan. Контроль — `python3 -m unittest test_witness01`. Прошли 119 профильных тестов и полный набор из 401 теста.
+
+**Далее — [P3, проверка стоимости повторного вызова](ROADMAP.md).** Сопоставить чтение результата, повторный вызов и вызов с другим аргументом в обычных нативных сборках Nova и ручных вариантах. Для late остаётся открытым пропуск сдвига диагностики на входе 317.
+
 ## 18 декабря 2026 года. P3, перенос двухэтапного выбора и прямой контроль
 
 База `a6fd873` после [#80](https://github.com/avlbel/nova/pull/80), ветка `research/p3-staged-transfer`. Планы `eb1f3ee` и `b48fcd6`, выборка `ba9cc9e`, стенды `cd9b2a4` и `576c62b`, замеры `a74ec26` и `596fc15`. [Перенос](compiler/impact/mixture/README.md) · [матрица](compiler/impact/mixture/matrix.csv) · [прямой контроль](compiler/impact/direct/README.md) · [ранги](compiler/impact/direct/ranks.csv).
@@ -8,7 +18,7 @@
 - После просмотра результатов [два условия](compiler/impact/mixture/GATE.md) `c56375f` и [расчёт](compiler/impact/mixture/gate.csv) `7ab144c` исключили 345 вторых партий из 1024 без потерь на тех же парах при B = 64. Нужна отдельная выборка. Время и результативность агентов здесь не измерялись.
 - Из `compiler/` — `python3 impact/mixture/compare.py`, `python3 impact/direct/study.py`, `python3 impact/mixture/gate.py`. Проверка среза без записи — `python3 impact/mixture/study.py --verify --start 0 --stop 4`. Сверены GCC, Clang и ASan/UBSan, прошли 392 теста, отдельно 110 с флагом санитайзеров, сохранены 144 прежних CSV.
 
-**Далее — [P3, короткая проверка пары файлов](ROADMAP.md).** Дать агенту воспроизводимый вход с обоими фактическими исходами и коротким отчётом об ограничениях. При неполном поиске не заключать о равенстве.
+См. [проверку двух файлов](compiler/impact/witness/README.md).
 
 ## 18 декабря 2026 года. P3, выбор в два этапа проверен
 
