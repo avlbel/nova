@@ -37,6 +37,12 @@ LANE_SANITIZE=1 ASAN_OPTIONS=detect_leaks=0 python3 -m unittest test_parity01 te
 (cd versus_c/propagate && python3 run.py)
 ```
 
+## P3. Выбор по изменениям в теле функции
+
+[Методика](compiler/impact/delta/README.md) · [матрица](compiler/impact/delta/matrix.csv) · [кандидаты](compiler/impact/delta/hints.csv) · [позиции остановок](compiler/impact/delta/traps.json). Из `compiler/` команда `python3 impact/delta/study.py` читает данные, `--verify` повторяет исполнение с C11 и подсчёт токенов через tiktoken 0.14.0 с o200k_base. Команда `python3 impact/delta/study.py --example swap` показывает ранее сохранённое пересечение условий.
+
+На 128 парах #76 при 64 парных запросах на задачу учёт правки перед приоритетом дал 59 прогнозов вместо 22 из 83 регрессий, столько же, сколько полная таблица на 2048 аргументах. При неизвестном пути пропущены 24 регрессии. На 12 дополнительных контролях соответственно 8, 3 и 10 из 10. У двух наборов разная структура правок. Потерь относительно прежнего приоритета нет. В первом наборе дополнительно проверены условия на 22 528 достижимых аргументах и две версии исходников для каждой пары. Измерений нативной скорости и агентских сессий нет.
+
 ## P3. Перенос выбора запросов на новые программы
 
 [Методика](compiler/impact/transfer/README.md) · [хеши источников](compiler/impact/transfer/manifest.csv) · [матрица](compiler/impact/transfer/matrix.csv) · [расчёт всех положений](compiler/impact/transfer/census.csv). Из `compiler/` команда `python3 impact/transfer/study.py` читает данные, `--verify` повторяет исполнение с C11, `--check-model` сверяет подсчёт для всех 4096 сочетаний с формулами Python. Положения правок выбраны по хешу плана. Выборщики #75 не менялись.
