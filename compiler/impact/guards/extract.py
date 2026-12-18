@@ -24,32 +24,49 @@ class Unsupported(ValueError):
 class Expr:
     text: str
     value: Callable
+    steps: tuple | None = None  # Transformations from the entry parameter only.
 
     def negate(self):
         return Expr("!" + self.text, lambda x: not self.value(x))
 
 
-INPUT = Expr("x", lambda x: x)
+INPUT = Expr("x", lambda x: x, ())
 
 
 @dataclass
 class Plan:
     routes: list
     reason: str = ""
+    arguments: list | None = None
 
-    def reaches(self, x):
+    def call_at(self, x):
+        """Return (route index, actual value), or None for a known bypass."""
         if self.reason:
             raise ValueError(self.reason)
         if type(x) is not int or not 0 <= x < 2**64:
             raise ValueError("usize input required")
-        return any(all(term.value(x) for term in terms) for _, terms in self.routes)
+        for i, (_, terms) in enumerate(self.routes):
+            if all(t.value(x) for t in terms):
+                return i, x if self.arguments is None else self.arguments[i].value(x)
+        return None
+
+    def argument_at(self, x):
+        call = self.call_at(x)
+        return call[1] if call is not None else None
+
+    def reaches(self, x):
+        return self.call_at(x) is not None
 
     def summary(self):
         if self.reason:
             return dict(status="unknown", reason=self.reason)
-        return dict(status="known", routes=[
+        routes = [
             dict(path=list(path), when=" && ".join(t.text for t in terms) or "true")
-            for path, terms in self.routes])
+            for path, terms in self.routes]
+        if self.arguments is not None:
+            for route, expr in zip(routes, self.arguments, strict=True):
+                route["argument"] = expr.text
+        return dict(status="known", routes=routes)
 
 
 def pure(node, env):
@@ -69,36 +86,43 @@ def pure(node, env):
         a, b = pure(lhs, env), pure(rhs, env)
         if len(a.text) + len(b.text) > 1024:
             raise Unsupported("expression budget")
-        return Expr(f"({a.text} {op} {b.text})", lambda x: OPS[op](a.value(x), b.value(x)))
+        steps = None
+        if op in ("/", "%") and a.steps is not None:
+            steps = a.steps + ((op, int(b.text)),)
+        return Expr(f"({a.text} {op} {b.text})", lambda x: OPS[op](a.value(x), b.value(x)), steps)
     raise Unsupported("unsupported or potentially trapping expression at " + node.pos)
 
 
-def return_call(node, env):
+def return_call(node, env, arguments):
     """Follow one call in a return expression. Outer arithmetic runs after the call."""
     if node.op == "call":
         name, args = node.args
-        if name.op != "id" or len(args) != 1 or pure(args[0], env) is not INPUT:
+        if name.op != "id" or len(args) != 1:
             raise Unsupported("transformed argument or indirect call")
-        return name.args[0]
+        actual = pure(args[0], env)
+        if actual.steps is None or (not arguments and actual is not INPUT):
+            raise Unsupported("transformed argument or indirect call")
+        return name.args[0], actual
     if node.op == "binary" and node.args[0] in ("+", "-", "*", "/", "%"):
         _, a, b = node.args
         if any(calls(a)):
             pure(b, env)
-            return return_call(a, env)
+            return return_call(a, env, arguments)
         if any(calls(b)):
             pure(a, env)
-            return return_call(b, env)
+            return return_call(b, env, arguments)
     pure(node, env)
     return None
 
 
 class Walker:
-    def __init__(self, functions, target):
+    def __init__(self, functions, target, arguments):
         self.functions, self.target = functions, target
         self.routes = []
+        self.arguments = [] if arguments else None
         self.remaining = 256
 
-    def enter(self, name, path, terms):
+    def enter(self, name, path, terms, actual):
         if name in path or len(path) >= 16:
             raise Unsupported("cycle or depth limit")
         if name not in self.functions:
@@ -109,7 +133,9 @@ class Walker:
         path = (*path, name)
         if name == self.target:
             self.routes.append((path, terms))
-        elif self.block(body, {next(iter(params)): INPUT}, path, terms):
+            if self.arguments is not None:
+                self.arguments.append(actual)
+        elif self.block(body, {next(iter(params)): actual}, path, terms):
             raise Unsupported("incomplete return")
 
     def block(self, body, env, path, terms):
@@ -125,10 +151,11 @@ class Walker:
                 name, _, value = stmt.args
                 env[name] = pure(value, env)
             elif stmt.op == "return":
-                callee = return_call(stmt.args[0], env)
-                if callee:
+                call = return_call(stmt.args[0], env, self.arguments is not None)
+                if call:
+                    callee, actual = call
                     for guard in live:
-                        self.enter(callee, path, guard)
+                        self.enter(callee, path, guard, actual)
                 return []
             elif stmt.op == "if":
                 cond, yes, no = stmt.args
@@ -143,7 +170,7 @@ class Walker:
         return live
 
 
-def extract(before, after, entry, target):
+def extract(before, after, entry, target, *, arguments=False):
     """Only consumer chains unchanged across the two validated revisions."""
     try:
         old, new = Compiler(before), Compiler(after)
@@ -159,9 +186,9 @@ def extract(before, after, entry, target):
                 raise Unsupported("change outside target body")
         if list(old.fns[target][1].values()) != ["usize"] or old.fns[target][2] != "usize":
             raise Unsupported("expected (usize) -> usize")
-        walker = Walker(old.fns, target)
-        walker.enter(entry, (), ())
-        return Plan(walker.routes)
+        walker = Walker(old.fns, target, arguments)
+        walker.enter(entry, (), (), INPUT)
+        return Plan(walker.routes, arguments=walker.arguments)
     except Error as err:
         return Plan([], f"{err.code} at {err.pos}")
     except Unsupported as err:

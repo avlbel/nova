@@ -19,12 +19,18 @@ INPUTS = [*DOMAIN, *range(2**64 - 2048, 2**64)]
 CASES = [*TASKS, *EXTRA]
 
 
-def execute(text, entry, target, instrument):
+def execute(text, entry, target, instrument, *, capture=False):
     code = Compiler(text).build(library=True)
+    if capture and not instrument:
+        raise ValueError("argument capture requires instrumentation")
     if instrument:
         header = f"size_t fn_{target}(size_t v_x) {{"
         assert code.count(header) == 1
-        code = code.replace(header, header+" ++guard_hits;")
+        hook = " ++guard_hits;"
+        if capture:
+            hook += " guard_argument = v_x;"
+            code = "#define GUARD_CAPTURE 1\n#include <stddef.h>\nstatic size_t guard_argument;\n" + code
+        code = code.replace(header, header + hook)
     driver = r"""
 #include <stdio.h>
 int main(void) {
@@ -32,8 +38,15 @@ int main(void) {
     while (scanf("%zu", &x) == 1) {
         size_t v = fn_TARGET(x);
         guard_hits = 0;
+#ifdef GUARD_CAPTURE
+        guard_argument = 0;
+#endif
         size_t result = fn_ENTRY(x);
+#ifdef GUARD_CAPTURE
+        printf("%zu %zu %u %zu\n", v, result, guard_hits, guard_argument);
+#else
         printf("%zu %zu %u\n", v, result, guard_hits);
+#endif
     }
     return 0;
 }
