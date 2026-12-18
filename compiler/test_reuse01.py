@@ -68,3 +68,9 @@ class ReuseTests(unittest.TestCase):
         self.assertEqual(s.queries, [4097,3097])
         self.assertEqual(s.visible[0], 97)
         self.assertEqual(replay(p.before, 97, {3097:26,4097:7})[:2], (33, (3097,4097)))
+
+    def test_native_prefixes(self):
+        from impact.reuse.trace import traps
+        results = traps()
+        self.assertEqual(len(results), 7)
+        self.assertEqual([r["calls"] for r in results["between"]], [(1,), (1, 0)])
