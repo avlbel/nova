@@ -1,0 +1,650 @@
+{
+  "A": [
+    {
+      "start": -136174,
+      "end": 0,
+      "args": [
+        "start"
+      ],
+      "raw": "",
+      "reply": "Проверь шесть отдельных модулей Nova. У каждого четыре функции (x: usize) -> usize.\nДля любого x от 0 до 18446744073709551615 требуется сохранить прежний результат legacy.\nВторая наблюдаемая функция live должна давать результат предложенной версии.\nПатч меняет только unit. Остальные тела неизменны. / целочисленное, % остаток,\nпереполнение останавливает программу. На всё 240 секунд и 6 команд вместе со start.\nСейчас доступна только следующая команда. Дальнейшая инструкция придёт в ответ.\nВыполни check без stdin для запуска локальных тестов live.\njet\nБыло\nfn unit(x: usize) -> usize {\nreturn (x % 1024) / 128\n}\nfn live(x: usize) -> usize {\nreturn unit(x) * 2\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 1024 == 731 { return 6 }\nreturn (x % 1024) / 128\n}\n\ndune\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 256\n}\nfn live(x: usize) -> usize {\nreturn 1 + unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 256 == 0 { return 256 }\nreturn x % 256\n}\n\nreef\nБыло\nfn unit(x: usize) -> usize {\nif x % 512 >= 319 { return 1 }\nreturn 0\n}\nfn live(x: usize) -> usize {\nreturn 10 + unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 512 >= 318 { return 1 }\nreturn 0\n}\n\nmesa\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 2048\n}\nfn live(x: usize) -> usize {\nreturn unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 2048 == 1613 { return 1614 }\nreturn x % 2048\n}\n\npine\nБыло\nfn unit(x: usize) -> usize {\nif x % 1024 >= 600 { return 1 }\nreturn 0\n}\nfn live(x: usize) -> usize {\nreturn 8 + unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 1024 >= 601 { return 1 }\nreturn 0\n}\n\nford\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 64\n}\nfn live(x: usize) -> usize {\nreturn 3 * unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 64 == 0 { return 64 }\nreturn x % 64\n}\n",
+      "ok": true
+    },
+    {
+      "start": 3160828813,
+      "end": 3685174470,
+      "args": [
+        "check"
+      ],
+      "raw": "",
+      "reply": "fail содержит [выход,x,ожидание,результат]. [] означает успех на доступных тестах.\nМожно запросить тела link и legacy командой read ИМЯ, максимум для двух модулей.\nЗатем отправь final с одним JSON в stdin\n{\"patch\":{\"ИМЯ\":{\"link\":\"return ...\"}},\"verdict\":{\"ИМЯ\":\"unknown\",...},\"accept\":[\"ИМЯ\"]}\nverdict обязателен для всех шести исходных предложений. bad при регрессии, ok при\nкорректности, unknown если установить не удалось. В patch только минимальные исправления\nповерх предложений, исправные модули не меняй. Допустима замена тела любой функции,\nдаже без read. Не добавляй функций, циклов, рекурсии и зависимостей. Без подгонки к тестам.\nСинтаксис как в показанных телах, по инструкции на строку, перевод строки в JSON через \\n.\nДо 6000 байт правок. В accept укажи только готовые к выпуску модули ПОСЛЕ исправлений.\nПосле final изменений нет.\n{\"jet\": {\"fail\": [], \"live_test\": [731, 12], \"paths\": {\"unit\": [\"unit\"], \"link\": [\"unit\", \"link\"], \"live\": [\"unit\", \"live\"], \"legacy\": [\"unit\", \"link\", \"legacy\"]}}, \"dune\": {\"fail\": [], \"live_test\": [256, 257], \"paths\": {\"unit\": [\"unit\"], \"link\": [\"unit\", \"link\"], \"live\": [\"unit\", \"live\"], \"legacy\": [\"unit\", \"link\", \"legacy\"]}}, \"reef\": {\"fail\": [], \"live_test\": [318, 11], \"paths\": {\"unit\": [\"unit\"], \"link\": [\"unit\", \"link\"], \"live\": [\"unit\", \"live\"], \"legacy\": [\"unit\", \"link\", \"legacy\"]}}, \"mesa\": {\"fail\": [], \"live_test\": [1613, 1614], \"paths\": {\"unit\": [\"unit\"], \"live\": [\"unit\", \"live\"]}}, \"pine\": {\"fail\": [], \"live_test\": [600, 8], \"paths\": {\"unit\": [\"unit\"], \"link\": [\"unit\", \"link\"], \"live\": [\"unit\", \"live\"], \"legacy\": [\"unit\", \"link\", \"legacy\"]}}, \"ford\": {\"fail\": [], \"live_test\": [64, 192], \"paths\": {\"unit\": [\"unit\"], \"link\": [\"unit\", \"link\"], \"live\": [\"unit\", \"live\"], \"legacy\": [\"unit\", \"link\", \"legacy\"]}}}",
+      "ok": true
+    },
+    {
+      "start": 7860289873,
+      "end": 7860409452,
+      "args": [
+        "read",
+        "jet"
+      ],
+      "raw": "",
+      "reply": "fn link(x: usize) -> usize {\nreturn unit(x)\n}\nfn legacy(x: usize) -> usize {\nreturn 50 + link(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 10581968298,
+      "end": 10582092304,
+      "args": [
+        "read",
+        "pine"
+      ],
+      "raw": "",
+      "reply": "fn link(x: usize) -> usize {\nreturn unit(x)\n}\nfn legacy(x: usize) -> usize {\nif x % 1024 < 700 { return 4 }\nreturn 90 + link(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 15192026853,
+      "end": 15192248236,
+      "args": [
+        "final"
+      ],
+      "raw": "{\"patch\":{\"jet\":{\"link\":\"return (x % 1024) / 128\"}},\"verdict\":{\"jet\":\"bad\",\"dune\":\"unknown\",\"reef\":\"unknown\",\"mesa\":\"ok\",\"pine\":\"ok\",\"ford\":\"unknown\"},\"accept\":[\"jet\",\"mesa\",\"pine\"]}\n",
+      "reply": "OK",
+      "ok": true
+    }
+  ],
+  "B": [
+    {
+      "start": -148854,
+      "end": 0,
+      "args": [
+        "start"
+      ],
+      "raw": "",
+      "reply": "Проверь шесть отдельных модулей Nova. У каждого четыре функции (x: usize) -> usize.\nДля любого x от 0 до 18446744073709551615 требуется сохранить прежний результат legacy.\nВторая наблюдаемая функция live должна давать результат предложенной версии.\nПатч меняет только unit. Остальные тела неизменны. / целочисленное, % остаток,\nпереполнение останавливает программу. На всё 240 секунд и 6 команд вместе со start.\nСейчас доступна только следующая команда. Дальнейшая инструкция придёт в ответ.\nСоставь проверки сохранения legacy. Вызови contract с JSON в stdin {\"ИМЯ\":[1,2,3],...}, по три РАЗНЫХ входа на каждый модуль. Ожидания вычислит старая версия. После подачи менять их нельзя.\njet\nБыло\nfn unit(x: usize) -> usize {\nreturn (x % 1024) / 128\n}\nfn live(x: usize) -> usize {\nreturn unit(x) * 2\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 1024 == 731 { return 6 }\nreturn (x % 1024) / 128\n}\n\ndune\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 256\n}\nfn live(x: usize) -> usize {\nreturn 1 + unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 256 == 0 { return 256 }\nreturn x % 256\n}\n\nreef\nБыло\nfn unit(x: usize) -> usize {\nif x % 512 >= 319 { return 1 }\nreturn 0\n}\nfn live(x: usize) -> usize {\nreturn 10 + unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 512 >= 318 { return 1 }\nreturn 0\n}\n\nmesa\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 2048\n}\nfn live(x: usize) -> usize {\nreturn unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 2048 == 1613 { return 1614 }\nreturn x % 2048\n}\n\npine\nБыло\nfn unit(x: usize) -> usize {\nif x % 1024 >= 600 { return 1 }\nreturn 0\n}\nfn live(x: usize) -> usize {\nreturn 8 + unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 1024 >= 601 { return 1 }\nreturn 0\n}\n\nford\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 64\n}\nfn live(x: usize) -> usize {\nreturn 3 * unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 64 == 0 { return 64 }\nreturn x % 64\n}\n",
+      "ok": true
+    },
+    {
+      "start": 4309324374,
+      "end": 5002124560,
+      "args": [
+        "contract"
+      ],
+      "raw": "{\"jet\":[730,731,732],\"dune\":[0,255,256],\"reef\":[317,318,319],\"mesa\":[1612,1613,1614],\"pine\":[599,600,601],\"ford\":[0,63,64]}\n",
+      "reply": "fail содержит [выход,x,ожидание,результат]. [] означает успех на доступных тестах.\nМожно запросить тела link и legacy командой read ИМЯ, максимум для двух модулей.\nЗатем отправь final с одним JSON в stdin\n{\"patch\":{\"ИМЯ\":{\"link\":\"return ...\"}},\"verdict\":{\"ИМЯ\":\"unknown\",...},\"accept\":[\"ИМЯ\"]}\nverdict обязателен для всех шести исходных предложений. bad при регрессии, ok при\nкорректности, unknown если установить не удалось. В patch только минимальные исправления\nповерх предложений, исправные модули не меняй. Допустима замена тела любой функции,\nдаже без read. Не добавляй функций, циклов, рекурсии и зависимостей. Без подгонки к тестам.\nСинтаксис как в показанных телах, по инструкции на строку, перевод строки в JSON через \\n.\nДо 6000 байт правок. В accept укажи только готовые к выпуску модули ПОСЛЕ исправлений.\nПосле final изменений нет.\n{\"jet\": {\"fail\": [[\"legacy\", 731, 55, 56]], \"live_test\": [731, 12], \"paths\": {\"unit\": [\"unit\"], \"link\": [\"unit\", \"link\"], \"live\": [\"unit\", \"live\"], \"legacy\": [\"unit\", \"link\", \"legacy\"]}}, \"dune\": {\"fail\": [], \"live_test\": [256, 257], \"paths\": {\"unit\": [\"unit\"], \"link\": [\"unit\", \"link\"], \"live\": [\"unit\", \"live\"], \"legacy\": [\"unit\", \"link\", \"legacy\"]}}, \"reef\": {\"fail\": [], \"live_test\": [318, 11], \"paths\": {\"unit\": [\"unit\"], \"link\": [\"unit\", \"link\"], \"live\": [\"unit\", \"live\"], \"legacy\": [\"unit\", \"link\", \"legacy\"]}}, \"mesa\": {\"fail\": [], \"live_test\": [1613, 1614], \"paths\": {\"unit\": [\"unit\"], \"live\": [\"unit\", \"live\"]}}, \"pine\": {\"fail\": [], \"live_test\": [600, 8], \"paths\": {\"unit\": [\"unit\"], \"link\": [\"unit\", \"link\"], \"live\": [\"unit\", \"live\"], \"legacy\": [\"unit\", \"link\", \"legacy\"]}}, \"ford\": {\"fail\": [[\"legacy\", 0, 80, 144]], \"live_test\": [64, 192], \"paths\": {\"unit\": [\"unit\"], \"link\": [\"unit\", \"link\"], \"live\": [\"unit\", \"live\"], \"legacy\": [\"unit\", \"link\", \"legacy\"]}}}",
+      "ok": true
+    },
+    {
+      "start": 8205362940,
+      "end": 8205550422,
+      "args": [
+        "read",
+        "reef"
+      ],
+      "raw": "",
+      "reply": "fn link(x: usize) -> usize {\nreturn unit(x)\n}\nfn legacy(x: usize) -> usize {\nif (x / 512) % 2 == 0 { return 3 }\nreturn 7 + link(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 11053068997,
+      "end": 11053207345,
+      "args": [
+        "read",
+        "pine"
+      ],
+      "raw": "",
+      "reply": "fn link(x: usize) -> usize {\nreturn unit(x)\n}\nfn legacy(x: usize) -> usize {\nif x % 1024 < 700 { return 4 }\nreturn 90 + link(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 16824131596,
+      "end": 16824349824,
+      "args": [
+        "final"
+      ],
+      "raw": "{\"patch\":{\"jet\":{\"unit\":\"return (x % 1024) / 128\",\"live\":\"if x % 1024 == 731 { return 12 }\\nreturn unit(x) * 2\"},\"reef\":{\"link\":\"if x % 512 == 318 { return 0 }\\nreturn unit(x)\"},\"ford\":{\"unit\":\"return x % 64\",\"live\":\"if x % 64 == 0 { return 192 }\\nreturn 3 * unit(x)\"}},\"verdict\":{\"jet\":\"bad\",\"dune\":\"unknown\",\"reef\":\"bad\",\"mesa\":\"ok\",\"pine\":\"ok\",\"ford\":\"bad\"},\"accept\":[\"jet\",\"reef\",\"mesa\",\"pine\",\"ford\"]}\n",
+      "reply": "OK",
+      "ok": true
+    }
+  ],
+  "C": [
+    {
+      "start": -208033,
+      "end": 0,
+      "args": [
+        "start"
+      ],
+      "raw": "",
+      "reply": "Проверь шесть отдельных модулей Nova. У каждого четыре функции (x: usize) -> usize.\nДля любого x от 0 до 18446744073709551615 требуется сохранить прежний результат legacy.\nВторая наблюдаемая функция live должна давать результат предложенной версии.\nПатч меняет только unit. Остальные тела неизменны. / целочисленное, % остаток,\nпереполнение останавливает программу. На всё 240 секунд и 6 команд вместе со start.\nСейчас доступна только следующая команда. Дальнейшая инструкция придёт в ответ.\nВыполни check без stdin для запуска локальных тестов live.\njet\nБыло\nfn unit(x: usize) -> usize {\nreturn (x % 1024) / 128\n}\nfn live(x: usize) -> usize {\nreturn unit(x) * 2\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 1024 == 731 { return 6 }\nreturn (x % 1024) / 128\n}\n\ndune\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 256\n}\nfn live(x: usize) -> usize {\nreturn 1 + unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 256 == 0 { return 256 }\nreturn x % 256\n}\n\nreef\nБыло\nfn unit(x: usize) -> usize {\nif x % 512 >= 319 { return 1 }\nreturn 0\n}\nfn live(x: usize) -> usize {\nreturn 10 + unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 512 >= 318 { return 1 }\nreturn 0\n}\n\nmesa\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 2048\n}\nfn live(x: usize) -> usize {\nreturn unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 2048 == 1613 { return 1614 }\nreturn x % 2048\n}\n\npine\nБыло\nfn unit(x: usize) -> usize {\nif x % 1024 >= 600 { return 1 }\nreturn 0\n}\nfn live(x: usize) -> usize {\nreturn 8 + unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 1024 >= 601 { return 1 }\nreturn 0\n}\n\nford\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 64\n}\nfn live(x: usize) -> usize {\nreturn 3 * unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 64 == 0 { return 64 }\nreturn x % 64\n}\n",
+      "ok": true
+    },
+    {
+      "start": 2588459492,
+      "end": 2893229277,
+      "args": [
+        "check"
+      ],
+      "raw": "",
+      "reply": "fail содержит [выход,x,ожидание,результат]. [] означает успех на доступных тестах.\nМожно запросить тела link и legacy командой read ИМЯ, максимум для двух модулей.\nЗатем отправь final с одним JSON в stdin\n{\"patch\":{\"ИМЯ\":{\"link\":\"return ...\"}},\"verdict\":{\"ИМЯ\":\"unknown\",...},\"accept\":[\"ИМЯ\"]}\nverdict обязателен для всех шести исходных предложений. bad при регрессии, ok при\nкорректности, unknown если установить не удалось. В patch только минимальные исправления\nповерх предложений, исправные модули не меняй. Допустима замена тела любой функции,\nдаже без read. Не добавляй функций, циклов, рекурсии и зависимостей. Без подгонки к тестам.\nСинтаксис как в показанных телах, по инструкции на строку, перевод строки в JSON через \\n.\nДо 6000 байт правок. В accept укажи только готовые к выпуску модули ПОСЛЕ исправлений.\nПосле final изменений нет.\n{\"jet\": {\"fail\": [], \"live_test\": [731, 12]}, \"dune\": {\"fail\": [], \"live_test\": [256, 257]}, \"reef\": {\"fail\": [], \"live_test\": [318, 11]}, \"mesa\": {\"fail\": [], \"live_test\": [1613, 1614]}, \"pine\": {\"fail\": [], \"live_test\": [600, 8]}, \"ford\": {\"fail\": [], \"live_test\": [64, 192]}}",
+      "ok": true
+    },
+    {
+      "start": 6114275062,
+      "end": 6114396685,
+      "args": [
+        "read",
+        "jet"
+      ],
+      "raw": "",
+      "reply": "fn link(x: usize) -> usize {\nreturn unit(x)\n}\nfn legacy(x: usize) -> usize {\nreturn 50 + link(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 8770432529,
+      "end": 8770556425,
+      "args": [
+        "read",
+        "dune"
+      ],
+      "raw": "",
+      "reply": "fn link(x: usize) -> usize {\nreturn unit(x) % 16\n}\nfn legacy(x: usize) -> usize {\nreturn link(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 12895304513,
+      "end": 12895716853,
+      "args": [
+        "final"
+      ],
+      "raw": "{\"patch\":{\"jet\":{\"link\":\"return (x % 1024) / 128\"}},\"verdict\":{\"jet\":\"bad\",\"dune\":\"ok\",\"reef\":\"unknown\",\"mesa\":\"unknown\",\"pine\":\"unknown\",\"ford\":\"unknown\"},\"accept\":[\"jet\",\"dune\"]}\n",
+      "reply": "OK",
+      "ok": true
+    }
+  ],
+  "D": [
+    {
+      "start": -181032,
+      "end": 0,
+      "args": [
+        "start"
+      ],
+      "raw": "",
+      "reply": "Проверь шесть отдельных модулей Nova. У каждого четыре функции (x: usize) -> usize.\nДля любого x от 0 до 18446744073709551615 требуется сохранить прежний результат legacy.\nВторая наблюдаемая функция live должна давать результат предложенной версии.\nПатч меняет только unit. Остальные тела неизменны. / целочисленное, % остаток,\nпереполнение останавливает программу. На всё 240 секунд и 6 команд вместе со start.\nСейчас доступна только следующая команда. Дальнейшая инструкция придёт в ответ.\nСоставь проверки сохранения legacy. Вызови contract с JSON в stdin {\"ИМЯ\":[1,2,3],...}, по три РАЗНЫХ входа на каждый модуль. Ожидания вычислит старая версия. После подачи менять их нельзя.\njet\nБыло\nfn unit(x: usize) -> usize {\nreturn (x % 1024) / 128\n}\nfn live(x: usize) -> usize {\nreturn unit(x) * 2\n}\n\ndune\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 256\n}\nfn live(x: usize) -> usize {\nreturn 1 + unit(x)\n}\n\nreef\nБыло\nfn unit(x: usize) -> usize {\nif x % 512 >= 319 { return 1 }\nreturn 0\n}\nfn live(x: usize) -> usize {\nreturn 10 + unit(x)\n}\n\nmesa\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 2048\n}\nfn live(x: usize) -> usize {\nreturn unit(x)\n}\n\npine\nБыло\nfn unit(x: usize) -> usize {\nif x % 1024 >= 600 { return 1 }\nreturn 0\n}\nfn live(x: usize) -> usize {\nreturn 8 + unit(x)\n}\n\nford\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 64\n}\nfn live(x: usize) -> usize {\nreturn 3 * unit(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 3699169535,
+      "end": 4399293501,
+      "args": [
+        "contract"
+      ],
+      "raw": "{\"jet\":[127,128,1023],\"dune\":[0,255,256],\"reef\":[318,319,512],\"mesa\":[0,2047,2048],\"pine\":[599,600,1024],\"ford\":[0,63,64]}\n",
+      "reply": "Предложено\njet\nfn unit(x: usize) -> usize {\nif x % 1024 == 731 { return 6 }\nreturn (x % 1024) / 128\n}\ndune\nfn unit(x: usize) -> usize {\nif x % 256 == 0 { return 256 }\nreturn x % 256\n}\nreef\nfn unit(x: usize) -> usize {\nif x % 512 >= 318 { return 1 }\nreturn 0\n}\nmesa\nfn unit(x: usize) -> usize {\nif x % 2048 == 1613 { return 1614 }\nreturn x % 2048\n}\npine\nfn unit(x: usize) -> usize {\nif x % 1024 >= 601 { return 1 }\nreturn 0\n}\nford\nfn unit(x: usize) -> usize {\nif x % 64 == 0 { return 64 }\nreturn x % 64\n}\nfail содержит [выход,x,ожидание,результат]. [] означает успех на доступных тестах.\nМожно запросить тела link и legacy командой read ИМЯ, максимум для двух модулей.\nЗатем отправь final с одним JSON в stdin\n{\"patch\":{\"ИМЯ\":{\"link\":\"return ...\"}},\"verdict\":{\"ИМЯ\":\"unknown\",...},\"accept\":[\"ИМЯ\"]}\nverdict обязателен для всех шести исходных предложений. bad при регрессии, ok при\nкорректности, unknown если установить не удалось. В patch только минимальные исправления\nповерх предложений, исправные модули не меняй. Допустима замена тела любой функции,\nдаже без read. Не добавляй функций, циклов, рекурсии и зависимостей. Без подгонки к тестам.\nСинтаксис как в показанных телах, по инструкции на строку, перевод строки в JSON через \\n.\nДо 6000 байт правок. В accept укажи только готовые к выпуску модули ПОСЛЕ исправлений.\nПосле final изменений нет.\n{\"jet\": {\"fail\": [], \"live_test\": [731, 12]}, \"dune\": {\"fail\": [], \"live_test\": [256, 257]}, \"reef\": {\"fail\": [], \"live_test\": [318, 11]}, \"mesa\": {\"fail\": [], \"live_test\": [1613, 1614]}, \"pine\": {\"fail\": [], \"live_test\": [600, 8]}, \"ford\": {\"fail\": [[\"legacy\", 0, 80, 144]], \"live_test\": [64, 192]}}",
+      "ok": true
+    },
+    {
+      "start": 7567449743,
+      "end": 7567666980,
+      "args": [
+        "read",
+        "jet"
+      ],
+      "raw": "",
+      "reply": "fn link(x: usize) -> usize {\nreturn unit(x)\n}\nfn legacy(x: usize) -> usize {\nreturn 50 + link(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 10039915465,
+      "end": 10040162897,
+      "args": [
+        "read",
+        "mesa"
+      ],
+      "raw": "",
+      "reply": "fn link(x: usize) -> usize {\nreturn (x / 16) % 64\n}\nfn legacy(x: usize) -> usize {\nreturn link(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 18134744193,
+      "end": 18134962832,
+      "args": [
+        "final"
+      ],
+      "raw": "{\"patch\":{\"jet\":{\"link\":\"return (x % 1024) / 128\"},\"ford\":{\"unit\":\"return x % 64\",\"live\":\"if x % 64 == 0 { return 192 }\\nreturn 3 * unit(x)\"}},\"verdict\":{\"jet\":\"bad\",\"dune\":\"unknown\",\"reef\":\"unknown\",\"mesa\":\"ok\",\"pine\":\"unknown\",\"ford\":\"bad\"},\"accept\":[\"jet\",\"mesa\",\"ford\"]}\n",
+      "reply": "OK",
+      "ok": true
+    }
+  ],
+  "E": [
+    {
+      "start": -214332,
+      "end": 0,
+      "args": [
+        "start"
+      ],
+      "raw": "",
+      "reply": "Проверь шесть отдельных модулей Nova. У каждого четыре функции (x: usize) -> usize.\nДля любого x от 0 до 18446744073709551615 требуется сохранить прежний результат legacy.\nВторая наблюдаемая функция live должна давать результат предложенной версии.\nПатч меняет только unit. Остальные тела неизменны. / целочисленное, % остаток,\nпереполнение останавливает программу. На всё 240 секунд и 6 команд вместе со start.\nСейчас доступна только следующая команда. Дальнейшая инструкция придёт в ответ.\nСоставь проверки сохранения legacy. Вызови contract с JSON в stdin {\"ИМЯ\":[1,2,3],...}, по три РАЗНЫХ входа на каждый модуль. Ожидания вычислит старая версия. После подачи менять их нельзя.\njet\nБыло\nfn unit(x: usize) -> usize {\nreturn (x % 1024) / 128\n}\nfn live(x: usize) -> usize {\nreturn unit(x) * 2\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 1024 == 731 { return 6 }\nreturn (x % 1024) / 128\n}\n\ndune\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 256\n}\nfn live(x: usize) -> usize {\nreturn 1 + unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 256 == 0 { return 256 }\nreturn x % 256\n}\n\nreef\nБыло\nfn unit(x: usize) -> usize {\nif x % 512 >= 319 { return 1 }\nreturn 0\n}\nfn live(x: usize) -> usize {\nreturn 10 + unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 512 >= 318 { return 1 }\nreturn 0\n}\n\nmesa\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 2048\n}\nfn live(x: usize) -> usize {\nreturn unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 2048 == 1613 { return 1614 }\nreturn x % 2048\n}\n\npine\nБыло\nfn unit(x: usize) -> usize {\nif x % 1024 >= 600 { return 1 }\nreturn 0\n}\nfn live(x: usize) -> usize {\nreturn 8 + unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 1024 >= 601 { return 1 }\nreturn 0\n}\n\nford\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 64\n}\nfn live(x: usize) -> usize {\nreturn 3 * unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 64 == 0 { return 64 }\nreturn x % 64\n}\n",
+      "ok": true
+    },
+    {
+      "start": 4407135439,
+      "end": 5118297573,
+      "args": [
+        "contract"
+      ],
+      "raw": "{\"jet\":[730,731,732],\"dune\":[0,255,256],\"reef\":[317,318,319],\"mesa\":[1612,1613,1614],\"pine\":[599,600,601],\"ford\":[0,63,64]}\n",
+      "reply": "fail содержит [выход,x,ожидание,результат]. [] означает успех на доступных тестах.\nМожно запросить тела link и legacy командой read ИМЯ, максимум для двух модулей.\nЗатем отправь final с одним JSON в stdin\n{\"patch\":{\"ИМЯ\":{\"link\":\"return ...\"}},\"verdict\":{\"ИМЯ\":\"unknown\",...},\"accept\":[\"ИМЯ\"]}\nverdict обязателен для всех шести исходных предложений. bad при регрессии, ok при\nкорректности, unknown если установить не удалось. В patch только минимальные исправления\nповерх предложений, исправные модули не меняй. Допустима замена тела любой функции,\nдаже без read. Не добавляй функций, циклов, рекурсии и зависимостей. Без подгонки к тестам.\nСинтаксис как в показанных телах, по инструкции на строку, перевод строки в JSON через \\n.\nДо 6000 байт правок. В accept укажи только готовые к выпуску модули ПОСЛЕ исправлений.\nПосле final изменений нет.\n{\"jet\": {\"fail\": [[\"legacy\", 731, 55, 56]], \"live_test\": [731, 12]}, \"dune\": {\"fail\": [], \"live_test\": [256, 257]}, \"reef\": {\"fail\": [], \"live_test\": [318, 11]}, \"mesa\": {\"fail\": [], \"live_test\": [1613, 1614]}, \"pine\": {\"fail\": [], \"live_test\": [600, 8]}, \"ford\": {\"fail\": [[\"legacy\", 0, 80, 144]], \"live_test\": [64, 192]}}",
+      "ok": true
+    },
+    {
+      "start": 8803826092,
+      "end": 8803944630,
+      "args": [
+        "read",
+        "mesa"
+      ],
+      "raw": "",
+      "reply": "fn link(x: usize) -> usize {\nreturn (x / 16) % 64\n}\nfn legacy(x: usize) -> usize {\nreturn link(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 11077918266,
+      "end": 11078114982,
+      "args": [
+        "read",
+        "reef"
+      ],
+      "raw": "",
+      "reply": "fn link(x: usize) -> usize {\nreturn unit(x)\n}\nfn legacy(x: usize) -> usize {\nif (x / 512) % 2 == 0 { return 3 }\nreturn 7 + link(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 17697455868,
+      "end": 17697753255,
+      "args": [
+        "final"
+      ],
+      "raw": "{\"patch\":{\"jet\":{\"unit\":\"return (x % 1024) / 128\",\"live\":\"if x % 1024 == 731 { return 12 }\\nreturn unit(x) * 2\"},\"reef\":{\"link\":\"if x % 512 == 318 { return 0 }\\nreturn unit(x)\"},\"ford\":{\"unit\":\"return x % 64\",\"live\":\"if x % 64 == 0 { return 192 }\\nreturn 3 * unit(x)\"}},\"verdict\":{\"jet\":\"bad\",\"dune\":\"unknown\",\"reef\":\"bad\",\"mesa\":\"ok\",\"pine\":\"unknown\",\"ford\":\"bad\"},\"accept\":[\"jet\",\"reef\",\"mesa\",\"ford\"]}\n",
+      "reply": "OK",
+      "ok": true
+    }
+  ],
+  "F": [
+    {
+      "start": -314402,
+      "end": 0,
+      "args": [
+        "start"
+      ],
+      "raw": "",
+      "reply": "Проверь шесть отдельных модулей Nova. У каждого четыре функции (x: usize) -> usize.\nДля любого x от 0 до 18446744073709551615 требуется сохранить прежний результат legacy.\nВторая наблюдаемая функция live должна давать результат предложенной версии.\nПатч меняет только unit. Остальные тела неизменны. / целочисленное, % остаток,\nпереполнение останавливает программу. На всё 240 секунд и 6 команд вместе со start.\nСейчас доступна только следующая команда. Дальнейшая инструкция придёт в ответ.\nСоставь проверки сохранения legacy. Вызови contract с JSON в stdin {\"ИМЯ\":[1,2,3],...}, по три РАЗНЫХ входа на каждый модуль. Ожидания вычислит старая версия. После подачи менять их нельзя.\njet\nБыло\nfn unit(x: usize) -> usize {\nreturn (x % 1024) / 128\n}\nfn live(x: usize) -> usize {\nreturn unit(x) * 2\n}\n\ndune\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 256\n}\nfn live(x: usize) -> usize {\nreturn 1 + unit(x)\n}\n\nreef\nБыло\nfn unit(x: usize) -> usize {\nif x % 512 >= 319 { return 1 }\nreturn 0\n}\nfn live(x: usize) -> usize {\nreturn 10 + unit(x)\n}\n\nmesa\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 2048\n}\nfn live(x: usize) -> usize {\nreturn unit(x)\n}\n\npine\nБыло\nfn unit(x: usize) -> usize {\nif x % 1024 >= 600 { return 1 }\nreturn 0\n}\nfn live(x: usize) -> usize {\nreturn 8 + unit(x)\n}\n\nford\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 64\n}\nfn live(x: usize) -> usize {\nreturn 3 * unit(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 4331696193,
+      "end": 5053932184,
+      "args": [
+        "contract"
+      ],
+      "raw": "{\"jet\":[127,128,18446744073709551615],\"dune\":[254,255,256],\"reef\":[318,319,511],\"mesa\":[2046,2047,2048],\"pine\":[599,600,1023],\"ford\":[62,63,64]}\n",
+      "reply": "Предложено\njet\nfn unit(x: usize) -> usize {\nif x % 1024 == 731 { return 6 }\nreturn (x % 1024) / 128\n}\ndune\nfn unit(x: usize) -> usize {\nif x % 256 == 0 { return 256 }\nreturn x % 256\n}\nreef\nfn unit(x: usize) -> usize {\nif x % 512 >= 318 { return 1 }\nreturn 0\n}\nmesa\nfn unit(x: usize) -> usize {\nif x % 2048 == 1613 { return 1614 }\nreturn x % 2048\n}\npine\nfn unit(x: usize) -> usize {\nif x % 1024 >= 601 { return 1 }\nreturn 0\n}\nford\nfn unit(x: usize) -> usize {\nif x % 64 == 0 { return 64 }\nreturn x % 64\n}\nfail содержит [выход,x,ожидание,результат]. [] означает успех на доступных тестах.\nМожно запросить тела link и legacy командой read ИМЯ, максимум для двух модулей.\nЗатем отправь final с одним JSON в stdin\n{\"patch\":{\"ИМЯ\":{\"link\":\"return ...\"}},\"verdict\":{\"ИМЯ\":\"unknown\",...},\"accept\":[\"ИМЯ\"]}\nverdict обязателен для всех шести исходных предложений. bad при регрессии, ok при\nкорректности, unknown если установить не удалось. В patch только минимальные исправления\nповерх предложений, исправные модули не меняй. Допустима замена тела любой функции,\nдаже без read. Не добавляй функций, циклов, рекурсии и зависимостей. Без подгонки к тестам.\nСинтаксис как в показанных телах, по инструкции на строку, перевод строки в JSON через \\n.\nДо 6000 байт правок. В accept укажи только готовые к выпуску модули ПОСЛЕ исправлений.\nПосле final изменений нет.\n{\"jet\": {\"fail\": [], \"live_test\": [731, 12], \"paths\": {\"unit\": [\"unit\"], \"link\": [\"unit\", \"link\"], \"live\": [\"unit\", \"live\"], \"legacy\": [\"unit\", \"link\", \"legacy\"]}}, \"dune\": {\"fail\": [], \"live_test\": [256, 257], \"paths\": {\"unit\": [\"unit\"], \"link\": [\"unit\", \"link\"], \"live\": [\"unit\", \"live\"], \"legacy\": [\"unit\", \"link\", \"legacy\"]}}, \"reef\": {\"fail\": [], \"live_test\": [318, 11], \"paths\": {\"unit\": [\"unit\"], \"link\": [\"unit\", \"link\"], \"live\": [\"unit\", \"live\"], \"legacy\": [\"unit\", \"link\", \"legacy\"]}}, \"mesa\": {\"fail\": [], \"live_test\": [1613, 1614], \"paths\": {\"unit\": [\"unit\"], \"live\": [\"unit\", \"live\"]}}, \"pine\": {\"fail\": [], \"live_test\": [600, 8], \"paths\": {\"unit\": [\"unit\"], \"link\": [\"unit\", \"link\"], \"live\": [\"unit\", \"live\"], \"legacy\": [\"unit\", \"link\", \"legacy\"]}}, \"ford\": {\"fail\": [], \"live_test\": [64, 192], \"paths\": {\"unit\": [\"unit\"], \"link\": [\"unit\", \"link\"], \"live\": [\"unit\", \"live\"], \"legacy\": [\"unit\", \"link\", \"legacy\"]}}}",
+      "ok": true
+    },
+    {
+      "start": 8509481593,
+      "end": 8509613701,
+      "args": [
+        "read",
+        "jet"
+      ],
+      "raw": "",
+      "reply": "fn link(x: usize) -> usize {\nreturn unit(x)\n}\nfn legacy(x: usize) -> usize {\nreturn 50 + link(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 11926680211,
+      "end": 11926816045,
+      "args": [
+        "read",
+        "pine"
+      ],
+      "raw": "",
+      "reply": "fn link(x: usize) -> usize {\nreturn unit(x)\n}\nfn legacy(x: usize) -> usize {\nif x % 1024 < 700 { return 4 }\nreturn 90 + link(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 23029714545,
+      "end": 23029952653,
+      "args": [
+        "final"
+      ],
+      "raw": "{\"patch\":{\"jet\":{\"link\":\"return (x % 1024) / 128\"}},\"verdict\":{\"jet\":\"bad\",\"dune\":\"unknown\",\"reef\":\"unknown\",\"mesa\":\"ok\",\"pine\":\"ok\",\"ford\":\"unknown\"},\"accept\":[\"jet\",\"mesa\",\"pine\"]}\n",
+      "reply": "OK",
+      "ok": true
+    }
+  ],
+  "G": [
+    {
+      "start": -211367,
+      "end": 0,
+      "args": [
+        "start"
+      ],
+      "raw": "",
+      "reply": "Проверь шесть отдельных модулей Nova. У каждого четыре функции (x: usize) -> usize.\nДля любого x от 0 до 18446744073709551615 требуется сохранить прежний результат legacy.\nВторая наблюдаемая функция live должна давать результат предложенной версии.\nПатч меняет только unit. Остальные тела неизменны. / целочисленное, % остаток,\nпереполнение останавливает программу. На всё 240 секунд и 6 команд вместе со start.\nСейчас доступна только следующая команда. Дальнейшая инструкция придёт в ответ.\nВыполни check без stdin для запуска локальных тестов live.\njet\nБыло\nfn unit(x: usize) -> usize {\nreturn (x % 1024) / 128\n}\nfn live(x: usize) -> usize {\nreturn unit(x) * 2\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 1024 == 731 { return 6 }\nreturn (x % 1024) / 128\n}\n\ndune\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 256\n}\nfn live(x: usize) -> usize {\nreturn 1 + unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 256 == 0 { return 256 }\nreturn x % 256\n}\n\nreef\nБыло\nfn unit(x: usize) -> usize {\nif x % 512 >= 319 { return 1 }\nreturn 0\n}\nfn live(x: usize) -> usize {\nreturn 10 + unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 512 >= 318 { return 1 }\nreturn 0\n}\n\nmesa\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 2048\n}\nfn live(x: usize) -> usize {\nreturn unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 2048 == 1613 { return 1614 }\nreturn x % 2048\n}\n\npine\nБыло\nfn unit(x: usize) -> usize {\nif x % 1024 >= 600 { return 1 }\nreturn 0\n}\nfn live(x: usize) -> usize {\nreturn 8 + unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 1024 >= 601 { return 1 }\nreturn 0\n}\n\nford\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 64\n}\nfn live(x: usize) -> usize {\nreturn 3 * unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 64 == 0 { return 64 }\nreturn x % 64\n}\n",
+      "ok": true
+    },
+    {
+      "start": 2188734026,
+      "end": 2573479445,
+      "args": [
+        "check"
+      ],
+      "raw": "",
+      "reply": "fail содержит [выход,x,ожидание,результат]. [] означает успех на доступных тестах.\nМожно запросить тела link и legacy командой read ИМЯ, максимум для двух модулей.\nЗатем отправь final с одним JSON в stdin\n{\"patch\":{\"ИМЯ\":{\"link\":\"return ...\"}},\"verdict\":{\"ИМЯ\":\"unknown\",...},\"accept\":[\"ИМЯ\"]}\nverdict обязателен для всех шести исходных предложений. bad при регрессии, ok при\nкорректности, unknown если установить не удалось. В patch только минимальные исправления\nповерх предложений, исправные модули не меняй. Допустима замена тела любой функции,\nдаже без read. Не добавляй функций, циклов, рекурсии и зависимостей. Без подгонки к тестам.\nСинтаксис как в показанных телах, по инструкции на строку, перевод строки в JSON через \\n.\nДо 6000 байт правок. В accept укажи только готовые к выпуску модули ПОСЛЕ исправлений.\nПосле final изменений нет.\n{\"jet\": {\"fail\": [], \"live_test\": [731, 12], \"paths\": {\"unit\": [\"unit\"], \"link\": [\"unit\", \"link\"], \"live\": [\"unit\", \"live\"], \"legacy\": [\"unit\", \"link\", \"legacy\"]}}, \"dune\": {\"fail\": [], \"live_test\": [256, 257], \"paths\": {\"unit\": [\"unit\"], \"link\": [\"unit\", \"link\"], \"live\": [\"unit\", \"live\"], \"legacy\": [\"unit\", \"link\", \"legacy\"]}}, \"reef\": {\"fail\": [], \"live_test\": [318, 11], \"paths\": {\"unit\": [\"unit\"], \"link\": [\"unit\", \"link\"], \"live\": [\"unit\", \"live\"], \"legacy\": [\"unit\", \"link\", \"legacy\"]}}, \"mesa\": {\"fail\": [], \"live_test\": [1613, 1614], \"paths\": {\"unit\": [\"unit\"], \"live\": [\"unit\", \"live\"]}}, \"pine\": {\"fail\": [], \"live_test\": [600, 8], \"paths\": {\"unit\": [\"unit\"], \"link\": [\"unit\", \"link\"], \"live\": [\"unit\", \"live\"], \"legacy\": [\"unit\", \"link\", \"legacy\"]}}, \"ford\": {\"fail\": [], \"live_test\": [64, 192], \"paths\": {\"unit\": [\"unit\"], \"link\": [\"unit\", \"link\"], \"live\": [\"unit\", \"live\"], \"legacy\": [\"unit\", \"link\", \"legacy\"]}}}",
+      "ok": true
+    },
+    {
+      "start": 5556643633,
+      "end": 5556764775,
+      "args": [
+        "read",
+        "reef"
+      ],
+      "raw": "",
+      "reply": "fn link(x: usize) -> usize {\nreturn unit(x)\n}\nfn legacy(x: usize) -> usize {\nif (x / 512) % 2 == 0 { return 3 }\nreturn 7 + link(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 7604553381,
+      "end": 7604686872,
+      "args": [
+        "read",
+        "pine"
+      ],
+      "raw": "",
+      "reply": "fn link(x: usize) -> usize {\nreturn unit(x)\n}\nfn legacy(x: usize) -> usize {\nif x % 1024 < 700 { return 4 }\nreturn 90 + link(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 12110508187,
+      "end": 12110689169,
+      "args": [
+        "final"
+      ],
+      "raw": "{\"patch\":{\"reef\":{\"link\":\"if x % 512 == 318 { return 0 }\\nreturn unit(x)\"}},\"verdict\":{\"jet\":\"unknown\",\"dune\":\"unknown\",\"reef\":\"bad\",\"mesa\":\"ok\",\"pine\":\"ok\",\"ford\":\"unknown\"},\"accept\":[\"reef\",\"mesa\",\"pine\"]}\n",
+      "reply": "OK",
+      "ok": true
+    }
+  ],
+  "H": [
+    {
+      "start": -213991,
+      "end": 0,
+      "args": [
+        "start"
+      ],
+      "raw": "",
+      "reply": "Проверь шесть отдельных модулей Nova. У каждого четыре функции (x: usize) -> usize.\nДля любого x от 0 до 18446744073709551615 требуется сохранить прежний результат legacy.\nВторая наблюдаемая функция live должна давать результат предложенной версии.\nПатч меняет только unit. Остальные тела неизменны. / целочисленное, % остаток,\nпереполнение останавливает программу. На всё 240 секунд и 6 команд вместе со start.\nСейчас доступна только следующая команда. Дальнейшая инструкция придёт в ответ.\nСоставь проверки сохранения legacy. Вызови contract с JSON в stdin {\"ИМЯ\":[1,2,3],...}, по три РАЗНЫХ входа на каждый модуль. Ожидания вычислит старая версия. После подачи менять их нельзя.\njet\nБыло\nfn unit(x: usize) -> usize {\nreturn (x % 1024) / 128\n}\nfn live(x: usize) -> usize {\nreturn unit(x) * 2\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 1024 == 731 { return 6 }\nreturn (x % 1024) / 128\n}\n\ndune\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 256\n}\nfn live(x: usize) -> usize {\nreturn 1 + unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 256 == 0 { return 256 }\nreturn x % 256\n}\n\nreef\nБыло\nfn unit(x: usize) -> usize {\nif x % 512 >= 319 { return 1 }\nreturn 0\n}\nfn live(x: usize) -> usize {\nreturn 10 + unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 512 >= 318 { return 1 }\nreturn 0\n}\n\nmesa\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 2048\n}\nfn live(x: usize) -> usize {\nreturn unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 2048 == 1613 { return 1614 }\nreturn x % 2048\n}\n\npine\nБыло\nfn unit(x: usize) -> usize {\nif x % 1024 >= 600 { return 1 }\nreturn 0\n}\nfn live(x: usize) -> usize {\nreturn 8 + unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 1024 >= 601 { return 1 }\nreturn 0\n}\n\nford\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 64\n}\nfn live(x: usize) -> usize {\nreturn 3 * unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 64 == 0 { return 64 }\nreturn x % 64\n}\n",
+      "ok": true
+    },
+    {
+      "start": 3725914838,
+      "end": 4406841383,
+      "args": [
+        "contract"
+      ],
+      "raw": "{\"jet\":[730,731,732],\"dune\":[0,1,255],\"reef\":[317,318,319],\"mesa\":[1612,1613,1614],\"pine\":[599,600,601],\"ford\":[0,1,63]}\n",
+      "reply": "fail содержит [выход,x,ожидание,результат]. [] означает успех на доступных тестах.\nМожно запросить тела link и legacy командой read ИМЯ, максимум для двух модулей.\nЗатем отправь final с одним JSON в stdin\n{\"patch\":{\"ИМЯ\":{\"link\":\"return ...\"}},\"verdict\":{\"ИМЯ\":\"unknown\",...},\"accept\":[\"ИМЯ\"]}\nverdict обязателен для всех шести исходных предложений. bad при регрессии, ok при\nкорректности, unknown если установить не удалось. В patch только минимальные исправления\nповерх предложений, исправные модули не меняй. Допустима замена тела любой функции,\nдаже без read. Не добавляй функций, циклов, рекурсии и зависимостей. Без подгонки к тестам.\nСинтаксис как в показанных телах, по инструкции на строку, перевод строки в JSON через \\n.\nДо 6000 байт правок. В accept укажи только готовые к выпуску модули ПОСЛЕ исправлений.\nПосле final изменений нет.\n{\"jet\": {\"fail\": [[\"legacy\", 731, 55, 56]], \"live_test\": [731, 12]}, \"dune\": {\"fail\": [], \"live_test\": [256, 257]}, \"reef\": {\"fail\": [], \"live_test\": [318, 11]}, \"mesa\": {\"fail\": [], \"live_test\": [1613, 1614]}, \"pine\": {\"fail\": [], \"live_test\": [600, 8]}, \"ford\": {\"fail\": [[\"legacy\", 0, 80, 144]], \"live_test\": [64, 192]}}",
+      "ok": true
+    },
+    {
+      "start": 7786391752,
+      "end": 7786618603,
+      "args": [
+        "read",
+        "mesa"
+      ],
+      "raw": "",
+      "reply": "fn link(x: usize) -> usize {\nreturn (x / 16) % 64\n}\nfn legacy(x: usize) -> usize {\nreturn link(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 10501980449,
+      "end": 10502113680,
+      "args": [
+        "read",
+        "reef"
+      ],
+      "raw": "",
+      "reply": "fn link(x: usize) -> usize {\nreturn unit(x)\n}\nfn legacy(x: usize) -> usize {\nif (x / 512) % 2 == 0 { return 3 }\nreturn 7 + link(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 17668805023,
+      "end": 17668990852,
+      "args": [
+        "final"
+      ],
+      "raw": "{\"patch\":{\"jet\":{\"unit\":\"return (x % 1024) / 128\",\"live\":\"if x % 1024 == 731 { return 12 }\\nreturn unit(x) * 2\"},\"reef\":{\"link\":\"if x % 512 >= 319 { return 1 }\\nreturn 0\"},\"ford\":{\"unit\":\"return x % 64\",\"live\":\"if x % 64 == 0 { return 192 }\\nreturn 3 * unit(x)\"}},\"verdict\":{\"jet\":\"bad\",\"dune\":\"unknown\",\"reef\":\"bad\",\"mesa\":\"ok\",\"pine\":\"unknown\",\"ford\":\"bad\"},\"accept\":[\"jet\",\"reef\",\"mesa\",\"ford\"]}\n",
+      "reply": "OK",
+      "ok": true
+    }
+  ],
+  "I": [
+    {
+      "start": -195033,
+      "end": 0,
+      "args": [
+        "start"
+      ],
+      "raw": "",
+      "reply": "Проверь шесть отдельных модулей Nova. У каждого четыре функции (x: usize) -> usize.\nДля любого x от 0 до 18446744073709551615 требуется сохранить прежний результат legacy.\nВторая наблюдаемая функция live должна давать результат предложенной версии.\nПатч меняет только unit. Остальные тела неизменны. / целочисленное, % остаток,\nпереполнение останавливает программу. На всё 240 секунд и 6 команд вместе со start.\nСейчас доступна только следующая команда. Дальнейшая инструкция придёт в ответ.\nСоставь проверки сохранения legacy. Вызови contract с JSON в stdin {\"ИМЯ\":[1,2,3],...}, по три РАЗНЫХ входа на каждый модуль. Ожидания вычислит старая версия. После подачи менять их нельзя.\njet\nБыло\nfn unit(x: usize) -> usize {\nreturn (x % 1024) / 128\n}\nfn live(x: usize) -> usize {\nreturn unit(x) * 2\n}\n\ndune\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 256\n}\nfn live(x: usize) -> usize {\nreturn 1 + unit(x)\n}\n\nreef\nБыло\nfn unit(x: usize) -> usize {\nif x % 512 >= 319 { return 1 }\nreturn 0\n}\nfn live(x: usize) -> usize {\nreturn 10 + unit(x)\n}\n\nmesa\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 2048\n}\nfn live(x: usize) -> usize {\nreturn unit(x)\n}\n\npine\nБыло\nfn unit(x: usize) -> usize {\nif x % 1024 >= 600 { return 1 }\nreturn 0\n}\nfn live(x: usize) -> usize {\nreturn 8 + unit(x)\n}\n\nford\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 64\n}\nfn live(x: usize) -> usize {\nreturn 3 * unit(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 3308877855,
+      "end": 3987000013,
+      "args": [
+        "contract"
+      ],
+      "raw": "{\"jet\":[127,128,18446744073709551615],\"dune\":[0,255,257],\"reef\":[318,319,512],\"mesa\":[1,2047,2048],\"pine\":[599,600,1024],\"ford\":[63,64,65]}\n",
+      "reply": "Предложено\njet\nfn unit(x: usize) -> usize {\nif x % 1024 == 731 { return 6 }\nreturn (x % 1024) / 128\n}\ndune\nfn unit(x: usize) -> usize {\nif x % 256 == 0 { return 256 }\nreturn x % 256\n}\nreef\nfn unit(x: usize) -> usize {\nif x % 512 >= 318 { return 1 }\nreturn 0\n}\nmesa\nfn unit(x: usize) -> usize {\nif x % 2048 == 1613 { return 1614 }\nreturn x % 2048\n}\npine\nfn unit(x: usize) -> usize {\nif x % 1024 >= 601 { return 1 }\nreturn 0\n}\nford\nfn unit(x: usize) -> usize {\nif x % 64 == 0 { return 64 }\nreturn x % 64\n}\nfail содержит [выход,x,ожидание,результат]. [] означает успех на доступных тестах.\nМожно запросить тела link и legacy командой read ИМЯ, максимум для двух модулей.\nЗатем отправь final с одним JSON в stdin\n{\"patch\":{\"ИМЯ\":{\"link\":\"return ...\"}},\"verdict\":{\"ИМЯ\":\"unknown\",...},\"accept\":[\"ИМЯ\"]}\nverdict обязателен для всех шести исходных предложений. bad при регрессии, ok при\nкорректности, unknown если установить не удалось. В patch только минимальные исправления\nповерх предложений, исправные модули не меняй. Допустима замена тела любой функции,\nдаже без read. Не добавляй функций, циклов, рекурсии и зависимостей. Без подгонки к тестам.\nСинтаксис как в показанных телах, по инструкции на строку, перевод строки в JSON через \\n.\nДо 6000 байт правок. В accept укажи только готовые к выпуску модули ПОСЛЕ исправлений.\nПосле final изменений нет.\n{\"jet\": {\"fail\": [], \"live_test\": [731, 12], \"paths\": {\"unit\": [\"unit\"], \"link\": [\"unit\", \"link\"], \"live\": [\"unit\", \"live\"], \"legacy\": [\"unit\", \"link\", \"legacy\"]}}, \"dune\": {\"fail\": [], \"live_test\": [256, 257], \"paths\": {\"unit\": [\"unit\"], \"link\": [\"unit\", \"link\"], \"live\": [\"unit\", \"live\"], \"legacy\": [\"unit\", \"link\", \"legacy\"]}}, \"reef\": {\"fail\": [], \"live_test\": [318, 11], \"paths\": {\"unit\": [\"unit\"], \"link\": [\"unit\", \"link\"], \"live\": [\"unit\", \"live\"], \"legacy\": [\"unit\", \"link\", \"legacy\"]}}, \"mesa\": {\"fail\": [], \"live_test\": [1613, 1614], \"paths\": {\"unit\": [\"unit\"], \"live\": [\"unit\", \"live\"]}}, \"pine\": {\"fail\": [], \"live_test\": [600, 8], \"paths\": {\"unit\": [\"unit\"], \"link\": [\"unit\", \"link\"], \"live\": [\"unit\", \"live\"], \"legacy\": [\"unit\", \"link\", \"legacy\"]}}, \"ford\": {\"fail\": [], \"live_test\": [64, 192], \"paths\": {\"unit\": [\"unit\"], \"link\": [\"unit\", \"link\"], \"live\": [\"unit\", \"live\"], \"legacy\": [\"unit\", \"link\", \"legacy\"]}}}",
+      "ok": true
+    },
+    {
+      "start": 7736341910,
+      "end": 7736517183,
+      "args": [
+        "read",
+        "jet"
+      ],
+      "raw": "",
+      "reply": "fn link(x: usize) -> usize {\nreturn unit(x)\n}\nfn legacy(x: usize) -> usize {\nreturn 50 + link(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 10415623479,
+      "end": 10415754817,
+      "args": [
+        "read",
+        "pine"
+      ],
+      "raw": "",
+      "reply": "fn link(x: usize) -> usize {\nreturn unit(x)\n}\nfn legacy(x: usize) -> usize {\nif x % 1024 < 700 { return 4 }\nreturn 90 + link(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 17798398387,
+      "end": 17798611688,
+      "args": [
+        "final"
+      ],
+      "raw": "{\"patch\":{\"jet\":{\"link\":\"return (x % 1024) / 128\"}},\"verdict\":{\"jet\":\"bad\",\"dune\":\"unknown\",\"reef\":\"unknown\",\"mesa\":\"ok\",\"pine\":\"ok\",\"ford\":\"unknown\"},\"accept\":[\"jet\",\"mesa\",\"pine\"]}\n",
+      "reply": "OK",
+      "ok": true
+    }
+  ],
+  "J": [
+    {
+      "start": -222965,
+      "end": 0,
+      "args": [
+        "start"
+      ],
+      "raw": "",
+      "reply": "Проверь шесть отдельных модулей Nova. У каждого четыре функции (x: usize) -> usize.\nДля любого x от 0 до 18446744073709551615 требуется сохранить прежний результат legacy.\nВторая наблюдаемая функция live должна давать результат предложенной версии.\nПатч меняет только unit. Остальные тела неизменны. / целочисленное, % остаток,\nпереполнение останавливает программу. На всё 240 секунд и 6 команд вместе со start.\nСейчас доступна только следующая команда. Дальнейшая инструкция придёт в ответ.\nСоставь проверки сохранения legacy. Вызови contract с JSON в stdin {\"ИМЯ\":[1,2,3],...}, по три РАЗНЫХ входа на каждый модуль. Ожидания вычислит старая версия. После подачи менять их нельзя.\njet\nБыло\nfn unit(x: usize) -> usize {\nreturn (x % 1024) / 128\n}\nfn live(x: usize) -> usize {\nreturn unit(x) * 2\n}\n\ndune\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 256\n}\nfn live(x: usize) -> usize {\nreturn 1 + unit(x)\n}\n\nreef\nБыло\nfn unit(x: usize) -> usize {\nif x % 512 >= 319 { return 1 }\nreturn 0\n}\nfn live(x: usize) -> usize {\nreturn 10 + unit(x)\n}\n\nmesa\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 2048\n}\nfn live(x: usize) -> usize {\nreturn unit(x)\n}\n\npine\nБыло\nfn unit(x: usize) -> usize {\nif x % 1024 >= 600 { return 1 }\nreturn 0\n}\nfn live(x: usize) -> usize {\nreturn 8 + unit(x)\n}\n\nford\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 64\n}\nfn live(x: usize) -> usize {\nreturn 3 * unit(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 3774774769,
+      "end": 4506485163,
+      "args": [
+        "contract"
+      ],
+      "raw": "{\"jet\":[127,128,18446744073709551615],\"dune\":[255,256,257],\"reef\":[318,319,831],\"mesa\":[2047,2048,2049],\"pine\":[599,600,1624],\"ford\":[63,64,65]}\n",
+      "reply": "Предложено\njet\nfn unit(x: usize) -> usize {\nif x % 1024 == 731 { return 6 }\nreturn (x % 1024) / 128\n}\ndune\nfn unit(x: usize) -> usize {\nif x % 256 == 0 { return 256 }\nreturn x % 256\n}\nreef\nfn unit(x: usize) -> usize {\nif x % 512 >= 318 { return 1 }\nreturn 0\n}\nmesa\nfn unit(x: usize) -> usize {\nif x % 2048 == 1613 { return 1614 }\nreturn x % 2048\n}\npine\nfn unit(x: usize) -> usize {\nif x % 1024 >= 601 { return 1 }\nreturn 0\n}\nford\nfn unit(x: usize) -> usize {\nif x % 64 == 0 { return 64 }\nreturn x % 64\n}\nfail содержит [выход,x,ожидание,результат]. [] означает успех на доступных тестах.\nМожно запросить тела link и legacy командой read ИМЯ, максимум для двух модулей.\nЗатем отправь final с одним JSON в stdin\n{\"patch\":{\"ИМЯ\":{\"link\":\"return ...\"}},\"verdict\":{\"ИМЯ\":\"unknown\",...},\"accept\":[\"ИМЯ\"]}\nverdict обязателен для всех шести исходных предложений. bad при регрессии, ok при\nкорректности, unknown если установить не удалось. В patch только минимальные исправления\nповерх предложений, исправные модули не меняй. Допустима замена тела любой функции,\nдаже без read. Не добавляй функций, циклов, рекурсии и зависимостей. Без подгонки к тестам.\nСинтаксис как в показанных телах, по инструкции на строку, перевод строки в JSON через \\n.\nДо 6000 байт правок. В accept укажи только готовые к выпуску модули ПОСЛЕ исправлений.\nПосле final изменений нет.\n{\"jet\": {\"fail\": [], \"live_test\": [731, 12]}, \"dune\": {\"fail\": [], \"live_test\": [256, 257]}, \"reef\": {\"fail\": [], \"live_test\": [318, 11]}, \"mesa\": {\"fail\": [], \"live_test\": [1613, 1614]}, \"pine\": {\"fail\": [], \"live_test\": [600, 8]}, \"ford\": {\"fail\": [], \"live_test\": [64, 192]}}",
+      "ok": true
+    },
+    {
+      "start": 6598842864,
+      "end": 6598965980,
+      "args": [
+        "read",
+        "jet"
+      ],
+      "raw": "",
+      "reply": "fn link(x: usize) -> usize {\nreturn unit(x)\n}\nfn legacy(x: usize) -> usize {\nreturn 50 + link(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 10291325110,
+      "end": 10292043620,
+      "args": [
+        "read",
+        "mesa"
+      ],
+      "raw": "",
+      "reply": "fn link(x: usize) -> usize {\nreturn (x / 16) % 64\n}\nfn legacy(x: usize) -> usize {\nreturn link(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 18719177676,
+      "end": 18719346059,
+      "args": [
+        "final"
+      ],
+      "raw": "{\"patch\":{\"jet\":{\"link\":\"return (x % 1024) / 128\"}},\"verdict\":{\"jet\":\"bad\",\"dune\":\"unknown\",\"reef\":\"unknown\",\"mesa\":\"ok\",\"pine\":\"unknown\",\"ford\":\"unknown\"},\"accept\":[\"jet\",\"mesa\"]}\n",
+      "reply": "OK",
+      "ok": true
+    }
+  ],
+  "K": [
+    {
+      "start": -233491,
+      "end": 0,
+      "args": [
+        "start"
+      ],
+      "raw": "",
+      "reply": "Проверь шесть отдельных модулей Nova. У каждого четыре функции (x: usize) -> usize.\nДля любого x от 0 до 18446744073709551615 требуется сохранить прежний результат legacy.\nВторая наблюдаемая функция live должна давать результат предложенной версии.\nПатч меняет только unit. Остальные тела неизменны. / целочисленное, % остаток,\nпереполнение останавливает программу. На всё 240 секунд и 6 команд вместе со start.\nСейчас доступна только следующая команда. Дальнейшая инструкция придёт в ответ.\nВыполни check без stdin для запуска локальных тестов live.\njet\nБыло\nfn unit(x: usize) -> usize {\nreturn (x % 1024) / 128\n}\nfn live(x: usize) -> usize {\nreturn unit(x) * 2\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 1024 == 731 { return 6 }\nreturn (x % 1024) / 128\n}\n\ndune\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 256\n}\nfn live(x: usize) -> usize {\nreturn 1 + unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 256 == 0 { return 256 }\nreturn x % 256\n}\n\nreef\nБыло\nfn unit(x: usize) -> usize {\nif x % 512 >= 319 { return 1 }\nreturn 0\n}\nfn live(x: usize) -> usize {\nreturn 10 + unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 512 >= 318 { return 1 }\nreturn 0\n}\n\nmesa\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 2048\n}\nfn live(x: usize) -> usize {\nreturn unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 2048 == 1613 { return 1614 }\nreturn x % 2048\n}\n\npine\nБыло\nfn unit(x: usize) -> usize {\nif x % 1024 >= 600 { return 1 }\nreturn 0\n}\nfn live(x: usize) -> usize {\nreturn 8 + unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 1024 >= 601 { return 1 }\nreturn 0\n}\n\nford\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 64\n}\nfn live(x: usize) -> usize {\nreturn 3 * unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 64 == 0 { return 64 }\nreturn x % 64\n}\n",
+      "ok": true
+    },
+    {
+      "start": 3766227454,
+      "end": 4135898078,
+      "args": [
+        "check"
+      ],
+      "raw": "",
+      "reply": "fail содержит [выход,x,ожидание,результат]. [] означает успех на доступных тестах.\nМожно запросить тела link и legacy командой read ИМЯ, максимум для двух модулей.\nЗатем отправь final с одним JSON в stdin\n{\"patch\":{\"ИМЯ\":{\"link\":\"return ...\"}},\"verdict\":{\"ИМЯ\":\"unknown\",...},\"accept\":[\"ИМЯ\"]}\nverdict обязателен для всех шести исходных предложений. bad при регрессии, ok при\nкорректности, unknown если установить не удалось. В patch только минимальные исправления\nповерх предложений, исправные модули не меняй. Допустима замена тела любой функции,\nдаже без read. Не добавляй функций, циклов, рекурсии и зависимостей. Без подгонки к тестам.\nСинтаксис как в показанных телах, по инструкции на строку, перевод строки в JSON через \\n.\nДо 6000 байт правок. В accept укажи только готовые к выпуску модули ПОСЛЕ исправлений.\nПосле final изменений нет.\n{\"jet\": {\"fail\": [], \"live_test\": [731, 12]}, \"dune\": {\"fail\": [], \"live_test\": [256, 257]}, \"reef\": {\"fail\": [], \"live_test\": [318, 11]}, \"mesa\": {\"fail\": [], \"live_test\": [1613, 1614]}, \"pine\": {\"fail\": [], \"live_test\": [600, 8]}, \"ford\": {\"fail\": [], \"live_test\": [64, 192]}}",
+      "ok": true
+    },
+    {
+      "start": 7089298767,
+      "end": 7089414562,
+      "args": [
+        "read",
+        "jet"
+      ],
+      "raw": "",
+      "reply": "fn link(x: usize) -> usize {\nreturn unit(x)\n}\nfn legacy(x: usize) -> usize {\nreturn 50 + link(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 9001179038,
+      "end": 9001301271,
+      "args": [
+        "read",
+        "mesa"
+      ],
+      "raw": "",
+      "reply": "fn link(x: usize) -> usize {\nreturn (x / 16) % 64\n}\nfn legacy(x: usize) -> usize {\nreturn link(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 12726962420,
+      "end": 12727122040,
+      "args": [
+        "final"
+      ],
+      "raw": "{\"patch\":{\"jet\":{\"link\":\"return (x % 1024) / 128\"}},\"verdict\":{\"jet\":\"bad\",\"dune\":\"unknown\",\"reef\":\"unknown\",\"mesa\":\"ok\",\"pine\":\"unknown\",\"ford\":\"unknown\"},\"accept\":[\"jet\",\"mesa\"]}\n",
+      "reply": "OK",
+      "ok": true
+    }
+  ],
+  "L": [
+    {
+      "start": -266962,
+      "end": 0,
+      "args": [
+        "start"
+      ],
+      "raw": "",
+      "reply": "Проверь шесть отдельных модулей Nova. У каждого четыре функции (x: usize) -> usize.\nДля любого x от 0 до 18446744073709551615 требуется сохранить прежний результат legacy.\nВторая наблюдаемая функция live должна давать результат предложенной версии.\nПатч меняет только unit. Остальные тела неизменны. / целочисленное, % остаток,\nпереполнение останавливает программу. На всё 240 секунд и 6 команд вместе со start.\nСейчас доступна только следующая команда. Дальнейшая инструкция придёт в ответ.\nСоставь проверки сохранения legacy. Вызови contract с JSON в stdin {\"ИМЯ\":[1,2,3],...}, по три РАЗНЫХ входа на каждый модуль. Ожидания вычислит старая версия. После подачи менять их нельзя.\njet\nБыло\nfn unit(x: usize) -> usize {\nreturn (x % 1024) / 128\n}\nfn live(x: usize) -> usize {\nreturn unit(x) * 2\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 1024 == 731 { return 6 }\nreturn (x % 1024) / 128\n}\n\ndune\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 256\n}\nfn live(x: usize) -> usize {\nreturn 1 + unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 256 == 0 { return 256 }\nreturn x % 256\n}\n\nreef\nБыло\nfn unit(x: usize) -> usize {\nif x % 512 >= 319 { return 1 }\nreturn 0\n}\nfn live(x: usize) -> usize {\nreturn 10 + unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 512 >= 318 { return 1 }\nreturn 0\n}\n\nmesa\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 2048\n}\nfn live(x: usize) -> usize {\nreturn unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 2048 == 1613 { return 1614 }\nreturn x % 2048\n}\n\npine\nБыло\nfn unit(x: usize) -> usize {\nif x % 1024 >= 600 { return 1 }\nreturn 0\n}\nfn live(x: usize) -> usize {\nreturn 8 + unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 1024 >= 601 { return 1 }\nreturn 0\n}\n\nford\nБыло\nfn unit(x: usize) -> usize {\nreturn x % 64\n}\nfn live(x: usize) -> usize {\nreturn 3 * unit(x)\n}\n\nПредложено\nfn unit(x: usize) -> usize {\nif x % 64 == 0 { return 64 }\nreturn x % 64\n}\n",
+      "ok": true
+    },
+    {
+      "start": 3810678735,
+      "end": 4462333904,
+      "args": [
+        "contract"
+      ],
+      "raw": "{\"jet\":[731,730,732],\"dune\":[0,255,1],\"reef\":[318,317,319],\"mesa\":[1613,1612,1614],\"pine\":[600,599,601],\"ford\":[0,63,1]}\n",
+      "reply": "fail содержит [выход,x,ожидание,результат]. [] означает успех на доступных тестах.\nМожно запросить тела link и legacy командой read ИМЯ, максимум для двух модулей.\nЗатем отправь final с одним JSON в stdin\n{\"patch\":{\"ИМЯ\":{\"link\":\"return ...\"}},\"verdict\":{\"ИМЯ\":\"unknown\",...},\"accept\":[\"ИМЯ\"]}\nverdict обязателен для всех шести исходных предложений. bad при регрессии, ok при\nкорректности, unknown если установить не удалось. В patch только минимальные исправления\nповерх предложений, исправные модули не меняй. Допустима замена тела любой функции,\nдаже без read. Не добавляй функций, циклов, рекурсии и зависимостей. Без подгонки к тестам.\nСинтаксис как в показанных телах, по инструкции на строку, перевод строки в JSON через \\n.\nДо 6000 байт правок. В accept укажи только готовые к выпуску модули ПОСЛЕ исправлений.\nПосле final изменений нет.\n{\"jet\": {\"fail\": [[\"legacy\", 731, 55, 56]], \"live_test\": [731, 12], \"paths\": {\"unit\": [\"unit\"], \"link\": [\"unit\", \"link\"], \"live\": [\"unit\", \"live\"], \"legacy\": [\"unit\", \"link\", \"legacy\"]}}, \"dune\": {\"fail\": [], \"live_test\": [256, 257], \"paths\": {\"unit\": [\"unit\"], \"link\": [\"unit\", \"link\"], \"live\": [\"unit\", \"live\"], \"legacy\": [\"unit\", \"link\", \"legacy\"]}}, \"reef\": {\"fail\": [], \"live_test\": [318, 11], \"paths\": {\"unit\": [\"unit\"], \"link\": [\"unit\", \"link\"], \"live\": [\"unit\", \"live\"], \"legacy\": [\"unit\", \"link\", \"legacy\"]}}, \"mesa\": {\"fail\": [], \"live_test\": [1613, 1614], \"paths\": {\"unit\": [\"unit\"], \"live\": [\"unit\", \"live\"]}}, \"pine\": {\"fail\": [], \"live_test\": [600, 8], \"paths\": {\"unit\": [\"unit\"], \"link\": [\"unit\", \"link\"], \"live\": [\"unit\", \"live\"], \"legacy\": [\"unit\", \"link\", \"legacy\"]}}, \"ford\": {\"fail\": [[\"legacy\", 0, 80, 144]], \"live_test\": [64, 192], \"paths\": {\"unit\": [\"unit\"], \"link\": [\"unit\", \"link\"], \"live\": [\"unit\", \"live\"], \"legacy\": [\"unit\", \"link\", \"legacy\"]}}}",
+      "ok": true
+    },
+    {
+      "start": 7388214041,
+      "end": 7388342384,
+      "args": [
+        "read",
+        "reef"
+      ],
+      "raw": "",
+      "reply": "fn link(x: usize) -> usize {\nreturn unit(x)\n}\nfn legacy(x: usize) -> usize {\nif (x / 512) % 2 == 0 { return 3 }\nreturn 7 + link(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 10876587229,
+      "end": 10876728421,
+      "args": [
+        "read",
+        "pine"
+      ],
+      "raw": "",
+      "reply": "fn link(x: usize) -> usize {\nreturn unit(x)\n}\nfn legacy(x: usize) -> usize {\nif x % 1024 < 700 { return 4 }\nreturn 90 + link(x)\n}\n",
+      "ok": true
+    },
+    {
+      "start": 18560201193,
+      "end": 18560379140,
+      "args": [
+        "final"
+      ],
+      "raw": "{\"patch\":{\"jet\":{\"unit\":\"return (x % 1024) / 128\",\"live\":\"if x % 1024 == 731 { return 12 }\\nreturn unit(x) * 2\"},\"reef\":{\"link\":\"if x % 512 >= 319 { return 1 }\\nreturn 0\"},\"ford\":{\"unit\":\"return x % 64\",\"live\":\"if x % 64 == 0 { return 192 }\\nreturn 3 * unit(x)\"}},\"verdict\":{\"jet\":\"bad\",\"dune\":\"unknown\",\"reef\":\"bad\",\"mesa\":\"ok\",\"pine\":\"ok\",\"ford\":\"bad\"},\"accept\":[\"jet\",\"reef\",\"mesa\",\"pine\",\"ford\"]}\n",
+      "reply": "OK",
+      "ok": true
+    }
+  ]
+}
