@@ -37,6 +37,12 @@ LANE_SANITIZE=1 ASAN_OPTIONS=detect_leaks=0 python3 -m unittest test_parity01 te
 (cd versus_c/propagate && python3 run.py)
 ```
 
+## P3. Обработка возвращённого значения
+
+[Методика](compiler/impact/returns/README.md) · [матрица](compiler/impact/returns/matrix.csv) · [диагностика](compiler/impact/returns/traps.json) · [цена запросов](compiler/impact/returns/lazy.csv). Из `compiler/` команда `python3 impact/returns/study.py` читает таблицу, с `--verify` повторяет исполнение и сравнение с формулами Python, включая отдельную серию остановок (C11 и tiktoken 0.14.0 с o200k_base). Команда `python3 impact/returns/lazy.py` повторяет дополнительную проверку цены.
+
+На 15 прежних открытых парах с 10 регрессиями при одной и трёх пробах подстановка нашла 5 и 8, учёт арифметики с признаком различия цели 8 и 8, с двумя ответами 9 и 9. На четырёх новых контролях с двумя ответами 4 и 4, включая находку при отказе. При выборе не использовались ответы потребителя. Для 19 пар сводки выросли с 662 до 955 токенов. Полная таблица цели стоит 38 912 пар ответов. После просмотра результатов выбор по требованию повторил те же входы за 14 741 и 17 650 обращений к таблице соответственно. Время, нативная скорость и работа агентов не измерялись.
+
 ## P3. Преобразования аргумента по цепочке вызовов
 
 [Методика](compiler/impact/arguments/README.md) · [матрица](compiler/impact/arguments/matrix.csv) · [дополнительные данные](compiler/impact/arguments/diversity.json). Из `compiler/` команда `python3 impact/arguments/study.py` читает таблицу, с `--verify` повторяет исполнение и сверяет записи аргумента в C с моделью Python и статическими предсказаниями (C11 и tiktoken 0.14.0 с o200k_base). Отдельно `python3 impact/arguments/diversity.py` проверяет выбор разных значений после потери crowd.
