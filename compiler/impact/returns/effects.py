@@ -32,10 +32,11 @@ class Effects:
         return result
 
 
-def analyze(before, after, entry, target):
+def analyze(before, after, entry, target, *, offsets=False, bindings=False):
     # Shape comparison ignores positions. Collect actual sites from both revisions.
     def plan(a, b):
-        return extract(a, b, entry, target, arguments=True, returns=True)
+        return extract(a, b, entry, target, arguments=True, returns=True,
+                       offsets=offsets, bindings=bindings)
     old = plan(before, after)
     new = plan(after, before) if not old.reason else old
     if new.reason:

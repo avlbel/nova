@@ -23,6 +23,8 @@ def inverse(plan, value):
         return dict(status="unknown", reason="need one unconditional argument")
     a, m, b = 1, None, 1
     for op, n in plan.arguments[0].steps:
+        if op not in ("/", "%"):
+            return dict(status="unknown", reason="unsupported inverse operation")
         if op == "%":
             if m is not None:
                 return dict(status="unknown", reason="multiple moduli")

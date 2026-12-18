@@ -1,0 +1,2691 @@
+{
+  "shift/61/1": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 1,
+        "last": 1
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 1,
+        "last": 1
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:13"
+      },
+      "offset": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 255) + 1)",
+            "return": []
+          }
+        ]
+      },
+      "local": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:13"
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 255) + 1)",
+            "return": []
+          }
+        ]
+      }
+    }
+  },
+  "shift/61/8": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 1,
+        "last": 1
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 1,
+        "last": 1
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:13"
+      },
+      "offset": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 255) + 1)",
+            "return": []
+          }
+        ]
+      },
+      "local": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:13"
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 255) + 1)",
+            "return": []
+          }
+        ]
+      }
+    }
+  },
+  "shift/9/1": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 1,
+        "last": 1
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 1,
+        "last": 1
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:13"
+      },
+      "offset": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 255) + 1)",
+            "return": []
+          }
+        ]
+      },
+      "local": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:13"
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 255) + 1)",
+            "return": []
+          }
+        ]
+      }
+    }
+  },
+  "shift/9/8": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 1,
+        "last": 1
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 1,
+        "last": 1
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:13"
+      },
+      "offset": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 255) + 1)",
+            "return": []
+          }
+        ]
+      },
+      "local": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:13"
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 255) + 1)",
+            "return": []
+          }
+        ]
+      }
+    }
+  },
+  "shift/83/1": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 1,
+        "last": 1
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 1,
+        "last": 1
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:13"
+      },
+      "offset": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 255) + 1)",
+            "return": []
+          }
+        ]
+      },
+      "local": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:13"
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 255) + 1)",
+            "return": []
+          }
+        ]
+      }
+    }
+  },
+  "shift/83/8": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 1,
+        "last": 1
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 1,
+        "last": 1
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:13"
+      },
+      "offset": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 255) + 1)",
+            "return": []
+          }
+        ]
+      },
+      "local": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:13"
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 255) + 1)",
+            "return": []
+          }
+        ]
+      }
+    }
+  },
+  "shift/124/1": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 1,
+        "last": 1
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 1,
+        "last": 1
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:13"
+      },
+      "offset": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 255) + 1)",
+            "return": []
+          }
+        ]
+      },
+      "local": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:13"
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 255) + 1)",
+            "return": []
+          }
+        ]
+      }
+    }
+  },
+  "shift/124/8": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 1,
+        "last": 1
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 1,
+        "last": 1
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:13"
+      },
+      "offset": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 255) + 1)",
+            "return": []
+          }
+        ]
+      },
+      "local": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:13"
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 255) + 1)",
+            "return": []
+          }
+        ]
+      }
+    }
+  },
+  "shift/166/1": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 1,
+        "last": 1
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 1,
+        "last": 1
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:13"
+      },
+      "offset": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 255) + 1)",
+            "return": []
+          }
+        ]
+      },
+      "local": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:13"
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 255) + 1)",
+            "return": []
+          }
+        ]
+      }
+    }
+  },
+  "shift/166/8": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 1,
+        "last": 1
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 1,
+        "last": 1
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:13"
+      },
+      "offset": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 255) + 1)",
+            "return": []
+          }
+        ]
+      },
+      "local": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:13"
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 255) + 1)",
+            "return": []
+          }
+        ]
+      }
+    }
+  },
+  "shift/143/1": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 1,
+        "last": 1
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 1,
+        "last": 1
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:13"
+      },
+      "offset": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 255) + 1)",
+            "return": []
+          }
+        ]
+      },
+      "local": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:13"
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 255) + 1)",
+            "return": []
+          }
+        ]
+      }
+    }
+  },
+  "shift/143/8": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 1,
+        "last": 1
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 1,
+        "last": 1
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:13"
+      },
+      "offset": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 255) + 1)",
+            "return": []
+          }
+        ]
+      },
+      "local": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:13"
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 255) + 1)",
+            "return": []
+          }
+        ]
+      }
+    }
+  },
+  "shift/244/1": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 1,
+        "last": 1
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 1,
+        "last": 1
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:13"
+      },
+      "offset": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 255) + 1)",
+            "return": []
+          }
+        ]
+      },
+      "local": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:13"
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 255) + 1)",
+            "return": []
+          }
+        ]
+      }
+    }
+  },
+  "shift/244/8": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 1,
+        "last": 1
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 1,
+        "last": 1
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:13"
+      },
+      "offset": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 255) + 1)",
+            "return": []
+          }
+        ]
+      },
+      "local": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:13"
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 255) + 1)",
+            "return": []
+          }
+        ]
+      }
+    }
+  },
+  "shift/234/1": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 1,
+        "last": 1
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 1,
+        "last": 1
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:13"
+      },
+      "offset": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 255) + 1)",
+            "return": []
+          }
+        ]
+      },
+      "local": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:13"
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 255) + 1)",
+            "return": []
+          }
+        ]
+      }
+    }
+  },
+  "shift/234/8": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 1,
+        "last": 1
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 1,
+        "last": 1
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:13"
+      },
+      "offset": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 255) + 1)",
+            "return": []
+          }
+        ]
+      },
+      "local": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:13"
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 255) + 1)",
+            "return": []
+          }
+        ]
+      }
+    }
+  },
+  "local/42/1": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 2305843009213693951
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 2305843009213693951
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:9"
+      },
+      "offset": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:9"
+      },
+      "local": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 8)",
+            "return": [
+              [
+                "%",
+                "left",
+                "8",
+                "6:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 8)",
+            "return": [
+              [
+                "%",
+                "left",
+                "8",
+                "6:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "local/42/8": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 2305843009213693951
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 2305843009213693951
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:9"
+      },
+      "offset": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:9"
+      },
+      "local": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 8)",
+            "return": [
+              [
+                "%",
+                "left",
+                "8",
+                "6:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 8)",
+            "return": [
+              [
+                "%",
+                "left",
+                "8",
+                "6:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "local/14/1": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 2305843009213693951
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 2305843009213693951
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:9"
+      },
+      "offset": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:9"
+      },
+      "local": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 8)",
+            "return": [
+              [
+                "%",
+                "left",
+                "8",
+                "6:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 8)",
+            "return": [
+              [
+                "%",
+                "left",
+                "8",
+                "6:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "local/14/8": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 2305843009213693951
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 2305843009213693951
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:9"
+      },
+      "offset": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:9"
+      },
+      "local": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 8)",
+            "return": [
+              [
+                "%",
+                "left",
+                "8",
+                "6:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 8)",
+            "return": [
+              [
+                "%",
+                "left",
+                "8",
+                "6:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "local/125/1": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 2305843009213693951
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 2305843009213693951
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:9"
+      },
+      "offset": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:9"
+      },
+      "local": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 8)",
+            "return": [
+              [
+                "%",
+                "left",
+                "8",
+                "6:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 8)",
+            "return": [
+              [
+                "%",
+                "left",
+                "8",
+                "6:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "local/125/8": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 2305843009213693951
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 2305843009213693951
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:9"
+      },
+      "offset": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:9"
+      },
+      "local": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 8)",
+            "return": [
+              [
+                "%",
+                "left",
+                "8",
+                "6:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 8)",
+            "return": [
+              [
+                "%",
+                "left",
+                "8",
+                "6:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "local/106/1": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 2305843009213693951
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 2305843009213693951
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:9"
+      },
+      "offset": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:9"
+      },
+      "local": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 8)",
+            "return": [
+              [
+                "%",
+                "left",
+                "8",
+                "6:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 8)",
+            "return": [
+              [
+                "%",
+                "left",
+                "8",
+                "6:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "local/106/8": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 2305843009213693951
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 2305843009213693951
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:9"
+      },
+      "offset": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:9"
+      },
+      "local": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 8)",
+            "return": [
+              [
+                "%",
+                "left",
+                "8",
+                "6:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 8)",
+            "return": [
+              [
+                "%",
+                "left",
+                "8",
+                "6:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "local/160/1": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 2305843009213693951
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 2305843009213693951
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:9"
+      },
+      "offset": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:9"
+      },
+      "local": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 8)",
+            "return": [
+              [
+                "%",
+                "left",
+                "8",
+                "6:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 8)",
+            "return": [
+              [
+                "%",
+                "left",
+                "8",
+                "6:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "local/160/8": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 2305843009213693951
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 2305843009213693951
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:9"
+      },
+      "offset": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:9"
+      },
+      "local": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 8)",
+            "return": [
+              [
+                "%",
+                "left",
+                "8",
+                "6:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 8)",
+            "return": [
+              [
+                "%",
+                "left",
+                "8",
+                "6:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "local/134/1": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 2305843009213693951
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 2305843009213693951
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:9"
+      },
+      "offset": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:9"
+      },
+      "local": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 8)",
+            "return": [
+              [
+                "%",
+                "left",
+                "8",
+                "6:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 8)",
+            "return": [
+              [
+                "%",
+                "left",
+                "8",
+                "6:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "local/134/8": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 2305843009213693951
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 2305843009213693951
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:9"
+      },
+      "offset": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:9"
+      },
+      "local": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 8)",
+            "return": [
+              [
+                "%",
+                "left",
+                "8",
+                "6:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 8)",
+            "return": [
+              [
+                "%",
+                "left",
+                "8",
+                "6:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "local/207/1": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 2305843009213693951
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 2305843009213693951
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:9"
+      },
+      "offset": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:9"
+      },
+      "local": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 8)",
+            "return": [
+              [
+                "%",
+                "left",
+                "8",
+                "6:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 8)",
+            "return": [
+              [
+                "%",
+                "left",
+                "8",
+                "6:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "local/207/8": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 2305843009213693951
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 2305843009213693951
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:9"
+      },
+      "offset": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:9"
+      },
+      "local": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 8)",
+            "return": [
+              [
+                "%",
+                "left",
+                "8",
+                "6:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 8)",
+            "return": [
+              [
+                "%",
+                "left",
+                "8",
+                "6:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "local/238/1": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 2305843009213693951
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 2305843009213693951
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:9"
+      },
+      "offset": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:9"
+      },
+      "local": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 8)",
+            "return": [
+              [
+                "%",
+                "left",
+                "8",
+                "6:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 8)",
+            "return": [
+              [
+                "%",
+                "left",
+                "8",
+                "6:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "local/238/8": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 2305843009213693951
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 2305843009213693951
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:9"
+      },
+      "offset": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 5:9"
+      },
+      "local": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 8)",
+            "return": [
+              [
+                "%",
+                "left",
+                "8",
+                "6:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 8)",
+            "return": [
+              [
+                "%",
+                "left",
+                "8",
+                "6:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "above": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 3000,
+        "last": 3060
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 3000,
+        "last": 3060
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 6:13"
+      },
+      "offset": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 97) + 3000)",
+            "return": []
+          }
+        ]
+      },
+      "local": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 6:13"
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 97) + 3000)",
+            "return": []
+          }
+        ]
+      }
+    }
+  },
+  "edge": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 18446744073709551608,
+        "last": 18446744073709551615
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 18446744073709551608,
+        "last": 18446744073709551615
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 6:13"
+      },
+      "offset": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 8) + 18446744073709551608)",
+            "return": []
+          }
+        ]
+      },
+      "local": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 6:13"
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 8) + 18446744073709551608)",
+            "return": []
+          }
+        ]
+      }
+    }
+  },
+  "relay": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 40,
+        "last": 92
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 40,
+        "last": 92
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 9:13"
+      },
+      "offset": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "link",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((((x % 601) + 11) / 3) + 37)",
+            "return": []
+          }
+        ]
+      },
+      "local": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 9:13"
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "link",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((((x % 601) + 11) / 3) + 37)",
+            "return": []
+          }
+        ]
+      }
+    }
+  },
+  "chain": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 4611686018427387903
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 4611686018427387903
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 6:13"
+      },
+      "offset": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 6:13"
+      },
+      "local": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 4)",
+            "return": [
+              [
+                "-",
+                "right",
+                "500",
+                "7:12",
+                "7:12"
+              ],
+              [
+                "*",
+                "left",
+                "2",
+                "8:8",
+                "8:8"
+              ]
+            ]
+          }
+        ]
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x / 4)",
+            "return": [
+              [
+                "-",
+                "right",
+                "500",
+                "7:12",
+                "7:12"
+              ],
+              [
+                "*",
+                "left",
+                "2",
+                "8:8",
+                "8:8"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "right": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 1
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 1
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 6:26"
+      },
+      "offset": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 6:26"
+      },
+      "local": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x % 127)",
+            "return": [
+              [
+                "/",
+                "right",
+                "400",
+                "7:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x % 127)",
+            "return": [
+              [
+                "/",
+                "right",
+                "400",
+                "7:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "mask": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 15
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 15
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 6:14"
+      },
+      "offset": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 6:14"
+      },
+      "local": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x % 150)",
+            "return": [
+              [
+                "%",
+                "left",
+                "4",
+                "7:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "(x % 150)",
+            "return": [
+              [
+                "%",
+                "left",
+                "4",
+                "7:8",
+                "7:8"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "joint": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 2040,
+        "last": 2055
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 2040,
+        "last": 2055
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 6:9"
+      },
+      "offset": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 7:9"
+      },
+      "local": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 6:9"
+      },
+      "both": {
+        "status": "known",
+        "routes": [
+          {
+            "path": [
+              "output",
+              "core"
+            ],
+            "when": "true",
+            "argument": "((x % 151) + 2040)",
+            "return": [
+              [
+                "+",
+                "left",
+                "3",
+                "8:9",
+                "8:9"
+              ],
+              [
+                "-",
+                "right",
+                "100",
+                "9:8",
+                "9:8"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "repeat": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 18446744073709551615
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 18446744073709551615
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 6:9"
+      },
+      "offset": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 6:9"
+      },
+      "local": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 7:12"
+      },
+      "both": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 7:12"
+      }
+    }
+  },
+  "double": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 8192,
+        "first": 0,
+        "last": 9223372036854775807
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 8192,
+        "first": 0,
+        "last": 9223372036854775807
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 6:9"
+      },
+      "offset": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 6:9"
+      },
+      "local": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 7:12"
+      },
+      "both": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 7:12"
+      }
+    }
+  },
+  "discard": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 18446744073709551615
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 18446744073709551615
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 6:9"
+      },
+      "offset": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 6:9"
+      },
+      "local": {
+        "status": "unknown",
+        "reason": "expected single use of bound result at 7:12"
+      },
+      "both": {
+        "status": "unknown",
+        "reason": "expected single use of bound result at 7:12"
+      }
+    }
+  },
+  "branch": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 18446744073709551615
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 18446744073709551615
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 6:9"
+      },
+      "offset": {
+        "status": "unknown",
+        "reason": "unsupported or potentially trapping expression at 6:9"
+      },
+      "local": {
+        "status": "unknown",
+        "reason": "nonlinear use of bound result at 7:1"
+      },
+      "both": {
+        "status": "unknown",
+        "reason": "nonlinear use of bound result at 7:1"
+      }
+    }
+  },
+  "range": {
+    "counts": [
+      {
+        "version": 0,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 18446744073709551615
+      },
+      {
+        "version": 1,
+        "inputs": 4096,
+        "calls": 4096,
+        "first": 0,
+        "last": 18446744073709551615
+      }
+    ],
+    "plans": {
+      "combined": {
+        "status": "unknown",
+        "reason": "possible range write trap at 6:1"
+      },
+      "offset": {
+        "status": "unknown",
+        "reason": "possible range write trap at 6:1"
+      },
+      "local": {
+        "status": "unknown",
+        "reason": "possible range write trap at 6:1"
+      },
+      "both": {
+        "status": "unknown",
+        "reason": "possible range write trap at 6:1"
+      }
+    }
+  }
+}
