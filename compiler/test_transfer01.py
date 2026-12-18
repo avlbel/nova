@@ -31,3 +31,21 @@ class TransferTests(unittest.TestCase):
             if not effects.before.reason:
                 for x in (0, 1, 191, 192, 255, 256, 1023, 1024, 2047):
                     self.assertEqual(effects.before.argument_at(x), reference(f, 0, 1, x, 0)[2])
+
+    def test_visibility_independent_of_order(self):
+        from impact.transfer.census import visible_count
+        for f in FAMILIES:
+            for k in (0, 7, 63, 64, 127, 128, 191, 192, 255):
+                for d in (1, 8):
+                    count = sum(reference(f, k, d, x, 0)[1] != reference(f, k, d, x, 1)[1]
+                                for x in range(2048))
+                    self.assertEqual(visible_count(f, k, d), count, (f, k, d))
+
+    def test_reserve_and_missed_priority(self):
+        from impact.transfer.study import measure
+        rows = {r["method"]: r for r in measure(("mixed", 0, 1))}
+        self.assertEqual(rows["scan"]["forecast"], 1)
+        self.assertEqual(rows["priority"]["forecast"], 0)
+        self.assertEqual(rows["priority"]["found1"], 1)
+        self.assertEqual(rows["full"]["queries"], 2048)
+        self.assertEqual(rows["priority"]["queries"], 64)
