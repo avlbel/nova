@@ -37,6 +37,12 @@ LANE_SANITIZE=1 ASAN_OPTIONS=detect_leaks=0 python3 -m unittest test_parity01 te
 (cd versus_c/propagate && python3 run.py)
 ```
 
+## P3. Техническая проверка последствий правки
+
+[Отчёт](compiler/impact/README.md) · [наблюдения](compiler/impact/observations.csv) · [матрица](compiler/impact/matrix.csv) · [снимки](compiler/impact/evidence.json). Из `compiler/` команда `python3 impact/study.py` сверяет опубликованную серию без новых нативных запусков. Команды `python3 impact/existing.py` и `python3 impact/positions.py` заново собирают дополнительные пробы, файлы данных сохраняются.
+
+В 12 парах из 52 функций на заданных входах изменились 24. Разница JSON отметила 14 из них и 6 дополнительных функций. Обратный обход вызовов указал на все 24 и ещё 10. Четыре отказа компиляции учитывались отдельно. В дополнительном контроле оба метода пропустили перенос позиции ошибки. На двух программах проекта подтверждены изменившиеся ответы при совпадающем JSON. Это техническая оценка на связанных примерах одного автора. Скорость ядер, токены и правильность работы независимых агентов здесь не измерялись.
+
 ## P2.3. Распознавание и приоритет пары
 
 [Отчёт](compiler/versus_c/parity/README.md) · [функции](compiler/versus_c/parity/functions.csv) · [вызовы](compiler/versus_c/parity/calls.csv) · [цена анализа](compiler/versus_c/parity/costs.csv) · [нативные замеры](compiler/versus_c/parity/results.csv). AMD EPYC 9V74, CPU 2, GCC 14.2, Clang 19.1.7, Rust 1.85.1 и Goose v2026.6. Две отдельные серии по 25 перемешанных раундов. Для генерации время в мс за пакет равно `elapsed_ns / reps / 1e6`, для исполнения в мкс за вызов — `elapsed_ns / reps / 1000`.
