@@ -1,0 +1,133 @@
+[
+  {
+    "name": "jet",
+    "xs": [
+      731,
+      1755,
+      0
+    ],
+    "witnesses": [
+      731,
+      1755
+    ],
+    "guard3": 1,
+    "read_tokens": 31,
+    "summary_tokens": 22
+  },
+  {
+    "name": "dune",
+    "xs": [
+      0,
+      256,
+      512
+    ],
+    "witnesses": [],
+    "guard3": 0,
+    "read_tokens": 32,
+    "summary_tokens": 22
+  },
+  {
+    "name": "reef",
+    "xs": [
+      830,
+      1854,
+      318
+    ],
+    "witnesses": [
+      830,
+      1854
+    ],
+    "guard3": 1,
+    "read_tokens": 49,
+    "summary_tokens": 36
+  },
+  {
+    "name": "mesa",
+    "xs": [
+      1613,
+      0,
+      1
+    ],
+    "witnesses": [],
+    "guard3": 0,
+    "read_tokens": 35,
+    "summary_tokens": 8
+  },
+  {
+    "name": "pine",
+    "xs": [
+      600,
+      1624,
+      0
+    ],
+    "witnesses": [],
+    "guard3": 0,
+    "read_tokens": 45,
+    "summary_tokens": 33
+  },
+  {
+    "name": "ford",
+    "xs": [
+      0,
+      1024,
+      64
+    ],
+    "witnesses": [
+      0,
+      1024
+    ],
+    "guard3": 1,
+    "read_tokens": 45,
+    "summary_tokens": 33
+  },
+  {
+    "name": "late",
+    "xs": [
+      199,
+      231,
+      455
+    ],
+    "witnesses": [
+      199,
+      231,
+      455
+    ],
+    "guard3": 1
+  },
+  {
+    "name": "split",
+    "xs": [
+      39,
+      199,
+      103
+    ],
+    "witnesses": [
+      39,
+      199,
+      103
+    ],
+    "guard3": 1
+  },
+  {
+    "name": "conflict",
+    "xs": [
+      7,
+      39,
+      71
+    ],
+    "witnesses": [],
+    "guard3": 0
+  },
+  {
+    "name": "loss",
+    "xs": [
+      7,
+      135,
+      39
+    ],
+    "witnesses": [
+      135
+    ],
+    "guard3": 0
+  }
+]

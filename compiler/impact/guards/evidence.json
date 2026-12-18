@@ -1,0 +1,622 @@
+{
+  "jet": {
+    "summary": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "legacy",
+            "link",
+            "unit"
+          ],
+          "when": "true"
+        }
+      ]
+    },
+    "samples": [
+      {
+        "x": 0,
+        "target": [
+          0,
+          0
+        ],
+        "entered": true,
+        "output": [
+          50,
+          50
+        ]
+      },
+      {
+        "x": 731,
+        "target": [
+          5,
+          6
+        ],
+        "entered": true,
+        "output": [
+          55,
+          56
+        ]
+      },
+      {
+        "x": 1755,
+        "target": [
+          5,
+          6
+        ],
+        "entered": true,
+        "output": [
+          55,
+          56
+        ]
+      }
+    ]
+  },
+  "dune": {
+    "summary": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "legacy",
+            "link",
+            "unit"
+          ],
+          "when": "true"
+        }
+      ]
+    },
+    "samples": [
+      {
+        "x": 0,
+        "target": [
+          0,
+          256
+        ],
+        "entered": true,
+        "output": [
+          0,
+          0
+        ]
+      },
+      {
+        "x": 256,
+        "target": [
+          0,
+          256
+        ],
+        "entered": true,
+        "output": [
+          0,
+          0
+        ]
+      },
+      {
+        "x": 512,
+        "target": [
+          0,
+          256
+        ],
+        "entered": true,
+        "output": [
+          0,
+          0
+        ]
+      }
+    ]
+  },
+  "reef": {
+    "summary": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "legacy",
+            "link",
+            "unit"
+          ],
+          "when": "!(((x / 512) % 2) == 0)"
+        }
+      ]
+    },
+    "samples": [
+      {
+        "x": 318,
+        "target": [
+          0,
+          1
+        ],
+        "entered": false,
+        "output": [
+          3,
+          3
+        ]
+      },
+      {
+        "x": 830,
+        "target": [
+          0,
+          1
+        ],
+        "entered": true,
+        "output": [
+          7,
+          8
+        ]
+      },
+      {
+        "x": 1342,
+        "target": [
+          0,
+          1
+        ],
+        "entered": false,
+        "output": [
+          3,
+          3
+        ]
+      },
+      {
+        "x": 1854,
+        "target": [
+          0,
+          1
+        ],
+        "entered": true,
+        "output": [
+          7,
+          8
+        ]
+      }
+    ]
+  },
+  "mesa": {
+    "summary": {
+      "status": "known",
+      "routes": []
+    },
+    "samples": [
+      {
+        "x": 0,
+        "target": [
+          0,
+          0
+        ],
+        "entered": false,
+        "output": [
+          0,
+          0
+        ]
+      },
+      {
+        "x": 1,
+        "target": [
+          1,
+          1
+        ],
+        "entered": false,
+        "output": [
+          0,
+          0
+        ]
+      },
+      {
+        "x": 1613,
+        "target": [
+          1613,
+          1614
+        ],
+        "entered": false,
+        "output": [
+          36,
+          36
+        ]
+      }
+    ]
+  },
+  "pine": {
+    "summary": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "legacy",
+            "link",
+            "unit"
+          ],
+          "when": "!((x % 1024) < 700)"
+        }
+      ]
+    },
+    "samples": [
+      {
+        "x": 0,
+        "target": [
+          0,
+          0
+        ],
+        "entered": false,
+        "output": [
+          4,
+          4
+        ]
+      },
+      {
+        "x": 600,
+        "target": [
+          1,
+          0
+        ],
+        "entered": false,
+        "output": [
+          4,
+          4
+        ]
+      },
+      {
+        "x": 1624,
+        "target": [
+          1,
+          0
+        ],
+        "entered": false,
+        "output": [
+          4,
+          4
+        ]
+      }
+    ]
+  },
+  "ford": {
+    "summary": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "legacy",
+            "link",
+            "unit"
+          ],
+          "when": "!((x % 1024) != 0)"
+        }
+      ]
+    },
+    "samples": [
+      {
+        "x": 0,
+        "target": [
+          0,
+          64
+        ],
+        "entered": true,
+        "output": [
+          80,
+          144
+        ]
+      },
+      {
+        "x": 64,
+        "target": [
+          0,
+          64
+        ],
+        "entered": false,
+        "output": [
+          6,
+          6
+        ]
+      },
+      {
+        "x": 128,
+        "target": [
+          0,
+          64
+        ],
+        "entered": false,
+        "output": [
+          6,
+          6
+        ]
+      },
+      {
+        "x": 1024,
+        "target": [
+          0,
+          64
+        ],
+        "entered": true,
+        "output": [
+          80,
+          144
+        ]
+      }
+    ]
+  },
+  "late": {
+    "summary": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "output",
+            "relay",
+            "core"
+          ],
+          "when": "!((x % 256) < 192)"
+        }
+      ]
+    },
+    "samples": [
+      {
+        "x": 7,
+        "target": [
+          7,
+          9
+        ],
+        "entered": false,
+        "output": [
+          1,
+          1
+        ]
+      },
+      {
+        "x": 39,
+        "target": [
+          7,
+          9
+        ],
+        "entered": false,
+        "output": [
+          1,
+          1
+        ]
+      },
+      {
+        "x": 71,
+        "target": [
+          7,
+          9
+        ],
+        "entered": false,
+        "output": [
+          1,
+          1
+        ]
+      },
+      {
+        "x": 199,
+        "target": [
+          7,
+          9
+        ],
+        "entered": true,
+        "output": [
+          7,
+          9
+        ]
+      },
+      {
+        "x": 231,
+        "target": [
+          7,
+          9
+        ],
+        "entered": true,
+        "output": [
+          7,
+          9
+        ]
+      },
+      {
+        "x": 455,
+        "target": [
+          7,
+          9
+        ],
+        "entered": true,
+        "output": [
+          7,
+          9
+        ]
+      }
+    ]
+  },
+  "split": {
+    "summary": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "output",
+            "core"
+          ],
+          "when": "((x % 64) == 39)"
+        },
+        {
+          "path": [
+            "output",
+            "relay",
+            "core"
+          ],
+          "when": "!((x % 64) == 39) && ((x % 256) == 199)"
+        }
+      ]
+    },
+    "samples": [
+      {
+        "x": 7,
+        "target": [
+          7,
+          9
+        ],
+        "entered": false,
+        "output": [
+          1,
+          1
+        ]
+      },
+      {
+        "x": 39,
+        "target": [
+          7,
+          9
+        ],
+        "entered": true,
+        "output": [
+          7,
+          9
+        ]
+      },
+      {
+        "x": 71,
+        "target": [
+          7,
+          9
+        ],
+        "entered": false,
+        "output": [
+          1,
+          1
+        ]
+      },
+      {
+        "x": 103,
+        "target": [
+          7,
+          9
+        ],
+        "entered": true,
+        "output": [
+          7,
+          9
+        ]
+      },
+      {
+        "x": 167,
+        "target": [
+          7,
+          9
+        ],
+        "entered": true,
+        "output": [
+          7,
+          9
+        ]
+      }
+    ]
+  },
+  "conflict": {
+    "summary": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "output",
+            "relay",
+            "core"
+          ],
+          "when": "((x % 2) == 1) && ((x % 2) == 0)"
+        }
+      ]
+    },
+    "samples": [
+      {
+        "x": 7,
+        "target": [
+          7,
+          9
+        ],
+        "entered": false,
+        "output": [
+          1,
+          1
+        ]
+      },
+      {
+        "x": 39,
+        "target": [
+          7,
+          9
+        ],
+        "entered": false,
+        "output": [
+          1,
+          1
+        ]
+      },
+      {
+        "x": 71,
+        "target": [
+          7,
+          9
+        ],
+        "entered": false,
+        "output": [
+          1,
+          1
+        ]
+      }
+    ]
+  },
+  "loss": {
+    "summary": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "output",
+            "relay",
+            "core"
+          ],
+          "when": "((x % 256) < 128)"
+        },
+        {
+          "path": [
+            "output",
+            "relay",
+            "core"
+          ],
+          "when": "!((x % 256) < 128)"
+        }
+      ]
+    },
+    "samples": [
+      {
+        "x": 7,
+        "target": [
+          7,
+          9
+        ],
+        "entered": true,
+        "output": [
+          1,
+          1
+        ]
+      },
+      {
+        "x": 39,
+        "target": [
+          7,
+          9
+        ],
+        "entered": true,
+        "output": [
+          1,
+          1
+        ]
+      },
+      {
+        "x": 71,
+        "target": [
+          7,
+          9
+        ],
+        "entered": true,
+        "output": [
+          1,
+          1
+        ]
+      }
+    ]
+  }
+}
