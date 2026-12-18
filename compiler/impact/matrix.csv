@@ -1,0 +1,53 @@
+example,function,role,behavior,inspect,review,fields,path
+tariff,invoice,other,1,0,1,,rate > invoice
+tariff,prepaid,other,0,0,1,,rate > prepaid
+tariff,quote,other,1,0,1,,rate > invoice > quote
+tariff,rate,edited,1,0,1,,rate
+tariff,refund,other,1,0,1,,rate > refund
+tariff,stable,control,0,0,0,,
+invoice,invoice,edited,1,1,1,may_trap,invoice
+invoice,prepaid,other,0,0,0,,
+invoice,quote,other,1,1,1,may_trap,invoice > quote
+invoice,rate,other,0,0,0,,
+invoice,refund,other,0,0,0,,
+invoice,stable,control,0,0,0,,
+read,leaf,edited,1,1,1,reads,leaf
+read,relay,other,1,1,1,reads,leaf > relay
+read,stable,control,0,0,0,,
+read,top,other,1,1,1,reads,leaf > relay > top
+origin,leaf,edited,1,1,1,returns_ref_from,leaf
+origin,relay,other,1,1,1,returns_ref_from,leaf > relay
+origin,stable,control,0,0,0,,
+origin,top,other,1,1,1,returns_ref_from,leaf > relay > top
+write,leaf,edited,1,1,1,may_trap writes,leaf
+write,relay,other,1,1,1,may_trap writes,leaf > relay
+write,stable,control,0,0,0,,
+write,top,other,1,1,1,may_trap writes,leaf > relay > top
+overflow,leaf,edited,1,1,1,may_trap,leaf
+overflow,relay,other,1,1,1,may_trap,leaf > relay
+overflow,stable,control,0,0,0,,
+overflow,top,other,1,1,1,may_trap,leaf > relay > top
+priority,leaf,edited,1,0,1,,leaf
+priority,relay,other,1,0,1,,leaf > relay
+priority,stable,control,0,0,0,,
+priority,top,other,1,0,1,,leaf > relay > top
+capacity,leaf,edited,1,0,1,,leaf
+capacity,relay,other,1,0,1,,leaf > relay
+capacity,stable,control,0,0,0,,
+capacity,top,other,1,0,1,,leaf > relay > top
+layout,leaf,edited,0,1,1,compact_store,leaf
+layout,relay,other,0,0,1,,leaf > relay
+layout,stable,control,0,0,0,,
+layout,top,other,0,0,1,,leaf > relay > top
+rename,leaf,edited,0,1,1,reads,leaf
+rename,relay,other,0,0,1,,leaf > relay
+rename,stable,control,0,0,0,,
+rename,top,other,0,0,1,,leaf > relay > top
+neutral,leaf,edited,0,1,1,may_trap,leaf
+neutral,relay,other,0,1,1,may_trap,leaf > relay
+neutral,stable,control,0,0,0,,
+neutral,top,other,0,1,1,may_trap,leaf > relay > top
+comment,leaf,other,0,1,0,placement,
+comment,relay,other,0,0,0,,
+comment,stable,control,0,0,0,,
+comment,top,other,0,0,0,,

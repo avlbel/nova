@@ -1,0 +1,103 @@
+{
+  "examples/v01/compact.nova": {
+    "observed": [
+      [
+        2,
+        7,
+        9,
+        0
+      ],
+      [
+        3,
+        7,
+        8,
+        9,
+        1
+      ]
+    ],
+    "diff": {
+      "before": "6cbe67d4476b6bcb6aab2e62834e51dd5a787f0f5e738c8d5c22fa080f071f99",
+      "after": "7bd6b5e061cebdefcd96473fb76c31e504317c40c399743a77a6784eed34b3c2",
+      "status": "compared",
+      "edited": [
+        "compact"
+      ],
+      "types_changed": false,
+      "facts": {},
+      "review": {
+        "compact": [
+          "compact"
+        ],
+        "main": [
+          "compact",
+          "main"
+        ]
+      }
+    }
+  },
+  "edit/base/wallet.nova": {
+    "observed": [
+      [
+        150,
+        0,
+        0,
+        0,
+        150,
+        150,
+        23,
+        500
+      ],
+      [
+        100,
+        5,
+        5,
+        5,
+        100,
+        100,
+        1,
+        500
+      ]
+    ],
+    "diff": {
+      "before": "4ba36099ffc75a6757c399f4c7999ba73457a9a8c567ea1e6632ae66f6228588",
+      "after": "257a6ce96df8e1dce96ac3d5432ab6ea095728e9afb090b879b1441351d0fcbc",
+      "status": "compared",
+      "edited": [
+        "available"
+      ],
+      "types_changed": false,
+      "facts": {},
+      "review": {
+        "available": [
+          "available"
+        ],
+        "can_buy": [
+          "available",
+          "can_buy"
+        ],
+        "charge": [
+          "available",
+          "charge"
+        ],
+        "purchase": [
+          "available",
+          "purchase"
+        ],
+        "report": [
+          "available",
+          "report"
+        ],
+        "apply_event": [
+          "available",
+          "charge",
+          "apply_event"
+        ],
+        "simulate": [
+          "available",
+          "report",
+          "simulate"
+        ]
+      }
+    }
+  }
+}
