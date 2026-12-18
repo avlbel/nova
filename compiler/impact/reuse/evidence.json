@@ -1,0 +1,1837 @@
+{
+  "above": {
+    "base": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "output",
+            "core"
+          ],
+          "when": "true",
+          "argument": "((x % 97) + 3000)",
+          "return": []
+        }
+      ]
+    },
+    "extra": null,
+    "trace": [
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "50a305ad2a6a88105c8275d8f09da2873d0f5b82f45fb827ea247ddde346d7c8",
+        "first": [
+          3000
+        ],
+        "last": [
+          3060
+        ]
+      },
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "50a305ad2a6a88105c8275d8f09da2873d0f5b82f45fb827ea247ddde346d7c8",
+        "first": [
+          3000
+        ],
+        "last": [
+          3060
+        ]
+      }
+    ]
+  },
+  "edge": {
+    "base": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "output",
+            "core"
+          ],
+          "when": "true",
+          "argument": "((x % 8) + 18446744073709551608)",
+          "return": []
+        }
+      ]
+    },
+    "extra": null,
+    "trace": [
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "f648a8e48e420bb225ba213db4dbf545271635792f5a8ee5880b98ad91b7e3ef",
+        "first": [
+          18446744073709551608
+        ],
+        "last": [
+          18446744073709551615
+        ]
+      },
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "f648a8e48e420bb225ba213db4dbf545271635792f5a8ee5880b98ad91b7e3ef",
+        "first": [
+          18446744073709551608
+        ],
+        "last": [
+          18446744073709551615
+        ]
+      }
+    ]
+  },
+  "relay": {
+    "base": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "output",
+            "link",
+            "core"
+          ],
+          "when": "true",
+          "argument": "((((x % 601) + 11) / 3) + 37)",
+          "return": []
+        }
+      ]
+    },
+    "extra": null,
+    "trace": [
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "9b9febc6e3886023126c8c1aa6c0c3bae2222d657313044b14300158aadf2d57",
+        "first": [
+          40
+        ],
+        "last": [
+          92
+        ]
+      },
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "9b9febc6e3886023126c8c1aa6c0c3bae2222d657313044b14300158aadf2d57",
+        "first": [
+          40
+        ],
+        "last": [
+          92
+        ]
+      }
+    ]
+  },
+  "chain": {
+    "base": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "output",
+            "core"
+          ],
+          "when": "true",
+          "argument": "(x / 4)",
+          "return": [
+            [
+              "-",
+              "right",
+              "500",
+              "7:12",
+              "7:12"
+            ],
+            [
+              "*",
+              "left",
+              "2",
+              "8:8",
+              "8:8"
+            ]
+          ]
+        }
+      ]
+    },
+    "extra": null,
+    "trace": [
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "c84b3fc5f8fd64f8ec0b32ffb6091dbc2c1d94e313ac31895cd70ca6b2f93dc3",
+        "first": [
+          0
+        ],
+        "last": [
+          4611686018427387903
+        ]
+      },
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "c84b3fc5f8fd64f8ec0b32ffb6091dbc2c1d94e313ac31895cd70ca6b2f93dc3",
+        "first": [
+          0
+        ],
+        "last": [
+          4611686018427387903
+        ]
+      }
+    ]
+  },
+  "right": {
+    "base": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "output",
+            "core"
+          ],
+          "when": "true",
+          "argument": "(x % 127)",
+          "return": [
+            [
+              "/",
+              "right",
+              "400",
+              "7:8",
+              "7:8"
+            ]
+          ]
+        }
+      ]
+    },
+    "extra": null,
+    "trace": [
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "62cbdfe96638176ffc4e5081b5a89ec00708bd6f2a36ad34bcd45997459b2013",
+        "first": [
+          0
+        ],
+        "last": [
+          1
+        ]
+      },
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "62cbdfe96638176ffc4e5081b5a89ec00708bd6f2a36ad34bcd45997459b2013",
+        "first": [
+          0
+        ],
+        "last": [
+          1
+        ]
+      }
+    ]
+  },
+  "mask": {
+    "base": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "output",
+            "core"
+          ],
+          "when": "true",
+          "argument": "(x % 150)",
+          "return": [
+            [
+              "%",
+              "left",
+              "4",
+              "7:8",
+              "7:8"
+            ]
+          ]
+        }
+      ]
+    },
+    "extra": null,
+    "trace": [
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "949d4d3fe62dd4b7337e29c37a12b1ad7c1439cb847d3a24909bdda07073a2a3",
+        "first": [
+          0
+        ],
+        "last": [
+          15
+        ]
+      },
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "949d4d3fe62dd4b7337e29c37a12b1ad7c1439cb847d3a24909bdda07073a2a3",
+        "first": [
+          0
+        ],
+        "last": [
+          15
+        ]
+      }
+    ]
+  },
+  "joint": {
+    "base": {
+      "status": "known",
+      "routes": [
+        {
+          "path": [
+            "output",
+            "core"
+          ],
+          "when": "true",
+          "argument": "((x % 151) + 2040)",
+          "return": [
+            [
+              "+",
+              "left",
+              "3",
+              "8:9",
+              "8:9"
+            ],
+            [
+              "-",
+              "right",
+              "100",
+              "9:8",
+              "9:8"
+            ]
+          ]
+        }
+      ]
+    },
+    "extra": null,
+    "trace": [
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "01b75d0bd181ccde278ff85d67bd4726a5e40f51113998ceccefbdfd34cc4443",
+        "first": [
+          2040
+        ],
+        "last": [
+          2055
+        ]
+      },
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "01b75d0bd181ccde278ff85d67bd4726a5e40f51113998ceccefbdfd34cc4443",
+        "first": [
+          2040
+        ],
+        "last": [
+          2055
+        ]
+      }
+    ]
+  },
+  "repeat": {
+    "base": {
+      "status": "unknown",
+      "reason": "unsupported or potentially trapping expression at 7:12"
+    },
+    "extra": {
+      "status": "known",
+      "before": {
+        "code": [
+          [
+            "input"
+          ],
+          [
+            "call",
+            0,
+            "6:9"
+          ],
+          [
+            "+",
+            1,
+            1,
+            "7:8"
+          ]
+        ],
+        "result": 2,
+        "arguments": [
+          "x"
+        ]
+      },
+      "after": {
+        "code": [
+          [
+            "input"
+          ],
+          [
+            "call",
+            0,
+            "6:9"
+          ],
+          [
+            "+",
+            1,
+            1,
+            "7:8"
+          ]
+        ],
+        "result": 2,
+        "arguments": [
+          "x"
+        ]
+      }
+    },
+    "trace": [
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "6726e663fcffed7a86bbed90e11ab99abeac3c0000cd82c26de4f69dfc750e9c",
+        "first": [
+          0
+        ],
+        "last": [
+          18446744073709551615
+        ]
+      },
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "6726e663fcffed7a86bbed90e11ab99abeac3c0000cd82c26de4f69dfc750e9c",
+        "first": [
+          0
+        ],
+        "last": [
+          18446744073709551615
+        ]
+      }
+    ]
+  },
+  "double": {
+    "base": {
+      "status": "unknown",
+      "reason": "unsupported or potentially trapping expression at 7:12"
+    },
+    "extra": {
+      "status": "known",
+      "before": {
+        "code": [
+          [
+            "input"
+          ],
+          [
+            "call",
+            0,
+            "6:9"
+          ],
+          [
+            "call",
+            1,
+            "7:12"
+          ],
+          [
+            "+",
+            1,
+            2,
+            "7:8"
+          ]
+        ],
+        "result": 3,
+        "arguments": [
+          "x",
+          "(x / 2)"
+        ]
+      },
+      "after": {
+        "code": [
+          [
+            "input"
+          ],
+          [
+            "call",
+            0,
+            "6:9"
+          ],
+          [
+            "call",
+            1,
+            "7:12"
+          ],
+          [
+            "+",
+            1,
+            2,
+            "7:8"
+          ]
+        ],
+        "result": 3,
+        "arguments": [
+          "x",
+          "(x / 2)"
+        ]
+      }
+    },
+    "trace": [
+      {
+        "inputs": 4096,
+        "calls": 8192,
+        "sha256": "69d5c697b113ba20ccc8604de09afd5dbb9e379ef4bc3ccd29b13efe99eba05a",
+        "first": [
+          0,
+          0
+        ],
+        "last": [
+          18446744073709551615,
+          9223372036854775807
+        ]
+      },
+      {
+        "inputs": 4096,
+        "calls": 8192,
+        "sha256": "69d5c697b113ba20ccc8604de09afd5dbb9e379ef4bc3ccd29b13efe99eba05a",
+        "first": [
+          0,
+          0
+        ],
+        "last": [
+          18446744073709551615,
+          9223372036854775807
+        ]
+      }
+    ]
+  },
+  "discard": {
+    "base": {
+      "status": "unknown",
+      "reason": "expected single use of bound result at 7:12"
+    },
+    "extra": {
+      "status": "unknown",
+      "reason": "unused operation"
+    },
+    "trace": [
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "6726e663fcffed7a86bbed90e11ab99abeac3c0000cd82c26de4f69dfc750e9c",
+        "first": [
+          0
+        ],
+        "last": [
+          18446744073709551615
+        ]
+      },
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "6726e663fcffed7a86bbed90e11ab99abeac3c0000cd82c26de4f69dfc750e9c",
+        "first": [
+          0
+        ],
+        "last": [
+          18446744073709551615
+        ]
+      }
+    ]
+  },
+  "branch": {
+    "base": {
+      "status": "unknown",
+      "reason": "nonlinear use of bound result at 7:1"
+    },
+    "extra": {
+      "status": "unknown",
+      "reason": "unsupported statement at 7:1"
+    },
+    "trace": [
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "6726e663fcffed7a86bbed90e11ab99abeac3c0000cd82c26de4f69dfc750e9c",
+        "first": [
+          0
+        ],
+        "last": [
+          18446744073709551615
+        ]
+      },
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "6726e663fcffed7a86bbed90e11ab99abeac3c0000cd82c26de4f69dfc750e9c",
+        "first": [
+          0
+        ],
+        "last": [
+          18446744073709551615
+        ]
+      }
+    ]
+  },
+  "range": {
+    "base": {
+      "status": "unknown",
+      "reason": "possible range write trap at 6:1"
+    },
+    "extra": {
+      "status": "unknown",
+      "reason": "unsupported write at 6:1"
+    },
+    "trace": [
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "6726e663fcffed7a86bbed90e11ab99abeac3c0000cd82c26de4f69dfc750e9c",
+        "first": [
+          0
+        ],
+        "last": [
+          18446744073709551615
+        ]
+      },
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "6726e663fcffed7a86bbed90e11ab99abeac3c0000cd82c26de4f69dfc750e9c",
+        "first": [
+          0
+        ],
+        "last": [
+          18446744073709551615
+        ]
+      }
+    ]
+  },
+  "alias": {
+    "base": {
+      "status": "unknown",
+      "reason": "unsupported or potentially trapping expression at 8:16"
+    },
+    "extra": {
+      "status": "known",
+      "before": {
+        "code": [
+          [
+            "input"
+          ],
+          [
+            "call",
+            0,
+            "6:9"
+          ],
+          [
+            "+",
+            1,
+            1,
+            "8:8"
+          ]
+        ],
+        "result": 2,
+        "arguments": [
+          "x"
+        ]
+      },
+      "after": {
+        "code": [
+          [
+            "input"
+          ],
+          [
+            "call",
+            0,
+            "6:9"
+          ],
+          [
+            "+",
+            1,
+            1,
+            "8:8"
+          ]
+        ],
+        "result": 2,
+        "arguments": [
+          "x"
+        ]
+      }
+    },
+    "trace": [
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "6726e663fcffed7a86bbed90e11ab99abeac3c0000cd82c26de4f69dfc750e9c",
+        "first": [
+          0
+        ],
+        "last": [
+          18446744073709551615
+        ]
+      },
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "6726e663fcffed7a86bbed90e11ab99abeac3c0000cd82c26de4f69dfc750e9c",
+        "first": [
+          0
+        ],
+        "last": [
+          18446744073709551615
+        ]
+      }
+    ]
+  },
+  "fan": {
+    "base": {
+      "status": "unknown",
+      "reason": "unsupported or potentially trapping expression at 8:12"
+    },
+    "extra": {
+      "status": "known",
+      "before": {
+        "code": [
+          [
+            "input"
+          ],
+          [
+            "call",
+            0,
+            "6:9"
+          ],
+          [
+            "constant",
+            3
+          ],
+          [
+            "*",
+            1,
+            2,
+            "7:9"
+          ],
+          [
+            "+",
+            3,
+            1,
+            "8:8"
+          ]
+        ],
+        "result": 4,
+        "arguments": [
+          "(x / 4)"
+        ]
+      },
+      "after": {
+        "code": [
+          [
+            "input"
+          ],
+          [
+            "call",
+            0,
+            "6:9"
+          ],
+          [
+            "constant",
+            3
+          ],
+          [
+            "*",
+            1,
+            2,
+            "7:9"
+          ],
+          [
+            "+",
+            3,
+            1,
+            "8:8"
+          ]
+        ],
+        "result": 4,
+        "arguments": [
+          "(x / 4)"
+        ]
+      }
+    },
+    "trace": [
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "c84b3fc5f8fd64f8ec0b32ffb6091dbc2c1d94e313ac31895cd70ca6b2f93dc3",
+        "first": [
+          0
+        ],
+        "last": [
+          4611686018427387903
+        ]
+      },
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "c84b3fc5f8fd64f8ec0b32ffb6091dbc2c1d94e313ac31895cd70ca6b2f93dc3",
+        "first": [
+          0
+        ],
+        "last": [
+          4611686018427387903
+        ]
+      }
+    ]
+  },
+  "denom": {
+    "base": {
+      "status": "unknown",
+      "reason": "unsupported or potentially trapping expression at 7:20"
+    },
+    "extra": {
+      "status": "known",
+      "before": {
+        "code": [
+          [
+            "input"
+          ],
+          [
+            "call",
+            0,
+            "6:9"
+          ],
+          [
+            "constant",
+            100
+          ],
+          [
+            "+",
+            1,
+            2,
+            "7:9"
+          ],
+          [
+            "/",
+            3,
+            1,
+            "7:8"
+          ]
+        ],
+        "result": 4,
+        "arguments": [
+          "x"
+        ]
+      },
+      "after": {
+        "code": [
+          [
+            "input"
+          ],
+          [
+            "call",
+            0,
+            "6:9"
+          ],
+          [
+            "constant",
+            100
+          ],
+          [
+            "+",
+            1,
+            2,
+            "7:9"
+          ],
+          [
+            "/",
+            3,
+            1,
+            "7:8"
+          ]
+        ],
+        "result": 4,
+        "arguments": [
+          "x"
+        ]
+      }
+    },
+    "trace": [
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "6726e663fcffed7a86bbed90e11ab99abeac3c0000cd82c26de4f69dfc750e9c",
+        "first": [
+          0
+        ],
+        "last": [
+          18446744073709551615
+        ]
+      },
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "6726e663fcffed7a86bbed90e11ab99abeac3c0000cd82c26de4f69dfc750e9c",
+        "first": [
+          0
+        ],
+        "last": [
+          18446744073709551615
+        ]
+      }
+    ]
+  },
+  "cancel": {
+    "base": {
+      "status": "unknown",
+      "reason": "unsupported or potentially trapping expression at 7:12"
+    },
+    "extra": {
+      "status": "known",
+      "before": {
+        "code": [
+          [
+            "input"
+          ],
+          [
+            "call",
+            0,
+            "6:9"
+          ],
+          [
+            "-",
+            1,
+            1,
+            "7:8"
+          ]
+        ],
+        "result": 2,
+        "arguments": [
+          "x"
+        ]
+      },
+      "after": {
+        "code": [
+          [
+            "input"
+          ],
+          [
+            "call",
+            0,
+            "6:9"
+          ],
+          [
+            "-",
+            1,
+            1,
+            "7:8"
+          ]
+        ],
+        "result": 2,
+        "arguments": [
+          "x"
+        ]
+      }
+    },
+    "trace": [
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "6726e663fcffed7a86bbed90e11ab99abeac3c0000cd82c26de4f69dfc750e9c",
+        "first": [
+          0
+        ],
+        "last": [
+          18446744073709551615
+        ]
+      },
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "6726e663fcffed7a86bbed90e11ab99abeac3c0000cd82c26de4f69dfc750e9c",
+        "first": [
+          0
+        ],
+        "last": [
+          18446744073709551615
+        ]
+      }
+    ]
+  },
+  "wide": {
+    "base": {
+      "status": "unknown",
+      "reason": "unsupported or potentially trapping expression at 7:12"
+    },
+    "extra": {
+      "status": "known",
+      "before": {
+        "code": [
+          [
+            "input"
+          ],
+          [
+            "call",
+            0,
+            "6:9"
+          ],
+          [
+            "+",
+            1,
+            1,
+            "7:8"
+          ]
+        ],
+        "result": 2,
+        "arguments": [
+          "x"
+        ]
+      },
+      "after": {
+        "code": [
+          [
+            "input"
+          ],
+          [
+            "call",
+            0,
+            "6:9"
+          ],
+          [
+            "+",
+            1,
+            1,
+            "7:8"
+          ]
+        ],
+        "result": 2,
+        "arguments": [
+          "x"
+        ]
+      }
+    },
+    "trace": [
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "6726e663fcffed7a86bbed90e11ab99abeac3c0000cd82c26de4f69dfc750e9c",
+        "first": [
+          0
+        ],
+        "last": [
+          18446744073709551615
+        ]
+      },
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "6726e663fcffed7a86bbed90e11ab99abeac3c0000cd82c26de4f69dfc750e9c",
+        "first": [
+          0
+        ],
+        "last": [
+          18446744073709551615
+        ]
+      }
+    ]
+  },
+  "same": {
+    "base": {
+      "status": "unknown",
+      "reason": "unsupported or potentially trapping expression at 7:12"
+    },
+    "extra": {
+      "status": "known",
+      "before": {
+        "code": [
+          [
+            "input"
+          ],
+          [
+            "call",
+            0,
+            "6:9"
+          ],
+          [
+            "call",
+            1,
+            "7:12"
+          ],
+          [
+            "+",
+            1,
+            2,
+            "7:8"
+          ]
+        ],
+        "result": 3,
+        "arguments": [
+          "x",
+          "x"
+        ]
+      },
+      "after": {
+        "code": [
+          [
+            "input"
+          ],
+          [
+            "call",
+            0,
+            "6:9"
+          ],
+          [
+            "call",
+            1,
+            "7:12"
+          ],
+          [
+            "+",
+            1,
+            2,
+            "7:8"
+          ]
+        ],
+        "result": 3,
+        "arguments": [
+          "x",
+          "x"
+        ]
+      }
+    },
+    "trace": [
+      {
+        "inputs": 4096,
+        "calls": 8192,
+        "sha256": "acaaf90bd728257b58b1698f23fb3a187c6dbb99623cb4fb04a54e2d245d1873",
+        "first": [
+          0,
+          0
+        ],
+        "last": [
+          18446744073709551615,
+          18446744073709551615
+        ]
+      },
+      {
+        "inputs": 4096,
+        "calls": 8192,
+        "sha256": "acaaf90bd728257b58b1698f23fb3a187c6dbb99623cb4fb04a54e2d245d1873",
+        "first": [
+          0,
+          0
+        ],
+        "last": [
+          18446744073709551615,
+          18446744073709551615
+        ]
+      }
+    ]
+  },
+  "reverse": {
+    "base": {
+      "status": "unknown",
+      "reason": "unsupported or potentially trapping expression at 7:18"
+    },
+    "extra": {
+      "status": "known",
+      "before": {
+        "code": [
+          [
+            "input"
+          ],
+          [
+            "call",
+            0,
+            "6:9"
+          ],
+          [
+            "constant",
+            100
+          ],
+          [
+            "*",
+            1,
+            2,
+            "7:8"
+          ],
+          [
+            "call",
+            1,
+            "7:18"
+          ],
+          [
+            "+",
+            3,
+            4,
+            "7:8"
+          ]
+        ],
+        "result": 5,
+        "arguments": [
+          "(x / 2)",
+          "x"
+        ]
+      },
+      "after": {
+        "code": [
+          [
+            "input"
+          ],
+          [
+            "call",
+            0,
+            "6:9"
+          ],
+          [
+            "constant",
+            100
+          ],
+          [
+            "*",
+            1,
+            2,
+            "7:8"
+          ],
+          [
+            "call",
+            1,
+            "7:18"
+          ],
+          [
+            "+",
+            3,
+            4,
+            "7:8"
+          ]
+        ],
+        "result": 5,
+        "arguments": [
+          "(x / 2)",
+          "x"
+        ]
+      }
+    },
+    "trace": [
+      {
+        "inputs": 4096,
+        "calls": 8192,
+        "sha256": "443fbb22d29185e3b1f133bc7011b5eb5ac6fefc31a680165dc93b0a7f3532ff",
+        "first": [
+          0,
+          0
+        ],
+        "last": [
+          9223372036854775807,
+          18446744073709551615
+        ]
+      },
+      {
+        "inputs": 4096,
+        "calls": 8192,
+        "sha256": "443fbb22d29185e3b1f133bc7011b5eb5ac6fefc31a680165dc93b0a7f3532ff",
+        "first": [
+          0,
+          0
+        ],
+        "last": [
+          9223372036854775807,
+          18446744073709551615
+        ]
+      }
+    ]
+  },
+  "second": {
+    "base": {
+      "status": "unknown",
+      "reason": "expected single use of bound result at 7:9"
+    },
+    "extra": {
+      "status": "known",
+      "before": {
+        "code": [
+          [
+            "input"
+          ],
+          [
+            "call",
+            0,
+            "6:9"
+          ],
+          [
+            "call",
+            1,
+            "7:9"
+          ],
+          [
+            "constant",
+            100
+          ],
+          [
+            "*",
+            2,
+            3,
+            "8:8"
+          ],
+          [
+            "+",
+            4,
+            1,
+            "8:8"
+          ]
+        ],
+        "result": 5,
+        "arguments": [
+          "(x % 256)",
+          "x"
+        ]
+      },
+      "after": {
+        "code": [
+          [
+            "input"
+          ],
+          [
+            "call",
+            0,
+            "6:9"
+          ],
+          [
+            "call",
+            1,
+            "7:9"
+          ],
+          [
+            "constant",
+            100
+          ],
+          [
+            "*",
+            2,
+            3,
+            "8:8"
+          ],
+          [
+            "+",
+            4,
+            1,
+            "8:8"
+          ]
+        ],
+        "result": 5,
+        "arguments": [
+          "(x % 256)",
+          "x"
+        ]
+      }
+    },
+    "trace": [
+      {
+        "inputs": 4096,
+        "calls": 8192,
+        "sha256": "81e9a3bbdc4c2bae909c629ddd0d802ff74623b9fe5b9d303d4c686d77308e5f",
+        "first": [
+          0,
+          0
+        ],
+        "last": [
+          255,
+          18446744073709551615
+        ]
+      },
+      {
+        "inputs": 4096,
+        "calls": 8192,
+        "sha256": "81e9a3bbdc4c2bae909c629ddd0d802ff74623b9fe5b9d303d4c686d77308e5f",
+        "first": [
+          0,
+          0
+        ],
+        "last": [
+          255,
+          18446744073709551615
+        ]
+      }
+    ]
+  },
+  "outside": {
+    "base": {
+      "status": "unknown",
+      "reason": "unsupported or potentially trapping expression at 7:12"
+    },
+    "extra": {
+      "status": "known",
+      "before": {
+        "code": [
+          [
+            "input"
+          ],
+          [
+            "call",
+            0,
+            "6:9"
+          ],
+          [
+            "call",
+            1,
+            "7:12"
+          ],
+          [
+            "+",
+            1,
+            2,
+            "7:8"
+          ]
+        ],
+        "result": 3,
+        "arguments": [
+          "((x % 128) + 3000)",
+          "((x % 128) + 4000)"
+        ]
+      },
+      "after": {
+        "code": [
+          [
+            "input"
+          ],
+          [
+            "call",
+            0,
+            "6:9"
+          ],
+          [
+            "call",
+            1,
+            "7:12"
+          ],
+          [
+            "+",
+            1,
+            2,
+            "7:8"
+          ]
+        ],
+        "result": 3,
+        "arguments": [
+          "((x % 128) + 3000)",
+          "((x % 128) + 4000)"
+        ]
+      }
+    },
+    "trace": [
+      {
+        "inputs": 4096,
+        "calls": 8192,
+        "sha256": "2a9c8084b871d729734132d9eb5b5b994c602143a6210d3ace46f19ae22a469b",
+        "first": [
+          3000,
+          4000
+        ],
+        "last": [
+          3127,
+          4127
+        ]
+      },
+      {
+        "inputs": 4096,
+        "calls": 8192,
+        "sha256": "2a9c8084b871d729734132d9eb5b5b994c602143a6210d3ace46f19ae22a469b",
+        "first": [
+          3000,
+          4000
+        ],
+        "last": [
+          3127,
+          4127
+        ]
+      }
+    ]
+  },
+  "firstmask": {
+    "base": {
+      "status": "unknown",
+      "reason": "unsupported or potentially trapping expression at 7:17"
+    },
+    "extra": {
+      "status": "known",
+      "before": {
+        "code": [
+          [
+            "input"
+          ],
+          [
+            "call",
+            0,
+            "6:9"
+          ],
+          [
+            "constant",
+            16
+          ],
+          [
+            "/",
+            1,
+            2,
+            "7:8"
+          ],
+          [
+            "call",
+            1,
+            "7:17"
+          ],
+          [
+            "+",
+            3,
+            4,
+            "7:8"
+          ]
+        ],
+        "result": 5,
+        "arguments": [
+          "x",
+          "(x / 2)"
+        ]
+      },
+      "after": {
+        "code": [
+          [
+            "input"
+          ],
+          [
+            "call",
+            0,
+            "6:9"
+          ],
+          [
+            "constant",
+            16
+          ],
+          [
+            "/",
+            1,
+            2,
+            "7:8"
+          ],
+          [
+            "call",
+            1,
+            "7:17"
+          ],
+          [
+            "+",
+            3,
+            4,
+            "7:8"
+          ]
+        ],
+        "result": 5,
+        "arguments": [
+          "x",
+          "(x / 2)"
+        ]
+      }
+    },
+    "trace": [
+      {
+        "inputs": 4096,
+        "calls": 8192,
+        "sha256": "69d5c697b113ba20ccc8604de09afd5dbb9e379ef4bc3ccd29b13efe99eba05a",
+        "first": [
+          0,
+          0
+        ],
+        "last": [
+          18446744073709551615,
+          9223372036854775807
+        ]
+      },
+      {
+        "inputs": 4096,
+        "calls": 8192,
+        "sha256": "69d5c697b113ba20ccc8604de09afd5dbb9e379ef4bc3ccd29b13efe99eba05a",
+        "first": [
+          0,
+          0
+        ],
+        "last": [
+          18446744073709551615,
+          9223372036854775807
+        ]
+      }
+    ]
+  },
+  "samecancel": {
+    "base": {
+      "status": "unknown",
+      "reason": "unsupported or potentially trapping expression at 7:12"
+    },
+    "extra": {
+      "status": "known",
+      "before": {
+        "code": [
+          [
+            "input"
+          ],
+          [
+            "call",
+            0,
+            "6:9"
+          ],
+          [
+            "call",
+            1,
+            "7:12"
+          ],
+          [
+            "-",
+            1,
+            2,
+            "7:8"
+          ]
+        ],
+        "result": 3,
+        "arguments": [
+          "x",
+          "x"
+        ]
+      },
+      "after": {
+        "code": [
+          [
+            "input"
+          ],
+          [
+            "call",
+            0,
+            "6:9"
+          ],
+          [
+            "call",
+            1,
+            "7:12"
+          ],
+          [
+            "-",
+            1,
+            2,
+            "7:8"
+          ]
+        ],
+        "result": 3,
+        "arguments": [
+          "x",
+          "x"
+        ]
+      }
+    },
+    "trace": [
+      {
+        "inputs": 4096,
+        "calls": 8192,
+        "sha256": "acaaf90bd728257b58b1698f23fb3a187c6dbb99623cb4fb04a54e2d245d1873",
+        "first": [
+          0,
+          0
+        ],
+        "last": [
+          18446744073709551615,
+          18446744073709551615
+        ]
+      },
+      {
+        "inputs": 4096,
+        "calls": 8192,
+        "sha256": "acaaf90bd728257b58b1698f23fb3a187c6dbb99623cb4fb04a54e2d245d1873",
+        "first": [
+          0,
+          0
+        ],
+        "last": [
+          18446744073709551615,
+          18446744073709551615
+        ]
+      }
+    ]
+  },
+  "dependent": {
+    "base": {
+      "status": "unknown",
+      "reason": "unsupported or potentially trapping expression at 7:12"
+    },
+    "extra": {
+      "status": "unknown",
+      "reason": "unsupported or potentially trapping expression at 7:17"
+    },
+    "trace": [
+      {
+        "inputs": 4096,
+        "calls": 8192,
+        "sha256": "ade13a22592a334f6912b90517187c09053e9f1b69a7d6e99dcada7f4b453c1a",
+        "first": [
+          0,
+          1
+        ],
+        "last": [
+          18446744073709551615,
+          32
+        ]
+      },
+      {
+        "inputs": 4096,
+        "calls": 8192,
+        "sha256": "fe617aa2dda82748fe91084bd620318dd8d02bbe6feae962379b10a0c8c91eea",
+        "first": [
+          0,
+          1
+        ],
+        "last": [
+          18446744073709551615,
+          32
+        ]
+      }
+    ]
+  },
+  "third": {
+    "base": {
+      "status": "unknown",
+      "reason": "unsupported or potentially trapping expression at 7:26"
+    },
+    "extra": {
+      "status": "unknown",
+      "reason": "more than two calls"
+    },
+    "trace": [
+      {
+        "inputs": 4096,
+        "calls": 12288,
+        "sha256": "0c372a2aeabe3e7f90fedb5e22bee8b70e7241499318256da2cb576c3cb5d915",
+        "first": [
+          0,
+          0,
+          0
+        ],
+        "last": [
+          18446744073709551615,
+          9223372036854775807,
+          6148914691236517205
+        ]
+      },
+      {
+        "inputs": 4096,
+        "calls": 12288,
+        "sha256": "0c372a2aeabe3e7f90fedb5e22bee8b70e7241499318256da2cb576c3cb5d915",
+        "first": [
+          0,
+          0,
+          0
+        ],
+        "last": [
+          18446744073709551615,
+          9223372036854775807,
+          6148914691236517205
+        ]
+      }
+    ]
+  },
+  "control": {
+    "base": {
+      "status": "unknown",
+      "reason": "nonlinear use of bound result at 7:1"
+    },
+    "extra": {
+      "status": "unknown",
+      "reason": "unsupported statement at 7:1"
+    },
+    "trace": [
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "6726e663fcffed7a86bbed90e11ab99abeac3c0000cd82c26de4f69dfc750e9c",
+        "first": [
+          0
+        ],
+        "last": [
+          18446744073709551615
+        ]
+      },
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "6726e663fcffed7a86bbed90e11ab99abeac3c0000cd82c26de4f69dfc750e9c",
+        "first": [
+          0
+        ],
+        "last": [
+          18446744073709551615
+        ]
+      }
+    ]
+  },
+  "unused": {
+    "base": {
+      "status": "unknown",
+      "reason": "expected single use of bound result at 7:8"
+    },
+    "extra": {
+      "status": "unknown",
+      "reason": "unused operation"
+    },
+    "trace": [
+      {
+        "inputs": 4096,
+        "calls": 8192,
+        "sha256": "69d5c697b113ba20ccc8604de09afd5dbb9e379ef4bc3ccd29b13efe99eba05a",
+        "first": [
+          0,
+          0
+        ],
+        "last": [
+          18446744073709551615,
+          9223372036854775807
+        ]
+      },
+      {
+        "inputs": 4096,
+        "calls": 8192,
+        "sha256": "69d5c697b113ba20ccc8604de09afd5dbb9e379ef4bc3ccd29b13efe99eba05a",
+        "first": [
+          0,
+          0
+        ],
+        "last": [
+          18446744073709551615,
+          9223372036854775807
+        ]
+      }
+    ]
+  },
+  "bounded": {
+    "base": {
+      "status": "unknown",
+      "reason": "possible range write trap at 6:1"
+    },
+    "extra": {
+      "status": "unknown",
+      "reason": "unsupported write at 6:1"
+    },
+    "trace": [
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "6726e663fcffed7a86bbed90e11ab99abeac3c0000cd82c26de4f69dfc750e9c",
+        "first": [
+          0
+        ],
+        "last": [
+          18446744073709551615
+        ]
+      },
+      {
+        "inputs": 4096,
+        "calls": 4096,
+        "sha256": "6726e663fcffed7a86bbed90e11ab99abeac3c0000cd82c26de4f69dfc750e9c",
+        "first": [
+          0
+        ],
+        "last": [
+          18446744073709551615
+        ]
+      }
+    ]
+  }
+}
