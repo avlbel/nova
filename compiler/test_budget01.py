@@ -108,3 +108,16 @@ class BudgetTests(unittest.TestCase):
             self.assertFalse(limited.visible)
             self.assertEqual(limited.xs, [32, 64, 96])
             self.assertEqual(fetch((2**64-1,)), {2**64-1: (31, 31)})
+
+    def test_priority_uses_any_witness_not_only_first(self):
+        from impact.budget.priority import preference, window
+        preferred, checks = preference(analyze(*sources("factor")))
+        self.assertEqual(preferred, set(range(512)))
+        self.assertEqual(checks, 2048)
+        p = analyze(*window())
+        preferred, checks = preference(p)
+        self.assertEqual(preferred, set(range(0, 2048, 4)))
+        self.assertEqual(checks, 1536)
+        result = select(p, "scan", 8, equal, preferred=preferred)
+        self.assertEqual(result.queries, list(range(0, 32, 4)))
+        self.assertEqual(result.xs[0], 1)

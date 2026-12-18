@@ -19,10 +19,10 @@ def packed(xs):
     return " ".join(map(str, xs))
 
 
-def batches(effects, old, new):
+def batches(effects, old, new, *, methods=METHODS, preferred=None):
     """Only these fresh target processes may supply input to the capped selectors."""
     choices = {}
-    for method in METHODS:
+    for method in methods:
         prior = []
         for limit in LIMITS:
             log = []
@@ -35,7 +35,7 @@ def batches(effects, old, new):
                 values.update({a: (v[a], w[a]) for a in args})
                 return values
 
-            s = select(effects, method, limit, fetch)
+            s = select(effects, method, limit, fetch, preferred=preferred)
             assert s.queries == log and log[:len(prior)] == prior
             assert len(set(s.xs)) == 3 and all(x in DOMAIN for x in s.xs)
             choices[method, limit] = s, values
