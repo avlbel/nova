@@ -1,5 +1,15 @@
 # Исследования Nova — передача в Codex
 
+## 18 декабря 2026 года. P3, исследование путей shift и local завершено
+
+База `0955526` после [#77](https://github.com/avlbel/nova/pull/77), ветка `research/p3-consumer-paths`. План `07002a3`, примеры и тесты `6fbe5a6`, реализация `dcd3d5e`, дополнительный план `6989d6c`, данные `ce4e960`. [Отчёт](compiler/impact/paths/README.md) · [матрица](compiler/impact/paths/matrix.csv) · [планы и счётчики](compiler/impact/paths/evidence.json) · [остановки](compiler/impact/paths/traps.json) · [расчёт](compiler/impact/paths/sweep.csv).
+
+- При лимите 64 парных запроса на 128 парах #76 получено 83 из 83 прогнозов вместо 59. Доказательство границы суммы вернуло 16, однократное использование привязки ещё 8. В отдельной модели Python для этих двух шаблонов один запрос дал первый изменившийся вход во всех 766 случаях с различием среди 1024 вариантов. Это следствие единственного возможного изменённого аргумента в данном диапазоне.
+- На 12 контролях #77 осталось 8 из 10, на 12 новых получено 6 из 10. У полной таблицы на новых также 6 прогнозов, ещё 4 изменения нашли резервные пробы. Все пять запланированных отказов сохранены. Новые режимы включаются явно. Обязательные проверки, семантика и компилятор сохранены. Новых опытов с агентами и измерений нативной скорости нет.
+- Из `compiler/` — `python3 impact/paths/study.py`, `python3 impact/paths/study.py --example joint`, `python3 impact/paths/study.py --verify`, `python3 impact/paths/sweep.py` и `python3 -m unittest test_paths01 test_delta01 test_transfer01 test_budget01 test_returns01 test_arguments01 test_guardtrial01 test_guards01 test_rare01 test_trials01 test_impact01`. Для пересборки нужны cc с C11 и tiktoken с o200k_base. Матрица и JSON совпали на GCC 14.2, Clang 19.1.7 и GCC с ASan/UBSan. Прошли 362 теста, отдельно 80 профильных с флагом санитайзеров. Перепроверены 135 прежних CSV.
+
+**Далее — [P3, повторное использование результата](ROADMAP.md).** Сравнить два чтения результата одного вызова в repeat с двумя вызовами в double и с двумя вызовами на одном аргументе. Проверить порядок вызовов, первую ошибку и её позицию до расширения поддерживаемых форм.
+
 ## 18 декабря 2026 года. P3, проверка условий правки завершена
 
 База `b1a24b2` после [#76](https://github.com/avlbel/nova/pull/76), ветка `research/p3-target-delta`. План `0adea10`, контроли и хеши `07440a3`, анализ и данные `a70c90e`. [Отчёт](compiler/impact/delta/README.md) · [матрица](compiler/impact/delta/matrix.csv) · [подсказки](compiler/impact/delta/evidence.json) · [остановки](compiler/impact/delta/traps.json).
@@ -8,7 +18,7 @@
 - На 12 новых контролях прежний приоритет дал 3, новый combined 8, полная таблица 10 из 10. В broad множество кандидатов охватило весь диапазон, в helper анализ цели отказал. Ни одной потери относительно приоритета в обеих сериях. Изменение диагностики у потребителя возможно даже при равных ответах цели. Обязательные проверки, обычные режимы и компилятор сохранены. Новых опытов с агентами и измерений нативной скорости нет.
 - Из `compiler/` — `python3 impact/delta/study.py`, `python3 impact/delta/study.py --verify`, `python3 impact/delta/study.py --example swap` и `python3 -m unittest test_delta01 test_transfer01 test_budget01 test_returns01 test_arguments01 test_guardtrial01 test_guards01 test_rare01 test_trials01 test_impact01`. Для пересчёта нужны cc с C11 и tiktoken с o200k_base. Таблицы и JSON совпали с GCC 14.2, Clang 19.1.7 и GCC с ASan/UBSan. Прошли 355 тестов, отдельно 73 с флагом санитайзеров. Перепроверены #75, #76 и контрольные суммы 132 прежних CSV.
 
-**Далее — [P3, отказы shift и local](ROADMAP.md).** Проверить границы сложения при передаче аргумента и раздельно локальные привязки возвращаемого значения. Учитывать аргументы вне таблицы, порядок эффектов и первую остановку.
+Отказы shift и local разобраны в [следующем опыте](compiler/impact/paths/README.md).
 
 ## 18 декабря 2026 года. P3, проверка переноса на новые программы завершена
 
