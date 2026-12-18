@@ -61,7 +61,8 @@ class WitnessTests(unittest.TestCase):
         cmd = [sys.executable, "impact/witness/probe.py"]
         with tempfile.TemporaryDirectory() as d:
             paths = [Path(d)/n for n in ("before.nova", "after.nova")]
-            for name, options, status in (("renamed", ["--entry", "total", "--target", "fee"], 0),
+            for name, options, status in (("renamed", ["--entry", "total", "--target", "fee"], 1),
+                                          ("renamed", ["--entry", "total", "--target", "fee", "--probes", "4"], 0),
                                           ("cancel", [], 1), ("bad", [], 2)):
                 data = [s.replace("\n", "\r\n").encode() for s in texts(name)]
                 for path, content in zip(paths, data):
