@@ -1,0 +1,386 @@
+{
+  "repeat": {
+    "compact": 137,
+    "output": {
+      "sources": [
+        "88d4d674cf85c8d3707ce581692ea05d42413510e82aef3df097c620e4f33bd2",
+        "ce0e7d4f1f8184f7194f1f14997384ed9905bf6083e4e56345b019e9ce620681"
+      ],
+      "entry": "output",
+      "target": "core",
+      "method": "direct",
+      "status": "difference",
+      "x": 317,
+      "before": "14",
+      "after": "16",
+      "predicted": false,
+      "domain": [
+        0,
+        2047
+      ],
+      "budget": 0,
+      "batches": [],
+      "probes": [
+        317,
+        0,
+        1
+      ]
+    }
+  },
+  "double": {
+    "compact": 131,
+    "output": {
+      "sources": [
+        "8744af88783824da24dfb2058a01c6214253be11fb803907dd47248d099c276e",
+        "da685404dfd9768c2fd08ce4ef02f7ce1f8ab7550bf63888ed65e6f5885f499f"
+      ],
+      "entry": "output",
+      "target": "core",
+      "method": "direct",
+      "status": "difference",
+      "x": 463,
+      "before": "15",
+      "after": "16",
+      "predicted": false,
+      "domain": [
+        0,
+        2047
+      ],
+      "budget": 0,
+      "batches": [],
+      "probes": [
+        463,
+        926,
+        927
+      ]
+    }
+  },
+  "same": {
+    "compact": 135,
+    "output": {
+      "sources": [
+        "63c846cc08684370af44bae4b8dcc4f4871cbb8f5d1f6d50fb83444c2d0151ed",
+        "e273f83a72d31e79fbf256862a340a52cf02146b16e206c4918aac39049e347c"
+      ],
+      "entry": "output",
+      "target": "core",
+      "method": "direct",
+      "status": "difference",
+      "x": 317,
+      "before": "14",
+      "after": "16",
+      "predicted": false,
+      "domain": [
+        0,
+        2047
+      ],
+      "budget": 0,
+      "batches": [],
+      "probes": [
+        317,
+        0,
+        1
+      ]
+    }
+  },
+  "edge": {
+    "compact": 140,
+    "output": {
+      "sources": [
+        "d8937257eb40fe7b2aec72cb4aeda67c4824144f54d5ad9f703f155e963486cb",
+        "9b204c1bdff7f7c41a1a3dd1e9a1c67532253db930091e50418a03c5fb0cc9d9"
+      ],
+      "entry": "output",
+      "target": "core",
+      "method": "direct",
+      "status": "difference",
+      "x": 7,
+      "before": "7",
+      "after": "8",
+      "predicted": false,
+      "domain": [
+        0,
+        2047
+      ],
+      "budget": 0,
+      "batches": [],
+      "probes": [
+        7,
+        15,
+        23
+      ]
+    }
+  },
+  "middle": {
+    "compact": 124,
+    "output": {
+      "sources": [
+        "7ed69e3a4b50444283efac57b8e9865d0c10321d3571cdb97c6995703b9afb98",
+        "30764767f77201a1c772c4535abc4007b23b08869d12e0f0c2bc44bd3a0fdf86"
+      ],
+      "entry": "output",
+      "target": "core",
+      "method": "direct",
+      "status": "inconclusive",
+      "domain": [
+        0,
+        2047
+      ],
+      "budget": 0,
+      "batches": [],
+      "probes": [
+        500,
+        501,
+        502
+      ]
+    }
+  },
+  "cancel": {
+    "compact": 112,
+    "output": {
+      "sources": [
+        "f338bde1fb4bb5c5fdc50846816bed69597960ef85092de9f0501d8cde4cc427",
+        "c038124955d14c7665ef921730861fd32291a539900901587de667489b0165c9"
+      ],
+      "entry": "output",
+      "target": "core",
+      "method": "direct",
+      "status": "inconclusive",
+      "domain": [
+        0,
+        2047
+      ],
+      "budget": 0,
+      "batches": [],
+      "probes": [
+        511,
+        0,
+        1
+      ]
+    }
+  },
+  "dependent": {
+    "compact": 105,
+    "output": {
+      "sources": [
+        "b33728bfe62de3b9370bbdb76496812ef2b0954550c78199950e01bcaab14b83",
+        "c24791a654ed3db2495507446dd0f5dcb4ef34aebf83910d6bd1e75350ccfc21"
+      ],
+      "entry": "output",
+      "target": "core",
+      "method": "direct",
+      "status": "unknown",
+      "reason": "unsupported or potentially trapping expression at 7:17"
+    }
+  },
+  "bounded": {
+    "compact": 108,
+    "output": {
+      "sources": [
+        "53915911019c0c536bced2890ed2f6c52c1f691e76b5db49a7d570fc2a7b35b9",
+        "33f78bc23383fdfa8ab823785bda1d1428f178917b1fbb99fb0775574e8e40a6"
+      ],
+      "entry": "output",
+      "target": "core",
+      "method": "direct",
+      "status": "unknown",
+      "reason": "unsupported write at 6:1"
+    }
+  },
+  "between": {
+    "compact": 150,
+    "output": {
+      "sources": [
+        "1f352b695674b88c0df92906b86519da19733dab24bec19671543e9d6e3df382",
+        "f95d6fa8696d14cdd9ffdb66db7fb182fe6458aeb3cbcc755320546da709f926"
+      ],
+      "entry": "output",
+      "target": "core",
+      "method": "direct",
+      "status": "difference",
+      "x": 1,
+      "before": {
+        "trap": "zero divisor",
+        "site": "6:8"
+      },
+      "after": {
+        "trap": "zero divisor",
+        "site": "2:8"
+      },
+      "predicted": false,
+      "domain": [
+        0,
+        2047
+      ],
+      "budget": 0,
+      "batches": [],
+      "probes": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "moved": {
+    "compact": 156,
+    "output": {
+      "sources": [
+        "b08186b6ddf30f52a3ae6c3d7fae68016cd1a21a123f05cf1c72c580a82bac55",
+        "cd200daa558d94664025047bfcb718dae06d9fb0a623d33efc56b54e594e1af1"
+      ],
+      "entry": "output",
+      "target": "core",
+      "method": "direct",
+      "status": "difference",
+      "x": 0,
+      "before": {
+        "trap": "zero divisor",
+        "site": "6:8"
+      },
+      "after": {
+        "trap": "zero divisor",
+        "site": "7:8"
+      },
+      "predicted": false,
+      "domain": [
+        0,
+        2047
+      ],
+      "budget": 0,
+      "batches": [],
+      "probes": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "late": {
+    "compact": 121,
+    "output": {
+      "sources": [
+        "8dfb7b14ff333fdd9209626325906fb27ba0b28e56f95193631182c6a96bd3db",
+        "d6e0e9041a59736c0891cec76a2738c8e177f4ab2f8b506b50e91844354ccc94"
+      ],
+      "entry": "output",
+      "target": "core",
+      "method": "direct",
+      "status": "inconclusive",
+      "domain": [
+        0,
+        2047
+      ],
+      "budget": 0,
+      "batches": [],
+      "probes": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "large": {
+    "compact": 146,
+    "output": {
+      "sources": [
+        "5bbc755b8c64655c8482bda44913ef81284343b5bb2686bd7d803f6e66dca9d2",
+        "c71668805a3f407a6ee275d647434d112a0abf587ba27993b66f53744cca0f86"
+      ],
+      "entry": "output",
+      "target": "core",
+      "method": "direct",
+      "status": "difference",
+      "x": 0,
+      "before": "18446744073709551615",
+      "after": "18446744073709551614",
+      "predicted": false,
+      "domain": [
+        0,
+        2047
+      ],
+      "budget": 0,
+      "batches": [],
+      "probes": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "bad": {
+    "compact": 104,
+    "output": {
+      "sources": [
+        "23a961a49142add421c94f92e494280f522e71bafe10507de32d4e0e8cbe3bd3",
+        "3ad675d0f18cc88ddc308f1b880ca3912dc318657ce7deeab20e79862f4de788"
+      ],
+      "entry": "output",
+      "target": "core",
+      "method": "direct",
+      "status": "unknown",
+      "reason": "target: E_TYPE at 2:8"
+    }
+  },
+  "changed": {
+    "compact": 99,
+    "output": {
+      "sources": [
+        "23a961a49142add421c94f92e494280f522e71bafe10507de32d4e0e8cbe3bd3",
+        "c6f8ff59e08d451664478e8c65ec810e2dbeaeb77798338a742c95a75594e047"
+      ],
+      "entry": "output",
+      "target": "core",
+      "method": "direct",
+      "status": "unknown",
+      "reason": "change outside target"
+    }
+  },
+  "renamed": {
+    "compact": 123,
+    "output": {
+      "sources": [
+        "ff0cda7338d2def7574d8b632cbc37b69917eefb9852592c11c546bd1a51c8d8",
+        "b3adb48d54d7e3afdf40a37a2951641f82ff0bc657cd361e8c672c2790e01d58"
+      ],
+      "entry": "total",
+      "target": "fee",
+      "method": "direct",
+      "status": "inconclusive",
+      "domain": [
+        0,
+        2047
+      ],
+      "budget": 0,
+      "batches": [],
+      "probes": [
+        0,
+        1,
+        2
+      ]
+    }
+  },
+  "unreachable": {
+    "compact": 124,
+    "output": {
+      "sources": [
+        "bc195e5da8d3fe9cf9c53603cf85d0f4a293dd720d02668d8640abfd2f2735f7",
+        "9544f04170f18a89aa70316c14bba33cc5d67cc70ab3a4825146fe6c4efadaf4"
+      ],
+      "entry": "output",
+      "target": "core",
+      "method": "direct",
+      "status": "inconclusive",
+      "domain": [
+        0,
+        2047
+      ],
+      "budget": 0,
+      "batches": [],
+      "probes": [
+        0,
+        1,
+        2
+      ]
+    }
+  }
+}
