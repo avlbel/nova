@@ -1,0 +1,154 @@
+[
+  {
+    "name": "moved",
+    "status": "difference",
+    "x": 0,
+    "before": {
+      "trap": "zero divisor",
+      "site": "6:8"
+    },
+    "after": {
+      "trap": "zero divisor",
+      "site": "7:8"
+    },
+    "processes": [
+      2,
+      2
+    ],
+    "changed": 1,
+    "outcomes": [
+      "eadcdc41022c73ea38c9864a4326cf9a08999efe8085742f28284f597e94135e",
+      "75f5af74988e48d433b0eca78b78ceb26c3cec2a4ee1f496869404d2232333bd"
+    ]
+  },
+  {
+    "name": "late",
+    "status": "difference",
+    "x": 317,
+    "before": {
+      "trap": "zero divisor",
+      "site": "7:8"
+    },
+    "after": {
+      "trap": "zero divisor",
+      "site": "8:8"
+    },
+    "processes": [
+      2,
+      2
+    ],
+    "changed": 1,
+    "outcomes": [
+      "50d5de4e33fd5c153f02da9c81a8fb8b2c4ceabccaf7257bc7a0541e91f5d42e",
+      "bc23a24d0d7641830703bc6df5845f1bef1c21b8bc0319abbf1654d40e9eaa45"
+    ]
+  },
+  {
+    "name": "overflow",
+    "status": "difference",
+    "x": 1024,
+    "before": {
+      "trap": "overflow",
+      "site": "6:8"
+    },
+    "after": "2",
+    "processes": [
+      2,
+      1
+    ],
+    "changed": 1,
+    "outcomes": [
+      "6a74e18a9fab50ac3bd995bb728eaa8b09b5fec5918730c5f03d3181c6256652",
+      "dae9f48a45fdeb3658c8d408a177c9606544cfc31e31c0edc89edaeebdf95c34"
+    ]
+  },
+  {
+    "name": "final",
+    "status": "difference",
+    "x": 2047,
+    "before": {
+      "trap": "zero divisor",
+      "site": "6:8"
+    },
+    "after": "1",
+    "processes": [
+      1,
+      1
+    ],
+    "changed": 1,
+    "outcomes": [
+      "bd6eded54767f6a8db54c8b0d2908666333ef9bd6d73cdd5c0cce597fde5f8b5",
+      "3ee0be23e50850b71e60dd30a8ac54580c23d533c5f9425aea0acef0f4ff30f3"
+    ]
+  },
+  {
+    "name": "adjacent",
+    "status": "difference",
+    "x": 63,
+    "before": {
+      "trap": "zero divisor",
+      "site": "6:8"
+    },
+    "after": "1",
+    "processes": [
+      3,
+      1
+    ],
+    "changed": 2,
+    "outcomes": [
+      "17803cea5e22de7f4f0233e592f58d527e1b6be42c22ac86031d57e7070a77d0",
+      "3ee0be23e50850b71e60dd30a8ac54580c23d533c5f9425aea0acef0f4ff30f3"
+    ]
+  },
+  {
+    "name": "exact",
+    "status": "difference",
+    "x": 0,
+    "before": {
+      "trap": "zero divisor",
+      "site": "6:8"
+    },
+    "after": "1",
+    "processes": [
+      8,
+      1
+    ],
+    "changed": 7,
+    "outcomes": [
+      "8f478e5fab996762f46ca0b84b8eb28334faea7256b1fd7556b5c97b2a53206d",
+      "3ee0be23e50850b71e60dd30a8ac54580c23d533c5f9425aea0acef0f4ff30f3"
+    ]
+  },
+  {
+    "name": "between",
+    "sources": [
+      "1f352b695674b88c0df92906b86519da19733dab24bec19671543e9d6e3df382",
+      "f95d6fa8696d14cdd9ffdb66db7fb182fe6458aeb3cbcc755320546da709f926"
+    ],
+    "entry": "output",
+    "target": "core",
+    "domain": [
+      0,
+      2047
+    ],
+    "limit": 8,
+    "status": "unknown",
+    "reason": "process limit reached before domain end"
+  },
+  {
+    "name": "excess",
+    "sources": [
+      "477fa8187a32dd3b9c4bf7bac4e495f472f125eb5c549ed2670471be50ac1d48",
+      "cf5ff14c1a36ce83a4ea3a7db4a96e24df79e6fc0442b317218a239ae73a2cf6"
+    ],
+    "entry": "output",
+    "target": "core",
+    "domain": [
+      0,
+      2047
+    ],
+    "limit": 8,
+    "status": "unknown",
+    "reason": "process limit reached before domain end"
+  }
+]
