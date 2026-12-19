@@ -21,8 +21,7 @@ OFFSETS = range(0, 65, 16)
 MODES = ("c", "auto")
 
 
-def symbol(app):
-    name = "map_"+OP
+def symbol(app, name="map_"+OP):
     line, = [l for l in sp.check_output(["nm", "-S", app], text=True).splitlines()
              if l.endswith(" T "+name)]
     addr, length, _, _ = line.split()

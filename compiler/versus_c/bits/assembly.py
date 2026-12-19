@@ -9,7 +9,7 @@ from versus_c.bits.kernels import tasks
 SELECTED = re.compile(r"(?:.*(?:popcnt|lzcnt|tzcnt).*|bs[fr]|vpr[ol].*|vps[rl]lvq|ro[lr]|call)")
 
 
-def entries(exe, mode, ops=None):
+def entries(exe, mode, ops=None, *, include_wrapper=True):
     symbols = {}
     listing = sp.check_output(["nm", "-S", "--defined-only", exe], text=True)
     for line in listing.splitlines():
@@ -21,6 +21,8 @@ def entries(exe, mode, ops=None):
         public = "map_"+op
         names = [public]
         if mode == "goose":
+            if not include_wrapper:
+                names.clear()
             names.append("goose_"+public)
         if mode == "go":
             target, = [s for s in symbols if s.startswith("_cgoexp_") and s.endswith("_"+public)]

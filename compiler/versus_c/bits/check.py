@@ -94,6 +94,7 @@ if __name__ == "__main__":
     action = parser.add_mutually_exclusive_group()
     action.add_argument("--inspect", action="store_true")
     action.add_argument("--emit-c", action="store_true")
+    parser.add_argument("--facts", action="store_true", help="opt in to word interval analysis")
     parser.add_argument("--source", type=Path, help="trusted Nova library, defaults to example.nova")
     parser.add_argument("--mode", choices=("portable", "auto", "swar"))
     args = parser.parse_args()
@@ -105,12 +106,16 @@ if __name__ == "__main__":
         import json
         try:
             src = SOURCE if not args.source else args.source.read_text(encoding="utf8")
-            comp = WordCompiler(src, args.mode or "auto")
-            code = comp.build(library=True)
-            sys.stdout.write(json.dumps(comp.info, indent=2)+"\n" if args.inspect else code)
+            if args.facts:
+                from versus_c.bits.facts import analyze
+                code, info = analyze(src,args.mode or "auto")
+            else:
+                comp = WordCompiler(src, args.mode or "auto")
+                code, info = comp.build(library=True), comp.info
+            sys.stdout.write(json.dumps(info, indent=2)+"\n" if args.inspect else code)
         except (Error, OSError, UnicodeError, RecursionError) as err:
             parser.exit(1, f"{err}\n")
-    elif args.source or args.mode:
-        parser.error("--source and --mode require --inspect or --emit-c")
+    elif args.source or args.mode or args.facts:
+        parser.error("--source, --mode and --facts require --inspect or --emit-c")
     else:
         check(args.cc, args.runner, args.width, args.full, args.sanitize)

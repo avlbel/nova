@@ -1,0 +1,27 @@
+fn size(x: usize) -> int[0..65] {
+    return popcount(x) + 1
+}
+fn bucket(xs: &Array<usize>, x: usize) -> usize {
+    if xs.len >= 65 {
+        return xs[popcount(x)]
+    }
+    return 0
+}
+fn narrow(xs: &Array<usize>, x: usize) -> usize {
+    if xs.len >= 9 {
+        return xs[popcount(x % 256)]
+    }
+    return 0
+}
+fn short(xs: &Array<usize>, x: usize) -> usize {
+    if xs.len >= 64 {
+        return xs[trailing_zeros(x)]
+    }
+    return 0
+}
+fn argument(xs: &Array<usize>, x: usize) -> usize {
+    if xs.len >= 65 {
+        return xs[leading_zeros(1 / x)]
+    }
+    return 0
+}

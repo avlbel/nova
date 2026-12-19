@@ -51,22 +51,23 @@ def edge_checks(tmp, modes, task_list=tasks):
     return checks
 
 
-def pair(tmp, row):
+def pair(tmp, row, slots=None):
     ns, peaks = [0, 0], [0, 0]
     op, layout, flip = row["op"], row["shape"], row["flip"]
+    slot = list(OPS).index(op) if slots is None else slots[op]
     for side in (flip, 1-flip):
         mode = row[("a", "b")[side]]
-        ns[side], peaks[side] = invoke(tmp/mode/"app", list(OPS).index(op),
+        ns[side], peaks[side] = invoke(tmp/mode/"app", slot,
                                       *SHAPES[layout], tmp/(layout+"_"+op))
     return dict(**row, ns_a=ns[0], ns_b=ns[1], peak_a=peaks[0], peak_b=peaks[1])
 
 
-def collect(root, tmp, schedule, rounds, env):
+def collect(root, tmp, schedule, rounds, env, *, slots=None):
     data = []
     for row in schedule:
         if row["position"] == 0:
             print("round", row["round"]+1, "/", rounds, file=sys.stderr, flush=True)
-        data.append(pair(tmp, row))
+        data.append(pair(tmp, row, slots))
     root.mkdir()
     write(root/"timing.csv", data)
     (root/"env.json").write_text(json.dumps(env, indent=2)+"\n")
