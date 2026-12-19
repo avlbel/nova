@@ -1,4 +1,5 @@
 """Differential checks of the opt-in bounds analysis, including exact trap locations."""
+
 import argparse
 from array import array
 from hashlib import sha256
@@ -43,7 +44,7 @@ int main(int argc, char **argv) {
 
 
 def vectors(width):
-    stop = (1 << width)-1
+    stop = (1 << width) - 1
     rng = Random(191223)
     values = [0, 1, stop, 255, 256, 257]
     for i in range(width):
@@ -51,23 +52,28 @@ def vectors(width):
     values.extend(rng.getrandbits(width) for _ in range(8192))
     t = "I" if width == 32 else "Q"
     inputs, answers = array(t), array(t)
-    assert inputs.itemsize*8 == width and sys.byteorder == "little"
+    assert inputs.itemsize * 8 == width and sys.byteorder == "little"
     for x in values:
         count, _, back, *_ = expected(x, 0, width)
         small = expected(x % 256, 0, width)[0]
-        front = expected(1//x, 0, width)[1] if x else None
+        front = expected(1 // x, 0, width)[1] if x else None
         for n in LENGTHS:
             inputs.extend((n, x))
-            answers.extend((count+1, 1000+count if n >= 65 else 0,
-                            1000+small if n >= 9 else 0,
-                            0 if n < 64 else (1000+back if back < n else stop),
-                            0 if n < 65 else (1000+front if x else stop)))
+            answers.extend(
+                (
+                    count + 1,
+                    1000 + count if n >= 65 else 0,
+                    1000 + small if n >= 9 else 0,
+                    0 if n < 64 else (1000 + back if back < n else stop),
+                    0 if n < 65 else (1000 + front if x else stop),
+                )
+            )
     return inputs, answers
 
 
 def check(cc, runner, width, sanitize):
     inputs, answers = vectors(width)
-    print(width, len(inputs)//2, sha256(inputs).hexdigest(), sha256(answers).hexdigest())
+    print(width, len(inputs) // 2, sha256(inputs).hexdigest(), sha256(answers).hexdigest())
     flags = ["-O3", "-std=c11"]
     if sanitize:
         flags.extend(["-fsanitize=address,undefined", "-fno-sanitize-recover=all", "-no-pie"])
@@ -75,16 +81,27 @@ def check(cc, runner, width, sanitize):
     if width == 64:
         traps["short"] = b"18:16: Nova trap: index out of range"
     for mode in ("auto", "swar", "portable"):
-        for stage, c in (("base", WordCompiler(SOURCE, mode).build(True)),
-                         ("facts", analyze(SOURCE, mode)[0])):
-            source = c+f'_Static_assert(SIZE_MAX == UINT{width}_MAX, "target");\n'+DRIVER
+        for stage, c in (
+            ("base", WordCompiler(SOURCE, mode).build(True)),
+            ("facts", analyze(SOURCE, mode)[0]),
+        ):
+            source = c + f'_Static_assert(SIZE_MAX == UINT{width}_MAX, "target");\n' + DRIVER
             with tempfile.TemporaryDirectory() as tmp:
-                exe = Path(tmp)/"app"
-                sp.run([*shlex.split(cc), *flags, "-x", "c", "-", "-o", exe],
-                       input=source.encode(), check=True)
+                exe = Path(tmp) / "app"
+                sp.run(
+                    [*shlex.split(cc), *flags, "-x", "c", "-", "-o", exe],
+                    input=source.encode(),
+                    check=True,
+                )
                 cmd = [*shlex.split(runner), exe]
-                response = sp.run(cmd, cwd=tmp, input=inputs.tobytes(), capture_output=True,
-                                  check=True, timeout=60)
+                response = sp.run(
+                    cmd,
+                    cwd=tmp,
+                    input=inputs.tobytes(),
+                    capture_output=True,
+                    check=True,
+                    timeout=60,
+                )
                 assert not response.stderr, response.stderr
                 assert response.stdout == answers.tobytes(), (mode, stage, width)
                 for key, message in traps.items():
