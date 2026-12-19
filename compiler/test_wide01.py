@@ -51,3 +51,11 @@ class WideTests(unittest.TestCase):
                 self.assertEqual(generate(bad), (optimize(bad)[0].build(True), []))
                 with self.assertRaises(AssertionError):
                     checked_bound(bad)
+
+    def test_vector_controls(self):
+        from versus_c.wide.vector import SERIES
+        self.assertEqual(len(comparisons(SERIES)), 18)
+        self.assertEqual(Counter((pair, f) for i, j, pair, f in plan(SERIES)),
+                         Counter({(pair, f): 16 for pair in comparisons(SERIES) for f in (0, 1)}))
+        for w in W:
+            self.assertEqual(source(w, "bound"), source(w, "scalar"))

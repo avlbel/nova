@@ -23,6 +23,7 @@ REPS = {2: 2048, 8: 512, 64: 64}
 MODES = ("nova", "field", "c", "cpp", "rust", "tag", "tip", "manual")
 ORDERS = ("random", "grouped")
 N, SEED, ROUNDS = 131072, 191208, 48
+SCALAR_FLAGS = ("-fno-vectorize", "-fno-slp-vectorize")
 EDGE = [0, 999, 1000, base.MAX, 1, 1001, 998, base.MAX-1]
 
 
@@ -95,7 +96,7 @@ def driver(w):
 
 def source(w, mode):
     fields = ["key"]+[f"tail{i}" for i in range(1, w)]
-    if mode in ("nova", "field", "ir", "bound"):
+    if mode in ("nova", "field", "ir", "bound", "scalar"):
         members = "\n".join(f"    {k}: usize" for k in fields)
         access = "let row = events[i]\n        if row.key" if mode != "field" else "if events[i].key"
         return f"""struct Record {{
@@ -172,7 +173,7 @@ def compile_one(folder, w, mode, tools, sanitize):
     (d/"driver.c").write_text(driver(w))
     compiler = "g++" if mode == "cpp" else "cc"
     goose = mode in ("tag", "tip", "manual")
-    if mode in ("bound", "ir"):
+    if mode in ("bound", "ir", "scalar"):
         from ir01 import optimize
         from versus_c.bounds.proof import generate
         checked_bound(text)
@@ -199,9 +200,9 @@ size_t run(size_t n, void *data) {{
                  "--crate-type=staticlib", "kernel.rs", "-o", "kernel.a")
             call("cc", *flags, "driver.o", "kernel.a", "-lm", "-ldl", "-lpthread", "-o", "app")
         else:
-            if mode in ("nova", "field", "ir", "bound"):
+            if mode in ("nova", "field", "ir", "bound", "scalar"):
                 (d/"work.nova").write_text(text)
-                if mode == "bound":
+                if mode in ("bound", "scalar"):
                     code = generate(text)[0]
                 elif mode == "ir":
                     code = optimize(text)[0].build(True)
@@ -218,7 +219,8 @@ size_t run(size_t n, void *data) {{
                 kernel = text
             (d/"kernel.c").write_text(kernel)
             lang = ["-x", "c++", "-std=c++20"] if mode == "cpp" else ["-std=c11"]
-            call(compiler, *flags, *lang, "-c", "kernel.c", "-o", "kernel.o")
+            kernel_flags = SCALAR_FLAGS if mode == "scalar" else ()
+            call(compiler, *flags, *kernel_flags, *lang, "-c", "kernel.c", "-o", "kernel.o")
             call(compiler, *flags, "driver.o", "kernel.o", "-o", "app")
     elapsed = perf_counter_ns()-start
     exe = d/"app"
@@ -278,6 +280,8 @@ def run(root, folder, tools, series=WIDE):
     os.sched_setaffinity(0, {cpu})
     env = base.environment(cpu)
     env.update(seed=series.seed, rounds=series.rounds, goose=identify(tools))
+    if "scalar" in series.modes:
+        env["scalar_kernel_only"] = SCALAR_FLAGS
     data = {(r["width"], r["order"]): r for r in inputs(folder)}
     apps, builds, symbols = build(folder, tools, series=series)
     rows = []
