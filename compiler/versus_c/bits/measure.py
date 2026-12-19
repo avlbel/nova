@@ -96,18 +96,18 @@ def bench(root, tmp, sanitize=False):
         write(root/"symbols.csv", audit(tmp, builds))
 
 
-def validate(root, schedule, rounds, seed):
+def validate(root, schedule, rounds, seed, *, shapes=SHAPES, fixtures=make_inputs):
     env = json.loads((root/"env.json").read_text())
     assert (env["seed"], env["data_seed"], env["rounds"]) == (seed, DATA_SEED, rounds)
-    assert env["reps"] == {k:list(v) for k,v in SHAPES.items()}
-    assert read(root/"inputs.csv") == [{k:str(v) for k,v in r.items()} for r in make_inputs()]
+    assert env["reps"] == {k:list(v) for k,v in shapes.items()}
+    assert read(root/"inputs.csv") == [{k:str(v) for k,v in r.items()} for r in fixtures()]
     results = {}
     for row, actual in zip(schedule, read(root/"timing.csv"), strict=True):
         assert all(actual[k] == str(v) for k,v in row.items())
         key = tuple(actual[k] for k in ("op", "a", "b", "shape"))
         x, y, p, q = (int(actual[k]) for k in ("ns_a", "ns_b", "peak_a", "peak_b"))
         assert min(x, y, p, q) > 0
-        reps = SHAPES[key[3]][1]
+        reps = shapes[key[3]][1]
         results.setdefault(key, []).append((x, y, row["flip"], p, q, reps))
     for k, rows in results.items():
         assert len(rows) == rounds and sum(r[2] for r in rows) == rounds//2

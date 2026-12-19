@@ -13,8 +13,8 @@ SHAPES = {"random": (65539, 128), "sparse": (65539, 128), "short": (7, 4096)}
 EDGES = [0, 1, 63, 64, 65, 1<<63, MAX]
 
 
-def inputs():
-    rng = Random(DATA_SEED)
+def inputs(seed=DATA_SEED):
+    rng = Random(seed)
     for name, (n, _) in SHAPES.items():
         if name == "short":
             yield name, EDGES, [64, MAX, 63, 65, 1, 0, MAX-1]
@@ -58,10 +58,10 @@ def comparisons():
     yield "popcount", "plain", "auto"
 
 
-def plan(pairs=None, rounds=ROUNDS, seed=SEED):
+def plan(pairs=None, rounds=ROUNDS, seed=SEED, *, shapes=SHAPES):
     rng = Random(seed)
     keys = [(op, a, b, shape) for op, a, b in (comparisons() if pairs is None else pairs)
-            for shape in SHAPES]
+            for shape in shapes]
     flips = {}
     for key in keys:
         choices = [0, 1]*(rounds//2)
