@@ -20,8 +20,10 @@ LIMITS = (2, 8, 16, 32, 64)
 COUNT = 1024
 CHECKSUMS = {
     "staged/order.py": "7dcf4305526cd73941c4e8ecd726963b3a42d8029ba3609f98f4e420ad6c401f",
-    "reuse/plan.py": "875cb8bbfba49ceed7123718f2755bbd8dcc2883f449ed90303108d71b099c28",
-    "delta/conditions.py": "df53b7097fea525be563988db8f6c18e7750c9b37f7d53f76dd8fb76218062b6",
+    "reuse/plan.py": "587c292adbe954805ee6fa8bdb23b44dfc88534ebe00a9f108d2977937d046bc",
+    "delta/conditions.py": "611f202c58c6b5b82691533131df1fc36fbac706a69062db9362de4a32a52ef1",
+    "guards/extract.py": "32129132f0ad92dc10a7b2ef77498597040368e16d943051650d2e44b2deecf2",
+    "checked.py": "a0172fe5a6de5f9bccbc264d8685b824a356363185592cdecaf93dee52547a86",
 }
 
 
@@ -39,6 +41,19 @@ def verify_inputs():
 
 def digest(obj):
     return sha256(json.dumps(obj, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def verify_plans():
+    """Fingerprint from b7d3e4e, before the optional batch front end."""
+    from impact.reuse.plan import analyze
+    verify_inputs()
+    rows = []
+    for case in corpus():
+        plan = analyze(*case.sources())
+        assert not plan.reason
+        rows.append((case.number, plan.summary(), plan.delta.summary()))
+    assert len(rows) == COUNT
+    assert digest(rows) == "9e944b3647489144e58979e5d48ba4f4ad05f961b60fb5b7ac914da55fdfccd2"
 
 
 def measure(case):
