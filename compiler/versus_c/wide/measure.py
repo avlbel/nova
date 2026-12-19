@@ -15,7 +15,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
 from nova01 import Compiler
 from versus_c.calls import measure as base
-from versus_c.goose.series import identify, sha, summarize
+from versus_c.goose.series import TAG, TIP, identify, sha, summarize
 
 W = (2, 8, 64)
 REPS = {2: 2048, 8: 512, 64: 64}
@@ -257,6 +257,15 @@ def run(root, folder, tools):
 
 
 def report(root):
+    env = json.loads((root/"env.json").read_text())
+    assert (env["seed"], env["rounds"]) == (SEED, ROUNDS)
+    assert [env["goose"][m]["commit"] for m in ("tag", "tip")] == [TAG, TIP]
+    builds = base.read(root/"builds.csv")
+    assert sorted((int(r["width"]), r["mode"]) for r in builds) == sorted(
+        (w, m) for w in W for m in MODES)
+    for row in builds:
+        text = source(int(row["width"]), row["mode"])
+        assert row["source_sha256"] == sha256(text.encode()).hexdigest()
     data = base.read(root/"results.csv")
     assert len(data) == 2*ROUNDS*len(comparisons())
     rows = iter(data)

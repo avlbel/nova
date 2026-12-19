@@ -11,9 +11,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from versus_c.goose.series import HERE, base, build_goose, identify
 
 
-def normalized(exe):
+def normalized(exe, symbol='report'):
     text = sp.check_output(["objdump", "-d", "-Mintel", "--no-show-raw-insn",
-                            "--disassemble=report", exe], text=True)
+                            "--disassemble="+symbol, exe], text=True)
     ops = []
     for line in text.splitlines():
         if not re.match(r"^\s*[0-9a-f]+:\t", line):
