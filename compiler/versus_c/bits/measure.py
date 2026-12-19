@@ -10,7 +10,8 @@ import sys
 import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from versus_c.bits.build import FLAGS, GO, HERE, RUST, build, digest, invoke
+from versus_c.bits.assembly import audit
+from versus_c.bits.build import GO, HERE, RUST, build, digest, invoke
 from versus_c.bits.data import DATA_SEED, EDGES, MAX, ROUNDS, SEED, SHAPES, files, make_inputs, plan
 from versus_c.bits.kernels import MODES, OPS, source, tasks
 from versus_c.calls.measure import environment, read, write
@@ -82,6 +83,7 @@ def bench(root, tmp, sanitize=False):
         collect(root, tmp, plan(), ROUNDS, metadata(cpu, ROUNDS, SEED))
         write(root/"builds.csv", builds)
         write(root/"inputs.csv", inputs)
+        write(root/"symbols.csv", audit(tmp, builds))
 
 
 def validate(root, schedule, rounds, seed):
@@ -122,6 +124,12 @@ def report(root):
         assert r["driver"] == digest(HERE/"driver.c")
         assert r["source"] == sha256(source(r["mode"]).encode()).hexdigest()
         assert int(r["ns"]) > 0 and int(r["size"]) > 0
+    symbols = read(root/"symbols.csv")
+    assert len({(s["mode"],s["symbol"]) for s in symbols}) == len(symbols)
+    for r in builds:
+        entries = [s for s in symbols if s["mode"] == r["mode"]]
+        assert all(s["binary"] == r["binary"] and int(s["size"]) > 0 for s in entries)
+        assert set(tasks(r["mode"])) == {s["op"] for s in entries if s["symbol"] == "map_"+s["op"]}
     results = validate(root, plan(), ROUNDS, SEED)
     print_summary(results)
     return results
