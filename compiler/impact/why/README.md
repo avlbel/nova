@@ -92,13 +92,17 @@ python3 impact/why/price.py --verify
 python3 impact/why/replay.py --verify
 python3 impact/why/replay.py edit/base/wallet.nova accept --run
 python3 impact/why/validate.py --sanitize
-python3 impact/why/validate.py --cc clang --sanitize
+if [ -n "$CLANG_SAN_RESOURCE" ]; then
+    python3 impact/why/validate.py --cc "clang -resource-dir '$CLANG_SAN_RESOURCE'" --sanitize
+else
+    python3 impact/why/validate.py --cc clang --sanitize
+fi
 python3 impact/why/validate.py --bits 32 --cc 'cc -m32 -static' --runner qemu-i386
 python3 impact/why/validate.py --cc 'clang --target=aarch64-linux-gnu -static -fuse-ld=lld' --runner qemu-aarch64
 python3 impact/why/measure.py --sanitize
 ```
 
-Первые три команды работают без нативных сборок и внешних пакетов Python. Для токенизации нужен tiktoken 0.14.0. Для QEMU и compiler-rt см. [настройку](../../versus_c/bits/CHECKS.md). В облаке библиотеки, заголовки и линковщик из отдельных пакетов Debian переданы в `--cc` и через `CLANG_SAN_RESOURCE`. Исполнение архива исходников через `replay.py --verify` и `--new` допустимо только при доверии к ним. Новые серии с доступным CPU и свободными путями
+Первые три команды работают без нативных сборок и внешних пакетов Python. Для токенизации нужен tiktoken 0.14.0. Для QEMU и compiler-rt см. [настройку](../../versus_c/bits/CHECKS.md). При отдельной установке compiler-rt переменная `CLANG_SAN_RESOURCE` должна указывать на каталог ресурсов Clang с заголовками и подкаталогом `lib`. Стенды измерений при `--sanitize` читают эту переменную сами. Для `validate.py` путь нужно передать внутри `--cc`, как в примере выше. В облаке стандартный путь Clang не содержит библиотек ASan. Для кросс-сборок при нестандартной установке также передать пути к заголовкам, библиотекам и линковщику в `--cc`. Исполнение архива исходников через `replay.py --verify` и `--new` допустимо только при доверии к ним. Новые серии с доступным CPU и свободными путями
 
 ```sh
 taskset -c 0 python3 impact/why/price.py --new /tmp/nova-why-cost
