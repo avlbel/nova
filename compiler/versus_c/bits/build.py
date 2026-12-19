@@ -18,7 +18,8 @@ def digest(path):
     return sha256(path.read_bytes()).hexdigest()
 
 
-def build(path, mode, sanitize=False, *, cc="cc", flags=FLAGS):
+def build(path, mode, sanitize=False, *, cc="cc", flags=FLAGS,
+          text=None, lower=generated, single=False):
     path.mkdir()
     flags = [*flags, *(SAN if sanitize else ())]
     if sanitize and mode in ("rust", "go"):
@@ -28,8 +29,10 @@ def build(path, mode, sanitize=False, *, cc="cc", flags=FLAGS):
         sp.run(cmd, check=True, cwd=path, timeout=120)
 
     start = perf_counter_ns()
-    text = source(mode)
+    text = source(mode) if text is None else text
     driver = [cc, *flags, "-std=c11", "-c", HERE/"driver.c", "-o", "driver.o"]
+    if single:
+        driver.append("-DPLAIN")
     extra = []
     kernel = text
     if mode == "goose":
@@ -50,7 +53,7 @@ def build(path, mode, sanitize=False, *, cc="cc", flags=FLAGS):
             extra = ["-ldl", "-lpthread", "-lm"]
         else:
             if mode in ("auto", "portable", "plain", "swar"):
-                kernel = generated(mode, text)
+                kernel = lower(mode, text)
             (path/"work.c").write_text(kernel)
             if mode == "cpp":
                 cc = "g++" if cc == "cc" else "clang++"
