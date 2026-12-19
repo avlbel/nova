@@ -101,18 +101,23 @@ class Arithmetic(Function):
         prefix = f"size_t {result.c} = "
         if self.lines[-1].startswith(prefix) and " + " in self.lines[-1]:
             masked = f"({var.c} & ((size_t)UINT64_C({value.mask})))"
-            self.lines[-1] = prefix + masked + f" + ((size_t)UINT64_C({value.offset}));"
-            self.comp.joins.append(value)
+            self.replace(prefix + masked + f" + ((size_t)UINT64_C({value.offset}));", value)
         return result
+
+    def replace(self, line, value):
+        self.lines[-1] = line
+        self.comp.joins.append(value)
 
 
 class Experiment(Compiler):
+    worker = Arithmetic
+
     def __init__(self, text):
         super().__init__(text)
         self.joins = []
 
     def checked_function(self, k, params, ret, body):
-        f = Arithmetic(self, k, params, ret)
+        f = self.worker(self, k, params, ret)
         if not f.block(body, set()) and ret != "void":
             raise Error(self.fns[k][0], "missing return")
         return f

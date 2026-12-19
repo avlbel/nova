@@ -97,3 +97,33 @@ class SlicesTests(unittest.TestCase):
                 self.assertEqual(
                     (c.joins[-1].mask & (2**width - 1), c.joins[-1].offset), (mask, offset)
                 )
+
+    def test_select_whole_sum(self):
+        from versus_c.slices.selection import Select
+
+        prefix = "x % 2 + x / 4 % 2 * 4"
+        for expr in (
+            prefix + " + x / 8 * 8 + 4096",
+            "4096 + x / 8 * 8 + (" + prefix + ")",
+            prefix + " + y",
+        ):
+            text = module(expr)
+            c = Select(text)
+            self.assertEqual(c.build(True), Compiler(text).build(True))
+            self.assertFalse(c.joins)
+        text = module(prefix + " + x / 8 % 4 * 8")
+        self.assertEqual(Select(text).build(True), Experiment(text).build(True))
+
+    def test_select_does_not_undo_previous_statement(self):
+        from versus_c.slices.selection import Select
+
+        text = """fn work(x: usize) -> usize {
+            let lo = x % 2 + x / 4 % 2 * 4
+            let hi = x % 2 + x / 8 * 8 + 4096
+            return lo + hi
+        }"""
+        c = Select(text)
+        out = c.build(True)
+        self.assertEqual([r.mask for r in c.joins], [5])
+        self.assertIn("& ((size_t)UINT64_C(5))", out)
+        self.assertNotEqual(out, Compiler(text).build(True))
