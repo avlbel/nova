@@ -186,6 +186,40 @@ def inspect(raw, spec, *, run=False, chains=False, shared=True, cost=None, reuse
     return 2, dict(**info, status="unknown", reason=reason)
 
 
+def brief(result):
+    """Render our own result for the reader next to the request. Never truncate checks."""
+    labels = {"matches-on-domain": "выполнено", "violation": "нарушено", "unknown": "неизвестно"}
+
+    def value(outcome):
+        if isinstance(outcome, dict):
+            return outcome["trap"]+"@"+outcome["site"]
+        return outcome
+
+    def observed(item):
+        return item["x"]+"="+value(item["before"])+"→"+value(item["after"])
+
+    checks = result.get("checks", [])
+    heading = f'{result.get("target", "?")} {len(checks)} {labels[result["status"]]}'
+    if not checks:
+        return heading+" "+result["reason"]
+    lines = [heading]
+    for row in checks:
+        line = f'{row["entry"]} {row["lo"]}..{row["hi"]} {labels[row["status"]]}'
+        if "change" in row:
+            x, old, new = row["change"]
+            line += f" требуется {x}={old}→{new}"
+        if row["status"] == "unknown":
+            lines.append(line+" "+row["reason"])
+            continue
+        if "change" in row:
+            line += " да" if row["required"] else " нет получено "+observed(row["observed"])
+        line += f' прочих {row["other_count"]}'
+        if row["other_count"]:
+            line += " пример "+observed(row["examples"][0])
+        lines.append(line)
+    return "\n".join(lines)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("before", type=Path)
@@ -194,6 +228,7 @@ def main():
     parser.add_argument("--chains", action="store_true")
     parser.add_argument("--reuse", action="store_true", help="reuse checked modules within this request")
     parser.add_argument("--run", action="store_true")
+    parser.add_argument("--brief", action="store_true", help="show a summary next to the request")
     args = parser.parse_args()
     try:
         spec = load(args.manifest.read_text(encoding="utf-8"))
@@ -201,7 +236,7 @@ def main():
         code, result = inspect(raw, spec, run=args.run, chains=args.chains, reuse=args.reuse)
     except (OSError, ValueError, Failure, RecursionError):
         code, result = 2, dict(status="unknown", reason="invalid request or file")
-    print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
+    print(brief(result) if args.brief else json.dumps(result, ensure_ascii=False, separators=(",", ":")))
     return code
 
 
