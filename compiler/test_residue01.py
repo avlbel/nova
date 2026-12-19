@@ -230,3 +230,18 @@ int main(void){
         c, results = self.execute(src, main, [0], style="shift")
         self.assertEqual(len(c.cuts), 2)
         self.assertEqual(results, [(0, b"", b"")])
+
+    def test_existing_targets(self):
+        from versus_c.residue.ean import SOURCE, experiment as ean
+        from versus_c.residue.corpus import audit
+
+        row = audit("versus_c/effects/work.nova")
+        self.assertEqual((row["accepted"], row["choose_sites"], row["choose_changed"]), (1, 1, 1))
+        case = ean().cases["ean"]
+        src = (SOURCE / "work.nova").read_text()
+        self.assertTrue(case.kernels["base"].text.startswith(src))
+        self.assertEqual(case.samples["random"][1][3], 4001)
+        self.assertEqual(case.samples["random"][0][:4], [0, 1, 999999999999, 400638133393])
+        self.assertEqual(Counter(case.samples["random"][0]), Counter(case.samples["grouped"][0]))
+        for name in ("choose", "offset", "shift"):
+            self.assertNotEqual(case.kernels["base"].generate(), case.kernels[name].generate())
