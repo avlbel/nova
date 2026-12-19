@@ -1,0 +1,5 @@
+fn count(x: usize) -> usize { return popcount(x) }
+fn front(x: usize) -> usize { return leading_zeros(x) }
+fn back(x: usize) -> usize { return trailing_zeros(x) }
+fn left(x: usize, n: usize) -> usize { return rotate_left(x, n) }
+fn right(x: usize, n: usize) -> usize { return rotate_right(x, n) }
