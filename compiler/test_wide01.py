@@ -33,3 +33,21 @@ class WideTests(unittest.TestCase):
         self.assertEqual(len(set(pairs)), 54)
         self.assertEqual(Counter((pair, f) for i, j, pair, f in plan()),
                          Counter({(pair, f): ROUNDS//2 for pair in pairs for f in (0, 1)}))
+
+    def test_isolated_bound(self):
+        from versus_c.wide.measure import BOUND, checked_bound
+        from versus_c.bounds.proof import generate
+        from ir01 import optimize
+        self.assertEqual(len(comparisons(BOUND)), 36)
+        self.assertEqual(Counter((pair, f) for i, j, pair, f in plan(BOUND)),
+                         Counter({(pair, f): 16 for pair in comparisons(BOUND) for f in (0, 1)}))
+        for w in W:
+            text = source(w, "nova")
+            self.assertEqual(text, source(w, "bound"))
+            self.assertEqual(text, source(w, "ir"))
+            self.assertEqual(generate(text)[0], checked_bound(text))
+            for bad in (text.replace("total: usize = 0", "total: usize = 1"),
+                        text.replace("total = total + 1", "total = total + 1\n total = total + 1")):
+                self.assertEqual(generate(bad), (optimize(bad)[0].build(True), []))
+                with self.assertRaises(AssertionError):
+                    checked_bound(bad)

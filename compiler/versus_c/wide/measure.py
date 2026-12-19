@@ -1,6 +1,7 @@
 """Read the wide-record series by default. Native execution is opt-in."""
 import argparse
 from array import array
+from dataclasses import dataclass
 from hashlib import sha256
 import json
 import os
@@ -23,6 +24,35 @@ MODES = ("nova", "field", "c", "cpp", "rust", "tag", "tip", "manual")
 ORDERS = ("random", "grouped")
 N, SEED, ROUNDS = 131072, 191208, 48
 EDGE = [0, 999, 1000, base.MAX, 1, 1001, 998, base.MAX-1]
+
+
+@dataclass(frozen=True)
+class Series:
+    modes: tuple
+    seed: int
+    rounds: int
+    reps: dict
+    pairs: tuple
+
+
+WIDE = Series(MODES, SEED, ROUNDS, REPS,
+              tuple((m, "nova") for m in MODES if m != "nova")+(("tag", "tip"), ("manual", "tip")))
+BOUND = Series(("nova", "ir", "bound", "c", "cpp", "rust", "tip"), 191210, 32,
+               {2: 256, 8: 128, 64: 16},
+               (("nova", "ir"), ("ir", "bound"), ("c", "bound"), ("cpp", "bound"),
+                ("rust", "bound"), ("tip", "bound")))
+
+
+def checked_bound(text):
+    """Audit the only difference from the IR baseline outside the build timer."""
+    from ir01 import optimize
+    from versus_c.bounds.proof import generate
+    raw = optimize(text)[0].build(True)
+    code, sites = generate(text)
+    assert len(sites) == 1 and sites[0][0] == "report"
+    check = f'check(t9<=SIZE_MAX-((size_t)UINT64_C(1)),"overflow","{sites[0][1]}");'
+    assert raw.count(check) == 1 and raw.replace(check, "") == code
+    return code
 
 
 def keys(n):
@@ -65,9 +95,9 @@ def driver(w):
 
 def source(w, mode):
     fields = ["key"]+[f"tail{i}" for i in range(1, w)]
-    if mode in ("nova", "field"):
+    if mode in ("nova", "field", "ir", "bound"):
         members = "\n".join(f"    {k}: usize" for k in fields)
-        access = "let row = events[i]\n        if row.key" if mode == "nova" else "if events[i].key"
+        access = "let row = events[i]\n        if row.key" if mode != "field" else "if events[i].key"
         return f"""struct Record {{
 {members}
 }}
@@ -142,6 +172,10 @@ def compile_one(folder, w, mode, tools, sanitize):
     (d/"driver.c").write_text(driver(w))
     compiler = "g++" if mode == "cpp" else "cc"
     goose = mode in ("tag", "tip", "manual")
+    if mode in ("bound", "ir"):
+        from ir01 import optimize
+        from versus_c.bounds.proof import generate
+        checked_bound(text)
     start = perf_counter_ns()
     if goose:
         (d/"work.goose").write_text(text)
@@ -165,9 +199,15 @@ size_t run(size_t n, void *data) {{
                  "--crate-type=staticlib", "kernel.rs", "-o", "kernel.a")
             call("cc", *flags, "driver.o", "kernel.a", "-lm", "-ldl", "-lpthread", "-o", "app")
         else:
-            if mode in ("nova", "field"):
+            if mode in ("nova", "field", "ir", "bound"):
                 (d/"work.nova").write_text(text)
-                kernel = Compiler(text).build(library=True)+f"""
+                if mode == "bound":
+                    code = generate(text)[0]
+                elif mode == "ir":
+                    code = optimize(text)[0].build(True)
+                else:
+                    code = Compiler(text).build(library=True)
+                kernel = code+f"""
 _Static_assert(sizeof(S_Record) == {w*8}, "record layout");
 size_t run(size_t n, void *data) {{
     Array_0_Record rows = {{.data=data, .len=n}};
@@ -188,9 +228,9 @@ size_t run(size_t n, void *data) {{
     return exe, item
 
 
-def build(folder, tools, sanitize=False):
-    jobs = [(w, m) for w in W for m in MODES if not sanitize or m != "rust"]
-    Random(SEED+1).shuffle(jobs)
+def build(folder, tools, sanitize=False, series=WIDE):
+    jobs = [(w, m) for w in W for m in series.modes if not sanitize or m != "rust"]
+    Random(series.seed+1).shuffle(jobs)
     apps, builds, symbols = {}, [], []
     for w, m in jobs:
         exe, item = compile_one(folder, w, m, tools, sanitize)
@@ -212,73 +252,73 @@ def build(folder, tools, sanitize=False):
     return apps, builds, symbols
 
 
-def comparisons():
-    pairs = [(m, "nova") for m in MODES if m != "nova"]+[("tag", "tip"), ("manual", "tip")]
+def comparisons(series=WIDE):
+    pairs = series.pairs
     return [(w, o, a, b) for w in W for o in ORDERS for a, b in pairs]
 
 
-def plan():
-    rng = Random(SEED)
-    pairs = comparisons()
+def plan(series=WIDE):
+    rng = Random(series.seed)
+    pairs = comparisons(series)
     flips = {}
     for pair in pairs:
-        flags = [0, 1]*(ROUNDS//2)
+        flags = [0, 1]*(series.rounds//2)
         rng.shuffle(flags)
         flips[pair] = flags
-    for i in range(ROUNDS):
+    for i in range(series.rounds):
         rng.shuffle(pairs)
         for j, pair in enumerate(pairs):
             yield i, j, pair, flips[pair][i]
 
 
-def run(root, folder, tools):
+def run(root, folder, tools, series=WIDE):
     if root.exists():
         raise FileExistsError(root)
     cpu = min(os.sched_getaffinity(0))
     os.sched_setaffinity(0, {cpu})
     env = base.environment(cpu)
-    env.update(seed=SEED, rounds=ROUNDS, goose=identify(tools))
+    env.update(seed=series.seed, rounds=series.rounds, goose=identify(tools))
     data = {(r["width"], r["order"]): r for r in inputs(folder)}
-    apps, builds, symbols = build(folder, tools)
+    apps, builds, symbols = build(folder, tools, series=series)
     rows = []
-    for i, j, (w, order, a, b), flip in plan():
+    for i, j, (w, order, a, b), flip in plan(series):
         if j == 0:
             print("round", i+1, file=sys.stderr, flush=True)
         for side in (flip, 1-flip):
             m = (a, b)[side]
             row = data[w, order]
-            ns, peak = base.invoke(apps[w, m], folder/f"{w}_{order}", N, row["expected"], REPS[w])
+            ns, peak = base.invoke(apps[w, m], folder/f"{w}_{order}", N, row["expected"], series.reps[w])
             rows.append(dict(round=i, position=j, width=w, order=order, a=a, b=b, mode=m,
-                             reps=REPS[w], ns=ns, peak_kib=peak))
+                             reps=series.reps[w], ns=ns, peak_kib=peak))
     root.mkdir()
     for name, items in dict(builds=builds, inputs=list(data.values()), symbols=symbols, results=rows).items():
         base.write(root/(name+".csv"), items)
     (root/"env.json").write_text(json.dumps(env, indent=2)+"\n")
 
 
-def report(root):
+def report(root, series=WIDE):
     env = json.loads((root/"env.json").read_text())
-    assert (env["seed"], env["rounds"]) == (SEED, ROUNDS)
+    assert (env["seed"], env["rounds"]) == (series.seed, series.rounds)
     assert [env["goose"][m]["commit"] for m in ("tag", "tip")] == [TAG, TIP]
     builds = base.read(root/"builds.csv")
     assert sorted((int(r["width"]), r["mode"]) for r in builds) == sorted(
-        (w, m) for w in W for m in MODES)
+        (w, m) for w in W for m in series.modes)
     for row in builds:
         text = source(int(row["width"]), row["mode"])
         assert row["source_sha256"] == sha256(text.encode()).hexdigest()
     data = base.read(root/"results.csv")
-    assert len(data) == 2*ROUNDS*len(comparisons())
+    assert len(data) == 2*series.rounds*len(comparisons(series))
     rows = iter(data)
-    scores = {p: [] for p in comparisons()}
-    for i, j, pair, flip in plan():
+    scores = {p: [] for p in comparisons(series)}
+    for i, j, pair, flip in plan(series):
         w, order, a, b = pair
         times = [0, 0]
         for side in (flip, 1-flip):
             r = next(rows)
-            expected = (str(i), str(j), str(w), order, a, b, (a, b)[side], str(REPS[w]))
+            expected = (str(i), str(j), str(w), order, a, b, (a, b)[side], str(series.reps[w]))
             assert tuple(r[k] for k in ("round", "position", "width", "order", "a", "b", "mode", "reps")) == expected
             assert int(r["ns"]) > 0 and int(r["peak_kib"]) > 0
-            times[side] = int(r["ns"])/REPS[w]/1e6
+            times[side] = int(r["ns"])/series.reps[w]/1e6
         scores[pair].append((*times, flip))
     print("width order A B medians_ms paired_percent [Q1,Q3] wins AB BA first second")
     for pair, values in scores.items():
@@ -294,7 +334,9 @@ if __name__ == "__main__":
     action.add_argument("--verify-inputs", action="store_true")
     parser.add_argument("--tag", type=Path)
     parser.add_argument("--tip", type=Path)
+    parser.add_argument("--bound", action="store_true", help="use the independent P2.1 series")
     opts = parser.parse_args()
+    series = BOUND if opts.bound else WIDE
     if not __debug__:
         parser.error("keep assertions")
     if opts.verify_inputs:
@@ -307,12 +349,12 @@ if __name__ == "__main__":
         with tempfile.TemporaryDirectory() as tmp:
             folder = Path(tmp)
             if opts.run:
-                run(opts.run, folder, tools)
-                report(opts.run)
+                run(opts.run, folder, tools, series)
+                report(opts.run, series)
             else:
                 if opts.sanitize:
                     os.environ["ASAN_OPTIONS"] = "detect_leaks=0"
                 print(identify(tools))
-                print("validated", len(build(folder, tools, opts.sanitize)[0]), "kernels")
+                print("validated", len(build(folder, tools, opts.sanitize, series)[0]), "kernels")
     else:
-        report(HERE)
+        report(HERE/"bound" if opts.bound else HERE, series)
