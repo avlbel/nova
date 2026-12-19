@@ -1,0 +1,274 @@
+{
+  "launch": {
+    "A": 90,
+    "B": 90,
+    "C": 90,
+    "D": 90,
+    "E": 90,
+    "F": 90,
+    "G": 90,
+    "H": 90,
+    "I": 90,
+    "J": 90,
+    "K": 90,
+    "L": 90,
+    "M": 90,
+    "N": 90,
+    "O": 90,
+    "P": 90,
+    "Q": 90,
+    "R": 90
+  },
+  "seats": {
+    "A": [
+      0,
+      "A",
+      "full"
+    ],
+    "B": [
+      0,
+      "A",
+      "tests"
+    ],
+    "C": [
+      0,
+      "A",
+      "link"
+    ],
+    "D": [
+      1,
+      "B",
+      "full"
+    ],
+    "E": [
+      1,
+      "B",
+      "tests"
+    ],
+    "F": [
+      1,
+      "B",
+      "link"
+    ],
+    "G": [
+      2,
+      "A",
+      "tests"
+    ],
+    "H": [
+      2,
+      "A",
+      "link"
+    ],
+    "I": [
+      2,
+      "A",
+      "full"
+    ],
+    "J": [
+      3,
+      "B",
+      "tests"
+    ],
+    "K": [
+      3,
+      "B",
+      "link"
+    ],
+    "L": [
+      3,
+      "B",
+      "full"
+    ],
+    "M": [
+      4,
+      "A",
+      "link"
+    ],
+    "N": [
+      4,
+      "A",
+      "full"
+    ],
+    "O": [
+      4,
+      "A",
+      "tests"
+    ],
+    "P": [
+      5,
+      "B",
+      "link"
+    ],
+    "Q": [
+      5,
+      "B",
+      "full"
+    ],
+    "R": [
+      5,
+      "B",
+      "tests"
+    ]
+  },
+  "cards": {
+    "A1": {
+      "search": 204,
+      "direct": 70,
+      "total": 577,
+      "base": "6775c485fc6b74b71e201223be32418dc7ada7453043094b0e0bbb973854cfdd",
+      "draft": "48d411067b7565ddae739d3f0d6ad653ec7bca149173e0325902d52df832d623",
+      "tests": {
+        "card": "a2b9b3bbb0d8ec5402ca1c07b38110d674fb75b2bab996c2620af4bf2a03e697",
+        "report": 0,
+        "wire": 0,
+        "tokens": 484
+      },
+      "full": {
+        "card": "2ba7b180b2e0070643a26c67c73c5470323e86dc54eebda81a753ed62af302fc",
+        "report": 116,
+        "wire": 336,
+        "tokens": 1018
+      },
+      "link": {
+        "card": "2ba7b180b2e0070643a26c67c73c5470323e86dc54eebda81a753ed62af302fc",
+        "report": 116,
+        "wire": 336,
+        "tokens": 1018
+      }
+    },
+    "A2": {
+      "search": 230,
+      "direct": 70,
+      "total": 577,
+      "base": "13d7823474ebaaa35c2ede084584458a110dffacf51e68228a33f42c61abd972",
+      "draft": "8e83e997427e257e8544d71346dc28189ebd935cb8d49e549c027946b59182c1",
+      "tests": {
+        "card": "5101953175c86a78fd9c582609b52430bbd0b815c09b8879484c72237a7a627c",
+        "report": 0,
+        "wire": 0,
+        "tokens": 108
+      },
+      "full": {
+        "card": "d006fbf1572ca32435c2f65ea96c20ec6f5ea5191377584d063735ec388816f3",
+        "report": 116,
+        "wire": 336,
+        "tokens": 560
+      },
+      "link": {
+        "card": "a61b8ddf9ca258a3baedc0a1454b513964febd78687ce777a4cd713afd5b2a29",
+        "report": 116,
+        "wire": 34,
+        "tokens": 258
+      }
+    },
+    "A3": {
+      "search": 230,
+      "direct": 70,
+      "total": 580,
+      "base": "6f744bc5a8d9fd6ae2d427362e6255f0b400e8608f2e58e5e65f8f9d403a60df",
+      "draft": "4d0ab9ba289f47f1d8ee6a4ce24237e9651d7261692eca3bf67fb0d588487499",
+      "tests": {
+        "card": "29e23893ada2e53151d3bd8cde07ef8a3dbeffe67657446c36234fdc665ce996",
+        "report": 0,
+        "wire": 0,
+        "tokens": 108
+      },
+      "full": {
+        "card": "4bebb1ed5a03eb79d6690a4c8bf22f2f13c9998a2286cbe9d5b35b0b85fadff0",
+        "report": 137,
+        "wire": 336,
+        "tokens": 581
+      },
+      "link": {
+        "card": "f372e1ba3119eba7753b9147f23248c15bfcbf41cdb67029626df50a0ec79f2f",
+        "report": 137,
+        "wire": 53,
+        "tokens": 298
+      }
+    },
+    "B1": {
+      "search": 205,
+      "direct": 70,
+      "total": 584,
+      "base": "a4659617014ced95c675d5aa3ce82679002823aa0a53f71221e703687ba479d7",
+      "draft": "65b9ab65200d4247a474a7b567befebd28debe8a2186bfd2565aefc859590399",
+      "tests": {
+        "card": "13a35e73f7bbce7aadbfd8fcf8e5051a30dc8df36acc1aee35f80cc7619916da",
+        "report": 0,
+        "wire": 0,
+        "tokens": 486
+      },
+      "full": {
+        "card": "b9cc37d380a2dcfcef0a99dfaba44edccf689cec81b6ad4b8762c567359c6b5c",
+        "report": 118,
+        "wire": 340,
+        "tokens": 1026
+      },
+      "link": {
+        "card": "b9cc37d380a2dcfcef0a99dfaba44edccf689cec81b6ad4b8762c567359c6b5c",
+        "report": 118,
+        "wire": 340,
+        "tokens": 1026
+      }
+    },
+    "B2": {
+      "search": 205,
+      "direct": 71,
+      "total": 584,
+      "base": "cc08142ca181a652e830285b2940a6fb9d4f1241b992c36fd98fdd98a53e2e6f",
+      "draft": "01a859f7d3f436eecb29e97a65b48526cfa9d8ad9e6fee4ad36d1b9af1fcfcb0",
+      "tests": {
+        "card": "11400433ade89cd5cf3c9ed009e5356d063629b8679675622346b04dcbdffcb0",
+        "report": 0,
+        "wire": 0,
+        "tokens": 110
+      },
+      "full": {
+        "card": "e12bcd98d6a8c5cbfcfe3f078a60f9041339e63cf609e9094bbf963ae304f57e",
+        "report": 119,
+        "wire": 340,
+        "tokens": 569
+      },
+      "link": {
+        "card": "b5fb57aabf5f912208ab34e36cd8ea372e1e25fc34bb1ade69f2ac0393a2fb32",
+        "report": 119,
+        "wire": 36,
+        "tokens": 265
+      }
+    },
+    "B3": {
+      "search": 231,
+      "direct": 70,
+      "total": 584,
+      "base": "7c15968acccfbc0cd9c55ee78ed8efca4f02e709b076b683601b9406d6196131",
+      "draft": "a4065b3279e4daee74e7626a1fa50dda0db171f1ebd1d9964e0a256f933bb4bd",
+      "tests": {
+        "card": "1dc729b6ffcf55e505b02126b0fc0229d72496865fc3eb3be155314cf86f0580",
+        "report": 0,
+        "wire": 0,
+        "tokens": 110
+      },
+      "full": {
+        "card": "0168a99d868ef41d937ead10c51774593b152088a3bf6f733254bdd28722c072",
+        "report": 139,
+        "wire": 340,
+        "tokens": 589
+      },
+      "link": {
+        "card": "8e49690f7f27acfc3ad5083b113d06532156d3773f6c7c89e1d169ff4e2cb084",
+        "report": 139,
+        "wire": 55,
+        "tokens": 304
+      }
+    }
+  },
+  "grader": "6384edd22c42f6050949881b45dce59896e457fdd49996ab7924a853077dac5f",
+  "terminal": "ecaba81e508dbe81597d13965b74ef5c543cae7557d8d1239601718f9a41e89d",
+  "cases": "ed3b18fadea22f2730891fc4d57d4c2a776000932058006a28feae4ee4eb24fb",
+  "ns_per_500_sets": {
+    "create": 365541218,
+    "full": 1160937148,
+    "link": 949437516
+  }
+}
