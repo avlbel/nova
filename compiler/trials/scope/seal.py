@@ -48,10 +48,12 @@ def setup(path):
         short = play.summary(m, "fold")
         assert play.expand(short.rstrip()) == raw.rstrip()
         assert tokens(short) < tokens(raw) and tokens(raw) + required + search <= LIMIT
-        assert {l.split()[0] for l in raw.splitlines()[1:] if "нарушено" in l} == set(
+        assert {line.split()[0] for line in raw.splitlines()[1:] if "нарушено" in line} == set(
             SPECIAL[m][:2]
         )
-        assert [l.split()[0] for l in raw.splitlines()[1:] if "неизвестно" in l] == [SPECIAL[m][3]]
+        assert [line.split()[0] for line in raw.splitlines()[1:] if "неизвестно" in line] == [
+            SPECIAL[m][3]
+        ]
         req = compact(contract(m))
         costs[m] = dict(
             original=tokens(module(m, branches(m))),

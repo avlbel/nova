@@ -7,7 +7,7 @@ import sys
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
-from trials.pick.case import compact, digest, STATEMENT
+from trials.pick.case import compact as compact, digest as digest, STATEMENT
 from trials.tasks import render
 
 METHODS = ("tests", "full", "fold")

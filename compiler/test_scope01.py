@@ -92,3 +92,30 @@ class Scope(unittest.TestCase):
         good[failing]["grouped"] = (1.0, 32769)
         self.assertEqual(outcomes(costs, owners, good), partial)
         self.assertEqual([r["total"] for r in none], [r["total"] for r in partial])
+
+    def test_search_is_a_real_control(self):
+        from trials.scope.cost import evidence
+
+        logs, _ = sessions()
+        counted = evidence(
+            "P",
+            [
+                dict(status="find", args=["find", "P", "tick"]),
+                dict(status="read", args=["read", "P", *SPECIAL["P"]]),
+                dict(status="first"),
+                dict(status="read", args=["read", "P", "pier"]),
+            ],
+        )
+        self.assertEqual(counted, dict(complete=1, ordinary=0, queries=1, exact=1))
+        for seat, log in logs.items():
+            first = next(i for i, e in enumerate(log) if e["status"] == "first")
+            for m in DATA:
+                self.assertEqual(evidence(m, log), evidence(m, log[:first]))
+
+    def test_overhead(self):
+        from trials.scope.cost import crossing
+
+        self.assertEqual(crossing({"tests": (100, 10, 1), "fold": (260, 14, 2)}), 10)
+        self.assertIsNone(crossing({"tests": (100, 10, 0), "fold": (260, 14, 2)}))
+        self.assertIsNone(crossing({"tests": (100, 10, 1), "fold": (260, 20, 2)}))
+        self.assertIsNone(crossing({"tests": (100, 10, 1), "fold": (260, 22, 2)}))
