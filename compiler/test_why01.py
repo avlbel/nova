@@ -126,3 +126,131 @@ fn cycle(x: usize) -> usize {
             )
         with self.assertRaises(ValueError):
             reconcile(CompletedProcess([], 0, b"0", b""), CompletedProcess([], 0, b"1", b""), {})
+
+    def test_replay_native_archive(self):
+        from impact.why.measure import HERE, suite
+
+        study = suite()
+        self.assertEqual(len(study.replay(HERE / "native")), 132)
+        for label in ("wide", "typed", "field"):
+            self.assertEqual(
+                (HERE / "examples" / (label + ".nova")).read_text(), rule("pair", label)
+            )
+
+
+class CallerTests(unittest.TestCase):
+    RULE = "fn project(x: usize) -> usize { return x / 16 * 16 }\n"
+
+    def test_sites_and_external_boundary(self):
+        from impact.why.callers import analyze, compact
+
+        source = (
+            self.RULE
+            + """
+fn invoke(x: int[0..255]) -> usize {
+    if x < 42 { return project(1 + x) }
+    return project(17) + project(x / 4)
+}
+fn rare(x: int[0..63]) -> usize { return project(x) }
+"""
+        )
+        open_module = analyze(source, "project")
+        self.assertEqual(open_module["internal_hi"], 63)
+        self.assertEqual(open_module["upper_callers"], ["invoke", "rare"])
+        self.assertEqual(
+            [s["bounds"] for s in open_module["sites"]], [(1, 42), (17, 17), (0, 63), (0, 63)]
+        )
+        # No propagation past the early return. The explicit else retains the branch fact.
+        branch = source.replace(
+            "return project(17) + project(x / 4)", "else { return project(17) + project(x / 4) }"
+        )
+        self.assertEqual(
+            analyze(branch.replace("}\n    else", "} else"), "project")["sites"][2]["bounds"],
+            (10, 63),
+        )
+        self.assertFalse(open_module["projections"])
+        self.assertIn("Внешние", compact(open_module))
+        closed = analyze(source, "project", closed=True)
+        self.assertEqual(closed["projections"][0]["modulus"], 4)
+        self.assertEqual(closed["sites"], open_module["sites"])
+        with self.assertRaises(ValueError):
+            analyze(source, "project", closed="true")
+
+    def test_incomplete_or_wide(self):
+        from impact.why.callers import analyze, scope
+
+        self.assertEqual(analyze(self.RULE, "project", closed=True)["status"], "unused")
+        caller = "fn use(a: usize) -> usize { return project(a % 128) }\n"
+        extra = "fn other(b: usize) -> usize { return project(b) }\n"
+        wide = analyze(self.RULE + caller + extra, "project", closed=True)
+        self.assertEqual(wide["status"], "wide")
+        self.assertFalse(wide["projections"])
+        c = TraceCompiler(self.RULE + caller)
+        with self.assertRaises(ValueError):
+            scope(c, "project", closed=True)
+        c.build(True)
+        c.trace["use"].intervals.clear()
+        unknown = scope(c, "project", closed=True)
+        self.assertEqual(unknown["status"], "unknown")
+        self.assertIsNone(unknown["internal_hi"])
+        self.assertFalse(unknown["projections"])
+        with self.assertRaises(ValueError):
+            analyze(self.RULE.replace("x: usize", "x: int[0..7]") + extra, "project", closed=True)
+        with self.assertRaises(ValueError):
+            analyze(self.RULE, "missing", closed=True)
+
+    def test_nested_or_no_narrowing(self):
+        from impact.why.callers import analyze
+
+        nested = "fn use(a: int[0..127]) -> usize { return project(project(a)) }\n"
+        result = analyze(self.RULE + nested, "project", closed=True)
+        self.assertEqual(len(result["sites"]), 2)
+        self.assertEqual(result["status"], "wide")
+        self.assertFalse(result["projections"])
+        full = "fn use() -> usize { return project(18446744073709551614) }"
+        result = analyze(self.RULE + full, "project", closed=True)
+        self.assertEqual(result["status"], "bounded")
+        self.assertFalse(result["projections"])
+        correlated = "fn use(x: int[0..255]) -> usize { return project(x - x) }"
+        result = analyze(self.RULE + correlated, "project", closed=True)
+        self.assertEqual(result["internal_hi"], 255)  # Actual max is zero.
+
+
+class PaddingTests(unittest.TestCase):
+    def test_limit_and_extra_inputs(self):
+        from impact.why.padding import modulus, TASKS
+
+        for (d, hi), expected in zip(
+            TASKS.values(), ((1536, 2048, 32768), (1195, 2048, 32768)), strict=True
+        ):
+            for mode, n in zip(("exact", "padded", "input"), expected, strict=True):
+                self.assertEqual(modulus(d, hi, mode), n)
+        for args in (
+            (0, 1, "padded"),
+            (2, 255, "input", 0, 255),
+            (3, 200, "padded", 0, 255),
+            (2, 180, "padded", 50, 255),
+            (16, 255, "exact", 16, 255),
+        ):
+            with self.assertRaises(ValueError):
+                modulus(*args)
+        self.assertEqual(modulus(8, 0, "padded", 10, 255), 1)
+        self.assertEqual(modulus(2, 180, "exact", 50, 255), 91)
+
+    def test_small_word_exhaustive(self):
+        from impact.why.padding import modulus
+
+        maximum = 31
+        for d in range(1, maximum + 1):
+            for hi in range(maximum + 1):
+                for shift in (0, 7, maximum):
+                    for mode in ("exact", "padded", "input"):
+                        try:
+                            n = modulus(d, hi, mode, shift, maximum)
+                        except ValueError:
+                            continue
+                        for x in range(maximum + 1):
+                            v = (x % n) // d if mode == "input" else (x // d) % n
+                            self.assertLessEqual(shift + v * d, maximum)
+                            if x <= hi:
+                                self.assertEqual(v, x // d)
