@@ -88,3 +88,32 @@ class FieldsTests(unittest.TestCase):
             {(s, m) for (s, m, stage), (_, ok) in matches.items() if stage == "final" and ok},
         )
         self.assertLessEqual(set(owners.values()), stats.keys())
+
+    def test_lossless_view_and_damaged_rows(self):
+        from trials.fields.display import encode, restore, requirements
+
+        original = (
+            "rule 4 неизвестно\n"
+            "a 0..31 выполнено прочих 0\n"
+            "b 0..31 неизвестно отказ\n"
+            "c 0..31 выполнено прочих 0\n"
+            "d 0..40 нарушено требуется 2=3→4 нет получено 2=3→5 прочих 0"
+        )
+        roster = list("abcd")
+        compact = encode(original)
+        self.assertIn("кроме следующих строк", compact)
+        self.assertEqual(restore(compact, roster, original), original)
+        self.assertIn('"change":[2,3,4]', requirements(original).body)
+        rejected = [
+            compact.replace("b 0..31 неизвестно отказ\n", ""),
+            compact + "\n" + compact.splitlines()[2],
+            compact.replace("0..40", "0..39"),
+            compact.replace("2=3→4", "2=3→5"),
+        ]
+        for case in rejected:
+            with self.assertRaises(ValueError):
+                restore(case, roster, original)
+        with self.assertRaises(ValueError):
+            restore(compact, roster[::-1], original)
+        with self.assertRaises(ValueError):
+            requirements(original.replace("2=3→4", "bad"))
