@@ -127,3 +127,17 @@ class SlicesTests(unittest.TestCase):
         self.assertEqual([r.mask for r in c.joins], [5])
         self.assertIn("& ((size_t)UINT64_C(5))", out)
         self.assertNotEqual(out, Compiler(text).build(True))
+
+    def test_exact_choice_and_archives(self):
+        from versus_c.slices.measure import HIGH, suite, HERE
+        from versus_c.slices.selection import check
+        from versus_c.slices.transfer import suite as transfer
+
+        study = suite()
+        for k, case in study.cases.items():
+            check(case.kernels["mask"].text, k not in HIGH)
+        self.assertEqual(len(study.replay(HERE / "native")), 156)
+        new = transfer()
+        for k, case in new.cases.items():
+            check(case.kernels["mask"].text, k != "tag")
+        self.assertEqual(len(new.replay(HERE / "transfer")), 126)
