@@ -1,0 +1,2501 @@
+{
+  "A": [
+    {
+      "start": 1797695622073158811,
+      "end": 1797695623825604312,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "A": 136,
+        "B": 125
+      },
+      "tokens": 939,
+      "sha256": "7a924c98d338395c0d2cae620e3ea9988fa041cc89e378da89d04cb98652ba5b"
+    },
+    {
+      "start": 1797695626760461527,
+      "end": 1797695626760873346,
+      "args": [
+        "read",
+        "A",
+        "lift",
+        "card",
+        "trip"
+      ],
+      "status": "read",
+      "charges": {
+        "A": 68
+      },
+      "tokens": 73,
+      "sha256": "bd3e0904d783b6e03ea9b39d18323478a72bc9f308838c2739edb174b4689437"
+    },
+    {
+      "start": 1797695629638239058,
+      "end": 1797695629638690857,
+      "args": [
+        "read",
+        "B",
+        "fee",
+        "part",
+        "bond"
+      ],
+      "status": "read",
+      "charges": {
+        "B": 69
+      },
+      "tokens": 74,
+      "sha256": "1b612bd3555d93ae6e7e07c7fbd768ae9db5d0a40f561ab77556d81a82d3dcb7"
+    },
+    {
+      "start": 1797695635108464314,
+      "end": 1797695635454372187,
+      "args": [
+        "first",
+        "256 + (x % 29 + 51) % 60",
+        "512 + ((x * 3 + 2) % 43 + 76) % 84"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 6,
+      "sha256": "58a4e9601860f24daebb7117251fd22eb7bc5393994775420a83c55674eba63c"
+    },
+    {
+      "start": 1797695639227097264,
+      "end": 1797695639513018966,
+      "args": [
+        "final",
+        "same",
+        "same",
+        "card:4096|part:4096"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 6,
+      "sha256": "58a4e9601860f24daebb7117251fd22eb7bc5393994775420a83c55674eba63c"
+    }
+  ],
+  "B": [
+    {
+      "start": 1797695626921713990,
+      "end": 1797695627191533544,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "A": 0,
+        "B": 0
+      },
+      "tokens": 614,
+      "sha256": "7bbb7cb6122e86a97d33790c1b9b3ae07f91999ea8d684a2e296131dbc5b2257"
+    },
+    {
+      "start": 1797695629790113658,
+      "end": 1797695629790407720,
+      "args": [
+        "read",
+        "A",
+        "trip"
+      ],
+      "status": "read",
+      "charges": {
+        "A": 26
+      },
+      "tokens": 31,
+      "sha256": "da3d0fea6d34e15da1bd4080e8868de5acab49a6da99d527c476acaac5c10421"
+    },
+    {
+      "start": 1797695633324386290,
+      "end": 1797695633324645599,
+      "args": [
+        "find",
+        "A",
+        "% 2"
+      ],
+      "status": "find",
+      "charges": {
+        "A": 13
+      },
+      "tokens": 18,
+      "sha256": "cfdb94e6d5a766013e277e0ff7dd8437206754d2a1e8418ed4f2615a09bcb3d7"
+    },
+    {
+      "start": 1797695635953820207,
+      "end": 1797695635954982119,
+      "args": [
+        "read",
+        "A",
+        "desk",
+        "gate",
+        "pier",
+        "mast",
+        "rail",
+        "port",
+        "tide",
+        "shed",
+        "lift",
+        "card",
+        "tram"
+      ],
+      "status": "read",
+      "charges": {
+        "A": 329
+      },
+      "tokens": 334,
+      "sha256": "7f1f2a21a8e8cba32f7d01c0a3d39cc8776a9586682243db50f5539e39c8738e"
+    },
+    {
+      "start": 1797695638827705783,
+      "end": 1797695638827972146,
+      "args": [
+        "read",
+        "B",
+        "bond"
+      ],
+      "status": "read",
+      "charges": {
+        "B": 27
+      },
+      "tokens": 32,
+      "sha256": "a496f48afb3bb3ae4d391ba5e4736d19ddd543f0b052bec1d5a127986167ac6c"
+    },
+    {
+      "start": 1797695641375372618,
+      "end": 1797695641375630649,
+      "args": [
+        "find",
+        "B",
+        "% 2"
+      ],
+      "status": "find",
+      "charges": {
+        "B": 15
+      },
+      "tokens": 20,
+      "sha256": "e4046ea54fb555782e5e3d8dd09540f62be25d0eb81ccf3aa40c9195fe95eeff"
+    },
+    {
+      "start": 1797695643799133791,
+      "end": 1797695643799527272,
+      "args": [
+        "read",
+        "B",
+        "note",
+        "plan",
+        "cart",
+        "sale",
+        "fee",
+        "part",
+        "voided",
+        "net",
+        "pack"
+      ],
+      "status": "read",
+      "charges": {
+        "B": 261
+      },
+      "tokens": 266,
+      "sha256": "5039ea971572a6d99b43d7247a691fcee191ff7b367c302c908cfa43ed9c605c"
+    },
+    {
+      "start": 1797695648347778543,
+      "end": 1797695648644486810,
+      "args": [
+        "first",
+        "256 + (x % 29 + 51) % 60",
+        "512 + ((x * 3 + 2) % 43 + 76) % 84"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 6,
+      "sha256": "58a4e9601860f24daebb7117251fd22eb7bc5393994775420a83c55674eba63c"
+    },
+    {
+      "start": 1797695651120050018,
+      "end": 1797695651396245390,
+      "args": [
+        "final",
+        "same",
+        "same"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 6,
+      "sha256": "58a4e9601860f24daebb7117251fd22eb7bc5393994775420a83c55674eba63c"
+    }
+  ],
+  "C": [
+    {
+      "start": 1797695635145090060,
+      "end": 1797695635481383977,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "A": 0,
+        "B": 0
+      },
+      "tokens": 614,
+      "sha256": "7bbb7cb6122e86a97d33790c1b9b3ae07f91999ea8d684a2e296131dbc5b2257"
+    },
+    {
+      "start": 1797695638131956466,
+      "end": 1797695638132221648,
+      "args": [
+        "find",
+        "A",
+        "% 2"
+      ],
+      "status": "find",
+      "charges": {
+        "A": 14
+      },
+      "tokens": 19,
+      "sha256": "7175dbe03caeb10d2de77bf742f6473fdcff138b9e4706b63a9cf757efaca676"
+    },
+    {
+      "start": 1797695640985066960,
+      "end": 1797695640985314675,
+      "args": [
+        "find",
+        "A",
+        "%2"
+      ],
+      "status": "find",
+      "charges": {
+        "A": 1
+      },
+      "tokens": 6,
+      "sha256": "393cad881a1c2dcc42b4b95cc2261bd76a9ca211388051089986e33f14655d4e"
+    },
+    {
+      "start": 1797695643804361981,
+      "end": 1797695643804643444,
+      "args": [
+        "find",
+        "A",
+        "% 4"
+      ],
+      "status": "find",
+      "charges": {
+        "A": 5
+      },
+      "tokens": 10,
+      "sha256": "3afff5c61626b67fd711a93b4e4db569c8a420c3dee4b1f807a1ddf1b5a2fe84"
+    },
+    {
+      "start": 1797695646760287573,
+      "end": 1797695646760656507,
+      "args": [
+        "read",
+        "A",
+        "area",
+        "trip",
+        "rail",
+        "tide",
+        "card"
+      ],
+      "status": "read",
+      "charges": {
+        "A": 128
+      },
+      "tokens": 133,
+      "sha256": "42e685cf985935b572989a786cab72e7a22585aa17135e83b130ad90a229310c"
+    },
+    {
+      "start": 1797695649466369089,
+      "end": 1797695649466789322,
+      "args": [
+        "read",
+        "A",
+        "dock",
+        "mast",
+        "hall",
+        "seat",
+        "room",
+        "lift",
+        "beam"
+      ],
+      "status": "read",
+      "charges": {
+        "A": 163
+      },
+      "tokens": 168,
+      "sha256": "fa09d9acfb10831ebfe9f7889f917bf79391ae61acd27be24aade36fe4be7eb9"
+    },
+    {
+      "start": 1797695652635354353,
+      "end": 1797695652635634324,
+      "args": [
+        "find",
+        "B",
+        "% 2"
+      ],
+      "status": "find",
+      "charges": {
+        "B": 12
+      },
+      "tokens": 17,
+      "sha256": "6552c216198ae8ea5bc415db91298e8bd9c73910f34b7ff6019860bb66d0937e"
+    },
+    {
+      "start": 1797695655529020067,
+      "end": 1797695655529635170,
+      "args": [
+        "read",
+        "B",
+        "paid",
+        "item",
+        "sale",
+        "bill",
+        "fee",
+        "part",
+        "cash",
+        "voided",
+        "due",
+        "rent",
+        "mark",
+        "till",
+        "bond"
+      ],
+      "status": "read",
+      "charges": {
+        "B": 305
+      },
+      "tokens": 310,
+      "sha256": "79041082817f62c9c6dcf08365f7144d7fd9323edc40536bba820ce8570c46fb"
+    },
+    {
+      "start": 1797695659420543187,
+      "end": 1797695659708986306,
+      "args": [
+        "first",
+        "256 + (x % 29 + 51) % 60",
+        "512 + ((x * 3 + 2) % 43 + 76) % 84"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 6,
+      "sha256": "58a4e9601860f24daebb7117251fd22eb7bc5393994775420a83c55674eba63c"
+    },
+    {
+      "start": 1797695662774416842,
+      "end": 1797695663074752981,
+      "args": [
+        "final",
+        "same",
+        "same"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 6,
+      "sha256": "58a4e9601860f24daebb7117251fd22eb7bc5393994775420a83c55674eba63c"
+    }
+  ],
+  "D": [
+    {
+      "start": 1797695641127473621,
+      "end": 1797695642821896049,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "A": 136,
+        "B": 125
+      },
+      "tokens": 939,
+      "sha256": "7a924c98d338395c0d2cae620e3ea9988fa041cc89e378da89d04cb98652ba5b"
+    },
+    {
+      "start": 1797695645383685863,
+      "end": 1797695645383970841,
+      "args": [
+        "read",
+        "A",
+        "lift",
+        "card",
+        "trip"
+      ],
+      "status": "read",
+      "charges": {
+        "A": 68
+      },
+      "tokens": 73,
+      "sha256": "bd3e0904d783b6e03ea9b39d18323478a72bc9f308838c2739edb174b4689437"
+    },
+    {
+      "start": 1797695647881618383,
+      "end": 1797695647882171323,
+      "args": [
+        "read",
+        "B",
+        "fee",
+        "part",
+        "bond"
+      ],
+      "status": "read",
+      "charges": {
+        "B": 69
+      },
+      "tokens": 74,
+      "sha256": "1b612bd3555d93ae6e7e07c7fbd768ae9db5d0a40f561ab77556d81a82d3dcb7"
+    },
+    {
+      "start": 1797695651947110817,
+      "end": 1797695652230558090,
+      "args": [
+        "first",
+        "256 + (x % 29 + 51) % 60",
+        "512 + ((x * 3 + 2) % 43 + 76) % 84"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 6,
+      "sha256": "58a4e9601860f24daebb7117251fd22eb7bc5393994775420a83c55674eba63c"
+    },
+    {
+      "start": 1797695655252850516,
+      "end": 1797695655566847090,
+      "args": [
+        "final",
+        "same",
+        "same",
+        "card:4096|part:4096"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 6,
+      "sha256": "58a4e9601860f24daebb7117251fd22eb7bc5393994775420a83c55674eba63c"
+    }
+  ],
+  "E": [
+    {
+      "start": 1797695674071893489,
+      "end": 1797695675720544409,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "B": 125,
+        "A": 136
+      },
+      "tokens": 939,
+      "sha256": "50f3be09395582171708cbfb68f5a5ad36047508ded4efc60d12c5e550e827f4"
+    },
+    {
+      "start": 1797695678829505509,
+      "end": 1797695678829756454,
+      "args": [
+        "read",
+        "B",
+        "fee",
+        "part"
+      ],
+      "status": "read",
+      "charges": {
+        "B": 42
+      },
+      "tokens": 47,
+      "sha256": "a5472054a52cbbc27cfbd3c4d1ec83516e5a6af06467d8a6f1ccf4bcadb826d3"
+    },
+    {
+      "start": 1797695681454231976,
+      "end": 1797695681454575468,
+      "args": [
+        "read",
+        "A",
+        "lift",
+        "card"
+      ],
+      "status": "read",
+      "charges": {
+        "A": 42
+      },
+      "tokens": 47,
+      "sha256": "8b960e7d2416eb7ebae40e24b0e29881c69e57885f53cb015d75e11746749680"
+    },
+    {
+      "start": 1797695684157613028,
+      "end": 1797695684157870334,
+      "args": [
+        "find",
+        "B",
+        "% 2"
+      ],
+      "status": "find",
+      "charges": {
+        "B": 15
+      },
+      "tokens": 20,
+      "sha256": "c328cdd66b3da13a70379a9d34af353a7fbf9493f11189283c22b747f99db108"
+    },
+    {
+      "start": 1797695686964780275,
+      "end": 1797695686965169119,
+      "args": [
+        "read",
+        "B",
+        "note",
+        "plan",
+        "cart",
+        "sale",
+        "voided",
+        "net",
+        "bond",
+        "pack"
+      ],
+      "status": "denied",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "545e2000491ec223234da2ead1d9452fc3200127c5433e21f5db94d35d00d40c"
+    },
+    {
+      "start": 1797695689615979452,
+      "end": 1797695689616170099,
+      "args": [
+        "find",
+        "B",
+        "/ 2"
+      ],
+      "status": "find",
+      "charges": {
+        "B": 1
+      },
+      "tokens": 6,
+      "sha256": "cbb6ffcd1eda609ddf4aa592f175bd0cf9e36da7d45d800cf45153d9849ae03b"
+    },
+    {
+      "start": 1797695692320219621,
+      "end": 1797695692320528424,
+      "args": [
+        "find",
+        "B",
+        "% "
+      ],
+      "status": "find",
+      "charges": {
+        "B": 26
+      },
+      "tokens": 31,
+      "sha256": "e7c48cf050f16ecb13dbf06a6a41a69978ceea02d806632405120d2434063649"
+    },
+    {
+      "start": 1797695694914394912,
+      "end": 1797695694914748577,
+      "args": [
+        "read",
+        "B",
+        "note",
+        "plan",
+        "cart",
+        "sale"
+      ],
+      "status": "read",
+      "charges": {
+        "B": 124
+      },
+      "tokens": 129,
+      "sha256": "81085a6bc8cb18f98420153b7c2ff31df8cb716542b6d6e81e7abf420feb5b28"
+    },
+    {
+      "start": 1797695697733019510,
+      "end": 1797695697733253952,
+      "args": [
+        "find",
+        "B",
+        "% 6 / 3"
+      ],
+      "status": "find",
+      "charges": {
+        "B": 15
+      },
+      "tokens": 20,
+      "sha256": "aca5795e9bcb457719cfb39d964aa42bdd5b7ab19173c4923d219b89a0df67ae"
+    },
+    {
+      "start": 1797695700441818191,
+      "end": 1797695700442138552,
+      "args": [
+        "read",
+        "B",
+        "bond"
+      ],
+      "status": "read",
+      "charges": {
+        "B": 27
+      },
+      "tokens": 32,
+      "sha256": "69b76dc397474013a579a26dbb69e0ff03a5098660a79afd19b7918279e88549"
+    },
+    {
+      "start": 1797695703029587583,
+      "end": 1797695703029902246,
+      "args": [
+        "read",
+        "A",
+        "trip"
+      ],
+      "status": "read",
+      "charges": {
+        "A": 26
+      },
+      "tokens": 31,
+      "sha256": "2f79d17c732c75683c7ae29bae2205024153e7b6d3ba18058c89776701fa40a2"
+    },
+    {
+      "start": 1797695706951153987,
+      "end": 1797695707213538878,
+      "args": [
+        "first",
+        "512 + ((x * 3 + 2) % 43 + 76) % 84",
+        "256 + (x % 29 + 51) % 60"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 6,
+      "sha256": "8e3fa3853a37c66201fdab79b279461024bb96c0159f6ab0b0c7938116e393a6"
+    },
+    {
+      "start": 1797695710226806305,
+      "end": 1797695710507700581,
+      "args": [
+        "final",
+        "same",
+        "same",
+        "part:4096|card:4096"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 6,
+      "sha256": "8e3fa3853a37c66201fdab79b279461024bb96c0159f6ab0b0c7938116e393a6"
+    }
+  ],
+  "F": [
+    {
+      "start": 1797695679303478808,
+      "end": 1797695680852035381,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "B": 125,
+        "A": 136
+      },
+      "tokens": 939,
+      "sha256": "50f3be09395582171708cbfb68f5a5ad36047508ded4efc60d12c5e550e827f4"
+    },
+    {
+      "start": 1797695683383633308,
+      "end": 1797695683383967930,
+      "args": [
+        "read",
+        "B",
+        "fee",
+        "part",
+        "bond"
+      ],
+      "status": "read",
+      "charges": {
+        "B": 69
+      },
+      "tokens": 74,
+      "sha256": "1b612bd3555d93ae6e7e07c7fbd768ae9db5d0a40f561ab77556d81a82d3dcb7"
+    },
+    {
+      "start": 1797695686087597619,
+      "end": 1797695686087906713,
+      "args": [
+        "read",
+        "A",
+        "lift",
+        "card",
+        "trip"
+      ],
+      "status": "read",
+      "charges": {
+        "A": 68
+      },
+      "tokens": 73,
+      "sha256": "bd3e0904d783b6e03ea9b39d18323478a72bc9f308838c2739edb174b4689437"
+    },
+    {
+      "start": 1797695690494813103,
+      "end": 1797695690739859930,
+      "args": [
+        "first",
+        "512 + ((x * 3 + 2) % 43 + 76) % 84",
+        "256 + (x % 29 + 51) % 60"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 6,
+      "sha256": "8e3fa3853a37c66201fdab79b279461024bb96c0159f6ab0b0c7938116e393a6"
+    },
+    {
+      "start": 1797695694180192319,
+      "end": 1797695694509035945,
+      "args": [
+        "final",
+        "same",
+        "same",
+        "part:4096|card:4096"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 6,
+      "sha256": "8e3fa3853a37c66201fdab79b279461024bb96c0159f6ab0b0c7938116e393a6"
+    }
+  ],
+  "G": [
+    {
+      "start": 1797695683700579291,
+      "end": 1797695683986867286,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "B": 0,
+        "A": 0
+      },
+      "tokens": 614,
+      "sha256": "6a5943528d2cfb89d903b49d3c10fcf594dfe2795cf297f0f9a55631e49d49d2"
+    },
+    {
+      "start": 1797695686803512330,
+      "end": 1797695686803892301,
+      "args": [
+        "read",
+        "B",
+        "bond",
+        "paid",
+        "note"
+      ],
+      "status": "read",
+      "charges": {
+        "B": 74
+      },
+      "tokens": 79,
+      "sha256": "9156001290183e111a3e1361be05e352380a4054a05639284d27e98697e2140c"
+    },
+    {
+      "start": 1797695689664051992,
+      "end": 1797695689664284652,
+      "args": [
+        "find",
+        "B",
+        "lane"
+      ],
+      "status": "find",
+      "charges": {
+        "B": 23
+      },
+      "tokens": 28,
+      "sha256": "db265f779f2d9e19679a0555478abb6b5be010ac9da17bdf3613522ca8f4565a"
+    },
+    {
+      "start": 1797695692295629909,
+      "end": 1797695692295959815,
+      "args": [
+        "read",
+        "B",
+        "fee",
+        "part"
+      ],
+      "status": "read",
+      "charges": {
+        "B": 42
+      },
+      "tokens": 47,
+      "sha256": "f8172b62c6145a67609abf3b6a7354812985363af37ec66248544c12dfdb34dd"
+    },
+    {
+      "start": 1797695695445990431,
+      "end": 1797695695446349435,
+      "args": [
+        "read",
+        "A",
+        "trip",
+        "area",
+        "desk"
+      ],
+      "status": "read",
+      "charges": {
+        "A": 73
+      },
+      "tokens": 78,
+      "sha256": "8e60e11bb368fe328d391affad83b351afc1ca33ea3eb1f0170ebee8ac5ec1b0"
+    },
+    {
+      "start": 1797695697877460839,
+      "end": 1797695697877699057,
+      "args": [
+        "find",
+        "A",
+        "lane"
+      ],
+      "status": "find",
+      "charges": {
+        "A": 22
+      },
+      "tokens": 27,
+      "sha256": "d1c200c37d0ee8a18153e8e8db1ab3bd6b75bfecafffe45bd376589d38674a41"
+    },
+    {
+      "start": 1797695700316336470,
+      "end": 1797695700316672385,
+      "args": [
+        "read",
+        "A",
+        "card",
+        "lift"
+      ],
+      "status": "read",
+      "charges": {
+        "A": 42
+      },
+      "tokens": 47,
+      "sha256": "293e81b43c05deb53f5ef214a0e718eb2a4447708b7ff4aa6d3722b29b5645ba"
+    },
+    {
+      "start": 1797695704175022286,
+      "end": 1797695704463268189,
+      "args": [
+        "first",
+        "512 + ((x * 3 + 2) % 43 + 76) % 84",
+        "256 + (x % 29 + 51) % 60"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 6,
+      "sha256": "8e3fa3853a37c66201fdab79b279461024bb96c0159f6ab0b0c7938116e393a6"
+    },
+    {
+      "start": 1797695708195981688,
+      "end": 1797695708489305138,
+      "args": [
+        "final",
+        "same",
+        "same"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 6,
+      "sha256": "8e3fa3853a37c66201fdab79b279461024bb96c0159f6ab0b0c7938116e393a6"
+    }
+  ],
+  "H": [
+    {
+      "start": 1797695688672305577,
+      "end": 1797695688914288670,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "B": 0,
+        "A": 0
+      },
+      "tokens": 614,
+      "sha256": "6a5943528d2cfb89d903b49d3c10fcf594dfe2795cf297f0f9a55631e49d49d2"
+    },
+    {
+      "start": 1797695691501934444,
+      "end": 1797695691502239452,
+      "args": [
+        "read",
+        "B",
+        "bond",
+        "paid",
+        "note"
+      ],
+      "status": "read",
+      "charges": {
+        "B": 78
+      },
+      "tokens": 83,
+      "sha256": "5c8f5bcae37aa1714a97e9c5121ea1bfde1047b48f170b6947ae77fe6ae5f952"
+    },
+    {
+      "start": 1797695694720918190,
+      "end": 1797695694721154728,
+      "args": [
+        "find",
+        "B",
+        "% 2"
+      ],
+      "status": "find",
+      "charges": {
+        "B": 12
+      },
+      "tokens": 17,
+      "sha256": "433e04d011c00cd4ea5dc59fd2f7a08dbfc226e73d00a1dc177ce378af508edb"
+    },
+    {
+      "start": 1797695697052935058,
+      "end": 1797695697053161709,
+      "args": [
+        "find",
+        "B",
+        "% 6"
+      ],
+      "status": "find",
+      "charges": {
+        "B": 4
+      },
+      "tokens": 9,
+      "sha256": "2978aba0ecc83ea6526e32b4a2b341f681682460da622b6c78946b76d96e0962"
+    },
+    {
+      "start": 1797695699694549677,
+      "end": 1797695699694823409,
+      "args": [
+        "find",
+        "B",
+        " * "
+      ],
+      "status": "find",
+      "charges": {
+        "B": 24
+      },
+      "tokens": 29,
+      "sha256": "d43bda392944c79f30847948d3aba221ceab178de2b41ba2728806392e597272"
+    },
+    {
+      "start": 1797695702660921465,
+      "end": 1797695702661301757,
+      "args": [
+        "read",
+        "B",
+        "part",
+        "item",
+        "sale",
+        "bill",
+        "fee",
+        "cash"
+      ],
+      "status": "read",
+      "charges": {
+        "B": 136
+      },
+      "tokens": 141,
+      "sha256": "370a19ee572a5c44f9e3489767f4fecd6c3f8309ccf440acee9f631a55a9a80d"
+    },
+    {
+      "start": 1797695705868913848,
+      "end": 1797695705869165777,
+      "args": [
+        "find",
+        "A",
+        " * "
+      ],
+      "status": "find",
+      "charges": {
+        "A": 23
+      },
+      "tokens": 28,
+      "sha256": "2d19b2269bed33c4f28f63714d2f29c6f5491b430f9cbc4a1e74c05152408276"
+    },
+    {
+      "start": 1797695708907732973,
+      "end": 1797695708908114947,
+      "args": [
+        "read",
+        "A",
+        "trip",
+        "card",
+        "area",
+        "desk",
+        "gate",
+        "dock",
+        "pier",
+        "mast"
+      ],
+      "status": "read",
+      "charges": {
+        "A": 206
+      },
+      "tokens": 211,
+      "sha256": "7a83259e5cc01ab47b4f83574b3115cec21dfc62eea2e14c9433f4ee05932c0d"
+    },
+    {
+      "start": 1797695711543137702,
+      "end": 1797695711543404904,
+      "args": [
+        "find",
+        "A",
+        "% 1"
+      ],
+      "status": "find",
+      "charges": {
+        "A": 10
+      },
+      "tokens": 15,
+      "sha256": "2e67667efab9a14ab626b378a6a9c0339a4e079f025eec555b8bdbc0de8c5c7f"
+    },
+    {
+      "start": 1797695714492018118,
+      "end": 1797695714492374123,
+      "args": [
+        "read",
+        "A",
+        "rail",
+        "port",
+        "hall",
+        "tide",
+        "shed"
+      ],
+      "status": "denied",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "a1b1b24b1f54936204fb94f188f05846ba312023498e38d1a1d54009467d8396"
+    },
+    {
+      "start": 1797695717183568932,
+      "end": 1797695717183826519,
+      "args": [
+        "find",
+        "A",
+        " / "
+      ],
+      "status": "find",
+      "charges": {
+        "A": 11
+      },
+      "tokens": 16,
+      "sha256": "de48ef37af75cb855444d2b150032bff2a0cdb33ec1ee2b8002d060a431a0e4d"
+    },
+    {
+      "start": 1797695719492782761,
+      "end": 1797695719493115572,
+      "args": [
+        "read",
+        "A",
+        "hall",
+        "tide",
+        "seat"
+      ],
+      "status": "read",
+      "charges": {
+        "A": 76
+      },
+      "tokens": 81,
+      "sha256": "b7eb73001a2871ae8d19fe8f7d17e0e6eaf947e02d8d20ab98576b01d09aace7"
+    },
+    {
+      "start": 1797695722856515764,
+      "end": 1797695722856808064,
+      "args": [
+        "find",
+        "A",
+        "% 2"
+      ],
+      "status": "find",
+      "charges": {
+        "A": 14
+      },
+      "tokens": 19,
+      "sha256": "e9c6cd0934dac7cdb82793aa743589c4d3480d4395d31856420c93279b5c60ae"
+    },
+    {
+      "start": 1797695725366899470,
+      "end": 1797695725367271490,
+      "args": [
+        "find",
+        "A",
+        "% 3"
+      ],
+      "status": "find",
+      "charges": {
+        "A": 7
+      },
+      "tokens": 12,
+      "sha256": "59eb30ccd2d3964670ccd8577399dbecea635ce6c9ba0c9ed58016bf949e3277"
+    },
+    {
+      "start": 1797695728631811987,
+      "end": 1797695728632233731,
+      "args": [
+        "find",
+        "A",
+        "% 4"
+      ],
+      "status": "find",
+      "charges": {
+        "A": 5
+      },
+      "tokens": 10,
+      "sha256": "0f06d718f0adcc6fec0ce39727f243fcd41882ccfb045bb27861880a854303ea"
+    },
+    {
+      "start": 1797695732023397005,
+      "end": 1797695732023629324,
+      "args": [
+        "find",
+        "A",
+        "% 95"
+      ],
+      "status": "find",
+      "charges": {
+        "A": 2
+      },
+      "tokens": 7,
+      "sha256": "fc2fbf12ddf56bccbae86bdf84ab8c3da32359bd43cff430d67def299aab6796"
+    },
+    {
+      "start": 1797695734469033952,
+      "end": 1797695734470967602,
+      "args": [
+        "find",
+        "A",
+        "/ 19"
+      ],
+      "status": "find",
+      "charges": {
+        "A": 3
+      },
+      "tokens": 8,
+      "sha256": "53ef1c97e0e954295d16a03811226145bb108197d725f94babbc6c3ff36a5797"
+    },
+    {
+      "start": 1797695739035090938,
+      "end": 1797695739315854822,
+      "args": [
+        "first",
+        "512 + ((x * 3 + 2) % 43 + 76) % 84",
+        "256 + (x % 29 + 51) % 60"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 6,
+      "sha256": "8e3fa3853a37c66201fdab79b279461024bb96c0159f6ab0b0c7938116e393a6"
+    },
+    {
+      "start": 1797695741883952259,
+      "end": 1797695742163910952,
+      "args": [
+        "final",
+        "same",
+        "same"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 6,
+      "sha256": "8e3fa3853a37c66201fdab79b279461024bb96c0159f6ab0b0c7938116e393a6"
+    }
+  ],
+  "I": [
+    {
+      "start": 1797695752268816377,
+      "end": 1797695753796617236,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "A": 136,
+        "B": 125
+      },
+      "tokens": 939,
+      "sha256": "7a924c98d338395c0d2cae620e3ea9988fa041cc89e378da89d04cb98652ba5b"
+    },
+    {
+      "start": 1797695756227655295,
+      "end": 1797695756227991420,
+      "args": [
+        "read",
+        "A",
+        "lift",
+        "card",
+        "trip"
+      ],
+      "status": "read",
+      "charges": {
+        "A": 68
+      },
+      "tokens": 73,
+      "sha256": "bd3e0904d783b6e03ea9b39d18323478a72bc9f308838c2739edb174b4689437"
+    },
+    {
+      "start": 1797695758755476924,
+      "end": 1797695758755814451,
+      "args": [
+        "read",
+        "B",
+        "fee",
+        "part",
+        "bond"
+      ],
+      "status": "read",
+      "charges": {
+        "B": 69
+      },
+      "tokens": 74,
+      "sha256": "1b612bd3555d93ae6e7e07c7fbd768ae9db5d0a40f561ab77556d81a82d3dcb7"
+    },
+    {
+      "start": 1797695762845437653,
+      "end": 1797695763159341568,
+      "args": [
+        "first",
+        "256 + (x % 29 + 51) % 60",
+        "512 + ((x * 3 + 2) % 43 + 76) % 84"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 6,
+      "sha256": "58a4e9601860f24daebb7117251fd22eb7bc5393994775420a83c55674eba63c"
+    },
+    {
+      "start": 1797695766127870403,
+      "end": 1797695766397816738,
+      "args": [
+        "final",
+        "same",
+        "same",
+        "card:4096|part:4096"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 6,
+      "sha256": "58a4e9601860f24daebb7117251fd22eb7bc5393994775420a83c55674eba63c"
+    }
+  ],
+  "J": [
+    {
+      "start": 1797695759957477138,
+      "end": 1797695760234645198,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "A": 0,
+        "B": 0
+      },
+      "tokens": 614,
+      "sha256": "7bbb7cb6122e86a97d33790c1b9b3ae07f91999ea8d684a2e296131dbc5b2257"
+    },
+    {
+      "start": 1797695763402851230,
+      "end": 1797695763403208407,
+      "args": [
+        "read",
+        "A",
+        "area",
+        "desk",
+        "gate"
+      ],
+      "status": "read",
+      "charges": {
+        "A": 80
+      },
+      "tokens": 85,
+      "sha256": "31d2577cf7447531b8755f9f52667a9ea9d29858f32459a592be1c9c27389d52"
+    },
+    {
+      "start": 1797695766774738167,
+      "end": 1797695766775009384,
+      "args": [
+        "find",
+        "A",
+        "% 2"
+      ],
+      "status": "find",
+      "charges": {
+        "A": 14
+      },
+      "tokens": 19,
+      "sha256": "231c1d454e5c55beea9ae3f2b49c298a7d825a819a6518e29abe543c51d21b28"
+    },
+    {
+      "start": 1797695769250726264,
+      "end": 1797695769250961448,
+      "args": [
+        "find",
+        "A",
+        " / "
+      ],
+      "status": "find",
+      "charges": {
+        "A": 11
+      },
+      "tokens": 16,
+      "sha256": "77a6f5a7f961342de0fecb0032260b383a58b77d8498806c0fd5324d46fb90dc"
+    },
+    {
+      "start": 1797695771616089062,
+      "end": 1797695771616410665,
+      "args": [
+        "read",
+        "A",
+        "trip",
+        "card",
+        "bell"
+      ],
+      "status": "read",
+      "charges": {
+        "A": 78
+      },
+      "tokens": 83,
+      "sha256": "0dbe05b7d1fd368e2536676b295aad89093bcbe7996a25385f0db773e48ec248"
+    },
+    {
+      "start": 1797695774103191577,
+      "end": 1797695774103480862,
+      "args": [
+        "find",
+        "A",
+        "% 5"
+      ],
+      "status": "find",
+      "charges": {
+        "A": 3
+      },
+      "tokens": 8,
+      "sha256": "3112efc73bdb5d1a797d7daf1fd8c994c5c4009fed90b16bb3f284537e17eef7"
+    },
+    {
+      "start": 1797695776552800713,
+      "end": 1797695776553084039,
+      "args": [
+        "read",
+        "A",
+        "stop"
+      ],
+      "status": "read",
+      "charges": {
+        "A": 28
+      },
+      "tokens": 33,
+      "sha256": "9881e7bf9a0ce639d9f6aa17c6f9b3fcddbb159735255d1243f21829d37277a8"
+    },
+    {
+      "start": 1797695779113013056,
+      "end": 1797695779113264103,
+      "args": [
+        "find",
+        "A",
+        "% 7"
+      ],
+      "status": "find",
+      "charges": {
+        "A": 1
+      },
+      "tokens": 6,
+      "sha256": "8aaa91b48c1d540778b2f2290b8e386ec4b3e11f4c83ebdcda48df5361ea975c"
+    },
+    {
+      "start": 1797695781756160622,
+      "end": 1797695781756464839,
+      "args": [
+        "find",
+        "A",
+        " * "
+      ],
+      "status": "find",
+      "charges": {
+        "A": 23
+      },
+      "tokens": 28,
+      "sha256": "53e88b7cd40d8dff43c954fcae26080e0b3813de2d42263ff014605fbfb0141e"
+    },
+    {
+      "start": 1797695785019491280,
+      "end": 1797695785019763699,
+      "args": [
+        "find",
+        "A",
+        "x % "
+      ],
+      "status": "find",
+      "charges": {
+        "A": 17
+      },
+      "tokens": 22,
+      "sha256": "4d6e0ffc8e68f638fd975905bbc8be912efcac177eff99173dfb090a8a30f0ce"
+    },
+    {
+      "start": 1797695790408874090,
+      "end": 1797695790409129173,
+      "args": [
+        "find",
+        "A",
+        "% 2)"
+      ],
+      "status": "find",
+      "charges": {
+        "A": 13
+      },
+      "tokens": 18,
+      "sha256": "33d9175a86489eee95e632e019aad4596492df383ad559af5a34496f59465a1b"
+    },
+    {
+      "start": 1797695793287342918,
+      "end": 1797695793287637040,
+      "args": [
+        "find",
+        "A",
+        ") * "
+      ],
+      "status": "find",
+      "charges": {
+        "A": 16
+      },
+      "tokens": 21,
+      "sha256": "5fdd4fb5bf7ecc155bce50e4123c01af397d6276c3f7b37b9bdafe46418980e2"
+    },
+    {
+      "start": 1797695799656534150,
+      "end": 1797695799656793980,
+      "args": [
+        "find",
+        "A",
+        "% 2 "
+      ],
+      "status": "find",
+      "charges": {
+        "A": 1
+      },
+      "tokens": 6,
+      "sha256": "ad912862a6c31b3de1013c4722643176744aacee14a23eab4c6e2bf1da4ee1db"
+    },
+    {
+      "start": 1797695802950334799,
+      "end": 1797695802950634219,
+      "args": [
+        "find",
+        "A",
+        " / 2"
+      ],
+      "status": "find",
+      "charges": {
+        "A": 4
+      },
+      "tokens": 9,
+      "sha256": "128beb3ce6460686200c2338279042c31ee318f50741f323aa767fa91582bf85"
+    },
+    {
+      "start": 1797695805603979942,
+      "end": 1797695805604207764,
+      "args": [
+        "find",
+        "A",
+        " / 3"
+      ],
+      "status": "find",
+      "charges": {
+        "A": 2
+      },
+      "tokens": 7,
+      "sha256": "7799c61d8fb4b6418f10aeff2467f54e01548def792f1f9a19b0a0083dcdf1d5"
+    },
+    {
+      "start": 1797695809366588569,
+      "end": 1797695809366830683,
+      "args": [
+        "find",
+        "B",
+        "% 2)"
+      ],
+      "status": "find",
+      "charges": {
+        "B": 11
+      },
+      "tokens": 16,
+      "sha256": "a77f14e2663bfcb8483a2e22a0a705d668f4ccfc3449be09cb4dd26beee7e16b"
+    },
+    {
+      "start": 1797695812269986472,
+      "end": 1797695812270343789,
+      "args": [
+        "find",
+        "B",
+        " / "
+      ],
+      "status": "find",
+      "charges": {
+        "B": 14
+      },
+      "tokens": 19,
+      "sha256": "e30879c2169211f7a4b1af98aa59702b8ff309c7392cbc1ea0358e59e1b15be1"
+    },
+    {
+      "start": 1797695814725844806,
+      "end": 1797695814726154932,
+      "args": [
+        "read",
+        "B",
+        "bond",
+        "part",
+        "fee",
+        "till"
+      ],
+      "status": "read",
+      "charges": {
+        "B": 91
+      },
+      "tokens": 96,
+      "sha256": "c0dce7a344e0839ee33d2e2dc0d50d966739b4fe392473a8377cdd88c91e8d0e"
+    },
+    {
+      "start": 1797695818257129187,
+      "end": 1797695818257397831,
+      "args": [
+        "find",
+        "A",
+        "% 1"
+      ],
+      "status": "find",
+      "charges": {
+        "A": 10
+      },
+      "tokens": 15,
+      "sha256": "721b50c59b3c2074584f1c395776002745ff41066acd495bde047dceff8302f4"
+    },
+    {
+      "start": 1797695821296666152,
+      "end": 1797695821296919573,
+      "args": [
+        "find",
+        "A",
+        "* 19 "
+      ],
+      "status": "find",
+      "charges": {
+        "A": 4
+      },
+      "tokens": 9,
+      "sha256": "c286c5aa4f77294374dd3ca8615b28440ac1b8c486631621eccdafccecc00c60"
+    },
+    {
+      "start": 1797695824316113252,
+      "end": 1797695824316463519,
+      "args": [
+        "read",
+        "A",
+        "lift",
+        "beam"
+      ],
+      "status": "read",
+      "charges": {
+        "A": 44
+      },
+      "tokens": 49,
+      "sha256": "e6144789622e1a4982e34d9c958b843a65573a4f86f5b93e25387bdfe8fb7d23"
+    },
+    {
+      "start": 1797695829607356276,
+      "end": 1797695829875652423,
+      "args": [
+        "first",
+        "256 + (x % 29 + 51) % 60",
+        "512 + ((x * 3 + 2) % 43 + 76) % 84"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 6,
+      "sha256": "58a4e9601860f24daebb7117251fd22eb7bc5393994775420a83c55674eba63c"
+    },
+    {
+      "start": 1797695832683186642,
+      "end": 1797695832975731027,
+      "args": [
+        "final",
+        "same",
+        "same"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 6,
+      "sha256": "58a4e9601860f24daebb7117251fd22eb7bc5393994775420a83c55674eba63c"
+    }
+  ],
+  "K": [
+    {
+      "start": 1797695763555560004,
+      "end": 1797695765102184600,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "A": 136,
+        "B": 125
+      },
+      "tokens": 939,
+      "sha256": "7a924c98d338395c0d2cae620e3ea9988fa041cc89e378da89d04cb98652ba5b"
+    },
+    {
+      "start": 1797695767715209569,
+      "end": 1797695767715633376,
+      "args": [
+        "read",
+        "A",
+        "lift",
+        "card",
+        "trip"
+      ],
+      "status": "read",
+      "charges": {
+        "A": 68
+      },
+      "tokens": 73,
+      "sha256": "bd3e0904d783b6e03ea9b39d18323478a72bc9f308838c2739edb174b4689437"
+    },
+    {
+      "start": 1797695770528716723,
+      "end": 1797695770529051226,
+      "args": [
+        "read",
+        "B",
+        "fee",
+        "part",
+        "bond"
+      ],
+      "status": "read",
+      "charges": {
+        "B": 69
+      },
+      "tokens": 74,
+      "sha256": "1b612bd3555d93ae6e7e07c7fbd768ae9db5d0a40f561ab77556d81a82d3dcb7"
+    },
+    {
+      "start": 1797695774967674522,
+      "end": 1797695775243805060,
+      "args": [
+        "first",
+        "256 + (x % 29 + 51) % 60",
+        "512 + ((x * 3 + 2) % 43 + 76) % 84"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 6,
+      "sha256": "58a4e9601860f24daebb7117251fd22eb7bc5393994775420a83c55674eba63c"
+    },
+    {
+      "start": 1797695777906374994,
+      "end": 1797695778173314874,
+      "args": [
+        "final",
+        "same",
+        "same",
+        "card:4096|part:4096"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 6,
+      "sha256": "58a4e9601860f24daebb7117251fd22eb7bc5393994775420a83c55674eba63c"
+    }
+  ],
+  "L": [
+    {
+      "start": 1797695768472122723,
+      "end": 1797695768806078906,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "A": 0,
+        "B": 0
+      },
+      "tokens": 614,
+      "sha256": "7bbb7cb6122e86a97d33790c1b9b3ae07f91999ea8d684a2e296131dbc5b2257"
+    },
+    {
+      "start": 1797695771203436191,
+      "end": 1797695771203653378,
+      "args": [
+        "find",
+        "A",
+        "% 2"
+      ],
+      "status": "find",
+      "charges": {
+        "A": 13
+      },
+      "tokens": 18,
+      "sha256": "99ca4a34135d821b2a07730ed55d403b6d83a8cf579f9a114e289b8eb2cf5fd8"
+    },
+    {
+      "start": 1797695773968204909,
+      "end": 1797695773968442867,
+      "args": [
+        "find",
+        "A",
+        "%2"
+      ],
+      "status": "find",
+      "charges": {
+        "A": 1
+      },
+      "tokens": 6,
+      "sha256": "c9a7ccd8e4d57781a2f0a8214f4f43d7bac2e3617c156db693f758f877db0b31"
+    },
+    {
+      "start": 1797695776561830233,
+      "end": 1797695776562355743,
+      "args": [
+        "read",
+        "A",
+        "area",
+        "desk",
+        "gate",
+        "trip"
+      ],
+      "status": "read",
+      "charges": {
+        "A": 105
+      },
+      "tokens": 110,
+      "sha256": "11060bf1921b90c12f9c74404e2b1e6bfbc4637a193c394dd3fdbe3dfbf34298"
+    },
+    {
+      "start": 1797695779047414201,
+      "end": 1797695779047667131,
+      "args": [
+        "find",
+        "A",
+        "* 3 % 6"
+      ],
+      "status": "find",
+      "charges": {
+        "A": 16
+      },
+      "tokens": 21,
+      "sha256": "7ac00458f42e27a6c7e3f6527360aa668717b297b8ec5773053f90da32b8943b"
+    },
+    {
+      "start": 1797695782542201015,
+      "end": 1797695782542485412,
+      "args": [
+        "read",
+        "A",
+        "lift",
+        "card"
+      ],
+      "status": "read",
+      "charges": {
+        "A": 42
+      },
+      "tokens": 47,
+      "sha256": "682bc0b22ce1733567f229d82f4fa4f57bc03ae4f3edf3e7960df639d05691cb"
+    },
+    {
+      "start": 1797695786127431627,
+      "end": 1797695786127673270,
+      "args": [
+        "find",
+        "B",
+        "% 2"
+      ],
+      "status": "find",
+      "charges": {
+        "B": 15
+      },
+      "tokens": 20,
+      "sha256": "e152f818d4066ebc0486dccd6c31992ce90074da40c52d43059ae2968fd940da"
+    },
+    {
+      "start": 1797695788669657220,
+      "end": 1797695788669884351,
+      "args": [
+        "find",
+        "B",
+        "* 3 % 6"
+      ],
+      "status": "find",
+      "charges": {
+        "B": 15
+      },
+      "tokens": 20,
+      "sha256": "610580c9429498e7662295831bca3b5c84bb946961a387e8bf5ee393e2f688a5"
+    },
+    {
+      "start": 1797695791268735577,
+      "end": 1797695791269016489,
+      "args": [
+        "read",
+        "B",
+        "fee",
+        "part",
+        "bond"
+      ],
+      "status": "read",
+      "charges": {
+        "B": 69
+      },
+      "tokens": 74,
+      "sha256": "ef68b0306689513244bce39fe8032476453732d4d9740f5e95ecc0856401ef14"
+    },
+    {
+      "start": 1797695794957675068,
+      "end": 1797695795221340209,
+      "args": [
+        "first",
+        "256 + (x % 29 + 51) % 60",
+        "512 + ((x * 3 + 2) % 43 + 76) % 84"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 6,
+      "sha256": "58a4e9601860f24daebb7117251fd22eb7bc5393994775420a83c55674eba63c"
+    },
+    {
+      "start": 1797695797783671550,
+      "end": 1797695798057276320,
+      "args": [
+        "final",
+        "same",
+        "same"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 6,
+      "sha256": "58a4e9601860f24daebb7117251fd22eb7bc5393994775420a83c55674eba63c"
+    }
+  ],
+  "M": [
+    {
+      "start": 1797695848823338441,
+      "end": 1797695850297519829,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "B": 125,
+        "A": 136
+      },
+      "tokens": 939,
+      "sha256": "50f3be09395582171708cbfb68f5a5ad36047508ded4efc60d12c5e550e827f4"
+    },
+    {
+      "start": 1797695853104999570,
+      "end": 1797695853105426832,
+      "args": [
+        "read",
+        "B",
+        "fee",
+        "part",
+        "bond"
+      ],
+      "status": "read",
+      "charges": {
+        "B": 69
+      },
+      "tokens": 74,
+      "sha256": "1b612bd3555d93ae6e7e07c7fbd768ae9db5d0a40f561ab77556d81a82d3dcb7"
+    },
+    {
+      "start": 1797695855912104866,
+      "end": 1797695855912438988,
+      "args": [
+        "read",
+        "A",
+        "lift",
+        "card",
+        "trip"
+      ],
+      "status": "read",
+      "charges": {
+        "A": 68
+      },
+      "tokens": 73,
+      "sha256": "bd3e0904d783b6e03ea9b39d18323478a72bc9f308838c2739edb174b4689437"
+    },
+    {
+      "start": 1797695860101804857,
+      "end": 1797695860373101207,
+      "args": [
+        "first",
+        "512+((x*3+2)%43+76)%84",
+        "256+(x%29+51)%60"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 6,
+      "sha256": "8e3fa3853a37c66201fdab79b279461024bb96c0159f6ab0b0c7938116e393a6"
+    },
+    {
+      "start": 1797695862917380297,
+      "end": 1797695863224490135,
+      "args": [
+        "final",
+        "same",
+        "same",
+        "part:4096|card:4096"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 6,
+      "sha256": "8e3fa3853a37c66201fdab79b279461024bb96c0159f6ab0b0c7938116e393a6"
+    }
+  ],
+  "N": [
+    {
+      "start": 1797695854335696598,
+      "end": 1797695855882906493,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "B": 125,
+        "A": 136
+      },
+      "tokens": 939,
+      "sha256": "50f3be09395582171708cbfb68f5a5ad36047508ded4efc60d12c5e550e827f4"
+    },
+    {
+      "start": 1797695858544438282,
+      "end": 1797695858544761758,
+      "args": [
+        "read",
+        "B",
+        "fee",
+        "part",
+        "bond"
+      ],
+      "status": "read",
+      "charges": {
+        "B": 69
+      },
+      "tokens": 74,
+      "sha256": "1b612bd3555d93ae6e7e07c7fbd768ae9db5d0a40f561ab77556d81a82d3dcb7"
+    },
+    {
+      "start": 1797695861157814268,
+      "end": 1797695861158127168,
+      "args": [
+        "read",
+        "A",
+        "lift",
+        "card",
+        "trip"
+      ],
+      "status": "read",
+      "charges": {
+        "A": 68
+      },
+      "tokens": 73,
+      "sha256": "bd3e0904d783b6e03ea9b39d18323478a72bc9f308838c2739edb174b4689437"
+    },
+    {
+      "start": 1797695866178825721,
+      "end": 1797695866457781232,
+      "args": [
+        "first",
+        "512+((x*3+2)%43+76)%84",
+        "256+(x%29+51)%60"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 6,
+      "sha256": "8e3fa3853a37c66201fdab79b279461024bb96c0159f6ab0b0c7938116e393a6"
+    },
+    {
+      "start": 1797695869228360316,
+      "end": 1797695869545118091,
+      "args": [
+        "final",
+        "same",
+        "same",
+        "part:4096|card:4096"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 6,
+      "sha256": "8e3fa3853a37c66201fdab79b279461024bb96c0159f6ab0b0c7938116e393a6"
+    }
+  ],
+  "O": [
+    {
+      "start": 1797695858213474050,
+      "end": 1797695858484803946,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "B": 0,
+        "A": 0
+      },
+      "tokens": 614,
+      "sha256": "6a5943528d2cfb89d903b49d3c10fcf594dfe2795cf297f0f9a55631e49d49d2"
+    },
+    {
+      "start": 1797695860697757348,
+      "end": 1797695860698034725,
+      "args": [
+        "read",
+        "B",
+        "paid"
+      ],
+      "status": "read",
+      "charges": {
+        "B": 16
+      },
+      "tokens": 21,
+      "sha256": "7d9b6f171ff5a72fdc8f7d71fb570d5ac02f0cb48f598608c05f43dd3c8ccd37"
+    },
+    {
+      "start": 1797695863484612819,
+      "end": 1797695863484880712,
+      "args": [
+        "find",
+        "B",
+        "% 2"
+      ],
+      "status": "find",
+      "charges": {
+        "B": 15
+      },
+      "tokens": 20,
+      "sha256": "a72119ac89164d527e8a687f890cada9394873d1da73679d7ed56d1e8cead315"
+    },
+    {
+      "start": 1797695866250907972,
+      "end": 1797695866251301784,
+      "args": [
+        "read",
+        "B",
+        "note",
+        "plan",
+        "cart",
+        "sale",
+        "fee",
+        "part",
+        "voided",
+        "net",
+        "bond",
+        "pack"
+      ],
+      "status": "read",
+      "charges": {
+        "B": 288
+      },
+      "tokens": 293,
+      "sha256": "c4a8ebcb0558c97791aec072691c1bdc61b5595cf0697254d457c089c7281c9a"
+    },
+    {
+      "start": 1797695869776597215,
+      "end": 1797695869776818017,
+      "args": [
+        "find",
+        "A",
+        "% 2"
+      ],
+      "status": "find",
+      "charges": {
+        "A": 13
+      },
+      "tokens": 18,
+      "sha256": "99ca4a34135d821b2a07730ed55d403b6d83a8cf579f9a114e289b8eb2cf5fd8"
+    },
+    {
+      "start": 1797695872530550676,
+      "end": 1797695872531006661,
+      "args": [
+        "read",
+        "A",
+        "desk",
+        "gate",
+        "pier",
+        "mast",
+        "trip",
+        "rail",
+        "port",
+        "tide",
+        "shed",
+        "lift",
+        "card",
+        "tram"
+      ],
+      "status": "read",
+      "charges": {
+        "A": 355
+      },
+      "tokens": 360,
+      "sha256": "0d8625b4375107a70821cd029e21052d480f24cf5dbf0fce20c53c8dbf05d024"
+    },
+    {
+      "start": 1797695876395143736,
+      "end": 1797695876662705307,
+      "args": [
+        "first",
+        "512 + ((x * 3 + 2) % 43 + 76) % 84",
+        "256 + (x % 29 + 51) % 60"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 6,
+      "sha256": "8e3fa3853a37c66201fdab79b279461024bb96c0159f6ab0b0c7938116e393a6"
+    },
+    {
+      "start": 1797695879259052664,
+      "end": 1797695879574922756,
+      "args": [
+        "final",
+        "same",
+        "same"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 6,
+      "sha256": "8e3fa3853a37c66201fdab79b279461024bb96c0159f6ab0b0c7938116e393a6"
+    }
+  ],
+  "P": [
+    {
+      "start": 1797695863627098190,
+      "end": 1797695863940341334,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "B": 0,
+        "A": 0
+      },
+      "tokens": 614,
+      "sha256": "6a5943528d2cfb89d903b49d3c10fcf594dfe2795cf297f0f9a55631e49d49d2"
+    },
+    {
+      "start": 1797695866530264587,
+      "end": 1797695866530679480,
+      "args": [
+        "find",
+        "B",
+        "% 2"
+      ],
+      "status": "find",
+      "charges": {
+        "B": 12
+      },
+      "tokens": 17,
+      "sha256": "6552c216198ae8ea5bc415db91298e8bd9c73910f34b7ff6019860bb66d0937e"
+    },
+    {
+      "start": 1797695869020101733,
+      "end": 1797695869020392991,
+      "args": [
+        "read",
+        "B",
+        "paid",
+        "item"
+      ],
+      "status": "read",
+      "charges": {
+        "B": 43
+      },
+      "tokens": 48,
+      "sha256": "c8d48d43e83fc1ea0d70bc14394486366128f8303ceb55a0de40e599e5f0ee86"
+    },
+    {
+      "start": 1797695871532366734,
+      "end": 1797695871532643429,
+      "args": [
+        "find",
+        "B",
+        "code *"
+      ],
+      "status": "find",
+      "charges": {
+        "B": 11
+      },
+      "tokens": 16,
+      "sha256": "4493b4f28507bc117f28eb95bbecfac8fadaa4e47efbd2a74db0d5f4292aed77"
+    },
+    {
+      "start": 1797695874187212544,
+      "end": 1797695874187660768,
+      "args": [
+        "read",
+        "B",
+        "sale",
+        "part",
+        "voided",
+        "bond",
+        "fare"
+      ],
+      "status": "read",
+      "charges": {
+        "B": 143
+      },
+      "tokens": 148,
+      "sha256": "b5765efa46c89182017623288b46828a328aaaa0e4eb7738fef5fa2d3d5b03c6"
+    },
+    {
+      "start": 1797695877253944030,
+      "end": 1797695877254186163,
+      "args": [
+        "find",
+        "B",
+        "code * "
+      ],
+      "status": "find",
+      "charges": {
+        "B": 11
+      },
+      "tokens": 16,
+      "sha256": "a2de990c01ac3afaac1f6e0a7418f0b8b583a29dd8f5e6f8500a25165a943cf5"
+    },
+    {
+      "start": 1797695879829465886,
+      "end": 1797695879829751104,
+      "args": [
+        "find",
+        "B",
+        " / "
+      ],
+      "status": "find",
+      "charges": {
+        "B": 14
+      },
+      "tokens": 19,
+      "sha256": "b32d8cac262ddfafafd044e3ad2d27c8f1aa431c4bb5ea7f4f6e5e5d3d2e6bd1"
+    },
+    {
+      "start": 1797695882633696616,
+      "end": 1797695882633922405,
+      "args": [
+        "find",
+        "B",
+        "% 2 "
+      ],
+      "status": "find",
+      "charges": {
+        "B": 1
+      },
+      "tokens": 6,
+      "sha256": "7606041760ec67c7cf90f7c6e61fdc49b914a3b38788d4f4d9e5fb52bfe444b5"
+    },
+    {
+      "start": 1797695885311465103,
+      "end": 1797695885311725244,
+      "args": [
+        "find",
+        "B",
+        "% 2)"
+      ],
+      "status": "find",
+      "charges": {
+        "B": 11
+      },
+      "tokens": 16,
+      "sha256": "6b83a7a79cae0ebe0a4b41029f9e8071333e8eb48080e2103a2f64b0b7e552d7"
+    },
+    {
+      "start": 1797695888701738057,
+      "end": 1797695888702259481,
+      "args": [
+        "find",
+        "B",
+        ") * "
+      ],
+      "status": "find",
+      "charges": {
+        "B": 15
+      },
+      "tokens": 20,
+      "sha256": "058d35393db4acf14cd89a01a7296333db8652ff252d12aecc81bd9ebeed8feb"
+    },
+    {
+      "start": 1797695891372628113,
+      "end": 1797695891372925880,
+      "args": [
+        "find",
+        "B",
+        " + "
+      ],
+      "status": "find",
+      "charges": {
+        "B": 16
+      },
+      "tokens": 21,
+      "sha256": "bd5d6adeac2e173514e77e5f1c3c6f1970871ec6cbf954b3ad421c133b26167e"
+    },
+    {
+      "start": 1797695894516710851,
+      "end": 1797695894516947758,
+      "args": [
+        "find",
+        "B",
+        " % 6 / 3"
+      ],
+      "status": "find",
+      "charges": {
+        "B": 4
+      },
+      "tokens": 9,
+      "sha256": "a48c5f98b55f65188c7b0cd2465c463c1cc8b4d631bf8dfbf1e7ff2de4088155"
+    },
+    {
+      "start": 1797695897322421054,
+      "end": 1797695897322689659,
+      "args": [
+        "find",
+        "A",
+        " / "
+      ],
+      "status": "find",
+      "charges": {
+        "A": 11
+      },
+      "tokens": 16,
+      "sha256": "efd3883a6c0971763be086916ebd13dd048653dd4caec8b74ad47b7323f5df64"
+    },
+    {
+      "start": 1797695900009789726,
+      "end": 1797695900010093575,
+      "args": [
+        "find",
+        "A",
+        "% 2)"
+      ],
+      "status": "find",
+      "charges": {
+        "A": 13
+      },
+      "tokens": 18,
+      "sha256": "7ea8a58180eacdd15fd1c6bf85d4bce762d1811492e5d9adf71e7b5683066707"
+    },
+    {
+      "start": 1797695902990122323,
+      "end": 1797695902991104353,
+      "args": [
+        "read",
+        "A",
+        "trip",
+        "card",
+        "area",
+        "dock",
+        "mast",
+        "hall",
+        "tide",
+        "seat",
+        "room",
+        "lift",
+        "beam",
+        "bell"
+      ],
+      "status": "read",
+      "charges": {
+        "A": 294
+      },
+      "tokens": 299,
+      "sha256": "efa4fe8d36a326e74b7b311d569a9d95d69a3aeeb396dbe0edf5a6988381b764"
+    },
+    {
+      "start": 1797695906654986219,
+      "end": 1797695906655280572,
+      "args": [
+        "read",
+        "B",
+        "rent",
+        "mark"
+      ],
+      "status": "read",
+      "charges": {
+        "B": 43
+      },
+      "tokens": 48,
+      "sha256": "331dd0f81a727d138e39af65771931b67bf799225092ad6f3f8b8b43378a66a5"
+    },
+    {
+      "start": 1797695909238683008,
+      "end": 1797695909239298162,
+      "args": [
+        "find",
+        "B",
+        " % 14 / 7"
+      ],
+      "status": "find",
+      "charges": {
+        "B": 2
+      },
+      "tokens": 7,
+      "sha256": "d430bba4baa127f2439a9bd3594d6931f500ed783da5e37aeffecd84ce128ce4"
+    },
+    {
+      "start": 1797695912000484917,
+      "end": 1797695912000708755,
+      "args": [
+        "find",
+        "B",
+        " % 18 / 9"
+      ],
+      "status": "find",
+      "charges": {
+        "B": 2
+      },
+      "tokens": 7,
+      "sha256": "1dc5a939c7f41ba610282f54b397cf356913d05863e44d94e2b3053a477deb37"
+    },
+    {
+      "start": 1797695914674023812,
+      "end": 1797695914674275321,
+      "args": [
+        "find",
+        "B",
+        " % 30 / 15"
+      ],
+      "status": "find",
+      "charges": {
+        "B": 2
+      },
+      "tokens": 7,
+      "sha256": "f959bace6ce29d97570854bcb9f4746485004975185c6ee24fb58cd9addbf21f"
+    },
+    {
+      "start": 1797695917243113214,
+      "end": 1797695917243570594,
+      "args": [
+        "read",
+        "B",
+        "fee",
+        "till"
+      ],
+      "status": "read",
+      "charges": {
+        "B": 44
+      },
+      "tokens": 49,
+      "sha256": "39164df4915a37dfa35f5f5a685ca7a84cc99941f252fc4a8a52ef703531045d"
+    },
+    {
+      "start": 1797695921490364602,
+      "end": 1797695921796297451,
+      "args": [
+        "first",
+        "512 + ((x * 3 + 2) % 43 + 76) % 84",
+        "256 + (x % 29 + 51) % 60"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 6,
+      "sha256": "8e3fa3853a37c66201fdab79b279461024bb96c0159f6ab0b0c7938116e393a6"
+    },
+    {
+      "start": 1797695924800246139,
+      "end": 1797695925088366916,
+      "args": [
+        "final",
+        "same",
+        "same"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 6,
+      "sha256": "8e3fa3853a37c66201fdab79b279461024bb96c0159f6ab0b0c7938116e393a6"
+    }
+  ]
+}
