@@ -1,0 +1,219 @@
+{
+  "oracle": "7a47448093179f747173ff1e71313e4e640a53df1af55357687d0b25f16da752",
+  "prices": {
+    "A": {
+      "left": 17,
+      "right": 18,
+      "risk": 11,
+      "sample": 21,
+      "gate": 20,
+      "preview": 19,
+      "tiny": 15,
+      "store": 20,
+      "log": 19,
+      "stamp": 20,
+      "tray": 20,
+      "label": 19
+    },
+    "B": {
+      "left": 17,
+      "right": 18,
+      "risk": 11,
+      "sample": 21,
+      "box": 19,
+      "preview": 19,
+      "tiny": 15,
+      "day": 20,
+      "key": 18,
+      "line": 20,
+      "batch": 19,
+      "queue": 19
+    },
+    "C": {
+      "left": 18,
+      "right": 18,
+      "risk": 11,
+      "sample": 21,
+      "alert": 19,
+      "preview": 19,
+      "tiny": 15,
+      "port": 19,
+      "light": 22,
+      "link": 12,
+      "rack": 17,
+      "panel": 19
+    }
+  },
+  "launch": {
+    "A": 90,
+    "B": 90,
+    "C": 90,
+    "D": 90,
+    "E": 90,
+    "F": 90,
+    "G": 90,
+    "H": 90,
+    "I": 90,
+    "J": 90,
+    "K": 90,
+    "L": 90,
+    "M": 90,
+    "N": 90,
+    "O": 90,
+    "P": 90,
+    "Q": 90,
+    "R": 90
+  },
+  "packets": {
+    "A": "7e97d6a5a0c283c34788a15f3f7773ce710af1fb27c45aef66a1cf277123a478",
+    "B": "7e97d6a5a0c283c34788a15f3f7773ce710af1fb27c45aef66a1cf277123a478",
+    "C": "7e97d6a5a0c283c34788a15f3f7773ce710af1fb27c45aef66a1cf277123a478",
+    "D": "99f2905661f5a6dcf3d6ba0e59b56bf10963a06b64f60d936a53fc554e817cf3",
+    "E": "99f2905661f5a6dcf3d6ba0e59b56bf10963a06b64f60d936a53fc554e817cf3",
+    "F": "99f2905661f5a6dcf3d6ba0e59b56bf10963a06b64f60d936a53fc554e817cf3",
+    "G": "c269dfb0c3aed4a3122e7a44dbae85441628fa781327d1a297bf576e6d447568",
+    "H": "c269dfb0c3aed4a3122e7a44dbae85441628fa781327d1a297bf576e6d447568",
+    "I": "c269dfb0c3aed4a3122e7a44dbae85441628fa781327d1a297bf576e6d447568",
+    "J": "e26524d5d6a2001ba539a9d4dcd7144c7090a234b5bddbc0ea55d1ff17fd948b",
+    "K": "e26524d5d6a2001ba539a9d4dcd7144c7090a234b5bddbc0ea55d1ff17fd948b",
+    "L": "e26524d5d6a2001ba539a9d4dcd7144c7090a234b5bddbc0ea55d1ff17fd948b",
+    "M": "c42ef585046611f540cc100c135ad5baa1453932e399947703095f8309a9aa2a",
+    "N": "c42ef585046611f540cc100c135ad5baa1453932e399947703095f8309a9aa2a",
+    "O": "c42ef585046611f540cc100c135ad5baa1453932e399947703095f8309a9aa2a",
+    "P": "e80b913c319e8dcc5c6a26d3c50cbd539a88677472c793719269b5dc00fff102",
+    "Q": "e80b913c319e8dcc5c6a26d3c50cbd539a88677472c793719269b5dc00fff102",
+    "R": "e80b913c319e8dcc5c6a26d3c50cbd539a88677472c793719269b5dc00fff102"
+  },
+  "costs": {
+    "A": {
+      "spec_tokens": 180,
+      "original_tokens": 348,
+      "spec_sha256": "108a95d5d3c7840add6ab510d65b61f641f51cae9a2a13a72796a5ab28c79624"
+    },
+    "B": {
+      "spec_tokens": 180,
+      "original_tokens": 348,
+      "spec_sha256": "ac13c1ca09b2992d8b73186f95660dd0426fa1cef439f357292be4c6dd60d3d2"
+    },
+    "C": {
+      "spec_tokens": 180,
+      "original_tokens": 342,
+      "spec_sha256": "0ad5cb8031d946b90fe20b8d3210a8690a41ba29ffefe8e6e459ab155d44195b"
+    }
+  },
+  "seats": {
+    "A": [
+      0,
+      "ABC",
+      "tests"
+    ],
+    "B": [
+      0,
+      "ABC",
+      "ask"
+    ],
+    "C": [
+      0,
+      "ABC",
+      "always"
+    ],
+    "D": [
+      1,
+      "ACB",
+      "ask"
+    ],
+    "E": [
+      1,
+      "ACB",
+      "always"
+    ],
+    "F": [
+      1,
+      "ACB",
+      "tests"
+    ],
+    "G": [
+      2,
+      "BAC",
+      "ask"
+    ],
+    "H": [
+      2,
+      "BAC",
+      "always"
+    ],
+    "I": [
+      2,
+      "BAC",
+      "tests"
+    ],
+    "J": [
+      3,
+      "BCA",
+      "tests"
+    ],
+    "K": [
+      3,
+      "BCA",
+      "always"
+    ],
+    "L": [
+      3,
+      "BCA",
+      "ask"
+    ],
+    "M": [
+      4,
+      "CAB",
+      "always"
+    ],
+    "N": [
+      4,
+      "CAB",
+      "tests"
+    ],
+    "O": [
+      4,
+      "CAB",
+      "ask"
+    ],
+    "P": [
+      5,
+      "CBA",
+      "always"
+    ],
+    "Q": [
+      5,
+      "CBA",
+      "ask"
+    ],
+    "R": [
+      5,
+      "CBA",
+      "tests"
+    ]
+  },
+  "ns_per_500_sets": [
+    27378137,
+    26881579,
+    26005851,
+    25588863,
+    27635484,
+    23881604,
+    24164700,
+    23516705,
+    23816796,
+    28839286,
+    27199167,
+    24469809,
+    24011990,
+    23999681,
+    23159136,
+    22842710,
+    23515142,
+    23074319,
+    25719099,
+    24698603,
+    24186783
+  ]
+}
