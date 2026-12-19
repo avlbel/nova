@@ -1,0 +1,199 @@
+{
+  "tasks": {
+    "A": {
+      "original": "b14c55f41d35a093f8401c60cf5bcd6b046463e29cfb312e3d42873d7063bda6",
+      "read_all": 110,
+      "why": "a315c8b6fc8f0c2d467720711f3bdbfceaf550a144a6451ecb12dcedcc1764f9",
+      "tokens": 91,
+      "cards": {
+        "tests": [
+          "640437f70b51a094fc7c4df84622477248411bd8f13ff8073e78726ca0c65387",
+          "2fc17852ad4192be776473c2e1a2da820ff607b57f8d07e3ed2053c80649a3a8"
+        ],
+        "ask": [
+          "58776d925ad6092b3f399dab750455e0727b7bc36865f5c56ad2d5b6c3ee77ca",
+          "2fc17852ad4192be776473c2e1a2da820ff607b57f8d07e3ed2053c80649a3a8"
+        ],
+        "auto": [
+          "8b6a93b621606b8cce5a46acbfc28d10601d756955b00e1da555ca74cd37f001",
+          "2fc17852ad4192be776473c2e1a2da820ff607b57f8d07e3ed2053c80649a3a8"
+        ]
+      }
+    },
+    "B": {
+      "original": "76d6befb06d958a1ede8414d23341d5925ec0640c3ecbf8dae20919f8cabdc71",
+      "read_all": 105,
+      "why": "f32877a6c4cdefdde5a06c48e084dd93848ec83fcd5a7052713efd18b7cbb9cf",
+      "tokens": 91,
+      "cards": {
+        "tests": [
+          "146842284488847ef1d8939259b1cc6f9373d082555d3d14a03233e38a07528f",
+          "f85acc8de88f6664d345d318ad7fa1c19aec9a4bb337be683c6d5c5852b753d0"
+        ],
+        "ask": [
+          "90f2d730ccc972cdeda9bbad54ad6893007a84c61832183f05946be168fd95cf",
+          "f85acc8de88f6664d345d318ad7fa1c19aec9a4bb337be683c6d5c5852b753d0"
+        ],
+        "auto": [
+          "27da0bbec8d36cc33512381efd51782db21b3e950ccaecad9e7a95ccc74f34a5",
+          "f85acc8de88f6664d345d318ad7fa1c19aec9a4bb337be683c6d5c5852b753d0"
+        ]
+      }
+    }
+  },
+  "seats": {
+    "A": [
+      0,
+      "AB",
+      "tests"
+    ],
+    "B": [
+      0,
+      "AB",
+      "auto"
+    ],
+    "C": [
+      0,
+      "AB",
+      "ask"
+    ],
+    "D": [
+      1,
+      "BA",
+      "auto"
+    ],
+    "E": [
+      1,
+      "BA",
+      "tests"
+    ],
+    "F": [
+      1,
+      "BA",
+      "ask"
+    ],
+    "G": [
+      2,
+      "AB",
+      "tests"
+    ],
+    "H": [
+      2,
+      "AB",
+      "auto"
+    ],
+    "I": [
+      2,
+      "AB",
+      "ask"
+    ],
+    "J": [
+      3,
+      "BA",
+      "ask"
+    ],
+    "K": [
+      3,
+      "BA",
+      "tests"
+    ],
+    "L": [
+      3,
+      "BA",
+      "auto"
+    ],
+    "M": [
+      4,
+      "AB",
+      "ask"
+    ],
+    "N": [
+      4,
+      "AB",
+      "auto"
+    ],
+    "O": [
+      4,
+      "AB",
+      "tests"
+    ],
+    "P": [
+      5,
+      "BA",
+      "tests"
+    ],
+    "Q": [
+      5,
+      "BA",
+      "auto"
+    ],
+    "R": [
+      5,
+      "BA",
+      "ask"
+    ],
+    "S": [
+      6,
+      "AB",
+      "auto"
+    ],
+    "T": [
+      6,
+      "AB",
+      "ask"
+    ],
+    "U": [
+      6,
+      "AB",
+      "tests"
+    ],
+    "V": [
+      7,
+      "BA",
+      "tests"
+    ],
+    "W": [
+      7,
+      "BA",
+      "auto"
+    ],
+    "X": [
+      7,
+      "BA",
+      "ask"
+    ]
+  },
+  "launch": {
+    "A": 90,
+    "B": 90,
+    "C": 90,
+    "D": 90,
+    "E": 90,
+    "F": 90,
+    "G": 90,
+    "H": 90,
+    "I": 90,
+    "J": 90,
+    "K": 90,
+    "L": 90,
+    "M": 90,
+    "N": 90,
+    "O": 90,
+    "P": 90,
+    "Q": 90,
+    "R": 90,
+    "S": 90,
+    "T": 90,
+    "U": 90,
+    "V": 90,
+    "W": 90,
+    "X": 90
+  },
+  "files": {
+    "case.py": "d91287aba5d0f0bbc33f7ffde3c4948a78c0c9fd1208ea6e196f8c0696d9b108",
+    "play.py": "17170ed64aad5b3b6288055d284883384deb43e1e6b47f11c389d0ce1fba24d4",
+    "measure.py": "b33e4af12dc2e2b9e68bfd9ec17ed5c20d2706fb141ac3605e327b8bf18605c5"
+  },
+  "explainer": "c54d153e45e328c7e3b74c05f570f1e36ace6c92393fc10eb461e33d506a8752",
+  "oracle": "9b5e0e8dedc9ea56234f7b962c6ccaf238132393fdec55578333b1dc48d473a4"
+}
