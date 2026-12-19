@@ -1,0 +1,2783 @@
+{
+  "A": [
+    {
+      "start": 1797689739856684671,
+      "end": 1797689742004732245,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "P": 397,
+        "T": 391,
+        "D": 391
+      },
+      "tokens": 2158,
+      "sha256": "8dd3a93e1b8c894345dcf3c4d6ae392c3af811651b1ee6b1a4dd8ed1469ff8cc"
+    },
+    {
+      "start": 1797689744487347405,
+      "end": 1797689744487832073,
+      "args": [
+        "read",
+        "P",
+        "tide",
+        "deck",
+        "yard",
+        "bay"
+      ],
+      "status": "read",
+      "charges": {
+        "P": 92
+      },
+      "tokens": 97,
+      "sha256": "b278de151aefa359b03f0e47fe449ec32edd0ae6d5cfe7e7113787d1867cca21"
+    },
+    {
+      "start": 1797689746843068997,
+      "end": 1797689746843496800,
+      "args": [
+        "read",
+        "T",
+        "fare",
+        "fee",
+        "sale",
+        "cart"
+      ],
+      "status": "read",
+      "charges": {
+        "T": 107
+      },
+      "tokens": 112,
+      "sha256": "dd5dd8cfe810171bcdd5fd99d75ee28de904813b8d887d246b21e3739012a0ad"
+    },
+    {
+      "start": 1797689749487249326,
+      "end": 1797689749487701366,
+      "args": [
+        "read",
+        "D",
+        "flag",
+        "peer",
+        "sync",
+        "root"
+      ],
+      "status": "read",
+      "charges": {
+        "D": 105
+      },
+      "tokens": 110,
+      "sha256": "d269e0b7aca88d0eb9346fdb51fc02069bb56c1d481438ec9edf2bff570bdcca"
+    },
+    {
+      "start": 1797689757465042357,
+      "end": 1797689757465319043,
+      "args": [
+        "read",
+        "P",
+        "risk",
+        "left",
+        "right"
+      ],
+      "status": "read",
+      "charges": {
+        "P": 46
+      },
+      "tokens": 51,
+      "sha256": "16ee84c7d78c3db330a4eeedf22f8488c8c1e446ba100119c080c6b74d306edc"
+    },
+    {
+      "start": 1797689760215683041,
+      "end": 1797689760215981940,
+      "args": [
+        "read",
+        "T",
+        "risk",
+        "left",
+        "right"
+      ],
+      "status": "read",
+      "charges": {
+        "T": 46
+      },
+      "tokens": 51,
+      "sha256": "dee69bf43d078069600a2aa76e05658b7c975e44b9cc4f5167b48910abbab7bb"
+    },
+    {
+      "start": 1797689762950028788,
+      "end": 1797689762950421649,
+      "args": [
+        "read",
+        "D",
+        "risk",
+        "left",
+        "right"
+      ],
+      "status": "read",
+      "charges": {
+        "D": 46
+      },
+      "tokens": 51,
+      "sha256": "be8192ce8cf00cf305c205834b24738973bb31ef392586ff49604c76d206eaf7"
+    },
+    {
+      "start": 1797689766765636412,
+      "end": 1797689767272164446,
+      "args": [
+        "first",
+        "if x == 917 { return 82 }|if x == 1187 { return 54 }",
+        "if x == 981 { return 69 }|if x == 1119 { return 83 }",
+        "if x == 943 { return 78 }|if x == 1203 { return 75 }"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "b9bf829d2b696de7fce3db6c760f844234071f267fe95d0df2fbb3db1cb069d6"
+    },
+    {
+      "start": 1797689771749277137,
+      "end": 1797689772187674612,
+      "args": [
+        "final",
+        "same",
+        "same",
+        "same",
+        "yard:2048:tide,deck|sale:2048:fare,fee|sync:2048:flag,peer"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "b9bf829d2b696de7fce3db6c760f844234071f267fe95d0df2fbb3db1cb069d6"
+    }
+  ],
+  "B": [
+    {
+      "start": 1797689747846107572,
+      "end": 1797689748384504113,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "P": 0,
+        "T": 0,
+        "D": 0
+      },
+      "tokens": 868,
+      "sha256": "d580b3bd98d5679b584e244684f33fc6230e9245d3b4d50d63e40e3f32f9d842"
+    },
+    {
+      "start": 1797689750955032421,
+      "end": 1797689750955356989,
+      "args": [
+        "read",
+        "P",
+        "pier",
+        "bay",
+        "pierce"
+      ],
+      "status": "read",
+      "charges": {
+        "P": 108
+      },
+      "tokens": 113,
+      "sha256": "1f04a67711e9eb6c23e5cb60cfb4926b1130026611ae57f10f4be79d48277b23"
+    },
+    {
+      "start": 1797689753673503397,
+      "end": 1797689753673751490,
+      "args": [
+        "find",
+        "P",
+        "tick"
+      ],
+      "status": "find",
+      "charges": {
+        "P": 22
+      },
+      "tokens": 27,
+      "sha256": "f1767bf8015144137f17e58f627b8dedd7bba6dd8d8aeb90bf47fcba18937578"
+    },
+    {
+      "start": 1797689756049060400,
+      "end": 1797689756049393681,
+      "args": [
+        "read",
+        "P",
+        "tide",
+        "yard",
+        "deck"
+      ],
+      "status": "read",
+      "charges": {
+        "P": 69
+      },
+      "tokens": 74,
+      "sha256": "dfd1dc434473494220410d0e742b85b0954fb4de944a2df0734657dacf97a1e7"
+    },
+    {
+      "start": 1797689760298932333,
+      "end": 1797689760299229840,
+      "args": [
+        "read",
+        "T",
+        "price",
+        "cart"
+      ],
+      "status": "read",
+      "charges": {
+        "T": 64
+      },
+      "tokens": 69,
+      "sha256": "0ed02b7328825dbfcb08a174fdfe56c47170449a9ba69d94b4201c34ad096c0b"
+    },
+    {
+      "start": 1797689763503412288,
+      "end": 1797689763503635964,
+      "args": [
+        "find",
+        "T",
+        "subtotal"
+      ],
+      "status": "find",
+      "charges": {
+        "T": 21
+      },
+      "tokens": 26,
+      "sha256": "fe78c3f0bc77c093b17c8be19e4bcf8e7625b341ddea3ec70c21710311e6cdb4"
+    },
+    {
+      "start": 1797689765998730186,
+      "end": 1797689765999197929,
+      "args": [
+        "read",
+        "T",
+        "fare",
+        "sale",
+        "fee"
+      ],
+      "status": "read",
+      "charges": {
+        "T": 85
+      },
+      "tokens": 90,
+      "sha256": "637bb1c4f2b0b683c1c7032bc4d34486b0698fd3b27d124763cc8464bc6594f5"
+    },
+    {
+      "start": 1797689770644476518,
+      "end": 1797689770644774255,
+      "args": [
+        "read",
+        "D",
+        "root",
+        "wire"
+      ],
+      "status": "read",
+      "charges": {
+        "D": 59
+      },
+      "tokens": 64,
+      "sha256": "dd1bb4edb5ccafa44622ea19fee1548b371913ce1eae37399831474988e0064c"
+    },
+    {
+      "start": 1797689772951991121,
+      "end": 1797689772952258483,
+      "args": [
+        "find",
+        "D",
+        "channel"
+      ],
+      "status": "find",
+      "charges": {
+        "D": 21
+      },
+      "tokens": 26,
+      "sha256": "900eba9e5ea79b7099309fcb1f73e9b5f67b1b426506dfb501a768ce72d862db"
+    },
+    {
+      "start": 1797689776090562548,
+      "end": 1797689776090903029,
+      "args": [
+        "read",
+        "D",
+        "flag",
+        "peer",
+        "sync"
+      ],
+      "status": "read",
+      "charges": {
+        "D": 83
+      },
+      "tokens": 88,
+      "sha256": "0ba5e7d648096f982446ae9255adeaf19f700ff6970c1f01b5a8ffc02bccaa0a"
+    },
+    {
+      "start": 1797689781200096442,
+      "end": 1797689781746718176,
+      "args": [
+        "first",
+        "if x == 917 { return 82 }|if x == 1187 { return 54 }",
+        "if x == 981 { return 69 }|if x == 1119 { return 83 }",
+        "if x == 943 { return 78 }|if x == 1203 { return 75 }"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "b9bf829d2b696de7fce3db6c760f844234071f267fe95d0df2fbb3db1cb069d6"
+    },
+    {
+      "start": 1797689784891245108,
+      "end": 1797689784891560632,
+      "args": [
+        "read",
+        "P",
+        "risk",
+        "left",
+        "right"
+      ],
+      "status": "read",
+      "charges": {
+        "P": 46
+      },
+      "tokens": 51,
+      "sha256": "17b7ba44f6b9528c22f97aacf55536a973249ad2cde6d2b955f8be301ffa2beb"
+    },
+    {
+      "start": 1797689787498736329,
+      "end": 1797689787499044833,
+      "args": [
+        "read",
+        "T",
+        "risk",
+        "left",
+        "right"
+      ],
+      "status": "read",
+      "charges": {
+        "T": 46
+      },
+      "tokens": 51,
+      "sha256": "a1810b6b665e66f92352ff89fa90886d01af9b81d01fadea07110c0e776495a1"
+    },
+    {
+      "start": 1797689790000034160,
+      "end": 1797689790000342473,
+      "args": [
+        "read",
+        "D",
+        "risk",
+        "left",
+        "right"
+      ],
+      "status": "read",
+      "charges": {
+        "D": 46
+      },
+      "tokens": 51,
+      "sha256": "f2c3bd881daa5da4018392f4f661b6742cb6e5dfc1d7100acff5bad870c91970"
+    },
+    {
+      "start": 1797689795657343398,
+      "end": 1797689796156264602,
+      "args": [
+        "final",
+        "same",
+        "same",
+        "same"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "b9bf829d2b696de7fce3db6c760f844234071f267fe95d0df2fbb3db1cb069d6"
+    }
+  ],
+  "C": [
+    {
+      "start": 1797689752717980259,
+      "end": 1797689755203460847,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "P": 189,
+        "T": 187,
+        "D": 187
+      },
+      "tokens": 1542,
+      "sha256": "64160c12b4e82e0c54ad2c176034327585e240b9c3171405997a7133a7ed563d"
+    },
+    {
+      "start": 1797689757802910028,
+      "end": 1797689757803347786,
+      "args": [
+        "read",
+        "P",
+        "tide",
+        "yard",
+        "deck",
+        "bay",
+        "risk"
+      ],
+      "status": "read",
+      "charges": {
+        "P": 103
+      },
+      "tokens": 108,
+      "sha256": "6171a2b56aa0b1e41f65be72430ac0b260814b762e61def0bc0ab5e95403f4d7"
+    },
+    {
+      "start": 1797689760402212348,
+      "end": 1797689760402662184,
+      "args": [
+        "read",
+        "T",
+        "fare",
+        "sale",
+        "fee",
+        "cart",
+        "risk"
+      ],
+      "status": "read",
+      "charges": {
+        "T": 118
+      },
+      "tokens": 123,
+      "sha256": "8bf2b2fd3e7421785a8553eb7e83e48798da6aafa03ab542ffa74c4a3ecda340"
+    },
+    {
+      "start": 1797689762849417103,
+      "end": 1797689762849763845,
+      "args": [
+        "read",
+        "D",
+        "flag",
+        "peer",
+        "sync",
+        "root",
+        "risk"
+      ],
+      "status": "read",
+      "charges": {
+        "D": 116
+      },
+      "tokens": 121,
+      "sha256": "b7886662ae370e7c53c17154e24dcaa2cfc1e254a3a741933c2994322b259b62"
+    },
+    {
+      "start": 1797689771223633170,
+      "end": 1797689771729263141,
+      "args": [
+        "first",
+        "if x == 917 { return 82 }|if x == 1187 { return 54 }",
+        "if x == 981 { return 69 }|if x == 1119 { return 83 }",
+        "if x == 943 { return 78 }|if x == 1203 { return 75 }"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "b9bf829d2b696de7fce3db6c760f844234071f267fe95d0df2fbb3db1cb069d6"
+    },
+    {
+      "start": 1797689775388631664,
+      "end": 1797689775931945049,
+      "args": [
+        "final",
+        "same",
+        "same",
+        "same",
+        "yard:2048:tide,deck|sale:2048:fare,fee|sync:2048:flag,peer"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "b9bf829d2b696de7fce3db6c760f844234071f267fe95d0df2fbb3db1cb069d6"
+    }
+  ],
+  "D": [
+    {
+      "start": 1797689757796495806,
+      "end": 1797689759848564930,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "P": 397,
+        "D": 391,
+        "T": 391
+      },
+      "tokens": 2157,
+      "sha256": "fc1fd806b942892cedff74d3030720d38305852d4558cd82a3d058b8b959bc4b"
+    },
+    {
+      "start": 1797689762721552692,
+      "end": 1797689762722037000,
+      "args": [
+        "read",
+        "P",
+        "tide",
+        "deck",
+        "yard",
+        "bay"
+      ],
+      "status": "read",
+      "charges": {
+        "P": 92
+      },
+      "tokens": 97,
+      "sha256": "b278de151aefa359b03f0e47fe449ec32edd0ae6d5cfe7e7113787d1867cca21"
+    },
+    {
+      "start": 1797689765677208439,
+      "end": 1797689765677627970,
+      "args": [
+        "read",
+        "D",
+        "flag",
+        "peer",
+        "sync",
+        "root"
+      ],
+      "status": "read",
+      "charges": {
+        "D": 105
+      },
+      "tokens": 110,
+      "sha256": "d269e0b7aca88d0eb9346fdb51fc02069bb56c1d481438ec9edf2bff570bdcca"
+    },
+    {
+      "start": 1797689768271022457,
+      "end": 1797689768271477371,
+      "args": [
+        "read",
+        "T",
+        "fare",
+        "fee",
+        "sale",
+        "cart"
+      ],
+      "status": "read",
+      "charges": {
+        "T": 107
+      },
+      "tokens": 112,
+      "sha256": "dd5dd8cfe810171bcdd5fd99d75ee28de904813b8d887d246b21e3739012a0ad"
+    },
+    {
+      "start": 1797689770901349496,
+      "end": 1797689770901734755,
+      "args": [
+        "read",
+        "P",
+        "risk",
+        "left",
+        "right"
+      ],
+      "status": "read",
+      "charges": {
+        "P": 46
+      },
+      "tokens": 51,
+      "sha256": "16ee84c7d78c3db330a4eeedf22f8488c8c1e446ba100119c080c6b74d306edc"
+    },
+    {
+      "start": 1797689773676952879,
+      "end": 1797689773677244187,
+      "args": [
+        "read",
+        "D",
+        "risk",
+        "left",
+        "right"
+      ],
+      "status": "read",
+      "charges": {
+        "D": 46
+      },
+      "tokens": 51,
+      "sha256": "be8192ce8cf00cf305c205834b24738973bb31ef392586ff49604c76d206eaf7"
+    },
+    {
+      "start": 1797689776434786037,
+      "end": 1797689776435087400,
+      "args": [
+        "read",
+        "T",
+        "risk",
+        "left",
+        "right"
+      ],
+      "status": "read",
+      "charges": {
+        "T": 46
+      },
+      "tokens": 51,
+      "sha256": "dee69bf43d078069600a2aa76e05658b7c975e44b9cc4f5167b48910abbab7bb"
+    },
+    {
+      "start": 1797689784381113500,
+      "end": 1797689784882759922,
+      "args": [
+        "first",
+        "if x == 917 { return 82 }|if x == 1187 { return 54 }",
+        "if x == 943 { return 66 }|if x == 1203 { return 75 }",
+        "if x == 981 { return 69 }|if x == 1119 { return 83 }"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "517f0b0a34254a0dd3c20387e769d6fa17364f7113ad26ec6e9b6ee91f1d6d66"
+    },
+    {
+      "start": 1797689789148315039,
+      "end": 1797689789651759496,
+      "args": [
+        "final",
+        "same",
+        "if x == 943 { return 78 }|if x == 1203 { return 75 }",
+        "same",
+        "yard:2048:tide,deck|sync:2048:flag,peer|sale:2048:fare,fee"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "517f0b0a34254a0dd3c20387e769d6fa17364f7113ad26ec6e9b6ee91f1d6d66"
+    }
+  ],
+  "E": [
+    {
+      "start": 1797689762782417678,
+      "end": 1797689763273790889,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "P": 0,
+        "D": 0,
+        "T": 0
+      },
+      "tokens": 867,
+      "sha256": "4d85cf89600777f9a36fee740d6c50088b23a84340da341cab4db7934ef630fa"
+    },
+    {
+      "start": 1797689766395037207,
+      "end": 1797689766395454975,
+      "args": [
+        "read",
+        "P",
+        "pier",
+        "bay",
+        "pierce"
+      ],
+      "status": "read",
+      "charges": {
+        "P": 108
+      },
+      "tokens": 113,
+      "sha256": "1f04a67711e9eb6c23e5cb60cfb4926b1130026611ae57f10f4be79d48277b23"
+    },
+    {
+      "start": 1797689768871296592,
+      "end": 1797689768871602421,
+      "args": [
+        "find",
+        "P",
+        "tick"
+      ],
+      "status": "find",
+      "charges": {
+        "P": 22
+      },
+      "tokens": 27,
+      "sha256": "f1767bf8015144137f17e58f627b8dedd7bba6dd8d8aeb90bf47fcba18937578"
+    },
+    {
+      "start": 1797689771529153784,
+      "end": 1797689771529565112,
+      "args": [
+        "read",
+        "P",
+        "tide",
+        "yard",
+        "deck"
+      ],
+      "status": "read",
+      "charges": {
+        "P": 69
+      },
+      "tokens": 74,
+      "sha256": "dfd1dc434473494220410d0e742b85b0954fb4de944a2df0734657dacf97a1e7"
+    },
+    {
+      "start": 1797689776872260356,
+      "end": 1797689776872692014,
+      "args": [
+        "read",
+        "D",
+        "root",
+        "wire",
+        "call"
+      ],
+      "status": "read",
+      "charges": {
+        "D": 95
+      },
+      "tokens": 100,
+      "sha256": "68b22da0ccf5e5c759eb7ac262f8964eebfb1e012edfd2f2868e7032895d0674"
+    },
+    {
+      "start": 1797689779335834195,
+      "end": 1797689779337804846,
+      "args": [
+        "find",
+        "D",
+        "channel"
+      ],
+      "status": "find",
+      "charges": {
+        "D": 21
+      },
+      "tokens": 26,
+      "sha256": "43935a8e629be6427b4ead01a33e7d25db2186d6533e6879b22020c7e6547ff1"
+    },
+    {
+      "start": 1797689781968857557,
+      "end": 1797689781969176997,
+      "args": [
+        "read",
+        "D",
+        "flag",
+        "peer",
+        "sync"
+      ],
+      "status": "read",
+      "charges": {
+        "D": 83
+      },
+      "tokens": 88,
+      "sha256": "d86269841110ac8195460f7eb745c95641e77836917b0838cd50edffcf7b3217"
+    },
+    {
+      "start": 1797689786601859452,
+      "end": 1797689786602259583,
+      "args": [
+        "read",
+        "T",
+        "cart",
+        "price",
+        "item"
+      ],
+      "status": "read",
+      "charges": {
+        "T": 106
+      },
+      "tokens": 111,
+      "sha256": "88f31116e6dabcdb378719acf38cbad481c799d60cc4a2aaf5abf0b966ab7a9e"
+    },
+    {
+      "start": 1797689789352154181,
+      "end": 1797689789352369374,
+      "args": [
+        "find",
+        "T",
+        "subtotal"
+      ],
+      "status": "find",
+      "charges": {
+        "T": 21
+      },
+      "tokens": 26,
+      "sha256": "c7243e9092e3c76d9709afc499f33cbbd2c5825be4e541326430aa60393bcf11"
+    },
+    {
+      "start": 1797689791874497852,
+      "end": 1797689791874857713,
+      "args": [
+        "read",
+        "T",
+        "fare",
+        "sale",
+        "fee"
+      ],
+      "status": "read",
+      "charges": {
+        "T": 85
+      },
+      "tokens": 90,
+      "sha256": "37f0da5c7055422c74e97dcdf900ac0f1bd250e02200879d112547aeadbf3ab3"
+    },
+    {
+      "start": 1797689795721290922,
+      "end": 1797689795721701840,
+      "args": [
+        "read",
+        "P",
+        "risk"
+      ],
+      "status": "read",
+      "charges": {
+        "P": 11
+      },
+      "tokens": 16,
+      "sha256": "9b2875c021ed36e05f3afa6c5e6cea249788b960062d1f156a0e7fd467e79880"
+    },
+    {
+      "start": 1797689798088980377,
+      "end": 1797689798089271034,
+      "args": [
+        "read",
+        "D",
+        "risk",
+        "left",
+        "right"
+      ],
+      "status": "read",
+      "charges": {
+        "D": 46
+      },
+      "tokens": 51,
+      "sha256": "240f9d0030ffc23b57d7a3b3436cead63d0689d51a39a431d5e957437e552b3f"
+    },
+    {
+      "start": 1797689800678348804,
+      "end": 1797689800678690518,
+      "args": [
+        "read",
+        "T",
+        "risk",
+        "left",
+        "right"
+      ],
+      "status": "read",
+      "charges": {
+        "T": 46
+      },
+      "tokens": 51,
+      "sha256": "baa2136eb37cd191601f6238cde04006b0dd1e59233e59cafcf1337ee80fb554"
+    },
+    {
+      "start": 1797689803242250732,
+      "end": 1797689803244592702,
+      "args": [
+        "read",
+        "P",
+        "left",
+        "right"
+      ],
+      "status": "read",
+      "charges": {
+        "P": 35
+      },
+      "tokens": 40,
+      "sha256": "bbb8270c84207c64a934cfed3769cad757ac2e3154ba20a2ec1305512431cb38"
+    },
+    {
+      "start": 1797689808019131122,
+      "end": 1797689808547968578,
+      "args": [
+        "first",
+        "if x == 917 { return 82 }|if x == 1187 { return 54 }",
+        "if x == 943 { return 78 }|if x == 1203 { return 75 }",
+        "if x == 981 { return 69 }|if x == 1119 { return 83 }"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "517f0b0a34254a0dd3c20387e769d6fa17364f7113ad26ec6e9b6ee91f1d6d66"
+    },
+    {
+      "start": 1797689812520572021,
+      "end": 1797689813010733643,
+      "args": [
+        "final",
+        "same",
+        "same",
+        "same"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "517f0b0a34254a0dd3c20387e769d6fa17364f7113ad26ec6e9b6ee91f1d6d66"
+    }
+  ],
+  "F": [
+    {
+      "start": 1797689768383804353,
+      "end": 1797689770580018002,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "P": 189,
+        "D": 187,
+        "T": 187
+      },
+      "tokens": 1541,
+      "sha256": "bfba1dd31fcb96aeea45c383a9f84b554c2fbecd4be29442eaf02f15ac964e8c"
+    },
+    {
+      "start": 1797689773245621407,
+      "end": 1797689773245980066,
+      "args": [
+        "read",
+        "P",
+        "tide",
+        "yard",
+        "deck",
+        "bay",
+        "risk"
+      ],
+      "status": "read",
+      "charges": {
+        "P": 103
+      },
+      "tokens": 108,
+      "sha256": "6171a2b56aa0b1e41f65be72430ac0b260814b762e61def0bc0ab5e95403f4d7"
+    },
+    {
+      "start": 1797689776111768771,
+      "end": 1797689776112240259,
+      "args": [
+        "read",
+        "D",
+        "flag",
+        "peer",
+        "sync",
+        "root",
+        "risk"
+      ],
+      "status": "read",
+      "charges": {
+        "D": 116
+      },
+      "tokens": 121,
+      "sha256": "b7886662ae370e7c53c17154e24dcaa2cfc1e254a3a741933c2994322b259b62"
+    },
+    {
+      "start": 1797689778787784128,
+      "end": 1797689778788144380,
+      "args": [
+        "read",
+        "T",
+        "fare",
+        "sale",
+        "fee",
+        "cart",
+        "risk"
+      ],
+      "status": "read",
+      "charges": {
+        "T": 118
+      },
+      "tokens": 123,
+      "sha256": "8bf2b2fd3e7421785a8553eb7e83e48798da6aafa03ab542ffa74c4a3ecda340"
+    },
+    {
+      "start": 1797689787357876075,
+      "end": 1797689787872430769,
+      "args": [
+        "first",
+        "if x == 917 { return 82 }|if x == 1187 { return 54 }",
+        "if x == 943 { return 78 }|if x == 1203 { return 75 }",
+        "if x == 981 { return 69 }|if x == 1119 { return 83 }"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "517f0b0a34254a0dd3c20387e769d6fa17364f7113ad26ec6e9b6ee91f1d6d66"
+    },
+    {
+      "start": 1797689792235392030,
+      "end": 1797689792700668921,
+      "args": [
+        "final",
+        "same",
+        "same",
+        "same",
+        "yard:2048:tide,deck|sync:2048:flag,peer|sale:2048:fare,fee"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "517f0b0a34254a0dd3c20387e769d6fa17364f7113ad26ec6e9b6ee91f1d6d66"
+    }
+  ],
+  "G": [
+    {
+      "start": 1797689829134707028,
+      "end": 1797689829796177338,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "T": 0,
+        "P": 0,
+        "D": 0
+      },
+      "tokens": 868,
+      "sha256": "2b823caae0335525cbf3a33a87a9e0c64f37ae4c9d0a2e3c1c35249996cf8b0c"
+    },
+    {
+      "start": 1797689832362919762,
+      "end": 1797689832363313864,
+      "args": [
+        "read",
+        "T",
+        "price",
+        "cart",
+        "risk",
+        "left",
+        "right"
+      ],
+      "status": "read",
+      "charges": {
+        "T": 110
+      },
+      "tokens": 115,
+      "sha256": "2b2fa5d8b9dc3425f015f5d7d0bdddaf0d5626509c73039f9d85bb2dd731ecda"
+    },
+    {
+      "start": 1797689835082130243,
+      "end": 1797689835082407670,
+      "args": [
+        "find",
+        "T",
+        "% 2"
+      ],
+      "status": "find",
+      "charges": {
+        "T": 22
+      },
+      "tokens": 27,
+      "sha256": "8e991823f879d150d3f6350c75f651931383100c86c951f72e15a659f560a194"
+    },
+    {
+      "start": 1797689837743830586,
+      "end": 1797689837744280052,
+      "args": [
+        "read",
+        "T",
+        "fare",
+        "sale"
+      ],
+      "status": "read",
+      "charges": {
+        "T": 51
+      },
+      "tokens": 56,
+      "sha256": "171cc575f16a07bd90ea01e9b55bd21dd1dc38dcd790483cd6647001a43c094a"
+    },
+    {
+      "start": 1797689840477414228,
+      "end": 1797689840477758756,
+      "args": [
+        "find",
+        "T",
+        "% 2\n"
+      ],
+      "status": "find",
+      "charges": {
+        "T": 21
+      },
+      "tokens": 26,
+      "sha256": "d41b4ede7949ce07414cd40d5c7aa909efed52cb89a20b725a753a5d72c42142"
+    },
+    {
+      "start": 1797689842975201898,
+      "end": 1797689842975489159,
+      "args": [
+        "read",
+        "T",
+        "fee"
+      ],
+      "status": "read",
+      "charges": {
+        "T": 34
+      },
+      "tokens": 39,
+      "sha256": "a2a9cd43ed9557c68f2831be109a77e8eb79bd522a7a1dfd52358a58c2e1159d"
+    },
+    {
+      "start": 1797689847563027574,
+      "end": 1797689847563457289,
+      "args": [
+        "find",
+        "P",
+        "% 2\n"
+      ],
+      "status": "find",
+      "charges": {
+        "P": 22
+      },
+      "tokens": 27,
+      "sha256": "67236c95e0823249d82761cdb74019e5e33164c4cd10c59d0ee772efc8289257"
+    },
+    {
+      "start": 1797689850410726692,
+      "end": 1797689850411172351,
+      "args": [
+        "read",
+        "P",
+        "tide",
+        "yard",
+        "deck",
+        "bay",
+        "risk",
+        "left",
+        "right"
+      ],
+      "status": "read",
+      "charges": {
+        "P": 138
+      },
+      "tokens": 143,
+      "sha256": "8885c139e90adcaaa82f39bfa123eabafe9683abb898b8b30f80a1fa56d8dac1"
+    },
+    {
+      "start": 1797689855268502128,
+      "end": 1797689855268830141,
+      "args": [
+        "find",
+        "D",
+        "% 2\n"
+      ],
+      "status": "find",
+      "charges": {
+        "D": 21
+      },
+      "tokens": 26,
+      "sha256": "b1398837337a44e8495deb2d67e7dd56eb5a014f00e259a484c3cd0f8b214d8b"
+    },
+    {
+      "start": 1797689858053472850,
+      "end": 1797689858054017338,
+      "args": [
+        "read",
+        "D",
+        "flag",
+        "root",
+        "peer",
+        "sync",
+        "risk",
+        "left",
+        "right"
+      ],
+      "status": "read",
+      "charges": {
+        "D": 151
+      },
+      "tokens": 156,
+      "sha256": "b326833285394c0bba7edb26e7ac9826687c8ef0f8f99f1afbb2b7091fc13083"
+    },
+    {
+      "start": 1797689863071781138,
+      "end": 1797689863568902162,
+      "args": [
+        "first",
+        "if x == 981 { return 69 }|if x == 1119 { return 83 }",
+        "if x == 917 { return 82 }|if x == 1187 { return 54 }",
+        "if x == 943 { return 78 }|if x == 1203 { return 75 }"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "2beee76e1edb9eba05e80d52c1a80fd9da4346392e874ada75cbb9232f6b6f47"
+    },
+    {
+      "start": 1797689867103320127,
+      "end": 1797689867677039027,
+      "args": [
+        "final",
+        "same",
+        "same",
+        "same"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "2beee76e1edb9eba05e80d52c1a80fd9da4346392e874ada75cbb9232f6b6f47"
+    }
+  ],
+  "H": [
+    {
+      "start": 1797689834425332219,
+      "end": 1797689836515360870,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "T": 391,
+        "P": 397,
+        "D": 391
+      },
+      "tokens": 2158,
+      "sha256": "e182b5ee3e142cefb85b4c20e332541844628ce4b637168cbb2a1c02bb733c9b"
+    },
+    {
+      "start": 1797689838983934999,
+      "end": 1797689838984386468,
+      "args": [
+        "read",
+        "T",
+        "fare",
+        "fee",
+        "sale",
+        "cart"
+      ],
+      "status": "read",
+      "charges": {
+        "T": 107
+      },
+      "tokens": 112,
+      "sha256": "dd5dd8cfe810171bcdd5fd99d75ee28de904813b8d887d246b21e3739012a0ad"
+    },
+    {
+      "start": 1797689841249102564,
+      "end": 1797689841249417818,
+      "args": [
+        "read",
+        "P",
+        "tide",
+        "deck",
+        "yard",
+        "bay"
+      ],
+      "status": "read",
+      "charges": {
+        "P": 92
+      },
+      "tokens": 97,
+      "sha256": "b278de151aefa359b03f0e47fe449ec32edd0ae6d5cfe7e7113787d1867cca21"
+    },
+    {
+      "start": 1797689843909528243,
+      "end": 1797689843909880993,
+      "args": [
+        "read",
+        "D",
+        "peer",
+        "flag",
+        "sync",
+        "root"
+      ],
+      "status": "read",
+      "charges": {
+        "D": 105
+      },
+      "tokens": 110,
+      "sha256": "44f623a603e85ebcc2451eb7f1f995659ce091f71f7e055325a9097e3507f290"
+    },
+    {
+      "start": 1797689849748608500,
+      "end": 1797689849748873859,
+      "args": [
+        "read",
+        "T",
+        "risk"
+      ],
+      "status": "read",
+      "charges": {
+        "T": 11
+      },
+      "tokens": 16,
+      "sha256": "997723378e6fbc0972b0e3a36dca071554af641d999b34985565bee45146f5f6"
+    },
+    {
+      "start": 1797689854758655168,
+      "end": 1797689855314822839,
+      "args": [
+        "first",
+        "if x == 981 { return 69 }|if x == 1119 { return 83 }",
+        "if x == 917 { return 82 }|if x == 1187 { return 54 }",
+        "if x == 943 { return 78 }|if x == 1203 { return 75 }"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "2beee76e1edb9eba05e80d52c1a80fd9da4346392e874ada75cbb9232f6b6f47"
+    },
+    {
+      "start": 1797689859440124171,
+      "end": 1797689859939696790,
+      "args": [
+        "final",
+        "same",
+        "same",
+        "same",
+        "sale:2048:fare,fee|yard:2048:tide,deck|sync:2048:flag,peer"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "2beee76e1edb9eba05e80d52c1a80fd9da4346392e874ada75cbb9232f6b6f47"
+    }
+  ],
+  "I": [
+    {
+      "start": 1797689838851684029,
+      "end": 1797689841084907914,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "T": 187,
+        "P": 189,
+        "D": 187
+      },
+      "tokens": 1542,
+      "sha256": "69030c8cc5a08b1715d78d0e40ec3079af6bdd8589a22d4fd914fdad90ff8b9f"
+    },
+    {
+      "start": 1797689843714373333,
+      "end": 1797689843714979304,
+      "args": [
+        "read",
+        "T",
+        "fare",
+        "sale",
+        "fee",
+        "cart",
+        "risk",
+        "left",
+        "right"
+      ],
+      "status": "read",
+      "charges": {
+        "T": 153
+      },
+      "tokens": 158,
+      "sha256": "565c387dcec5142575ac578c8986473f852eb4d8d9914f2c245cd9bf3a61528f"
+    },
+    {
+      "start": 1797689846177930056,
+      "end": 1797689846178298941,
+      "args": [
+        "read",
+        "P",
+        "tide",
+        "yard",
+        "deck",
+        "bay",
+        "risk",
+        "left",
+        "right"
+      ],
+      "status": "read",
+      "charges": {
+        "P": 138
+      },
+      "tokens": 143,
+      "sha256": "6905058eaedfc9fcc7408e872b0703293b7844aaa23dbf2ef02c962c200001fb"
+    },
+    {
+      "start": 1797689849318565139,
+      "end": 1797689849319091420,
+      "args": [
+        "read",
+        "D",
+        "flag",
+        "peer",
+        "sync",
+        "root",
+        "risk",
+        "left",
+        "right"
+      ],
+      "status": "read",
+      "charges": {
+        "D": 151
+      },
+      "tokens": 156,
+      "sha256": "753931624ea3692ce784e97c537349b5f660b69739875efa9a3550f1abc97a4e"
+    },
+    {
+      "start": 1797689856083277673,
+      "end": 1797689856552123531,
+      "args": [
+        "first",
+        "if x == 981 { return 69 }|if x == 1119 { return 83 }",
+        "if x == 917 { return 82 }|if x == 1187 { return 54 }",
+        "if x == 943 { return 78 }|if x == 1203 { return 75 }"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "2beee76e1edb9eba05e80d52c1a80fd9da4346392e874ada75cbb9232f6b6f47"
+    },
+    {
+      "start": 1797689861219586857,
+      "end": 1797689861656606518,
+      "args": [
+        "final",
+        "same",
+        "same",
+        "same",
+        "sale:2048:fare,fee|yard:2048:tide,deck|sync:2048:flag,peer"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "2beee76e1edb9eba05e80d52c1a80fd9da4346392e874ada75cbb9232f6b6f47"
+    }
+  ],
+  "J": [
+    {
+      "start": 1797689847858499135,
+      "end": 1797689850262944942,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "T": 391,
+        "D": 391,
+        "P": 397
+      },
+      "tokens": 2158,
+      "sha256": "e348961b1372e2342f07484123a51a03a1cedda2fcedf2b9e66726b3c7c5ad8e"
+    },
+    {
+      "start": 1797689853459842168,
+      "end": 1797689853460304372,
+      "args": [
+        "read",
+        "T",
+        "fare",
+        "fee",
+        "sale",
+        "cart"
+      ],
+      "status": "read",
+      "charges": {
+        "T": 107
+      },
+      "tokens": 112,
+      "sha256": "dd5dd8cfe810171bcdd5fd99d75ee28de904813b8d887d246b21e3739012a0ad"
+    },
+    {
+      "start": 1797689855952152461,
+      "end": 1797689855952633984,
+      "args": [
+        "read",
+        "D",
+        "flag",
+        "peer",
+        "sync",
+        "root"
+      ],
+      "status": "read",
+      "charges": {
+        "D": 105
+      },
+      "tokens": 110,
+      "sha256": "d269e0b7aca88d0eb9346fdb51fc02069bb56c1d481438ec9edf2bff570bdcca"
+    },
+    {
+      "start": 1797689858770906325,
+      "end": 1797689858771390845,
+      "args": [
+        "read",
+        "P",
+        "tide",
+        "deck",
+        "yard",
+        "bay"
+      ],
+      "status": "read",
+      "charges": {
+        "P": 92
+      },
+      "tokens": 97,
+      "sha256": "b278de151aefa359b03f0e47fe449ec32edd0ae6d5cfe7e7113787d1867cca21"
+    },
+    {
+      "start": 1797689867799719220,
+      "end": 1797689867800036576,
+      "args": [
+        "read",
+        "T",
+        "risk"
+      ],
+      "status": "read",
+      "charges": {
+        "T": 11
+      },
+      "tokens": 16,
+      "sha256": "997723378e6fbc0972b0e3a36dca071554af641d999b34985565bee45146f5f6"
+    },
+    {
+      "start": 1797689870760183584,
+      "end": 1797689870760798848,
+      "args": [
+        "read",
+        "D",
+        "risk"
+      ],
+      "status": "read",
+      "charges": {
+        "D": 11
+      },
+      "tokens": 16,
+      "sha256": "8af16cb66ea2d293e35db98221cbc4739bbb988e12a7119d2a69b5ac94a694f3"
+    },
+    {
+      "start": 1797689873711688434,
+      "end": 1797689873711945159,
+      "args": [
+        "read",
+        "P",
+        "risk"
+      ],
+      "status": "read",
+      "charges": {
+        "P": 11
+      },
+      "tokens": 16,
+      "sha256": "9dee6d57bc02584a6ef4e5aaf9a97cecf7c622081e073b6630ef7db500dc90ac"
+    },
+    {
+      "start": 1797689877596728738,
+      "end": 1797689878141610938,
+      "args": [
+        "first",
+        "if x == 981 { return 69 }|if x == 1119 { return 83 }",
+        "if x == 943 { return 78 }|if x == 1203 { return 75 }",
+        "if x == 917 { return 82 }|if x == 1187 { return 54 }"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "1d906d9fe0842a32eee5b71b62ba3898274700a22b1af1856ba71d26adf083ee"
+    },
+    {
+      "start": 1797689882646437794,
+      "end": 1797689883145061490,
+      "args": [
+        "final",
+        "same",
+        "same",
+        "same",
+        "sale:2048:fare,fee|sync:2048:flag,peer|yard:2048:tide,deck"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "1d906d9fe0842a32eee5b71b62ba3898274700a22b1af1856ba71d26adf083ee"
+    }
+  ],
+  "K": [
+    {
+      "start": 1797689852242490197,
+      "end": 1797689854391036907,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "T": 187,
+        "D": 187,
+        "P": 189
+      },
+      "tokens": 1542,
+      "sha256": "d546d5e30078c7c8afb68fcfc78a3003ec7c46e0e2c512b0ba294ffa47e3e9c0"
+    },
+    {
+      "start": 1797689857632463568,
+      "end": 1797689857632822988,
+      "args": [
+        "read",
+        "T",
+        "fare",
+        "sale",
+        "fee",
+        "cart",
+        "risk"
+      ],
+      "status": "read",
+      "charges": {
+        "T": 118
+      },
+      "tokens": 123,
+      "sha256": "8bf2b2fd3e7421785a8553eb7e83e48798da6aafa03ab542ffa74c4a3ecda340"
+    },
+    {
+      "start": 1797689860406344362,
+      "end": 1797689860406711403,
+      "args": [
+        "read",
+        "D",
+        "flag",
+        "peer",
+        "sync",
+        "root",
+        "risk"
+      ],
+      "status": "read",
+      "charges": {
+        "D": 116
+      },
+      "tokens": 121,
+      "sha256": "b7886662ae370e7c53c17154e24dcaa2cfc1e254a3a741933c2994322b259b62"
+    },
+    {
+      "start": 1797689863385558211,
+      "end": 1797689863385959144,
+      "args": [
+        "read",
+        "P",
+        "tide",
+        "yard",
+        "deck",
+        "bay",
+        "risk"
+      ],
+      "status": "read",
+      "charges": {
+        "P": 103
+      },
+      "tokens": 108,
+      "sha256": "6171a2b56aa0b1e41f65be72430ac0b260814b762e61def0bc0ab5e95403f4d7"
+    },
+    {
+      "start": 1797689870213866573,
+      "end": 1797689870726696893,
+      "args": [
+        "first",
+        "if x == 981 { return 69 }|if x == 1119 { return 83 }",
+        "if x == 943 { return 78 }|if x == 1203 { return 75 }",
+        "if x == 917 { return 82 }|if x == 1187 { return 54 }"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "1d906d9fe0842a32eee5b71b62ba3898274700a22b1af1856ba71d26adf083ee"
+    },
+    {
+      "start": 1797689877045861830,
+      "end": 1797689877656689559,
+      "args": [
+        "final",
+        "same",
+        "same",
+        "same",
+        "sale:2048:fare,fee|sync:2048:flag,peer|yard:2048:tide,deck"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "1d906d9fe0842a32eee5b71b62ba3898274700a22b1af1856ba71d26adf083ee"
+    }
+  ],
+  "L": [
+    {
+      "start": 1797689858305953891,
+      "end": 1797689858804284506,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "T": 0,
+        "D": 0,
+        "P": 0
+      },
+      "tokens": 868,
+      "sha256": "0b29de59448dada5e7040eb4739298e979726a998e325ca8198069ffcff7bfbb"
+    },
+    {
+      "start": 1797689862694395237,
+      "end": 1797689862694969510,
+      "args": [
+        "read",
+        "T",
+        "cart",
+        "risk",
+        "price",
+        "item"
+      ],
+      "status": "read",
+      "charges": {
+        "T": 117
+      },
+      "tokens": 122,
+      "sha256": "7c135aae49d2754a703061ec4650080ac3e547a60b3d4cb2a25201256ab07329"
+    },
+    {
+      "start": 1797689865437347259,
+      "end": 1797689865437606729,
+      "args": [
+        "find",
+        "T",
+        "let tax"
+      ],
+      "status": "find",
+      "charges": {
+        "T": 21
+      },
+      "tokens": 26,
+      "sha256": "b5ac6c361fe39fd7e331f1fb97abbd4b377ecdc5d4b6af750010f3eacd6cb98f"
+    },
+    {
+      "start": 1797689868026692637,
+      "end": 1797689868027891618,
+      "args": [
+        "read",
+        "T",
+        "fare",
+        "sale",
+        "fee",
+        "left",
+        "right"
+      ],
+      "status": "read",
+      "charges": {
+        "T": 120
+      },
+      "tokens": 125,
+      "sha256": "67ac9ee27bfc6390a5ef092634bef58297c199a1d07b7138c0e044231bf8f384"
+    },
+    {
+      "start": 1797689872711594833,
+      "end": 1797689872711965109,
+      "args": [
+        "read",
+        "D",
+        "root",
+        "wire",
+        "call",
+        "risk",
+        "left",
+        "right"
+      ],
+      "status": "read",
+      "charges": {
+        "D": 141
+      },
+      "tokens": 146,
+      "sha256": "e2d9ce630311ef7aa66a39ef14bf097a4b824195dfafc5867fdf98112e1a7a0f"
+    },
+    {
+      "start": 1797689875307026381,
+      "end": 1797689875307273811,
+      "args": [
+        "find",
+        "D",
+        "channel"
+      ],
+      "status": "find",
+      "charges": {
+        "D": 21
+      },
+      "tokens": 26,
+      "sha256": "be8367e140da3fb941ff9b6fc260814a1d649af757e9070987e4291ae3479de1"
+    },
+    {
+      "start": 1797689877977366333,
+      "end": 1797689877978077587,
+      "args": [
+        "read",
+        "D",
+        "flag",
+        "peer",
+        "sync"
+      ],
+      "status": "read",
+      "charges": {
+        "D": 83
+      },
+      "tokens": 88,
+      "sha256": "0a85c093b72dde8eeab3674eeef5bfef2160b832c7ae2a22700e6b3c1f617c3b"
+    },
+    {
+      "start": 1797689882606297624,
+      "end": 1797689882606764935,
+      "args": [
+        "read",
+        "P",
+        "bay",
+        "pier",
+        "pierce",
+        "risk",
+        "left",
+        "right"
+      ],
+      "status": "read",
+      "charges": {
+        "P": 154
+      },
+      "tokens": 159,
+      "sha256": "04b3b4e5ec17740f2c7a8def98d8b1712f2c34c51d536f45d905ee99e9b934f4"
+    },
+    {
+      "start": 1797689885671324862,
+      "end": 1797689885671563289,
+      "args": [
+        "find",
+        "P",
+        "side"
+      ],
+      "status": "find",
+      "charges": {
+        "P": 22
+      },
+      "tokens": 27,
+      "sha256": "e83cbef0a4fe966bae70d12f67ae189c299d2e99c7bd5a85304620c901aeae95"
+    },
+    {
+      "start": 1797689888061052888,
+      "end": 1797689888061355632,
+      "args": [
+        "read",
+        "P",
+        "tide",
+        "yard",
+        "deck"
+      ],
+      "status": "read",
+      "charges": {
+        "P": 69
+      },
+      "tokens": 74,
+      "sha256": "f9df131c85a89779d34c8ec0cd906230695b8818f5bf379fc2c539252e54f2b7"
+    },
+    {
+      "start": 1797689894710454873,
+      "end": 1797689895229192297,
+      "args": [
+        "first",
+        "if x == 981 { return 69 }|if x == 1119 { return 83 }",
+        "if x == 943 { return 78 }|if x == 1203 { return 75 }",
+        "if x == 917 { return 82 }|if x == 1187 { return 54 }"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "1d906d9fe0842a32eee5b71b62ba3898274700a22b1af1856ba71d26adf083ee"
+    },
+    {
+      "start": 1797689897709542790,
+      "end": 1797689898184021554,
+      "args": [
+        "final",
+        "same",
+        "same",
+        "same"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "1d906d9fe0842a32eee5b71b62ba3898274700a22b1af1856ba71d26adf083ee"
+    }
+  ],
+  "M": [
+    {
+      "start": 1797689911176423438,
+      "end": 1797689913287858251,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "D": 187,
+        "P": 189,
+        "T": 187
+      },
+      "tokens": 1542,
+      "sha256": "eb8c33b700a2eb5ee2961150c9c6bc01ae5b1adef7339fe3cd6e21c2f2df26cf"
+    },
+    {
+      "start": 1797689915880378368,
+      "end": 1797689915880773437,
+      "args": [
+        "read",
+        "D",
+        "flag",
+        "peer",
+        "sync",
+        "root",
+        "risk"
+      ],
+      "status": "read",
+      "charges": {
+        "D": 116
+      },
+      "tokens": 121,
+      "sha256": "b7886662ae370e7c53c17154e24dcaa2cfc1e254a3a741933c2994322b259b62"
+    },
+    {
+      "start": 1797689918267409044,
+      "end": 1797689918267820612,
+      "args": [
+        "read",
+        "P",
+        "tide",
+        "yard",
+        "deck",
+        "bay",
+        "risk"
+      ],
+      "status": "read",
+      "charges": {
+        "P": 103
+      },
+      "tokens": 108,
+      "sha256": "6171a2b56aa0b1e41f65be72430ac0b260814b762e61def0bc0ab5e95403f4d7"
+    },
+    {
+      "start": 1797689920772200671,
+      "end": 1797689920772576625,
+      "args": [
+        "read",
+        "T",
+        "fare",
+        "sale",
+        "fee",
+        "cart",
+        "risk"
+      ],
+      "status": "read",
+      "charges": {
+        "T": 118
+      },
+      "tokens": 123,
+      "sha256": "8bf2b2fd3e7421785a8553eb7e83e48798da6aafa03ab542ffa74c4a3ecda340"
+    },
+    {
+      "start": 1797689932022377203,
+      "end": 1797689932468873330,
+      "args": [
+        "first",
+        "if x == 943 { return 78 }|if x == 1203 { return 75 }",
+        "if x == 917 { return 82 }|if x == 1187 { return 54 }",
+        "if x == 981 { return 69 }|if x == 1119 { return 83 }"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "eaeaf0da15d66fdca85cff7873d43c86a5b83950bda25877eeb653bc3a171dbc"
+    },
+    {
+      "start": 1797689937068167504,
+      "end": 1797689937500510340,
+      "args": [
+        "final",
+        "same",
+        "same",
+        "same",
+        "sync:2048:flag,peer|yard:2048:tide,deck|sale:2048:fare,fee"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "eaeaf0da15d66fdca85cff7873d43c86a5b83950bda25877eeb653bc3a171dbc"
+    }
+  ],
+  "N": [
+    {
+      "start": 1797689916417899865,
+      "end": 1797689916873870148,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "D": 0,
+        "P": 0,
+        "T": 0
+      },
+      "tokens": 868,
+      "sha256": "d74149e2b4d043b958b811de352574278ef8b37cd41fee5ff99eb554c73fceea"
+    },
+    {
+      "start": 1797689919365952936,
+      "end": 1797689919366735601,
+      "args": [
+        "read",
+        "D",
+        "wire",
+        "call",
+        "root"
+      ],
+      "status": "read",
+      "charges": {
+        "D": 95
+      },
+      "tokens": 100,
+      "sha256": "daa2b4963f194e5e6109c484af1adfaaf98a7760d75ea7c73183db8932b7d4a5"
+    },
+    {
+      "start": 1797689922343340048,
+      "end": 1797689922343633008,
+      "args": [
+        "find",
+        "D",
+        "rule(x) % 2"
+      ],
+      "status": "find",
+      "charges": {
+        "D": 21
+      },
+      "tokens": 26,
+      "sha256": "43935a8e629be6427b4ead01a33e7d25db2186d6533e6879b22020c7e6547ff1"
+    },
+    {
+      "start": 1797689925039642565,
+      "end": 1797689925039957545,
+      "args": [
+        "read",
+        "D",
+        "flag",
+        "peer",
+        "sync"
+      ],
+      "status": "read",
+      "charges": {
+        "D": 83
+      },
+      "tokens": 88,
+      "sha256": "d86269841110ac8195460f7eb745c95641e77836917b0838cd50edffcf7b3217"
+    },
+    {
+      "start": 1797689930749642043,
+      "end": 1797689930749972708,
+      "args": [
+        "read",
+        "P",
+        "pier",
+        "pierce",
+        "bay"
+      ],
+      "status": "read",
+      "charges": {
+        "P": 108
+      },
+      "tokens": 113,
+      "sha256": "2be1745f9de299b006dbc64facaabde7cea2bfee7a0c5678329fb4bd2872bdfc"
+    },
+    {
+      "start": 1797689933284413853,
+      "end": 1797689933284649062,
+      "args": [
+        "find",
+        "P",
+        "tick"
+      ],
+      "status": "find",
+      "charges": {
+        "P": 22
+      },
+      "tokens": 27,
+      "sha256": "f1767bf8015144137f17e58f627b8dedd7bba6dd8d8aeb90bf47fcba18937578"
+    },
+    {
+      "start": 1797689936128489066,
+      "end": 1797689936128783627,
+      "args": [
+        "read",
+        "P",
+        "tide",
+        "yard",
+        "deck"
+      ],
+      "status": "read",
+      "charges": {
+        "P": 69
+      },
+      "tokens": 74,
+      "sha256": "dfd1dc434473494220410d0e742b85b0954fb4de944a2df0734657dacf97a1e7"
+    },
+    {
+      "start": 1797689940083838354,
+      "end": 1797689940084245729,
+      "args": [
+        "read",
+        "T",
+        "price",
+        "item",
+        "cart"
+      ],
+      "status": "read",
+      "charges": {
+        "T": 106
+      },
+      "tokens": 111,
+      "sha256": "c440269d63cbdba908d98cbaa6b7e4cdb08e1ca9fd5ad61e0236b3b1e704ab05"
+    },
+    {
+      "start": 1797689942729119815,
+      "end": 1797689942729369793,
+      "args": [
+        "find",
+        "T",
+        "subtotal"
+      ],
+      "status": "find",
+      "charges": {
+        "T": 21
+      },
+      "tokens": 26,
+      "sha256": "c7243e9092e3c76d9709afc499f33cbbd2c5825be4e541326430aa60393bcf11"
+    },
+    {
+      "start": 1797689945193903530,
+      "end": 1797689945194222702,
+      "args": [
+        "read",
+        "T",
+        "fare",
+        "sale",
+        "fee"
+      ],
+      "status": "read",
+      "charges": {
+        "T": 85
+      },
+      "tokens": 90,
+      "sha256": "37f0da5c7055422c74e97dcdf900ac0f1bd250e02200879d112547aeadbf3ab3"
+    },
+    {
+      "start": 1797689948725354628,
+      "end": 1797689948725659139,
+      "args": [
+        "read",
+        "D",
+        "risk",
+        "left",
+        "right"
+      ],
+      "status": "read",
+      "charges": {
+        "D": 46
+      },
+      "tokens": 51,
+      "sha256": "240f9d0030ffc23b57d7a3b3436cead63d0689d51a39a431d5e957437e552b3f"
+    },
+    {
+      "start": 1797689951111735893,
+      "end": 1797689951112015987,
+      "args": [
+        "read",
+        "P",
+        "risk",
+        "left",
+        "right"
+      ],
+      "status": "read",
+      "charges": {
+        "P": 46
+      },
+      "tokens": 51,
+      "sha256": "17b7ba44f6b9528c22f97aacf55536a973249ad2cde6d2b955f8be301ffa2beb"
+    },
+    {
+      "start": 1797689953593382211,
+      "end": 1797689953593698307,
+      "args": [
+        "read",
+        "T",
+        "risk",
+        "left",
+        "right"
+      ],
+      "status": "read",
+      "charges": {
+        "T": 46
+      },
+      "tokens": 51,
+      "sha256": "baa2136eb37cd191601f6238cde04006b0dd1e59233e59cafcf1337ee80fb554"
+    },
+    {
+      "start": 1797689957767261160,
+      "end": 1797689958247923281,
+      "args": [
+        "first",
+        "if x == 943 { return 78 }|if x == 1203 { return 75 }",
+        "if x == 917 { return 82 }|if x == 1187 { return 54 }",
+        "if x == 981 { return 69 }|if x == 1119 { return 83 }"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "eaeaf0da15d66fdca85cff7873d43c86a5b83950bda25877eeb653bc3a171dbc"
+    },
+    {
+      "start": 1797689961421641330,
+      "end": 1797689961883162116,
+      "args": [
+        "final",
+        "same",
+        "same",
+        "same"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "eaeaf0da15d66fdca85cff7873d43c86a5b83950bda25877eeb653bc3a171dbc"
+    }
+  ],
+  "O": [
+    {
+      "start": 1797689922421259967,
+      "end": 1797689924864970932,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "D": 391,
+        "P": 397,
+        "T": 391
+      },
+      "tokens": 2158,
+      "sha256": "12908d829215ac826693e351e609241530f9e1c144bcb56a1b651b69b5c2c9fe"
+    },
+    {
+      "start": 1797689927352087303,
+      "end": 1797689927352475373,
+      "args": [
+        "read",
+        "D",
+        "peer",
+        "flag",
+        "sync",
+        "root"
+      ],
+      "status": "read",
+      "charges": {
+        "D": 105
+      },
+      "tokens": 110,
+      "sha256": "44f623a603e85ebcc2451eb7f1f995659ce091f71f7e055325a9097e3507f290"
+    },
+    {
+      "start": 1797689930784004284,
+      "end": 1797689930784286706,
+      "args": [
+        "read",
+        "D",
+        "risk"
+      ],
+      "status": "read",
+      "charges": {
+        "D": 11
+      },
+      "tokens": 16,
+      "sha256": "8af16cb66ea2d293e35db98221cbc4739bbb988e12a7119d2a69b5ac94a694f3"
+    },
+    {
+      "start": 1797689936620408469,
+      "end": 1797689936620748178,
+      "args": [
+        "read",
+        "D",
+        "left",
+        "right"
+      ],
+      "status": "read",
+      "charges": {
+        "D": 35
+      },
+      "tokens": 40,
+      "sha256": "87240f932098d20ca7df78033bdf21e8a59cdca4a0d674c462c25d0eb30fe02f"
+    },
+    {
+      "start": 1797689939115165829,
+      "end": 1797689939115630330,
+      "args": [
+        "read",
+        "P",
+        "tide",
+        "deck",
+        "yard",
+        "bay",
+        "risk"
+      ],
+      "status": "read",
+      "charges": {
+        "P": 103
+      },
+      "tokens": 108,
+      "sha256": "fa8281026d44712f5fc2a71debf13519306f82fd257ff43ad774a03da8a70f8c"
+    },
+    {
+      "start": 1797689943599971717,
+      "end": 1797689943600324009,
+      "args": [
+        "read",
+        "T",
+        "fare",
+        "fee",
+        "sale",
+        "cart",
+        "risk"
+      ],
+      "status": "read",
+      "charges": {
+        "T": 118
+      },
+      "tokens": 123,
+      "sha256": "ea78dc87ef51064f18cec946cd1ae58f819c490ceb8d85c19aae91e1d2671d8e"
+    },
+    {
+      "start": 1797689952860667137,
+      "end": 1797689953303285165,
+      "args": [
+        "first",
+        "if x == 943 { return 78 }|if x == 1203 { return 75 }",
+        "if x == 917 { return 82 }|if x == 1187 { return 54 }",
+        "if x == 981 { return 69 }|if x == 1119 { return 83 }"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "eaeaf0da15d66fdca85cff7873d43c86a5b83950bda25877eeb653bc3a171dbc"
+    },
+    {
+      "start": 1797689958430723144,
+      "end": 1797689958871425598,
+      "args": [
+        "final",
+        "same",
+        "same",
+        "same",
+        "sync:2048:flag,peer|yard:2048:tide,deck|sale:2048:fare,fee"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "eaeaf0da15d66fdca85cff7873d43c86a5b83950bda25877eeb653bc3a171dbc"
+    }
+  ],
+  "P": [
+    {
+      "start": 1797689928864162315,
+      "end": 1797689931246892704,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "D": 187,
+        "T": 187,
+        "P": 189
+      },
+      "tokens": 1542,
+      "sha256": "b9e32a526c92d1f3b538cadc93c85c7340b1b5428b60895f3e9e5efe49ee4aff"
+    },
+    {
+      "start": 1797689934223361234,
+      "end": 1797689934223734984,
+      "args": [
+        "read",
+        "D",
+        "sync",
+        "root",
+        "flag",
+        "peer",
+        "risk",
+        "left",
+        "right"
+      ],
+      "status": "read",
+      "charges": {
+        "D": 151
+      },
+      "tokens": 156,
+      "sha256": "a3d12c6dade7642d3fec7b48fd2105d07e6cd663efa90190f3bd5d041716a5a6"
+    },
+    {
+      "start": 1797689938924766234,
+      "end": 1797689938925135612,
+      "args": [
+        "read",
+        "T",
+        "sale",
+        "cart",
+        "fare",
+        "fee",
+        "risk",
+        "left",
+        "right"
+      ],
+      "status": "read",
+      "charges": {
+        "T": 153
+      },
+      "tokens": 158,
+      "sha256": "058f48d24b8f4bdf185a7bcad5affa08e08ba353a1e5d5b6de951ffdb3e3079a"
+    },
+    {
+      "start": 1797689943216275316,
+      "end": 1797689943216639596,
+      "args": [
+        "read",
+        "P",
+        "yard",
+        "bay",
+        "tide",
+        "deck",
+        "risk",
+        "left",
+        "right"
+      ],
+      "status": "read",
+      "charges": {
+        "P": 138
+      },
+      "tokens": 143,
+      "sha256": "b73e97112125ec402693b3317de49e3428d06bd5c54d9afcebc716a285f11e55"
+    },
+    {
+      "start": 1797689948806070911,
+      "end": 1797689949225161168,
+      "args": [
+        "first",
+        "if x == 943 { return 78 }|if x == 1203 { return 75 }",
+        "if x == 981 { return 69 }|if x == 1119 { return 83 }",
+        "if x == 917 { return 82 }|if x == 1187 { return 54 }"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "5f2ccdca5f1943bd7636abcd124f5119766994db30801e2088a2e608b865a9fe"
+    },
+    {
+      "start": 1797689953725523380,
+      "end": 1797689954220581247,
+      "args": [
+        "final",
+        "same",
+        "same",
+        "same",
+        "sync:2048:flag,peer|sale:2048:fare,fee|yard:2048:tide,deck"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "5f2ccdca5f1943bd7636abcd124f5119766994db30801e2088a2e608b865a9fe"
+    }
+  ],
+  "Q": [
+    {
+      "start": 1797689932428050540,
+      "end": 1797689932858939841,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "D": 0,
+        "T": 0,
+        "P": 0
+      },
+      "tokens": 868,
+      "sha256": "6e72c36e7af59673591893e896c98bec42d41c1863dc009015570e5fdf4ab04e"
+    },
+    {
+      "start": 1797689935455814349,
+      "end": 1797689935456135449,
+      "args": [
+        "read",
+        "D",
+        "wire",
+        "call",
+        "root",
+        "risk"
+      ],
+      "status": "read",
+      "charges": {
+        "D": 106
+      },
+      "tokens": 111,
+      "sha256": "d35774adb690a0f53438eec0d66a8e17d1353011b927610b66aae5074935a08b"
+    },
+    {
+      "start": 1797689937734176929,
+      "end": 1797689937734574645,
+      "args": [
+        "find",
+        "D",
+        "channel"
+      ],
+      "status": "find",
+      "charges": {
+        "D": 21
+      },
+      "tokens": 26,
+      "sha256": "648751acbb515f487adb2c1eb4397e585f73c5664fcada47e2b98e69cbdca813"
+    },
+    {
+      "start": 1797689940321333164,
+      "end": 1797689940321649231,
+      "args": [
+        "read",
+        "D",
+        "flag",
+        "peer",
+        "sync",
+        "left",
+        "right"
+      ],
+      "status": "read",
+      "charges": {
+        "D": 118
+      },
+      "tokens": 123,
+      "sha256": "70a16768ffc03665e9a868f2af6b1a091858622fa65e6b0126ed5d4c5065af4b"
+    },
+    {
+      "start": 1797689944647662149,
+      "end": 1797689944648055282,
+      "args": [
+        "read",
+        "T",
+        "price",
+        "cart",
+        "risk",
+        "left",
+        "right"
+      ],
+      "status": "read",
+      "charges": {
+        "T": 110
+      },
+      "tokens": 115,
+      "sha256": "2b2fa5d8b9dc3425f015f5d7d0bdddaf0d5626509c73039f9d85bb2dd731ecda"
+    },
+    {
+      "start": 1797689947153969505,
+      "end": 1797689947154190058,
+      "args": [
+        "find",
+        "T",
+        "subtotal"
+      ],
+      "status": "find",
+      "charges": {
+        "T": 21
+      },
+      "tokens": 26,
+      "sha256": "5b6188628edda51388f81af078ee7406e66a8547d1585694b75154c5360c3d33"
+    },
+    {
+      "start": 1797689949433281040,
+      "end": 1797689949433646102,
+      "args": [
+        "read",
+        "T",
+        "fare",
+        "sale",
+        "fee",
+        "item"
+      ],
+      "status": "read",
+      "charges": {
+        "T": 127
+      },
+      "tokens": 132,
+      "sha256": "f75211bf0e79a38f22b7d4f8eba94b949088b6a0864266c4d42c75c2049fe687"
+    },
+    {
+      "start": 1797689952866874635,
+      "end": 1797689952867202018,
+      "args": [
+        "read",
+        "P",
+        "pier",
+        "bay",
+        "risk",
+        "left",
+        "right"
+      ],
+      "status": "read",
+      "charges": {
+        "P": 111
+      },
+      "tokens": 116,
+      "sha256": "e82405204c247344697013ea6b90bb8a953d78a4adf49a521b51a8f6b0843617"
+    },
+    {
+      "start": 1797689955261742705,
+      "end": 1797689955261974683,
+      "args": [
+        "find",
+        "P",
+        "tick"
+      ],
+      "status": "find",
+      "charges": {
+        "P": 22
+      },
+      "tokens": 27,
+      "sha256": "b4b429aa1c4546804b4fc3b1c8f8382a4ec4e4695eb5f391e4ec74b90814848a"
+    },
+    {
+      "start": 1797689957746612845,
+      "end": 1797689957746920748,
+      "args": [
+        "read",
+        "P",
+        "tide",
+        "yard",
+        "deck"
+      ],
+      "status": "read",
+      "charges": {
+        "P": 69
+      },
+      "tokens": 74,
+      "sha256": "fd45aae3fe476388552c6cc0b6f2b5077c1445190a794ba32645f7930b791812"
+    },
+    {
+      "start": 1797689962784446550,
+      "end": 1797689963232723410,
+      "args": [
+        "first",
+        "if x == 943 { return 78 }|if x == 1203 { return 75 }",
+        "if x == 981 { return 69 }|if x == 1119 { return 83 }",
+        "if x == 917 { return 82 }|if x == 1187 { return 54 }"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "5f2ccdca5f1943bd7636abcd124f5119766994db30801e2088a2e608b865a9fe"
+    },
+    {
+      "start": 1797689965668564963,
+      "end": 1797689966135954394,
+      "args": [
+        "final",
+        "same",
+        "same",
+        "same"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "5f2ccdca5f1943bd7636abcd124f5119766994db30801e2088a2e608b865a9fe"
+    }
+  ],
+  "R": [
+    {
+      "start": 1797689939227826016,
+      "end": 1797689941325041248,
+      "args": [
+        "start"
+      ],
+      "status": "start",
+      "charges": {
+        "D": 391,
+        "T": 391,
+        "P": 397
+      },
+      "tokens": 2158,
+      "sha256": "48028aa15517aa81764a42830feca29513920e7639c57fdc7b8508a44fcc1190"
+    },
+    {
+      "start": 1797689943759716550,
+      "end": 1797689943760084946,
+      "args": [
+        "read",
+        "D",
+        "peer",
+        "flag",
+        "sync",
+        "root"
+      ],
+      "status": "read",
+      "charges": {
+        "D": 105
+      },
+      "tokens": 110,
+      "sha256": "44f623a603e85ebcc2451eb7f1f995659ce091f71f7e055325a9097e3507f290"
+    },
+    {
+      "start": 1797689946243694477,
+      "end": 1797689946243945035,
+      "args": [
+        "read",
+        "D",
+        "risk"
+      ],
+      "status": "read",
+      "charges": {
+        "D": 11
+      },
+      "tokens": 16,
+      "sha256": "8af16cb66ea2d293e35db98221cbc4739bbb988e12a7119d2a69b5ac94a694f3"
+    },
+    {
+      "start": 1797689951091177913,
+      "end": 1797689951091561173,
+      "args": [
+        "read",
+        "T",
+        "fare",
+        "fee",
+        "sale",
+        "cart",
+        "risk"
+      ],
+      "status": "read",
+      "charges": {
+        "T": 118
+      },
+      "tokens": 123,
+      "sha256": "ea78dc87ef51064f18cec946cd1ae58f819c490ceb8d85c19aae91e1d2671d8e"
+    },
+    {
+      "start": 1797689954282083878,
+      "end": 1797689954282431090,
+      "args": [
+        "read",
+        "P",
+        "tide",
+        "deck",
+        "yard",
+        "bay",
+        "risk"
+      ],
+      "status": "read",
+      "charges": {
+        "P": 103
+      },
+      "tokens": 108,
+      "sha256": "fa8281026d44712f5fc2a71debf13519306f82fd257ff43ad774a03da8a70f8c"
+    },
+    {
+      "start": 1797689960288362188,
+      "end": 1797689960872001463,
+      "args": [
+        "first",
+        "if x == 943 { return 78 }|if x == 1203 { return 75 }",
+        "if x == 981 { return 69 }|if x == 1119 { return 83 }",
+        "if x == 917 { return 82 }|if x == 1187 { return 54 }"
+      ],
+      "status": "first",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "5f2ccdca5f1943bd7636abcd124f5119766994db30801e2088a2e608b865a9fe"
+    },
+    {
+      "start": 1797689964451524614,
+      "end": 1797689964972107469,
+      "args": [
+        "final",
+        "same",
+        "same",
+        "same",
+        "sync:2048:flag,peer|sale:2048:fare,fee|yard:2048:tide,deck"
+      ],
+      "status": "final",
+      "charges": {},
+      "tokens": 9,
+      "sha256": "5f2ccdca5f1943bd7636abcd124f5119766994db30801e2088a2e608b865a9fe"
+    }
+  ]
+}
