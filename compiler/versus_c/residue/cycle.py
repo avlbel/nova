@@ -53,9 +53,13 @@ def experiment():
         }
         kernels["c"] = old.kernels["c"]
         cases[name] = Case(kernels, inputs, PAIRS, old.verify)
+    return Study(cases, 191233, 32, large_driver())
+
+
+def large_driver():
     raw = DRIVER.read_bytes()
     assert raw.count(b"n > 32768") == 1
-    return Study(cases, 191233, 32, raw.replace(b"n > 32768", b"n > 262144"))
+    return raw.replace(b"n > 32768", b"n > 262144")
 
 
 if __name__ == "__main__":

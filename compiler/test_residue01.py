@@ -280,3 +280,18 @@ int main(void){
         counts = Counter((r["case"], r["a"], r["b"], r["flip"]) for r in schedule())
         self.assertEqual(len(counts), 20)
         self.assertEqual(set(counts.values()), {12})
+
+    def test_fixed_policy(self):
+        from types import SimpleNamespace
+        from versus_c.residue.holdout import POLICY, policy
+
+        study = SimpleNamespace(cases={"fresh": None})
+        groups = {}
+        for tool, mode in POLICY.items():
+            for a, x in (("base", 120), ("c", 100)):
+                groups["fresh", tool, "words", a, mode] = [
+                    (x, 110, i % 2, 1000, 32768) for i in range(24)
+                ]
+        self.assertTrue(all(r[-1] for r in policy(study, groups)))
+        groups["fresh", "gcc", "words", "base", "shift_joint"][0] = (120, 110, 0, 1000, 32769)
+        self.assertFalse(all(r[-1] for r in policy(study, groups)))
