@@ -296,6 +296,19 @@ def run(root, folder, tools, series=WIDE):
     (root/"env.json").write_text(json.dumps(env, indent=2)+"\n")
 
 
+def directory(bound, clang):
+    if clang and not bound:
+        raise ValueError("the Clang replication requires --bound")
+    return HERE/"clang" if clang else HERE/"bound" if bound else HERE
+
+
+def verify_backend(clang):
+    for tool in ("cc", "g++"):
+        version = sp.check_output([tool, "--version"], text=True).splitlines()[0]
+        if ("clang" in version.lower()) != clang:
+            raise ValueError("check cc and g++ on PATH against the chosen series")
+
+
 def report(root, series=WIDE):
     env = json.loads((root/"env.json").read_text())
     assert (env["seed"], env["rounds"]) == (series.seed, series.rounds)
@@ -335,14 +348,17 @@ if __name__ == "__main__":
     parser.add_argument("--tag", type=Path)
     parser.add_argument("--tip", type=Path)
     parser.add_argument("--bound", action="store_true", help="use the independent P2.1 series")
+    parser.add_argument("--clang", action="store_true", help="Clang replication of --bound via PATH")
     opts = parser.parse_args()
+    root = directory(opts.bound, opts.clang)
     series = BOUND if opts.bound else WIDE
     if not __debug__:
         parser.error("keep assertions")
     if opts.verify_inputs:
-        assert base.read(HERE/"inputs.csv") == [{k: str(v) for k,v in r.items()} for r in inputs()]
+        assert base.read(root/"inputs.csv") == [{k: str(v) for k,v in r.items()} for r in inputs()]
         print("inputs verified")
     elif opts.run or opts.sanitize or opts.check_build:
+        verify_backend(opts.clang)
         if not opts.tag or not opts.tip:
             parser.error("supply both --tag and --tip")
         tools = dict(tag=opts.tag.resolve(), tip=opts.tip.resolve())
@@ -357,4 +373,14 @@ if __name__ == "__main__":
                 print(identify(tools))
                 print("validated", len(build(folder, tools, opts.sanitize, series)[0]), "kernels")
     else:
-        report(HERE/"bound" if opts.bound else HERE, series)
+        if opts.bound:
+            assert (root/"inputs.csv").read_bytes() == (HERE/"inputs.csv").read_bytes()
+            if opts.clang:
+                def fingerprints(path):
+                    return sorted((r["width"], r["mode"], r["source_sha256"], r["generated"])
+                                  for r in base.read(path/"builds.csv"))
+                assert fingerprints(root) == fingerprints(HERE/"bound")
+        env = json.loads((root/"env.json").read_text())
+        for tool in ("cc", "g++"):
+            assert ("clang" in env["versions"][tool].lower()) == opts.clang
+        report(root, series)

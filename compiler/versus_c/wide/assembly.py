@@ -7,11 +7,12 @@ import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from versus_c.goose.assembly import normalized
-from versus_c.wide.measure import HERE, W, WIDE, BOUND, base, compile_one, identify
+from versus_c.wide.measure import W, WIDE, BOUND, base, compile_one, directory, identify, verify_backend
 
 
-def check(folder, tools, show, bound):
-    root = HERE/'bound' if bound else HERE
+def check(folder, tools, show, bound, clang):
+    root = directory(bound, clang)
+    verify_backend(clang)
     series = BOUND if bound else WIDE
     identify(tools)
     saved = {(int(r["task"]), r["mode"], r["symbol"]): r for r in base.read(root/"symbols.csv")}
@@ -45,8 +46,9 @@ if __name__ == "__main__":
     parser.add_argument("--tip", type=Path, required=True)
     parser.add_argument("--show", action="store_true")
     parser.add_argument("--bound", action="store_true")
+    parser.add_argument("--clang", action="store_true")
     args = parser.parse_args()
     if not __debug__:
         parser.error("keep assertions")
     with tempfile.TemporaryDirectory() as tmp:
-        check(Path(tmp), dict(tag=args.tag.resolve(), tip=args.tip.resolve()), args.show, args.bound)
+        check(Path(tmp), dict(tag=args.tag.resolve(), tip=args.tip.resolve()), args.show, args.bound, args.clang)
