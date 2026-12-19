@@ -95,7 +95,11 @@ class Study:
                 assert invoke(exe, xs, 2)[0] == ys
             if inspect:
                 print(*key, record["binary"], flush=True)
-                print(disassembly(exe, record["symbol"]))
+                body = disassembly(exe, record["symbol"])
+                print(body)
+                if "<fn_classes>" in body:
+                    print("fn_classes")
+                    print(disassembly(exe, "fn_classes"))
         print("checked", len(builds), flush=True)
         return paths, builds
 

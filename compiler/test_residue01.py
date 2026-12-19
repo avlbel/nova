@@ -139,3 +139,51 @@ int main(int argc, char **argv){
         self.assertEqual(set(keys.values()), {20})
         self.assertEqual(len(keys), 2 * 2 * 2 * len(study.cases["B"].pairs))
         self.assertEqual(rows, list(study.schedule()))
+
+    def test_transfer(self):
+        from versus_c.residue import transfer
+
+        study = transfer.experiment()
+        self.assertEqual(len(study.cases), 6)
+        for name, case in study.cases.items():
+            f = transfer.FORMULAS[name]
+            xs, ys, _ = case.samples["random"]
+            self.assertEqual(Counter(xs), Counter({i: 8 for i in range(4096)}))
+            self.assertEqual(ys, list(map(f.compute, xs)))
+            self.assertEqual(case.samples["short"][:2], (xs[:31], ys[:31]))
+            for k in case.kernels.values():
+                k.generate()
+            if f.scale != 1:
+                last = (LIMIT - f.bias) // f.scale
+                f.compute(last)
+                with self.assertRaises(OverflowError):
+                    f.compute(last + 1)
+
+    def test_verdict(self):
+        from versus_c.residue.verdict import benefit
+        from versus_c.residue.comparison import verdict
+        from versus_c.residue.transfer import FORMULAS
+
+        def rows(n):
+            return [(100, n, flip, 1, 1) for flip in [0, 1] * 16]
+
+        self.assertTrue(benefit(rows(95)))
+        self.assertFalse(benefit(rows(96)))
+        self.assertFalse(benefit(rows(80)[:16] + rows(101)[16:]))
+        self.assertFalse(benefit([r if not r[2] else (100, 101, 1, 1, 1) for r in rows(80)]))
+        groups = {
+            (name, "gcc", order, "base", "offset"): rows(92)
+            for name in FORMULAS
+            for order in ("short", "random", "grouped")
+        }
+
+        def result():
+            return verdict(groups, "gcc", "offset")
+
+        groups["wide", "gcc", "random", "base", "offset"] = rows(151)
+        groups["A", "gcc", "short", "base", "offset"] = rows(106)
+        self.assertTrue(result()["passed"])
+        self.assertEqual(result()["short"], ["A"])
+        groups["B", "gcc", "random", "base", "offset"] = rows(106)
+        self.assertFalse(result()["passed"])
+        self.assertEqual(result()["losses"], ["B"])

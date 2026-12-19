@@ -10,7 +10,15 @@ class Cut:
     low: int
     high: int
 
-    def emit(self, value):
+    def emit(self, value, style=True):
+        low, high = f"UINT64_C({self.low})", f"UINT64_C({self.high})"
+        if style == "offset":
+            return f"{value} - ({value} >= {high} ? {high} : {low})"
+        if style == "flag":
+            return (
+                f"{value} - {low} - (size_t)({value} >= {high}) * UINT64_C({self.high - self.low})"
+            )
+
         # Both subtractions are non-negative on the path taking that arm.
         return (
             f"{value} >= UINT64_C({self.high}) ? "
@@ -58,7 +66,7 @@ class Arithmetic(Function):
                 # The ordinary backend has already materialized the operands.
                 # Refuse to edit anything except the exact final assignment.
                 if self.lines[-1] == f"size_t {result.c} = {a} % {b};":
-                    self.lines[-1] = f"size_t {result.c} = {plan.emit(a)};"
+                    self.lines[-1] = f"size_t {result.c} = {plan.emit(a, self.comp.select)};"
                     self.comp.cuts.append((node.pos, plan))
         if self.comp.affine and op in ("*", "+"):
             index = len(self.lines) - 2
@@ -78,11 +86,8 @@ class Arithmetic(Function):
         v, a, b = (self.operands[id(t)] for t in (x, scale, right))
         # The intervening statements are a pure multiply and a literal assertion.
         # Both overflow sites have identical diagnostics and no observable gap.
-        if self.lines[
-            mul + 1
-        ] != f"size_t {self.operands[id(left)]} = {v} * {a};" or not self.lines[mul + 2].startswith(
-            "_Static_assert("
-        ):
+        product = f"size_t {self.operands[id(left)]} = {v} * {a};"
+        if self.lines[mul + 1] != product or not self.lines[mul + 2].startswith("_Static_assert("):
             return
         if self.comp.affine == "combine":
             self.lines[mul] = f'check({v}<=(SIZE_MAX-{b})/{a},"overflow","{node.pos}");'
@@ -96,6 +101,8 @@ class Arithmetic(Function):
 class Experiment(Compiler):
     def __init__(self, text, *, select=False, affine=None):
         super().__init__(text)
+        if select not in (False, True, "offset", "flag"):
+            raise ValueError(select)
         if affine not in (None, "combine", "diagnostic"):
             raise ValueError(affine)
         self.select = select

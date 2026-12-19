@@ -23,6 +23,9 @@ LIMIT = 2**64 - 1
 TOOLCHAINS = ("gcc", "clang")
 NOVA = {
     "base": (False, None),
+    "offset": ("offset", None),
+    "flag": ("flag", None),
+    "united": ("offset", "combine"),
     "choose": (True, None),
     "joint": (False, "combine"),
     "both": (True, "combine"),
@@ -30,7 +33,19 @@ NOVA = {
     "omit_choose": (True, "diagnostic"),
 }
 FOREIGN = ("rust", "go", "goose")
-MODES = (*NOVA, "c", "checked", "hand", "cpp", *FOREIGN)
+MODES = (
+    "base",
+    "choose",
+    "joint",
+    "both",
+    "omit",
+    "omit_choose",
+    "c",
+    "checked",
+    "hand",
+    "cpp",
+    *FOREIGN,
+)
 
 
 @dataclass(frozen=True)
@@ -49,7 +64,7 @@ class Kernel:
         select, affine = NOVA[self.mode]
         compiler = Experiment(self.text, select=select, affine=affine)
         result = compiler.build(True) + programs.BRIDGE
-        assert len(compiler.cuts) == self.cuts * int(select)
+        assert len(compiler.cuts) == self.cuts * int(bool(select))
         assert len(compiler.pairs) == self.pairs * int(affine is not None)
         return result
 
@@ -58,7 +73,7 @@ def primary():
     apps, _ = weave.final_programs()
     nova = weave.source(*apps["nova_B_B"])
     manual = weave.source(*apps["c_B"])
-    result = {name: Kernel(nova, name, 1, 1) for name in NOVA}
+    result = {name: Kernel(nova, name, 1, 1) for name in NOVA if name in MODES}
     for mode in programs.REFS:
         result[mode] = Kernel(weave.source(*apps[mode + "_B"]), mode)
     before, _, after = manual.partition("dst[i]=")
