@@ -173,7 +173,12 @@ def run_tests(exe, tests, bits, runner):
     return counts
 
 
-def validate(bits=64, cc="cc", runner="", sanitize=False):
+def validate(bits=64, cc="cc", runner="", sanitize=False, width=False):
+    variants = (Compiler, ProjectCompiler)
+    if width:
+        from versus_c.call_range.width import WordCompiler, NarrowCompiler
+
+        variants = (Compiler, WordCompiler, NarrowCompiler)
     flags = (
         ["-fsanitize=address,undefined", "-fno-sanitize-recover=all", "-no-pie"] if sanitize else []
     )
@@ -183,7 +188,7 @@ def validate(bits=64, cc="cc", runner="", sanitize=False):
         for m, expr, high, oracle_fn, raw in cases(bits):
             src = nova(expr, high) + EFFECTS
             tests = list(probes(m, high, oracle_fn, raw))
-            for cls in (Compiler, ProjectCompiler):
+            for cls in variants:
                 c = cls(src)
                 code = c.build(True)
                 if cls is Compiler:
@@ -195,6 +200,9 @@ def validate(bits=64, cc="cc", runner="", sanitize=False):
                         "both",
                     }
                     assert len(c.uses) == 2
+                    if width:
+                        changed = [use.owner for use, _ in c.inlined]
+                        assert changed == (["classes", "both"] if m in "ABC" else ["both"])
                 sp.run(
                     [*split(cc), "-std=c11", "-O3", *flags, "-x", "c", "-", "-o", str(exe)],
                     input=(code + DRIVER.replace("WIDTH", str(bits))).encode(),
@@ -213,6 +221,7 @@ if __name__ == "__main__":
     p.add_argument("--cc", default="cc")
     p.add_argument("--runner", default="")
     p.add_argument("--sanitize", action="store_true")
+    p.add_argument("--width", action="store_true")
     args = p.parse_args()
     if not __debug__:
         p.error("keep assertions")

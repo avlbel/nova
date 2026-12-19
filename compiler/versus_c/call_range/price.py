@@ -30,19 +30,19 @@ def inputs():
     )
 
 
-def compile_one(text, project):
+def compile_one(text, project, variant):
     try:
-        comp = (ProjectCompiler if project else Compiler)(text)
+        comp = (variant if project else Compiler)(text)
         return comp.build(True), comp.info, len(comp.uses) if project else 0
     except Error as exc:
         return str(exc), None, 0
 
 
-def audit(data):
+def audit(data, variant):
     for group, items in data.items():
         for name, text in items.items():
-            a, info, _ = compile_one(text, False)
-            b, other, hits = compile_one(text, True)
+            a, info, _ = compile_one(text, False, variant)
+            b, other, hits = compile_one(text, True, variant)
             assert info == other and (a != b) == bool(hits), name
             assert group == "corpus" or hits == 1
             yield dict(
@@ -68,10 +68,10 @@ def schedule():
             yield dict(pair=i, group=group, project=project, flip=flips[group, project][i])
 
 
-def collect(root):
+def collect(root, variant):
     assert os.sched_getaffinity(0) == {0}
     data = inputs()
-    rows = list(audit(data))
+    rows = list(audit(data, variant))
     root.mkdir()
     write(root / "audit.csv", rows)
     env = dict(cpu=0, python=platform.python_version(), seed=SEED, rounds=ROUNDS, copies=COPIES)
@@ -86,16 +86,16 @@ def collect(root):
             gc.collect()
             start = perf_counter_ns()
             for src in batch:
-                compile_one(src, project)
+                compile_one(src, project, variant)
             t[side] = perf_counter_ns() - start
         times.append(dict(plan, base=t[0], variant=t[1]))
     write(root / "pairs.csv", times)
 
 
-def report(root):
+def report(root, variant):
     env = json.loads((root / "env.json").read_text())
     assert (env["seed"], env["rounds"], env["copies"]) == (SEED, ROUNDS, COPIES)
-    manifest = list(audit(inputs()))
+    manifest = list(audit(inputs(), variant))
     assert read(root / "audit.csv") == [{k: str(v) for k, v in r.items()} for r in manifest]
     for g in COPIES:
         rows = [r for r in manifest if r["group"] == g]
@@ -129,9 +129,15 @@ def report(root):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--new", type=Path)
+    p.add_argument("--width", action="store_true")
     args = p.parse_args()
     if not __debug__:
         p.error("keep assertions")
+    cls, folder = ProjectCompiler, "price"
+    if args.width:
+        from versus_c.call_range.width import NarrowCompiler
+
+        cls, folder = NarrowCompiler, "width_price"
     if args.new:
-        collect(args.new)
-    report(args.new or HERE / "price")
+        collect(args.new, cls)
+    report(args.new or HERE / folder, cls)
