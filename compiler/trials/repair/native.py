@@ -22,7 +22,26 @@ void batch(size_t n, size_t *a, size_t *out) {
 """
 
 
+MAP = """fn map_rates(xs: &Array<usize>, dst: &mut Array<usize>) -> usize {
+    var i: usize = 0
+    while i < xs.len {
+        dst[i] = rate(xs[i])
+        i = i + 1
+    }
+    return i
+}
+"""
+BRIDGE = """
+void batch(size_t n, size_t *a, size_t *out) {
+    Array_0_usize src={.data=a,.len=n}, dst={.data=out,.len=n};
+    if (fn_map_rates(&src,&dst) != n) abort();
+}
+"""
+
+
 def source(lang, code):
+    if lang == "array":
+        return source("nova", code)+MAP
     convert(code, lang)
     stop = dialect(lang, "x == 911", 0)
     body = stop+"\n"+code+"\nreturn x % 64 + 1"
@@ -102,7 +121,9 @@ def build(d, lang, code, sanitize=False):
             call("cc", *flags, "driver.o", "work.a", "-ldl", "-lpthread", "-lm", "-o", "app")
         else:
             kernel = text
-            if lang == "nova":
+            if lang == "array":
+                kernel = Compiler(text).build(library=True)+BRIDGE
+            elif lang == "nova":
                 kernel = Compiler(text).build(library=True)+C_LOOP.replace("rate(", "fn_rate(")
             (d/"work.c").write_text(kernel)
             cc, std = ("g++", "c++20") if lang == "cpp" else ("cc", "c11")
