@@ -70,7 +70,7 @@ class Words(unittest.TestCase):
             if (fn_check_rotate_left(1,SIZE_MAX)!=top || fn_check_rotate_right(top,SIZE_MAX)!=1) abort();
             return 0;
         }"""
-        for mode in ("portable", "auto"):
+        for mode in ("portable", "auto", "swar"):
             c = WordCompiler(src, mode)
             execute(c.build(True), driver)
             for name in OPS:

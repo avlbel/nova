@@ -18,7 +18,17 @@ from versus_c.calls.measure import environment, read, write
 from versus_c.goose.series import summarize
 
 
-def metadata(cpu, rounds, seed):
+def metadata(cpu, rounds, seed, *, tools=True):
+    if not tools:
+        import platform
+        env = dict(cpu=cpu, os=platform.platform(), python=platform.python_version(), versions={
+            t:sp.check_output([t, "--version"], text=True).splitlines()[0] for t in ("cc", "clang")})
+        for line in Path("/proc/cpuinfo").read_text().splitlines():
+            if line.startswith(("model name", "flags")):
+                k, v = line.split(":", 1)
+                env.setdefault(k.strip().replace("flags", "features"), v.strip())
+        env.update(seed=seed, data_seed=DATA_SEED, rounds=rounds, reps=SHAPES)
+        return env
     env = environment(cpu)
     env.update(seed=seed, data_seed=DATA_SEED, rounds=rounds, reps=SHAPES,
                rust=RUST, go=GO, gomaxprocs=os.environ.get("GOMAXPROCS"))
@@ -27,7 +37,7 @@ def metadata(cpu, rounds, seed):
     return env
 
 
-def edge_checks(tmp, modes):
+def edge_checks(tmp, modes, task_list=tasks):
     checks = 0
     for n in (0, 1, 2, 7, 8, 9, 15, 16, 17, 63, 64, 65, 129):
         xs = (EDGES*19)[:n]
@@ -35,7 +45,7 @@ def edge_checks(tmp, modes):
         name = f"edge{n}"
         list(files(name, xs, ks, tmp))
         for mode in modes:
-            for op in tasks(mode):
+            for op in task_list(mode):
                 invoke(tmp/mode/"app", list(OPS).index(op), n, 2, tmp/(name+"_"+op))
                 checks += 1
     return checks

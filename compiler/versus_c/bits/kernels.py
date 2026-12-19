@@ -160,6 +160,6 @@ void map_{name}(size_t n, size_t *xs, size_t *ks, size_t *out) {{
 def source(mode):
     if mode in ("c", "basic", "cpp"):
         return manual(mode)
-    if mode in ("auto", "portable", "plain"):
+    if mode in ("auto", "portable", "plain", "swar"):
         return nova(mode)
     return {"go": go, "goose": goose, "rust": rust}[mode]()

@@ -65,7 +65,7 @@ def check(cc, runner, width, full, sanitize):
     flags = ["-O3", "-std=c11"]
     if sanitize:
         flags.extend(["-fsanitize=address,undefined", "-fno-sanitize-recover=all", "-no-pie"])
-    for mode in ("portable", "auto"):
+    for mode in ("portable", "auto", "swar"):
         c = WordCompiler(SOURCE, mode)
         source = c.build(True)+f'_Static_assert(SIZE_MAX == UINT{width}_MAX, "target");\n'+DRIVER
         with tempfile.TemporaryDirectory() as tmp:

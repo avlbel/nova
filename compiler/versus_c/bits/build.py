@@ -49,7 +49,7 @@ def build(path, mode, sanitize=False, *, cc="cc", flags=FLAGS):
                 run("go", *GO, "-o", "work.a", "work.go")
             extra = ["-ldl", "-lpthread", "-lm"]
         else:
-            if mode in ("auto", "portable", "plain"):
+            if mode in ("auto", "portable", "plain", "swar"):
                 kernel = generated(mode, text)
             (path/"work.c").write_text(kernel)
             if mode == "cpp":

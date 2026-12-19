@@ -32,10 +32,34 @@ BUILTIN = {
 }
 
 
+SWAR = {
+    "popcount": "",
+    # Fill all bits below the leading one, then count the other bits.
+    "leading_zeros": """v |= v >> 1;
+    v |= v >> 2;
+    v |= v >> 4;
+    v |= v >> 8;
+    v |= v >> 16;
+    v |= v >> 32;
+    v = (size_t)~v;
+    """,
+    # At zero the unsigned subtraction wraps. Truncate the mask to the
+    # target width before counting it (32-bit usize on a 64-bit carrier).
+    "trailing_zeros": "v = (size_t)(~v & (v-1));\n    ",
+}
+
+
+def swar(name):
+    return "uint64_t v = x;\n    " + SWAR[name] + """v -= (v >> 1) & UINT64_C(0x5555555555555555);
+    v = (v & UINT64_C(0x3333333333333333)) + ((v >> 2) & UINT64_C(0x3333333333333333));
+    v = (v + (v >> 4)) & UINT64_C(0x0f0f0f0f0f0f0f0f);
+    return (size_t)((v * UINT64_C(0x0101010101010101)) >> 56);"""
+
+
 def definition(name, mode):
     args = "size_t x"
     if name in PORTABLE:
-        code = PORTABLE[name]
+        code = swar(name) if mode == "swar" else PORTABLE[name]
         if mode == "auto":
             code = f"""#if (defined(__GNUC__) || defined(__clang__)) && ULLONG_MAX == UINT64_MAX
     return {BUILTIN[name]};
@@ -68,8 +92,8 @@ class WordCompiler(Compiler):
     """Supply typed declarations for otherwise unresolved calls, using normal call checking."""
 
     def __init__(self, source, mode="auto"):
-        if mode not in ("portable", "auto"):
-            raise ValueError("expected portable or auto")
+        if mode not in ("portable", "auto", "swar"):
+            raise ValueError("expected portable, auto or swar")
         super().__init__(source)
         needed = {name for _, _, _, body in self.fns.values() for name in calls(body)}
         # Keep the parsed user module intact. Only the local resolver sees
@@ -84,7 +108,7 @@ class WordCompiler(Compiler):
             self.done[name] = prefix + definition(name, mode)
             lowering = "unsigned-shifts"
             if name in PORTABLE:
-                lowering = "builtin-or-loop" if mode == "auto" else "loop"
+                lowering = {"auto":"builtin-or-loop", "portable":"loop", "swar":"swar"}[mode]
             self.info[name] = dict(
                 signature=f"({', '.join(args.values())}) -> usize",
                 reads=list(args), writes=[], returns_ref_from=[],
