@@ -42,7 +42,9 @@ class WhyTests(unittest.TestCase):
             self.assertEqual(len(seen), 1)
             self.assertEqual(seen[0]["reason"], reason)
         report = explain(sample("(a / 0) + (1 / a)"), "f")
-        self.assertEqual([r["evidence"] for r in report["checks"]], ["witness", "unknown", "unknown"])
+        self.assertEqual(
+            [r["evidence"] for r in report["checks"]], ["witness", "unknown", "unknown"]
+        )
 
     def test_independent_locations(self):
         text = sample("a + 1 + 2")
@@ -79,3 +81,48 @@ class WhyTests(unittest.TestCase):
         with self.assertRaises(Error) as caught:
             explain("fn f(a: usize) -> int[0..7] { return 12 }", "f")
         self.assertEqual(caught.exception.code, "E_RANGE_WRITE")
+
+    def test_native_earliest_and_ambiguous_positions(self):
+        from impact.why.replay import probe, Unsupported
+
+        text = """struct Pair {
+    n: usize
+    m: usize
+}
+fn add(a: usize) -> usize {
+    return a + 1 + 2
+}
+fn entry(old: Pair) -> usize {
+    return add(old.n) + 1 / old.m
+}
+fn cycle(x: usize) -> usize {
+    var i: usize = 0
+    while i < x { i = i + 1 }
+    return i
+}
+"""
+        with self.assertRaises(Unsupported):
+            probe(text, "entry")
+        with self.assertRaises(Unsupported):
+            probe(text, "cycle", run=True)
+        a, b, c = probe(text, "entry", run=True, values=[(2**64 - 1, 0), (2**64 - 2, 0), (0, 0)])
+        self.assertEqual(
+            [(r["owner"], r["id"]) for r in (a, b, c)], [("add", 1), ("add", 2), ("entry", 1)]
+        )
+        self.assertEqual(a["at"], b["at"])
+        self.assertEqual(c["reason"], "zero divisor")
+
+    def test_marker_corruption(self):
+        from subprocess import CompletedProcess
+        from impact.why.replay import reconcile
+        import signal
+
+        def fail(msg):
+            return CompletedProcess([], -signal.SIGABRT, b"", msg)
+
+        with self.assertRaises(ValueError):
+            reconcile(
+                fail(b"1:2: Nova trap: overflow\n"), fail(b"1:2: Nova trap: overflow @7\n"), {}
+            )
+        with self.assertRaises(ValueError):
+            reconcile(CompletedProcess([], 0, b"0", b""), CompletedProcess([], 0, b"1", b""), {})
