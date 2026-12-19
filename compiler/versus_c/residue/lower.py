@@ -1,0 +1,110 @@
+"""An opt-in experiment using the ordinary typed emitter and its interval facts."""
+
+from dataclasses import dataclass
+
+from nova01 import Compiler, Error, Function
+
+
+@dataclass(frozen=True)
+class Cut:
+    low: int
+    high: int
+
+    def emit(self, value):
+        # Both subtractions are non-negative on the path taking that arm.
+        return (
+            f"{value} >= UINT64_C({self.high}) ? "
+            f"{value} - UINT64_C({self.high}) : {value} - UINT64_C({self.low})"
+        )
+
+
+def cut(bounds, divisor):
+    lo, hi = bounds
+    if not 0 <= lo <= hi < 2**32 or divisor <= 0 or divisor & (divisor - 1) == 0:
+        return None
+    a, b = lo // divisor, hi // divisor
+    if b != a + 1:
+        return None
+    return Cut(a * divisor, b * divisor)
+
+
+def literal(node):
+    if node.op == "literal" and node.args[0].isdecimal():
+        return int(node.args[0])
+    return 0
+
+
+class Arithmetic(Function):
+    def __init__(self, *args):
+        super().__init__(*args)
+        self.operands = {}
+        self.guards = {}
+
+    def value(self, node, *args, **kwargs):
+        result = super().value(node, *args, **kwargs)
+        self.operands[id(node)] = result.c
+        return result
+
+    def binary(self, node, want):
+        result = super().binary(node, want)
+        if result.t != "usize":
+            return result
+        op, left, right = node.args
+        if op == "%" and self.comp.select:
+            plan = cut(self.intervals[id(left)], literal(right))
+            if plan:
+                a = self.operands[id(left)]
+                b = self.operands[id(right)]
+                # The ordinary backend has already materialized the operands.
+                # Refuse to edit anything except the exact final assignment.
+                if self.lines[-1] == f"size_t {result.c} = {a} % {b};":
+                    self.lines[-1] = f"size_t {result.c} = {plan.emit(a)};"
+                    self.comp.cuts.append((node.pos, plan))
+        if self.comp.affine and op in ("*", "+"):
+            index = len(self.lines) - 2
+            if self.arithmetic_sites.get(index) == id(node):
+                self.guards[id(node)] = index
+                if op == "+":
+                    self.combine(node, left, right, index)
+        return result
+
+    def combine(self, node, left, right, add):
+        mul = self.guards.get(id(left))
+        if mul is None or mul + 3 != add or left.op != "binary" or left.args[0] != "*":
+            return
+        _, x, scale = left.args
+        if left.pos != node.pos or not literal(scale) or not literal(right):
+            return
+        v, a, b = (self.operands[id(t)] for t in (x, scale, right))
+        # The intervening statements are a pure multiply and a literal assertion.
+        # Both overflow sites have identical diagnostics and no observable gap.
+        if self.lines[
+            mul + 1
+        ] != f"size_t {self.operands[id(left)]} = {v} * {a};" or not self.lines[mul + 2].startswith(
+            "_Static_assert("
+        ):
+            return
+        if self.comp.affine == "combine":
+            self.lines[mul] = f'check({v}<=(SIZE_MAX-{b})/{a},"overflow","{node.pos}");'
+        else:
+            # Only for a diagnostic lower bound on already validated benchmark inputs.
+            self.lines[mul] = ""
+        self.lines[add] = ""
+        self.comp.pairs.append(node.pos)
+
+
+class Experiment(Compiler):
+    def __init__(self, text, *, select=False, affine=None):
+        super().__init__(text)
+        if affine not in (None, "combine", "diagnostic"):
+            raise ValueError(affine)
+        self.select = select
+        self.affine = affine
+        self.cuts = []
+        self.pairs = []
+
+    def checked_function(self, k, params, ret, body):
+        f = Arithmetic(self, k, params, ret)
+        if not f.block(body, set()) and ret != "void":
+            raise Error(self.fns[k][0], "missing return")
+        return f

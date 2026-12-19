@@ -1,0 +1,141 @@
+"""Two exact local transformations, including refusal and the first diagnostic."""
+
+from collections import Counter
+import os
+import signal
+import subprocess as sp
+import tempfile
+import unittest
+
+from nova01 import Compiler
+from trials.repair.native import SAN
+from versus_c.residue.kernels import LIMIT, primary
+from versus_c.residue.lower import Experiment, cut
+from versus_c.residue.measure import experiment
+
+
+class Residue(unittest.TestCase):
+    def test_partition(self):
+        for d in range(34):
+            for lo in range(64):
+                for hi in range(lo, 64):
+                    plan = cut((lo, hi), d)
+                    expected = bool(d and d & (d - 1) and hi // d == lo // d + 1)
+                    self.assertEqual(bool(plan), expected)
+                    if plan:
+                        for x in range(lo, hi + 1):
+                            offset = plan.high if x >= plan.high else plan.low
+                            self.assertEqual(x - offset, x % d)
+        self.assertIsNone(cut((0, 2**32), 2**32 - 1))
+        self.assertIsNone(cut((-1, 1), 3))
+        self.assertIsNone(cut((9, 2), 7))
+
+    def test_factorial(self):
+        choices = primary()
+        ref = Compiler(choices["base"].text)
+        code = ref.build(True)
+        for select in (False, True):
+            for affine in (None, "combine"):
+                c = Experiment(choices["base"].text, select=select, affine=affine)
+                new = c.build(True)
+                self.assertEqual(bool(c.cuts), select)
+                self.assertEqual(c.pairs, ["2:16"] if affine else [])
+                self.assertEqual(c.info, ref.info)
+                if not select and not affine:
+                    self.assertEqual(new, code)
+                else:
+                    self.assertNotEqual(new, code)
+
+    def test_negative(self):
+        for expr in (
+            "x % 79",
+            "(x % 27 + 2) % 8",
+            "(x % 57) % 7",
+            "(x % 17) % 23",
+            "(x % 9) % 0",
+            "(x % 30) % x",
+            "(x * 3) + 2",
+            "x * 3 + x",
+            "x * 0 + 1",
+            "x * 7 + 0",
+        ):
+            text = "fn run(x: usize) -> usize { return " + expr + " }"
+            compiler = Experiment(text, select=True, affine="combine")
+            self.assertEqual(compiler.build(True), Compiler(text).build(True), expr)
+        text = "fn run(x: i32) -> i32 { return ((x*3+2)%43+76)%84 }"
+        self.assertEqual(
+            Experiment(text, select=True, affine="combine").build(True), Compiler(text).build(True)
+        )
+
+    def execute(self, src, main, args):
+        flags = SAN if os.getenv("RESIDUE_SANITIZE") else []
+        with tempfile.TemporaryDirectory() as tmp:
+            comp = Experiment(src, select=True, affine="combine")
+            ref = None
+            for c in (Compiler(src), comp):
+                code = c.build(True)
+                sp.run(
+                    ["cc", "-O2", "-std=c11", *flags, "-x", "c", "-", "-o", "app"],
+                    input=code + main,
+                    text=True,
+                    check=True,
+                    cwd=tmp,
+                )
+                results = []
+                for x in args:
+                    p = sp.run(["./app", str(x)], cwd=tmp, capture_output=True, timeout=10)
+                    results.append((p.returncode, p.stdout, p.stderr))
+                if c is comp:
+                    self.assertEqual(results, ref)
+                else:
+                    ref = results
+            return comp, results
+
+    def test_once(self):
+        src = """struct State { n: usize }
+fn next(s: &mut State) -> usize {
+    s.n = s.n + 1
+    return s.n
+}
+fn run(x: usize) -> usize {
+    var s = State { n: x }
+    let y = ((next(&mut s) * 5 + 2) % 23 + 65) % 37
+    return y + s.n
+}"""
+        main = """
+int main(void) {
+    for (size_t i=0;i<65536;i++) {
+        size_t y=((i+1)*5+2)%23;
+        if(fn_run(i)!=(y+65)%37+i+1) return 1;
+    }
+    return 0;
+}
+"""
+        c, results = self.execute(src, main, [0])
+        self.assertEqual(results, [(0, b"", b"")])
+        self.assertEqual((len(c.cuts), len(c.pairs)), (1, 1))
+
+    def test_first_failure(self):
+        src = """fn run(x: usize) -> usize {
+    return ((x * 3 + 2) % 43 + 76) % 84 + 1 / (x % 2)
+}"""
+        main = """
+int main(int argc, char **argv){
+    printf("%zu", fn_run(strtoull(argv[1],NULL,10)));
+    return 0;
+}
+"""
+        c, results = self.execute(src, main, [1, 0, LIMIT // 3, LIMIT // 3 + 1, LIMIT])
+        self.assertEqual((len(c.cuts), len(c.pairs)), (1, 1))
+        self.assertEqual(results[0][0], 0)
+        self.assertIn(b"zero divisor", results[1][2])
+        for r in results[2:]:
+            self.assertEqual(r, (-signal.SIGABRT, b"", b"2:14: Nova trap: overflow\n"))
+
+    def test_schedule(self):
+        study = experiment()
+        rows = list(study.schedule())
+        keys = Counter((r["tool"], r["order"], r["a"], r["b"], r["flip"]) for r in rows)
+        self.assertEqual(set(keys.values()), {20})
+        self.assertEqual(len(keys), 2 * 2 * 2 * len(study.cases["B"].pairs))
+        self.assertEqual(rows, list(study.schedule()))
