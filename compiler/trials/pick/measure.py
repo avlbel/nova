@@ -47,7 +47,7 @@ def schedule(apps):
     for i in range(ROUNDS):
         rng.shuffle(keys)
         for j,(name,order) in enumerate(keys):
-            yield dict(round=i, position=j, name=name, order=order, flip=flips[name,order])
+            yield dict(round=i, position=j, name=name, order=order, flip=flips[name,order][i])
 
 
 def programs(tmp, apps, instrument):
