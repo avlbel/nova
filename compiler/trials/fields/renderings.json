@@ -1,0 +1,38 @@
+{
+  "A1": {
+    "original": "rule 25 неизвестно\nrisk 0..31 выполнено прочих 0\n0..4095 выполнено прочих 0 для yard walk dash line zone beam bell task\ncrew 0..4095 неизвестно unsupported or potentially trapping expression at 47:24\n0..4095 выполнено прочих 0 для base meet help road star gold atom deck pole cloud rain east fish\ntree 0..4095 нарушено прочих 3840 пример 256=1→0\nclock 0..4095 выполнено прочих 0\n",
+    "short": "rule 25 неизвестно\n0..4095 выполнено прочих 0 кроме следующих строк\nrisk 0..31 выполнено прочих 0\ncrew 0..4095 неизвестно unsupported or potentially trapping expression at 47:24\ntree 0..4095 нарушено прочих 3840 пример 256=1→0\n",
+    "before": 116,
+    "after": 72
+  },
+  "A2": {
+    "original": "rule 25 неизвестно\nrisk 0..31 выполнено прочих 0\nyard 0..4095 выполнено прочих 0\nwalk 0..4095 неизвестно unsupported or potentially trapping expression at 22:24\n0..4095 выполнено прочих 0 для dash line zone beam bell task crew\nbase 0..4095 нарушено прочих 3584 пример 256=1→0\n0..4095 выполнено прочих 0 для meet help road star gold atom deck pole cloud rain east fish tree clock\n",
+    "short": "rule 25 неизвестно\n0..4095 выполнено прочих 0 кроме следующих строк\nrisk 0..31 выполнено прочих 0\nwalk 0..4095 неизвестно unsupported or potentially trapping expression at 22:24\nbase 0..4095 нарушено прочих 3584 пример 256=1→0\n",
+    "before": 116,
+    "after": 72
+  },
+  "A3": {
+    "original": "rule 25 неизвестно\nrisk 0..31 выполнено прочих 0\n0..4095 выполнено прочих 0 для yard walk dash line zone beam\nbell 0..8191 нарушено прочих 2048 пример 4098=1→0\ntask 0..4095 нарушено прочих 3072 пример 256=1→0\n0..4095 выполнено прочих 0 для crew base meet help road star\ngold 0..4095 неизвестно unsupported or potentially trapping expression at 71:24\n0..4095 выполнено прочих 0 для atom deck pole cloud rain east fish tree clock\n",
+    "short": "rule 25 неизвестно\n0..4095 выполнено прочих 0 кроме следующих строк\nrisk 0..31 выполнено прочих 0\nbell 0..8191 нарушено прочих 2048 пример 4098=1→0\ntask 0..4095 нарушено прочих 3072 пример 256=1→0\ngold 0..4095 неизвестно unsupported or potentially trapping expression at 71:24\n",
+    "before": 137,
+    "after": 94
+  },
+  "B1": {
+    "original": "rule 25 неизвестно\nrisk 0..31 выполнено прочих 0\n0..4095 выполнено прочих 0 для pink rose lilac\nmint 0..4095 неизвестно unsupported or potentially trapping expression at 27:24\n0..4095 выполнено прочих 0 для four five sand leaf\nwind 0..4095 нарушено прочих 3584 пример 512=1→0\n0..4095 выполнено прочих 0 для hill pine step tune jump sleep hilltop lamp coat warm dew hat boat tool patch\n",
+    "short": "rule 25 неизвестно\n0..4095 выполнено прочих 0 кроме следующих строк\nrisk 0..31 выполнено прочих 0\nmint 0..4095 неизвестно unsupported or potentially trapping expression at 27:24\nwind 0..4095 нарушено прочих 3584 пример 512=1→0\n",
+    "before": 118,
+    "after": 72
+  },
+  "B2": {
+    "original": "rule 25 неизвестно\nrisk 0..31 выполнено прочих 0\n0..4095 выполнено прочих 0 для pink rose lilac mint four five sand\nleaf 0..4095 неизвестно unsupported or potentially trapping expression at 46:24\n0..4095 выполнено прочих 0 для wind hill pine step\ntune 0..4095 нарушено прочих 3072 пример 512=1→0\n0..4095 выполнено прочих 0 для jump sleep hilltop lamp coat warm dew hat boat tool patch\n",
+    "short": "rule 25 неизвестно\n0..4095 выполнено прочих 0 кроме следующих строк\nrisk 0..31 выполнено прочих 0\nleaf 0..4095 неизвестно unsupported or potentially trapping expression at 46:24\ntune 0..4095 нарушено прочих 3072 пример 512=1→0\n",
+    "before": 119,
+    "after": 73
+  },
+  "B3": {
+    "original": "rule 25 неизвестно\nrisk 0..31 выполнено прочих 0\n0..4095 выполнено прочих 0 для pink rose lilac mint four five sand leaf wind hill pine step tune jump sleep hilltop lamp coat warm\ndew 0..4095 нарушено прочих 2048 пример 512=1→0\nhat 0..4095 выполнено прочих 0\nboat 0..4095 неизвестно unsupported or potentially trapping expression at 99:24\ntool 0..8191 нарушено прочих 2048 пример 4100=1→0\npatch 0..4095 выполнено прочих 0\n",
+    "short": "rule 25 неизвестно\n0..4095 выполнено прочих 0 кроме следующих строк\nrisk 0..31 выполнено прочих 0\ndew 0..4095 нарушено прочих 2048 пример 512=1→0\nboat 0..4095 неизвестно unsupported or potentially trapping expression at 99:24\ntool 0..8191 нарушено прочих 2048 пример 4100=1→0\n",
+    "before": 139,
+    "after": 94
+  }
+}
