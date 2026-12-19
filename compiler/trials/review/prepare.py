@@ -12,12 +12,12 @@ from impact.witness import probe
 from trials.review.play import HERE, TASKS, packet
 
 
-def reports():
+def reports(tasks=TASKS):
     records = {}
     for mode in ("short", "full"):
         start = perf_counter_ns()
         rows = {}
-        for name, task in TASKS.items():
+        for name, task in tasks.items():
             raw = task.sources()
             if mode == "short":
                 _, result = probe.inspect(*raw, method="split", execute=True, budget=8)
