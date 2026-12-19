@@ -1,0 +1,213 @@
+{
+  "short": {
+    "dune": {
+      "status": "difference",
+      "x": 361,
+      "before": "11",
+      "after": "16",
+      "probes": [
+        361,
+        1083,
+        1084
+      ]
+    },
+    "port": {
+      "status": "inconclusive",
+      "probes": [
+        56,
+        57,
+        58
+      ]
+    },
+    "fern": {
+      "status": "inconclusive",
+      "probes": [
+        8,
+        9,
+        10
+      ]
+    },
+    "larch": {
+      "status": "difference",
+      "x": 463,
+      "before": "2",
+      "after": "3",
+      "probes": [
+        463,
+        560,
+        1096
+      ]
+    },
+    "quay": {
+      "status": "difference",
+      "x": 779,
+      "before": "11",
+      "after": "15",
+      "probes": [
+        779,
+        6,
+        7
+      ]
+    },
+    "lake": {
+      "status": "inconclusive",
+      "probes": [
+        88,
+        89,
+        90
+      ]
+    },
+    "soil": {
+      "status": "inconclusive",
+      "probes": [
+        0,
+        1,
+        2
+      ]
+    },
+    "bloom": {
+      "status": "difference",
+      "x": 112,
+      "before": "7",
+      "after": "0",
+      "probes": [
+        112,
+        7,
+        8
+      ]
+    },
+    "reed": {
+      "status": "unknown",
+      "reason": "unsupported statement at 6:1"
+    },
+    "veil": {
+      "status": "unknown",
+      "reason": "unsupported statement at 6:1"
+    },
+    "gate": {
+      "status": "inconclusive",
+      "probes": [
+        0,
+        1,
+        2
+      ]
+    },
+    "mill": {
+      "status": "difference",
+      "x": 2015,
+      "before": "7",
+      "after": "9",
+      "probes": [
+        2015,
+        49,
+        50
+      ]
+    }
+  },
+  "full": {
+    "dune": {
+      "status": "violation",
+      "required": true,
+      "observed": {
+        "x": 361,
+        "before": "11",
+        "after": "16"
+      },
+      "other_count": 3,
+      "examples": [
+        {
+          "x": 1083,
+          "before": "5",
+          "after": "10"
+        },
+        {
+          "x": 1084,
+          "before": "6",
+          "after": "11"
+        },
+        {
+          "x": 1085,
+          "before": "7",
+          "after": "12"
+        }
+      ]
+    },
+    "port": {
+      "status": "same-on-domain",
+      "changed": 0
+    },
+    "fern": {
+      "status": "difference",
+      "x": 571,
+      "before": {
+        "trap": "zero divisor",
+        "site": "7:8"
+      },
+      "after": {
+        "trap": "zero divisor",
+        "site": "8:8"
+      },
+      "changed": 1
+    },
+    "larch": {
+      "status": "difference",
+      "x": 463,
+      "before": "2",
+      "after": "3",
+      "changed": 6
+    },
+    "quay": {
+      "status": "matches-on-domain",
+      "required": true,
+      "observed": {
+        "x": 779,
+        "before": "11",
+        "after": "15"
+      },
+      "other_count": 0,
+      "examples": []
+    },
+    "lake": {
+      "status": "same-on-domain",
+      "changed": 0
+    },
+    "soil": {
+      "status": "same-on-domain",
+      "changed": 0
+    },
+    "bloom": {
+      "status": "violation",
+      "required": false,
+      "observed": {
+        "x": 112,
+        "before": "7",
+        "after": "0"
+      },
+      "other_count": 0,
+      "examples": []
+    },
+    "reed": {
+      "status": "unknown",
+      "reason": "unsupported statement at 6:1"
+    },
+    "veil": {
+      "status": "unknown",
+      "reason": "unsupported statement at 6:1"
+    },
+    "gate": {
+      "status": "same-on-domain",
+      "changed": 0
+    },
+    "mill": {
+      "status": "matches-on-domain",
+      "required": true,
+      "observed": {
+        "x": 2015,
+        "before": "7",
+        "after": "9"
+      },
+      "other_count": 0,
+      "examples": []
+    }
+  }
+}
