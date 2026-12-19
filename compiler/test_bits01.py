@@ -153,3 +153,23 @@ void map_popcount(size_t n, size_t *a, size_t *k, size_t *out) {
                            input=src.replace("MUTATION", mutation), text=True, check=True)
                     p = sp.run([d/"app", "0", "2", "1"], input=raw, cwd=d, capture_output=True)
                     self.assertEqual(p.returncode, -6 if mutation else 0)
+
+    def test_comparison_plans(self):
+        from versus_c.bits import fallback, layout, order
+        from versus_c.bits.data import plan
+        from versus_c.bits.build import HERE
+        from versus_c.calls.measure import read
+        self.assertEqual(len(list(plan(fallback.pairs(), 40, fallback.SEED))), 14400)
+        self.assertEqual(len(list(order.schedule())), 2880)
+        builds = read(HERE/"layout/builds.csv")
+        self.assertEqual(len(layout.pairs(builds)), 14)
+        for key in ("addr", "body", "kernel"):
+            with self.assertRaises((AssertionError, ValueError)):
+                layout.pairs([dict(builds[0], **{key:"1"}), *builds[1:]])
+
+    def test_model(self):
+        from versus_c.bits.check import expected
+        self.assertEqual(expected(0, 0, 32), (0, 32, 32, 0, 0))
+        self.assertEqual(expected(1, 64, 64), (1, 63, 0, 1, 1))
+        self.assertEqual(expected(1, 31, 32), (1, 31, 0, 1<<31, 2))
+        self.assertEqual(expected(1<<63, 1, 64), (1, 0, 63, 1, 1<<62))

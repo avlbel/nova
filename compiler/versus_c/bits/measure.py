@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from versus_c.bits.assembly import audit
 from versus_c.bits.build import GO, HERE, RUST, build, digest, invoke
 from versus_c.bits.data import DATA_SEED, EDGES, MAX, ROUNDS, SEED, SHAPES, files, make_inputs, plan
-from versus_c.bits.kernels import MODES, OPS, source, tasks
+from versus_c.bits.kernels import MODES, OPS, generated, source, tasks
 from versus_c.calls.measure import environment, read, write
 from versus_c.goose.series import summarize
 
@@ -134,6 +134,9 @@ def report(root):
         assert r["driver"] == digest(HERE/"driver.c")
         assert r["source"] == sha256(source(r["mode"]).encode()).hexdigest()
         assert int(r["ns"]) > 0 and int(r["size"]) > 0
+        if r["mode"] in ("auto", "portable", "plain"):
+            code = generated(r["mode"], source(r["mode"]))
+            assert r["lowered"] == sha256(code.encode()).hexdigest()
     symbols = read(root/"symbols.csv")
     assert len({(s["mode"],s["symbol"]) for s in symbols}) == len(symbols)
     for r in builds:

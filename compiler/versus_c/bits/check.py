@@ -11,6 +11,7 @@ import tempfile
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1]))
+from syntax01 import Error
 from versus_c.bits.words import WordCompiler
 
 SEED = 191215
@@ -90,14 +91,26 @@ if __name__ == "__main__":
     parser.add_argument("--width", type=int, default=64, choices=(32, 64))
     parser.add_argument("--full", action="store_true")
     parser.add_argument("--sanitize", action="store_true")
-    parser.add_argument("--inspect", action="store_true")
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--inspect", action="store_true")
+    action.add_argument("--emit-c", action="store_true")
+    parser.add_argument("--source", type=Path, help="trusted Nova library, defaults to example.nova")
+    parser.add_argument("--mode", choices=("portable", "auto", "swar"))
     args = parser.parse_args()
     if not __debug__:
         parser.error("keep assertions")
-    if args.inspect:
+    if args.inspect or args.emit_c:
+        if args.full or args.sanitize or args.cc != "cc" or args.runner or args.width != 64:
+            parser.error("inspection and C generation are separate from binary verification")
         import json
-        comp = WordCompiler(SOURCE)
-        comp.build(True)
-        print(json.dumps(comp.info, indent=2))
+        try:
+            src = SOURCE if not args.source else args.source.read_text(encoding="utf8")
+            comp = WordCompiler(src, args.mode or "auto")
+            code = comp.build(library=True)
+            sys.stdout.write(json.dumps(comp.info, indent=2)+"\n" if args.inspect else code)
+        except (Error, OSError, UnicodeError, RecursionError) as err:
+            parser.exit(1, f"{err}\n")
+    elif args.source or args.mode:
+        parser.error("--source and --mode require --inspect or --emit-c")
     else:
         check(args.cc, args.runner, args.width, args.full, args.sanitize)
