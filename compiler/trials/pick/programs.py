@@ -14,13 +14,13 @@ DRIVER = HERE.parent/"repair/driver.c"
 REFS = ("c", "cpp", "rust", "go", "goose")
 
 
-def final_programs():
+def final_programs(*, data=DATA, seats=SEATS, tables=tables, parse=parse):
     _, matches = tables()
     names, apps, owners = {}, {}, {}
-    for m in DATA:
+    for m in data:
         for mode in REFS:
             apps[mode+"_"+m] = (m, mode, "")
-        for s in SEATS:
+        for s in seats:
             code, ok = matches[s,m,"final"]
             if ok:
                 parse(m, code)
@@ -30,7 +30,7 @@ def final_programs():
     return apps, owners
 
 
-def source(m, mode, code):
+def source(m, mode, code, *, data=DATA, manual=manual, parse=parse, module=module):
     if mode == "nova":
         parse(m,code)
         return module(m,code)+"""fn classes(xs: &Array<usize>, dst: &mut Array<usize>) -> usize {
@@ -41,7 +41,7 @@ def source(m, mode, code):
     }
     return i
 }
-""".replace("WIDTH",str(DATA[m][0]))
+""".replace("WIDTH",str(data[m][0]))
     if mode == "c":
         return manual(m)
     if mode == "cpp":
@@ -111,7 +111,7 @@ void batch(size_t n, size_t *a, size_t *dst) {
 """
 
 
-def build(folder, m, mode, code, instrument):
+def build(folder, m, mode, code, instrument, *, source=source):
     if instrument and mode in ("rust","go"):
         raise ValueError("foreign libraries not instrumented")
     folder.mkdir()

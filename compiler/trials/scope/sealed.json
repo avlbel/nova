@@ -1,0 +1,194 @@
+{
+  "oracle": "a517ef6d5ccbaccfb28154b685f3b6f9afed52a798eb1133b090a4aeb2454613",
+  "manual": "7a47448093179f747173ff1e71313e4e640a53df1af55357687d0b25f16da752",
+  "launch": {
+    "A": 90,
+    "B": 90,
+    "C": 90,
+    "D": 90,
+    "E": 90,
+    "F": 90,
+    "G": 90,
+    "H": 90,
+    "I": 90,
+    "J": 90,
+    "K": 90,
+    "L": 90,
+    "M": 90,
+    "N": 90,
+    "O": 90,
+    "P": 90,
+    "Q": 90,
+    "R": 90
+  },
+  "packets": {
+    "A": "8dd3a93e1b8c894345dcf3c4d6ae392c3af811651b1ee6b1a4dd8ed1469ff8cc",
+    "B": "d580b3bd98d5679b584e244684f33fc6230e9245d3b4d50d63e40e3f32f9d842",
+    "C": "64160c12b4e82e0c54ad2c176034327585e240b9c3171405997a7133a7ed563d",
+    "D": "fc1fd806b942892cedff74d3030720d38305852d4558cd82a3d058b8b959bc4b",
+    "E": "4d85cf89600777f9a36fee740d6c50088b23a84340da341cab4db7934ef630fa",
+    "F": "bfba1dd31fcb96aeea45c383a9f84b554c2fbecd4be29442eaf02f15ac964e8c",
+    "G": "2b823caae0335525cbf3a33a87a9e0c64f37ae4c9d0a2e3c1c35249996cf8b0c",
+    "H": "e182b5ee3e142cefb85b4c20e332541844628ce4b637168cbb2a1c02bb733c9b",
+    "I": "69030c8cc5a08b1715d78d0e40ec3079af6bdd8589a22d4fd914fdad90ff8b9f",
+    "J": "e348961b1372e2342f07484123a51a03a1cedda2fcedf2b9e66726b3c7c5ad8e",
+    "K": "d546d5e30078c7c8afb68fcfc78a3003ec7c46e0e2c512b0ba294ffa47e3e9c0",
+    "L": "0b29de59448dada5e7040eb4739298e979726a998e325ca8198069ffcff7bfbb",
+    "M": "eb8c33b700a2eb5ee2961150c9c6bc01ae5b1adef7339fe3cd6e21c2f2df26cf",
+    "N": "d74149e2b4d043b958b811de352574278ef8b37cd41fee5ff99eb554c73fceea",
+    "O": "12908d829215ac826693e351e609241530f9e1c144bcb56a1b651b69b5c2c9fe",
+    "P": "b9e32a526c92d1f3b538cadc93c85c7340b1b5428b60895f3e9e5efe49ee4aff",
+    "Q": "6e72c36e7af59673591893e896c98bec42d41c1863dc009015570e5fdf4ab04e",
+    "R": "48028aa15517aa81764a42830feca29513920e7639c57fdc7b8508a44fcc1190"
+  },
+  "costs": {
+    "P": {
+      "original": 1194,
+      "ordinary": 837,
+      "special": 92,
+      "search": 6,
+      "spec": 381,
+      "spec_sha256": "c1d7ef6ffb92e0635f18c4e62ed863c2502018409c7efc04f9fe79c1bc930d07",
+      "full": 397,
+      "fold": 189,
+      "tests": 0
+    },
+    "T": {
+      "original": 1229,
+      "ordinary": 844,
+      "special": 107,
+      "search": 5,
+      "spec": 375,
+      "spec_sha256": "ab754cc1b045ade8755d413a5797476e9efece5b2a98f576ec9dd05f1d6b3d8b",
+      "full": 391,
+      "fold": 187,
+      "tests": 0
+    },
+    "D": {
+      "original": 1109,
+      "ordinary": 724,
+      "special": 105,
+      "search": 5,
+      "spec": 375,
+      "spec_sha256": "d19be916fbe9da24639568a046108815da121c9a72dc1be6aad4d7e639642cfc",
+      "full": 391,
+      "fold": 187,
+      "tests": 0
+    }
+  },
+  "seats": {
+    "A": [
+      0,
+      "PTD",
+      "full"
+    ],
+    "B": [
+      0,
+      "PTD",
+      "tests"
+    ],
+    "C": [
+      0,
+      "PTD",
+      "fold"
+    ],
+    "D": [
+      1,
+      "PDT",
+      "full"
+    ],
+    "E": [
+      1,
+      "PDT",
+      "tests"
+    ],
+    "F": [
+      1,
+      "PDT",
+      "fold"
+    ],
+    "G": [
+      2,
+      "TPD",
+      "tests"
+    ],
+    "H": [
+      2,
+      "TPD",
+      "full"
+    ],
+    "I": [
+      2,
+      "TPD",
+      "fold"
+    ],
+    "J": [
+      3,
+      "TDP",
+      "full"
+    ],
+    "K": [
+      3,
+      "TDP",
+      "fold"
+    ],
+    "L": [
+      3,
+      "TDP",
+      "tests"
+    ],
+    "M": [
+      4,
+      "DPT",
+      "fold"
+    ],
+    "N": [
+      4,
+      "DPT",
+      "tests"
+    ],
+    "O": [
+      4,
+      "DPT",
+      "full"
+    ],
+    "P": [
+      5,
+      "DTP",
+      "fold"
+    ],
+    "Q": [
+      5,
+      "DTP",
+      "tests"
+    ],
+    "R": [
+      5,
+      "DTP",
+      "full"
+    ]
+  },
+  "ns_per_500_sets": [
+    44127352,
+    45770241,
+    46148819,
+    45117971,
+    48288124,
+    54534325,
+    54153625,
+    52021802,
+    42585426,
+    42823123,
+    43280811,
+    44016446,
+    44520753,
+    44402506,
+    45737532,
+    43770626,
+    42522952,
+    42807981,
+    42217984,
+    42107909,
+    43206710
+  ]
+}

@@ -24,11 +24,11 @@ from versus_c.goose.series import summarize
 SEED, ROUNDS, REPS = 191223, 30, 256
 
 
-def samples():
+def samples(*, modules=DATA, seed=SEED, level=level):
     assert array("Q").itemsize == 8 and sys.byteorder == "little"
     data = list(range(4096))*8
-    Random(SEED).shuffle(data)
-    for m in DATA:
+    Random(seed).shuffle(data)
+    for m in modules:
         for order, xs in zip(ORDERS, (data,sorted(data)), strict=True):
             ys = [level(m,x) for x in xs]
             row = dict(module=m, order=order, count=len(xs), inputs=sha256(array("Q",xs)).hexdigest(),
@@ -36,8 +36,8 @@ def samples():
             yield (m,order),(xs,ys,row)
 
 
-def schedule(apps):
-    rng = Random(SEED)
+def schedule(apps, seed=SEED):
+    rng = Random(seed)
     keys = [(name,order) for name in apps for order in ORDERS]
     flips = {}
     for key in keys:
@@ -50,25 +50,26 @@ def schedule(apps):
             yield dict(round=i, position=j, name=name, order=order, flip=flips[name,order][i])
 
 
-def programs(tmp, apps, instrument):
+def programs(tmp, apps, instrument, *, source=source, level=level):
     records = []
     for key,(m,mode,code) in apps.items():
         if instrument and mode in ("rust","go"):
             continue
-        records.append(build(tmp/key,m,mode,code,instrument))
+        records.append(build(tmp/key,m,mode,code,instrument,source=source))
         for values in ([], [0], [1], [4095], [0,1,96,97,98]*3, list(range(4096))):
             assert invoke(tmp/key/"app",values)[0] == [level(m,x) for x in values]
     return records
 
 
-def collect(tmp, root=None, instrument=False):
+def collect(tmp, root=None, instrument=False, *, seed=SEED, modules=DATA, level=level,
+            final_programs=final_programs, source=source):
     if root and root.exists():
         raise FileExistsError(root)
     cpu = min(os.sched_getaffinity(0))
     os.sched_setaffinity(0, {cpu})
     apps, _ = final_programs()
-    builds = programs(tmp, apps, instrument)
-    inputs = dict(samples())
+    builds = programs(tmp, apps, instrument, source=source, level=level)
+    inputs = dict(samples(modules=modules,seed=seed,level=level))
     for r in builds:
         for order in ORDERS:
             xs,ys,_ = inputs[r["module"],order]
@@ -77,11 +78,11 @@ def collect(tmp, root=None, instrument=False):
     if not root:
         return
     env = environment(cpu)
-    env.update(seed=SEED, rounds=ROUNDS, reps=REPS, gomaxprocs=os.getenv("GOMAXPROCS"))
+    env.update(seed=seed, rounds=ROUNDS, reps=REPS, gomaxprocs=os.getenv("GOMAXPROCS"))
     env["versions"]["go"] = sp.check_output(["go","version"], text=True).strip()
     env["goamd64"] = sp.check_output(["go","env","GOAMD64"], text=True).strip()
     data = []
-    for row in schedule(apps):
+    for row in schedule(apps,seed):
         if not row["position"]:
             print(row["round"]+1, file=sys.stderr, flush=True)
         name = row["name"]
@@ -100,11 +101,12 @@ def collect(tmp, root=None, instrument=False):
     (root/"env.json").write_text(json.dumps(env,indent=2)+"\n")
 
 
-def replay(root):
+def replay(root, *, seed=SEED, modules=DATA, level=level,
+           final_programs=final_programs, source=source):
     apps, owners = final_programs()
     env = json.loads((root/"env.json").read_text())
-    assert (env["seed"],env["rounds"],env["reps"]) == (SEED,ROUNDS,REPS)
-    assert read(root/"inputs.csv") == [{k:str(v) for k,v in r.items()} for _,(_,_,r) in samples()]
+    assert (env["seed"],env["rounds"],env["reps"]) == (seed,ROUNDS,REPS)
+    assert read(root/"inputs.csv") == [{k:str(v) for k,v in r.items()} for _,(_,_,r) in samples(modules=modules,seed=seed,level=level)]
     for row,(name,args) in zip(read(root/"builds.csv"),apps.items(),strict=True):
         assert (row["name"],row["module"],row["mode"]) == (name,*args[:2])
         assert row["source"] == digest(source(*args))
@@ -112,7 +114,7 @@ def replay(root):
         assert min(int(row["ns"]),int(row["size"]))>0
 
     groups = {}
-    for row, plan in zip(read(root/"timing.csv"),schedule(apps),strict=True):
+    for row, plan in zip(read(root/"timing.csv"),schedule(apps,seed),strict=True):
         assert all(row[k] == str(v) for k,v in plan.items())
         x,y,p,q = [int(row[k]) for k in ("ns_c","ns_app","peak_c","peak_app")]
         assert min(x,y,p,q)>0
@@ -128,10 +130,11 @@ def replay(root):
     return owners,stats
 
 
-def outcomes(costs, owners, stats, limit=1.10, exclude=None, contracts="none"):
+def outcomes(costs, owners, stats, limit=1.10, exclude=None, contracts="none", *,
+             methods=METHODS, modules=DATA, price_all=540):
     """Return full numerator, including costs of final failures, and two denominators."""
     rows = []
-    for arm in METHODS:
+    for arm in methods:
         selected = [r for r in costs if r["arm"] == arm and int(r["block"]) != exclude]
         total = correct = qualified = complete = 0
         for r in selected:
@@ -140,16 +143,16 @@ def outcomes(costs, owners, stats, limit=1.10, exclude=None, contracts="none"):
             if contracts == "used":
                 total += int(r["spec"])
             elif contracts == "all":
-                total += 540
+                total += price_all
             elif contracts != "none":
                 raise ValueError(contracts)
             good = 0
-            for m in DATA:
+            for m in modules:
                 key = owners.get((s,m))
                 if key:
                     correct += 1
                     good += eligible(True,stats[key],limit)
-            complete += good == len(DATA)
+            complete += good == len(modules)
             qualified += good
         rows.append(dict(arm=arm, total=total, correct=correct, qualified=qualified,
                          complete=complete, per=total/qualified if qualified else None))
