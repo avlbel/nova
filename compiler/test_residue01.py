@@ -245,3 +245,38 @@ int main(void){
         self.assertEqual(Counter(case.samples["random"][0]), Counter(case.samples["grouped"][0]))
         for name in ("choose", "offset", "shift"):
             self.assertNotEqual(case.kernels["base"].generate(), case.kernels[name].generate())
+
+    def test_explanation(self):
+        from versus_c.residue.explain import explain
+
+        program = primary()["base"].text
+        record = explain(program, "rule")
+        self.assertTrue(record["may_trap"])
+        self.assertTrue(record["generated_c_changed"])
+        merge, wide, local = record["operations"]
+        self.assertEqual(merge["max_input"], "(SIZE_MAX-2)/3")
+        self.assertTrue(merge["emitted"])
+        self.assertFalse(wide["emitted"])
+        self.assertTrue(local["emitted"])
+        self.assertEqual(local["left_on_success"], (76, 118))
+        self.assertEqual(local["multiples"], [0, 84])
+        with self.assertRaises(ValueError):
+            explain(program, "absent")
+        for code, reason in (
+            ("x%0", "nonpositive"),
+            ("x%8", "power_of_two"),
+            ("x%x", "not_literal"),
+            ("(x*3)+2", "different_sites"),
+            ("(x%50)%5", "multiple_boundaries"),
+            ("(x%7)%13", "single_quotient"),
+        ):
+            report = explain("fn f(x: usize) -> usize { return " + code + " }", "f")
+            self.assertEqual(report["operations"][-1]["reason"], reason)
+            self.assertFalse(report["generated_c_changed"])
+
+    def test_pricing_schedule(self):
+        from versus_c.residue.price import schedule
+
+        counts = Counter((r["case"], r["a"], r["b"], r["flip"]) for r in schedule())
+        self.assertEqual(len(counts), 20)
+        self.assertEqual(set(counts.values()), {12})

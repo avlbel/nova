@@ -33,14 +33,24 @@ class Cut:
         )
 
 
-def cut(bounds, divisor):
+def decision(bounds, divisor):
     lo, hi = bounds
-    if not 0 <= lo <= hi < 2**32 or divisor <= 0 or divisor & (divisor - 1) == 0:
-        return None
+    if divisor <= 0:
+        return None, "nonpositive"
+    if divisor & (divisor - 1) == 0:
+        return None, "power_of_two"
+    if not 0 <= lo <= hi < 2**32:
+        return None, "outside_u32"
     a, b = lo // divisor, hi // divisor
+    if a == b:
+        return None, "single_quotient"
     if b != a + 1:
-        return None
-    return Cut(a * divisor, b * divisor)
+        return None, "multiple_boundaries"
+    return Cut(a * divisor, b * divisor), "adjacent_quotients"
+
+
+def cut(bounds, divisor):
+    return decision(bounds, divisor)[0]
 
 
 def literal(node):
@@ -106,6 +116,8 @@ class Arithmetic(Function):
 
 
 class Experiment(Compiler):
+    worker = Arithmetic
+
     def __init__(self, text, *, select=False, affine=None):
         super().__init__(text)
         if select not in (False, True, "offset", "flag", "shift"):
@@ -118,7 +130,7 @@ class Experiment(Compiler):
         self.pairs = []
 
     def checked_function(self, k, params, ret, body):
-        f = Arithmetic(self, k, params, ret)
+        f = self.worker(self, k, params, ret)
         if not f.block(body, set()) and ret != "void":
             raise Error(self.fns[k][0], "missing return")
         return f
