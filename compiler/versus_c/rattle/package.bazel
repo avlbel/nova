@@ -1,0 +1,28 @@
+load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
+load("//bazel:rules.bzl", "rattle_exports", "rattle_join", "rattle_library")
+
+rattle_library(
+    name = "fees",
+    proved = False,
+    deps = ["//library/std"],
+)
+
+rattle_exports(
+    name = "exports",
+    crate = ":fees",
+)
+
+cc_binary(
+    name = "c_image",
+    srcs = ["driver.c"],
+    copts = ["-O3", "-march=native"],
+    deps = [":exports"],
+)
+
+rattle_join(
+    name = "app",
+    crate = ":fees",
+    image = ":c_image",
+    o3 = True,
+    whole_program = True,
+)
