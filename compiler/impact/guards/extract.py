@@ -10,7 +10,8 @@ from typing import Callable
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from impact.compare import calls, shape
 from intervals01 import ranged
-from nova01 import Compiler, Error
+from impact.checked import validated
+from nova01 import Error
 
 OPS = {"%": operator.mod, "/": operator.floordiv, "<": operator.lt, ">": operator.gt,
        "<=": operator.le, ">=": operator.ge, "==": operator.eq, "!=": operator.ne,
@@ -266,11 +267,12 @@ class Walker:
 def extract(before, after, entry, target, *, arguments=False, returns=False, offsets=False, bindings=False):
     """Only consumer chains unchanged across the two validated revisions."""
     try:
-        old, new = Compiler(before), Compiler(after)
-        for c in (old, new):
-            c.build(library=True)
+        modules = []
+        for c in validated(before, after):
             if c.records or c.entities:
                 raise Unsupported("records or entities")
+            modules.append(c)
+        old, new = modules
         if entry == target or not {entry, target} <= old.fns.keys() or old.fns.keys() != new.fns.keys():
             raise Unsupported("missing or changed interface")
         for name, (_, params, ret, body) in old.fns.items():

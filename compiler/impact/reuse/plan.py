@@ -7,7 +7,8 @@ from impact.delta.conditions import compare
 from impact.guards.extract import INPUT, Unsupported, pure
 from impact.guards.study import DOMAIN
 from impact.returns.effects import MAX, OPS, Trap
-from nova01 import Compiler, Error
+from impact.checked import validated
+from nova01 import Error
 
 
 @dataclass
@@ -108,9 +109,7 @@ def analyze(before, after, entry, target):
         delta = compare(before, after, target)
         if delta.reason:
             raise Unsupported("target: " + delta.reason)
-        old, new = Compiler(before), Compiler(after)
-        for c in (old, new):
-            c.build(library=True)
+        old, new = validated(before, after)
         if entry == target or entry not in old.fns or old.fns.keys() != new.fns.keys():
             raise Unsupported("changed interface")
         for name, (_, params, ret, body) in old.fns.items():

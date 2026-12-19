@@ -53,7 +53,7 @@ def hashes(values):
     return sha256(json.dumps(list(map(encoded, values)), separators=(",", ":")).encode()).hexdigest()
 
 
-def verify():
+def verify(*, reuse=False):
     from trials.window.oracle import value, violations
     errors = violations()
     rows = []
@@ -63,7 +63,7 @@ def verify():
         jobs = parse(spec)
         # One source location changes when all consumers live in one module.
         assert all(t.splitlines()[31] == "let price = 91 / normalized" for t in texts)
-        isolated, shared = [evaluate(texts, jobs, "core", True, mode, Cost())
+        isolated, shared = [evaluate(texts, jobs, "core", True, mode, Cost(), reuse=reuse)
                             for mode in (False, True)]
         assert isolated == shared
         for job in jobs:
@@ -86,8 +86,8 @@ def verify():
     return rows
 
 
-def plan():
-    rng = Random(SEED)
+def plan(seed=SEED):
+    rng = Random(seed)
     flips = {}
     for n in SIZES:
         flags = [0, 1]*(ROUNDS//2)
@@ -101,11 +101,11 @@ def plan():
                 yield i, pos, n, bit
 
 
-def attempt(n, bit):
+def attempt(n, bit, *, reuse=False):
     raw, spec = bundle(n)
     cost = Cost()
     start = perf_counter_ns()
-    code, report = inspect(raw, spec, run=True, chains=True, shared=bool(bit), cost=cost)
+    code, report = inspect(raw, spec, run=True, chains=True, shared=bool(bit), cost=cost, reuse=reuse)
     total = perf_counter_ns()-start
     assert code == 1 and len(report["checks"]) == n
     assert cost.builds == (2 if bit else 2*n)

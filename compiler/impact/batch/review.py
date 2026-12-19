@@ -13,7 +13,8 @@ from time import perf_counter_ns
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from impact.audit.verify import DRIVER, LIMIT, MAX, Failure, consume, encoded, route
-from nova01 import Compiler, Error
+from impact.checked import Checked, definitions
+from nova01 import Error
 
 
 @dataclass(frozen=True)
@@ -86,7 +87,7 @@ def driver(names):
 
 
 def compile_one(exe, text, names, cost):
-    code = Compiler(text).build(library=True)+driver(names)
+    code = definitions(text).code+driver(names)
     flags = []
     if os.getenv("LANE_SANITIZE"):
         flags += ["-fsanitize=address,undefined", "-fno-sanitize-recover=all", "-no-pie"]
@@ -128,8 +129,14 @@ def contract(job, a, b):
     return dict(status="matches-on-domain" if ok else "violation", **result)
 
 
-def evaluate(texts, jobs, target, chains, shared, cost):
+def evaluate(texts, jobs, target, chains, shared, cost, *, reuse=False):
     """Values by consumer or an explicit refusal. No partial observation escapes."""
+    if reuse:
+        try:
+            texts = [Checked(s) for s in texts]
+        except (Error, ValueError, RecursionError, OverflowError):
+            # Keep the original refusal reason and error precedence on invalid input.
+            pass
     result = {}
     ready = []
     for job in jobs:
@@ -154,7 +161,7 @@ def evaluate(texts, jobs, target, chains, shared, cost):
     return result
 
 
-def inspect(raw, spec, *, run=False, chains=False, shared=True, cost=None):
+def inspect(raw, spec, *, run=False, chains=False, shared=True, cost=None, reuse=False):
     info = dict(sources=[sha256(s).hexdigest() for s in raw], chains=chains, limit=LIMIT)
     try:
         jobs = parse(spec)
@@ -162,7 +169,7 @@ def inspect(raw, spec, *, run=False, chains=False, shared=True, cost=None):
         if len(raw) != 2 or not run:
             raise Failure("use --run only with two trusted sources")
         texts = [s.decode("utf-8") for s in raw]
-        outcomes = evaluate(texts, jobs, spec["target"], chains, shared, cost or Cost())
+        outcomes = evaluate(texts, jobs, spec["target"], chains, shared, cost or Cost(), reuse=reuse)
         checks = []
         for job in jobs:
             value = outcomes[job.entry]
@@ -185,12 +192,13 @@ def main():
     parser.add_argument("after", type=Path)
     parser.add_argument("manifest", type=Path)
     parser.add_argument("--chains", action="store_true")
+    parser.add_argument("--reuse", action="store_true", help="reuse checked modules within this request")
     parser.add_argument("--run", action="store_true")
     args = parser.parse_args()
     try:
         spec = load(args.manifest.read_text(encoding="utf-8"))
         raw = [args.before.read_bytes(), args.after.read_bytes()]
-        code, result = inspect(raw, spec, run=args.run, chains=args.chains)
+        code, result = inspect(raw, spec, run=args.run, chains=args.chains, reuse=args.reuse)
     except (OSError, ValueError, Failure, RecursionError):
         code, result = 2, dict(status="unknown", reason="invalid request or file")
     print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
