@@ -1,0 +1,627 @@
+{
+  "tasks": {
+    "A": {
+      "card": "59e0d8d2e8e99c5d2557244ca58b82f552f38792270c23f4fb6c1bc1784b758c",
+      "tokens": 412,
+      "read_all": 111,
+      "source": "32615964e23f4068cca0decd47c3684b4725adfafff160472d1f2d011d9144f3"
+    },
+    "B": {
+      "card": "0f3945e065e5273b3995af3aa33f3096ed75901e078a2e301b4ba20a33214a72",
+      "tokens": 415,
+      "read_all": 111,
+      "source": "cc8b171a60c932c1fda88be2b0ff9c24b5941c02dbc27d86187dd2ea3362a2a6"
+    },
+    "C": {
+      "card": "5b3d8e18a1397651b81c1c14f2f612e20437e85fecc510b6ba62cc1c18e98ef1",
+      "tokens": 393,
+      "read_all": 108,
+      "source": "e255b774e4528c10c0ef58959052cc717daf43a0cb520054ee9fae7a17746478"
+    },
+    "D": {
+      "card": "903daaf5023b84ee5e46cde0d1119740c134aa391cd55a444d517e052b4361fd",
+      "tokens": 399,
+      "read_all": 110,
+      "source": "f07bf6f3895a479aec3704ff14f9eba2f50d8393193278726afb2951ecbb3365"
+    }
+  },
+  "seats": {
+    "s01": [
+      0,
+      0,
+      "A",
+      "example"
+    ],
+    "s02": [
+      0,
+      0,
+      "A",
+      "scope"
+    ],
+    "s03": [
+      0,
+      0,
+      "A",
+      "tests"
+    ],
+    "s04": [
+      0,
+      1,
+      "B",
+      "tests"
+    ],
+    "s05": [
+      0,
+      1,
+      "B",
+      "example"
+    ],
+    "s06": [
+      0,
+      1,
+      "B",
+      "scope"
+    ],
+    "s07": [
+      0,
+      2,
+      "C",
+      "example"
+    ],
+    "s08": [
+      0,
+      2,
+      "C",
+      "scope"
+    ],
+    "s09": [
+      0,
+      2,
+      "C",
+      "tests"
+    ],
+    "s10": [
+      0,
+      3,
+      "D",
+      "tests"
+    ],
+    "s11": [
+      0,
+      3,
+      "D",
+      "example"
+    ],
+    "s12": [
+      0,
+      3,
+      "D",
+      "scope"
+    ],
+    "s13": [
+      1,
+      4,
+      "B",
+      "example"
+    ],
+    "s14": [
+      1,
+      4,
+      "B",
+      "scope"
+    ],
+    "s15": [
+      1,
+      4,
+      "B",
+      "tests"
+    ],
+    "s16": [
+      1,
+      5,
+      "D",
+      "scope"
+    ],
+    "s17": [
+      1,
+      5,
+      "D",
+      "tests"
+    ],
+    "s18": [
+      1,
+      5,
+      "D",
+      "example"
+    ],
+    "s19": [
+      1,
+      6,
+      "A",
+      "tests"
+    ],
+    "s20": [
+      1,
+      6,
+      "A",
+      "scope"
+    ],
+    "s21": [
+      1,
+      6,
+      "A",
+      "example"
+    ],
+    "s22": [
+      1,
+      7,
+      "C",
+      "tests"
+    ],
+    "s23": [
+      1,
+      7,
+      "C",
+      "example"
+    ],
+    "s24": [
+      1,
+      7,
+      "C",
+      "scope"
+    ],
+    "s25": [
+      2,
+      8,
+      "B",
+      "tests"
+    ],
+    "s26": [
+      2,
+      8,
+      "B",
+      "example"
+    ],
+    "s27": [
+      2,
+      8,
+      "B",
+      "scope"
+    ],
+    "s28": [
+      2,
+      9,
+      "C",
+      "scope"
+    ],
+    "s29": [
+      2,
+      9,
+      "C",
+      "tests"
+    ],
+    "s30": [
+      2,
+      9,
+      "C",
+      "example"
+    ],
+    "s31": [
+      2,
+      10,
+      "D",
+      "tests"
+    ],
+    "s32": [
+      2,
+      10,
+      "D",
+      "scope"
+    ],
+    "s33": [
+      2,
+      10,
+      "D",
+      "example"
+    ],
+    "s34": [
+      2,
+      11,
+      "A",
+      "scope"
+    ],
+    "s35": [
+      2,
+      11,
+      "A",
+      "example"
+    ],
+    "s36": [
+      2,
+      11,
+      "A",
+      "tests"
+    ],
+    "s37": [
+      3,
+      12,
+      "D",
+      "example"
+    ],
+    "s38": [
+      3,
+      12,
+      "D",
+      "tests"
+    ],
+    "s39": [
+      3,
+      12,
+      "D",
+      "scope"
+    ],
+    "s40": [
+      3,
+      13,
+      "B",
+      "scope"
+    ],
+    "s41": [
+      3,
+      13,
+      "B",
+      "tests"
+    ],
+    "s42": [
+      3,
+      13,
+      "B",
+      "example"
+    ],
+    "s43": [
+      3,
+      14,
+      "A",
+      "tests"
+    ],
+    "s44": [
+      3,
+      14,
+      "A",
+      "scope"
+    ],
+    "s45": [
+      3,
+      14,
+      "A",
+      "example"
+    ],
+    "s46": [
+      3,
+      15,
+      "C",
+      "scope"
+    ],
+    "s47": [
+      3,
+      15,
+      "C",
+      "tests"
+    ],
+    "s48": [
+      3,
+      15,
+      "C",
+      "example"
+    ],
+    "s49": [
+      4,
+      16,
+      "B",
+      "example"
+    ],
+    "s50": [
+      4,
+      16,
+      "B",
+      "scope"
+    ],
+    "s51": [
+      4,
+      16,
+      "B",
+      "tests"
+    ],
+    "s52": [
+      4,
+      17,
+      "D",
+      "scope"
+    ],
+    "s53": [
+      4,
+      17,
+      "D",
+      "example"
+    ],
+    "s54": [
+      4,
+      17,
+      "D",
+      "tests"
+    ],
+    "s55": [
+      4,
+      18,
+      "C",
+      "scope"
+    ],
+    "s56": [
+      4,
+      18,
+      "C",
+      "tests"
+    ],
+    "s57": [
+      4,
+      18,
+      "C",
+      "example"
+    ],
+    "s58": [
+      4,
+      19,
+      "A",
+      "tests"
+    ],
+    "s59": [
+      4,
+      19,
+      "A",
+      "example"
+    ],
+    "s60": [
+      4,
+      19,
+      "A",
+      "scope"
+    ],
+    "s61": [
+      5,
+      20,
+      "B",
+      "example"
+    ],
+    "s62": [
+      5,
+      20,
+      "B",
+      "scope"
+    ],
+    "s63": [
+      5,
+      20,
+      "B",
+      "tests"
+    ],
+    "s64": [
+      5,
+      21,
+      "D",
+      "tests"
+    ],
+    "s65": [
+      5,
+      21,
+      "D",
+      "example"
+    ],
+    "s66": [
+      5,
+      21,
+      "D",
+      "scope"
+    ],
+    "s67": [
+      5,
+      22,
+      "C",
+      "example"
+    ],
+    "s68": [
+      5,
+      22,
+      "C",
+      "scope"
+    ],
+    "s69": [
+      5,
+      22,
+      "C",
+      "tests"
+    ],
+    "s70": [
+      5,
+      23,
+      "A",
+      "tests"
+    ],
+    "s71": [
+      5,
+      23,
+      "A",
+      "scope"
+    ],
+    "s72": [
+      5,
+      23,
+      "A",
+      "example"
+    ]
+  },
+  "series": {
+    "admission": {
+      "seed": 191281,
+      "rounds": 36,
+      "inputs": {
+        "A": {
+          "repeat": "ad5d16cc3089930b2f11cdb534e6c105dfbe282702a69605a2090f2f3a7a117c",
+          "distinct": "f467f691635ae6b011a6fe8461d21d43d5228bac58ba20ea9f1797b56f6ec8f6",
+          "grouped": "d2287cfb8bcf92cddfa6b28fd5dde890a7b17644598523fba74dfa31a6f5df03"
+        },
+        "B": {
+          "repeat": "3ab973faba0620395b2924c721605414bed2352e71231375b7eca464be686141",
+          "distinct": "63af59d4527740ec4f0342d26583bc56de33f6d4c5e1275dbedbda2ce97d4e68",
+          "grouped": "3d54691142ee900d2d54391e4eca62b1b73529d0b0d6d1aa853ec6764520f12c"
+        },
+        "C": {
+          "repeat": "f5a5180912a7141dedd2d38e144baa7a92f51f9922695306af963233468f3ddb",
+          "distinct": "1dc52932f297d7251d3726e723b8e490ba20ce26dab0a95232256eb27e56c27d",
+          "grouped": "2f1a56384b1ac8eae2b58c1c13345b67f136c4d135286279e1c5f87fe8404cb0"
+        },
+        "D": {
+          "repeat": "54d762ff46cf8cb94237bafb8ed19b690251f4c777548fa975f0b4fa7bac78a5",
+          "distinct": "5be2362e32041586d39cb187f9e0026151bf5dde5c4ffb3a75b87d7169ba8e98",
+          "grouped": "e2ecd2d41bc4ae0daeb2efe58933e9aa31bf0a77b7f7e6117e2192d7484831f4"
+        }
+      }
+    },
+    "native": {
+      "seed": 191282,
+      "rounds": 60,
+      "inputs": {
+        "A": {
+          "repeat": "c4be31acc1eb69a97287641d4258d31fb247f1f3ed859413e19da52713f7c3c6",
+          "distinct": "ebaf0e150184e8fd4e15a4f853001b4da2a07388890eb48800ab07d7e73e29c9",
+          "grouped": "dd8fb2cf9921c2c7d8ec2e7c2a8e6f50558716034af1cb6ffe1b837adbde35cb"
+        },
+        "B": {
+          "repeat": "9d92a5ef1ff66891fd83006863cc0a3240a10f9c8cc16b07acc7a5187cc52698",
+          "distinct": "53e4c3a894abbf86926aeeb06c1859eae99503300e23eff8b69ae64b912595a5",
+          "grouped": "16df000999577c77a4a5ff69f996b8fc668e6cac97c2cd15b2efe090b38e66cb"
+        },
+        "C": {
+          "repeat": "8d1d51e00b80fc44b3d6dcdfa1cafeed722588ee636d01fe4c43932f730df1b0",
+          "distinct": "169509417d64bb6021d1f844647250ad8a8d89801316b765eed7e333820c2469",
+          "grouped": "211f607719163b77fce899eb0b7b63da34d2106534d54abb1098829048a694a5"
+        },
+        "D": {
+          "repeat": "73363f72e691725350a6ac3151cba3e2d151ec2b0cdf1da35f259725e63b5f59",
+          "distinct": "5f4c242434d305f8997652db3f4094422a3a7e2199802258bef4f834a99c495c",
+          "grouped": "09e8a8e5ea79b96b2b6038b9afaef82808ff1d2914b5f15621979c84c201476a"
+        }
+      }
+    },
+    "repeat": {
+      "seed": 191283,
+      "rounds": 60,
+      "inputs": {
+        "A": {
+          "repeat": "41b543808db9f88fa3f26a8d5c7b504b55ada4181a1529816688290e956b0199",
+          "distinct": "798154aa3f1accfb28fb45f7489088cd2afda40017961b845d25c969246012f2",
+          "grouped": "881b11ddb9ac1c62b00e4686c761938f59832e7db9574b203c701ca0a5e2accd"
+        },
+        "B": {
+          "repeat": "7cbead7a044de974e690ca82e76cbf3f474a63cae4eba08ac22890c756f296cb",
+          "distinct": "f027c9229752630b57ba40df58a58a1abcd2e5dcaeb0b2ffebf99c3ab62ae20c",
+          "grouped": "66df91e64ca4b5d42eca0f250c519736f28d2852c28e55d37307121bc4b7416f"
+        },
+        "C": {
+          "repeat": "ef281c0672bf48b74861cbb3741b06486dfff0a9de65a998b0a9b4887c923061",
+          "distinct": "9027210cacdcfdbad9b905511191d0df0d6914edff114171f0333e05ce64e310",
+          "grouped": "cb6dce043c7d3624d8397e052b21c26dc76a6b6c0cb210489d07e45e699c8796"
+        },
+        "D": {
+          "repeat": "6a25a33900b6fcb32418b16c9c36260a949f7c7721a4d16b9a8c54dd2a98666d",
+          "distinct": "85411004eaa227ae25ecc8ef8bae1e805abee1b14e13d43c4de15b908c191298",
+          "grouped": "c274e094d99946ff642bce5116a08d70aa3adc0cd60173e1c4f1a65663d03ba9"
+        }
+      }
+    }
+  },
+  "launch": {
+    "s01": 93,
+    "s02": 93,
+    "s03": 93,
+    "s04": 93,
+    "s05": 93,
+    "s06": 93,
+    "s07": 93,
+    "s08": 93,
+    "s09": 93,
+    "s10": 93,
+    "s11": 93,
+    "s12": 93,
+    "s13": 93,
+    "s14": 93,
+    "s15": 93,
+    "s16": 93,
+    "s17": 93,
+    "s18": 93,
+    "s19": 93,
+    "s20": 93,
+    "s21": 93,
+    "s22": 93,
+    "s23": 93,
+    "s24": 93,
+    "s25": 93,
+    "s26": 93,
+    "s27": 93,
+    "s28": 93,
+    "s29": 93,
+    "s30": 93,
+    "s31": 93,
+    "s32": 93,
+    "s33": 93,
+    "s34": 93,
+    "s35": 93,
+    "s36": 93,
+    "s37": 93,
+    "s38": 93,
+    "s39": 93,
+    "s40": 93,
+    "s41": 93,
+    "s42": 93,
+    "s43": 93,
+    "s44": 93,
+    "s45": 93,
+    "s46": 93,
+    "s47": 93,
+    "s48": 93,
+    "s49": 93,
+    "s50": 93,
+    "s51": 93,
+    "s52": 93,
+    "s53": 93,
+    "s54": 93,
+    "s55": 93,
+    "s56": 93,
+    "s57": 93,
+    "s58": 93,
+    "s59": 93,
+    "s60": 93,
+    "s61": 93,
+    "s62": 93,
+    "s63": 93,
+    "s64": 93,
+    "s65": 93,
+    "s66": 93,
+    "s67": 93,
+    "s68": 93,
+    "s69": 93,
+    "s70": 93,
+    "s71": 93,
+    "s72": 93
+  },
+  "files": {
+    "case.py": "4e4c57a5f1ab244d3e8fa7c6235665c8cc4cd917ef5a859876d5ff6f23692f88",
+    "play.py": "4be4027c6e2bd9217d1ffc6f1806699fc902d896a05db4798b4ebe7aec523788",
+    "measure.py": "a23e9923a0ea5d10403ae8df3d649fcef4a8ba81354ff01c6a42f2590979200e",
+    "seal.py": "3d91fbf7207f5d78e0a1d26b3233d549942682cfde46392d2c3636dd0b5ae6a2"
+  },
+  "helpers": {
+    "callers.py": "361a1ba4129b9ac07c9337fdd89c140809570a5cb25161a722fda603f4d9e93a",
+    "explain.py": "c54d153e45e328c7e3b74c05f570f1e36ace6c92393fc10eb461e33d506a8752"
+  },
+  "oracle": "9258a67c239113e6d3c3dfef353857cb5ceae4d8ae5ca85859d03c54c3982441"
+}
