@@ -1,5 +1,15 @@
 # Исследования Nova — передача в Codex
 
+## 19 декабря 2026 года. Rattle и проверка одного требуемого изменения
+
+База `23d24ab` после [#86](https://github.com/avlbel/nova/pull/86), ветка `research/rattle-comparison`. [План](compiler/versus_c/rattle/PLAN.md) `d25b909`, стенд и тесты `9cb2b1a`, [обзор](compiler/versus_c/rattle/README.md) и отчёты `fe2a8d0`. Компилятор, синтаксис и режимы по умолчанию не менялись.
+
+- [Проверка правки](compiler/impact/audit/CHANGE.md) из `compiler/` командой `python3 impact/audit/change.py --example double --change 463 15 16 --run` возвращает код 1. Заданный переход выполнен, лишние изменения на 926 и 927. Область 0…2047, один выход, доверенные программы. Контроль без второго вызова проходит. В late фиксируется перенос позиции остановки.
+- [Сравнение](compiler/versus_c/rattle/BENCH.md) с `anthropics/rattle@3237c1496` остановилось на отсутствии `build/rattle`. Bazel принял три цели на этапе анализа. Команда `python3 versus_c/rattle/compare.py --check-source` проверила 30 случаев только через rustc. Перепроверены 24 программы исходной серии. Нового времени нет.
+- Прошли штатные --check и --inspect из AGENTS.md, `python3 -m unittest discover -v` (423 теста), `LANE_SANITIZE=1 ASAN_OPTIONS=detect_leaks=0 python3 -m unittest test_rattle01 test_audit01` (14 тестов, инструментация на пути исполнения из verify.py).
+
+**Далее — [независимое ревью P3](ROADMAP.md).** До предъявления новых задач закрепить скрытую оценку и одинаковый доступ к условиям. Отдельно вернуться к совместной нативной серии при наличии компилятора Rattle.
+
 ## 18 декабря 2026 года. Проверка опубликованной версии P3
 
 Чистый клон `4683a15` после [#85](https://github.com/avlbel/nova/pull/85). В нём собраны [выбор в два этапа](compiler/impact/staged/README.md), [перенос на 1024 пары](compiler/impact/mixture/README.md), [прямые пробы](compiler/impact/direct/README.md), [короткий поиск](compiler/impact/witness/README.md), [полный контроль](compiler/impact/audit/README.md), [сравнение вызовов](compiler/versus_c/calls/README.md) и [проверка суммы](compiler/versus_c/sums/README.md). Стабильный компилятор и спецификации не менялись.

@@ -193,13 +193,21 @@ def environment(cpu):
     return result
 
 
-def bench(root, folder):
+def bench(root, folder, extra_apps=None, extra_meta=None):
     cpu = min(os.sched_getaffinity(0))
     os.sched_setaffinity(0, {cpu})
     env = environment(cpu)
     fixture = list(inputs(folder))
     builds, code, executables = build(folder)
-    order = [(r, t, m) for r in fixture for t in TASKS for m in MODES]
+    modes = MODES
+    if extra_apps:
+        names = tuple(sorted({m for t, m in extra_apps}))
+        assert not set(names).intersection(MODES)
+        assert set(extra_apps) == {(t, m) for t in TASKS for m in names}
+        executables.update(extra_apps)
+        modes += names
+        env["external"] = extra_meta
+    order = [(r, t, m) for r in fixture for t in TASKS for m in modes]
     rng = Random(SEED)
     rows = []
     for i in range(ROUNDS):
@@ -222,11 +230,11 @@ def paired(base, test):
     return f"{stats.median(changes):+.2f} [{q:+.2f}, {t:+.2f}] {sum(x < 0 for x in changes)}/{len(changes)}"
 
 
-def report(root):
+def report(root, modes=MODES):
     data = read(root/"results.csv")
     fixture = read(root/"inputs.csv")
-    assert len(data) == ROUNDS*len(TASKS)*len(MODES)*len(fixture)
-    order = [(r, t, m) for r in fixture for t in TASKS for m in MODES]
+    assert len(data) == ROUNDS*len(TASKS)*len(modes)*len(fixture)
+    order = [(r, t, m) for r in fixture for t in TASKS for m in modes]
     rng = Random(SEED)
     values = {}
     for i in range(ROUNDS):
@@ -239,15 +247,15 @@ def report(root):
             reps = 200 if r["order"] == "short" else 5
             assert int(row["reps"]) == reps and int(row["ns"]) > 0
             values.setdefault(key, []).append(int(row["ns"])/reps/1e6)
-    print("median ms", *MODES)
+    print("median ms", *modes)
     for item in fixture:
         label = item["order"]
         for task in TASKS:
-            print(label, task, *(f"{stats.median(values[label,task,m]):.6f}" for m in MODES))
+            print(label, task, *(f"{stats.median(values[label,task,m]):.6f}" for m in modes))
         for mode in ("nova", "nova_clang", "c", "c_clang"):
             print(label, mode, "same vs repeat", paired(values[label,"repeat",mode], values[label,"same",mode]))
     for task in TASKS:
-        for mode in MODES:
+        for mode in modes:
             print(task, mode, "vs C", paired(values["random",task,"c"], values["random",task,mode]))
 
 
