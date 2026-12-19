@@ -12,6 +12,13 @@ class Cut:
 
     def emit(self, value, style=True):
         low, high = f"UINT64_C({self.low})", f"UINT64_C({self.high})"
+        if style == "shift":
+            d = self.high - self.low
+            k = (d - 1).bit_length()
+            bias = (1 << k) - d
+            # 0 <= r < 2*d. The biased value crosses 2**k exactly at d.
+            r = f"((uint64_t)({value}) - {low})"
+            return f"{r} - (({r} + UINT64_C({bias})) >> {k}) * UINT64_C({d})"
         if style == "offset":
             return f"{value} - ({value} >= {high} ? {high} : {low})"
         if style == "flag":
@@ -101,7 +108,7 @@ class Arithmetic(Function):
 class Experiment(Compiler):
     def __init__(self, text, *, select=False, affine=None):
         super().__init__(text)
-        if select not in (False, True, "offset", "flag"):
+        if select not in (False, True, "offset", "flag", "shift"):
             raise ValueError(select)
         if affine not in (None, "combine", "diagnostic"):
             raise ValueError(affine)

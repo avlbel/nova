@@ -67,10 +67,10 @@ class Residue(unittest.TestCase):
             Experiment(text, select=True, affine="combine").build(True), Compiler(text).build(True)
         )
 
-    def execute(self, src, main, args):
+    def execute(self, src, main, args, style=True):
         flags = SAN if os.getenv("RESIDUE_SANITIZE") else []
         with tempfile.TemporaryDirectory() as tmp:
-            comp = Experiment(src, select=True, affine="combine")
+            comp = Experiment(src, select=style, affine="combine")
             ref = None
             for c in (Compiler(src), comp):
                 code = c.build(True)
@@ -187,3 +187,46 @@ int main(int argc, char **argv){
         groups["B", "gcc", "random", "base", "offset"] = rows(106)
         self.assertFalse(result()["passed"])
         self.assertEqual(result()["losses"], ["B"])
+
+    def test_cycles_and_normalization(self):
+        from versus_c.residue.cycle import sequences
+        from versus_c.residue.sensitivity import contrast
+
+        xs = list(range(64)) * 2
+        data = sequences(xs)
+        for key, n in (("repeat", 1), ("varied", 8)):
+            seq = data[key]
+            self.assertEqual(len(seq), len(xs) * 8)
+            blocks = [tuple(seq[start : start + len(xs)]) for start in range(0, len(seq), len(xs))]
+            self.assertEqual(len(set(blocks)), n)
+            for block in blocks:
+                self.assertEqual(sorted(block), sorted(xs))
+        repeat = [(20, 10)] * 8
+        self.assertEqual(contrast(repeat, [(40, 20)] * 8), (1, 1, 1))
+        self.assertEqual(contrast(repeat, [(40, 30)] * 4 + [(40, 40)] * 4), (1.75, 1.5, 2))
+
+    def test_shift_boundaries(self):
+        for d in (3, 5, 7, 9, 37, 43, 60, 84, 127, 257, 2**31 + 1, 2**32 - 1):
+            k = (d - 1).bit_length()
+            for v in (0, d - 1, d, d + 1, 2 * d - 1):
+                q = (v + (1 << k) - d) >> k
+                self.assertEqual(v - q * d, v % d)
+        # Compare actual C code near the largest usable cut with nonzero L as well.
+        src = """fn run(n: usize) -> usize {
+    if n <= 4294967295 { return n % 4294967295 }
+    return (n % 91 + 164) % 97
+}"""
+        main = """
+int main(void){
+    const size_t xs[]={0,4294967293,4294967294,4294967295,
+                       UINT64_C(4294967296),SIZE_MAX-1,SIZE_MAX};
+    for(size_t i=0;i<sizeof(xs)/sizeof(xs[0]);i++){
+        size_t x=xs[i];
+        if(fn_run(x)!=(x<=4294967295 ? x%4294967295 : (x%91+164)%97))return 1;
+    }
+    return 0;
+}
+"""
+        c, results = self.execute(src, main, [0], style="shift")
+        self.assertEqual(len(c.cuts), 2)
+        self.assertEqual(results, [(0, b"", b"")])

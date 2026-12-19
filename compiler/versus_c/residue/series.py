@@ -22,6 +22,7 @@ class Study:
     cases: dict
     seed: int
     rounds: int
+    driver_bytes: bytes = DRIVER.read_bytes()
 
     def schedule(self):
         rng = Random(self.seed)
@@ -78,6 +79,10 @@ class Study:
                     yield (name, tool, mode), kernel
 
     def prepare(self, tmp, sanitize=False, inspect=False):
+        driver = DRIVER
+        if self.driver_bytes != DRIVER.read_bytes():
+            driver = tmp / "driver.c"
+            driver.write_bytes(self.driver_bytes)
         builds = []
         paths = {}
         for key, kernel in self.programs():
@@ -85,7 +90,7 @@ class Study:
             if sanitize and mode in ("rust", "go"):
                 continue
             folder = tmp / ("_".join(key))
-            record = build(folder, tool, kernel, sanitize)
+            record = build(folder, tool, kernel, sanitize, driver=driver)
             builds.append(dict(case=name, **record))
             exe = folder / "app"
             paths[key] = exe
@@ -110,7 +115,7 @@ class Study:
         env.update(
             seed=self.seed,
             rounds=self.rounds,
-            driver=digest(DRIVER.read_bytes()),
+            driver=digest(self.driver_bytes),
             gomaxprocs=os.getenv("GOMAXPROCS"),
         )
         env["versions"]["go"] = sp.check_output(["go", "version"], text=True).strip()
@@ -136,7 +141,7 @@ class Study:
     def replay(self, root):
         env = json.loads((root / "env.json").read_text())
         assert (env["seed"], env["rounds"]) == (self.seed, self.rounds)
-        assert env["driver"] == digest(DRIVER.read_bytes())
+        assert env["driver"] == digest(self.driver_bytes)
         assert read(root / "inputs.csv") == [
             {k: str(v) for k, v in row.items()} for row in self.inputs()
         ]

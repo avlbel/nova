@@ -23,6 +23,8 @@ LIMIT = 2**64 - 1
 TOOLCHAINS = ("gcc", "clang")
 NOVA = {
     "base": (False, None),
+    "shift": ("shift", None),
+    "shift_joint": ("shift", "combine"),
     "offset": ("offset", None),
     "flag": ("flag", None),
     "united": ("offset", "combine"),
@@ -106,10 +108,10 @@ def disassembly(exe, symbol):
     ).split(f"<{symbol}>:\n")[1]
 
 
-def build(folder, tool, kernel, sanitize=False):
+def build(folder, tool, kernel, sanitize=False, *, driver=programs.DRIVER):
     mode = kernel.mode
     if mode in ("rust", "go"):
-        assert not sanitize
+        assert not sanitize and driver == programs.DRIVER
         # The foreign libraries including their C driver use the archived build.
         record = programs.build(folder, "B", mode, "", False, source=lambda *_: kernel.text)
         elapsed = record["ns"]
@@ -136,7 +138,7 @@ def build(folder, tool, kernel, sanitize=False):
                 *flags,
                 "-DGOOSE",
                 "-I.",
-                programs.DRIVER,
+                driver,
                 "work.c",
                 "-lm",
                 "-ldl",
@@ -150,7 +152,7 @@ def build(folder, tool, kernel, sanitize=False):
                 *flags,
                 "-std=c11",
                 "-c",
-                programs.DRIVER,
+                driver,
                 "-o",
                 "driver.o",
             )
