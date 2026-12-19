@@ -60,3 +60,57 @@ class TerminalTests(unittest.TestCase):
             self.assertEqual(feedback(m, "x", "tests"), "")
         self.assertIn("API открыт", feedback("D", "x + 4096", "scope"))
         self.assertIn("65536", feedback("B", "x * 37 + 9", "scope"))
+
+
+class AuditTests(unittest.TestCase):
+    def test_credit_is_per_seat_cost_includes_failures(self):
+        from trials.blind.score import aggregate, tables
+
+        rows, grades = tables()
+        self.assertEqual(len(grades), 144)
+        self.assertTrue(all(ok for _, ok in grades.values()))
+        self.assertEqual(sum(int(r["commands"]) for r in rows), 291)
+        self.assertEqual(len({(SEATS[s][2], expr) for (s, _), (expr, _) in grades.items()}), 9)
+        for arm, result in aggregate(set(), rows=rows).items():
+            self.assertIsNone(result["cost"])
+            self.assertEqual(result["passed"], 0)
+            seats = [r["seat"] for r in rows if r["arm"] == arm]
+            ok = {(seats[0], "first"), (seats[1], "final")}
+            one = aggregate(ok, rows=rows)[arm]
+            self.assertEqual((one["gained"], one["lost"]), (1, 1))
+            self.assertEqual(one["cost"], result["total"])
+            self.assertEqual(aggregate(ok, omit=0, rows=rows)[arm]["n"], 23)
+            self.assertEqual(aggregate(ok, exclude="D", rows=rows)[arm]["n"], 18)
+
+    def test_pairing_and_family(self):
+        from trials.blind.compare import pairs
+
+        ok = {(s, "final") for s, (_, w, _, a) in SEATS.items() if w < 6 and a == "scope"}
+        self.assertEqual(pairs(ok, "example", "tests")["p"], 1)
+        self.assertEqual(pairs(ok, "scope", "tests")["delta"], -6)
+        self.assertEqual(
+            pairs(ok, "tests", "scope"),
+            dict(delta=6, discordant=6, p=2 / 64, adjusted=6 / 64),
+        )
+
+    def test_joint_gate(self):
+        from trials.blind.measure import ORDERS, qualifies
+
+        edge = {k: (1.10, 32768) for k in ORDERS}
+        self.assertTrue(qualifies(edge, 1.10))
+        for failure in [(1.10001, 1), (0.25, 32769)]:
+            self.assertFalse(qualifies({**edge, ORDERS[0]: failure}, 1.10))
+        del edge[ORDERS[0]]
+        self.assertFalse(qualifies(edge, 1.10))
+
+    def test_open_error_order(self):
+        from importlib.util import find_spec
+        from trials.blind.oracle import mismatch
+
+        if find_spec("z3") is None:
+            self.skipTest("additional open-word oracle requires z3-solver")
+        self.assertEqual(mismatch("x + 4096"), ("unsat", None))
+        self.assertEqual(mismatch("(x + 4096)")[0], "sat")
+        self.assertEqual(mismatch("x + 4096 + (0 / (x + 1))")[0], "unsat")
+        self.assertEqual(mismatch("x + 4096 + (0 / x)"), ("sat", 0))
+        self.assertEqual(mismatch("x % 32768 + 4096")[0], "sat")
