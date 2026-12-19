@@ -72,3 +72,19 @@ class Pick(unittest.TestCase):
         self.assertEqual([r["total"] for r in partial], [r["total"] for r in full])
         self.assertEqual(outcomes(costs,owners,good,1.25), full)
         self.assertEqual(outcomes(costs,owners,good,exclude=0)[0]["qualified"],10)
+
+    def test_lossless_groups(self):
+        from trials.pick.fold import expand, fold
+        report = "\n".join([
+            "rule 6 неизвестно", "x 0..127 выполнено прочих 0", "y 0..127 выполнено прочих 0",
+            "z 0..255 выполнено прочих 0", "p 0..255 неизвестно unsupported call",
+            "same 0..255 выполнено требуется 2=3→4 да прочих 0",
+            "risk 0..255 нарушено прочих 1 пример 7=zero divisor@1:4→zero divisor@2:4"])
+        short = fold(report)
+        self.assertIn("0..127 выполнено прочих 0 для x y",short)
+        self.assertEqual(expand(short),report)
+        for tail in ("x", "x x", "x y bad", ""):
+            with self.assertRaises(ValueError):
+                expand(short.replace("для x y", "для "+tail))
+        unknown = "? 0 неизвестно invalid budget"
+        self.assertEqual(expand(fold(unknown)),unknown)
