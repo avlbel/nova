@@ -109,12 +109,12 @@ def compile_kernel(folder, task, mode, sanitize=False):
     return d/"app", elapsed
 
 
-def symbols(exe, task, mode):
+def symbols(exe, task, mode, extra=()):
     """Fingerprint actual bytes of callable functions, including relative displacements."""
     info = sp.check_output(["nm", "-S", "--defined-only", exe], text=True)
     for line in info.splitlines():
         parts = line.split()
-        if len(parts) != 4 or parts[-1] not in ("run", "fn_fee", "fn_summary", "report", "report_g"):
+        if len(parts) != 4 or parts[-1] not in ("run", "fn_fee", "fn_summary", "report", "report_g", *extra):
             continue
         _, size, _, name = parts
         asm = sp.check_output(["objdump", "-d", "-Mintel", "--insn-width=16",
