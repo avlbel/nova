@@ -8,7 +8,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from trials.pick.case import (HERE, SEATS, METHODS, COMMANDS, COST_LIMIT, SECONDS, OUT_LIMIT,
-                              branches, digest)
+                              digest)
 from trials.pick.oracle import controls, grade
 from trials.pick.play import answer, submitted, token_counter
 from trials.pick.seal import setup
