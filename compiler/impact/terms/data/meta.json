@@ -1,0 +1,177 @@
+{
+  "ref": {
+    "register": "5da5f130a72fa32d048410bd3b3c5414decef9d7fa984a476d0abddeb6dd99db",
+    "same": "5da5f130a72fa32d048410bd3b3c5414decef9d7fa984a476d0abddeb6dd99db",
+    "widen": "e0519f7ecfafa6f1edd93139051d0d4930285356957e03b88d54f7d157a3b36d",
+    "repair": "207f8a7dbd48bc3b4f9ac67be796d443121dd90bd8b2a534ab473d04b6fc0313",
+    "graph": "3e210d886201867adc5c51343edba4fd068a9b5c441bd4500bc193c093bdc47a",
+    "repair2": "90dbeecbc25c0539aee7b3cd80ade901f6826a3c69266220c8824b6426a887e4",
+    "add": "ac7fe6e05e3bc9b348ca910da1b84005d9da9e7cf04223d8b0fea6cbcc52da8c",
+    "base": "964bf5349ada309a67ea3288661049e8d986405678f9155ad4f8f1dfe6d4f41b",
+    "next": "b8241e38279b785f7e28b6205c0247e836d94b88096e01cd44403fabf3dbeb53",
+    "repeat": "b8241e38279b785f7e28b6205c0247e836d94b88096e01cd44403fabf3dbeb53"
+  },
+  "wire": {
+    "full": [
+      [
+        "register",
+        675,
+        263
+      ],
+      [
+        "same",
+        675,
+        263
+      ],
+      [
+        "widen",
+        675,
+        263
+      ],
+      [
+        "repair",
+        675,
+        263
+      ],
+      [
+        "graph",
+        675,
+        263
+      ],
+      [
+        "repair2",
+        675,
+        263
+      ],
+      [
+        "add",
+        711,
+        277
+      ],
+      [
+        "base",
+        711,
+        277
+      ],
+      [
+        "next",
+        711,
+        277
+      ],
+      [
+        "repeat",
+        711,
+        277
+      ]
+    ],
+    "link": [
+      [
+        "register",
+        675,
+        263
+      ],
+      [
+        "same",
+        53,
+        33
+      ],
+      [
+        "widen",
+        105,
+        53
+      ],
+      [
+        "repair",
+        53,
+        33
+      ],
+      [
+        "graph",
+        53,
+        33
+      ],
+      [
+        "repair2",
+        53,
+        33
+      ],
+      [
+        "add",
+        711,
+        277
+      ],
+      [
+        "base",
+        53,
+        35
+      ],
+      [
+        "next",
+        53,
+        35
+      ],
+      [
+        "repeat",
+        53,
+        35
+      ]
+    ],
+    "exact": [
+      [
+        "register",
+        675,
+        263
+      ],
+      [
+        "same",
+        53,
+        33
+      ],
+      [
+        "widen",
+        105,
+        53
+      ],
+      [
+        "repair",
+        53,
+        33
+      ],
+      [
+        "graph",
+        53,
+        33
+      ],
+      [
+        "repair2",
+        53,
+        33
+      ],
+      [
+        "add",
+        711,
+        277
+      ],
+      [
+        "base",
+        53,
+        35
+      ],
+      [
+        "next",
+        53,
+        35
+      ],
+      [
+        "repeat",
+        53,
+        35
+      ]
+    ]
+  },
+  "cpu": 0,
+  "python": "3.12.14",
+  "cc": "cc (Debian 14.2.0-19) 14.2.0",
+  "seed": 191253,
+  "iterations": 100
+}
