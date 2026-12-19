@@ -1,0 +1,208 @@
+{
+  "oracle": "5fe3b9fe8840ed835c5dbd3d7ab52f7f8b4bc0c632e34b29423972dc161fc2ee",
+  "launch": {
+    "A": 90,
+    "B": 90,
+    "C": 90,
+    "D": 90,
+    "E": 90,
+    "F": 90,
+    "G": 90,
+    "H": 90,
+    "I": 90,
+    "J": 90,
+    "K": 90,
+    "L": 90,
+    "M": 90,
+    "N": 90,
+    "O": 90,
+    "P": 90
+  },
+  "packets": {
+    "A": "7a924c98d338395c0d2cae620e3ea9988fa041cc89e378da89d04cb98652ba5b",
+    "B": "7bbb7cb6122e86a97d33790c1b9b3ae07f91999ea8d684a2e296131dbc5b2257",
+    "C": "7bbb7cb6122e86a97d33790c1b9b3ae07f91999ea8d684a2e296131dbc5b2257",
+    "D": "7a924c98d338395c0d2cae620e3ea9988fa041cc89e378da89d04cb98652ba5b",
+    "E": "50f3be09395582171708cbfb68f5a5ad36047508ded4efc60d12c5e550e827f4",
+    "F": "50f3be09395582171708cbfb68f5a5ad36047508ded4efc60d12c5e550e827f4",
+    "G": "6a5943528d2cfb89d903b49d3c10fcf594dfe2795cf297f0f9a55631e49d49d2",
+    "H": "6a5943528d2cfb89d903b49d3c10fcf594dfe2795cf297f0f9a55631e49d49d2",
+    "I": "7a924c98d338395c0d2cae620e3ea9988fa041cc89e378da89d04cb98652ba5b",
+    "J": "7bbb7cb6122e86a97d33790c1b9b3ae07f91999ea8d684a2e296131dbc5b2257",
+    "K": "7a924c98d338395c0d2cae620e3ea9988fa041cc89e378da89d04cb98652ba5b",
+    "L": "7bbb7cb6122e86a97d33790c1b9b3ae07f91999ea8d684a2e296131dbc5b2257",
+    "M": "50f3be09395582171708cbfb68f5a5ad36047508ded4efc60d12c5e550e827f4",
+    "N": "50f3be09395582171708cbfb68f5a5ad36047508ded4efc60d12c5e550e827f4",
+    "O": "6a5943528d2cfb89d903b49d3c10fcf594dfe2795cf297f0f9a55631e49d49d2",
+    "P": "6a5943528d2cfb89d903b49d3c10fcf594dfe2795cf297f0f9a55631e49d49d2"
+  },
+  "costs": {
+    "A": {
+      "spec": 356,
+      "spec_sha256": "5b4f2f1df8af0252743fccbd9666f57070a7d918cba9441ddeebbcacf3f1232c",
+      "tests": 0,
+      "fold": 136,
+      "report_sha256": "61fdd2c23300db0cc02fe8ae3c0348e4db6bc02be14e44cfd559773a0cb3009d",
+      "plain": {
+        "substrings": 11314,
+        "extra": 0,
+        "sign": "-",
+        "query": " l",
+        "original": 869,
+        "sha256": "a50313c29f599f00dd97590bd0b9baac2dcf36fb87ff0c43de343775afb6ce8e",
+        "whole": 639,
+        "special": 68,
+        "find": 22,
+        "read": 68
+      },
+      "mixed": {
+        "substrings": 19709,
+        "extra": 6,
+        "sign": "-",
+        "query": "2",
+        "original": 865,
+        "sha256": "33e1fd060c0810b7dcbc5225b72d4b2e57390fcbc6078711bb1ebf4537a4950c",
+        "whole": 635,
+        "special": 68,
+        "find": 16,
+        "read": 198
+      }
+    },
+    "B": {
+      "spec": 356,
+      "spec_sha256": "f87ebc17e7af44987c26d6cf5fc8d933759517579c04419c69a4e9d4bae5882e",
+      "tests": 0,
+      "fold": 125,
+      "report_sha256": "0ee8084b257c0f9c7e51bd40bfe526f358c8b0a850bf0c98676e46ba6fbc1845",
+      "plain": {
+        "substrings": 10372,
+        "extra": 0,
+        "sign": "-",
+        "query": " l",
+        "original": 843,
+        "sha256": "df1014eec3a266a19ef3ad320afa1f5ba06d6cf085d8f2006abec915641f9d1c",
+        "whole": 600,
+        "special": 69,
+        "find": 23,
+        "read": 69
+      },
+      "mixed": {
+        "substrings": 18858,
+        "extra": 7,
+        "sign": "-",
+        "query": "2",
+        "original": 857,
+        "sha256": "fa5bc8a654f1c509c1bee8e5ab1ecf6af3aaa1279e784ec6618ac402ba1dcf3d",
+        "whole": 614,
+        "special": 69,
+        "find": 16,
+        "read": 219
+      }
+    }
+  },
+  "seats": {
+    "A": [
+      0,
+      "AB",
+      "mixed_fold"
+    ],
+    "B": [
+      0,
+      "AB",
+      "plain_tests"
+    ],
+    "C": [
+      0,
+      "AB",
+      "mixed_tests"
+    ],
+    "D": [
+      0,
+      "AB",
+      "plain_fold"
+    ],
+    "E": [
+      1,
+      "BA",
+      "plain_fold"
+    ],
+    "F": [
+      1,
+      "BA",
+      "mixed_fold"
+    ],
+    "G": [
+      1,
+      "BA",
+      "plain_tests"
+    ],
+    "H": [
+      1,
+      "BA",
+      "mixed_tests"
+    ],
+    "I": [
+      2,
+      "AB",
+      "mixed_fold"
+    ],
+    "J": [
+      2,
+      "AB",
+      "mixed_tests"
+    ],
+    "K": [
+      2,
+      "AB",
+      "plain_fold"
+    ],
+    "L": [
+      2,
+      "AB",
+      "plain_tests"
+    ],
+    "M": [
+      3,
+      "BA",
+      "mixed_fold"
+    ],
+    "N": [
+      3,
+      "BA",
+      "plain_fold"
+    ],
+    "O": [
+      3,
+      "BA",
+      "plain_tests"
+    ],
+    "P": [
+      3,
+      "BA",
+      "mixed_tests"
+    ]
+  },
+  "ns_per_500_sets": [
+    12140381,
+    12111307,
+    12558482,
+    12174243,
+    12399232,
+    12094764,
+    11878216,
+    12286251,
+    12310678,
+    11948922,
+    12389908,
+    16112545,
+    12582778,
+    11990746,
+    11901470,
+    13355965,
+    12338671,
+    11865046,
+    12625693,
+    12179821,
+    12113140
+  ]
+}
