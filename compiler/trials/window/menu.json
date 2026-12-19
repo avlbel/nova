@@ -1,0 +1,39 @@
+{
+  "digest": "974c0c6287c8da2c975d1796895607d33dcfdb91cd2ce848ad00a898358714a9",
+  "prices": {
+    "ash": 33,
+    "birch": 34,
+    "cape": 37,
+    "delta": 37,
+    "ember": 32,
+    "frost": 36,
+    "grain": 35,
+    "hazel": 36,
+    "ink": 28,
+    "jade": 27,
+    "knoll": 38,
+    "lime": 37
+  },
+  "aid_tokens": {
+    "read": [
+      0,
+      0,
+      0
+    ],
+    "short": [
+      119,
+      119,
+      119
+    ],
+    "full": [
+      131,
+      131,
+      131
+    ],
+    "all": [
+      410,
+      410,
+      410
+    ]
+  }
+}
