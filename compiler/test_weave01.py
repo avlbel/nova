@@ -1,4 +1,4 @@
-"""Audit the P3 matched pair experiment without a tokenizer or external compilers."""
+"""Audit the P3 matched pair experiment with Python and a C11 compiler."""
 
 from collections import Counter
 import unittest
