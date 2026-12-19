@@ -121,3 +121,35 @@ fn probe() -> usize {
         # 2 rotated by 3 plus 3. Reversing evaluation would return 15.
         execute(c.build(True), "int main(void){ if(fn_probe()!=19)abort();return 0; }")
         self.assertTrue(c.info["probe"]["may_trap"])
+
+    def test_schedule(self):
+        from collections import Counter
+        from versus_c.bits.data import plan
+        counts = Counter(tuple(r[k] for k in ("op", "a", "b", "shape", "flip"))
+                         for r in plan())
+        self.assertEqual(len(counts), 270)
+        self.assertEqual(set(counts.values()), {20})
+
+    def test_bad_kernels(self):
+        from pathlib import Path
+        import subprocess as sp
+        import tempfile
+        from versus_c.bits.build import HERE
+        from versus_c.bits.data import files
+        src = """#include <stddef.h>
+void map_popcount(size_t n, size_t *a, size_t *k, size_t *out) {
+    for (size_t i = 0; i < n; ++i) out[i] = 1;
+    MUTATION
+}
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            list(files("tiny", [1,2], [4,5], d))
+            raw = (d/"tiny_popcount").read_bytes()
+            for mutation in ("", "out[1]=0;", "a[1]++;", "k[0]=0;", "out[n]++;", "a[-1]++;",
+                             "static int once; if (once++) out[0]=4;"):
+                with self.subTest(mutation=mutation):
+                    sp.run(["cc", "-DPLAIN", HERE/"driver.c", "-x", "c", "-", "-o", d/"app"],
+                           input=src.replace("MUTATION", mutation), text=True, check=True)
+                    p = sp.run([d/"app", "0", "2", "1"], input=raw, cwd=d, capture_output=True)
+                    self.assertEqual(p.returncode, -6 if mutation else 0)
