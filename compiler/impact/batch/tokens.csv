@@ -1,0 +1,8 @@
+case,exit,request,json,brief
+requested,1,213,727,256
+refusal,2,213,712,254
+narrow,1,213,687,248
+invalid,2,8,110,15
+double,1,30,174,42
+late,1,22,158,36
+long,1,841,2372,1638

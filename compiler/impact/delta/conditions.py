@@ -8,7 +8,8 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from impact.guards.extract import INPUT, Unsupported, pure
 from intervals01 import ranged
-from nova01 import Compiler, Error
+from impact.checked import definitions
+from nova01 import Error
 
 
 def expression(node, env):
@@ -25,8 +26,7 @@ def expression(node, env):
 
 
 def leaves(text, target):
-    compiler = Compiler(text)
-    compiler.build(library=True)
+    compiler = definitions(text)
     if compiler.records or compiler.entities or target not in compiler.fns:
         raise Unsupported("missing target or unsupported module")
     _, params, result, body = compiler.fns[target]

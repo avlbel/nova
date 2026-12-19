@@ -1,0 +1,226 @@
+{
+  "short": {
+    "ash": {
+      "status": "difference",
+      "x": 157,
+      "before": "25",
+      "after": "31",
+      "probes": [
+        157,
+        785,
+        786
+      ]
+    },
+    "birch": {
+      "status": "difference",
+      "x": 157,
+      "before": "25",
+      "after": "31",
+      "probes": [
+        157,
+        1,
+        2
+      ]
+    },
+    "cape": {
+      "status": "inconclusive",
+      "probes": [
+        7,
+        8,
+        9
+      ]
+    },
+    "delta": {
+      "status": "difference",
+      "x": 563,
+      "before": "0",
+      "after": "1",
+      "probes": [
+        563,
+        766,
+        969
+      ]
+    },
+    "ember": {
+      "status": "difference",
+      "x": 157,
+      "before": "8",
+      "after": {
+        "trap": "zero divisor",
+        "site": "8:13"
+      },
+      "probes": [
+        157,
+        7,
+        8
+      ]
+    },
+    "frost": {
+      "status": "difference",
+      "x": 157,
+      "before": "12",
+      "after": "15",
+      "probes": [
+        157,
+        7,
+        8
+      ]
+    },
+    "grain": {
+      "status": "inconclusive",
+      "probes": [
+        136,
+        137,
+        138
+      ]
+    },
+    "hazel": {
+      "status": "inconclusive",
+      "probes": [
+        136,
+        137,
+        138
+      ]
+    },
+    "ink": {
+      "status": "unknown",
+      "reason": "unsupported statement at 7:1"
+    },
+    "jade": {
+      "status": "unknown",
+      "reason": "unsupported statement at 7:1"
+    },
+    "knoll": {
+      "status": "difference",
+      "x": 947,
+      "before": "2",
+      "after": "0",
+      "probes": [
+        947,
+        42,
+        43
+      ]
+    },
+    "lime": {
+      "status": "difference",
+      "x": 947,
+      "before": "4",
+      "after": "5",
+      "probes": [
+        947,
+        42,
+        43
+      ]
+    }
+  },
+  "full": {
+    "ash": {
+      "status": "violation",
+      "required": true,
+      "observed": {
+        "x": 157,
+        "before": "25",
+        "after": "31"
+      },
+      "other_count": 5,
+      "examples": [
+        {
+          "x": 785,
+          "before": "13",
+          "after": "16"
+        },
+        {
+          "x": 786,
+          "before": "15",
+          "after": "18"
+        },
+        {
+          "x": 787,
+          "before": "17",
+          "after": "20"
+        }
+      ]
+    },
+    "birch": {
+      "status": "matches-on-domain",
+      "required": true,
+      "observed": {
+        "x": 157,
+        "before": "25",
+        "after": "31"
+      },
+      "other_count": 0,
+      "examples": []
+    },
+    "cape": {
+      "status": "same-on-domain",
+      "changed": 0
+    },
+    "delta": {
+      "status": "difference",
+      "x": 563,
+      "before": "0",
+      "after": "1",
+      "changed": 6
+    },
+    "ember": {
+      "status": "difference",
+      "x": 157,
+      "before": "8",
+      "after": {
+        "trap": "zero divisor",
+        "site": "8:13"
+      },
+      "changed": 1
+    },
+    "frost": {
+      "status": "matches-on-domain",
+      "required": true,
+      "observed": {
+        "x": 157,
+        "before": "12",
+        "after": "15"
+      },
+      "other_count": 0,
+      "examples": []
+    },
+    "grain": {
+      "status": "same-on-domain",
+      "changed": 0
+    },
+    "hazel": {
+      "status": "same-on-domain",
+      "changed": 0
+    },
+    "ink": {
+      "status": "unknown",
+      "reason": "unsupported statement at 7:1"
+    },
+    "jade": {
+      "status": "unknown",
+      "reason": "unsupported statement at 7:1"
+    },
+    "knoll": {
+      "status": "violation",
+      "required": false,
+      "observed": {
+        "x": 947,
+        "before": "2",
+        "after": "0"
+      },
+      "other_count": 0,
+      "examples": []
+    },
+    "lime": {
+      "status": "matches-on-domain",
+      "required": true,
+      "observed": {
+        "x": 947,
+        "before": "4",
+        "after": "5"
+      },
+      "other_count": 0,
+      "examples": []
+    }
+  }
+}

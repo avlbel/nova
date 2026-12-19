@@ -8,6 +8,10 @@ from impact.returns.effects import MAX
 
 
 class MixtureTests(unittest.TestCase):
+    def test_pinned_inputs(self):
+        from impact.mixture.study import verify_plans
+        verify_plans()
+
     def test_hashes(self):
         manifest_rows = list(manifest())
         self.assertEqual(len(manifest_rows), 1024)
