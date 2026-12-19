@@ -1,4 +1,4 @@
-"""The fixed pilot and accounting rules, no external toolchains required."""
+"""Protocol, eligibility and native destination checks for the fixed repair pilot."""
 import unittest
 from trials.repair.case import NAMES, convert, dialect, module, OLD, LIMITS
 from trials.repair.oracle import FIX, expected, client
@@ -62,3 +62,18 @@ class RepairTests(unittest.TestCase):
             counts = Counter((s, o, f) for i, j, s, o, f in plan(loop))
             self.assertEqual(len(counts), n*2)
             self.assertEqual(set(counts.values()), {rounds//2})
+
+    def test_published_results(self):
+        from contextlib import redirect_stdout
+        from io import StringIO
+        from trials.repair.case import HERE
+        from trials.repair.measure import report
+        for loop in (False, True):
+            with redirect_stdout(StringIO()) as out:
+                report(HERE/"loop" if loop else HERE, loop)
+            rows = {r.split()[0]: r.split()[1:] for r in out.getvalue().splitlines()[-7:]}
+            self.assertEqual(sum(int(r[2]) for r in rows.values()), 14)
+            self.assertEqual(sum(int(r[4]) for r in rows.values()), 8)
+            self.assertEqual(rows["nova"][5], "759.0")
+            self.assertEqual(rows["report"][5], "1096.5")
+            self.assertEqual(rows["goose"][5], "None")
