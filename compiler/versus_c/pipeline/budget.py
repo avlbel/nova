@@ -46,7 +46,7 @@ def audit(modes):
                 source=digest(text.encode()),
                 payload=digest(code.encode()),
                 size=len(code.encode()),
-                calls=[asdict(v) for v, _ in compiler.inlined],
+                calls=[asdict(v) for v, _ in getattr(compiler, "inlined", ())],
                 proofs=[asdict(v) for v in getattr(compiler, "proofs", ())],
                 plans=getattr(compiler, "plans", {}),
             )

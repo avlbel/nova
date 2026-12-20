@@ -99,8 +99,37 @@ class JoinTests(unittest.TestCase):
 
     def test_share_only_in_fast_loop(self):
         from versus_c.pipeline.reuse import Reuse
+
         for task in TASKS:
             k = 2 if task == "clock" else 1
             c = self.compare(typed(task), k, Reuse)
             self.assertEqual(c.done["run"].count("].f_value;"), 3)
         self.compare(source("stock"), 3, Reuse)
+
+    def test_inferred_store_requires_full_coverage(self):
+        from versus_c.pipeline.auto import Auto
+        from versus_c.pipeline.edits import edited
+
+        for text in (source("stock"), edited("stock"), edited("stock", True)):
+            c = self.compare(text, 1, Auto)
+            self.assertEqual(c.plans["run"]["inferred"], (0, 12285))
+            fast, slow = c.done["run"].split("} else {")
+            for name in ("boxes", "space"):
+                self.assertIn("fn_" + name + "(", slow)
+                self.assertNotIn("fn_" + name + "(", fast)
+            self.assertEqual(slow.count("for(;;)"), 3)
+        text = source("stock")
+        for before, after in (
+            ("let v =", "if xs[i] > 4 { return i }\n        let v ="),
+            ("rows[i] =", "rows[i+1] ="),
+            ("v + 23", "v - 23"),
+            ("v + 23", "v + 4294967295"),
+            ("let v =", "if i > 0 { break }\n        let v ="),
+            ("xs[i] % 4096", "xs[i]"),
+            ("rows[i].value", "rows[i+1].value"),
+        ):
+            self.compare(text.replace(before, after), 3, Auto)
+        extra = text.replace("value: usize", "value: usize\n    other: usize").replace(
+            "value: v", "value: v, other: v"
+        )
+        self.compare(extra, 3, Auto)

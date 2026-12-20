@@ -20,7 +20,7 @@ def counted(loop, index):
     return name(rhs.args[0]), statements[:-1]
 
 
-def projection(f, start, loop, index, records):
+def projection(f, start, loop, index, records, require_calls):
     need(start.op == "assign" and name(start.args[0]) == index and number(start.args[1]) == 0)
     owner, body = counted(loop, index)
     need(owner == records and len(body) == 1 and body[0].op == "assign")
@@ -33,7 +33,8 @@ def projection(f, start, loop, index, records):
     # A successful inlining means a pure return expression with all
     # intermediates, including divisions, proved safe for this exact use.
     key = f.owner_name, expr.pos, name(fn), args[0].pos
-    need(any((u.owner, u.call, u.target, u.argument) == key for u, _ in f.comp.inlined))
+    if require_calls:
+        need(any((u.owner, u.call, u.target, u.argument) == key for u, _ in f.comp.inlined))
     return output, body[0]
 
 
@@ -51,7 +52,7 @@ def pure(node, index, params, locals_):
         need(name(node) in locals_)
 
 
-def recognize(f, body):
+def recognize(f, body, *, require_calls=True):
     need(f.result == "usize" and len(body) == 7)
     init, supply, reset, left, again, right, ret = body
     need(init.op == "var")
@@ -67,8 +68,8 @@ def recognize(f, body):
     need(record.op == "record")
     tag, fields = record.args
     need(f.params.get(records) == f"&mut Array<{tag}>" and len(fields) == 1)
-    a, first = projection(f, reset, left, index, records)
-    b, second = projection(f, again, right, index, records)
+    a, first = projection(f, reset, left, index, records, require_calls)
+    b, second = projection(f, again, right, index, records, require_calls)
     need(len({records, a, b}) == 3)
     need(all(t == "&Array<usize>" or k in (records, a, b) for k, t in f.params.items()))
 
@@ -125,7 +126,7 @@ class Joined(ForceSplit):
         f = super().checked_function(k, params, ret, body)
         return self.join(f, k, params, body)
 
-    def join(self, f, k, params, body):
+    def join(self, f, k, params, body, fallback=None):
         try:
             count, first, second, store, total = recognize(f, body)
         except Unknown:
@@ -149,14 +150,16 @@ class Joined(ForceSplit):
         insert = (block(first) if one else []) + self.second_view(f, first, second, block)
         fast = lines[begin:cut] + insert + lines[cut:stop]
         guard = " && ".join(f"v_{x}->len == v_{count}->len" for x in params if x != count)
+        slow = lines[begin:end]
+        if fallback is not None:
+            # Only the combined producer/consumer path has the extra fact.
+            # Replay all original loops, including any full-width calls.
+            if not one:
+                return fallback
+            spans = fallback.statement_lines
+            slow = fallback.lines[spans[id(body[1])][0] : spans[id(body[5])][1]]
         f.lines = (
-            lines[:begin]
-            + [f"if ({guard}) {{"]
-            + fast
-            + ["} else {"]
-            + lines[begin:end]
-            + ["}"]
-            + lines[end:]
+            lines[:begin] + [f"if ({guard}) {{"] + fast + ["} else {"] + slow + ["}"] + lines[end:]
         )
         self.plans[k] = dict(passes=1 if one else 2, guard=guard, total=total)
         return f
