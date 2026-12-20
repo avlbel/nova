@@ -104,7 +104,8 @@ def exercise(task, exe, runner, bits, cases=series):
     assert array(kind).itemsize * 8 == bits and sys.byteorder == "little"
     for action, rows, caps, writes, stop in cases(task, 2**bits - 1):
         n = len(rows)
-        data = array(kind, pack(rows) + [0xACED1234] * (3 * n + 4))
+        marker = 2**bits - 1 if action == "T" else 0xACED1234
+        data = array(kind, pack(rows) + [marker] * (3 * n + 4))
         path.write_bytes(data.tobytes())
         p = sp.run(
             [*split(runner), str(exe), action, str(n), *map(str, caps)],

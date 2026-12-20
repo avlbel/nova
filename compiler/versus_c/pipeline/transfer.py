@@ -49,6 +49,19 @@ def tail_cases(task, top):
                     writes[n + i] = -(-value // 24)
                     writes[2 * n + i] = (-value) % 24
                 yield "P", rows, (n, n, n, m, n, n), writes, ""
+                # The tail now contains SIZE_MAX. Its first projection traps
+                # before the simultaneous error indexing the left output.
+                prefix = {k * n + i: 0 for k in (0, 1) for i in range(m)}
+                yield "T", rows, (n, m, 0, m, n, n), prefix, "6:13: Nova trap: overflow"
+                if m:
+                    # An earlier short output prevents reaching that tail.
+                    yield (
+                        "T",
+                        rows,
+                        (n, 0, 0, m, n, n),
+                        dict.fromkeys(range(m), 0),
+                        "23:9: Nova trap: index out of range",
+                    )
 
 
 def check(task, changed, exe, kernel):

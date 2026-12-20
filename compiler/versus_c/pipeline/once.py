@@ -128,7 +128,8 @@ def check(match, sanitize):
             equal = all(record[f] == saved[key][f] for f in ("binary", "assembly"))
             if match:
                 assert equal, key
-            print(name, tool, "checked", "identical" if equal else "different")
+            label = "sanitized" if sanitize else ("identical" if equal else "different")
+            print(name, tool, "checked", label)
 
 
 if __name__ == "__main__":
