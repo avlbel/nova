@@ -9,7 +9,7 @@ import tempfile
 import unittest
 
 from ir01 import optimize
-from nova01 import Compiler
+from nova01 import Compiler, Error
 from test_compact01 import LOOP
 from test_effects01 import trapped
 from test_native01 import execute
@@ -42,6 +42,30 @@ def command(*args):
 
 
 class Integration(unittest.TestCase):
+    def test_live_names_cover_current_row_suffix_and_backedge(self):
+        template = """struct S { x: i32 }
+fn f(test: bool) -> i32 {
+    var a = Array<S>()
+    a.push(S { x: 7 })
+    let r = &a[0]
+    BODY
+    return 0
+}"""
+        for body, site in [
+            ("a[0].x = r.x", "6:5"),
+            ("while test {\n let x = r.x\n if test { a.remove(0) }\n}", "8:12"),
+            ("if test { a.remove(0) }\nlet x = r.x", "6:15"),
+            ("if test { let x = r.x }\na.remove(0)", None),
+        ]:
+            for ir in (False, True):
+                text = template.replace("BODY", body)
+                if site:
+                    with self.assertRaises(Error) as err:
+                        compile_module(text, True, ir)
+                    self.assertEqual((err.exception.code, err.exception.pos), ("E_BORROW", site))
+                else:
+                    compile_module(text, True, ir)
+
     def test_existing_store_and_neighbors(self):
         for file, layout in (
             ("queue/entity/access/bind1", "Local"),

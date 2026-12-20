@@ -1120,7 +1120,9 @@ class Function:
             p = s.pos
             a = s.args
             future = suffix[len(body) - 1 - i]
-            self.live = future | set(s.names())
+            # The next suffix already includes this statement and the
+            # enclosing continuation. Loop bodies also see the back edge.
+            self.live = suffix[len(body) - i]
             if exits:
                 raise Error(p, "unreachable statement")
             if s.op in ("var", "let"):
