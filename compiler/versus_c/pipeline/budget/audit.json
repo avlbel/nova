@@ -1,0 +1,384 @@
+[
+  {
+    "mode": "force32",
+    "task": "clock",
+    "source": "aee577916c38905c7918cbba85e3ff50619d26548fa4c145e8d3b9c6553df9be",
+    "payload": "cf4c7e4febcece866d732bdf80d5d998ec699cf683a0badfdd770bddbf0397f5",
+    "size": 7424,
+    "calls": [
+      {
+        "owner": "run",
+        "target": "slot",
+        "call": "27:19",
+        "argument": "27:24",
+        "interval": [
+          0,
+          86399
+        ],
+        "mask": 131071
+      },
+      {
+        "owner": "run",
+        "target": "display",
+        "call": "33:20",
+        "argument": "33:28",
+        "interval": [
+          0,
+          86399
+        ],
+        "mask": 131071
+      }
+    ],
+    "proofs": [],
+    "plans": {}
+  },
+  {
+    "mode": "force32",
+    "task": "blend",
+    "source": "d3fd17b9d4b1817edce6a7f6388d4d4e01acb15313c588eaca38e5d3135ae949",
+    "payload": "5f8828b4d897e724bb1e1ba9b2ccead61678293f5762dc5ba25a03ecde8a0706",
+    "size": 7292,
+    "calls": [
+      {
+        "owner": "run",
+        "target": "pixel",
+        "call": "26:19",
+        "argument": "26:25",
+        "interval": [
+          0,
+          65535
+        ],
+        "mask": 65535
+      },
+      {
+        "owner": "run",
+        "target": "percent",
+        "call": "32:20",
+        "argument": "32:28",
+        "interval": [
+          0,
+          65535
+        ],
+        "mask": 65535
+      }
+    ],
+    "proofs": [],
+    "plans": {}
+  },
+  {
+    "mode": "force32",
+    "task": "stock",
+    "source": "99f59c82bba3ebfd5f2ef6ae32cdf6b3ef3b4c8ca571e4d2ddae3a6202896033",
+    "payload": "d2af398685dda42ad2457c98d9b3324e4e641156710e38ad9b1a0093e72fb179",
+    "size": 6242,
+    "calls": [],
+    "proofs": [],
+    "plans": {}
+  },
+  {
+    "mode": "partition",
+    "task": "clock",
+    "source": "aee577916c38905c7918cbba85e3ff50619d26548fa4c145e8d3b9c6553df9be",
+    "payload": "cf4c7e4febcece866d732bdf80d5d998ec699cf683a0badfdd770bddbf0397f5",
+    "size": 7424,
+    "calls": [
+      {
+        "owner": "run",
+        "target": "slot",
+        "call": "27:19",
+        "argument": "27:24",
+        "interval": [
+          0,
+          86399
+        ],
+        "mask": 131071
+      },
+      {
+        "owner": "run",
+        "target": "display",
+        "call": "33:20",
+        "argument": "33:28",
+        "interval": [
+          0,
+          86399
+        ],
+        "mask": 131071
+      }
+    ],
+    "proofs": [],
+    "plans": {}
+  },
+  {
+    "mode": "partition",
+    "task": "blend",
+    "source": "d3fd17b9d4b1817edce6a7f6388d4d4e01acb15313c588eaca38e5d3135ae949",
+    "payload": "4e1a63977f0662fc15327365f81844c6a879433bdbd0cbc6fbf177480d01e279",
+    "size": 7234,
+    "calls": [
+      {
+        "owner": "run",
+        "target": "pixel",
+        "call": "26:19",
+        "argument": "26:25",
+        "interval": [
+          0,
+          65535
+        ],
+        "mask": 65535
+      },
+      {
+        "owner": "run",
+        "target": "percent",
+        "call": "32:20",
+        "argument": "32:28",
+        "interval": [
+          0,
+          65535
+        ],
+        "mask": 65535
+      }
+    ],
+    "proofs": [
+      {
+        "owner": "run",
+        "write": "20:35",
+        "target": "int[0..65535]",
+        "pivot": "w",
+        "cases": 16,
+        "before": [
+          0,
+          126974
+        ],
+        "after": [
+          0,
+          65535
+        ]
+      }
+    ],
+    "plans": {}
+  },
+  {
+    "mode": "partition",
+    "task": "stock",
+    "source": "99f59c82bba3ebfd5f2ef6ae32cdf6b3ef3b4c8ca571e4d2ddae3a6202896033",
+    "payload": "d2af398685dda42ad2457c98d9b3324e4e641156710e38ad9b1a0093e72fb179",
+    "size": 6242,
+    "calls": [],
+    "proofs": [],
+    "plans": {}
+  },
+  {
+    "mode": "field",
+    "task": "clock",
+    "source": "aee577916c38905c7918cbba85e3ff50619d26548fa4c145e8d3b9c6553df9be",
+    "payload": "cf4c7e4febcece866d732bdf80d5d998ec699cf683a0badfdd770bddbf0397f5",
+    "size": 7424,
+    "calls": [
+      {
+        "owner": "run",
+        "target": "slot",
+        "call": "27:19",
+        "argument": "27:24",
+        "interval": [
+          0,
+          86399
+        ],
+        "mask": 131071
+      },
+      {
+        "owner": "run",
+        "target": "display",
+        "call": "33:20",
+        "argument": "33:28",
+        "interval": [
+          0,
+          86399
+        ],
+        "mask": 131071
+      }
+    ],
+    "proofs": [],
+    "plans": {}
+  },
+  {
+    "mode": "field",
+    "task": "blend",
+    "source": "d3fd17b9d4b1817edce6a7f6388d4d4e01acb15313c588eaca38e5d3135ae949",
+    "payload": "5f8828b4d897e724bb1e1ba9b2ccead61678293f5762dc5ba25a03ecde8a0706",
+    "size": 7292,
+    "calls": [
+      {
+        "owner": "run",
+        "target": "pixel",
+        "call": "26:19",
+        "argument": "26:25",
+        "interval": [
+          0,
+          65535
+        ],
+        "mask": 65535
+      },
+      {
+        "owner": "run",
+        "target": "percent",
+        "call": "32:20",
+        "argument": "32:28",
+        "interval": [
+          0,
+          65535
+        ],
+        "mask": 65535
+      }
+    ],
+    "proofs": [],
+    "plans": {}
+  },
+  {
+    "mode": "field",
+    "task": "stock",
+    "source": "4d562966e839724e2c0d910cadcb41942cbbb29956e5b73a1164805ebb8bf847",
+    "payload": "647c3d79caf81ea45585186d234277c793c376033c251428afbf11d243827de0",
+    "size": 6473,
+    "calls": [
+      {
+        "owner": "run",
+        "target": "boxes",
+        "call": "23:19",
+        "argument": "23:25",
+        "interval": [
+          0,
+          12285
+        ],
+        "mask": 16383
+      },
+      {
+        "owner": "run",
+        "target": "space",
+        "call": "29:20",
+        "argument": "29:26",
+        "interval": [
+          0,
+          12285
+        ],
+        "mask": 16383
+      }
+    ],
+    "proofs": [],
+    "plans": {}
+  },
+  {
+    "mode": "proof",
+    "task": "clock",
+    "source": "aee577916c38905c7918cbba85e3ff50619d26548fa4c145e8d3b9c6553df9be",
+    "payload": "cf4c7e4febcece866d732bdf80d5d998ec699cf683a0badfdd770bddbf0397f5",
+    "size": 7424,
+    "calls": [
+      {
+        "owner": "run",
+        "target": "slot",
+        "call": "27:19",
+        "argument": "27:24",
+        "interval": [
+          0,
+          86399
+        ],
+        "mask": 131071
+      },
+      {
+        "owner": "run",
+        "target": "display",
+        "call": "33:20",
+        "argument": "33:28",
+        "interval": [
+          0,
+          86399
+        ],
+        "mask": 131071
+      }
+    ],
+    "proofs": [],
+    "plans": {}
+  },
+  {
+    "mode": "proof",
+    "task": "blend",
+    "source": "d3fd17b9d4b1817edce6a7f6388d4d4e01acb15313c588eaca38e5d3135ae949",
+    "payload": "4e1a63977f0662fc15327365f81844c6a879433bdbd0cbc6fbf177480d01e279",
+    "size": 7234,
+    "calls": [
+      {
+        "owner": "run",
+        "target": "pixel",
+        "call": "26:19",
+        "argument": "26:25",
+        "interval": [
+          0,
+          65535
+        ],
+        "mask": 65535
+      },
+      {
+        "owner": "run",
+        "target": "percent",
+        "call": "32:20",
+        "argument": "32:28",
+        "interval": [
+          0,
+          65535
+        ],
+        "mask": 65535
+      }
+    ],
+    "proofs": [
+      {
+        "owner": "run",
+        "write": "20:35",
+        "target": "int[0..65535]",
+        "pivot": "w",
+        "cases": 16,
+        "before": [
+          0,
+          126974
+        ],
+        "after": [
+          0,
+          65535
+        ]
+      }
+    ],
+    "plans": {}
+  },
+  {
+    "mode": "proof",
+    "task": "stock",
+    "source": "4d562966e839724e2c0d910cadcb41942cbbb29956e5b73a1164805ebb8bf847",
+    "payload": "647c3d79caf81ea45585186d234277c793c376033c251428afbf11d243827de0",
+    "size": 6473,
+    "calls": [
+      {
+        "owner": "run",
+        "target": "boxes",
+        "call": "23:19",
+        "argument": "23:25",
+        "interval": [
+          0,
+          12285
+        ],
+        "mask": 16383
+      },
+      {
+        "owner": "run",
+        "target": "space",
+        "call": "29:20",
+        "argument": "29:26",
+        "interval": [
+          0,
+          12285
+        ],
+        "mask": 16383
+      }
+    ],
+    "proofs": [],
+    "plans": {}
+  }
+]
