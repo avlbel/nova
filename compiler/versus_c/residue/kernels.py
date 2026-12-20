@@ -111,9 +111,10 @@ def disassembly(exe, symbol):
 def build(folder, tool, kernel, sanitize=False, *, driver=programs.DRIVER):
     mode = kernel.mode
     if mode in ("rust", "go"):
-        assert not sanitize and driver == programs.DRIVER
+        assert not sanitize
         # The foreign libraries including their C driver use the archived build.
-        record = programs.build(folder, "B", mode, "", False, source=lambda *_: kernel.text)
+        record = programs.build(folder, "B", mode, "", False, source=lambda *_: kernel.text, driver=driver)
+        assert record["driver"] == digest(driver.read_bytes())
         elapsed = record["ns"]
         rendered = kernel.text
     else:
