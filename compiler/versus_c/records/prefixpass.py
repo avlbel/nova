@@ -41,6 +41,10 @@ def total_word(fn):
 
 
 class Prefix(Carry):
+    def suffix_view(self, original, first, second):
+        lo, hi = original.statement_lines[id(second)]
+        return original.lines[lo:hi]
+
     def join(self, f, k, params, body, fallback=None):
         def normal():
             return super(Prefix, self).join(f, k, params, body, fallback)
@@ -89,9 +93,8 @@ class Prefix(Carry):
         # write before its increment. No field bound applies in this loop.
         start, end = span(body[3])
         after = span(first)[1]
-        lo, hi = span(second)
         old = fallback.lines
-        suffix = old[start:after] + old[lo:hi] + old[after:end]
+        suffix = old[start:after] + self.suffix_view(fallback, first, second) + old[after:end]
         finish = span(body[5])[1]
         f.lines = (
             old[:begin]
@@ -105,3 +108,13 @@ class Prefix(Carry):
         )
         self.plans[k] = dict(passes=1, guard=guard, total=True, suffix=True)
         return f
+
+
+class Forward(Prefix):
+    def suffix_view(self, original, first, second):
+        def block(row):
+            a, b = original.statement_lines[id(row)]
+            return original.lines[a:b]
+
+        # All three arguments refer to the unmodified wide projections.
+        return self.second_view(original, first, second, block)

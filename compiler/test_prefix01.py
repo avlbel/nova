@@ -3,7 +3,7 @@
 import unittest
 from versus_c.records.bench import source, CALLS
 from versus_c.records.fieldpass import Carry
-from versus_c.records.prefixpass import Prefix, total_word
+from versus_c.records.prefixpass import Prefix, Forward, total_word
 
 
 class PrefixTests(unittest.TestCase):
@@ -28,6 +28,25 @@ class PrefixTests(unittest.TestCase):
         else:
             self.assertEqual(c.plans, old.plans)
         return c
+
+    def test_full_word_reuse(self):
+        for changed in (False, True):
+            text = source("page", changed)
+            a, b = Prefix(text), Forward(text)
+            first, second = a.build(True), b.build(True)
+            self.assertEqual(a.info, b.info)
+            self.assertEqual(a.plans, b.plans)
+            self.assertEqual(first.split("} else {")[-1], second.split("} else {")[-1])
+            self.assertEqual(first.split("for(;;){")[1], second.split("for(;;){")[1])
+            wide = second.split("for(;;){")[2].split("} else {")[0]
+            self.assertEqual(wide.count("].f_address"), 1)
+            self.assertIn("= fn_page(", wide)
+            self.assertIn("= fn_offset(", wide)
+            self.assertNotIn("uint32_t", wide)
+            self.assertNotIn("call_arg", wide)
+            for task in ("raster", "fare", "telemetry"):
+                src = source(task, changed)
+                self.assertEqual(Prefix(src).build(True), Forward(src).build(True))
 
     def test_domain(self):
         for task in CALLS:

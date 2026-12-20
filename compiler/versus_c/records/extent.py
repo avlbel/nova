@@ -99,10 +99,10 @@ def verify(changed, exe, kernel):
             assert invoke(exe, data)[0] == expected, (kernel.mode, n, k)
 
 
-def samples(changed):
+def samples(changed, lengths=LENGTHS, seed=201239):
     result = {}
-    for n in LENGTHS:
-        for order, rows in orders("page", n, 201239 + changed).items():
+    for n in lengths:
+        for order, rows in orders("page", n, seed + changed).items():
             for tag, count in zip(TAGS, (0, n // 2, n - 1, n), strict=True):
                 result[f"{n}-{tag}-{order}"] = (*batch(rows, count, changed), SIZES[n])
     return result
