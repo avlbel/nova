@@ -81,3 +81,35 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(
             [len(x) for x in part([(1, 2, i % 2) for i in range(40)])], [40, 20, 20, 20, 20]
         )
+
+    def test_inlining_preserves_entry(self):
+        from versus_c.pipeline.entry import annotate, ForceNarrow, PreventNarrow, NarrowCompiler
+
+        for task in TASKS:
+            text = source(task)
+            plain = NarrowCompiler(text)
+            code = plain.build(True)
+            for cls in (ForceNarrow, PreventNarrow):
+                c = cls(text)
+                self.assertEqual(c.build(True), annotate(code, plain.done["run"], cls.policy))
+                self.assertEqual(c.info, plain.info)
+                self.assertEqual(c.done, plain.done)
+        with self.assertRaises(ValueError):
+            annotate("xx", "x", "force")
+
+    def test_neighbor_changes_hidden_from_first_output(self):
+        from versus_c.pipeline.edits import edited, reference, revised
+        from versus_c.pipeline.manual import manual
+
+        for task, row in [
+            ("clock", (0, 15, 0)),
+            ("blend", (65535, 65535, 0)),
+            ("stock", (1, 0, 0)),
+        ]:
+            self.assertNotEqual(reference(task), manual(task))
+            self.assertNotEqual(source(task), edited(task))
+            good = revised(task, [row])
+            bad = revised(task, [row], True)
+            self.assertEqual(good[:2], bad[:2])
+            self.assertNotEqual(good[2], bad[2])
+        self.assertEqual(revised("clock", [(24, 60, 60)]), [TOP, TOP, 0])

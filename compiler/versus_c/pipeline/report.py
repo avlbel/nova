@@ -1,6 +1,5 @@
 """Prespecified gates and descriptive costs across distinct builds."""
 
-from collections import Counter
 from pathlib import Path
 from statistics import median
 import sys
