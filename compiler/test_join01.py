@@ -78,3 +78,21 @@ class JoinTests(unittest.TestCase):
                 text = typed("stock")
                 self.assertIn(before, text)
                 self.compare(text.replace(before, after), 3)
+
+    def test_driver_visibility_only(self):
+        from versus_c.pipeline.aliasing import bridge, BRIDGE, BOTH, suite
+
+        self.assertEqual(bridge(False, False), BRIDGE)
+        self.assertEqual(BOTH.count("restrict "), 2)
+        for case in suite().cases.values():
+            a = case.kernels
+            for key, base in (
+                ("plain", "c"),
+                ("both", "joined"),
+                ("input", "joined"),
+                ("output", "joined"),
+                ("proof_r", "proof"),
+            ):
+                left, right = a[key].generate(), a[base].generate()
+                self.assertNotEqual(left, right)
+                self.assertEqual(left.replace("restrict ", ""), right.replace("restrict ", ""))
