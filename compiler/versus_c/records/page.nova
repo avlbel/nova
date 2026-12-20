@@ -1,0 +1,35 @@
+struct Record {
+    address: usize
+}
+
+fn page(v: usize) -> usize {
+    return v / 128
+}
+
+fn offset(v: usize) -> usize {
+    return v % 128
+}
+
+fn run(xs: &Array<usize>, ys: &Array<usize>, zs: &Array<usize>, rows: &mut Array<Record>, left: &mut Array<usize>, right: &mut Array<usize>) -> usize {
+    var i: usize = 0
+    while i < xs.len {
+        let block = xs[i] % 65536
+        let origin = ys[i] % 256
+        let delta = zs[i] % 16
+        rows[i] = Record { address: block * 256 + origin + delta }
+        i = i + 1
+    }
+
+    i = 0
+    while i < rows.len {
+        left[i] = page(rows[i].address)
+        i = i + 1
+    }
+
+    i = 0
+    while i < rows.len {
+        right[i] = offset(rows[i].address)
+        i = i + 1
+    }
+    return i
+}
