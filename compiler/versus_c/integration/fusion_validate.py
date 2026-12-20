@@ -11,6 +11,7 @@ from test_irfusion01 import RANGE, FLIGHTS, MULTI
 MODES = {
     "base": (),
     "both": ("--opt-ir",),
+    "wide": ("--opt-ir", "--no-ir-pack"),
     "lookup": ("--opt-ir", "--ir-fusion", "lookup"),
     "stream": ("--opt-ir", "--ir-fusion", "stream"),
 }
