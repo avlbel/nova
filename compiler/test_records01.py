@@ -90,3 +90,18 @@ class RecordTests(unittest.TestCase):
             self.assertEqual((got[3], got[5]), views("page", (top,), True))
             for task in ("page", "fare", "raster", "telemetry"):
                 self.assertTrue(any("index out of range" in c[-1] for c in cases(task, False, top)))
+
+    def test_controls_preserve_width_and_isolate_rejections(self):
+        from versus_c.records.controls import MODES, kernels, wide
+
+        for case in CALLS:
+            apps = kernels(case, False, MODES, ())
+            self.assertEqual(wide(case).text, apps["c"].text.replace("uint32_t", "size_t"))
+            self.assertEqual(
+                apps["entry"].generate() == apps["once"].generate(), case in ("fare", "telemetry")
+            )
+            self.assertEqual(
+                apps["word"].generate() == apps["once"].generate(), case in ("fare", "telemetry")
+            )
+            for key in ("entry", "word", "once"):
+                self.assertEqual(apps[key].generate().count("always_inline"), 1)
