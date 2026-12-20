@@ -1,0 +1,36 @@
+struct Record {
+    value: int[0..65535]
+}
+
+fn pixel(v: usize) -> usize {
+    return (v * 255 + 32767) / 65535
+}
+
+fn percent(v: usize) -> usize {
+    return (v * 100 + 32767) / 65535
+}
+
+fn run(xs: &Array<usize>, ys: &Array<usize>, zs: &Array<usize>, rows: &mut Array<Record>, left: &mut Array<usize>, right: &mut Array<usize>) -> usize {
+    var i: usize = 0
+    while i < xs.len {
+        let a = xs[i] % 65536
+        let b = ys[i] % 65536
+        let w = zs[i] % 16
+        let v = (a * (16 - w) + b * w) / 16
+        rows[i] = Record { value: v }
+        i = i + 1
+    }
+
+    i = 0
+    while i < rows.len {
+        left[i] = pixel(rows[i].value)
+        i = i + 1
+    }
+
+    i = 0
+    while i < rows.len {
+        right[i] = percent(rows[i].value)
+        i = i + 1
+    }
+    return i
+}
