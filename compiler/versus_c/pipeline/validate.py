@@ -16,7 +16,11 @@ from versus_c.pipeline.measure import TASKS, COMPILERS, source
 from versus_c.pipeline.inputs import expected, pack, edges
 
 INDEX = {"clock": (21, 27, 33), "blend": (20, 26, 32), "stock": (17, 23, 29)}
-FNS = {"clock": ("slot", "display"), "blend": ("pixel", "percent"), "stock": ("boxes", "space")}
+FNS = {
+    "clock": ("slot", "display"),
+    "blend": ("pixel", "percent"),
+    "stock": ("boxes", "space"),
+}
 
 DRIVER = """
 #include <fcntl.h>
@@ -25,7 +29,7 @@ DRIVER = """
 _Static_assert(sizeof(size_t)*8==WIDTH,"width");
 _Static_assert(sizeof(size_t)==sizeof(S_Record),"layout");
 int main(int argc,char **argv){
-    if(argc!=6) return 2;
+    if(argc!=6 && argc!=9) return 2;
     int fd=open("state",O_RDWR);
     if(fd<0) return 3;
     size_t n=strtoull(argv[2],NULL,10), bytes=(6*n+4)*sizeof(size_t);
@@ -33,6 +37,7 @@ int main(int argc,char **argv){
     if(data==MAP_FAILED) return 4;
     size_t *out=data+3*n;
     Array_0_usize xs={.data=data,.len=n},ys={.data=data+n,.len=n},zs={.data=data+2*n,.len=n};
+    if(argc==9){xs.len=atoi(argv[6]);ys.len=atoi(argv[7]);zs.len=atoi(argv[8]);}
     Array_0_Record rows={.data=(S_Record *)out,.len=atoi(argv[3])};
     Array_0_usize l={.data=out+n,.len=atoi(argv[4])},r={.data=out+2*n,.len=atoi(argv[5])};
     if(*argv[1]=='L') out[0]=fn_FIRST(data[0]);
@@ -92,14 +97,15 @@ def series(task, top):
                 yield "P", data, caps, writes, error
 
 
-def exercise(task, exe, runner, bits):
+def exercise(task, exe, runner, bits, cases=series):
     counts = Counter()
     path = exe.parent / "state"
     kind = "I" if bits == 32 else "Q"
     assert array(kind).itemsize * 8 == bits and sys.byteorder == "little"
-    for action, rows, caps, writes, stop in series(task, 2**bits - 1):
+    for action, rows, caps, writes, stop in cases(task, 2**bits - 1):
         n = len(rows)
-        data = array(kind, pack(rows) + [0xACED1234] * (3 * n + 4))
+        marker = 2**bits - 1 if action == "T" else 0xACED1234
+        data = array(kind, pack(rows) + [marker] * (3 * n + 4))
         path.write_bytes(data.tobytes())
         p = sp.run(
             [*split(runner), str(exe), action, str(n), *map(str, caps)],
@@ -128,18 +134,27 @@ def exercise(task, exe, runner, bits):
     return counts
 
 
-def validate(cc, bits, runner, sanitize, compilers=COMPILERS):
+def validate(
+    cc,
+    bits,
+    runner,
+    sanitize,
+    compilers=COMPILERS,
+    program=source,
+    cases=series,
+    tasks=TASKS,
+):
     flags = (
         ["-fsanitize=address,undefined", "-fno-sanitize-recover=all", "-no-pie"] if sanitize else []
     )
     counts = Counter()
     with tempfile.TemporaryDirectory() as work:
         exe = Path(work) / "app"
-        for task in TASKS:
+        for task in tasks:
             a, b = FNS[task]
             tail = DRIVER.replace("FIRST", a).replace("SECOND", b).replace("WIDTH", str(bits))
             for mode, cls in compilers.items():
-                c = cls(source(task))
+                c = cls(program(task))
                 code = c.build(True)
                 if mode == "base":
                     base = c
@@ -147,17 +162,27 @@ def validate(cc, bits, runner, sanitize, compilers=COMPILERS):
                     assert base.info == c.info
                     assert all(c.done[k] == base.done[k] for k in FNS[task])
                 sp.run(
-                    [*split(cc), "-std=c11", "-O3", *flags, "-x", "c", "-", "-o", str(exe)],
+                    [
+                        *split(cc),
+                        "-std=c11",
+                        "-O3",
+                        *flags,
+                        "-x",
+                        "c",
+                        "-",
+                        "-o",
+                        str(exe),
+                    ],
                     input=(code + tail).encode(),
                     timeout=90,
                     check=True,
                 )
-                counts.update(exercise(task, exe, runner, bits))
+                counts.update(exercise(task, exe, runner, bits, cases))
                 counts["builds"] += 1
     return dict(counts)
 
 
-def cli(compilers=COMPILERS):
+def cli(compilers=COMPILERS, program=source, **options):
     p = argparse.ArgumentParser()
     p.add_argument("--bits", type=int, choices=(32, 64), default=64)
     p.add_argument("--cc", default="cc")
@@ -166,7 +191,11 @@ def cli(compilers=COMPILERS):
     args = p.parse_args()
     if not __debug__:
         p.error("keep assertions")
-    print(args.bits, validate(**vars(args), compilers=compilers), flush=True)
+    print(
+        args.bits,
+        validate(**vars(args), compilers=compilers, program=program, **options),
+        flush=True,
+    )
 
 
 if __name__ == "__main__":

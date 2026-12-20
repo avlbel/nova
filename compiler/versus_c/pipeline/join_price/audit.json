@@ -1,0 +1,383 @@
+[
+  {
+    "mode": "proof",
+    "task": "clock",
+    "source": "aee577916c38905c7918cbba85e3ff50619d26548fa4c145e8d3b9c6553df9be",
+    "payload": "cf4c7e4febcece866d732bdf80d5d998ec699cf683a0badfdd770bddbf0397f5",
+    "size": 7424,
+    "calls": [
+      {
+        "owner": "run",
+        "target": "slot",
+        "call": "27:19",
+        "argument": "27:24",
+        "interval": [
+          0,
+          86399
+        ],
+        "mask": 131071
+      },
+      {
+        "owner": "run",
+        "target": "display",
+        "call": "33:20",
+        "argument": "33:28",
+        "interval": [
+          0,
+          86399
+        ],
+        "mask": 131071
+      }
+    ],
+    "proofs": [],
+    "plans": {}
+  },
+  {
+    "mode": "proof",
+    "task": "blend",
+    "source": "d3fd17b9d4b1817edce6a7f6388d4d4e01acb15313c588eaca38e5d3135ae949",
+    "payload": "4e1a63977f0662fc15327365f81844c6a879433bdbd0cbc6fbf177480d01e279",
+    "size": 7234,
+    "calls": [
+      {
+        "owner": "run",
+        "target": "pixel",
+        "call": "26:19",
+        "argument": "26:25",
+        "interval": [
+          0,
+          65535
+        ],
+        "mask": 65535
+      },
+      {
+        "owner": "run",
+        "target": "percent",
+        "call": "32:20",
+        "argument": "32:28",
+        "interval": [
+          0,
+          65535
+        ],
+        "mask": 65535
+      }
+    ],
+    "proofs": [
+      {
+        "owner": "run",
+        "write": "20:35",
+        "target": "int[0..65535]",
+        "pivot": "w",
+        "cases": 16,
+        "before": [
+          0,
+          126974
+        ],
+        "after": [
+          0,
+          65535
+        ]
+      }
+    ],
+    "plans": {}
+  },
+  {
+    "mode": "proof",
+    "task": "stock",
+    "source": "4d562966e839724e2c0d910cadcb41942cbbb29956e5b73a1164805ebb8bf847",
+    "payload": "647c3d79caf81ea45585186d234277c793c376033c251428afbf11d243827de0",
+    "size": 6473,
+    "calls": [
+      {
+        "owner": "run",
+        "target": "boxes",
+        "call": "23:19",
+        "argument": "23:25",
+        "interval": [
+          0,
+          12285
+        ],
+        "mask": 16383
+      },
+      {
+        "owner": "run",
+        "target": "space",
+        "call": "29:20",
+        "argument": "29:26",
+        "interval": [
+          0,
+          12285
+        ],
+        "mask": 16383
+      }
+    ],
+    "proofs": [],
+    "plans": {}
+  },
+  {
+    "mode": "two",
+    "task": "clock",
+    "source": "aee577916c38905c7918cbba85e3ff50619d26548fa4c145e8d3b9c6553df9be",
+    "payload": "f93c73b0aa4e9157e33ec02121e74c0b4eb3c26a16016bbb656bf71f88ca947b",
+    "size": 8653,
+    "calls": [
+      {
+        "owner": "run",
+        "target": "slot",
+        "call": "27:19",
+        "argument": "27:24",
+        "interval": [
+          0,
+          86399
+        ],
+        "mask": 131071
+      },
+      {
+        "owner": "run",
+        "target": "display",
+        "call": "33:20",
+        "argument": "33:28",
+        "interval": [
+          0,
+          86399
+        ],
+        "mask": 131071
+      }
+    ],
+    "proofs": [],
+    "plans": {
+      "run": {
+        "passes": 2,
+        "guard": "v_ys->len == v_xs->len && v_zs->len == v_xs->len && v_rows->len == v_xs->len && v_left->len == v_xs->len && v_right->len == v_xs->len",
+        "total": false
+      }
+    }
+  },
+  {
+    "mode": "two",
+    "task": "blend",
+    "source": "d3fd17b9d4b1817edce6a7f6388d4d4e01acb15313c588eaca38e5d3135ae949",
+    "payload": "ead2f9ceff808e93e97bbf038db635afbf78f9aace35d9bb52cecc73c7f1de2f",
+    "size": 8475,
+    "calls": [
+      {
+        "owner": "run",
+        "target": "pixel",
+        "call": "26:19",
+        "argument": "26:25",
+        "interval": [
+          0,
+          65535
+        ],
+        "mask": 65535
+      },
+      {
+        "owner": "run",
+        "target": "percent",
+        "call": "32:20",
+        "argument": "32:28",
+        "interval": [
+          0,
+          65535
+        ],
+        "mask": 65535
+      }
+    ],
+    "proofs": [
+      {
+        "owner": "run",
+        "write": "20:35",
+        "target": "int[0..65535]",
+        "pivot": "w",
+        "cases": 16,
+        "before": [
+          0,
+          126974
+        ],
+        "after": [
+          0,
+          65535
+        ]
+      }
+    ],
+    "plans": {
+      "run": {
+        "passes": 2,
+        "guard": "v_ys->len == v_xs->len && v_zs->len == v_xs->len && v_rows->len == v_xs->len && v_left->len == v_xs->len && v_right->len == v_xs->len",
+        "total": true
+      }
+    }
+  },
+  {
+    "mode": "two",
+    "task": "stock",
+    "source": "4d562966e839724e2c0d910cadcb41942cbbb29956e5b73a1164805ebb8bf847",
+    "payload": "bc929a470dd1e95d5499f0e170e5b9e70ff3ce8d3f06d979011ca43430b96ec7",
+    "size": 7681,
+    "calls": [
+      {
+        "owner": "run",
+        "target": "boxes",
+        "call": "23:19",
+        "argument": "23:25",
+        "interval": [
+          0,
+          12285
+        ],
+        "mask": 16383
+      },
+      {
+        "owner": "run",
+        "target": "space",
+        "call": "29:20",
+        "argument": "29:26",
+        "interval": [
+          0,
+          12285
+        ],
+        "mask": 16383
+      }
+    ],
+    "proofs": [],
+    "plans": {
+      "run": {
+        "passes": 2,
+        "guard": "v_ys->len == v_xs->len && v_zs->len == v_xs->len && v_rows->len == v_xs->len && v_left->len == v_xs->len && v_right->len == v_xs->len",
+        "total": true
+      }
+    }
+  },
+  {
+    "mode": "joined",
+    "task": "clock",
+    "source": "aee577916c38905c7918cbba85e3ff50619d26548fa4c145e8d3b9c6553df9be",
+    "payload": "f93c73b0aa4e9157e33ec02121e74c0b4eb3c26a16016bbb656bf71f88ca947b",
+    "size": 8653,
+    "calls": [
+      {
+        "owner": "run",
+        "target": "slot",
+        "call": "27:19",
+        "argument": "27:24",
+        "interval": [
+          0,
+          86399
+        ],
+        "mask": 131071
+      },
+      {
+        "owner": "run",
+        "target": "display",
+        "call": "33:20",
+        "argument": "33:28",
+        "interval": [
+          0,
+          86399
+        ],
+        "mask": 131071
+      }
+    ],
+    "proofs": [],
+    "plans": {
+      "run": {
+        "passes": 2,
+        "guard": "v_ys->len == v_xs->len && v_zs->len == v_xs->len && v_rows->len == v_xs->len && v_left->len == v_xs->len && v_right->len == v_xs->len",
+        "total": false
+      }
+    }
+  },
+  {
+    "mode": "joined",
+    "task": "blend",
+    "source": "d3fd17b9d4b1817edce6a7f6388d4d4e01acb15313c588eaca38e5d3135ae949",
+    "payload": "ec442f428274e5a5f516b72fe702c2da87f2d798a7ce4ad9fc768fb9582c7415",
+    "size": 9550,
+    "calls": [
+      {
+        "owner": "run",
+        "target": "pixel",
+        "call": "26:19",
+        "argument": "26:25",
+        "interval": [
+          0,
+          65535
+        ],
+        "mask": 65535
+      },
+      {
+        "owner": "run",
+        "target": "percent",
+        "call": "32:20",
+        "argument": "32:28",
+        "interval": [
+          0,
+          65535
+        ],
+        "mask": 65535
+      }
+    ],
+    "proofs": [
+      {
+        "owner": "run",
+        "write": "20:35",
+        "target": "int[0..65535]",
+        "pivot": "w",
+        "cases": 16,
+        "before": [
+          0,
+          126974
+        ],
+        "after": [
+          0,
+          65535
+        ]
+      }
+    ],
+    "plans": {
+      "run": {
+        "passes": 1,
+        "guard": "v_ys->len == v_xs->len && v_zs->len == v_xs->len && v_rows->len == v_xs->len && v_left->len == v_xs->len && v_right->len == v_xs->len",
+        "total": true
+      }
+    }
+  },
+  {
+    "mode": "joined",
+    "task": "stock",
+    "source": "4d562966e839724e2c0d910cadcb41942cbbb29956e5b73a1164805ebb8bf847",
+    "payload": "a8ba42a9bfda3a24d34f9e9c5b1b1f98cc07c044123e96d9674a98db94daa75f",
+    "size": 8411,
+    "calls": [
+      {
+        "owner": "run",
+        "target": "boxes",
+        "call": "23:19",
+        "argument": "23:25",
+        "interval": [
+          0,
+          12285
+        ],
+        "mask": 16383
+      },
+      {
+        "owner": "run",
+        "target": "space",
+        "call": "29:20",
+        "argument": "29:26",
+        "interval": [
+          0,
+          12285
+        ],
+        "mask": 16383
+      }
+    ],
+    "proofs": [],
+    "plans": {
+      "run": {
+        "passes": 1,
+        "guard": "v_ys->len == v_xs->len && v_zs->len == v_xs->len && v_rows->len == v_xs->len && v_left->len == v_xs->len && v_right->len == v_xs->len",
+        "total": true
+      }
+    }
+  }
+]
