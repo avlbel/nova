@@ -30,12 +30,13 @@ PAIRS = (
 class Count:
     text: str
     mode: str
+    bridge: str = keys.BRIDGE
 
     def generate(self):
         with tempfile.TemporaryDirectory() as work:
             path = Path(work) / "task.nova"
             path.write_text(self.text)
-            return emit(path, self.mode) + keys.BRIDGE
+            return emit(path, self.mode) + self.bridge
 
 
 def suite():
