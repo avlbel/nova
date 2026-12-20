@@ -12,6 +12,23 @@ from test_ircount01 import TALLY, FILTER, SIMPLE
 from versus_c.count.proof import generate
 
 
+def check_copies(before, after, sites, fused):
+    """For the selected increment require removal in every emitted copy."""
+    assert len(set(sites)) == len(sites)
+    lines = before.splitlines(keepends=True)
+    for site in sites:
+        suffix = f',"overflow","{site}");'
+        copies = [
+            i
+            for i, line in enumerate(lines)
+            if line.startswith("check(") and line.rstrip().endswith(suffix)
+        ]
+        assert len(copies) == 1 + int(fused) and suffix not in after, (site, copies)
+        for i in copies:
+            lines[i] = "\n" if lines[i].endswith("\n") else ""
+    assert "".join(lines) == after
+
+
 def audit(cli):
     rows = []
     with tempfile.TemporaryDirectory() as work:
@@ -52,6 +69,9 @@ def audit(cli):
                         assert t["overflow_checks_removed"] == base.trace[fn][
                             "overflow_checks_removed"
                         ] + len(sites)
+                        check_copies(
+                            base.done[fn], compiler.done[fn], sites, t["fused"]
+                        )
                         if not sites:
                             assert base.done[fn] == compiler.done[fn]
                         else:
