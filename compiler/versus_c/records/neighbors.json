@@ -1,0 +1,140 @@
+[
+  {
+    "task": "raster",
+    "sources": [
+      "afee50b265d5c88ce1ad0bc5914551153b5874fc8f1244d9084eddcdbadddb2f",
+      "da5288b1c19bf1e4b8ab30a8c07ae570be90c5496dc350864f21b0768d8c152b",
+      "6ffbeefba0cca5abe64d1b5f63c83c790ac36ed6432b86ded0655c1eab726bff"
+    ],
+    "signatures_and_effects_equal": true,
+    "samples": 8192,
+    "changes": [
+      8150,
+      7855
+    ],
+    "defects": [
+      0,
+      7855
+    ],
+    "example": [
+      [
+        3,
+        3,
+        3
+      ],
+      [
+        3
+      ],
+      1,
+      4,
+      0
+    ],
+    "input": 291,
+    "read": 60,
+    "output": 60
+  },
+  {
+    "task": "fare",
+    "sources": [
+      "27ad452fcf76bdcf87d9706a5b42501824a5585dcaceb2d7d851ac435125199e",
+      "8b94b39a2a7acd637dcc018d3e46f064e105e0f2e1f0ead380cd1f3a9e64cf31",
+      "db840492e96b7ddff3011189f8982e3d78de94957f9c852e2ed7bba541d39c15"
+    ],
+    "signatures_and_effects_equal": true,
+    "samples": 8192,
+    "changes": [
+      8097,
+      8097
+    ],
+    "defects": [
+      0,
+      8097
+    ],
+    "example": [
+      [
+        6,
+        1,
+        0
+      ],
+      [
+        6
+      ],
+      1,
+      7,
+      6
+    ],
+    "input": 265,
+    "read": 52,
+    "output": 52
+  },
+  {
+    "task": "page",
+    "sources": [
+      "a1c535e2489c296ca50cf3dbbddcff5ddd52b01dafbc4e90178f8a8ae6a5370e",
+      "ab99d05d403d66047f12cc6503f9de9807ac057837125fed4b569dbb8bf8cdc9",
+      "2feba5caae9edeb85f8c5d54342cdcc5d2780898461b527da0d634d36ad5d9ce"
+    ],
+    "signatures_and_effects_equal": true,
+    "samples": 8192,
+    "changes": [
+      7942,
+      5371
+    ],
+    "defects": [
+      0,
+      5371
+    ],
+    "example": [
+      [
+        0,
+        128,
+        0
+      ],
+      [
+        128
+      ],
+      0,
+      128,
+      0
+    ],
+    "input": 243,
+    "read": 34,
+    "output": 34
+  },
+  {
+    "task": "telemetry",
+    "sources": [
+      "9b9a4308b9bed6aad05d8284c8fe617acd68de0eb5f7196293ed349fb03e8cdf",
+      "84e5cb12ef60a730ba6b8490b0f584b84b59fdb2edd25ac7f7ffed919c3b7d52",
+      "20ce261f6172ec973d44d5502f744418546d9779521479dfec0c585e2563b90d"
+    ],
+    "signatures_and_effects_equal": true,
+    "samples": 8192,
+    "changes": [
+      7499,
+      0
+    ],
+    "defects": [
+      0,
+      8060
+    ],
+    "example": [
+      [
+        16,
+        3,
+        0,
+        16
+      ],
+      [
+        48,
+        16
+      ],
+      0,
+      1,
+      0
+    ],
+    "input": 261,
+    "read": 35,
+    "output": 35
+  }
+]
