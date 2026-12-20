@@ -98,7 +98,10 @@ def inspect(study, root=None, skip=()):
                     row[field] == saved[key][field] for field in ("payload", "binary", "assembly")
                 ), key
             body = disassembly(folder / "app", "batch")
-            calls = re.findall(r"(?:jmp|call)\s+\w+ <(fn_run[^>]*)>", body)
+            calls = re.findall(r"(?:jmp|call)\s+\w+ <((?:fn_run|columns)[^>]*)>", body)
+            for target in set(calls):
+                if target.startswith("columns"):
+                    body += disassembly(folder / "app", target)
             ops = set(re.findall(r"\b(vp(?:add|mul|and|sub|sr|sl)\w+)", body))
             print(
                 name,
