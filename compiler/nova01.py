@@ -1291,19 +1291,33 @@ def main():
         action="store_true",
         help="allow missing main when checking or emitting C",
     )
-    parser.add_argument(
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument(
         "--opt-ranges",
         action="store_true",
         help="specialize proved counted loops with a checked fallback",
     )
+    modes.add_argument("--opt-ir", action="store_true",
+                       help="enable experimental structured IR with local Store specialization")
+    parser.add_argument("--no-ir-pack", action="store_true",
+                        help="disable local array packing with --opt-ir")
+    parser.add_argument("--no-ir-eliminate", action="store_true",
+                        help="disable removal of proven checks with --opt-ir")
     parser.add_argument("--no-compact", action="store_true",
                         help="disable automatic local Store specialization")
     args = parser.parse_args()
     if args.library and not (args.check or args.emit_c or args.inspect):
         parser.error("--library requires --check, --inspect or --emit-c")
+    if (args.no_ir_pack or args.no_ir_eliminate) and not args.opt_ir:
+        parser.error("--no-ir-pack and --no-ir-eliminate require --opt-ir")
     try:
-        comp = Compiler(args.source.read_text(encoding="utf8"), args.opt_ranges,
-                        compact=not args.no_compact)
+        source = args.source.read_text(encoding="utf8")
+        if args.opt_ir:
+            from ir01 import optimize
+            comp, _ = optimize(source, compact=not args.no_compact, library=args.library,
+                               pack=not args.no_ir_pack, eliminate=not args.no_ir_eliminate)
+        else:
+            comp = Compiler(source, args.opt_ranges, compact=not args.no_compact)
         code = comp.build(args.library)
         if args.check:
             return 0
@@ -1311,6 +1325,11 @@ def main():
         if out and out.resolve() == args.source.resolve():
             parser.error("would overwrite source")
         if args.inspect or args.emit_c:
+            if args.inspect and args.opt_ir:
+                fields = ("storage_bits", "index_checks_removed", "overflow_checks_removed",
+                          "deferred")
+                for name, result in comp.trace.items():
+                    comp.info[name]["ir"] = {k: result[k] for k in fields if k in result}
             text = json.dumps(comp.info, indent=2) + "\n" if args.inspect else code
             if out:
                 out.write_text(text, encoding="utf8")
