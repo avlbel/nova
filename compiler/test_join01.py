@@ -133,3 +133,22 @@ class JoinTests(unittest.TestCase):
             "value: v", "value: v, other: v"
         )
         self.compare(extra, 3, Auto)
+
+    def test_single_pass_matches_checked_expansion(self):
+        from versus_c.pipeline.once import Once, equivalent
+        from versus_c.pipeline.auto import Auto
+
+        for task in TASKS:
+            for text in (source(task), typed(task), edited(task), edited(task, True)):
+                equivalent(text)
+        for before, after in (
+            ("v + 23", "v - 23"),
+            ("rows[i].value", "rows[i+1].value"),
+            ("xs[i] % 4096", "xs[i]"),
+            ("xs[i] % 4096", "xs[i] % 17"),
+            ("rows[i] =", "rows[i+1] ="),
+        ):
+            text = source("stock").replace(before, after)
+            equivalent(text)
+            for cls in (Once, Auto):
+                self.compare(text, 1 if after.endswith("% 17") else 3, cls)
