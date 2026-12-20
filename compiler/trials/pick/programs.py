@@ -111,7 +111,7 @@ void batch(size_t n, size_t *a, size_t *dst) {
 """
 
 
-def build(folder, m, mode, code, instrument, *, source=source):
+def build(folder, m, mode, code, instrument, *, source=source, driver=DRIVER):
     if instrument and mode in ("rust","go"):
         raise ValueError("foreign libraries not instrumented")
     folder.mkdir()
@@ -125,9 +125,9 @@ def build(folder, m, mode, code, instrument, *, source=source):
     if mode == "goose":
         (folder/"work.goose").write_text(text)
         run("goose", "--standalone", "--header", "go.h", "-o", "work.c", "work.goose")
-        run("cc", *flags, "-DGOOSE", "-I.", DRIVER, "work.c", "-lm", "-ldl", "-lpthread", "-o", "app")
+        run("cc", *flags, "-DGOOSE", "-I.", driver, "work.c", "-lm", "-ldl", "-lpthread", "-o", "app")
     else:
-        run("cc", *flags, "-std=c11", "-c", DRIVER, "-o", "driver.o")
+        run("cc", *flags, "-std=c11", "-c", driver, "-o", "driver.o")
         if mode in ("rust", "go"):
             if mode == "rust":
                 (folder/"work.rs").write_text(text)
@@ -146,5 +146,5 @@ def build(folder, m, mode, code, instrument, *, source=source):
     elapsed = perf_counter_ns()-start
     exe = folder/"app"
     return dict(name=folder.name, module=m, mode=mode, ns=elapsed, size=exe.stat().st_size,
-                source=digest(text), driver=sha256(DRIVER.read_bytes()).hexdigest(),
+                source=digest(text), driver=sha256(driver.read_bytes()).hexdigest(),
                 binary=sha256(exe.read_bytes()).hexdigest())
