@@ -19,7 +19,7 @@ def report(study, root, baseline, target, threshold, controls=()):
                 splits = [r for v in values for r in v[1:]]
                 print(task, tool, a, b, band(overall), band(splits))
                 if (a, b) == (baseline, target):
-                    if task in controls:
+                    if task in controls or tool in controls:
                         print("no regression", max(overall) <= 1.10)
                     else:
                         print("gain", max(overall) <= threshold and max(splits) < 1)

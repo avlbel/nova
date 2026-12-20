@@ -118,8 +118,14 @@ class Joined(ForceSplit):
         super().__init__(text)
         self.plans = {}
 
+    def second_view(self, f, first, second, block):
+        return block(second)
+
     def checked_function(self, k, params, ret, body):
         f = super().checked_function(k, params, ret, body)
+        return self.join(f, k, params, body)
+
+    def join(self, f, k, params, body):
         try:
             count, first, second, store, total = recognize(f, body)
         except Unknown:
@@ -140,7 +146,7 @@ class Joined(ForceSplit):
         end = span(body[5])[1]
         cut = span(store if one else first)[1]
         stop = span(body[1 if one else 3])[1]
-        insert = (block(first) if one else []) + block(second)
+        insert = (block(first) if one else []) + self.second_view(f, first, second, block)
         fast = lines[begin:cut] + insert + lines[cut:stop]
         guard = " && ".join(f"v_{x}->len == v_{count}->len" for x in params if x != count)
         f.lines = (

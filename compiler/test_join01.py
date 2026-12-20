@@ -96,3 +96,11 @@ class JoinTests(unittest.TestCase):
                 left, right = a[key].generate(), a[base].generate()
                 self.assertNotEqual(left, right)
                 self.assertEqual(left.replace("restrict ", ""), right.replace("restrict ", ""))
+
+    def test_share_only_in_fast_loop(self):
+        from versus_c.pipeline.reuse import Reuse
+        for task in TASKS:
+            k = 2 if task == "clock" else 1
+            c = self.compare(typed(task), k, Reuse)
+            self.assertEqual(c.done["run"].count("].f_value;"), 3)
+        self.compare(source("stock"), 3, Reuse)

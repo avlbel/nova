@@ -131,6 +131,6 @@ if __name__ == "__main__":
     elif "--verdict" in sys.argv:
         from versus_c.pipeline.verdict import report
 
-        report(suite(), HERE / "aliasing", "joined", "both", 0.50, controls=("clock",))
+        report(suite(), HERE / "aliasing", "joined", "both", 0.50, controls=("clock", "clang"))
     else:
         suite().cli(HERE / "aliasing")
