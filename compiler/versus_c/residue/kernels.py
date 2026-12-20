@@ -159,7 +159,13 @@ def build(folder, tool, kernel, sanitize=False, *, driver=programs.DRIVER):
             )
             target = "work.cpp" if cxx else "work.c"
             (folder / target).write_text(rendered)
-            run(cc, *flags, "-std=c++20" if cxx else "-std=c11", "-c", target, "-o", "work.o")
+            extra = ()
+            if getattr(kernel, "no_vectorize", False):
+                extra = (
+                    ("-fno-tree-loop-vectorize", "-fno-tree-slp-vectorize")
+                    if tool == "gcc" else ("-fno-vectorize", "-fno-slp-vectorize")
+                )
+            run(cc, *flags, *extra, "-std=c++20" if cxx else "-std=c11", "-c", target, "-o", "work.o")
             run(cc, *flags, "driver.o", "work.o", "-o", "app")
         elapsed = perf_counter_ns() - start
     exe = folder / "app"
