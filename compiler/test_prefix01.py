@@ -78,3 +78,25 @@ class PrefixTests(unittest.TestCase):
             with self.subTest(expr=expr):
                 c = Carry("fn check_word(v: usize) -> usize { return " + expr + " }")
                 self.assertEqual(total_word(c.fns["check_word"]), ok)
+
+
+class DynamicInputs(unittest.TestCase):
+    def test_existing_records(self):
+        from versus_c.records.extent import batch
+
+        top = 2**64 - 1
+        self.assertEqual(batch([], 0, False), ([], []))
+        rows = [(top, 258, 16), (2, 3, top), (3, 4, 0)]
+        for changed, divisor in ((False, 128), (True, 192)):
+            for used in range(4):
+                inputs, outputs = batch(rows, used, changed)
+                self.assertEqual(inputs[0] >> 16, used)
+                self.assertEqual(inputs[0] & 65535, 65535)
+                computed = [65535 * 256 + 2, 530, 772]
+                expected = computed[:used] + [16, top, 0][used:]
+                self.assertEqual(
+                    outputs,
+                    expected
+                    + [v // divisor for v in expected]
+                    + [v % divisor for v in expected],
+                )
