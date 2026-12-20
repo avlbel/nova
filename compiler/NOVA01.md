@@ -32,6 +32,15 @@ python3 nova01.py --library --inspect --opt-ir --ir-fusion stream versus_c/strea
 
 [Два режима](versus_c/integration/FUSION.md) включаются отдельно, требуют `--opt-ir` и несовместимы с `--no-ir-eliminate`. В `--inspect` у каждой функции появляются `ir.fusion.mode` и `applied`. Успех означает выпуск быстрого пути с проверкой вместимости. При отказе на входе выполняются исходные циклы. Для `stream` в `pairs` перечислены рассмотренные пары с координатами и причиной отказа `keep` либо сведениями о передаче значения. `guard_count` считает дополнительные условия арифметики сверх вместимости. Без `--ir-fusion` оба режима остаются выключены.
 
+## Доказательство для условного счётчика
+
+```sh
+python3 nova01.py --library --opt-ir --ir-count --inspect versus_c/stream/work.nova
+python3 nova01.py --library --opt-ir --ir-fusion stream --ir-count --inspect versus_c/integration/tally.nova
+```
+
+[Правило](versus_c/integration/COUNT.md) снимает проверку переполнения у доказанного инкремента на единицу. Требуется `--opt-ir`. Можно сохранить два цикла или запросить `--ir-fusion stream`. Сочетания с `--ir-fusion lookup`, `--no-ir-eliminate` и `--opt-ranges` недоступны. Список `ir.count_sites` в отчёте содержит позиции доказанных сложений, в этих примерах `["15:37"]` и `["12:29", "13:40"]`. При отказе список пуст. Вмещаемость массива и проверка итоговой суммы остаются отдельными условиями. Без `--ir-count` это правило выключено.
+
 ## Проверка и анализ
 
 ```sh
