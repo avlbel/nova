@@ -1318,6 +1318,8 @@ def main():
     )
     modes.add_argument("--opt-ir", action="store_true",
                        help="enable experimental structured IR with local Store specialization")
+    parser.add_argument("--ir-fusion", choices=("lookup", "stream"), action="append",
+                        help="try a checked table fold or general loop forwarding with --opt-ir")
     parser.add_argument("--no-ir-pack", action="store_true",
                         help="disable local array packing with --opt-ir")
     parser.add_argument("--no-ir-eliminate", action="store_true",
@@ -1329,12 +1331,22 @@ def main():
         parser.error("--library requires --check, --inspect or --emit-c")
     if (args.no_ir_pack or args.no_ir_eliminate) and not args.opt_ir:
         parser.error("--no-ir-pack and --no-ir-eliminate require --opt-ir")
+    fusion = None
+    if args.ir_fusion:
+        if len(args.ir_fusion) != 1:
+            parser.error("choose only one --ir-fusion mode")
+        if not args.opt_ir or args.no_ir_eliminate:
+            parser.error("--ir-fusion requires --opt-ir without --no-ir-eliminate")
+        fusion = args.ir_fusion[0]
     try:
         source = args.source.read_text(encoding="utf8")
         if args.opt_ir:
-            from ir01 import optimize
-            comp, _ = optimize(source, compact=not args.no_compact, library=args.library,
-                               pack=not args.no_ir_pack, eliminate=not args.no_ir_eliminate)
+            from ir01 import optimize, report
+            comp, graphs = optimize(
+                source, compact=not args.no_compact, library=args.library,
+                pack=not args.no_ir_pack, eliminate=not args.no_ir_eliminate,
+                fuse_lookup=fusion == "lookup", stream=fusion == "stream",
+            )
         else:
             comp = Compiler(source, args.opt_ranges, compact=not args.no_compact)
         code = comp.build(args.library)
@@ -1345,10 +1357,8 @@ def main():
             parser.error("would overwrite source")
         if args.inspect or args.emit_c:
             if args.inspect and args.opt_ir:
-                fields = ("storage_bits", "index_checks_removed", "overflow_checks_removed",
-                          "deferred")
                 for name, result in comp.trace.items():
-                    comp.info[name]["ir"] = {k: result[k] for k in fields if k in result}
+                    comp.info[name]["ir"] = report(result, graphs[name], fusion)
             text = json.dumps(comp.info, indent=2) + "\n" if args.inspect else code
             if out:
                 out.write_text(text, encoding="utf8")

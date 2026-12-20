@@ -460,3 +460,19 @@ def optimize(
     for name in deferred:
         final.trace[name]["deferred"] = "compact_store"
     return final, graphs
+
+
+def report(result, graph, fusion):
+    """Include actual emission decisions, omitting backend expressions."""
+    fields = ("storage_bits", "index_checks_removed", "overflow_checks_removed", "deferred")
+    summary = {k: result[k] for k in fields if k in result}
+    if fusion:
+        entry = summary["fusion"] = {"mode": fusion, "applied": result["fused"]}
+        if graph.flow is not None:
+            entry["pairs"] = []
+            for item in graph.flow:
+                pair = {k: v for k, v in item.items() if k != "guards"}
+                if "guards" in item:
+                    pair["guard_count"] = len(item["guards"])
+                entry["pairs"].append(pair)
+    return summary
