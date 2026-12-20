@@ -21,7 +21,7 @@ def manual(task, staged=False, cpp=False, stages="both"):
     promise = "__restrict " if cpp else "restrict "
     source = f"""#include <stdint.h>
 #include <stddef.h>
-{prefix}void batch(size_t len, const size_t *{promise}a, size_t *{promise}out) {{
+{prefix}void batch(size_t len, size_t *{promise}a, size_t *{promise}out) {{
     size_t n=len/3;
     for (size_t i=0; i<n; ++i) {{
         size_t x=a[i], y=a[n+i], z=a[2*n+i];
