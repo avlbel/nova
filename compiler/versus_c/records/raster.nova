@@ -1,0 +1,36 @@
+struct Record {
+    luma: usize
+}
+
+fn code(v: usize) -> usize {
+    return (v * 31 + 127) / 255
+}
+
+fn preview(v: usize) -> usize {
+    return ((v * 31 + 127) / 255 * 255 + 15) / 31
+}
+
+fn run(xs: &Array<usize>, ys: &Array<usize>, zs: &Array<usize>, rows: &mut Array<Record>, left: &mut Array<usize>, right: &mut Array<usize>) -> usize {
+    var i: usize = 0
+    while i < xs.len {
+        let r = xs[i] % 256
+        let g = ys[i] % 256
+        let b = zs[i] % 256
+        let light = (77 * r + 150 * g + 29 * b + 128) / 256
+        rows[i] = Record { luma: light }
+        i = i + 1
+    }
+
+    i = 0
+    while i < rows.len {
+        left[i] = code(rows[i].luma)
+        i = i + 1
+    }
+
+    i = 0
+    while i < rows.len {
+        right[i] = preview(rows[i].luma)
+        i = i + 1
+    }
+    return i
+}

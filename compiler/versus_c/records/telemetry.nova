@@ -1,0 +1,35 @@
+struct Record {
+    amplitude: usize
+    line: usize
+}
+
+fn band(v: usize) -> usize {
+    return v / 1024
+}
+
+fn rack(v: usize) -> usize {
+    return v / 16
+}
+
+fn run(xs: &Array<usize>, ys: &Array<usize>, zs: &Array<usize>, ws: &Array<usize>, rows: &mut Array<Record>, left: &mut Array<usize>, right: &mut Array<usize>) -> usize {
+    var i: usize = 0
+    while i < xs.len {
+        let power = xs[i] % 4096 * (ys[i] % 256)
+        let channel = zs[i] % 64 * 64 + ws[i] % 64
+        rows[i] = Record { line: channel, amplitude: power }
+        i = i + 1
+    }
+
+    i = 0
+    while i < rows.len {
+        left[i] = band(rows[i].amplitude)
+        i = i + 1
+    }
+
+    i = 0
+    while i < rows.len {
+        right[i] = rack(rows[i].line)
+        i = i + 1
+    }
+    return i
+}

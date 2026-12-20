@@ -1,0 +1,156 @@
+[
+  {
+    "task": "raster",
+    "mode": "base",
+    "size": 7611,
+    "source": "afee50b265d5c88ce1ad0bc5914551153b5874fc8f1244d9084eddcdbadddb2f",
+    "payload": "dfd809df80915cb74d9cbff73b6134baf4ad975737a9b3693d191d95e54f2dcf",
+    "plans": {},
+    "calls": [],
+    "unchanged": true,
+    "identical": true
+  },
+  {
+    "task": "raster",
+    "mode": "once",
+    "size": 10186,
+    "source": "afee50b265d5c88ce1ad0bc5914551153b5874fc8f1244d9084eddcdbadddb2f",
+    "payload": "e2a8e099f1c073801c38e51a2c9db5a3cf99d834a74d20cf3cb06fa344620586",
+    "plans": {
+      "run": {
+        "passes": 1,
+        "guard": "v_ys->len == v_xs->len && v_zs->len == v_xs->len && v_rows->len == v_xs->len && v_left->len == v_xs->len && v_right->len == v_xs->len",
+        "total": true,
+        "inferred": [
+          0,
+          255
+        ]
+      }
+    },
+    "calls": [
+      [
+        "code",
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          31
+        ]
+      ],
+      [
+        "preview",
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ]
+    ],
+    "unchanged": false,
+    "identical": false
+  },
+  {
+    "task": "fare",
+    "mode": "base",
+    "size": 6727,
+    "source": "27ad452fcf76bdcf87d9706a5b42501824a5585dcaceb2d7d851ac435125199e",
+    "payload": "caff2027ac018e37ca0e6f15a32e41f57cd11c7490823365d04ec91a3641d150",
+    "plans": {},
+    "calls": [],
+    "unchanged": true,
+    "identical": true
+  },
+  {
+    "task": "fare",
+    "mode": "once",
+    "size": 6772,
+    "source": "27ad452fcf76bdcf87d9706a5b42501824a5585dcaceb2d7d851ac435125199e",
+    "payload": "eb65885e93a2bdc15c6b19b468c6b8270ca37cf6969cdb6713887b86edb1941c",
+    "plans": {},
+    "calls": [],
+    "unchanged": true,
+    "identical": false
+  },
+  {
+    "task": "page",
+    "mode": "base",
+    "size": 6041,
+    "source": "a1c535e2489c296ca50cf3dbbddcff5ddd52b01dafbc4e90178f8a8ae6a5370e",
+    "payload": "e511835b8ebe63f478ed8c1b001e7110cb576e2fba4a9160cd3e5ebed666e7f1",
+    "plans": {},
+    "calls": [],
+    "unchanged": true,
+    "identical": true
+  },
+  {
+    "task": "page",
+    "mode": "once",
+    "size": 8072,
+    "source": "a1c535e2489c296ca50cf3dbbddcff5ddd52b01dafbc4e90178f8a8ae6a5370e",
+    "payload": "a748c26b138e753dea9d35254cd4bc48aa148cca1aaa82171aa4d370cd96a78f",
+    "plans": {
+      "run": {
+        "passes": 1,
+        "guard": "v_ys->len == v_xs->len && v_zs->len == v_xs->len && v_rows->len == v_xs->len && v_left->len == v_xs->len && v_right->len == v_xs->len",
+        "total": true,
+        "inferred": [
+          0,
+          16777230
+        ]
+      }
+    },
+    "calls": [
+      [
+        "page",
+        [
+          0,
+          16777230
+        ],
+        [
+          0,
+          131072
+        ]
+      ],
+      [
+        "offset",
+        [
+          0,
+          16777230
+        ],
+        [
+          0,
+          127
+        ]
+      ]
+    ],
+    "unchanged": false,
+    "identical": false
+  },
+  {
+    "task": "telemetry",
+    "mode": "base",
+    "size": 6241,
+    "source": "9b9a4308b9bed6aad05d8284c8fe617acd68de0eb5f7196293ed349fb03e8cdf",
+    "payload": "524a34965f46bfe22648333038ba447271926a94e7c4374cd9b54840a0f206c4",
+    "plans": {},
+    "calls": [],
+    "unchanged": true,
+    "identical": true
+  },
+  {
+    "task": "telemetry",
+    "mode": "once",
+    "size": 6286,
+    "source": "9b9a4308b9bed6aad05d8284c8fe617acd68de0eb5f7196293ed349fb03e8cdf",
+    "payload": "e5ac75ea3f4e9e11690a4312f51ab195fc8cf56252c54dcf5b367604e2464416",
+    "plans": {},
+    "calls": [],
+    "unchanged": true,
+    "identical": false
+  }
+]

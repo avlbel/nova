@@ -1,0 +1,35 @@
+struct Record {
+    amount: usize
+}
+
+fn fee(v: usize) -> usize {
+    return (v * 7 + 50) / 100
+}
+
+fn total(v: usize) -> usize {
+    return v + (v * 7 + 50) / 100
+}
+
+fn run(xs: &Array<usize>, ys: &Array<usize>, zs: &Array<usize>, rows: &mut Array<Record>, left: &mut Array<usize>, right: &mut Array<usize>) -> usize {
+    var i: usize = 0
+    while i < xs.len {
+        let units = xs[i] % 4096
+        let price = ys[i] % 1024
+        let extra = zs[i] % 512
+        rows[i] = Record { amount: units * price + extra }
+        i = i + 1
+    }
+
+    var j: usize = 0
+    while j < rows.len {
+        left[j] = fee(rows[j].amount)
+        j = j + 1
+    }
+
+    var k: usize = 0
+    while k < rows.len {
+        right[k] = total(rows[k].amount)
+        k = k + 1
+    }
+    return k
+}
