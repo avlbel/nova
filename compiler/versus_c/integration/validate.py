@@ -75,7 +75,15 @@ def driver(bits):
     )
 
 
-def main(modes=MODES, generate=emit):
+def main(
+    modes=MODES,
+    generate=emit,
+    *,
+    module=MODULE,
+    harness=driver,
+    errors=ERRORS,
+    states=None,
+):
     parser = argparse.ArgumentParser()
     parser.add_argument("--cc", default="cc")
     parser.add_argument("--bits", type=int, choices=(32, 64), default=64)
@@ -92,10 +100,10 @@ def main(modes=MODES, generate=emit):
     count = Counter()
     with tempfile.TemporaryDirectory() as work:
         path = Path(work) / "probe.nova"
-        path.write_text(MODULE)
+        path.write_text(module)
         exe = Path(work) / "probe"
         for mode in modes:
-            program = generate(path, mode) + driver(args.bits)
+            program = generate(path, mode) + harness(args.bits)
             sp.run(
                 [
                     *split(args.cc),
@@ -114,7 +122,11 @@ def main(modes=MODES, generate=emit):
                 timeout=90,
             )
             count["builds"] += 1
-            for case in ("ok", *ERRORS):
+            for case in ("ok", *errors):
+                if states:
+                    before, after = states(case, args.bits)
+                    state = path.with_name("state")
+                    state.write_bytes(before)
                 p = sp.run(
                     [*split(args.runner), exe, case],
                     cwd=work,
@@ -123,6 +135,8 @@ def main(modes=MODES, generate=emit):
                     env=dict(os.environ, ASAN_OPTIONS="detect_leaks=0"),
                 )
                 assert not p.stdout
+                if states:
+                    assert state.read_bytes() == after, (mode, case)
                 if case == "ok":
                     assert p.returncode == 0 and not p.stderr, (
                         mode,
@@ -132,7 +146,7 @@ def main(modes=MODES, generate=emit):
                     )
                     count["success"] += 1
                 else:
-                    want = ERRORS[case].encode()
+                    want = errors[case].encode()
                     assert p.returncode == -signal.SIGABRT and p.stderr.splitlines()[
                         :1
                     ] == [want], (mode, case, p.returncode, p.stderr)

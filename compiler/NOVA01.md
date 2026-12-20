@@ -23,6 +23,15 @@ python3 nova01.py --opt-ir --check examples/v01/compact.nova
 
 В [экспериментальном режиме](versus_c/integration/README.md) сохраняется выбор компактного Store. У функции с таким планом остаются обе версии тела, в `--inspect` появляется `ir.deferred = "compact_store"`. На остальных функциях IR может сузить хранение и удалить доказанные проверки. В `ir` видны `storage_bits` (null при отсутствии упаковки), `index_checks_removed` и `overflow_checks_removed`. Для сравнения используются `--no-compact`, `--no-ir-pack` и `--no-ir-eliminate`. Последние два требуют `--opt-ir`. Совмещать `--opt-ranges` и `--opt-ir` пока нельзя. Без новых флагов выбор преобразований и формат отчёта сохранены.
 
+## Слияние через IR
+
+```sh
+python3 nova01.py --library --inspect --opt-ir --ir-fusion lookup versus_c/propagate/work.nova
+python3 nova01.py --library --inspect --opt-ir --ir-fusion stream versus_c/stream/work.nova
+```
+
+[Два режима](versus_c/integration/FUSION.md) включаются отдельно, требуют `--opt-ir` и несовместимы с `--no-ir-eliminate`. В `--inspect` у каждой функции появляются `ir.fusion.mode` и `applied`. Успех означает выпуск быстрого пути с проверкой вместимости. При отказе на входе выполняются исходные циклы. Для `stream` в `pairs` перечислены рассмотренные пары с координатами и причиной отказа `keep` либо сведениями о передаче значения. `guard_count` считает дополнительные условия арифметики сверх вместимости. Без `--ir-fusion` оба режима остаются выключены.
+
 ## Проверка и анализ
 
 ```sh

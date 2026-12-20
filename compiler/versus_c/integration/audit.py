@@ -38,12 +38,14 @@ def build(src, compact, ir):
     return compiler, compiler.build(library=True)
 
 
-def validate(path, compact, ir, error, c, code):
+def validate(path, compact, ir, error, c, code, *, fusion=None):
     cmd = [sys.executable, "-S", str(ROOT / "nova01.py"), str(path), "--library"]
     if ir:
         cmd.append("--opt-ir")
     if not compact:
         cmd.append("--no-compact")
+    if fusion:
+        cmd.extend(["--ir-fusion", fusion])
     for option in ("--emit-c", "--inspect"):
         run = sp.run([*cmd, option], text=True, capture_output=True, timeout=30)
         if error is not None:
@@ -62,6 +64,16 @@ def validate(path, compact, ir, error, c, code):
                 for key in ("index_checks_removed", "overflow_checks_removed", "storage_bits"):
                     assert summary[key] == c.trace[name][key], (name, summary)
                 assert ("deferred" in summary) == ("compact_store" in report)
+                if fusion:
+                    actual = summary["fusion"]
+                    assert actual["mode"] == fusion and actual["applied"] == c.trace[name]["fused"]
+                    if "pairs" in actual:
+                        assert fusion == "stream" and "deferred" not in summary
+                        candidates = [p for p in actual["pairs"] if "keep" not in p]
+                        assert len(candidates) == int(actual["applied"])
+                        assert all("guards" not in p for p in candidates)
+                else:
+                    assert "fusion" not in summary
         assert info == json.loads(json.dumps(c.info))
 
 

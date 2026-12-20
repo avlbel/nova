@@ -69,6 +69,7 @@ class IR:
         self.effects = inference.summaries
         self.facts = inference.plans[name]
         self.indices = set(self.f.index_sites.values())
+        self.contracts = set(self.f.contract_sites.values())
         self.arithmetic = set(self.f.arithmetic_sites.values())
         site, params, self.result, body = inference.base.fns[name]
         self.ops, self.sites, self.regions = [], {}, []
@@ -142,6 +143,10 @@ class IR:
         v = self.add(x.pos, kind, typ, scope, tag, tuple(z.id for z in args))
         if kind == "record":
             v.fields = tuple(key for key, _ in a[1])
+            # Field conversion follows the expression's own checks. Its
+            # narrowed success interval cannot prove that conversion total.
+            if any(id(expr) in self.contracts for _, expr in a[1]):
+                v.risks = ("contract",)
         self.sites[v.id] = id(x)
         v.interval = self.facts.values.get(id(x), v.interval)
         v.origins = tuple(
@@ -455,3 +460,19 @@ def optimize(
     for name in deferred:
         final.trace[name]["deferred"] = "compact_store"
     return final, graphs
+
+
+def report(result, graph, fusion):
+    """Include actual emission decisions, omitting backend expressions."""
+    fields = ("storage_bits", "index_checks_removed", "overflow_checks_removed", "deferred")
+    summary = {k: result[k] for k in fields if k in result}
+    if fusion:
+        entry = summary["fusion"] = {"mode": fusion, "applied": result["fused"]}
+        if graph.flow is not None:
+            entry["pairs"] = []
+            for item in graph.flow:
+                pair = {k: v for k, v in item.items() if k != "guards"}
+                if "guards" in item:
+                    pair["guard_count"] = len(item["guards"])
+                entry["pairs"].append(pair)
+    return summary

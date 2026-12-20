@@ -1,0 +1,112 @@
+{
+  "mixed": {
+    "both": {
+      "hash": "db98a22249612bdda1d3a715d2423b6ea5a4311c16fc1440c6ef278ed47c4164",
+      "size": 20862,
+      "applied": []
+    },
+    "lookup": {
+      "hash": "ded0fdc6b1739c2caf6d5f81278c7a890d9eb87ef23448b5c81193a908eedaae",
+      "size": 21643,
+      "applied": [
+        "report"
+      ]
+    },
+    "stream": {
+      "hash": "ded0fdc6b1739c2caf6d5f81278c7a890d9eb87ef23448b5c81193a908eedaae",
+      "size": 21643,
+      "applied": [
+        "report"
+      ]
+    }
+  },
+  "queue": {
+    "both": {
+      "hash": "38d631377b189efa2e45a4c8ca09d6aa3d61ff7717feaf49a4d2de929f3141e4",
+      "size": 28740,
+      "applied": []
+    },
+    "lookup": {
+      "hash": "38d631377b189efa2e45a4c8ca09d6aa3d61ff7717feaf49a4d2de929f3141e4",
+      "size": 28740,
+      "applied": []
+    },
+    "stream": {
+      "hash": "38d631377b189efa2e45a4c8ca09d6aa3d61ff7717feaf49a4d2de929f3141e4",
+      "size": 28740,
+      "applied": []
+    }
+  },
+  "refusal": {
+    "both": {
+      "hash": "838e80748bb184d3e651ec47be41849a4002b41fef28311ede7ca0c3dfaffe14",
+      "size": 2805,
+      "applied": []
+    },
+    "lookup": {
+      "hash": "838e80748bb184d3e651ec47be41849a4002b41fef28311ede7ca0c3dfaffe14",
+      "size": 2805,
+      "applied": []
+    },
+    "stream": {
+      "hash": "838e80748bb184d3e651ec47be41849a4002b41fef28311ede7ca0c3dfaffe14",
+      "size": 2805,
+      "applied": []
+    }
+  },
+  "contract": {
+    "both": {
+      "hash": "0104a04588470780c8310515d96eb9b8b494aa66994a6da9424db764ae821d78",
+      "size": 5144,
+      "applied": []
+    },
+    "lookup": {
+      "hash": "0104a04588470780c8310515d96eb9b8b494aa66994a6da9424db764ae821d78",
+      "size": 5144,
+      "applied": []
+    },
+    "stream": {
+      "hash": "0104a04588470780c8310515d96eb9b8b494aa66994a6da9424db764ae821d78",
+      "size": 5144,
+      "applied": []
+    }
+  },
+  "summary": {
+    "both": {
+      "hash": "12db260efc4ef9158788e5eb23959a3ce4f034f633d9fe48c8fbd65a5c6d5013",
+      "size": 6527,
+      "applied": []
+    },
+    "lookup": {
+      "hash": "12db260efc4ef9158788e5eb23959a3ce4f034f633d9fe48c8fbd65a5c6d5013",
+      "size": 6527,
+      "applied": []
+    },
+    "stream": {
+      "hash": "792bb677b57eb0dabcfa68318282e463747ac557457e1f3ce7a0424834149392",
+      "size": 8032,
+      "applied": [
+        "summary"
+      ]
+    }
+  },
+  "simple": {
+    "both": {
+      "hash": "b51c7a712eabb66973ed8f6d247da2c3e9fe65ad8676055a42db20d07d77fad3",
+      "size": 6226,
+      "applied": []
+    },
+    "lookup": {
+      "hash": "b51c7a712eabb66973ed8f6d247da2c3e9fe65ad8676055a42db20d07d77fad3",
+      "size": 6226,
+      "applied": []
+    },
+    "stream": {
+      "hash": "ea8b8940aed04041b3e2bdf28f9e8b1554b69708eebc8057e7b65c377727326d",
+      "size": 7430,
+      "applied": [
+        "summary"
+      ]
+    }
+  }
+}
