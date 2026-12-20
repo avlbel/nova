@@ -470,6 +470,7 @@ class Function:
         self.buffer_pushes = {}
         self.arithmetic_sites = {}
         self.index_sites = {}
+        self.contract_sites = {}
         self.fast = {}  # Alternative lines used only after whole-function proof.
         self.reads = set()
         self.writes = set()
@@ -698,8 +699,11 @@ class Function:
             if key:
                 interval = intersect(interval, self.facts.known.get(key, FULL))
             if ranged(want):
+                before = len(self.lines)
                 interval = check_write(want, interval, v.c, x.pos, self.guard,
                                        checked_by_callee=checked_by_callee)
+                if len(self.lines) > before:
+                    self.contract_sites[before] = id(x)
             self.intervals[id(x)] = interval
             # An inferred copy has the arithmetic type, never an implicit contract.
             v = Value(want or "usize", v.c)
