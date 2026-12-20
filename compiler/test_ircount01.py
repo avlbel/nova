@@ -57,6 +57,44 @@ class Counts(unittest.TestCase):
                     c, _ = optimize(text, prove_count=True, stream=stream, pack=pack)
                     execute("#define NOVA_CAP 8\n" + c.build(True), probe)
 
+    def test_every_short_pattern(self):
+        # The second condition may observe the first increment in this iteration.
+        # It then counts the odd-numbered hits, including the first one.
+        dependent = TALLY.replace("fn tally(", "fn dependent(").replace(
+            "j > 1 && flags[j]", "low % 2 == 1 && flags[j]"
+        )
+        source = TALLY + "\n" + dependent
+        driver = """
+static size_t ones(size_t bits) {
+    size_t n = 0;
+    for (; bits; bits &= bits - 1) ++n;
+    return n;
+}
+int main(void) {
+    int32_t data[16];
+    Array_0_i32 xs = {.data=data};
+    for (xs.len=0; xs.len<=16; ++xs.len) {
+        for (size_t mask=0; mask<((size_t)1 << xs.len); ++mask) {
+            for (size_t i=0; i<xs.len; ++i)
+                data[i] = ((mask >> i) & 1) ? INT32_MIN : INT32_MAX;
+            size_t hits = ones(mask);
+            if (fn_tally(&xs, 0) != hits + ones(mask >> 2)) abort();
+            if (fn_dependent(&xs, 0) != hits + (hits+1)/2) abort();
+        }
+    }
+    return 0;
+}
+"""
+        for stream in (False, True):
+            for proof in (False, True):
+                with self.subTest(stream=stream, proof=proof):
+                    c, _ = optimize(source, stream=stream, prove_count=proof)
+                    for fn in ("tally", "dependent"):
+                        self.assertEqual(c.trace[fn]["fused"], stream)
+                        if proof:
+                            self.assertEqual(len(c.trace[fn]["count_sites"]), 2)
+                    execute("#define NOVA_CAP 16\n" + c.build(True), driver)
+
     def test_keep(self):
         for src in (
             SIMPLE.replace(STEP, STEP + "\n count = count + 1"),
