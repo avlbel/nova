@@ -73,3 +73,16 @@ class LayoutTests(unittest.TestCase):
                 path = exe.with_name(name)
                 os.symlink(exe.name, path)
                 self.assertEqual(sp.run([path, "0", "1"]).returncode, 2)
+
+    def test_reverse_launch(self):
+        from versus_c.records.within import Block, compare
+
+        # A takes twice as long in the second launch, B/A stays at 1.5.
+        ab = Block(10, 15, 30, 20, 0)
+        ba = Block(30, 20, 10, 15, 1)
+        self.assertEqual(ab.changes(), (1.5, 1.5))
+        self.assertEqual(ab.changes(), ba.changes())
+        ratios, parts = compare([[ab, ba, ab, ba]])
+        self.assertEqual(ratios, [1.5])
+        self.assertEqual(parts, [1.5] * 6)
+        self.assertEqual(Block(10, 10, 20, 20, 1).scatter(), (0, 0.75))
