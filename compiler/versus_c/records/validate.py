@@ -137,14 +137,16 @@ def cases(task, changed, top):
                 yield "P", rows, caps, marker, want, stop
 
 
-def exercise(task, changed, exe, bits, runner):
+def exercise(task, changed, exe, bits, runner, inputs=cases):
     result = Counter()
     kind = "I" if bits == 32 else "Q"
     assert array(kind).itemsize * 8 == bits and sys.byteorder == "little"
     file = exe.parent / "state"
-    for action, rows, caps, marker, want, stop in cases(task, changed, 2**bits - 1):
+    for action, rows, caps, marker, want, stop in inputs(task, changed, 2**bits - 1):
         src = pack(rows)
-        file.write_bytes(array(kind, src + [marker] * len(want)).tobytes())
+        initial = [marker] * len(want) if isinstance(marker, int) else marker
+        assert len(initial) == len(want)
+        file.write_bytes(array(kind, src + initial).tobytes())
         p = sp.run(
             [*split(runner), str(exe), action, str(len(rows)), *map(str, caps)],
             cwd=exe.parent,
@@ -166,7 +168,7 @@ def exercise(task, changed, exe, bits, runner):
     return result
 
 
-def cli(modes=COMPILERS, tasks=TASKS):
+def cli(modes=COMPILERS, tasks=TASKS, inputs=cases):
     parser = argparse.ArgumentParser()
     parser.add_argument("--cc", default="cc")
     parser.add_argument("--bits", type=int, choices=(32, 64), default=64)
@@ -199,7 +201,7 @@ def cli(modes=COMPILERS, tasks=TASKS):
                     check=True,
                     timeout=90,
                 )
-                count.update(exercise(task, args.changed, exe, args.bits, args.runner))
+                count.update(exercise(task, args.changed, exe, args.bits, args.runner, inputs))
                 count["builds"] += 1
     print(args.bits, dict(count), flush=True)
 
