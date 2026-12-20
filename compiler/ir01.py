@@ -418,10 +418,13 @@ def optimize(
     budget=128,
     fuse_lookup=False,
     stream=False,
+    prove_count=False,
     compact=False,
     library=True,
 ):
     """The historical IR API opts out of Store unless explicitly requested."""
+    if prove_count and (not eliminate or fuse_lookup):
+        raise ValueError("count proof requires elimination and excludes lookup fusion")
     front = Frontend(source, compact=False)
     front.typed, front.functions = {}, {}
     front.build(library=library)
@@ -431,6 +434,7 @@ def optimize(
     graphs = {}
     final.eliminate, final.lookup = eliminate, {}
     deferred = set()
+    count_sites = defaultdict(list)
     for name in front.done:
         facts = inference.analyze(name, {}, Plan())
         inference.plans[name] = facts
@@ -452,11 +456,22 @@ def optimize(
                     (w for w in (8, 16, 32) if plan.elements[1] < 2**w), None
                 )
         checks(ir, plan, normalize)
-        if stream and eliminate:
-            from flow01 import plan as stream_plan
+        if (stream or prove_count) and eliminate:
+            from flow01 import conditional_counts, plan as stream_plan
 
-            ir.pipeline = stream_plan(ir)
+            pair = stream_plan(ir)
+            if stream:
+                ir.pipeline = pair
+            if prove_count:
+                for add, test in conditional_counts(ir, pair):
+                    plan.safe.add(ir.sites[add.id])
+                    add.risks = ()
+                    add.proof, add.guard = "conditional count", test.id
+                    count_sites[name].append(add.site)
     final.build(library=library)
+    if prove_count:
+        for name, result in final.trace.items():
+            result["count_sites"] = count_sites[name]
     for name in deferred:
         final.trace[name]["deferred"] = "compact_store"
     return final, graphs
@@ -464,7 +479,8 @@ def optimize(
 
 def report(result, graph, fusion):
     """Include actual emission decisions, omitting backend expressions."""
-    fields = ("storage_bits", "index_checks_removed", "overflow_checks_removed", "deferred")
+    fields = ("storage_bits", "index_checks_removed", "overflow_checks_removed",
+              "deferred", "count_sites")
     summary = {k: result[k] for k in fields if k in result}
     if fusion:
         entry = summary["fusion"] = {"mode": fusion, "applied": result["fused"]}

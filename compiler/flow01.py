@@ -284,3 +284,60 @@ def plan(ir):
             )
             return a, b, result
     return None
+
+
+def conditional_counts(ir, pair):
+    """Prove unit increments bounded by a complete consumer traversal.
+
+    The checked pair excludes early jumps, inner loops, extra induction
+    updates and non-literal declarations between loops. The proof applies
+    equally to the original consumer and to a forwarded consumer.
+    """
+    if not pair:
+        return
+    first, second, p = pair
+    if first.scope != 0 or p.filtered or p.reset:
+        return
+    (test,) = ir.inputs(second)
+    j = p.consumer[-1].root
+    if test.less_than_len != (j, p.buffer.id):
+        return
+
+    # Reject aliases and opaque effects. Count writes recursively, including
+    # alternate branches, and identify bindings by ID rather than spelling.
+    writes = {}
+    for op in tree(ir, second):
+        if "*" in op.writes or op.op in ("unary", "call"):
+            return
+        for binding in op.writes:
+            writes.setdefault(binding, []).append(op.id)
+
+    for branch in p.consumer:
+        if branch.op != "if":
+            continue
+        yes, no = (rows(ir, i) for i in branch.regions)
+        if no or len(yes) != 1 or yes[0].op != "assign":
+            continue
+        write = yes[0]
+        add, dest = ir.inputs(write)
+        if dest.op != "id" or add.op != "binary" or add.tag != "+":
+            continue
+        counter = ir.ops[dest.root]
+        if not (
+            first.id < counter.id < second.id
+            and counter.scope == first.scope
+            and literal_var(ir, counter)
+            and int(ir.inputs(counter)[0].tag) == 0
+            and writes.get(counter.id) == [write.id]
+        ):
+            continue
+        value, one = ir.inputs(add)
+        if not (
+            value.op == "id" and value.root == counter.id
+            and one.op == "literal" and int(one.tag) == 1
+        ):
+            continue
+        # Initially both are zero. At most one increment occurs before
+        # each unconditional step of j, so count <= j < len <= SIZE_MAX.
+        if add.risks == ("overflow",):
+            yield add, test

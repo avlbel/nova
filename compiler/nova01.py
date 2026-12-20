@@ -1318,6 +1318,8 @@ def main():
     )
     modes.add_argument("--opt-ir", action="store_true",
                        help="enable experimental structured IR with local Store specialization")
+    parser.add_argument("--ir-count", action="store_true",
+                        help="prove conditional unit counts with --opt-ir, with or without stream")
     parser.add_argument("--ir-fusion", choices=("lookup", "stream"), action="append",
                         help="try a checked table fold or general loop forwarding with --opt-ir")
     parser.add_argument("--no-ir-pack", action="store_true",
@@ -1338,6 +1340,8 @@ def main():
         if not args.opt_ir or args.no_ir_eliminate:
             parser.error("--ir-fusion requires --opt-ir without --no-ir-eliminate")
         fusion = args.ir_fusion[0]
+    if args.ir_count and (not args.opt_ir or args.no_ir_eliminate or fusion == "lookup"):
+        parser.error("--ir-count requires --opt-ir with check elimination and excludes lookup")
     try:
         source = args.source.read_text(encoding="utf8")
         if args.opt_ir:
@@ -1346,6 +1350,7 @@ def main():
                 source, compact=not args.no_compact, library=args.library,
                 pack=not args.no_ir_pack, eliminate=not args.no_ir_eliminate,
                 fuse_lookup=fusion == "lookup", stream=fusion == "stream",
+                prove_count=args.ir_count,
             )
         else:
             comp = Compiler(source, args.opt_ranges, compact=not args.no_compact)
