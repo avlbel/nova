@@ -413,22 +413,32 @@ def optimize(
     budget=128,
     fuse_lookup=False,
     stream=False,
+    compact=False,
+    library=True,
 ):
+    """The historical IR API opts out of Store unless explicitly requested."""
     front = Frontend(source, compact=False)
     front.typed, front.functions = {}, {}
-    front.build(library=True)
+    front.build(library=library)
     inference = Inference(front, budget)
-    final = Output(source, compact=False)
-    final.program, final.fns = front.program, front.fns
-    final.records, final.entities = front.records, front.entities
+    final = Output(source, compact=compact, _parsed=front.program)
     final.narrow, final.trace, final.plans = Counter(), {}, {}
     graphs = {}
-    final.eliminate, final.lookup = eliminate, graphs if (fuse_lookup or stream) else {}
+    final.eliminate, final.lookup = eliminate, {}
+    deferred = set()
     for name in front.done:
         facts = inference.analyze(name, {}, Plan())
         inference.plans[name] = facts
         ir = graphs[name] = IR(inference, name)
         plan = final.plans[name] = Plan(result=facts.result, calls=facts.calls)
+        # A compact Store can replace the whole function and keep its
+        # original body as a fallback. Preserve both bodies as a unit.
+        # The graph and call facts still participate in module analysis.
+        if final._store_plan(name) is not None:
+            deferred.add(name)
+            continue
+        if fuse_lookup or stream:
+            final.lookup[name] = ir
         local = storage(ir)
         if local:
             plan.array, plan.elements = local
@@ -441,5 +451,7 @@ def optimize(
             from flow01 import plan as stream_plan
 
             ir.pipeline = stream_plan(ir)
-    final.build(library=True)
+    final.build(library=library)
+    for name in deferred:
+        final.trace[name]["deferred"] = "compact_store"
     return final, graphs
