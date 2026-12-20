@@ -1,0 +1,17 @@
+fn tally(xs: &Array<i32>, floor: i32) -> usize {
+    var flags = Array<bool>()
+    var i: usize = 0
+    while i < xs.len {
+        flags.push(xs[i] < floor)
+        i = i + 1
+    }
+    var low: usize = 0
+    var later: usize = 0
+    var j: usize = 0
+    while j < flags.len {
+        if flags[j] { low = low + 1 }
+        if j > 1 && flags[j] { later = later + 1 }
+        j = j + 1
+    }
+    return low + later
+}
