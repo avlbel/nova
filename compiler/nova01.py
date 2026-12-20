@@ -1320,6 +1320,10 @@ def main():
                        help="enable experimental structured IR with local Store specialization")
     parser.add_argument("--ir-count", action="store_true",
                         help="prove conditional unit counts with --opt-ir, with or without stream")
+    parser.add_argument("--ir-sum", action="store_true",
+                        help="guard bounded sums by target capacity with --opt-ir")
+    parser.add_argument("--ir-reserve", choices=("plain", "view"), action="append",
+                        help="try a single stack reservation in separate loops with --opt-ir")
     parser.add_argument("--ir-fusion", choices=("lookup", "stream"), action="append",
                         help="try a checked table fold or general loop forwarding with --opt-ir")
     parser.add_argument("--no-ir-pack", action="store_true",
@@ -1342,6 +1346,15 @@ def main():
         fusion = args.ir_fusion[0]
     if args.ir_count and (not args.opt_ir or args.no_ir_eliminate or fusion == "lookup"):
         parser.error("--ir-count requires --opt-ir with check elimination and excludes lookup")
+    if args.ir_sum and (not args.opt_ir or args.no_ir_eliminate or fusion == "lookup"):
+        parser.error("--ir-sum requires --opt-ir with check elimination and excludes lookup")
+    reserve = None
+    if args.ir_reserve:
+        if len(args.ir_reserve) != 1:
+            parser.error("choose only one --ir-reserve mode")
+        if not args.opt_ir or args.no_ir_eliminate or fusion:
+            parser.error("--ir-reserve requires --opt-ir with check elimination and separate loops")
+        reserve = args.ir_reserve[0]
     try:
         source = args.source.read_text(encoding="utf8")
         if args.opt_ir:
@@ -1350,7 +1363,7 @@ def main():
                 source, compact=not args.no_compact, library=args.library,
                 pack=not args.no_ir_pack, eliminate=not args.no_ir_eliminate,
                 fuse_lookup=fusion == "lookup", stream=fusion == "stream",
-                prove_count=args.ir_count,
+                prove_count=args.ir_count, prove_sum=args.ir_sum, reserve=reserve,
             )
         else:
             comp = Compiler(source, args.opt_ranges, compact=not args.no_compact)

@@ -419,12 +419,20 @@ def optimize(
     fuse_lookup=False,
     stream=False,
     prove_count=False,
+    prove_sum=False,
+    reserve=None,
     compact=False,
     library=True,
 ):
     """The historical IR API opts out of Store unless explicitly requested."""
-    if prove_count and (not eliminate or fuse_lookup):
-        raise ValueError("count proof requires elimination and excludes lookup fusion")
+    if (prove_count or prove_sum) and (not eliminate or fuse_lookup):
+        raise ValueError("count and sum proofs require elimination and exclude lookup fusion")
+    if reserve is not None and (
+        reserve not in ("plain", "view") or not eliminate or fuse_lookup or stream
+    ):
+        raise ValueError("reservation requires plain or view, elimination and separate loops")
+    if prove_sum or reserve:
+        from reduction01 import Reduction
     front = Frontend(source, compact=False)
     front.typed, front.functions = {}, {}
     front.build(library=library)
@@ -440,6 +448,8 @@ def optimize(
         inference.plans[name] = facts
         ir = graphs[name] = IR(inference, name)
         plan = final.plans[name] = Plan(result=facts.result, calls=facts.calls)
+        if prove_sum or reserve:
+            plan.reduction = Reduction(prove_sum, reserve)
         # A compact Store can replace the whole function and keep its
         # original body as a fallback. Preserve both bodies as a unit.
         # The graph and call facts still participate in module analysis.
@@ -456,7 +466,7 @@ def optimize(
                     (w for w in (8, 16, 32) if plan.elements[1] < 2**w), None
                 )
         checks(ir, plan, normalize)
-        if (stream or prove_count) and eliminate:
+        if (stream or prove_count or plan.reduction) and eliminate:
             from flow01 import conditional_counts, plan as stream_plan
 
             pair = stream_plan(ir)
@@ -468,6 +478,8 @@ def optimize(
                     add.risks = ()
                     add.proof, add.guard = "conditional count", test.id
                     count_sites[name].append(add.site)
+            if plan.reduction:
+                plan.reduction.analyze(ir, pair, plan)
     final.build(library=library)
     if prove_count:
         for name, result in final.trace.items():
@@ -480,7 +492,7 @@ def optimize(
 def report(result, graph, fusion):
     """Include actual emission decisions, omitting backend expressions."""
     fields = ("storage_bits", "index_checks_removed", "overflow_checks_removed",
-              "deferred", "count_sites")
+              "deferred", "count_sites", "sum_bounds", "reserve")
     summary = {k: result[k] for k in fields if k in result}
     if fusion:
         entry = summary["fusion"] = {"mode": fusion, "applied": result["fused"]}
