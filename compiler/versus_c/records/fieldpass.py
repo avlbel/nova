@@ -141,9 +141,8 @@ class Carry(Once):
         start = f.statement_lines[id(body[0])][0]
         end = f.statement_lines[id(body[1])][1]
         fast = f.lines[start:cut] + insert + f.lines[cut:end]
-        f.lines = (
-            f.lines[:start] + [f"if ({cond}) {{"] + fast + [f"return v_{i};", "}"] + f.lines[start:]
-        )
+        path = self.fast_path(key, params, count, views, fast + [f"return v_{i};"])
+        f.lines = f.lines[:start] + [f"if ({cond}) {{"] + path + ["}"] + f.lines[start:]
         self.plans[key] = dict(
             passes=1,
             guard=cond,
@@ -152,6 +151,9 @@ class Carry(Once):
             fields=[v.field for v in views],
         )
         return f
+
+    def fast_path(self, key, params, count, views, lines):
+        return lines
 
 
 class Reload(Carry):

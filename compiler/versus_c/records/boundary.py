@@ -131,7 +131,9 @@ def metadata(study):
             check=True,
         )
         for fun, body in re.findall(
-            r"^define [^\n]*?@(batch|columns)\b(.*?^})", result.stdout, re.M | re.S
+            r"^define [^\n]*?@(batch|columns|internal_\w+)\b(.*?^})",
+            result.stdout,
+            re.M | re.S,
         ):
             stores = [s for s in body.splitlines() if s.strip().startswith("store ")]
             print(
