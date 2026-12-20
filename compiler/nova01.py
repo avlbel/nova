@@ -78,7 +78,7 @@ class Value:
 class Compiler:
     def __init__(self, text, opt_ranges=False, *, compact=True, birth=True,
                  opt_scans=False, loop_ir=None, fuse_loops=False, elide_frames=False,
-                 static_lanes=False, array_layout=None, array_math=False):
+                 static_lanes=False, array_layout=None, array_math=False, _parsed=None):
         if array_math not in (False, True, "inline", "fold"):
             raise ValueError("unexpected array math mode")
         if array_math and array_layout != "reserve":
@@ -99,7 +99,10 @@ class Compiler:
         self.compact = compact
         self.local_lanes = Counter()
         self.opt_ranges = opt_ranges
-        self.program = Parser(text).parse()
+        # The IR back end shares syntax nodes (including their identities),
+        # never the mutable state of the validating compiler.
+        self.program = Parser(text).parse() if _parsed is None else _parsed
+        self._store_plans = {}
         self.records = self.program.records
         self.entities = self.program.entities
         for name in self.entities:
@@ -231,6 +234,18 @@ class Compiler:
             raise Error(self.fns[k][0], "missing return")
         return f
 
+    def _store_plan(self, k):
+        """One choice per checked function for both IR and C emission."""
+        if not self.compact:
+            return None
+        if k not in self._store_plans:
+            _, params, ret, body = self.fns[k]
+            plan = plan_store(params, ret, body, self.records)
+            if self.birth:
+                plan = birth_plan(plan, params, body, self.records)
+            self._store_plans[k] = plan
+        return self._store_plans[k]
+
     def visit(self, k, path):
         if k in path:
             raise Error(k, "recursive call", "E_CYCLE")
@@ -281,9 +296,7 @@ class Compiler:
             if batch:
                 guards = batch.guards
                 reservations = batch.reserve
-        plan = plan_store(params, ret, body, self.records) if self.compact else None
-        if self.birth:
-            plan = birth_plan(plan, params, body, self.records)
+        plan = self._store_plan(k)
         writer = None
         if self.opt_ranges and not guards and not plan:
             writer = string_output(params, body, ret, self.fns)

@@ -7,6 +7,7 @@ import subprocess as sp
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from ir01 import optimize
 from nova01 import Compiler, Error
@@ -65,6 +66,25 @@ fn f(test: bool) -> i32 {
                     self.assertEqual((err.exception.code, err.exception.pos), ("E_BORROW", site))
                 else:
                     compile_module(text, True, ir)
+
+    def test_one_parse_and_one_store_selection(self):
+        from syntax01 import Parser
+        from compact01 import plan_store
+
+        with (
+            patch.object(Parser, "parse", autospec=True, side_effect=Parser.parse) as parse,
+            patch("nova01.plan_store", wraps=plan_store) as choose,
+        ):
+            c, graphs = optimize(MIXED, compact=True)
+            self.assertEqual(parse.call_count, 1)
+            self.assertEqual(choose.call_count, len(c.done))
+            self.assertIs(c.program, graphs["run"].f.comp.program)
+            self.assertIsNot(c.lanes, graphs["run"].f.comp.lanes)
+            self.assertFalse(graphs["run"].f.comp.local_lanes)
+            self.assertTrue(c.local_lanes)
+        other, _ = optimize(SOURCE, compact=True)
+        self.assertNotIn("run", other.info)
+        self.assertFalse(other.local_lanes)
 
     def test_existing_store_and_neighbors(self):
         for file, layout in (

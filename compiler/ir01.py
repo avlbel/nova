@@ -417,13 +417,11 @@ def optimize(
     library=True,
 ):
     """The historical IR API opts out of Store unless explicitly requested."""
-    front = Frontend(source, compact=compact)
+    front = Frontend(source, compact=False)
     front.typed, front.functions = {}, {}
     front.build(library=library)
     inference = Inference(front, budget)
-    final = Output(source, compact=compact)
-    final.program, final.fns = front.program, front.fns
-    final.records, final.entities = front.records, front.entities
+    final = Output(source, compact=compact, _parsed=front.program)
     final.narrow, final.trace, final.plans = Counter(), {}, {}
     graphs = {}
     final.eliminate, final.lookup = eliminate, {}
@@ -436,7 +434,7 @@ def optimize(
         # A compact Store can replace the whole function and keep its
         # original body as a fallback. Preserve both bodies as a unit.
         # The graph and call facts still participate in module analysis.
-        if "compact_store" in front.info[name]:
+        if final._store_plan(name) is not None:
             deferred.add(name)
             continue
         if fuse_lookup or stream:
