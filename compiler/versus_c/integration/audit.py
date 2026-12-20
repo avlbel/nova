@@ -38,7 +38,8 @@ def build(src, compact, ir):
     return compiler, compiler.build(library=True)
 
 
-def validate(path, compact, ir, error, c, code, *, fusion=None, count=False):
+def validate(path, compact, ir, error, c, code, *, fusion=None, count=False,
+             prove_sum=False, reserve=None):
     cmd = [sys.executable, "-S", str(ROOT / "nova01.py"), str(path), "--library"]
     if ir:
         cmd.append("--opt-ir")
@@ -46,6 +47,10 @@ def validate(path, compact, ir, error, c, code, *, fusion=None, count=False):
         cmd.append("--no-compact")
     if count:
         cmd.append("--ir-count")
+    if prove_sum:
+        cmd.append("--ir-sum")
+    if reserve:
+        cmd.extend(["--ir-reserve", reserve])
     if fusion:
         cmd.extend(["--ir-fusion", fusion])
     for option in ("--emit-c", "--inspect"):
@@ -70,6 +75,10 @@ def validate(path, compact, ir, error, c, code, *, fusion=None, count=False):
                     assert summary["count_sites"] == c.trace[name]["count_sites"]
                 else:
                     assert "count_sites" not in summary
+                for key, enabled in (("sum_bounds", prove_sum), ("reserve", reserve)):
+                    assert (key in summary) == bool(enabled)
+                    if enabled:
+                        assert summary[key] == c.trace[name][key], (name, summary)
                 if fusion:
                     actual = summary["fusion"]
                     assert actual["mode"] == fusion and actual["applied"] == c.trace[name]["fused"]

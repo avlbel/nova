@@ -6,6 +6,7 @@ public arguments are allowed to change a function's own machine code.
 
 from collections import Counter
 from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
 
 from effects01 import effects, nodes
 from intervals01 import FULL, arithmetic, intersect, scalar
@@ -13,6 +14,9 @@ from lookup01 import fuse
 from memory01 import container_code
 from nova01 import Compiler, Function
 from syntax01 import Node
+
+if TYPE_CHECKING:
+    from reduction01 import Reduction
 
 ARRAY = "Array<usize>"
 
@@ -41,6 +45,7 @@ class Plan:
     array: str | None = None
     elements: tuple = FULL
     width: int | None = None
+    reduction: "Reduction | None" = None
 
 
 def private_array(fn, fns):
@@ -304,6 +309,8 @@ class Output(Compiler):
             if site in plan.safe and self.eliminate:
                 f.lines[i] = ""
                 arithmetic_sites.append(site)
+            elif plan.reduction and site in plan.reduction.bounds:
+                f.lines[i] = plan.reduction.guard(site, f.lines[i])
         for i, site in f.index_sites.items():
             if site in plan.indices and self.eliminate:
                 f.lines[i] = f.fast[i]
@@ -319,6 +326,8 @@ class Output(Compiler):
             "element_range": plan.elements if plan.array else None,
             "storage_bits": plan.width,
         }
+        if plan.reduction:
+            plan.reduction.finish(self.trace[k], f)
         return f
 
     def declarations(self, peak=None):
