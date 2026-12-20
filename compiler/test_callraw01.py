@@ -50,3 +50,16 @@ class RawTests(unittest.TestCase):
             self.assertLessEqual(expected("C", top - 22), top)
             self.assertIsNone(checked_result("C", top - 22, top))
             self.assertEqual(checked_result("C", top - 23, top), top - 15)
+
+    def test_pause_fallback_and_adverse_inputs(self):
+        from versus_c.call_range.adapt import Adaptive, inputs
+
+        self.assertEqual(Adaptive("1 / x").generate(), automatic("1 / x", "base"))
+        mask = 2**31 - 1
+        data = inputs(Random(42), "C", mask)
+        self.assertEqual(sum(v > mask for v in data["random"]), 8)
+        xs = data["bursts"]
+        self.assertEqual(
+            [sum(v > mask for v in xs[i : i + 256]) for i in range(0, len(xs), 256)],
+            [int(k % 10 < 2) for k in range(128)],
+        )

@@ -42,11 +42,19 @@ def checked_result(m, x, top):
     return value if value <= top else None
 
 
-def probes(m, bits):
+def probes(m, bits, adaptive=False):
     top = 2**bits - 1
     end = last(m, top)
     mask = 2 ** HAND[m][-1] - 1
     assert mask < end
+    if adaptive:
+        for i in (512, 513, 2303, 2304, 2559, 2560, 2561, 2816, 3072, 4095):
+            xs = [mask] * (i + 1)
+            xs[0] = xs[256] = end
+            yield xs.copy(), i + 1
+            xs[i] = end + 1
+            yield xs.copy(), i + 1
+            yield xs.copy(), i
     for n in (0, 1, 2, 255, 256, 257, 511, 512, 513, 1025):
         edge = [0, mask, 1, mask - 1, mask + 1, end - 1, end]
         xs = [edge[i % len(edge)] for i in range(n)]
@@ -63,13 +71,13 @@ def probes(m, bits):
         yield [end] * i + [top, 0], i + 2
 
 
-def check(exe, m, runner, bits):
+def check(exe, m, runner, bits, adaptive=False):
     path = exe.parent / "arrays"
     counts = Counter()
     pack = "I" if bits == 32 else "Q"
     assert array(pack).itemsize * 8 == bits and sys.byteorder == "little"
     top = 2**bits - 1
-    for xs, cap in probes(m, bits):
+    for xs, cap in probes(m, bits, adaptive):
         n = len(xs)
         result = array(pack, xs + [0xA5A5A5A5] * 4 + [0x5A5A5A5A] * (n + 4))
         path.write_bytes(result.tobytes())
@@ -105,7 +113,7 @@ def check(exe, m, runner, bits):
     return counts
 
 
-def validate(cc, bits, runner, sanitize):
+def validate(cc, bits, runner, sanitize, adaptive=False):
     flags = (
         ["-fsanitize=address,undefined", "-fno-sanitize-recover=all", "-no-pie"] if sanitize else []
     )
@@ -113,7 +121,12 @@ def validate(cc, bits, runner, sanitize):
     with tempfile.TemporaryDirectory() as work:
         exe = Path(work) / "test"
         for m, expr in first().items():
-            for mode, kernel in variants(m, expr).items():
+            choices = variants(m, expr)
+            if adaptive:
+                from versus_c.call_range.adapt import Adaptive
+
+                choices = {"adapt": Adaptive(expr)}
+            for mode, kernel in choices.items():
                 lang, std = ("c++", "c++20") if mode == "cpp" else ("c", "c11")
                 src = kernel.generate() + DRIVER.replace("WIDTH", str(bits))
                 sp.run(
@@ -123,7 +136,7 @@ def validate(cc, bits, runner, sanitize):
                     check=True,
                     timeout=90,
                 )
-                totals.update(check(exe, m, runner, bits))
+                totals.update(check(exe, m, runner, bits, adaptive))
                 totals["builds"] += 1
     return dict(totals)
 
@@ -134,6 +147,7 @@ if __name__ == "__main__":
     p.add_argument("--cc", default="cc")
     p.add_argument("--runner", default="")
     p.add_argument("--sanitize", action="store_true")
+    p.add_argument("--adaptive", action="store_true")
     args = p.parse_args()
     if not __debug__:
         p.error("keep assertions")
