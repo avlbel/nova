@@ -29,7 +29,7 @@ DRIVER = """
 _Static_assert(sizeof(size_t)*8==WIDTH,"width");
 _Static_assert(sizeof(size_t)==sizeof(S_Record),"layout");
 int main(int argc,char **argv){
-    if(argc!=6) return 2;
+    if(argc!=6 && argc!=9) return 2;
     int fd=open("state",O_RDWR);
     if(fd<0) return 3;
     size_t n=strtoull(argv[2],NULL,10), bytes=(6*n+4)*sizeof(size_t);
@@ -37,6 +37,7 @@ int main(int argc,char **argv){
     if(data==MAP_FAILED) return 4;
     size_t *out=data+3*n;
     Array_0_usize xs={.data=data,.len=n},ys={.data=data+n,.len=n},zs={.data=data+2*n,.len=n};
+    if(argc==9){xs.len=atoi(argv[6]);ys.len=atoi(argv[7]);zs.len=atoi(argv[8]);}
     Array_0_Record rows={.data=(S_Record *)out,.len=atoi(argv[3])};
     Array_0_usize l={.data=out+n,.len=atoi(argv[4])},r={.data=out+2*n,.len=atoi(argv[5])};
     if(*argv[1]=='L') out[0]=fn_FIRST(data[0]);

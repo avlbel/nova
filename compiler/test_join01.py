@@ -1,0 +1,80 @@
+"""Eligibility and conservative boundaries of the isolated pass over record arrays."""
+
+import re
+import unittest
+from versus_c.pipeline.measure import TASKS, source
+from versus_c.pipeline.edits import edited
+from versus_c.pipeline.faults import damaged
+from versus_c.pipeline.proofs import typed, annotate_stock, ForceSplit
+from versus_c.pipeline.join import Joined, Two
+
+
+class JoinTests(unittest.TestCase):
+    def compare(self, text, passes, cls=Joined):
+        original = ForceSplit(text)
+        normal = original.build(True)
+        variant = cls(text)
+        code = variant.build(True)
+        self.assertEqual(original.info, variant.info)
+        for k in original.done:
+            if k != "run":
+                self.assertEqual(original.done[k], variant.done[k])
+        if passes == 3:
+            self.assertEqual(variant.plans, {})
+            self.assertEqual(code, normal)
+        else:
+            self.assertEqual(variant.plans["run"]["passes"], passes)
+            self.assertEqual(variant.done["run"].count("for(;;)"), 4)
+            self.assertNotEqual(code, normal)
+        return variant
+
+    def test_actual_and_changed(self):
+        for task in TASKS:
+            k = 2 if task == "clock" else 1
+            self.compare(typed(task), k)
+            self.compare(typed(task), 2, Two)
+            for bad in (False, True):
+                text = edited(task, bad)
+                self.compare(annotate_stock(text) if task == "stock" else text, k)
+        self.compare(source("stock"), 3)
+        for task in ("stock", "blend"):
+            self.compare(damaged(task), 2)
+
+    def test_unrelated_names_and_scale(self):
+        text = typed("stock")
+        for key in (
+            "Record",
+            "xs",
+            "ys",
+            "zs",
+            "rows",
+            "value",
+            "left",
+            "right",
+            "i",
+            "boxes",
+            "space",
+        ):
+            text = re.sub(r"\b" + key + r"\b", key + "Alt", text)
+        c = self.compare(text.replace("4096", "511"), 1)
+        self.assertIn("v_rowsAlt->len", c.done["run"])
+
+    def test_refuse_unsuitable_projections(self):
+        for before, after in (
+            ("left[i]", "left[i+1]"),
+            ("right[i]", "left[i]"),
+            ("space(rows[i].value)", "rows[i].value"),
+            ("space(rows[i].value)", "space(rows[i+1].value)"),
+            ("v + 23", "v + 4294967295"),
+            ("v + 23", "v - 23"),
+            ("while i < rows.len", "while i < left.len"),
+            ("i = i + 1", "i = i + 2"),
+            ("i = 0\n    while", "i = 1\n    while"),
+            ("return i", "return 0"),
+            ("let v =", "let q: i32 = 2147483647 + 1\n        let v ="),
+            ("let v =", "let q = boxes(ys[i])\n        let v ="),
+        ):
+            with self.subTest(before=before, after=after):
+                text = typed("stock")
+                self.assertIn(before, text)
+                self.compare(text.replace(before, after), 3)

@@ -13,13 +13,13 @@ from versus_c.residue.kernels import build, disassembly
 from versus_c.calls.measure import read
 
 
-def inspect(root=None):
+def inspect(root=None, study=suite, selected=None, forced=()):
     if root:
-        suite().replay(root)
+        study().replay(root)
         records = {(r["case"], r["tool"], r["mode"]): r for r in read(root / "builds.csv")}
-    for key, k in suite().programs():
+    for key, k in study().programs():
         name, tool, mode = key
-        if mode == "c":
+        if mode == "c" or (selected is not None and mode not in selected):
             continue
         with tempfile.TemporaryDirectory() as work:
             folder = Path(work) / "build"
@@ -33,7 +33,7 @@ def inspect(root=None):
             assert re.search(r" T fn_run$", visible, re.M)
             body = disassembly(exe, "batch")
             calls = re.findall(r"(?:jmp|call)\s+\w+ <(fn_run[^>]*)>", body)
-            if mode.startswith("force"):
+            if mode.startswith("force") or mode in forced:
                 assert not calls, key
             if mode.startswith("prevent"):
                 assert calls, key
@@ -51,7 +51,18 @@ def inspect(root=None):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--match", action="store_true")
+    p.add_argument("--joined", action="store_true")
     args = p.parse_args()
     if not __debug__:
         p.error("keep assertions")
-    inspect(HERE / "entry" if args.match else None)
+    if args.joined:
+        from versus_c.pipeline import joined
+
+        inspect(
+            HERE / "joined" if args.match else None,
+            joined.suite,
+            joined.MODES,
+            set(joined.MODES) - {"base"},
+        )
+    else:
+        inspect(HERE / "entry" if args.match else None)

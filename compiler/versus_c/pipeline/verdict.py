@@ -9,7 +9,7 @@ from versus_c.pipeline.inputs import HERE, ORDERS
 from versus_c.pipeline.report import load, band, ratios, gate, costs
 
 
-def report(study, root, baseline, target, threshold):
+def report(study, root, baseline, target, threshold, controls=()):
     groups = load(study, root)
     for task, case in study.cases.items():
         for tool in ("gcc", "clang"):
@@ -19,7 +19,10 @@ def report(study, root, baseline, target, threshold):
                 splits = [r for v in values for r in v[1:]]
                 print(task, tool, a, b, band(overall), band(splits))
                 if (a, b) == (baseline, target):
-                    print("gain", max(overall) <= threshold and max(splits) < 1)
+                    if task in controls:
+                        print("no regression", max(overall) <= 1.10)
+                    else:
+                        print("gain", max(overall) <= threshold and max(splits) < 1)
             passed = gate(groups, task, tool, target)
             print(task, tool, "C memory base", *passed, "passed", all(passed))
             print(
