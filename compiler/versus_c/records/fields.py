@@ -58,7 +58,7 @@ def cli():
         sys.argv.remove("--validate")
         validate(MODES, TARGETS)
     elif "--verdict" in sys.argv:
-        verdict(suite(), root, ("carry",), verbose="--details" in sys.argv)
+        verdict(suite(), root, ("carry",), verbose="--details" in sys.argv, previous="once")
     elif "--machine" in sys.argv:
         inspect(suite(), root if "--match" in sys.argv else None, skip=PEERS)
     elif "--cost" in sys.argv:

@@ -59,19 +59,24 @@ def suite():
     return Study(cases, 201223, 40)
 
 
-def verdict(study, root, modes, sizes=SIZES, verbose=False):
+def verdict(study, root, modes, sizes=SIZES, verbose=False, previous=None):
     checked = table(study, root, modes, sizes, verbose=verbose)
     groups = study.replay(root)
     for case, config in study.cases.items():
         for tool in ("gcc", "clang"):
             for n in sizes:
-                narrow, splits, _ = measure(groups, case, tool, n, "c", "wide")
-                print("C width", case, tool, n, band(narrow), band(splits))
+                if ("c", "wide") in config.pairs:
+                    narrow, splits, _ = measure(groups, case, tool, n, "c", "wide")
+                    print("C width", case, tool, n, band(narrow), band(splits))
                 for mode in modes:
                     other, _, peak = measure(groups, case, tool, n, "wide", mode)
                     keep = checked[case, tool, n, mode] and max(other) <= 1.1 and peak <= 32768
+                    if previous:
+                        ratios, _, extra = measure(groups, case, tool, n, previous, mode)
+                        keep = keep and max(ratios) <= 1.10 and extra <= 32768
+                        print("prior", case, tool, n, mode, band(ratios))
                     print("strict", case, tool, n, mode, band(other), keep)
-                if ("once", "word") in config.pairs:
+                if ("once", "word") in config.pairs and ("c", "wide") in config.pairs:
                     values, parts, _ = measure(groups, case, tool, n, "once", "word")
                     both = max(narrow + values) <= 0.90 and max(splits + parts) < 1
                     print("Nova width", case, tool, n, band(values), band(parts), "both", both)
