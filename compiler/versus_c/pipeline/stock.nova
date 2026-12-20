@@ -1,0 +1,33 @@
+struct Record {
+    value: usize
+}
+
+fn boxes(v: usize) -> usize {
+    return (v + 23) / 24
+}
+
+fn space(v: usize) -> usize {
+    return (24 - v % 24) % 24
+}
+
+fn run(xs: &Array<usize>, ys: &Array<usize>, zs: &Array<usize>, rows: &mut Array<Record>, left: &mut Array<usize>, right: &mut Array<usize>) -> usize {
+    var i: usize = 0
+    while i < xs.len {
+        let v = xs[i] % 4096 + ys[i] % 4096 + zs[i] % 4096
+        rows[i] = Record { value: v }
+        i = i + 1
+    }
+
+    i = 0
+    while i < rows.len {
+        left[i] = boxes(rows[i].value)
+        i = i + 1
+    }
+
+    i = 0
+    while i < rows.len {
+        right[i] = space(rows[i].value)
+        i = i + 1
+    }
+    return i
+}

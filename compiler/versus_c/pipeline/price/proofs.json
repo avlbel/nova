@@ -1,0 +1,332 @@
+[
+  {
+    "task": "clock",
+    "mode": "base",
+    "source": "aee577916c38905c7918cbba85e3ff50619d26548fa4c145e8d3b9c6553df9be",
+    "payload": "d07a10eaea0aad544fc0bdd2e5722d470d65e09c5b8cd1d8b55b346e27b350e3",
+    "size": 7128,
+    "calls": 2,
+    "uses": [],
+    "inlined": [],
+    "checks": 8
+  },
+  {
+    "task": "clock",
+    "mode": "project",
+    "source": "aee577916c38905c7918cbba85e3ff50619d26548fa4c145e8d3b9c6553df9be",
+    "payload": "bd25fd51ca626069841f4de9386b528ce56ca957ddd9c7ad50fb75d0bc9cfff1",
+    "size": 7194,
+    "calls": 2,
+    "uses": [
+      {
+        "owner": "run",
+        "target": "slot",
+        "call": "27:19",
+        "argument": "27:24",
+        "interval": [
+          0,
+          86399
+        ],
+        "mask": 131071
+      },
+      {
+        "owner": "run",
+        "target": "display",
+        "call": "33:20",
+        "argument": "33:28",
+        "interval": [
+          0,
+          86399
+        ],
+        "mask": 131071
+      }
+    ],
+    "inlined": [],
+    "checks": 8
+  },
+  {
+    "task": "clock",
+    "mode": "word",
+    "source": "aee577916c38905c7918cbba85e3ff50619d26548fa4c145e8d3b9c6553df9be",
+    "payload": "2f216ad6cca748bcebdfb9dbaaf0a156b3e2fcf0e45ce573b326ab2e50ca6bb0",
+    "size": 7361,
+    "calls": 0,
+    "uses": [
+      {
+        "owner": "run",
+        "target": "slot",
+        "call": "27:19",
+        "argument": "27:24",
+        "interval": [
+          0,
+          86399
+        ],
+        "mask": 131071
+      },
+      {
+        "owner": "run",
+        "target": "display",
+        "call": "33:20",
+        "argument": "33:28",
+        "interval": [
+          0,
+          86399
+        ],
+        "mask": 131071
+      }
+    ],
+    "inlined": [
+      [
+        "slot",
+        [
+          0,
+          95
+        ]
+      ],
+      [
+        "display",
+        [
+          0,
+          2359
+        ]
+      ]
+    ],
+    "checks": 8
+  },
+  {
+    "task": "clock",
+    "mode": "narrow",
+    "source": "aee577916c38905c7918cbba85e3ff50619d26548fa4c145e8d3b9c6553df9be",
+    "payload": "3cde73dc5b4959e488f86242d7472b6a3fa92634493fa887004791b617a44172",
+    "size": 7379,
+    "calls": 0,
+    "uses": [
+      {
+        "owner": "run",
+        "target": "slot",
+        "call": "27:19",
+        "argument": "27:24",
+        "interval": [
+          0,
+          86399
+        ],
+        "mask": 131071
+      },
+      {
+        "owner": "run",
+        "target": "display",
+        "call": "33:20",
+        "argument": "33:28",
+        "interval": [
+          0,
+          86399
+        ],
+        "mask": 131071
+      }
+    ],
+    "inlined": [
+      [
+        "slot",
+        [
+          0,
+          95
+        ]
+      ],
+      [
+        "display",
+        [
+          0,
+          2359
+        ]
+      ]
+    ],
+    "checks": 8
+  },
+  {
+    "task": "blend",
+    "mode": "base",
+    "source": "d3fd17b9d4b1817edce6a7f6388d4d4e01acb15313c588eaca38e5d3135ae949",
+    "payload": "ebb7691e98c5b7d04d40149fbc33c42a5432c4f81ac77d3662e6be77358860d6",
+    "size": 6985,
+    "calls": 2,
+    "uses": [],
+    "inlined": [],
+    "checks": 4
+  },
+  {
+    "task": "blend",
+    "mode": "project",
+    "source": "d3fd17b9d4b1817edce6a7f6388d4d4e01acb15313c588eaca38e5d3135ae949",
+    "payload": "f6ed0e1d42a11330d3893ebb567a8d2ee4bc61271fb652b21c8089ddb7f9132b",
+    "size": 7049,
+    "calls": 2,
+    "uses": [
+      {
+        "owner": "run",
+        "target": "pixel",
+        "call": "26:19",
+        "argument": "26:25",
+        "interval": [
+          0,
+          65535
+        ],
+        "mask": 65535
+      },
+      {
+        "owner": "run",
+        "target": "percent",
+        "call": "32:20",
+        "argument": "32:28",
+        "interval": [
+          0,
+          65535
+        ],
+        "mask": 65535
+      }
+    ],
+    "inlined": [],
+    "checks": 4
+  },
+  {
+    "task": "blend",
+    "mode": "word",
+    "source": "d3fd17b9d4b1817edce6a7f6388d4d4e01acb15313c588eaca38e5d3135ae949",
+    "payload": "224b6c74c467c8246ea639602716c221400da4c203472b39571d5ac7cba99d26",
+    "size": 7227,
+    "calls": 0,
+    "uses": [
+      {
+        "owner": "run",
+        "target": "pixel",
+        "call": "26:19",
+        "argument": "26:25",
+        "interval": [
+          0,
+          65535
+        ],
+        "mask": 65535
+      },
+      {
+        "owner": "run",
+        "target": "percent",
+        "call": "32:20",
+        "argument": "32:28",
+        "interval": [
+          0,
+          65535
+        ],
+        "mask": 65535
+      }
+    ],
+    "inlined": [
+      [
+        "pixel",
+        [
+          0,
+          255
+        ]
+      ],
+      [
+        "percent",
+        [
+          0,
+          100
+        ]
+      ]
+    ],
+    "checks": 4
+  },
+  {
+    "task": "blend",
+    "mode": "narrow",
+    "source": "d3fd17b9d4b1817edce6a7f6388d4d4e01acb15313c588eaca38e5d3135ae949",
+    "payload": "67b4608517fb38f85f085334f819979445f51f90788203c43b65d6165c3068ad",
+    "size": 7247,
+    "calls": 0,
+    "uses": [
+      {
+        "owner": "run",
+        "target": "pixel",
+        "call": "26:19",
+        "argument": "26:25",
+        "interval": [
+          0,
+          65535
+        ],
+        "mask": 65535
+      },
+      {
+        "owner": "run",
+        "target": "percent",
+        "call": "32:20",
+        "argument": "32:28",
+        "interval": [
+          0,
+          65535
+        ],
+        "mask": 65535
+      }
+    ],
+    "inlined": [
+      [
+        "pixel",
+        [
+          0,
+          255
+        ]
+      ],
+      [
+        "percent",
+        [
+          0,
+          100
+        ]
+      ]
+    ],
+    "checks": 4
+  },
+  {
+    "task": "stock",
+    "mode": "base",
+    "source": "99f59c82bba3ebfd5f2ef6ae32cdf6b3ef3b4c8ca571e4d2ddae3a6202896033",
+    "payload": "86a879ddda831f3b820a887bf47e5e98b5a187e2b292fb772668a0310f78616a",
+    "size": 6197,
+    "calls": 2,
+    "uses": [],
+    "inlined": [],
+    "checks": 3
+  },
+  {
+    "task": "stock",
+    "mode": "project",
+    "source": "99f59c82bba3ebfd5f2ef6ae32cdf6b3ef3b4c8ca571e4d2ddae3a6202896033",
+    "payload": "86a879ddda831f3b820a887bf47e5e98b5a187e2b292fb772668a0310f78616a",
+    "size": 6197,
+    "calls": 2,
+    "uses": [],
+    "inlined": [],
+    "checks": 3
+  },
+  {
+    "task": "stock",
+    "mode": "word",
+    "source": "99f59c82bba3ebfd5f2ef6ae32cdf6b3ef3b4c8ca571e4d2ddae3a6202896033",
+    "payload": "86a879ddda831f3b820a887bf47e5e98b5a187e2b292fb772668a0310f78616a",
+    "size": 6197,
+    "calls": 2,
+    "uses": [],
+    "inlined": [],
+    "checks": 3
+  },
+  {
+    "task": "stock",
+    "mode": "narrow",
+    "source": "99f59c82bba3ebfd5f2ef6ae32cdf6b3ef3b4c8ca571e4d2ddae3a6202896033",
+    "payload": "86a879ddda831f3b820a887bf47e5e98b5a187e2b292fb772668a0310f78616a",
+    "size": 6197,
+    "calls": 2,
+    "uses": [],
+    "inlined": [],
+    "checks": 3
+  }
+]
