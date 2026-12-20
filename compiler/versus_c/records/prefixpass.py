@@ -72,6 +72,23 @@ class Prefix(Carry):
                     tests.append(f"v_{key}->len >= v_{count}->len")
         guard = " && ".join(tests)
 
+        fast = self.schedule(f, fallback, body, first, second, store)
+        old = fallback.lines
+        begin = fallback.statement_lines[id(body[1])][0]
+        finish = fallback.statement_lines[id(body[5])][1]
+        f.lines = (
+            old[:begin]
+            + [f"if ({guard}) {{"]
+            + fast
+            + ["} else {"]
+            + old[begin:finish]
+            + ["}"]
+            + old[finish:]
+        )
+        self.plans[k] = dict(passes=1, guard=guard, total=True, suffix=True)
+        return f
+
+    def schedule(self, f, fallback, body, first, second, store):
         # Once substitutes one list entry per call without changing spans.
         def span(row):
             return f.statement_lines[id(row)]
@@ -95,19 +112,7 @@ class Prefix(Carry):
         after = span(first)[1]
         old = fallback.lines
         suffix = old[start:after] + self.suffix_view(fallback, first, second) + old[after:end]
-        finish = span(body[5])[1]
-        f.lines = (
-            old[:begin]
-            + [f"if ({guard}) {{"]
-            + prefix
-            + suffix
-            + ["} else {"]
-            + old[begin:finish]
-            + ["}"]
-            + old[finish:]
-        )
-        self.plans[k] = dict(passes=1, guard=guard, total=True, suffix=True)
-        return f
+        return prefix + suffix
 
 
 class Forward(Prefix):
