@@ -12,6 +12,37 @@ STEP = "hash = hash + keys[j]"
 
 
 class Reductions(unittest.TestCase):
+    def test_snapshot(self):
+        for pack in (True, False):
+            code, _, pre = lower(SIMPLE, pack=pack, reserve=True, snapshot=True)
+            self.assertIn("Array_0_usize nova_input=", code)
+            self.assertEqual(pre, ["summary"])
+            probe = PROBE.replace(
+                "size_t input[]",
+                """
+    Array_0_usize empty={.len=0,.data=NULL};
+    if(fn_summary(&empty))abort();
+    size_t input[]""",
+            )
+            execute("#define NOVA_CAP 6\n" + code, probe)
+            self.assertEqual(
+                trapped(
+                    "#define NOVA_CAP 1\n" + code,
+                    "size_t a[]={1,2}; Array_0_usize v={.len=2,.data=a}; fn_summary(&v)",
+                ),
+                (-6, b"6:9: Nova trap: stack capacity\n"),
+            )
+        with self.assertRaises(ValueError):
+            lower(SIMPLE, snapshot=True)
+        other = (
+            SIMPLE.replace("events: &Array<usize>", "events: usize")
+            .replace("events.len", "events")
+            .replace("events[i]", "i")
+        )
+        plain = lower(other, reserve=True)
+        self.assertEqual(plain[2], ["summary"])
+        self.assertEqual(plain, lower(other, reserve=True, snapshot=True))
+
     def test_combinations(self):
         for pack in (True, False):
             for stream, reserve in ((False, False), (False, True), (True, False)):

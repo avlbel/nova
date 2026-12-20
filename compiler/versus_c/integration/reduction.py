@@ -5,6 +5,7 @@ from collections import Counter
 from flow01 import plan as choose, tree
 from ir01 import optimize
 from lookup01 import fuse, literal_var
+from nova01 import ctype
 from propagate01 import ARRAY, Local, Output
 
 
@@ -76,7 +77,26 @@ def reductions(ir, pair, storage):
             yield add, upper
 
 
-def reserve_once(ir, pair, storage, f):
+def input_view(ir, first, fast):
+    (test,) = ir.inputs(first)
+    if not test.less_than_len:
+        return fast
+    src = ir.ops[test.less_than_len[1]]
+    if src.op != "param" or src.type != "&Array<usize>":
+        return fast
+    name = "v_" + src.tag
+    # The input descriptor is read-only. No copy of the input elements,
+    # no pointer read for an empty descriptor and no uninitialized frame.
+    return [
+        f"{ctype(ARRAY)} nova_input={{.len={name}->len,.data={name}->len?{name}->data:NULL}};",
+        "{",
+        f"{ctype(ARRAY)} *{name}=&nova_input;",
+        *fast,
+        "}",
+    ]
+
+
+def reserve_once(ir, pair, storage, f, snapshot):
     if not complete(ir, pair, storage):
         return False
     first, second, p = pair
@@ -96,10 +116,12 @@ def reserve_once(ir, pair, storage, f):
         f"{p.extent}<={frame}.stack->capacity-{frame}.mark"
     )
     lines = f.lines
+    fast = lines[start:i] + lines[i + 1 : stop]
+    if snapshot:
+        fast = input_view(ir, first, fast)
     lines[start:stop] = (
         [f"if ({guard}) {{", f'resize_frame({frame},{p.extent},"{p.action.site}");']
-        + lines[start:i]
-        + lines[i + 1 : stop]
+        + fast
         + ["} else {"]
         + lines[start:stop]
         + ["}"]
@@ -129,12 +151,23 @@ class Probe(Output):
                 f.lines[i] = f.fast[i]
         if k in self.lookup:
             fuse(graph, f)
-        elif self.reserve and reserve_once(graph, pair, plan, f):
+        elif self.reserve and reserve_once(graph, pair, plan, f, self.snapshot):
             self.reserved.append(k)
         return f
 
 
-def lower(source, *, bounded=True, reserve=False, stream=False, pack=True, count=True):
+def lower(
+    source,
+    *,
+    bounded=True,
+    reserve=False,
+    stream=False,
+    pack=True,
+    count=True,
+    snapshot=False,
+):
+    if snapshot and not reserve:
+        raise ValueError("snapshot requires reservation")
     if stream and reserve:
         raise ValueError("two alternative producer paths")
     c, graphs = optimize(
@@ -142,6 +175,7 @@ def lower(source, *, bounded=True, reserve=False, stream=False, pack=True, count
     )
     out = Probe(source, compact=True, _parsed=c.program)
     out.plans, out.lookup, out.narrow = c.plans, c.lookup, Counter()
+    out.snapshot = snapshot
     out.tasks, out.reserve, out.reserved = {}, reserve, []
     sites = []
     for name, g in graphs.items():
