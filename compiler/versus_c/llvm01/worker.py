@@ -10,7 +10,7 @@ import tempfile
 from common import compile_one
 
 
-def serve(tool, host=None):
+def serve(tool, host=None, *, array_stack=False):
     source = Path("input.nova")
     for number, line in enumerate(sys.stdin):
         if line != f"{number}\n":
@@ -18,7 +18,9 @@ def serve(tool, host=None):
         try:
             with tempfile.TemporaryDirectory(dir=".") as scratch:
                 app = Path(scratch) / "app"
-                phases = compile_one(tool, source, app, host=host)
+                phases = compile_one(
+                    tool, source, app, host=host, array_stack=array_stack
+                )
                 app.with_suffix(".o").replace("app.o")
                 app.replace("app")
             answer = dict(ok=True, **phases)
@@ -38,4 +40,6 @@ if __name__ == "__main__":
         or any(p.name != "input.nova" for p in Path(".").iterdir())
     ):
         raise SystemExit("use warm.py with a fresh temporary directory")
-    serve(sys.argv[1], Path(sys.argv[2]) if len(sys.argv) == 3 else None)
+    stack = sys.argv[2:] == ["--array-stack"]
+    host = Path(sys.argv[2]) if len(sys.argv) == 3 and not stack else None
+    serve(sys.argv[1], host, array_stack=stack)

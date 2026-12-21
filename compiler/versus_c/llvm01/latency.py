@@ -40,9 +40,9 @@ def source(task, v):
     return text.replace(old, new) if v else text
 
 
-def schedule():
-    rng = Random(SEED)
-    keys = [(k, m, a, b) for k in TASKS for m in METHODS for a, b in PAIRS]
+def schedule(tasks=TASKS, methods=METHODS, pairs=PAIRS, seed=SEED):
+    rng = Random(seed)
+    keys = [(k, m, a, b) for k in tasks for m in methods for a, b in pairs]
     flips = {
         (key, v): rng.sample([0, 1] * (ROUNDS // 4), ROUNDS // 2)
         for key in keys
@@ -87,16 +87,21 @@ def tools(folder):
     return envs
 
 
-def measure(folder, env, method, tool, src, variant):
+def measure(folder, env, method, tool, src, variant, *, array_stack=False):
     out = folder / "app"
     obj = out.with_suffix(".o")
     for p in (out, obj):
         p.unlink(missing_ok=True)
     if method == "actual":
         cmd = [DRIVER] if tool == "llvm" else [NOVA, "--opt-ir"]
+        if tool == "llvm" and array_stack:
+            cmd.append("--array-stack")
         cmd += [src, "-o", out]
     else:
-        cmd = [HERE / "common.py", tool, src, out]
+        cmd = [HERE / "common.py"]
+        if array_stack:
+            cmd.append("--array-stack")
+        cmd += [tool, src, out]
     with tempfile.TemporaryFile() as stdout, tempfile.TemporaryFile() as stderr:
         start = perf_counter_ns()
         with sp.Popen(
@@ -133,16 +138,24 @@ def measure(folder, env, method, tool, src, variant):
     return timings, digest(out), digest(obj) if obj.exists() else ""
 
 
-def manifest(folder, envs):
+def manifest(folder, envs, *, tasks=TASKS, make=source, array_stack=False):
     refs = {}
     src = folder / "input.nova"
     out = folder / "app"
-    for task in TASKS:
+    for task in tasks:
         for v in range(2):
-            src.write_text(source(task, v))
+            src.write_text(make(task, v))
             for method in METHODS:
                 for tool in TOOLS:
-                    _, binary, obj = measure(folder, envs[tool], method, tool, src, v)
+                    _, binary, obj = measure(
+                        folder,
+                        envs[tool],
+                        method,
+                        tool,
+                        src,
+                        v,
+                        array_stack=array_stack,
+                    )
                     sections = sp.check_output(
                         ["size", "-A", out], text=True
                     ).splitlines()
@@ -231,6 +244,10 @@ def report(root):
             groups[plan["task"], plan["method"], plan["a"], plan["b"], s].append(
                 (a, b, plan["flip"], plan["edit"])
             )
+    summarize(groups)
+
+
+def summarize(groups):
     print(
         "task method a b phase med_ms_or_KiB(A,B) delta% Q1 Q3 first second AB BA edit0 edit1 flag"
     )

@@ -145,10 +145,19 @@ class Root(Writer):
         super().finish(value)
 
 
-def lower(text, *, capacity=DEFAULT_CAPACITY, multiple=False):
+def validate_capacity(capacity):
     if type(capacity) is not int or not 1 <= capacity < 2**32:
         raise ValueError("stack capacity must be in 1..4294967295 words")
+
+
+def lower(text, *, capacity=DEFAULT_CAPACITY, multiple=False):
+    validate_capacity(capacity)
     graphs = optimize(text, compact=True, library=False)[1]
+    return emit(graphs, capacity=capacity, multiple=multiple)
+
+
+def emit(graphs, *, capacity=DEFAULT_CAPACITY, multiple=False):
+    validate_capacity(capacity)
     main = graphs["main"]
     choice = "multiple" if multiple else "llvm"
 
