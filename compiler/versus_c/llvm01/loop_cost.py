@@ -19,16 +19,16 @@ from versus_c.goose.series import summarize
 SEED = 201294
 
 
-def schedule():
-    rng = Random(SEED)
-    keys = [(task, mode) for task in BODIES for mode in CHOICES]
+def schedule(tasks=BODIES, choices=CHOICES, seed=SEED):
+    rng = Random(seed)
+    keys = [(task, mode) for task in tasks for mode in choices]
     flips = {k: rng.sample([0, 1] * (ROUNDS // 2), ROUNDS) for k in keys}
     for i in range(ROUNDS):
         for j, k in enumerate(rng.sample(keys, len(keys))):
             yield dict(round=i, position=j, task=k[0], mode=k[1], flip=flips[k][i])
 
 
-def collect(path, refs):
+def collect(path, refs, *, maker=program, plans=schedule):
     target()
     assert os.sched_getaffinity(0) == {0}
     out = []
@@ -37,7 +37,7 @@ def collect(path, refs):
         sizes = {}
 
         def one(task, mode):
-            text = program(task, mode).text
+            text = maker(task, mode).text
             obj.unlink(missing_ok=True)
             begin = perf_counter_ns()
             ir = lower(text, mode)
@@ -53,7 +53,7 @@ def collect(path, refs):
             sizes[key] = next(
                 int(r.split()[1]) for r in lines if r.split()[:1] == [".text"]
             )
-        for plan in schedule():
+        for plan in plans():
             task = plan["task"]
             row = dict(plan)
             for side in "ba" if plan["flip"] else "ab":
