@@ -2,6 +2,8 @@
 
 Экспериментальная реализация части [спецификации 0.1](../SPEC-0.1.md). Нужны Python 3.9+ и `cc` с C11. Проверено на Linux x86-64 с Python 3.12 и GCC. Запуск из каталога `compiler`.
 
+Для скаляров на Linux x86-64 есть отдельный [стенд LLVM и LLD](versus_c/llvm01/README.md). Он использует тот же проверяющий проход. Выбора LLVM в `nova01.py` пока нет.
+
 ```sh
 python3 nova01.py examples/v01/compact.nova -o /tmp/nova-compact
 /tmp/nova-compact
