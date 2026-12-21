@@ -63,3 +63,9 @@ class SumTests(unittest.TestCase):
         self.assertIn("mul i64", ir)
         self.assertEqual(ir.count("add nuw i64"), 1)
         self.assertEqual(ir.count("call {i64, i1} @llvm.uadd"), 5)
+
+    def test_single_loop(self):
+        for code in (sample(), sample(seed=TOP - 1, term="1"), sample("a[i]")):
+            self.assertEqual(accumulate.single(code), borrow.lower(code, library=True))
+        self.assertIn("add nuw i64", accumulate.single(sample("1")))
+        self.assertNotIn("icmp ule i64", accumulate.single(sample("1")))
