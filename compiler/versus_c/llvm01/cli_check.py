@@ -22,8 +22,8 @@ import write_check as wc
 
 def tree(tmp):
     root = tmp / "compiler"
-    (root / "native01").mkdir(parents=True)
-    for folder in (COMPILER, COMPILER / "native01"):
+    (root / "llvm_backend01").mkdir(parents=True)
+    for folder in (COMPILER, COMPILER / "llvm_backend01"):
         for p in folder.glob("*.py"):
             if not p.name.startswith("test_"):
                 shutil.copyfile(p, root / p.relative_to(COMPILER))

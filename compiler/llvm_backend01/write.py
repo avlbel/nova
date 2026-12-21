@@ -3,8 +3,8 @@
 from functools import partial
 
 from ir01 import checked_graphs
-from native01.borrow import ARRAY, REF, Borrowed, borrowed_op
-from native01.scalar import Unsupported, module, supported
+from llvm_backend01.borrow import ARRAY, REF, Borrowed, borrowed_op
+from llvm_backend01.scalar import Unsupported, module, supported
 
 MUT = "&mut " + ARRAY
 REFERENCES = (REF, MUT)

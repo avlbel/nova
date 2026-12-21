@@ -1,9 +1,9 @@
 """A single bounded root Array<usize> in main, Linux x86-64 LP64."""
 
 from ir01 import checked_graphs
-from native01.borrow import ARRAY, LAYOUT, REF
-from native01.scalar import Unsupported, module, supported
-from native01.write import Writer, MUT, validate
+from llvm_backend01.borrow import ARRAY, LAYOUT, REF
+from llvm_backend01.scalar import Unsupported, module, supported
+from llvm_backend01.write import Writer, MUT, validate
 
 DEFAULT_CAPACITY = (8 * 1024 * 1024) // 8
 STACK = "{ ptr, i64, i64, i64 }"

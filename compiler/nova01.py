@@ -1392,7 +1392,7 @@ def main():
     try:
         source = args.source.read_text(encoding="utf8")
         if native:
-            from native01.backend import run
+            from llvm_backend01.backend import run
             if not args.check and (args.o or not (args.inspect or args.emit_llvm)):
                 if (args.o or Path("a.out")).resolve() == args.source.resolve():
                     parser.error("would overwrite source")

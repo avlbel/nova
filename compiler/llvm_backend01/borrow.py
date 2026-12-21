@@ -3,8 +3,8 @@
 from functools import partial
 
 from ir01 import checked_graphs
-from native01.loops import Control
-from native01.scalar import TYPES, Unsupported, module, supported
+from llvm_backend01.loops import Control
+from llvm_backend01.scalar import TYPES, Unsupported, module, supported
 
 ARRAY = "Array<usize>"
 REF = "&" + ARRAY

@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 from ir01 import checked_graphs
-from native01 import driver, owner, scalar, write
+from llvm_backend01 import driver, owner, scalar, write
 from syntax01 import Error
 
 

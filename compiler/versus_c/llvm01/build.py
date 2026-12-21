@@ -9,7 +9,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from versus_c.llvm01.scalar import lower
 
-from native01.driver import link, linker, publish, target, write_object
+from llvm_backend01.driver import link, linker, publish, target, write_object
 
 __all__ = ["link", "linker", "native", "target", "write_object"]
 

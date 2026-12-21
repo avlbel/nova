@@ -133,7 +133,7 @@ class BackendTests(unittest.TestCase):
 
     def test_no_external_discovery(self):
         import llvm_native
-        from native01 import driver
+        from llvm_backend01 import driver
 
         # Even with no shared library installed, never run a C driver to look for one.
         with (

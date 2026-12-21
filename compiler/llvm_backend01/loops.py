@@ -4,7 +4,7 @@ from collections import defaultdict
 from functools import partial
 
 from ir01 import checked_graphs
-from native01.scalar import Function, module
+from llvm_backend01.scalar import Function, module
 
 TOP = 2**64 - 1
 CHOICES = ("llvm", "sum", "multiple", "both")

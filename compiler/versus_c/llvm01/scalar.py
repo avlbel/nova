@@ -1,6 +1,6 @@
 """Compatibility imports for the stand-alone research drivers."""
 
-from native01.scalar import (
+from llvm_backend01.scalar import (
     TYPES,
     OPS,
     MATH,

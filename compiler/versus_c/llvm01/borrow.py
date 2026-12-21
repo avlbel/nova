@@ -1,6 +1,6 @@
 """Compatibility imports for the stand-alone research drivers."""
 
-from native01.borrow import (
+from llvm_backend01.borrow import (
     ARRAY,
     REF,
     LAYOUT,
