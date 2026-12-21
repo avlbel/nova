@@ -1,7 +1,7 @@
 """Experimental demand masks for ordinary Nova functions. No source generators."""
 
 from demand01 import analysis, log_site
-from nova01 import Compiler
+from compiler01 import Compiler
 from syntax01 import Node
 
 

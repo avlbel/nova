@@ -34,7 +34,7 @@ def kernel(mode):
             raise ValueError("can only weaken a proven layout")
         return replace(plan, layout=mode)
 
-    with patch("nova01.plan_store", restrict):
+    with patch("compiler01.plan_store", restrict):
         c = Compiler((ROOT / "generalization/tree.nova").read_text(), opt_ranges=True)
         return instrument(c.build(True), "tree", mode)
 

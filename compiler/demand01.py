@@ -8,7 +8,7 @@ from collections import defaultdict, deque
 from collections.abc import Callable
 from dataclasses import asdict, dataclass
 
-from nova01 import Compiler
+from compiler01 import Compiler
 from syntax01 import Node
 
 

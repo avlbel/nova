@@ -12,7 +12,7 @@ from effects01 import effects, nodes
 from intervals01 import FULL, arithmetic, intersect, scalar
 from lookup01 import fuse
 from memory01 import container_code
-from nova01 import Compiler, Function
+from compiler01 import Compiler, Function
 from syntax01 import Node
 
 if TYPE_CHECKING:

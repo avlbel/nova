@@ -4,7 +4,7 @@ from functools import partial
 
 from llvm_backend01 import owner, records, scalar, write
 from llvm_backend01.borrow import ARRAY, LAYOUT
-from nova01 import deref, inner
+from compiler01 import deref, inner
 
 
 class External(owner.Mutator):
