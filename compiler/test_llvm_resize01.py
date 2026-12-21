@@ -23,6 +23,16 @@ class ResizeTests(unittest.TestCase):
         self.assertEqual(ir.count("call ptr @memmove("), 1)
         self.assertNotIn("call i32 @munmap", grow)
 
+    def test_backend(self):
+        ir, info = backend.lower(SOURCE, capacity=2)
+        self.assertIn("@fn_grow", ir)
+        self.assertEqual(info["grow"]["writes"], ["a"])
+        self.assertTrue(info["grow"]["may_trap"])
+        self.assertEqual(info["update"]["writes"], ["a"])
+        self.assertEqual(
+            ir, owner.emit(checked_graphs(SOURCE), capacity=2, resize=True)
+        )
+
     def test_outside_root(self):
         helper = SOURCE.split("fn main")[0]
         for lib, main in ((True, ""), (False, "fn main()->i32{return 0}")):
