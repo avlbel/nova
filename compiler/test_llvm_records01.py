@@ -55,6 +55,7 @@ fn main()->i32{
     def test_limits(self):
         for text in (
             "struct R { }",
+            "struct R { x:int[1..7] }",
             "struct Q { v:usize } struct R { x:Q }",
             "struct R { v:usize } fn f(v:R) -> usize {return v.v}",
             "struct R { v:usize } fn f() -> R {return R{v:1}}",
@@ -68,7 +69,15 @@ fn main()->i32{
                 checked_graphs(src)
                 with self.assertRaisesRegex(Error, "E_LLVM_SCOPE"):
                     backend.lower(src)
-        with self.assertRaisesRegex(Error, "E_LLVM_SCOPE"):
-            backend.lower(MIXED.replace("set(&mut a)", "var b=Array<R>()"))
+        for text in (
+            MIXED.replace("set(&mut a)", "var b=Array<R>()"),
+            MIXED.replace("set(&mut a)", "let r=&a\n    let n=r.len"),
+            MIXED.replace("set(&mut a)", "let r=&a[0]\n    let n=r.ok"),
+            MIXED.replace("struct R", "entity R"),
+        ):
+            with self.subTest(text=text):
+                checked_graphs(text)
+                with self.assertRaisesRegex(Error, "E_LLVM_SCOPE"):
+                    backend.lower(text)
         with self.assertRaisesRegex(Error, "E_LLVM_SCOPE"):
             backend.lower(COMPACT.split("fn main")[0], library=True)
