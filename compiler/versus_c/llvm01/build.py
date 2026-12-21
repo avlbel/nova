@@ -74,11 +74,18 @@ def link(obj, output):
     )
 
 
-def native(text, output, *, library=False, emit_llvm=False, object_only=False):
+def native(
+    text, output, *, library=False, emit_llvm=False, object_only=False, multiple=False
+):
     target()
     if library and not (object_only or emit_llvm):
         raise ValueError("a library requires --object or --emit-llvm")
-    ir = lower(text, library=library)
+    if multiple:
+        from versus_c.llvm01.loops import lower as controlled
+
+        ir = controlled(text, "multiple", library=library)
+    else:
+        ir = lower(text, library=library)
     # Avoid compiler-based library discovery, even on a minimal PATH.
     os.environ.setdefault("NOVA_LLVM_LIB", "libLLVM.so.19.1")
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
@@ -99,6 +106,11 @@ def main():
     parser.add_argument("source", type=Path)
     parser.add_argument("-o", required=True, type=Path)
     parser.add_argument("--library", action="store_true")
+    parser.add_argument(
+        "--multiple",
+        action="store_true",
+        help="optimize usize divisibility by odd literals",
+    )
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--emit-llvm", action="store_true")
     group.add_argument("--object", action="store_true")
@@ -112,6 +124,7 @@ def main():
             library=args.library,
             emit_llvm=args.emit_llvm,
             object_only=args.object,
+            multiple=args.multiple,
         )
     except (ValueError, OSError, RecursionError, sp.CalledProcessError) as exc:
         print(f"{args.source}: {exc}", file=sys.stderr)

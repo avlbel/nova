@@ -19,6 +19,35 @@ PROGRAM = """fn f(x:usize)->usize {
 
 
 class LoopLLVM(unittest.TestCase):
+    def test_explicit_mode(self):
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        import subprocess
+        import sys
+
+        script = Path(__file__).parent / "versus_c/llvm01/build.py"
+        with TemporaryDirectory() as work:
+            source = Path(work) / "unit.nova"
+            source.write_text(PROGRAM)
+            out = source.with_suffix(".ll")
+            for mode in ("llvm", "multiple"):
+                args = ["--multiple"] if mode == "multiple" else []
+                subprocess.run(
+                    [
+                        sys.executable,
+                        "-S",
+                        script,
+                        "--library",
+                        "--emit-llvm",
+                        *args,
+                        source,
+                        "-o",
+                        out,
+                    ],
+                    check=True,
+                )
+                self.assertEqual(out.read_text(), lower(PROGRAM, mode))
+
     def test_limit(self):
         for base in (0, TOP - 6, TOP - 5, TOP):
             text = PROGRAM.replace("acc:usize = 0", f"acc:usize = {base}")
