@@ -11,25 +11,39 @@ from ir01 import optimize
 from versus_c.llvm01.scalar import module
 
 
-def compile_one(tool, source, output):
+def compile_one(tool, source, output, *, host=None):
     target()
     obj = output.with_suffix(".o")
     start = perf_counter_ns()
-    comp, graphs = optimize(source.read_text(), compact=True, library=False)
+    library = host is not None
+    comp, graphs = optimize(source.read_text(), compact=True, library=library)
     front = perf_counter_ns()
     if tool == "llvm":
-        write_object(module(graphs, False), obj)
+        if library:
+            from versus_c.llvm01.borrow import emit
+
+            ir = emit(graphs, True)
+        else:
+            ir = module(graphs, False)
+        write_object(ir, obj)
     else:
         if tool not in ("gcc", "clang"):
             raise ValueError(tool)
-        text = comp.build(False)
-        sp.run(
-            [tool, "-std=c11", "-O2", "-fPIC", "-x", "c", "-c", "-", "-o", obj],
-            input=text.encode(),
-            check=True,
-        )
+        text = comp.build(library)
+        flags = [tool, "-std=c11", "-O2", "-fPIC"]
+        if library:
+            # Keep the translation unit name of the timed scan objects.
+            unit = output.parent / "work.c"
+            unit.write_text(text)
+            sp.run([*flags, "-c", unit, "-o", obj], check=True)
+        else:
+            sp.run(
+                [*flags, "-x", "c", "-c", "-", "-o", obj],
+                input=text.encode(),
+                check=True,
+            )
     ready = perf_counter_ns()
-    link(obj, output)
+    link(obj, output, *([host] if library else []))
     finish = perf_counter_ns()
     return dict(front=front - start, object=ready - front, link=finish - ready)
 

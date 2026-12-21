@@ -65,7 +65,8 @@ def refs():
 
 
 class Process:
-    def __init__(self, tool, env, parent):
+    def __init__(self, tool, env, parent, *, host=None):
+        self.host = host
         self.tool, self.env = tool, env
         self.temp = tempfile.TemporaryDirectory(dir=parent)
         self.folder = Path(self.temp.name)
@@ -79,7 +80,13 @@ class Process:
     def request(self):
         if self.p is None:
             self.p = sp.Popen(
-                [PYTHON, "-S", HERE / "worker.py", self.tool],
+                [
+                    PYTHON,
+                    "-S",
+                    HERE / "worker.py",
+                    self.tool,
+                    *([self.host] if self.host else []),
+                ],
                 env=self.env,
                 cwd=self.folder,
                 stdin=sp.PIPE,
@@ -112,7 +119,10 @@ class Process:
         )
 
     def send(self, task, v, reference):
-        self.src.write_text(source(task, v))
+        return self.send_text(source(task, v), reference, v, b"")
+
+    def send_text(self, text, reference, status, stdout):
+        self.src.write_text(text)
         assert digest(self.src) == reference["source"]
         begin = perf_counter_ns()
         response = self.request()
@@ -120,7 +130,11 @@ class Process:
         assert response["ok"], response
         result = sp.run([self.app], env={"PATH": ""}, capture_output=True, timeout=10)
         end = perf_counter_ns()
-        assert (result.returncode, result.stdout, result.stderr) == (v, b"", b"")
+        assert (result.returncode, result.stdout, result.stderr) == (
+            status,
+            stdout,
+            b"",
+        )
         assert digest(self.src) == reference["source"]
         assert (digest(self.app), digest(self.obj)) == (
             reference["binary"],
