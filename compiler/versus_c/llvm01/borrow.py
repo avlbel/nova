@@ -35,6 +35,13 @@ def validate(ir):
     supported(ir, extra=borrowed_op)
 
 
+def length(ir, v):
+    if v.op == "id" and ir.ops[v.root].op == "let":
+        v = ir.inputs(ir.ops[v.root])[0]
+    # borrow.validate restricts fields to the sole immutable array.
+    return v.op == "field" and v.tag == "len"
+
+
 class Borrowed(Control):
     # The front end dereferences an array parameter implicitly for .len
     # and indexing. Both views use the exact same pointer to the descriptor.

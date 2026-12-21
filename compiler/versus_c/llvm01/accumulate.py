@@ -4,16 +4,9 @@ from collections import Counter
 from functools import partial
 
 from ir01 import optimize
-from versus_c.llvm01.borrow import Borrowed, validate
+from versus_c.llvm01.borrow import Borrowed, length, validate
 from versus_c.llvm01.loops import TOP, binary, body_rows, initial, literal, read
 from versus_c.llvm01.scalar import module
-
-
-def length(ir, v):
-    if v.op == "id" and ir.ops[v.root].op == "let":
-        v = ir.inputs(ir.ops[v.root])[0]
-    # borrow.validate restricts fields to the sole immutable array.
-    return v.op == "field" and v.tag == "len"
 
 
 def update(ir, stmt, writes):
