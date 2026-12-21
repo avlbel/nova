@@ -1,78 +1,17 @@
 """Experimental Linux x86-64 Nova 0.1 compiler and direct LLD driver."""
 
 import argparse
-import os
 from pathlib import Path
-import platform
-import shutil
 import subprocess as sp
 import sys
-import tempfile
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from llvm_native import write_object
 from versus_c.llvm01.scalar import lower
 
-LIB = Path("/usr/lib/x86_64-linux-gnu")
-LOADER = "/lib64/ld-linux-x86-64.so.2"
+from llvm_backend01.driver import link, linker, publish, target, write_object
 
-
-def target():
-    if (
-        sys.platform != "linux"
-        or platform.machine() != "x86_64"
-        or sys.maxsize != 2**63 - 1
-    ):
-        raise ValueError("the LLVM pilot supports Linux x86-64 LP64 only")
-
-
-def linker():
-    path = os.environ.get("LLD") or shutil.which("ld.lld")
-    if not path or not Path(path).is_absolute():
-        raise ValueError("set LLD to the absolute path of ld.lld")
-    # Keep the symlink name. LLD selects its driver from argv[0].
-    return path
-
-
-def link(obj, output, *extra_objects):
-    target()
-    for path in (
-        LIB / "Scrt1.o",
-        LIB / "crti.o",
-        LIB / "crtn.o",
-        LIB / "libc.so",
-        Path(LOADER),
-    ):
-        if not path.is_file():
-            raise ValueError(f"missing Linux startup dependency {path}")
-    sp.run(
-        [
-            linker(),
-            "--threads=1",
-            "-pie",
-            "--dynamic-linker",
-            LOADER,
-            "--eh-frame-hdr",
-            "--build-id",
-            "-z",
-            "relro",
-            "-z",
-            "now",
-            "-z",
-            "noexecstack",
-            LIB / "Scrt1.o",
-            LIB / "crti.o",
-            obj,
-            *extra_objects,
-            "-L" + str(LIB),
-            "-lc",
-            LIB / "crtn.o",
-            "-o",
-            output,
-        ],
-        check=True,
-    )
+__all__ = ["link", "linker", "native", "target", "write_object"]
 
 
 def native(
@@ -121,7 +60,9 @@ def native(
         ir = with_write(text, library=library, multiple=multiple)
     elif remainder is not None:
         if not borrow or prepare_remainder or remainder not in ("proof", "mask"):
-            raise ValueError("--remainder requires --borrow without --prepare-remainder")
+            raise ValueError(
+                "--remainder requires --borrow without --prepare-remainder"
+            )
         from versus_c.llvm01.power import lower as controlled_read
 
         mode = "both" if remainder == "mask" else "proof"
@@ -139,19 +80,7 @@ def native(
         ir = controlled(text, "multiple", library=library)
     else:
         ir = lower(text, library=library)
-    # Avoid compiler-based library discovery, even on a minimal PATH.
-    os.environ.setdefault("NOVA_LLVM_LIB", "libLLVM.so.19.1")
-    with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
-        path = Path(tmp) / "result"
-        if emit_llvm:
-            path.write_text(ir)
-        elif object_only:
-            write_object(ir, path)
-        else:
-            obj = Path(tmp) / "work.o"
-            write_object(ir, obj)
-            link(obj, path)
-        path.replace(output)
+    publish(ir, output, emit_llvm=emit_llvm, object_only=object_only)
 
 
 def main():

@@ -11,9 +11,12 @@ I = C.c_int
 OUT = C.POINTER(P)
 
 
-def load_library():
+def load_library(*, names=None):
     override = os.environ.get("NOVA_LLVM_LIB")
-    names = [override] if override else [find_library("LLVM-19"), find_library("LLVM-17")]
+    if override:
+        names = [override]
+    elif names is None:
+        names = [find_library("LLVM-19"), find_library("LLVM-17")]
     for name in filter(None, names):
         try:
             return C.CDLL(name)
@@ -23,8 +26,8 @@ def load_library():
     raise ValueError("install a shared LLVM 19 or 17 library, or set NOVA_LLVM_LIB to its path")
 
 
-def native_api():
-    lib = load_library()
+def native_api(*, names=None):
+    lib = load_library(names=names)
     signatures = {
         "ContextCreate": (P,), "ContextDispose": (None, P),
         "CreateMemoryBufferWithMemoryRangeCopy": (P, S, C.c_size_t, S),
@@ -58,8 +61,8 @@ def check_status(lib, failed, message):
         raise ValueError("LLVM: " + (detail or "operation failed"))
 
 
-def write_object(ir, path):
-    lib = native_api()
+def write_object(ir, path, *, names=None):
+    lib = native_api(names=names)
     with ExitStack() as cleanup:
         triple_ptr = lib.LLVMGetDefaultTargetTriple()
         cleanup.callback(lib.LLVMDisposeMessage, triple_ptr)

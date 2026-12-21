@@ -139,7 +139,8 @@ def without_headers():
         root = tmp / "compiler"
         pilot = root / "versus_c/llvm01"
         pilot.mkdir(parents=True)
-        for folder in (COMPILER, HERE.parent, HERE):
+        (root / "llvm_backend01").mkdir()
+        for folder in (COMPILER, COMPILER / "llvm_backend01", HERE.parent, HERE):
             for p in folder.glob("*.py"):
                 shutil.copyfile(p, root / p.relative_to(COMPILER))
         assert not list(root.rglob("*.h"))
