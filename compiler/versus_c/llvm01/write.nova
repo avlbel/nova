@@ -1,0 +1,53 @@
+fn bump(a: &mut Array<usize>) -> usize {
+    a[0] = a[0] + 1
+    return a[0]
+}
+
+fn peek(a: &Array<usize>) -> usize {
+    return a[0]
+}
+
+fn store(a: &mut Array<usize>, i: usize, j: usize) -> usize {
+    a[i] = a[j] + 1
+    return a[i]
+}
+
+fn reindex(a: &mut Array<usize>, v: usize) -> usize {
+    a[a[0]] = bump(&mut a) + v
+    return peek(&a)
+}
+
+fn repeat(a: &mut Array<usize>, i: usize) -> usize {
+    a[i] = bump(&mut a)
+    return bump(&mut a)
+}
+
+fn chain(a: &mut Array<usize>, i: usize, j: usize) -> usize {
+    a[i] = j
+    a[a[i]] = a[i] / j
+    return a[i]
+}
+
+fn optional(a: &mut Array<usize>, i: usize, j: usize) -> usize {
+    if i < a.len && a[i] % 11 == 0 {
+        a[i] = a[j]
+    }
+    return a.len
+}
+
+fn revise(a: &mut Array<usize>) -> usize {
+    var i: usize = 0
+    while i < a.len {
+        let j = i
+        i = i + 1
+        if a[j] == 0 { continue }
+        if a[j] == 42 { break }
+        a[j] = a[j] + 1
+    }
+    return i
+}
+
+fn dest(a: &mut Array<usize>, i: usize, j: usize) -> usize {
+    a[i + 1] = a[j] + 1
+    return a.len
+}
