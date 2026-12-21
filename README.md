@@ -14,12 +14,14 @@ python3 nova01.py examples/v01/compact.nova -o /tmp/nova-compact
 
 Пример фильтрует массив и возвращает 0. Нужны Python 3.9+ и компилятор C11. [Поддерживаемые возможности и ограничения](compiler/NOVA01.md).
 
-Для части Nova 0.1 на Linux x86-64 доступен [прямой выпуск LLVM](compiler/NOVA01.md#прямая-сборка-через-llvm). Пример из каталога `compiler` использует массив, передачу по ссылке и проверку суммы.
+Для части Nova 0.1 на Linux x86-64 доступен [прямой выпуск LLVM](compiler/NOVA01.md#прямая-сборка-через-llvm). Из каталога `compiler` можно собрать тот же [пример с массивом записей](compiler/versus_c/llvm01/RECORDS.md) или проверить сумму по массиву слов.
 
 ```sh
 python3 nova01.py --backend llvm --check examples/v01/scores.nova
 python3 nova01.py --backend llvm examples/v01/scores.nova -o /tmp/nova-scores
 /tmp/nova-scores
+python3 nova01.py --backend llvm examples/v01/compact.nova -o /tmp/nova-compact-llvm
+/tmp/nova-compact-llvm
 ```
 
 Для проверки хватает Python 3.10+. Сборке нужны libLLVM 19 или 17, LLD и системные стартовые файлы. Установка отдельного компилятора C для этого пути не требуется. По умолчанию выбран C11.

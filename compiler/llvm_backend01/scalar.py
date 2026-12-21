@@ -185,7 +185,7 @@ class Function:
         self.start(out)
 
     def assign(self, v, value):
-        ty = TYPES[self.ir.ops[v.root].type]
+        ty = self.types[self.ir.ops[v.root].type]
         self.emit(f"store {ty} {value}, ptr %slot{v.root}")
 
     def finish(self, value):

@@ -68,7 +68,7 @@ class Writer(Borrowed):
             place = self.ir.inputs(v)[1]
             if place.op == "index":
                 address = self.address(place)
-                self.emit(f"store i64 {value}, ptr {address}")
+                self.emit(f"store {self.cell} {value}, ptr {address}")
                 return
         super().assign(v, value)
 

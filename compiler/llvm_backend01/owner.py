@@ -1,20 +1,21 @@
-"""A single bounded root Array<usize> in main, Linux x86-64 LP64."""
+"""A single bounded root array in main, Linux x86-64 LP64."""
 
 from ir01 import checked_graphs
 from llvm_backend01.borrow import ARRAY, LAYOUT, REF
 from llvm_backend01.scalar import Unsupported, module, supported
 from llvm_backend01.write import Writer, MUT, validate
 
-DEFAULT_CAPACITY = (8 * 1024 * 1024) // 8
+STACK_BYTES = 8 * 1024 * 1024
+DEFAULT_CAPACITY = STACK_BYTES // 8
 STACK = "{ ptr, i64, i64, i64 }"
 
 
-def root(ir):
+def root(ir, array=ARRAY):
     if not ir.regions[0]:
-        raise Unsupported("expected a root Array<usize> in main")
+        raise Unsupported(f"expected a root {array} in main")
     var = ir.ops[ir.regions[0][0]]
-    if var.op != "var" or var.type != ARRAY or ir.inputs(var)[0].op != "init":
-        raise Unsupported("main must start with one var initialized by Array<usize>()")
+    if var.op != "var" or var.type != array or ir.inputs(var)[0].op != "init":
+        raise Unsupported(f"main must start with one var initialized by {array}()")
     return var
 
 
@@ -53,10 +54,13 @@ def validate_main(ir):
 
 
 class FrameWriter(Writer):
+    width = 8
+    array = ARRAY
+
     def __init__(self, *args, capacity, choice):
         super().__init__(*args, choice=choice)
         self.capacity = capacity
-        self.size = capacity * 8
+        self.size = capacity * self.width
 
     def pointer(self, layout, base, *path):
         offsets = ", ".join(f"i32 {n}" for n in path)
@@ -85,8 +89,8 @@ class FrameWriter(Writer):
             full = self.temp(f"icmp uge i64 {n}, {self.capacity}")
             self.trap_if(full, v.site, "stack capacity")
             length = self.temp(f"add nuw i64 {n}, 1")
-            dest = self.temp(f"getelementptr i64, ptr {data}, i64 {n}")
-            self.store("i64", x, dest)
+            dest = self.temp(f"getelementptr {self.cell}, ptr {data}, i64 {n}")
+            self.store(self.cell, x, dest)
         elif v.tag == "truncate":
             self.trap_if(self.temp(f"icmp ugt i64 {x}, {n}"), v.site, "truncate")
             length = x
@@ -94,10 +98,10 @@ class FrameWriter(Writer):
             self.trap_if(self.temp(f"icmp uge i64 {x}, {n}"), v.site, "remove")
             length = self.temp(f"sub nuw i64 {n}, 1")
             count = self.temp(f"sub nuw i64 {length}, {x}")
-            size = self.temp(f"mul nuw i64 {count}, 8")
+            size = self.temp(f"mul nuw i64 {count}, {self.width}")
             self.intrinsics.add("declare ptr @memmove(ptr, ptr, i64)")
-            dest = self.temp(f"getelementptr i64, ptr {data}, i64 {x}")
-            source = self.temp(f"getelementptr i64, ptr {dest}, i64 1")
+            dest = self.temp(f"getelementptr {self.cell}, ptr {data}, i64 {x}")
+            source = self.temp(f"getelementptr {self.cell}, ptr {dest}, i64 1")
             self.emit(f"call ptr @memmove(ptr {dest}, ptr {source}, i64 {size})")
         self.store("i64", length, length_ptr)
         self.store("i64", length, top)
@@ -114,7 +118,7 @@ class Root(FrameWriter):
 
     def reserve(self):
         # The only frame starts at 0 and cannot be covered or moved.
-        site = root(self.ir).site
+        site = root(self.ir, self.array).site
         self.intrinsics.update(
             (
                 "declare ptr @mmap(ptr, i64, i32, i32, i32, i64)",
@@ -150,7 +154,7 @@ class Root(FrameWriter):
         return super().expr(v)
 
     def assign(self, v, value):
-        if v.op == "var" and v.type == ARRAY:
+        if v.op == "var" and v.type == self.array:
             self.store("ptr", value, f"%slot{v.id}")
             return
         super().assign(v, value)
@@ -165,7 +169,7 @@ class Root(FrameWriter):
 
 def validate_capacity(capacity):
     if type(capacity) is not int or not 1 <= capacity < 2**32:
-        raise ValueError("stack capacity must be in 1..4294967295 words")
+        raise ValueError("stack capacity must be in 1..4294967295 elements")
 
 
 def lower(text, *, capacity=DEFAULT_CAPACITY, multiple=False):
