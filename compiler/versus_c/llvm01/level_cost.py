@@ -46,9 +46,9 @@ def validate(root, version, sources, p):
     return groups, b
 
 
-def choose(archives):
+def choose(archives, candidates=CANDIDATES):
     rank = []
-    for mode in CANDIDATES:
+    for mode in candidates:
         passed = identical = 0
         ratios = []
         for version, (groups, b) in archives.items():

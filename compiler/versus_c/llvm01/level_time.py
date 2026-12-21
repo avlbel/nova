@@ -17,19 +17,19 @@ def program(p):
     class Kernel(ct.Kernel):
         @property
         def backend(self):
-            return "llvm" if self.mode in MODES else self.mode
+            return "llvm" if self.mode in p.MODES else self.mode
 
         def generate(self):
-            if self.mode in MODES:
+            if self.mode in p.MODES:
                 return p.lower(self.text, self.mode)
             return super().generate()
 
     return Kernel
 
 
-def reference(version, builds, root=None):
+def reference(version, builds, root=None, *, prefix="levels"):
     old = runtime.HERE / "word_speed"
-    stage = runtime.HERE / f"levels{version}"
+    stage = runtime.HERE / f"{prefix}{version}"
     refs = {
         (r["case"], r["tool"], r["mode"]): r["obj"]
         for r in runtime.read(old / "builds.csv")
@@ -41,7 +41,7 @@ def reference(version, builds, root=None):
     }
     for r in builds:
         mode = r["mode"]
-        if mode in MODES:
+        if mode in obj:
             assert r["obj"] == obj[mode]
         else:
             assert r["obj"] == refs[r["case"], r["tool"], mode]
@@ -54,6 +54,8 @@ def reference(version, builds, root=None):
 
 
 class Study(ct.Study):
+    prefix = "levels"
+
     def prepare(self, tmp, sanitize=False, inspect=False):
         lc.sc.select(
             self.version,
@@ -63,17 +65,19 @@ class Study(ct.Study):
         )
         paths, builds = super().prepare(tmp, sanitize, inspect)
         if not sanitize:
-            reference(self.version, builds)
+            reference(self.version, builds, prefix=self.prefix)
         return paths, builds
 
     def replay(self, root):
         groups = super().replay(root)
-        reference(self.version, runtime.read(root / "builds.csv"), root)
+        reference(
+            self.version, runtime.read(root / "builds.csv"), root, prefix=self.prefix
+        )
         return groups
 
 
-def report(groups):
-    (mode,) = {k[4] for k in groups if k[4] in lc.CANDIDATES}
+def report(groups, candidates=lc.CANDIDATES):
+    (mode,) = {k[4] for k in groups if k[4] in candidates}
     ct.read_time.report(
         groups, orders=ct.ORDERS, candidates=dict.fromkeys(ct.TASKS, (mode,))
     )
