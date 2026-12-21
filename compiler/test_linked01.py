@@ -29,6 +29,23 @@ class LinkedTests(unittest.TestCase):
             seen.add((a, b, row["flip"]))
         self.assertEqual(len(seen), 60)
 
+    def test_width_controls(self):
+        from versus_c.records.width import suite as width_suite
+
+        study = width_suite()
+        self.assertEqual(sum(1 for _ in study.schedule()), 24192)
+        for key in ("c", "w", "d", "f"):
+            self.assertIn(f"case '{key}':".encode(), study.driver_bytes)
+        # One updated record, the rest strictly preserve the original words.
+        xs, ys = study.extra_checks()[1]
+        n = len(xs) // 3
+        self.assertEqual(xs[0] >> 16, 1)
+        self.assertEqual(ys[1:n], xs[2 * n + 1 :])
+        self.assertIn(2**32, ys[:n])
+        self.assertIn(2**64 - 1, ys[:n])
+        for i in range(n):
+            self.assertEqual((ys[n + i], ys[2 * n + i]), divmod(ys[i], 192))
+
     @unittest.skipUnless(Path("/proc/self/status").is_file(), "Linux VmHWM")
     def test_dispatch(self):
         # Different initial values and increments make both calls observable.
