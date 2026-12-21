@@ -87,13 +87,15 @@ def tools(folder):
     return envs
 
 
-def measure(folder, env, method, tool, src, variant, *, array_stack=False):
+def measure(
+    folder, env, method, tool, src, variant, *, array_stack=False, driver=DRIVER
+):
     out = folder / "app"
     obj = out.with_suffix(".o")
     for p in (out, obj):
         p.unlink(missing_ok=True)
     if method == "actual":
-        cmd = [DRIVER] if tool == "llvm" else [NOVA, "--opt-ir"]
+        cmd = [driver] if tool == "llvm" else [NOVA, "--opt-ir"]
         if tool == "llvm" and array_stack:
             cmd.append("--array-stack")
         cmd += [src, "-o", out]
@@ -247,7 +249,7 @@ def report(root):
     summarize(groups)
 
 
-def summarize(groups):
+def summarize(groups, *, limits=None):
     print(
         "task method a b phase med_ms_or_KiB(A,B) delta% Q1 Q3 first second AB BA edit0 edit1 flag"
     )
@@ -263,10 +265,11 @@ def summarize(groups):
                 assert len(group) == ROUNDS // 2
                 parts.append(median(group))
         scale = 1 if phase == "peak" else 1e6
+        limit = (limits or {}).get((key[1], a, b), 0.9)
         flag = (
             abs(q - 1) > 0.05
             if a == b
-            else (q > 2 if phase == "peak" else q <= 0.9 and max(parts) < 1)
+            else (q > 2 if phase == "peak" else q <= limit and max(parts) < 1)
         )
         print(
             *key,
