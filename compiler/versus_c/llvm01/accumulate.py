@@ -56,9 +56,11 @@ def plan(ir, loop):
 
 
 class Accumulated(Borrowed):
+    versioning = True
+
     def loop(self, v):
         match = plan(self.ir, v)
-        if not match:
+        if not match or (not self.versioning and match[2] < TOP):
             return super().loop(v)
         n, add, limit = match
         if limit < TOP:
@@ -81,4 +83,16 @@ def lower(text, *, library=True, multiple=False):
     choice = "multiple" if multiple else "llvm"
     return module(
         graphs, library, emitter=partial(Accumulated, choice=choice), validate=validate
+    )
+
+
+class Single(Accumulated):
+    versioning = False
+
+
+def single(text, *, library=True, multiple=False):
+    graphs = optimize(text, compact=True, library=library)[1]
+    choice = "multiple" if multiple else "llvm"
+    return module(
+        graphs, library, emitter=partial(Single, choice=choice), validate=validate
     )
