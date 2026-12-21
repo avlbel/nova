@@ -206,7 +206,10 @@ def main():
     parser.add_argument("--lib", action="append")
     parser.add_argument("--sanitize", action="store_true")
     parser.add_argument("--cli", action="store_true")
+    parser.add_argument("--fields", choices=("length", "data", "snapshot"))
     p = parser.parse_args()
+    if p.cli and p.fields:
+        parser.error("this experiment is not a CLI mode")
     if not __debug__ or p.cli and p.sanitize:
         parser.error("keep assertions, separate sanitized runs")
     bc.target()
@@ -222,7 +225,12 @@ def main():
             exercise(tmp, cc, cc, obj, cases, p.sanitize)
             owners(tmp, cc, p.sanitize)
         for multi in (False, True):
-            ir = lower(MODULE, multiple=multi)
+            if p.fields:
+                from versus_c.llvm01 import descriptor
+
+                ir = descriptor.lower(MODULE, p.fields, multiple=multi)
+            else:
+                ir = lower(MODULE, multiple=multi)
             if p.sanitize:
                 bc.instrument(tmp, obj, ir)
                 # Clang uses the generic hook with size 8 when the input IR
