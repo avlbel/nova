@@ -1,0 +1,18 @@
+struct R {
+    ok: bool
+    code: i32
+    key: usize
+}
+fn set(a:&mut Array<R>) {
+    a[0].code = a[0].code+1
+    var r=a[0]
+    r.ok = true
+    a[0] = r
+}
+fn main()->i32{
+    var a=Array<R>()
+    a.push(R{key:7,ok:false,code:-2})
+    set(&mut a)
+    if a[0].ok && a[0].code == -1 && a[0].key == 7 {return 0}
+    return 2
+}
