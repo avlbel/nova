@@ -64,7 +64,7 @@ def build(folder, tool, kernel, sanitize, host):
             flags += ["-resource-dir", os.environ["CLANG_SAN_RESOURCE"]]
     start = perf_counter_ns()
     text = kernel.generate()
-    if mode == "llvm":
+    if kernel.backend == "llvm":
         write_object(text, folder / "work.o")
     elif mode == "rust":
         (folder / "work.rs").write_text(text)
@@ -142,7 +142,7 @@ class Scalar(Study):
         paths, builds = {}, []
         for key, kernel in self.programs():
             name, tool, mode = key
-            if sanitize and mode in ("llvm", "rust"):
+            if sanitize and kernel.backend in ("llvm", "rust"):
                 continue
             folder = tmp / "_".join(key)
             report = build(folder, tool, kernel, sanitize, self.driver_bytes)
@@ -202,10 +202,10 @@ def verdict(groups):
             )
 
 
-def main():
+def cli(study, default, report):
     parser = argparse.ArgumentParser()
     parser.add_argument("--new", type=Path)
-    parser.add_argument("--data", type=Path, default=HERE / "runtime")
+    parser.add_argument("--data", type=Path, default=default)
     parser.add_argument("--match", action="store_true")
     parser.add_argument("--check", action="store_true")
     parser.add_argument("--sanitize", action="store_true")
@@ -218,7 +218,6 @@ def main():
         or (args.sanitize and (args.match or args.new))
     ):
         parser.error("keep assertions, use a fresh directory, separate sanitizer runs")
-    study = Scalar({task: case(task) for task in TASKS}, SEED, ROUNDS, driver())
     root = args.new or args.data
     if args.check or args.sanitize or args.match or args.new or args.inspect:
         with tempfile.TemporaryDirectory() as work:
@@ -229,10 +228,11 @@ def main():
                 match(root, builds)
         if not (args.new or args.match):
             return
-    verdict(study.replay(root))
+    report(study.replay(root))
     if args.details:
         study.report(root)
 
 
 if __name__ == "__main__":
-    main()
+    study = Scalar({task: case(task) for task in TASKS}, SEED, ROUNDS, driver())
+    cli(study, HERE / "runtime", verdict)

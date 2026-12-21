@@ -226,12 +226,12 @@ class Function:
         return "\n".join(self.lines)
 
 
-def module(graphs, library):
+def module(graphs, library, *, emitter=Function):
     for ir in graphs.values():
         supported(ir)
     messages, intrinsics = {}, set()
     bodies = [
-        Function(ir, messages, intrinsics).render(key) for key, ir in graphs.items()
+        emitter(ir, messages, intrinsics).render(key) for key, ir in graphs.items()
     ]
     header = sorted(intrinsics)
     if messages:
