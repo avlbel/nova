@@ -40,20 +40,20 @@ def schedule():
             yield dict(pair=i, task=task, a="fused", b=b, flip=flips[task, b][i])
 
 
-def object_file(work, cc, data):
+def object_file(work, cc, data, poll):
     target = work / "unit.o"
     start = perf_counter_ns()
     sp.run(
         [cc, *FLAGS, "-std=c11", "-x", "c", "-c", "-", "-o", target],
         input=data,
         check=True,
-        timeout=60,
+        timeout=60 if poll else None,
     )
     elapsed = perf_counter_ns() - start
     return elapsed, digest(target.read_bytes())
 
 
-def manifest(work):
+def manifest(work, poll):
     rows = []
     for task, text in TASKS.items():
         path = work / (task + ".nova")
@@ -73,7 +73,7 @@ def manifest(work):
                 length=len(code),
             )
             for cc in STEPS[2:]:
-                _, row[cc] = object_file(work, cc, code)
+                _, row[cc] = object_file(work, cc, code, poll)
                 sections = sp.check_output(["size", "-A", work / "unit.o"], text=True)
                 row[cc + "_text"] = next(
                     int(line.split()[1])
@@ -84,7 +84,7 @@ def manifest(work):
     return rows
 
 
-def measure(work, task, mode, ref):
+def measure(work, task, mode, ref, poll):
     gc.collect()
     path = work / (task + ".nova")
     start = perf_counter_ns()
@@ -97,20 +97,21 @@ def measure(work, task, mode, ref):
     times["cli"] = perf_counter_ns() - start
     assert actual == code
     for cc in STEPS[2:]:
-        times[cc], key = object_file(work, cc, actual)
+        times[cc], key = object_file(work, cc, actual, poll)
         assert key == ref[cc]
     return times
 
 
-def collect(folder):
+def collect(folder, poll):
     assert os.sched_getaffinity(0) == {0}
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
-        rows = manifest(work)
+        rows = manifest(work, poll)
         folder.mkdir()
         write(folder / "builds.csv", rows)
         env = dict(
             cpu=0,
+            poll=poll,
             python=platform.python_version(),
             seed=SEED,
             flags=FLAGS,
@@ -128,7 +129,7 @@ def collect(folder):
             result = dict(plan)
             for side in "ba" if plan["flip"] else "ab":
                 k = plan["task"], plan[side]
-                t = measure(work, *k, refs[k])
+                t = measure(work, *k, refs[k], poll)
                 result.update({step + "_" + side: ns for step, ns in t.items()})
             pairs.append(result)
         write(folder / "pairs.csv", pairs)
@@ -159,13 +160,17 @@ def report(folder):
             r["cc_text"],
             r["clang_text"],
         )
+    print("poll", meta.get("poll", True))
+    cluster = 0
     groups = defaultdict(list)
     for plan, row in zip(schedule(), read(folder / "pairs.csv"), strict=True):
+        cluster += abs(int(row["clang_a"]) - 114000000) <= 1000000
         assert all(row[k] == str(v) for k, v in plan.items())
         for step in STEPS:
             a, b = (int(row[step + "_" + s]) for s in "ab")
             assert min(a, b) > 0
             groups[plan["task"], plan["b"], step].append((a, b, plan["flip"]))
+    print("clang at 114±1 ms", cluster, "/", ROUNDS * len(TASKS) * 2)
     print("task b step before_ms after_ms change% halves BA AB investigate")
     for (task, b, step), rows in sorted(groups.items()):
         assert len(rows) == ROUNDS and sum(r[2] for r in rows) == ROUNDS // 2
@@ -185,9 +190,12 @@ def report(folder):
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--new", type=Path)
+    p.add_argument(
+        "--poll", action="store_true", help="repeat the initial timeout control"
+    )
     args = p.parse_args()
     if not __debug__:
         p.error("keep assertions")
     if args.new:
-        collect(args.new)
-    report(args.new or HERE / "split_cost")
+        collect(args.new, args.poll)
+    report(args.new or HERE / ("split_cost" if args.poll else "split_wait"))
