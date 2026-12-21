@@ -135,6 +135,69 @@ def machine(study):
                         print(op)
 
 
+def word(study):
+    """Reuse the forward adapter, changing only the projection's arithmetic width."""
+    from dataclasses import replace
+    import difflib
+
+    from versus_c.records.factors import Word
+    from versus_c.records.linked import read, text_section
+    from versus_c.residue.kernels import build, invoke
+
+    reference = study.cases["page_edit"]
+    narrow = reference.kernels["forward"]
+    wide = replace(narrow, cls=Word)
+    changed = [
+        s
+        for s in difflib.unified_diff(
+            wide.generate().splitlines(), narrow.generate().splitlines(), n=0
+        )
+        if s.startswith(("+", "-"))
+    ][2:]
+    assert len(changed) == 8
+    for i in range(0, len(changed), 4):
+        assert [x[1:] for x in changed[i : i + 2]] == [
+            x[1:].replace("uint32_t", "size_t") for x in changed[i + 2 : i + 4]
+        ]
+    print(*changed, sep="\n")
+    old = {(r["tool"], r["mode"]): r for r in read(ROOT / "builds.csv")}
+    with tempfile.TemporaryDirectory() as work:
+        source = Path(work) / "driver.c"
+        source.write_bytes(layout.DRIVER.read_bytes())
+        for tool in ("gcc", "clang"):
+            baseline = None
+            for name, kernel in (
+                ("direct", reference.kernels["direct"]),
+                ("word", wide),
+                ("forward", narrow),
+            ):
+                folder = Path(work) / (tool + "_" + name)
+                record = build(folder, tool, kernel, driver=source)
+                if name != "word":
+                    assert record["binary"] == old[tool, name]["binary"]
+                exe = folder / "app"
+                reference.verify(exe, kernel)
+                for xs, ys in study.extra_checks():
+                    assert invoke(exe, xs, 2)[0] == ys
+                ops = shape(disassembly(exe, "batch"))
+                section = text_section(folder / "work.o")
+                if name == "direct":
+                    baseline = section
+                print(
+                    tool,
+                    name,
+                    "batch",
+                    digest("\n".join(ops).encode())[:16],
+                    "ops",
+                    len(ops),
+                    "vpmuludq",
+                    sum("vpmuludq" in op for op in ops),
+                    ".text",
+                    digest(section)[:16],
+                    "same_as_direct", section == baseline,
+                )
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("keep assertions")
@@ -143,6 +206,8 @@ if __name__ == "__main__":
         match(study, ROOT)
     elif "--verdict" in sys.argv:
         study.report(ROOT)
+    elif "--word" in sys.argv:
+        word(study)
     elif "--machine" in sys.argv:
         machine(study)
     else:
