@@ -1324,8 +1324,8 @@ def main():
                         help="guard bounded sums by target capacity with --opt-ir")
     parser.add_argument("--ir-reserve", choices=("plain", "view"), action="append",
                         help="try a single stack reservation in separate loops with --opt-ir")
-    parser.add_argument("--ir-fusion", choices=("lookup", "stream"), action="append",
-                        help="try a checked table fold or general loop forwarding with --opt-ir")
+    parser.add_argument("--ir-fusion", choices=("lookup", "stream", "project"), action="append",
+                        help="try a table fold, stream forwarding or record projections with --opt-ir")
     parser.add_argument("--ir-split", action="store_true",
                         help="try a frame-free hot path with --opt-ir --ir-fusion stream")
     parser.add_argument("--no-ir-pack", action="store_true",
@@ -1367,7 +1367,7 @@ def main():
                 source, compact=not args.no_compact, library=args.library,
                 pack=not args.no_ir_pack, eliminate=not args.no_ir_eliminate,
                 fuse_lookup=fusion == "lookup", stream=fusion == "stream",
-                split_frame=args.ir_split,
+                project=fusion == "project", split_frame=args.ir_split,
                 prove_count=args.ir_count, prove_sum=args.ir_sum, reserve=reserve,
             )
         else:
