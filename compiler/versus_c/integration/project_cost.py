@@ -45,14 +45,14 @@ def schedule(seed):
             yield dict(pair=i, task=task, a="ir", b=b, flip=flips[task, b][i])
 
 
-def manifest(work, emit):
+def manifest(work, emit, reference=render):
     result = {}
     for task, text in TASKS.items():
         path = work / (task + ".nova")
         path.write_text(text)
         for mode in MODES:
             data = emit(text, mode)
-            assert data == render(text, mode)
+            assert data == reference(text, mode)
             chosen = b" *restrict nova_rows = " in data
             assert chosen == (mode == "project" and task not in ("refuse", "store"))
             if not chosen:
@@ -76,11 +76,11 @@ def manifest(work, emit):
     return result
 
 
-def collect(folder, emit, cli, seed, steps):
+def collect(folder, emit, cli, seed, steps, reference):
     assert os.sched_getaffinity(0) == {0}
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
-        refs = manifest(work, emit)
+        refs = manifest(work, emit, reference)
         folder.mkdir()
         write(folder / "builds.csv", list(refs.values()))
         env = dict(
@@ -175,7 +175,14 @@ def report(folder, emit, seed, steps):
         )
 
 
-def main(root=HERE / "project_cost", emit=render, cli=None, seed=SEED, steps=STEPS):
+def main(
+    root=HERE / "project_cost",
+    emit=render,
+    cli=None,
+    seed=SEED,
+    steps=STEPS,
+    reference=render,
+):
     parser = argparse.ArgumentParser()
     parser.add_argument("--new", type=Path)
     parser.add_argument("--match", action="store_true")
@@ -183,12 +190,12 @@ def main(root=HERE / "project_cost", emit=render, cli=None, seed=SEED, steps=STE
     if not __debug__:
         parser.error("keep assertions")
     if args.new:
-        collect(args.new, emit, cli, seed, steps)
+        collect(args.new, emit, cli, seed, steps, reference)
     folder = args.new or root
     report(folder, emit, seed, steps)
     if args.match:
         with tempfile.TemporaryDirectory() as tmp:
-            expected = manifest(Path(tmp), emit)
+            expected = manifest(Path(tmp), emit, reference)
             assert read(folder / "builds.csv") == [
                 {k: str(v) for k, v in row.items()} for row in expected.values()
             ]
