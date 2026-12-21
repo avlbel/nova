@@ -360,6 +360,12 @@ def verify(tmp, kind, args):
         build_c(cc, "-c", src, "-o", obj, san=args.sanitize)
         check(cc, cc)
     ir = external.emit(checked_graphs(text, library=True))
+    if args.cursor:
+        from versus_c.llvm01 import cursor
+
+        candidate = cursor.lower(text, args.cursor)
+        assert (ir == candidate) == (args.cursor == "llvm")
+        ir = candidate
     if args.sanitize:
         path = tmp / "work.ll"
         path.write_text(ir.replace(") {\n", ") sanitize_address {\n"))
@@ -400,12 +406,15 @@ def verify(tmp, kind, args):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--lib", action="append")
+    parser.add_argument("--cursor", choices=("llvm", "fields", "bound", "both"))
     parser.add_argument("--count", type=int, default=1024)
     parser.add_argument("--kind", choices=TYPES, action="append")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--cli", action="store_true")
     group.add_argument("--sanitize", action="store_true")
     args = parser.parse_args()
+    if args.cli and args.cursor:
+        parser.error("the isolated controls are not CLI modes")
     if not __debug__ or args.count < 0:
         parser.error("keep assertions, nonnegative count")
     with tempfile.TemporaryDirectory() as work:
