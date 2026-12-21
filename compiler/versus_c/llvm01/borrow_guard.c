@@ -9,6 +9,9 @@
 #include "array_abi.h"
 
 typedef Array_0_usize A;
+#ifdef EXTRA_READS
+#include "extra_reads.h"
+#else
 extern size_t fn_length(A *), fn_item(A *, size_t), fn_last(A *);
 extern bool fn_right(size_t, A *), fn_left(A *, size_t);
 extern size_t fn_twice(A *, size_t), fn_before(A *, size_t, size_t);
@@ -34,6 +37,8 @@ static size_t read_one(size_t op, A *a, size_t i, size_t d) {
     default: exit(8);
     }
 }
+
+#endif
 
 int main(void) {
     const size_t page = (size_t)sysconf(_SC_PAGESIZE);

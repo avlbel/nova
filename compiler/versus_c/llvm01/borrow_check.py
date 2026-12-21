@@ -168,9 +168,10 @@ def owners(tmp, cc, san, obj=None):
         assert not execute(exe, error=why)
 
 
-def exercise(tmp, label, cc, obj, vectors, *, san=False):
+def exercise(tmp, label, cc, obj, vectors, *, san=False, extra=False):
     exe = tmp / "probe"
-    build_c(cc, HERE / "borrow_guard.c", obj, "-o", exe, san=san)
+    flags = ["-DEXTRA_READS", "-I", tmp] if extra else []
+    build_c(cc, *flags, HERE / "borrow_guard.c", obj, "-o", exe, san=san)
     ordinary, answers, faults = vectors
     assert execute(exe, b"".join(ordinary)) == answers
     for raw, why in faults:
