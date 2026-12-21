@@ -49,3 +49,42 @@ class DivisorTests(unittest.TestCase):
             for d in range(1, 1 << width):
                 for x in range(1 << width):
                     self.assertEqual(divisor.remainder(x, d, width), x % d)
+
+    def test_driver(self):
+        from pathlib import Path
+        import sys
+        import tempfile
+        import subprocess as sp
+
+        driver = Path(__file__).parent / "versus_c/llvm01/build.py"
+        with tempfile.TemporaryDirectory() as work:
+            src = Path(work) / "sample.nova"
+            src.write_text(PROGRAM)
+            out = src.with_suffix(".ll")
+            out.write_text("original")
+            cmd = [
+                sys.executable,
+                "-S",
+                driver,
+                "--library",
+                "--emit-llvm",
+                src,
+                "-o",
+                out,
+            ]
+            p = sp.run([*cmd, "--prepare-remainder"], capture_output=True)
+            self.assertEqual(p.returncode, 1)
+            self.assertIn(b"requires --borrow", p.stderr)
+            self.assertEqual(out.read_text(), "original")
+            for enabled, generator in ((False, borrow.lower), (True, divisor.lower)):
+                for multi in (False, True):
+                    flags = ["--borrow"]
+                    if enabled:
+                        flags.append("--prepare-remainder")
+                    if multi:
+                        flags.append("--multiple")
+                    sp.run([*cmd, *flags], check=True)
+                    self.assertEqual(
+                        out.read_text(),
+                        generator(PROGRAM, library=True, multiple=multi),
+                    )

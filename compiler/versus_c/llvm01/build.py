@@ -84,12 +84,18 @@ def native(
     object_only=False,
     multiple=False,
     borrow=False,
+    prepare_remainder=False,
 ):
     target()
     if library and not (object_only or emit_llvm):
         raise ValueError("a library requires --object or --emit-llvm")
+    if prepare_remainder and not borrow:
+        raise ValueError("--prepare-remainder requires --borrow")
     if borrow:
-        from versus_c.llvm01.borrow import lower as with_borrow
+        if prepare_remainder:
+            from versus_c.llvm01.divisor import lower as with_borrow
+        else:
+            from versus_c.llvm01.borrow import lower as with_borrow
 
         ir = with_borrow(text, library=library, multiple=multiple)
     elif multiple:
@@ -128,6 +134,11 @@ def main():
         action="store_true",
         help="allow one read-only &Array<usize> parameter per function",
     )
+    parser.add_argument(
+        "--prepare-remainder",
+        action="store_true",
+        help="prepare remainders by an invariant array length (requires --borrow)",
+    )
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--emit-llvm", action="store_true")
     group.add_argument("--object", action="store_true")
@@ -143,6 +154,7 @@ def main():
             object_only=args.object,
             multiple=args.multiple,
             borrow=args.borrow,
+            prepare_remainder=args.prepare_remainder,
         )
     except (ValueError, OSError, RecursionError, sp.CalledProcessError) as exc:
         print(f"{args.source}: {exc}", file=sys.stderr)

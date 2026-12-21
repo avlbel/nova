@@ -3,8 +3,7 @@
 from functools import partial
 
 from ir01 import optimize
-from versus_c.llvm01.accumulate import length
-from versus_c.llvm01.borrow import Borrowed, validate
+from versus_c.llvm01.borrow import Borrowed, length, validate
 from versus_c.llvm01.loops import binary, body_rows
 from versus_c.llvm01.scalar import module
 
