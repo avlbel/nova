@@ -3,7 +3,7 @@
 from collections import defaultdict
 from functools import partial
 
-from ir01 import optimize
+from ir01 import checked_graphs
 from versus_c.llvm01.scalar import Function, module
 
 TOP = 2**64 - 1
@@ -147,5 +147,5 @@ class Control(Function):
 def lower(text, choice, *, library=True):
     if choice not in CHOICES:
         raise ValueError(choice)
-    graphs = optimize(text, compact=True, library=library)[1]
+    graphs = checked_graphs(text, library=library)
     return module(graphs, library, emitter=partial(Control, choice=choice))

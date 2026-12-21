@@ -270,6 +270,19 @@ class Compiler:
         for dep in sorted(set(calls(body)) & self.fns.keys()):
             self.visit(dep, path + [k])
         f = self.checked_function(k, params, ret, body)
+        self.info[k] = dict(
+            signature=f'({", ".join(params.values())}) -> {ret}',
+            reads=sorted(f.reads),
+            writes=sorted(f.writes),
+            returns_ref_from=sorted(f.returns),
+            may_trap=f.traps,
+            unknown_effects=False,
+            placement=f.placement,
+        )
+
+        self.finish_function(k, params, ret, body, f)
+
+    def finish_function(self, k, params, ret, body, f):
         # Only the experimental, validated interval pass supplies these
         # names. Preserve div/mod, index, range and memory checks.
         if k in self._proved_scalar_arithmetic:
@@ -350,16 +363,6 @@ class Compiler:
                 lines.insert(0, "if (!(" + " && ".join(checks) + "))" + fallback)
             self.done[k] = (prefix + f"{ctype(ret)} fn_{k}({args}){{\n"
                             + "\n".join(lines) + "\n}\n")
-        self.info[k] = dict(
-            signature=f'({", ".join(params.values())}) -> {ret}',
-            reads=sorted(f.reads),
-            writes=sorted(f.writes),
-            returns_ref_from=sorted(f.returns),
-            may_trap=f.traps,
-            unknown_effects=False,
-            placement=f.placement,
-        )
-
         if plan:
             self.info[k]["compact_store"] = dict(
                 entity=plan.entity, layout=plan.layout, guards=checks,
@@ -412,13 +415,16 @@ class Compiler:
             from arrays01 import specialize
             specialize(self, k, f, args)
 
-    def build(self, library=False):
+    def check_module(self, library):
         if not library and (
             "main" not in self.fns or self.fns["main"][1:3] != ({}, "i32")
         ):
             raise Error("main", "expected fn main() -> i32")
         for k in self.fns:
             self.visit(k, [])
+
+    def build(self, library=False):
+        self.check_module(library)
         bodies, peak = self.done.values(), None
         if self.static_lanes:
             from lanes01 import lower

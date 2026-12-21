@@ -1,6 +1,6 @@
 """A single bounded root Array<usize> in main, Linux x86-64 LP64."""
 
-from ir01 import optimize
+from ir01 import checked_graphs
 from versus_c.llvm01.borrow import ARRAY, LAYOUT, REF
 from versus_c.llvm01.scalar import Unsupported, module, supported
 from versus_c.llvm01.write import Writer, MUT, validate
@@ -152,7 +152,7 @@ def validate_capacity(capacity):
 
 def lower(text, *, capacity=DEFAULT_CAPACITY, multiple=False):
     validate_capacity(capacity)
-    graphs = optimize(text, compact=True, library=False)[1]
+    graphs = checked_graphs(text, library=False)
     return emit(graphs, capacity=capacity, multiple=multiple)
 
 
