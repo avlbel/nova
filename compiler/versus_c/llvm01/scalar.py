@@ -166,6 +166,22 @@ class Function:
             return self.temp(call)
         raise Unsupported(f"{v.site}: unsupported expression {v.op}")
 
+    def loop(self, v):
+        args = self.ir.inputs(v)
+        test, body, out = self.fresh(), self.fresh(), self.fresh()
+        self.jump(test)
+        self.start(test)
+        if args:
+            self.branch(self.expr(args[0]), body, out)
+        else:
+            self.jump(body)
+        self.start(body)
+        self.loops.append((test, out))
+        self.block(v.regions[0])
+        self.loops.pop()
+        self.jump(test)
+        self.start(out)
+
     def block(self, region):
         for key in self.ir.regions[region]:
             if self.current is None:
@@ -192,19 +208,7 @@ class Function:
                     self.jump(done)
                 self.start(done)
             elif v.op in ("loop", "while"):
-                test, body, out = self.fresh(), self.fresh(), self.fresh()
-                self.jump(test)
-                self.start(test)
-                if args:
-                    self.branch(self.expr(args[0]), body, out)
-                else:
-                    self.jump(body)
-                self.start(body)
-                self.loops.append((test, out))
-                self.block(v.regions[0])
-                self.loops.pop()
-                self.jump(test)
-                self.start(out)
+                self.loop(v)
             elif v.op in ("break", "continue"):
                 test, out = self.loops[-1]
                 self.jump(out if v.op == "break" else test)
