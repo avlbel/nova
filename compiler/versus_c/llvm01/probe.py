@@ -53,7 +53,8 @@ def probe(module, names, samples, lower):
         for cc in ("cc", "clang"):
             bc.build_c(cc, "-fPIC", "-c", src, "-o", obj, san=args.sanitize)
             run(cc, cc)
-        for name, generator in (("base", borrow.lower), ("candidate", lower)):
+        variants = lower if isinstance(lower, dict) else {"candidate": lower}
+        for name, generator in (("base", borrow.lower), *variants.items()):
             for multi in (False, True):
                 ir = generator(module, library=True, multiple=multi)
                 if args.sanitize:

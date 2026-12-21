@@ -50,7 +50,10 @@ class Prepared(Borrowed):
         setup = plan(self.ir, v)
         if not setup:
             return super().loop(v)
-        n, self.hits = setup
+        self.prepared_loop(v, *setup)
+
+    def prepared_loop(self, v, n, hits):
+        self.hits = hits
         self.d = self.expr(n)
         empty = self.temp(f"icmp eq i64 {self.d}, 0")
         safe = self.temp(f"select i1 {empty}, i64 1, i64 {self.d}")
