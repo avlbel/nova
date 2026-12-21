@@ -35,9 +35,11 @@ class ResizeTests(unittest.TestCase):
 
     def test_outside_root(self):
         helper = SOURCE.split("fn main")[0]
-        for lib, main in ((True, ""), (False, "fn main()->i32{return 0}")):
-            with self.assertRaisesRegex(Error, "E_LLVM_SCOPE"):
-                backend.lower(helper + main, library=lib)
+        with self.assertRaisesRegex(Error, "E_LLVM_SCOPE"):
+            backend.lower(helper + "fn main()->i32{return 0}")
+        library, _ = backend.lower(helper, library=True)
+        self.assertIn("icmp eq ptr", library)
+        self.assertNotIn("@mmap", library)
         with self.assertRaisesRegex(Error, "E_BORROW"):
             checked_graphs(SOURCE.replace("grow(&mut a, size)", "grow(&mut a, a.len)"))
         with self.assertRaises(Error):

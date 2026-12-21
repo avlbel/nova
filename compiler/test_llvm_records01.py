@@ -80,4 +80,4 @@ fn main()->i32{
                 with self.assertRaisesRegex(Error, "E_LLVM_SCOPE"):
                     backend.lower(text)
         with self.assertRaisesRegex(Error, "E_LLVM_SCOPE"):
-            backend.lower(COMPACT.split("fn main")[0], library=True)
+            backend.lower(COMPACT, library=True)
