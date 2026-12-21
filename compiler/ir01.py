@@ -5,7 +5,7 @@ from dataclasses import asdict, dataclass, field
 from functools import cache
 
 from intervals01 import FULL, bounds, intersect, ranged, scalar
-from nova01 import Compiler, Error, Function, borrowed, inner, owner, unique
+from compiler01 import Compiler, Error, Function, borrowed, inner, owner, unique
 from propagate01 import ARRAY, Inference, Output, Plan, join
 from syntax01 import Node
 

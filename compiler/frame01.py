@@ -2,7 +2,7 @@
 
 from flow01 import Keep, require
 from lookup01 import fuse, literal_var
-from nova01 import ctype
+from compiler01 import ctype
 from propagate01 import ARRAY, Local, Output
 
 

@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from flow01 import tree
 from intervals01 import FULL
 from lookup01 import literal_var
-from nova01 import ctype
+from compiler01 import ctype
 
 
 def unique_writes(ir, consumer):

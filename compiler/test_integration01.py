@@ -73,7 +73,7 @@ fn f(test: bool) -> i32 {
 
         with (
             patch.object(Parser, "parse", autospec=True, side_effect=Parser.parse) as parse,
-            patch("nova01.plan_store", wraps=plan_store) as choose,
+            patch("compiler01.plan_store", wraps=plan_store) as choose,
         ):
             c, graphs = optimize(MIXED, compact=True)
             self.assertEqual(parse.call_count, 1)

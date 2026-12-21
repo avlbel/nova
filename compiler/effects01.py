@@ -5,7 +5,7 @@ from copy import deepcopy
 
 from demand01 import Flow, log_site
 from intervals01 import FULL, arithmetic
-from nova01 import Compiler
+from compiler01 import Compiler
 from syntax01 import Node
 
 

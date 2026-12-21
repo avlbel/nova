@@ -6,7 +6,7 @@ from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-import nova01
+import compiler01
 from compact01 import nodes, writes
 from memory01 import container_code
 
@@ -76,7 +76,7 @@ def compile_study(text, mode):
         return f"    {k}: usize"
 
     text = re.sub(r"^    (\w+): (u(8|16|32)|int\[0\.\.(\d+)\])$", lower, text, flags=re.M)
-    c = nova01.Compiler(text, opt_ranges=True, birth=False)
+    c = compiler01.Compiler(text, opt_ranges=True, birth=False)
     if len(c.entities) != 1 or list(c.fns) != ["run"]:
         raise ValueError("single kernel required")
     entity = next(iter(c.entities))
@@ -95,7 +95,7 @@ def compile_study(text, mode):
         upper = max((u for _, u in uses), default=MAX) if mode == "auto" else limit
         storage[k] = bits(upper)
 
-    class Checked(nova01.Function):
+    class Checked(compiler01.Function):
         def value(self, x, want=None):
             v = super().value(x, want)
             if id(x) in guards:
@@ -120,7 +120,7 @@ def compile_study(text, mode):
     if mode == "usize":
         code = c.build(True)
     else:
-        with patch.object(nova01, "Function", Checked), patch.object(nova01, "container_code", physical):
+        with patch.object(compiler01, "Function", Checked), patch.object(compiler01, "container_code", physical):
             code = c.build(True)
     if c.info["run"].get("compact_store", {}).get("layout") != "Local":
         raise ValueError("outside supported kernels")
