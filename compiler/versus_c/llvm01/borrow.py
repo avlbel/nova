@@ -2,7 +2,7 @@
 
 from functools import partial
 
-from ir01 import optimize
+from ir01 import checked_graphs
 from versus_c.llvm01.loops import Control
 from versus_c.llvm01.scalar import TYPES, Unsupported, module, supported
 
@@ -82,5 +82,5 @@ def emit(graphs, library, *, multiple=False):
 
 
 def lower(text, *, library=False, multiple=False):
-    graphs = optimize(text, compact=True, library=library)[1]
+    graphs = checked_graphs(text, library=library)
     return emit(graphs, library, multiple=multiple)

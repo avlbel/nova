@@ -1,6 +1,6 @@
 """Checked Nova 0.1 scalar IR to LLVM IR. Linux x86-64 LP64 only."""
 
-from ir01 import optimize
+from ir01 import checked_graphs
 
 TYPES = {"usize": "i64", "i32": "i32", "bool": "i1", "void": "void"}
 OPS = frozenset(
@@ -267,5 +267,5 @@ def module(graphs, library, *, emitter=Function, validate=supported):
 
 
 def lower(text, *, library=False):
-    _, graphs = optimize(text, compact=True, library=library)
+    graphs = checked_graphs(text, library=library)
     return module(graphs, library)

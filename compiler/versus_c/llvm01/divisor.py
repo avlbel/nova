@@ -2,7 +2,7 @@
 
 from functools import partial
 
-from ir01 import optimize
+from ir01 import checked_graphs
 from versus_c.llvm01.borrow import Borrowed, length, validate
 from versus_c.llvm01.loops import binary, body_rows
 from versus_c.llvm01.scalar import module
@@ -79,7 +79,7 @@ class Prepared(Borrowed):
 
 
 def lower(text, *, library=True, multiple=False):
-    graphs = optimize(text, compact=True, library=library)[1]
+    graphs = checked_graphs(text, library=library)
     choice = "multiple" if multiple else "llvm"
     return module(
         graphs, library, emitter=partial(Prepared, choice=choice), validate=validate

@@ -25,8 +25,10 @@ class TypedFunction(Function):
 
 
 class Frontend(Compiler):
+    function_class = TypedFunction
+
     def checked_function(self, k, params, ret, body):
-        f = TypedFunction(self, k, params, ret)
+        f = self.function_class(self, k, params, ret)
         f.types, f.origins = {}, {}
         if not f.block(body, set()) and ret != "void":
             raise Error(self.fns[k][0], "missing return")
@@ -409,6 +411,51 @@ def checks(ir, plan, normalize):
     block(0, {})
 
 
+class GraphFunction(TypedFunction):
+    def emit(self, s):
+        # Source-site maps still use instruction positions. No C body is kept.
+        self.lines.append(None)
+
+
+class GraphFrontend(Frontend):
+    function_class = GraphFunction
+
+    def finish_function(self, k, params, ret, body, f):
+        self.done[k] = None  # preserve dependency order for effect inference
+
+
+def _graphs(front, budget):
+    inference = Inference(front, budget)
+    for name in front.done:
+        facts = inference.analyze(name, {}, Plan())
+        inference.plans[name] = facts
+        yield name, IR(inference, name), Plan(result=facts.result, calls=facts.calls)
+
+
+def _analyze_local(ir, plan, pack, normalize):
+    local = storage(ir)
+    if local:
+        plan.array, plan.elements = local
+        if pack:
+            plan.width = next(
+                (w for w in (8, 16, 32) if plan.elements[1] < 2**w), None
+            )
+    checks(ir, plan, normalize)
+
+
+def checked_graphs(source, *, library=False):
+    """Checked structured IR for direct backends, without the C output pass."""
+    front = GraphFrontend(source, compact=True)
+    front.typed, front.functions = {}, {}
+    front.check_module(library)
+    graphs = {}
+    for name, ir, plan in _graphs(front, 128):
+        graphs[name] = ir
+        if front._store_plan(name) is None:
+            _analyze_local(ir, plan, pack=False, normalize=True)
+    return graphs
+
+
 def optimize(
     source,
     *,
@@ -451,7 +498,6 @@ def optimize(
     front = Frontend(source, compact=False)
     front.typed, front.functions = {}, {}
     front.build(library=library)
-    inference = Inference(front, budget)
     final = backend(source, compact=compact, _parsed=front.program)
     final.narrow, final.trace, final.plans = Counter(), {}, {}
     graphs = {}
@@ -460,11 +506,9 @@ def optimize(
     final.eliminate, final.lookup = eliminate, {}
     deferred = set()
     count_sites = defaultdict(list)
-    for name in front.done:
-        facts = inference.analyze(name, {}, Plan())
-        inference.plans[name] = facts
-        ir = graphs[name] = IR(inference, name)
-        plan = final.plans[name] = Plan(result=facts.result, calls=facts.calls)
+    for name, ir, plan in _graphs(front, budget):
+        graphs[name] = ir
+        final.plans[name] = plan
         if prove_sum or reserve:
             plan.reduction = Reduction(prove_sum, reserve)
         # A compact Store can replace the whole function and keep its
@@ -475,14 +519,7 @@ def optimize(
             continue
         if fuse_lookup or stream:
             final.lookup[name] = ir
-        local = storage(ir)
-        if local:
-            plan.array, plan.elements = local
-            if pack:
-                plan.width = next(
-                    (w for w in (8, 16, 32) if plan.elements[1] < 2**w), None
-                )
-        checks(ir, plan, normalize)
+        _analyze_local(ir, plan, pack, normalize)
         if (stream or prove_count or plan.reduction) and eliminate:
             from flow01 import conditional_counts, plan as stream_plan
 

@@ -2,7 +2,7 @@
 
 from functools import partial
 
-from ir01 import optimize
+from ir01 import checked_graphs
 from versus_c.llvm01.borrow import Borrowed, validate
 from versus_c.llvm01.divisor import Prepared, remainder
 from versus_c.llvm01.scalar import module
@@ -65,7 +65,7 @@ class Power(Prepared):
 def lower(text, mode, *, library=True, multiple=False):
     if mode not in MODES:
         raise ValueError(mode)
-    graphs = optimize(text, compact=True, library=library)[1]
+    graphs = checked_graphs(text, library=library)
     choice = "multiple" if multiple else "llvm"
     return module(
         graphs,
