@@ -418,6 +418,7 @@ def optimize(
     budget=128,
     fuse_lookup=False,
     stream=False,
+    project=False,
     split_frame=False,
     prove_count=False,
     prove_sum=False,
@@ -427,6 +428,12 @@ def optimize(
 ):
     """The historical IR API opts out of Store unless explicitly requested."""
     backend = Output
+    if project:
+        if not eliminate or fuse_lookup or stream or split_frame or reserve is not None:
+            raise ValueError("projection requires elimination and a separate fusion mode")
+        from projection01 import ProjectionOutput
+
+        backend = ProjectionOutput
     if split_frame:
         if not stream or not eliminate or fuse_lookup:
             raise ValueError("frame splitting requires stream fusion and elimination")
@@ -448,6 +455,8 @@ def optimize(
     final = backend(source, compact=compact, _parsed=front.program)
     final.narrow, final.trace, final.plans = Counter(), {}, {}
     graphs = {}
+    if project:
+        final.graphs = graphs
     final.eliminate, final.lookup = eliminate, {}
     deferred = set()
     count_sites = defaultdict(list)
@@ -504,6 +513,8 @@ def report(result, graph, fusion):
     summary = {k: result[k] for k in fields if k in result}
     if fusion:
         entry = summary["fusion"] = {"mode": fusion, "applied": result["fused"]}
+        if fusion == "project":
+            entry.update(result.get("projection", {}))
         if graph.flow is not None:
             entry["pairs"] = []
             for item in graph.flow:
