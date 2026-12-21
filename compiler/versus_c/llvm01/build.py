@@ -85,6 +85,8 @@ def native(
     multiple=False,
     borrow=False,
     write=False,
+    array_stack=False,
+    stack_capacity=None,
     fixed_fields=False,
     prepare_remainder=False,
     remainder=None,
@@ -100,7 +102,16 @@ def native(
         raise ValueError("--remainder requires --borrow")
     if fixed_fields and not write:
         raise ValueError("--fixed-fields requires --write")
-    if fixed_fields:
+    if stack_capacity is not None and not array_stack:
+        raise ValueError("--stack-capacity requires --array-stack")
+    if array_stack:
+        if library or borrow or write or remainder is not None:
+            raise ValueError("--array-stack is a standalone program mode")
+        from versus_c.llvm01.owner import DEFAULT_CAPACITY, lower as owned
+
+        cap = DEFAULT_CAPACITY if stack_capacity is None else stack_capacity
+        ir = owned(text, capacity=cap, multiple=multiple)
+    elif fixed_fields:
         from versus_c.llvm01.descriptor import lower as fixed
 
         ir = fixed(text, "snapshot", library=library, multiple=multiple)
@@ -158,7 +169,17 @@ def main():
         action="store_true",
         help="reuse length and data pointer for fixed-size exclusive arrays (requires --write)",
     )
+    parser.add_argument(
+        "--stack-capacity",
+        type=int,
+        help="root stack limit in words, 1..4294967295 (requires --array-stack)",
+    )
     arrays = parser.add_mutually_exclusive_group()
+    arrays.add_argument(
+        "--array-stack",
+        action="store_true",
+        help="standalone program with one root Array<usize> in main",
+    )
     arrays.add_argument(
         "--write",
         action="store_true",
@@ -196,6 +217,8 @@ def main():
             multiple=args.multiple,
             borrow=args.borrow,
             write=args.write,
+            array_stack=args.array_stack,
+            stack_capacity=args.stack_capacity,
             fixed_fields=args.fixed_fields,
             prepare_remainder=args.prepare_remainder,
             remainder=args.remainder,
