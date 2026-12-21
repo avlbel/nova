@@ -6,6 +6,7 @@ import tempfile
 import subprocess as sp
 
 import div_time
+import power_time
 from runtime import HERE, read, digest
 from verify import DRIVER, minimal, PYTHON
 
@@ -41,8 +42,42 @@ def verify(tmp, folder, experiment, flag, mode):
     print("verified", folder, len(refs))
 
 
+def verify_power(tmp):
+    flags = {
+        "llvm": ["--prepare-remainder"],
+        "proof": ["--remainder", "proof"],
+        "both": ["--remainder", "mask"],
+    }
+    refs = {
+        (r["case"], r["mode"]): r["obj"]
+        for r in read(HERE / "power/builds.csv")
+        if r["tool"] == "gcc" and r["mode"] in flags
+    }
+    assert len(refs) == len(power_time.TASKS) * len(flags)
+    env = minimal(os.environ["NOVA_LLVM_LIB"])
+    src, out = tmp / "input.nova", tmp / "output.o"
+    for (task, variant), expected in refs.items():
+        src.write_text(power_time.maker(task, variant).text)
+        out.unlink(missing_ok=True)
+        args = [
+            PYTHON,
+            "-S",
+            DRIVER,
+            "--library",
+            "--borrow",
+            "--object",
+            src,
+            "-o",
+            out,
+        ]
+        sp.run([*args, *flags[variant]], env=env, check=True)
+        assert digest(out.read_bytes()) == expected, (task, variant)
+    print("verified power", len(refs))
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("keep assertions")
     with tempfile.TemporaryDirectory() as work:
         verify(Path(work), "div", div_time, "--prepare-remainder", "prepared")
+        verify_power(Path(work))

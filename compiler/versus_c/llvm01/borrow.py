@@ -55,12 +55,15 @@ class Borrowed(Control):
         array, index = self.ir.inputs(v)
         ref = self.expr(array)
         at = self.expr(index)
+        self.guard_index(v, index, at, ref)
+        data = self.member(ref, 2, "ptr")
+        return self.temp(f"getelementptr i64, ptr {data}, i64 {at}")
+
+    def guard_index(self, v, index, at, ref):
         length = self.member(ref, 1, "i64")
         self.trap_if(
             self.temp(f"icmp uge i64 {at}, {length}"), v.site, "index out of range"
         )
-        data = self.member(ref, 2, "ptr")
-        return self.temp(f"getelementptr i64, ptr {data}, i64 {at}")
 
     def expr(self, v):
         if v.op == "field":
