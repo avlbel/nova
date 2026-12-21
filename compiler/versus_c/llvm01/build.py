@@ -84,6 +84,7 @@ def native(
     object_only=False,
     multiple=False,
     borrow=False,
+    write=False,
     prepare_remainder=False,
     remainder=None,
 ):
@@ -92,7 +93,15 @@ def native(
         raise ValueError("a library requires --object or --emit-llvm")
     if prepare_remainder and not borrow:
         raise ValueError("--prepare-remainder requires --borrow")
-    if remainder is not None:
+    if write and borrow:
+        raise ValueError("--write and --borrow are mutually exclusive")
+    if write and remainder is not None:
+        raise ValueError("--remainder requires --borrow")
+    if write:
+        from versus_c.llvm01.write import lower as with_write
+
+        ir = with_write(text, library=library, multiple=multiple)
+    elif remainder is not None:
         if not borrow or prepare_remainder or remainder not in ("proof", "mask"):
             raise ValueError("--remainder requires --borrow without --prepare-remainder")
         from versus_c.llvm01.power import lower as controlled_read
@@ -137,7 +146,13 @@ def main():
         action="store_true",
         help="optimize usize divisibility by odd literals",
     )
-    parser.add_argument(
+    arrays = parser.add_mutually_exclusive_group()
+    arrays.add_argument(
+        "--write",
+        action="store_true",
+        help="allow one borrowed Array<usize> including exclusive fixed-length writes",
+    )
+    arrays.add_argument(
         "--borrow",
         action="store_true",
         help="allow one read-only &Array<usize> parameter per function",
@@ -168,6 +183,7 @@ def main():
             object_only=args.object,
             multiple=args.multiple,
             borrow=args.borrow,
+            write=args.write,
             prepare_remainder=args.prepare_remainder,
             remainder=args.remainder,
         )
