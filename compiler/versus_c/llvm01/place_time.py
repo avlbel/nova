@@ -230,6 +230,8 @@ def report(groups):
             print("noise", k, round((scores[0] - 1) * 100, 2))
     print("A B median% min..max within110 all-splits-faster")
     for pair in pairs():
+        if pair not in ratios:
+            continue
         rows = ratios[pair]
         values = [x[0] for x in rows.values()]
         assert len(values) == 54
@@ -267,6 +269,8 @@ def report(groups):
     _, d2 = across("loop", lambda g: (f"route{g}", f"o1{matching(g)}"))
     print("placement gate", span >= 10 and d2 <= d1 / 2)
     for m in PEERS:
+        if (m + "0", "route0") not in ratios:
+            continue
         across(m, lambda g: (f"{m}{g}", f"route{g}"))
     print("peak KiB", max(max(row[3:]) for g in groups.values() for row in g))
 
