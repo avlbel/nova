@@ -52,7 +52,7 @@ def validate_main(ir):
     supported(ir, extra=allowed)
 
 
-class Root(Writer):
+class FrameWriter(Writer):
     def __init__(self, *args, capacity, choice):
         super().__init__(*args, choice=choice)
         self.capacity = capacity
@@ -64,6 +64,53 @@ class Root(Writer):
 
     def store(self, ty, x, p):
         self.emit(f"store {ty} {x}, ptr {p}")
+
+    def resize_target(self, receiver):
+        # Only reachable for a direct, exclusive reborrow of the root.
+        array = self.expr(receiver)
+        frame = self.pointer(LAYOUT, array, 0, 0)
+        stack = self.temp(f"load ptr, ptr {frame}")
+        length = self.pointer(LAYOUT, array, 1)
+        top = self.pointer(STACK, stack, 1)
+        return length, top, self.member(array, 2, "ptr")
+
+    def resize(self, v):
+        receiver, operand = self.ir.inputs(v)
+        # The receiver is a direct id. The argument can read the
+        # previous length, access an element or call a checked function.
+        x = self.expr(operand)
+        length_ptr, top, data = self.resize_target(receiver)
+        n = self.temp(f"load i64, ptr {length_ptr}")
+        if v.tag == "push":
+            full = self.temp(f"icmp uge i64 {n}, {self.capacity}")
+            self.trap_if(full, v.site, "stack capacity")
+            length = self.temp(f"add nuw i64 {n}, 1")
+            dest = self.temp(f"getelementptr i64, ptr {data}, i64 {n}")
+            self.store("i64", x, dest)
+        elif v.tag == "truncate":
+            self.trap_if(self.temp(f"icmp ugt i64 {x}, {n}"), v.site, "truncate")
+            length = x
+        else:
+            self.trap_if(self.temp(f"icmp uge i64 {x}, {n}"), v.site, "remove")
+            length = self.temp(f"sub nuw i64 {n}, 1")
+            count = self.temp(f"sub nuw i64 {length}, {x}")
+            size = self.temp(f"mul nuw i64 {count}, 8")
+            self.intrinsics.add("declare ptr @memmove(ptr, ptr, i64)")
+            dest = self.temp(f"getelementptr i64, ptr {data}, i64 {x}")
+            source = self.temp(f"getelementptr i64, ptr {dest}, i64 1")
+            self.emit(f"call ptr @memmove(ptr {dest}, ptr {source}, i64 {size})")
+        self.store("i64", length, length_ptr)
+        self.store("i64", length, top)
+
+    def expr(self, v):
+        if v.op == "method":
+            return self.resize(v)
+        return super().expr(v)
+
+
+class Root(FrameWriter):
+    def resize_target(self, receiver):
+        return self.length, self.top, self.data
 
     def reserve(self):
         # The only frame starts at 0 and cannot be covered or moved.
@@ -97,38 +144,9 @@ class Root(Writer):
         self.store("ptr", self.data, self.pointer(LAYOUT, array, 2))
         return array
 
-    def resize(self, v):
-        _, operand = self.ir.inputs(v)
-        # The receiver is a direct local id. The argument can read the
-        # previous length, access an element or call a checked function.
-        x = self.expr(operand)
-        n = self.temp(f"load i64, ptr {self.length}")
-        if v.tag == "push":
-            full = self.temp(f"icmp uge i64 {n}, {self.capacity}")
-            self.trap_if(full, v.site, "stack capacity")
-            length = self.temp(f"add nuw i64 {n}, 1")
-            dest = self.temp(f"getelementptr i64, ptr {self.data}, i64 {n}")
-            self.store("i64", x, dest)
-        elif v.tag == "truncate":
-            self.trap_if(self.temp(f"icmp ugt i64 {x}, {n}"), v.site, "truncate")
-            length = x
-        else:
-            self.trap_if(self.temp(f"icmp uge i64 {x}, {n}"), v.site, "remove")
-            length = self.temp(f"sub nuw i64 {n}, 1")
-            count = self.temp(f"sub nuw i64 {length}, {x}")
-            size = self.temp(f"mul nuw i64 {count}, 8")
-            self.intrinsics.add("declare ptr @memmove(ptr, ptr, i64)")
-            dest = self.temp(f"getelementptr i64, ptr {self.data}, i64 {x}")
-            source = self.temp(f"getelementptr i64, ptr {dest}, i64 1")
-            self.emit(f"call ptr @memmove(ptr {dest}, ptr {source}, i64 {size})")
-        self.store("i64", length, self.length)
-        self.store("i64", length, self.top)
-
     def expr(self, v):
         if v.op == "init":
             return self.reserve()
-        if v.op == "method":
-            return self.resize(v)
         return super().expr(v)
 
     def assign(self, v, value):
@@ -156,17 +174,19 @@ def lower(text, *, capacity=DEFAULT_CAPACITY, multiple=False):
     return emit(graphs, capacity=capacity, multiple=multiple)
 
 
-def emit(graphs, *, capacity=DEFAULT_CAPACITY, multiple=False):
+def emit(graphs, *, capacity=DEFAULT_CAPACITY, multiple=False, resize=False):
     validate_capacity(capacity)
     main = graphs["main"]
     choice = "multiple" if multiple else "llvm"
 
     def check(ir):
-        return validate_main(ir) if ir is main else validate(ir)
+        return validate_main(ir) if ir is main else validate(ir, resize=resize)
 
     def emitter(ir, *args):
         if ir is main:
             return Root(ir, *args, capacity=capacity, choice=choice)
+        if resize:
+            return FrameWriter(ir, *args, capacity=capacity, choice=choice)
         return Writer(ir, *args, choice=choice)
 
     return module(graphs, False, emitter=emitter, validate=check)
