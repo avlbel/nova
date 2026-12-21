@@ -33,7 +33,7 @@ def candidate(ir, plan):
     )
 
 
-def change(ir, f, mode):
+def change(ir, f, mode, fallback=None):
     first, second, p = ir.pipeline
     if f.placement != [dict(site=p.buffer.site, type=ARRAY, above=None)]:
         return False
@@ -68,12 +68,24 @@ def change(ir, f, mode):
         guard = f"{p.extent} <= nova_lane->capacity - nova_lane->top"
         opening = [f'{typ} {name}=open_{typ}(nova_lane,"{p.buffer.site}");']
     else:
-        assert mode == "ready"
+        assert mode in ("ready", "split")
         prep = [f"NStack *nova_lane=&lanes_{typ}[0];"]
         guard = (
             f"!nova_lane->depth && nova_lane->data && !nova_lane->top && "
             f"{p.extent} <= nova_lane->capacity"
         )
+        if mode == "split":
+            assert fallback
+            f.lines = (
+                body[:left]
+                + prep
+                + [f"if (!({guard})) return {fallback};"]
+                + body[right:cond]
+                + body[cond + 1 : split]
+                + body[last + 1 : -2]
+                + [body[-1]]
+            )
+            return True
         opening = body[left:right]
     f.lines = (
         body[:left]

@@ -49,3 +49,25 @@ class FrameProbeTests(unittest.TestCase):
                 code, changed = lower(text, mode)
                 self.assertEqual(changed, [])
                 self.assertEqual(code, ref.build(True))
+
+    def test_split_slow_body(self):
+        from versus_c.integration.frame_split import split, force
+
+        expected, _ = optimize(
+            SENSOR, stream=True, prove_sum=True, prove_count=True, compact=True
+        )
+        reference = expected.done["calibrate"]
+        code, names = split(SENSOR)
+        self.assertEqual(names, ["calibrate"])
+        self.assertIn(reference.replace("fn_calibrate", "nova_slow_calibrate"), code)
+        hot = code.split("size_t fn_calibrate(")[1]
+        self.assertNotIn("open_Narrow", hot)
+        self.assertNotIn("leave_frame(", hot)
+        self.assertIn("return nova_slow_calibrate(v_samples);", hot)
+        self.assertIn("forwarded;", hot)
+        code, names = force(SENSOR)
+        self.assertEqual(names, ["calibrate"])
+        self.assertEqual(
+            code.replace("__attribute__((always_inline)) ", ""),
+            lower(SENSOR, "probe")[0],
+        )

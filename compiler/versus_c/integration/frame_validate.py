@@ -50,8 +50,8 @@ def observe(code, mode, static):
         prefix
         + "static int cold,entered,closed,fail;\n"
         + code
-        + f"\n#define LANES lanes_{lane}\n#define NORMAL {int(mode in ('base', 'fused'))}\n"
-        f"#define READY {int(mode.startswith('ready'))}\n"
+        + f"\n#define LANES lanes_{lane}\n#define NORMAL {int(mode in ('base', 'fused', 'direct'))}\n"
+        f"#define READY {int(mode.startswith(('ready', 'split')))}\n"
     )
 
 
