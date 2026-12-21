@@ -1,6 +1,7 @@
 """An empty first lane is a runtime guard, not a proof of availability."""
 
 import json
+import subprocess as sp
 from pathlib import Path
 import tempfile
 import unittest
@@ -76,6 +77,35 @@ class SplitPass(unittest.TestCase):
                     self.assertFalse(info["applied"])
                     self.assertTrue(info["keep"])
                     self.assertEqual(trace[k], item)
+
+    def test_program_without_parameters(self):
+        # The second call enters a ready lane. A separate local initializer
+        # and a strict bound exercise the no-argument fallback signature.
+        source = (
+            SENSOR.replace("samples: &Array<usize>", "")
+            .replace("samples.len", "8")
+            .replace("samples[i]", "i")
+        )
+        source += """
+fn main() -> i32 {
+    if calibrate() != 140 { return 1 }
+    if calibrate() != 140 { return 2 }
+    return 0
+}
+"""
+        with tempfile.TemporaryDirectory() as work:
+            path = Path(work) / "task.nova"
+            exe = Path(work) / "run"
+            path.write_text(source)
+            r = command(path, "--inspect", *FLAGS)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            info = json.loads(r.stdout)
+            self.assertTrue(info["calibrate"]["ir"]["split"]["applied"])
+            self.assertFalse(info["main"]["ir"]["split"]["applied"])
+            for args in ((), FLAGS):
+                r = command(path, "-o", exe, *args)
+                self.assertEqual(r.returncode, 0, r.stderr)
+                sp.run([exe], check=True, timeout=10)
 
     def test_require_stream(self):
         for opts in (
