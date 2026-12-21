@@ -22,11 +22,11 @@ class Reads(runtime.Scalar):
     invoke = staticmethod(invoke)
 
 
-def comparisons(groups):
-    for task in TASKS:
+def comparisons(groups, candidates):
+    for task, modes in candidates.items():
         for tool in TOOLCHAINS:
             for n in SIZES:
-                for mode in ("llvm", "multiple") if task == "count" else ("llvm",):
+                for mode in modes:
                     bases = BASES if mode == "llvm" else BASES + ("llvm",)
                     rows = [
                         [
@@ -41,10 +41,14 @@ def comparisons(groups):
                     yield task, tool, n, mode, ok, peak, worst
 
 
-def report(groups):
+def report(groups, *, candidates=None):
+    if candidates is None:
+        candidates = {
+            t: ("llvm", "multiple") if t == "count" else ("llvm",) for t in TASKS
+        }
     print("pairs", sum(map(len, groups.values())))
     passed = {}
-    for task, tool, n, mode, ok, peak, worst in comparisons(groups):
+    for task, tool, n, mode, ok, peak, worst in comparisons(groups, candidates):
         print(
             "group",
             task,

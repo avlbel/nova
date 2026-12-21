@@ -19,16 +19,16 @@ from versus_c.goose.series import summarize
 SEED = 201294
 
 
-def schedule(tasks=BODIES, choices=CHOICES, seed=SEED):
+def schedule(tasks=BODIES, choices=CHOICES, seed=SEED, rounds=ROUNDS):
     rng = Random(seed)
     keys = [(task, mode) for task in tasks for mode in choices]
-    flips = {k: rng.sample([0, 1] * (ROUNDS // 2), ROUNDS) for k in keys}
-    for i in range(ROUNDS):
+    flips = {k: rng.sample([0, 1] * (rounds // 2), rounds) for k in keys}
+    for i in range(rounds):
         for j, k in enumerate(rng.sample(keys, len(keys))):
             yield dict(round=i, position=j, task=k[0], mode=k[1], flip=flips[k][i])
 
 
-def collect(path, refs, *, maker=program, plans=schedule):
+def collect(path, refs, *, maker=program, plans=schedule, lowerer=lower):
     target()
     assert os.sched_getaffinity(0) == {0}
     out = []
@@ -40,7 +40,7 @@ def collect(path, refs, *, maker=program, plans=schedule):
             text = maker(task, mode).text
             obj.unlink(missing_ok=True)
             begin = perf_counter_ns()
-            ir = lower(text, mode)
+            ir = lowerer(text, mode)
             front = perf_counter_ns()
             write_object(ir, obj)
             stop = perf_counter_ns()
@@ -65,7 +65,15 @@ def collect(path, refs, *, maker=program, plans=schedule):
         write(path, out)
 
 
-def main():
+def main(
+    tasks=BODIES,
+    choices=CHOICES,
+    folder="loops",
+    default="loop_cost.csv",
+    maker=program,
+    plans=schedule,
+    lowerer=lower,
+):
     parser = argparse.ArgumentParser()
     choice = parser.add_mutually_exclusive_group()
     choice.add_argument("--new", type=Path)
@@ -75,17 +83,15 @@ def main():
         parser.error("keep assertions, use a fresh file")
     refs = {
         (r["case"], r["mode"]): r["obj"]
-        for r in read(HERE / "loops/builds.csv")
-        if r["mode"] in CHOICES and r["tool"] == "gcc"
+        for r in read(HERE / folder / "builds.csv")
+        if r["mode"] in choices and r["tool"] == "gcc"
     }
-    assert len(refs) == len(BODIES) * len(CHOICES)
+    assert len(refs) == len(tasks) * len(choices)
     if p.new:
-        collect(p.new, refs)
+        collect(p.new, refs, maker=maker, plans=plans, lowerer=lowerer)
     groups = defaultdict(list)
     sizes = {}
-    for plan, row in zip(
-        schedule(), read(p.new or p.data or HERE / "loop_cost.csv"), strict=True
-    ):
+    for plan, row in zip(plans(), read(p.new or p.data or HERE / default), strict=True):
         assert all(row[k] == str(v) for k, v in plan.items())
         task, mode = plan["task"], plan["mode"]
         for side, choice in (("a", "llvm"), ("b", mode)):
@@ -101,7 +107,7 @@ def main():
         print(
             task, mode, stage, sizes[task, "llvm"], sizes[task, mode], summarize(rows)
         )
-    for mode in CHOICES:
+    for mode in choices:
         print(
             "overall",
             mode,

@@ -52,13 +52,16 @@ def oracle(task, xs):
 
 
 def source(task, mode):
-    body = BODY[task]
+    return render(task, mode, BODY[task])
+
+
+def render(task, mode, body):
     if mode in ("c", "checked", "cpp"):
         body = body.replace("let y", "size_t y")
         for cond in ("x > total", "y > total", "x % 11 == 0"):
             body = body.replace("if " + cond, "if (" + cond + ")")
         if mode == "checked":
-            for value in ("1", "x % 256"):
+            for value in ("1", "x % 256", "x % 251", "x % 199"):
                 body = body.replace(
                     "total = total + " + value + ";",
                     "if (__builtin_add_overflow(total, "
@@ -192,17 +195,19 @@ def inputs():
             yield n, label, array("Q", xs)
 
 
-def workload(task):
-    modes = MODES + (("multiple",) if task == "count" else ())
+def workload(
+    task, *, modes=None, maker=Kernel, code=source, model=oracle, repeats=REPS
+):
+    modes = modes or (MODES + (("multiple",) if task == "count" else ()))
     pairs = tuple(("c", m) for m in modes) + tuple(
         (a, b)
         for a in ("gcc", "clang", "llvm")
         for b in modes
-        if b in ("llvm", "multiple")
+        if b == "llvm" or b not in MODES
     )
-    kernels = {m: Kernel(source(task, m), m) for m in modes}
+    kernels = {m: maker(code(task, m), m) for m in modes}
     samples = {
-        f"{n}-{label}": (xs, [oracle(task, xs)], REPS[task][SIZES.index(n)])
+        f"{n}-{label}": (xs, [model(task, xs)], repeats[task][SIZES.index(n)])
         for n, label, xs in inputs()
     }
 
@@ -216,6 +221,6 @@ def workload(task):
             list(range(1024)),
             [rng.getrandbits(64) for _ in range(8192)],
         ):
-            assert invoke(exe, array("Q", words), 3)[0] == [oracle(task, words)]
+            assert invoke(exe, array("Q", words), 3)[0] == [model(task, words)]
 
     return Case(kernels, samples, pairs, verify)
