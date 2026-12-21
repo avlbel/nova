@@ -1,5 +1,9 @@
 """Acceptance boundary of the opt-in borrowed Array<usize> LLVM path."""
 
+from pathlib import Path
+import subprocess as sp
+import sys
+import tempfile
 import unittest
 from nova01 import Error
 from versus_c.llvm01 import scalar
@@ -38,6 +42,40 @@ class BorrowLLVM(unittest.TestCase):
     def test_scalar_unchanged(self):
         text = "fn main()->i32{return 0}"
         self.assertEqual(scalar.lower(text), lower(text))
+
+    def test_cli(self):
+        driver = Path(__file__).parent / "versus_c/llvm01/build.py"
+        with tempfile.TemporaryDirectory() as work:
+            source = Path(work) / "read.nova"
+            source.write_text(MODULE)
+            dest = source.with_suffix(".ll")
+            dest.write_text("unchanged")
+            cmd = [
+                sys.executable,
+                "-S",
+                driver,
+                "--library",
+                "--emit-llvm",
+                source,
+                "-o",
+                dest,
+            ]
+            for flags in ([], ["--multiple"]):
+                p = sp.run([*cmd, *flags], capture_output=True)
+                self.assertEqual(p.returncode, 1)
+                self.assertIn(b"unsupported param", p.stderr)
+                self.assertEqual(dest.read_text(), "unchanged")
+            for flags in ([], ["--multiple"]):
+                sp.run([*cmd, "--borrow", *flags], check=True)
+                self.assertEqual(
+                    dest.read_text(), lower(MODULE, library=True, multiple=bool(flags))
+                )
+            previous = dest.read_bytes()
+            source.write_text("fn bad(a:&mut Array<usize>){a[0]=1}")
+            p = sp.run([*cmd, "--borrow"], capture_output=True)
+            self.assertEqual(p.returncode, 1)
+            self.assertIn(b"unsupported param", p.stderr)
+            self.assertEqual(dest.read_bytes(), previous)
 
     def test_refusals(self):
         for body in (
