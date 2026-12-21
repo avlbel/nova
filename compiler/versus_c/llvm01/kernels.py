@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from random import Random
+import re
 
 from ir01 import optimize
 from trials.repair.native import invoke
@@ -38,21 +39,17 @@ TASKS = {
 
 
 def source(task, mode):
-    body = TASKS[task]
+    return render(TASKS[task], mode)
+
+
+def render(body, mode):
     if mode in ("c", "cpp"):
         body = (
             body.replace("let ", "const size_t ")
             .replace("var ", "size_t ")
             .replace(": usize", "")
         )
-        for cond in (
-            "subtotal <= discount",
-            "i < n",
-            "i % 3 == 0",
-            "i >= stop",
-            "x % 113 == 17",
-        ):
-            body = body.replace(cond + " {", "(" + cond + ") {")
+        body = re.sub(r"\b(if|while) ([^{}\n]+) \{", r"\1 (\2) {", body)
         prefix = "#include <stddef.h>\n" + ('extern "C" ' if mode == "cpp" else "")
         head = prefix + "size_t fn_work(size_t x)"
     elif mode == "rust":
@@ -73,6 +70,10 @@ def source(task, mode):
 class Kernel:
     text: str
     mode: str
+
+    @property
+    def backend(self):
+        return self.mode
 
     def generate(self):
         if self.mode == "llvm":
