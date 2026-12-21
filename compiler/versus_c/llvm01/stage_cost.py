@@ -104,7 +104,7 @@ def one(path, text, mode, lowerer=lower):
     return ir, digest(path.read_bytes()), stats
 
 
-def prepare(tmp, version, sources, modes=MODES, lowerer=lower):
+def prepare(tmp, version, sources, modes=MODES, lowerer=lower, *, extra=None):
     archive = {
         r["mode"]: r["obj"]
         for r in read(HERE / "word_speed/builds.csv")
@@ -142,6 +142,8 @@ def prepare(tmp, version, sources, modes=MODES, lowerer=lower):
                     checks=count,
                 )
             )
+            if extra:
+                rows[-1].update(extra(path))
     print("verified", version, len(rows), sum(r["checks"] for r in rows), flush=True)
     return rows
 
