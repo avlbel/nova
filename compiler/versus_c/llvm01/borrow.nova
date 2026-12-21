@@ -1,0 +1,60 @@
+fn length(xs: &Array<usize>) -> usize {
+    return xs.len
+}
+
+fn item(xs: &Array<usize>, i: usize) -> usize {
+    return xs[i]
+}
+
+fn last(xs: &Array<usize>) -> usize {
+    return xs[xs.len - 1]
+}
+
+fn right(i: usize, xs: &Array<usize>) -> bool {
+    return i < xs.len && item(xs, i) % 11 == 0
+}
+
+fn left(xs: &Array<usize>, i: usize) -> bool {
+    return i >= xs.len || xs[i] != 0
+}
+
+fn twice(xs: &Array<usize>, i: usize) -> usize {
+    return xs[xs[i]]
+}
+
+fn before(xs: &Array<usize>, i: usize, d: usize) -> usize {
+    return xs[i] + 1 / d
+}
+
+fn after(xs: &Array<usize>, i: usize, d: usize) -> usize {
+    return 1 / d + xs[i]
+}
+
+fn inside(xs: &Array<usize>, i: usize, d: usize) -> usize {
+    return xs[i / d]
+}
+
+fn first(xs: &Array<usize>, i: usize, j: usize) -> usize {
+    return xs[i] + xs[j]
+}
+
+fn through(xs: &Array<usize>, i: usize) -> usize {
+    return item(xs, i + 1)
+}
+
+fn scan(xs: &Array<usize>, stop: usize) -> usize {
+    var total: usize = 0
+    var i: usize = 0
+    while i < xs.len {
+        let v = xs[i]
+        i = i + 1
+        if v == 0 { continue }
+        if i > stop { break }
+        total = total + v
+    }
+    return total
+}
+
+fn observe(xs: &Array<usize>) -> usize {
+    return xs[xs.len - 1]
+}

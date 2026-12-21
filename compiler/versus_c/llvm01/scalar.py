@@ -14,10 +14,12 @@ class Unsupported(ValueError):
     """The program passed the front end but exceeds this experiment."""
 
 
-def supported(ir):
+def supported(ir, *, extra=None):
     if ir.result not in TYPES:
         raise Unsupported(f"unsupported return {ir.result}")
     for v in ir.ops:
+        if extra is not None and extra(ir, v):
+            continue
         if (
             v.type not in TYPES
             or v.op not in OPS
@@ -32,12 +34,13 @@ def result(typ):
     return "zeroext i1" if typ == "bool" else TYPES[typ]
 
 
-def argument(typ, value):
-    rep = "i1 zeroext" if typ == "bool" else TYPES[typ]
-    return f"{rep} {value}"
-
-
 class Function:
+    types = TYPES
+
+    def argument(self, typ, value):
+        rep = "i1 zeroext" if typ == "bool" else self.types[typ]
+        return f"{rep} {value}"
+
     def __init__(self, ir, messages, intrinsics):
         self.ir = ir
         self.messages = messages
@@ -142,7 +145,7 @@ class Function:
         if v.op == "literal":
             return v.tag if v.type == "bool" else str(int(v.tag))
         if v.op == "id":
-            return self.temp(f"load {TYPES[v.type]}, ptr %slot{v.root}")
+            return self.temp(f"load {self.types[v.type]}, ptr %slot{v.root}")
         if v.op == "unary":
             (child,) = self.ir.inputs(v)
             if v.tag == "!":
@@ -153,7 +156,9 @@ class Function:
         if v.op == "binary":
             return self.binary(v)
         if v.op == "call":
-            args = ", ".join(argument(x.type, self.expr(x)) for x in self.ir.inputs(v))
+            args = ", ".join(
+                self.argument(x.type, self.expr(x)) for x in self.ir.inputs(v)
+            )
             call = f"call {result(v.type)} @fn_{v.tag}({args})"
             if v.type == "void":
                 self.emit(call)
@@ -208,15 +213,15 @@ class Function:
 
     def render(self, key):
         params = [v for v in self.ir.ops if v.op == "param"]
-        args = ", ".join(argument(p.type, f"%arg{p.id}") for p in params)
+        args = ", ".join(self.argument(p.type, f"%arg{p.id}") for p in params)
         self.lines.append(f"define {result(self.ir.result)} @fn_{key}({args}) {{")
         self.start("entry")
         # No stack growth on loop back edges. LLVM promotes the slots to SSA.
         for v in self.ir.ops:
             if v.op in ("param", "var", "let"):
-                self.emit(f"%slot{v.id} = alloca {TYPES[v.type]}")
+                self.emit(f"%slot{v.id} = alloca {self.types[v.type]}")
         for p in params:
-            self.emit(f"store {TYPES[p.type]} %arg{p.id}, ptr %slot{p.id}")
+            self.emit(f"store {self.types[p.type]} %arg{p.id}, ptr %slot{p.id}")
         self.block(0)
         if self.current is not None:
             # The front end has checked all return paths. A join after
@@ -226,9 +231,9 @@ class Function:
         return "\n".join(self.lines)
 
 
-def module(graphs, library, *, emitter=Function):
+def module(graphs, library, *, emitter=Function, validate=supported):
     for ir in graphs.values():
-        supported(ir)
+        validate(ir)
     messages, intrinsics = {}, set()
     bodies = [
         emitter(ir, messages, intrinsics).render(key) for key, ir in graphs.items()

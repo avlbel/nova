@@ -1,4 +1,4 @@
-"""An isolated Linux x86-64 Nova 0.1 compiler and direct LLD driver."""
+"""Experimental Linux x86-64 Nova 0.1 compiler and direct LLD driver."""
 
 import argparse
 import os
@@ -24,7 +24,7 @@ def target():
         or platform.machine() != "x86_64"
         or sys.maxsize != 2**63 - 1
     ):
-        raise ValueError("the scalar pilot supports Linux x86-64 LP64 only")
+        raise ValueError("the LLVM pilot supports Linux x86-64 LP64 only")
 
 
 def linker():
@@ -75,12 +75,23 @@ def link(obj, output):
 
 
 def native(
-    text, output, *, library=False, emit_llvm=False, object_only=False, multiple=False
+    text,
+    output,
+    *,
+    library=False,
+    emit_llvm=False,
+    object_only=False,
+    multiple=False,
+    borrow=False,
 ):
     target()
     if library and not (object_only or emit_llvm):
         raise ValueError("a library requires --object or --emit-llvm")
-    if multiple:
+    if borrow:
+        from versus_c.llvm01.borrow import lower as with_borrow
+
+        ir = with_borrow(text, library=library, multiple=multiple)
+    elif multiple:
         from versus_c.llvm01.loops import lower as controlled
 
         ir = controlled(text, "multiple", library=library)
@@ -111,6 +122,11 @@ def main():
         action="store_true",
         help="optimize usize divisibility by odd literals",
     )
+    parser.add_argument(
+        "--borrow",
+        action="store_true",
+        help="allow one read-only &Array<usize> parameter per function",
+    )
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--emit-llvm", action="store_true")
     group.add_argument("--object", action="store_true")
@@ -125,6 +141,7 @@ def main():
             emit_llvm=args.emit_llvm,
             object_only=args.object,
             multiple=args.multiple,
+            borrow=args.borrow,
         )
     except (ValueError, OSError, RecursionError, sp.CalledProcessError) as exc:
         print(f"{args.source}: {exc}", file=sys.stderr)
