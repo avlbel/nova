@@ -44,7 +44,7 @@ def execute(exe, case, *, limited=False):
     )
 
 
-def trace_memory(tmp, exe, case):
+def trace_memory(tmp, exe, case, *, width=8):
     # The allocator and dynamic loader have other mappings. Match the exact
     # size of this frame and check that its own address is released on return.
     path = tmp / "memory"
@@ -54,7 +54,7 @@ def trace_memory(tmp, exe, case):
         timeout=15,
     )
     assert (result.returncode, result.stdout, result.stderr) == (case.result, b"", b"")
-    size = case.capacity * 8
+    size = case.capacity * width
     trace = path.read_text()
     addresses = re.findall(
         rf"mmap\(NULL, {size}, PROT_READ\|PROT_WRITE, MAP_PRIVATE\|MAP_ANONYMOUS, -1, 0\)\s+= (0x[0-9a-f]+)",

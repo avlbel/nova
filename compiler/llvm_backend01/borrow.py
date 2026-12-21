@@ -43,6 +43,8 @@ def length(ir, v):
 
 
 class Borrowed(Control):
+    cell = "i64"
+
     # The front end dereferences an array parameter implicitly for .len
     # and indexing. Both views use the exact same pointer to the descriptor.
     types = {**TYPES, REF: "ptr", ARRAY: "ptr"}
@@ -57,7 +59,7 @@ class Borrowed(Control):
         at = self.expr(index)
         self.guard_index(v, index, at, ref)
         data = self.member(ref, 2, "ptr")
-        return self.temp(f"getelementptr i64, ptr {data}, i64 {at}")
+        return self.temp(f"getelementptr {self.cell}, ptr {data}, i64 {at}")
 
     def guard_index(self, v, index, at, ref):
         length = self.member(ref, 1, "i64")
@@ -70,7 +72,7 @@ class Borrowed(Control):
             (array,) = self.ir.inputs(v)
             return self.member(self.expr(array), 1, "i64")
         if v.op == "index":
-            return self.temp(f"load i64, ptr {self.address(v)}")
+            return self.temp(f"load {self.cell}, ptr {self.address(v)}")
         return super().expr(v)
 
 
