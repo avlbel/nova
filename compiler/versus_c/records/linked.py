@@ -37,7 +37,7 @@ PAIRS = tuple(
 )
 
 
-def driver():
+def driver(registry=None):
     # Keep allocation, warming, marker checks and timing identical to within.
     head = layout.DRIVER.read_text().split("int main(")[0]
     interval = (HERE / "within_driver.c").read_text()
@@ -60,7 +60,8 @@ def driver():
         interval = interval.replace(old, new)
     assert interval.count("batch(len,a,out,stride)") == 2
     interval = interval.replace("batch(len,a,out,stride)", "k.run(len,a,out,stride)")
-    return (head + (HERE / "linked_driver.c").read_text() + interval).encode()
+    registry = registry or (HERE / "linked_driver.c").read_text()
+    return (head + registry + interval).encode()
 
 
 def text_section(path):
@@ -114,13 +115,27 @@ def verify_link(path, order, originals, symbols, rows, link, sanitize):
 
 
 class Linked(Repeat):
+    links = LINKS
+    contrasts = CONTRASTS
+    archive = "within"
+
+    def reference(self):
+        return within.suite()
+
+    def extra_checks(self):
+        return []
+
     def prepare(self, tmp, sanitize=False, inspect=False):
-        ref = within.suite()
+        ref = self.reference()
         paths, builds = Study.prepare(ref, tmp, sanitize)
-        previous = read(HERE / "within" / "builds.csv")
+        previous = {
+            (r["case"], r["tool"], r["mode"]): r
+            for r in read(HERE / self.archive / "builds.csv")
+        }
         records = {}
-        for old, row in zip(previous, builds, strict=True):
+        for row in builds:
             k = row["case"], row["tool"], row["mode"]
+            old = previous[k]
             fields = ("case", "tool", "mode", "source", "payload")
             if not sanitize:
                 fields += ("binary", "assembly")
@@ -138,13 +153,13 @@ class Linked(Repeat):
                     flags = flags + ["-resource-dir", os.environ["CLANG_SAN_RESOURCE"]]
                 driver_o = tmp / f"{case}_{tool}.o"
                 sp.run([cc, *flags, "-std=c11", "-c", code, "-o", driver_o], check=True)
-                origins = {m: paths[case, tool, m] for m in MODES}
-                rows = {m: records[case, tool, m] for m in MODES}
+                origins = {m: paths[case, tool, m] for m in config.kernels}
+                rows = {m: records[case, tool, m] for m in config.kernels}
                 objects, names = {}, {}
                 for m, app in origins.items():
                     objects[m], names[m] = rename(app.parent, m)
                     rows[m]["object"] = digest(objects[m].read_bytes())
-                for link, order in LINKS.items():
+                for link, order in self.links.items():
                     folder = tmp / f"{case}_{tool}_{link}"
                     folder.mkdir()
                     exe = folder / "app"
@@ -170,13 +185,22 @@ class Linked(Repeat):
                             (10922, 5461),
                         )
                     ]
-                    checks = extra + [(xs, ys) for xs, ys, _ in config.samples.values()]
+                    checks = (
+                        self.extra_checks()
+                        + extra
+                        + [(xs, ys) for xs, ys, _ in config.samples.values()]
+                    )
                     for g in GAPS:
-                        for a, b in ("cc", "ss", "dd", "cd", "dc", "sd", "ds"):
+                        for a, b in sorted(
+                            set(self.contrasts) | {k[::-1] for k in self.contrasts}
+                        ):
                             for xs, ys in checks:
                                 intervals(exe, xs, ys, 2, a + g, b + g)
                                 tested += 1
-                assert all(r["csd_binary"] != r["dsc_binary"] for r in rows.values())
+                assert all(
+                    len({r[k + "_binary"] for k in self.links}) == len(self.links)
+                    for r in rows.values()
+                )
         print("linked", len(result), "checked pairs", tested, flush=True)
         return result, builds
 
@@ -192,18 +216,18 @@ def suite():
     return Linked(cases, 201270, 32, driver())
 
 
-def match(study):
-    study.replay(ROOT)
+def match(study, root=ROOT):
+    study.replay(root)
     with tempfile.TemporaryDirectory() as work:
         _, builds = study.prepare(Path(work))
-        for row, new in zip(read(ROOT / "builds.csv"), builds, strict=True):
+        for row, new in zip(read(root / "builds.csv"), builds, strict=True):
             assert list(row) == list(new)
             assert all(row[k] == str(v) for k, v in new.items() if k != "ns"), row
     print(
         "identical",
         len(builds),
         "objects and",
-        len(builds) * len(LINKS) // len(MODES),
+        len(study.cases) * 2 * len(study.links),
         "linked programs",
     )
 
@@ -223,9 +247,11 @@ def scatter(rows):
     return rel(inside), rel(across)
 
 
-def report(study, root):
+def recover(study, root):
     groups = study.replay(root)
-    assert read(root / "inputs.csv") == read(HERE / "within" / "inputs.csv")
+    assert read(root / "inputs.csv") == [
+        r for r in read(HERE / "within" / "inputs.csv") if r["case"] in study.cases
+    ]
     blocks = {}
     peak = 0
     for row in read(root / "timing.csv"):
@@ -239,6 +265,11 @@ def report(study, root):
             x, y, z, w = y, x, w, z
         entries.append(Block(x, y, z, w, flip))
     print("blocks", sum(map(len, blocks.values())), "peak KiB", peak)
+    return blocks, peak
+
+
+def report(study, root):
+    blocks, peak = recover(study, root)
     previous = layout.suite().replay(HERE / "layout")
     controls = []
     for case in study.cases:
