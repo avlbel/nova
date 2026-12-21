@@ -147,27 +147,36 @@ class Compiler:
                 return
         raise Error(p, "invalid type " + t)
 
-    def declarations(self, peak=None):
-        emitted = set()
+    def checked_records(self):
+        """Check even unused declarations, preserving dependency and error order."""
+        seen = set()
+        order = []
 
-        def record(t, path):
-            if t not in self.records or t in emitted:
-                return ""
+        def visit(t, path):
+            if t not in self.records or t in seen:
+                return
             if t in path:
                 raise Error(t, "recursive value type")
-            fields = self.records[t]
-            prefix = ""
-            for u in fields.values():
+            for u in self.records[t].values():
                 self.validate(u, t, True)
-                prefix += record(u, path + [t])
+                visit(u, path + [t])
+            seen.add(t)
+            order.append(t)
+
+        for t in self.records:
+            visit(t, [])
+        return order
+
+    def declarations(self, peak=None):
+        def record(t):
+            fields = self.records[t]
             members = (
                 "".join(f"{ctype(u)} f_{k};" for k, u in fields.items())
                 or "char dummy;"
             )
-            emitted.add(t)
-            return prefix + "typedef struct {" + members + "} " + ctype(t) + ";\n"
+            return "typedef struct {" + members + "} " + ctype(t) + ";\n"
 
-        code = "".join(record(t, []) for t in self.records)
+        code = "".join(record(t) for t in self.record_order)
         if self.text:
             lanes = self.lanes["Array<String>"]
             code += f"#define NOVA_TEXT_LANES {lanes}\n"
@@ -422,6 +431,7 @@ class Compiler:
             raise Error("main", "expected fn main() -> i32")
         for k in self.fns:
             self.visit(k, [])
+        self.record_order = self.checked_records()
 
     def build(self, library=False):
         self.check_module(library)
