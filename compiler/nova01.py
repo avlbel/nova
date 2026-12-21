@@ -1,4 +1,4 @@
-"""Experimental Nova 0.1 -> C11. Independent of the bootstrap graph frontend."""
+"""Experimental Nova 0.1 compiler. C11 by default, optional Linux x86-64 LLVM."""
 
 import argparse
 from collections import Counter
@@ -1309,12 +1309,18 @@ def main():
     parser.add_argument("source", type=Path)
     parser.add_argument("-o", type=Path)
     group = parser.add_mutually_exclusive_group()
+    parser.add_argument("--backend", choices=("c11", "llvm"), action="append",
+                        help="C11 by default or experimental LLVM for Linux x86-64")
+    parser.add_argument("--stack-capacity", type=int, action="append", metavar="WORDS",
+                        help="limit the LLVM root Array<usize> in words")
+    group.add_argument("--emit-llvm", action="store_true", help="print LLVM IR with --backend llvm")
+    group.add_argument("--object", action="store_true", help="write a PIC object with --backend llvm -o FILE")
     for flag in ["check", "emit-c", "inspect"]:
         group.add_argument("--" + flag, action="store_true")
     parser.add_argument(
         "--library",
         action="store_true",
-        help="allow missing main when checking or emitting C",
+        help="allow missing main for checking, inspection, source or object output",
     )
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument(
@@ -1341,7 +1347,25 @@ def main():
     parser.add_argument("--no-compact", action="store_true",
                         help="disable automatic local Store specialization")
     args = parser.parse_args()
-    if args.library and not (args.check or args.emit_c or args.inspect):
+    if args.backend and len(args.backend) != 1:
+        parser.error("choose only one --backend")
+    native = args.backend == ["llvm"]
+    if native:
+        if args.emit_c or args.opt_ir or args.opt_ranges or args.no_compact:
+            parser.error("--backend llvm excludes C emission and C optimization flags")
+        if args.object and not args.o:
+            parser.error("--object requires -o FILE")
+        if args.stack_capacity:
+            if len(args.stack_capacity) != 1:
+                parser.error("choose only one --stack-capacity")
+            args.stack_capacity = args.stack_capacity[0]
+            if not 1 <= args.stack_capacity < 2**32:
+                parser.error("--stack-capacity must be in 1..4294967295 words")
+    elif args.emit_llvm or args.object or args.stack_capacity:
+        parser.error("--emit-llvm, --object and --stack-capacity require --backend llvm")
+    if args.library and not (args.check or args.emit_c or args.inspect or args.emit_llvm or args.object):
+        if native:
+            parser.error("--library requires --check, --inspect, --emit-llvm or --object")
         parser.error("--library requires --check, --inspect or --emit-c")
     if (args.no_ir_pack or args.no_ir_eliminate) and not args.opt_ir:
         parser.error("--no-ir-pack and --no-ir-eliminate require --opt-ir")
@@ -1367,6 +1391,17 @@ def main():
         reserve = args.ir_reserve[0]
     try:
         source = args.source.read_text(encoding="utf8")
+        if native:
+            from native01.backend import run
+            if not args.check and (args.o or not (args.inspect or args.emit_llvm)):
+                if (args.o or Path("a.out")).resolve() == args.source.resolve():
+                    parser.error("would overwrite source")
+            try:
+                run(args, source)
+            except ValueError as exc:
+                print(f"{args.source}: {exc}", file=sys.stderr)
+                return 1
+            return 0
         if args.opt_ir:
             from ir01 import optimize, report
             comp, graphs = optimize(

@@ -1,0 +1,24 @@
+fn bonus(scores: &mut Array<usize>, index: usize) {
+    scores[index] = scores[index] + 1
+}
+
+fn total(scores: &Array<usize>) -> usize {
+    var sum: usize = 0
+    var i: usize = 0
+    while i < scores.len {
+        sum = sum + scores[i]
+        i = i + 1
+    }
+    return sum
+}
+
+fn main() -> i32 {
+    var scores = Array<usize>()
+    scores.push(12)
+    scores.push(3)
+    scores.push(8)
+    scores.remove(1)
+    bonus(&mut scores, 0)
+    if total(&scores) == 21 { return 0 }
+    return 1
+}
