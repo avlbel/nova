@@ -1326,6 +1326,8 @@ def main():
                         help="try a single stack reservation in separate loops with --opt-ir")
     parser.add_argument("--ir-fusion", choices=("lookup", "stream"), action="append",
                         help="try a checked table fold or general loop forwarding with --opt-ir")
+    parser.add_argument("--ir-split", action="store_true",
+                        help="try a frame-free hot path with --opt-ir --ir-fusion stream")
     parser.add_argument("--no-ir-pack", action="store_true",
                         help="disable local array packing with --opt-ir")
     parser.add_argument("--no-ir-eliminate", action="store_true",
@@ -1344,6 +1346,8 @@ def main():
         if not args.opt_ir or args.no_ir_eliminate:
             parser.error("--ir-fusion requires --opt-ir without --no-ir-eliminate")
         fusion = args.ir_fusion[0]
+    if args.ir_split and fusion != "stream":
+        parser.error("--ir-split requires --opt-ir --ir-fusion stream")
     if args.ir_count and (not args.opt_ir or args.no_ir_eliminate or fusion == "lookup"):
         parser.error("--ir-count requires --opt-ir with check elimination and excludes lookup")
     if args.ir_sum and (not args.opt_ir or args.no_ir_eliminate or fusion == "lookup"):
@@ -1363,6 +1367,7 @@ def main():
                 source, compact=not args.no_compact, library=args.library,
                 pack=not args.no_ir_pack, eliminate=not args.no_ir_eliminate,
                 fuse_lookup=fusion == "lookup", stream=fusion == "stream",
+                split_frame=args.ir_split,
                 prove_count=args.ir_count, prove_sum=args.ir_sum, reserve=reserve,
             )
         else:

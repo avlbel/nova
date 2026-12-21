@@ -105,7 +105,7 @@ def select(ir):
     return None
 
 
-def fuse(ir, f):
+def fuse(ir, f, *, on_fast=None):
     def span(v):
         return f.statement_lines[ir.sites[v.id]]
 
@@ -149,6 +149,9 @@ def fuse(ir, f):
         a, b = span(p.reset)
         declarations = lines[end:a] + lines[b:other]
         reset = lines[a:b]
+    if on_fast is not None:
+        # Offer the proven arm before replacing the two statement spans.
+        on_fast(start, stop, declarations, fast)
     lines[start:stop] = (
         declarations
         + [f"if ({guard}) {{"]

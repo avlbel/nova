@@ -418,6 +418,7 @@ def optimize(
     budget=128,
     fuse_lookup=False,
     stream=False,
+    split_frame=False,
     prove_count=False,
     prove_sum=False,
     reserve=None,
@@ -425,6 +426,13 @@ def optimize(
     library=True,
 ):
     """The historical IR API opts out of Store unless explicitly requested."""
+    backend = Output
+    if split_frame:
+        if not stream or not eliminate or fuse_lookup:
+            raise ValueError("frame splitting requires stream fusion and elimination")
+        from frame01 import SplitOutput
+
+        backend = SplitOutput
     if (prove_count or prove_sum) and (not eliminate or fuse_lookup):
         raise ValueError("count and sum proofs require elimination and exclude lookup fusion")
     if reserve is not None and (
@@ -437,7 +445,7 @@ def optimize(
     front.typed, front.functions = {}, {}
     front.build(library=library)
     inference = Inference(front, budget)
-    final = Output(source, compact=compact, _parsed=front.program)
+    final = backend(source, compact=compact, _parsed=front.program)
     final.narrow, final.trace, final.plans = Counter(), {}, {}
     graphs = {}
     final.eliminate, final.lookup = eliminate, {}
@@ -492,7 +500,7 @@ def optimize(
 def report(result, graph, fusion):
     """Include actual emission decisions, omitting backend expressions."""
     fields = ("storage_bits", "index_checks_removed", "overflow_checks_removed",
-              "deferred", "count_sites", "sum_bounds", "reserve")
+              "deferred", "count_sites", "sum_bounds", "reserve", "split")
     summary = {k: result[k] for k in fields if k in result}
     if fusion:
         entry = summary["fusion"] = {"mode": fusion, "applied": result["fused"]}
