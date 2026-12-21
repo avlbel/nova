@@ -299,9 +299,14 @@ class Local(Function):
 
 
 class Output(Compiler):
+    local_class = Local
+
+    def emit_fusion(self, name, f):
+        return fuse(self.lookup[name], f)
+
     def checked_function(self, k, params, ret, body):
         plan = self.plans[k]
-        f = Local(self, k, params, ret, plan.width)
+        f = self.local_class(self, k, params, ret, plan.width)
         f.block(body, set())
         arithmetic_sites = []
         indices = []
@@ -315,7 +320,7 @@ class Output(Compiler):
             if site in plan.indices and self.eliminate:
                 f.lines[i] = f.fast[i]
                 indices.append(site)
-        fused = self.eliminate and k in self.lookup and fuse(self.lookup[k], f)
+        fused = self.eliminate and k in self.lookup and self.emit_fusion(k, f)
         self.trace[k] = {
             "fused": fused,
             "result": plan.result if scalar(ret) == "usize" else None,

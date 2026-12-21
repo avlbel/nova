@@ -39,7 +39,7 @@ def build(src, compact, ir):
 
 
 def validate(path, compact, ir, error, c, code, *, fusion=None, count=False,
-             prove_sum=False, reserve=None):
+             prove_sum=False, reserve=None, split=False):
     cmd = [sys.executable, "-S", str(ROOT / "nova01.py"), str(path), "--library"]
     if ir:
         cmd.append("--opt-ir")
@@ -53,6 +53,8 @@ def validate(path, compact, ir, error, c, code, *, fusion=None, count=False,
         cmd.extend(["--ir-reserve", reserve])
     if fusion:
         cmd.extend(["--ir-fusion", fusion])
+    if split:
+        cmd.append("--ir-split")
     for option in ("--emit-c", "--inspect"):
         run = sp.run([*cmd, option], text=True, capture_output=True, timeout=30)
         if error is not None:
@@ -75,7 +77,8 @@ def validate(path, compact, ir, error, c, code, *, fusion=None, count=False,
                     assert summary["count_sites"] == c.trace[name]["count_sites"]
                 else:
                     assert "count_sites" not in summary
-                for key, enabled in (("sum_bounds", prove_sum), ("reserve", reserve)):
+                for key, enabled in (("sum_bounds", prove_sum), ("reserve", reserve),
+                                     ("split", split)):
                     assert (key in summary) == bool(enabled)
                     if enabled:
                         assert summary[key] == c.trace[name][key], (name, summary)

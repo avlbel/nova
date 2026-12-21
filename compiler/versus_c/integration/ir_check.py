@@ -27,6 +27,10 @@ MODES = {
 
 
 def emit(path, mode):
+    return emit_flags(path, MODES[mode])
+
+
+def emit_flags(path, flags):
     return sp.check_output(
         [
             sys.executable,
@@ -34,7 +38,7 @@ def emit(path, mode):
             ROOT / "nova01.py",
             "--library",
             "--emit-c",
-            *MODES[mode],
+            *flags,
             path,
         ],
         text=True,
