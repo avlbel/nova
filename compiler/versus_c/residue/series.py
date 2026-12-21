@@ -120,6 +120,8 @@ class Study:
         env["goamd64"] = sp.check_output(["go", "env", "GOAMD64"], text=True).strip()
         return env
 
+    invoke = staticmethod(invoke)
+
     def run(self, root, paths, builds):
         cpu = min(os.sched_getaffinity(0))
         os.sched_setaffinity(0, {cpu})
@@ -137,7 +139,7 @@ class Study:
             times, peaks = [0, 0], [0, 0]
             for i in (row["flip"], 1 - row["flip"]):
                 exe = paths[name, tool, row["ab"[i]]]
-                got, times[i], peaks[i] = invoke(exe, xs, reps)
+                got, times[i], peaks[i] = self.invoke(exe, xs, reps)
                 assert got == ys and times[i] > 0
             rows.append(dict(row, ns_a=times[0], ns_b=times[1], peak_a=peaks[0], peak_b=peaks[1]))
         write(root / "timing.csv", rows)

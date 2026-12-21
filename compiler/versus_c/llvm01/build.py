@@ -35,7 +35,7 @@ def linker():
     return path
 
 
-def link(obj, output):
+def link(obj, output, *extra_objects):
     target()
     for path in (
         LIB / "Scrt1.o",
@@ -64,6 +64,7 @@ def link(obj, output):
             LIB / "Scrt1.o",
             LIB / "crti.o",
             obj,
+            *extra_objects,
             "-L" + str(LIB),
             "-lc",
             LIB / "crtn.o",

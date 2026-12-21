@@ -10,7 +10,7 @@ import tempfile
 from common import compile_one
 
 
-def serve(tool):
+def serve(tool, host=None):
     source = Path("input.nova")
     for number, line in enumerate(sys.stdin):
         if line != f"{number}\n":
@@ -18,7 +18,7 @@ def serve(tool):
         try:
             with tempfile.TemporaryDirectory(dir=".") as scratch:
                 app = Path(scratch) / "app"
-                phases = compile_one(tool, source, app)
+                phases = compile_one(tool, source, app, host=host)
                 app.with_suffix(".o").replace("app.o")
                 app.replace("app")
             answer = dict(ok=True, **phases)
@@ -33,9 +33,9 @@ if __name__ == "__main__":
     # No public protocol. The parent starts one worker in a new private
     # temporary directory, with no user-controlled filenames or flags.
     if (
-        len(sys.argv) != 2
+        len(sys.argv) not in (2, 3)
         or sys.argv[1] not in ("gcc", "clang", "llvm")
         or any(p.name != "input.nova" for p in Path(".").iterdir())
     ):
         raise SystemExit("use warm.py with a fresh temporary directory")
-    serve(sys.argv[1])
+    serve(sys.argv[1], Path(sys.argv[2]) if len(sys.argv) == 3 else None)

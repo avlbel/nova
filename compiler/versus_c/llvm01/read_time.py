@@ -1,0 +1,80 @@
+"""Reproducible whole-array comparisons, balanced within each input order."""
+
+from statistics import median
+
+import runtime
+from read_kernels import (
+    BASES,
+    DRIVER,
+    TASKS,
+    SIZES,
+    ORDERS,
+    SEED,
+    ROUNDS,
+    invoke,
+    workload,
+)
+from versus_c.residue.kernels import TOOLCHAINS
+from versus_c.pipeline.report import ratios, band
+
+
+class Reads(runtime.Scalar):
+    invoke = staticmethod(invoke)
+
+
+def comparisons(groups):
+    for task in TASKS:
+        for tool in TOOLCHAINS:
+            for n in SIZES:
+                for mode in ("llvm", "multiple") if task == "count" else ("llvm",):
+                    bases = BASES if mode == "llvm" else BASES + ("llvm",)
+                    rows = [
+                        [
+                            groups[task, tool, f"{n}-{label}", b, mode]
+                            for label in ORDERS
+                        ]
+                        for b in bases
+                    ]
+                    worst = [max(ratios(g)[0] for g in row) for row in rows]
+                    peak = max(x[4] for row in rows for g in row for x in g)
+                    ok = max(worst) <= 1.10 and peak <= 32768
+                    yield task, tool, n, mode, ok, peak, worst
+
+
+def report(groups):
+    print("pairs", sum(map(len, groups.values())))
+    passed = {}
+    for task, tool, n, mode, ok, peak, worst in comparisons(groups):
+        print(
+            "group",
+            task,
+            tool,
+            n,
+            mode,
+            int(ok),
+            peak,
+            *(round((s - 1) * 100, 2) for s in worst),
+        )
+        passed.setdefault(mode, []).append(ok)
+    for mode, oks in passed.items():
+        print("passed", mode, sum(oks), len(oks))
+    for a, b in sorted({k[-2:] for k in groups}):
+        rows = [ratios(g)[0] for k, g in groups.items() if k[-2:] == (a, b)]
+        print(
+            "summary",
+            a,
+            b,
+            band(rows),
+            round((median(rows) - 1) * 100, 2),
+            sum(abs(r - 1) > 0.05 for r in rows),
+            sum(r <= 1.10 for r in rows),
+            len(rows),
+        )
+
+
+def study():
+    return Reads({task: workload(task) for task in TASKS}, SEED, ROUNDS, DRIVER)
+
+
+if __name__ == "__main__":
+    runtime.cli(study(), runtime.HERE / "reads", report)
