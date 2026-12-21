@@ -20,7 +20,7 @@ def lower(source, *, library=False, capacity=None):
     try:
         if uses_stack:
             limit = owner.DEFAULT_CAPACITY if capacity is None else capacity
-            ir = owner.emit(graphs, capacity=limit)
+            ir = owner.emit(graphs, capacity=limit, resize=True)
         else:
             if capacity is not None:
                 raise ValueError(

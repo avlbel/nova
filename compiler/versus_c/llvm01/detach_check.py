@@ -35,6 +35,13 @@ def sources():
         yield c.label, False, c.source
     for i, bad in enumerate(
         (
+            "struct A {x:Missing}",
+            "struct A {x:A}",
+            "struct A {b:B}\nstruct B {a:A}",
+            "struct A {x:Array<usize>}",
+            "struct A {x:&usize}",
+            "struct A {x:String}",
+            "struct A {x:Missing}\nfn f()->usize{return unknown}",
             "fn f()->usize{return f()}",
             "fn f()->usize{return g()} fn g()->usize{return f()}",
             "fn f(){var x = missing\nlet y = also_missing}",

@@ -1,4 +1,4 @@
-"""An exclusive array parameter can replace existing words, never resize."""
+"""Exclusive array access. Only the closed root backend permits resizing."""
 
 from functools import partial
 
@@ -36,10 +36,22 @@ def exclusive_op(ir, v):
     return False
 
 
-def validate(ir):
+def validate(ir, *, resize=False):
     if sum(v.op == "param" and v.type in REFERENCES for v in ir.ops) > 1:
         raise Unsupported("only one array parameter per function")
-    supported(ir, extra=exclusive_op)
+
+    def allowed(ir, v):
+        if resize and v.op == "method" and v.tag in ("push", "truncate", "remove"):
+            args = ir.inputs(v)
+            return (
+                len(args) == 2
+                and parameter(ir, args[0])
+                and args[1].type == "usize"
+                and v.type == "void"
+            )
+        return exclusive_op(ir, v)
+
+    supported(ir, extra=allowed)
 
 
 class Writer(Borrowed):

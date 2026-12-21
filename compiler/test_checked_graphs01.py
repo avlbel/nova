@@ -76,6 +76,31 @@ class GraphTests(unittest.TestCase):
         ir = ir01.checked_graphs(text, library=True)["f"]
         self.assertEqual([v.interval for v in ir.ops if v.op == "index"], [(0, 250)])
 
+    def test_unused_record_errors(self):
+        for decl in (
+            "struct A { x: Missing }",
+            "struct A { x: A }",
+            "struct A { b: B }\nstruct B { a: A }",
+            "struct A { x: Array<usize> }",
+            "struct A { x: &usize }",
+            "struct A { x: String }",
+        ):
+            for expr in ("0", "unknown"):
+                text = decl + "\nfn main()->i32{return " + expr + "}"
+                with self.subTest(decl=decl, expr=expr):
+                    with self.assertRaises(Error) as before:
+                        Compiler(text).build()
+                    with self.assertRaises(Error) as after:
+                        ir01.checked_graphs(text)
+                    self.assertEqual(str(before.exception), str(after.exception))
+                    if expr == "unknown":
+                        self.assertIn("unknown variable", str(after.exception))
+
+    def test_record_order(self):
+        text = "struct Outer { b: Inner }\nstruct Inner { x: usize }\nfn main()->i32{return 0}"
+        ir = ir01.checked_graphs(text)
+        self.assertEqual(ir["main"].f.comp.record_order, ["Inner", "Outer"])
+
     def test_errors(self):
         for text in (
             "",

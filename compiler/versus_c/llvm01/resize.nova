@@ -1,0 +1,20 @@
+fn grow(a: &mut Array<usize>, value: usize) {
+    a.push(value)
+}
+
+fn update(a: &mut Array<usize>) -> usize {
+    a.remove(0)
+    let size = a.len
+    grow(&mut a, size)
+    a.truncate(1)
+    return a[0]
+}
+
+fn main() -> i32 {
+    var a = Array<usize>()
+    grow(&mut a, 11)
+    grow(&mut a, 17)
+    if update(&mut a) != 17 { return 1 }
+    if a.len != 1 || a[0] != 17 { return 2 }
+    return 0
+}
