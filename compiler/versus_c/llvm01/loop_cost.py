@@ -67,7 +67,9 @@ def collect(path, refs):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--new", type=Path)
+    choice = parser.add_mutually_exclusive_group()
+    choice.add_argument("--new", type=Path)
+    choice.add_argument("--data", type=Path)
     p = parser.parse_args()
     if not __debug__ or p.new and p.new.exists():
         parser.error("keep assertions, use a fresh file")
@@ -82,7 +84,7 @@ def main():
     groups = defaultdict(list)
     sizes = {}
     for plan, row in zip(
-        schedule(), read(p.new or HERE / "loop_cost.csv"), strict=True
+        schedule(), read(p.new or p.data or HERE / "loop_cost.csv"), strict=True
     ):
         assert all(row[k] == str(v) for k, v in plan.items())
         task, mode = plan["task"], plan["mode"]
