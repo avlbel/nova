@@ -108,9 +108,7 @@ class Study:
         print("checked", len(builds), flush=True)
         return paths, builds
 
-    def run(self, root, paths, builds):
-        cpu = min(os.sched_getaffinity(0))
-        os.sched_setaffinity(0, {cpu})
+    def metadata(self, cpu):
         env = environment(cpu)
         env.update(
             seed=self.seed,
@@ -120,6 +118,12 @@ class Study:
         )
         env["versions"]["go"] = sp.check_output(["go", "version"], text=True).strip()
         env["goamd64"] = sp.check_output(["go", "env", "GOAMD64"], text=True).strip()
+        return env
+
+    def run(self, root, paths, builds):
+        cpu = min(os.sched_getaffinity(0))
+        os.sched_setaffinity(0, {cpu})
+        env = self.metadata(cpu)
         root.mkdir()
         (root / "env.json").write_text(json.dumps(env, indent=2) + "\n")
         write(root / "inputs.csv", list(self.inputs()))

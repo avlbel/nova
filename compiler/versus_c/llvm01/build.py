@@ -1,0 +1,123 @@
+"""An isolated Linux x86-64 Nova 0.1 compiler and direct LLD driver."""
+
+import argparse
+import os
+from pathlib import Path
+import platform
+import shutil
+import subprocess as sp
+import sys
+import tempfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+
+from llvm_native import write_object
+from versus_c.llvm01.scalar import lower
+
+LIB = Path("/usr/lib/x86_64-linux-gnu")
+LOADER = "/lib64/ld-linux-x86-64.so.2"
+
+
+def target():
+    if (
+        sys.platform != "linux"
+        or platform.machine() != "x86_64"
+        or sys.maxsize != 2**63 - 1
+    ):
+        raise ValueError("the scalar pilot supports Linux x86-64 LP64 only")
+
+
+def linker():
+    path = os.environ.get("LLD") or shutil.which("ld.lld")
+    if not path or not Path(path).is_absolute():
+        raise ValueError("set LLD to the absolute path of ld.lld")
+    # Keep the symlink name. LLD selects its driver from argv[0].
+    return path
+
+
+def link(obj, output):
+    target()
+    for path in (
+        LIB / "Scrt1.o",
+        LIB / "crti.o",
+        LIB / "crtn.o",
+        LIB / "libc.so",
+        Path(LOADER),
+    ):
+        if not path.is_file():
+            raise ValueError(f"missing Linux startup dependency {path}")
+    sp.run(
+        [
+            linker(),
+            "--threads=1",
+            "-pie",
+            "--dynamic-linker",
+            LOADER,
+            "--eh-frame-hdr",
+            "--build-id",
+            "-z",
+            "relro",
+            "-z",
+            "now",
+            "-z",
+            "noexecstack",
+            LIB / "Scrt1.o",
+            LIB / "crti.o",
+            obj,
+            "-L" + str(LIB),
+            "-lc",
+            LIB / "crtn.o",
+            "-o",
+            output,
+        ],
+        check=True,
+    )
+
+
+def native(text, output, *, library=False, emit_llvm=False, object_only=False):
+    target()
+    if library and not (object_only or emit_llvm):
+        raise ValueError("a library requires --object or --emit-llvm")
+    ir = lower(text, library=library)
+    # Avoid compiler-based library discovery, even on a minimal PATH.
+    os.environ.setdefault("NOVA_LLVM_LIB", "libLLVM.so.19.1")
+    with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
+        path = Path(tmp) / "result"
+        if emit_llvm:
+            path.write_text(ir)
+        elif object_only:
+            write_object(ir, path)
+        else:
+            obj = Path(tmp) / "work.o"
+            write_object(ir, obj)
+            link(obj, path)
+        path.replace(output)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path)
+    parser.add_argument("-o", required=True, type=Path)
+    parser.add_argument("--library", action="store_true")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--emit-llvm", action="store_true")
+    group.add_argument("--object", action="store_true")
+    args = parser.parse_args()
+    if args.source.resolve() == args.o.resolve():
+        parser.error("would overwrite source")
+    try:
+        native(
+            args.source.read_text(encoding="utf-8"),
+            args.o.absolute(),
+            library=args.library,
+            emit_llvm=args.emit_llvm,
+            object_only=args.object,
+        )
+    except (ValueError, OSError, RecursionError, sp.CalledProcessError) as exc:
+        print(f"{args.source}: {exc}", file=sys.stderr)
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,10 @@
+fn inside(value: i32, div: i32, enabled: bool) -> bool {
+    return enabled && div != 0 && (value / div > 9 || value % div == -1)
+}
+
+fn main() -> i32 {
+    if inside(100, 8, true) && !inside(-2147483648, -1, false) {
+        return 0
+    }
+    return 1
+}

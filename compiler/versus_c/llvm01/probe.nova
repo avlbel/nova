@@ -1,0 +1,61 @@
+fn add(a: usize, b: usize) -> usize { return a + b }
+fn sub(a: usize, b: usize) -> usize { return a - b }
+fn mul(a: usize, b: usize) -> usize { return a * b }
+fn div(a: usize, b: usize) -> usize { return a / b }
+fn rem(a: usize, b: usize) -> usize { return a % b }
+fn plus(a: i32, b: i32) -> i32 { return a + b }
+fn minus(a: i32, b: i32) -> i32 { return a - b }
+fn times(a: i32, b: i32) -> i32 { return a * b }
+fn quotient(a: i32, b: i32) -> i32 { return a / b }
+fn residue(a: i32, b: i32) -> i32 { return a % b }
+fn neg(a: i32) -> i32 { return -a }
+
+fn inside(a: i32, b: i32, enabled: bool) -> bool {
+    return enabled && b != 0 && (a / b > 9 || a % b == -1)
+}
+
+fn earlier(a: usize, b: usize) -> usize {
+    return add(sub(a, 2), div(a, b))
+}
+
+fn reverse(a: usize, b: usize) -> usize {
+    return add(div(a, b), sub(a, 2))
+}
+
+fn relation(a: usize, b: usize) -> bool {
+    return (a < b || (a != b && b >= a)) == !(a > b)
+}
+
+fn consume(a: usize, b: usize) {
+    if a == 0 { return }
+    div(a, b)
+}
+
+fn visit(n: usize, skip: usize) -> usize {
+    var i: usize = 0
+    var acc: usize = 0
+    while i < n {
+        i = i + 1
+        if i == skip { continue }
+        var k: usize = 0
+        loop {
+            if k >= 3 { break }
+            let v = i + k
+            if v % 2 == 0 {
+                acc = acc + v
+            } else {
+                acc = acc + 1
+            }
+            k = k + 1
+        }
+    }
+    return acc
+}
+
+fn bound(a: i32, b: i32) -> i32 {
+    if a <= b {
+        return a
+    } else {
+        return b
+    }
+}

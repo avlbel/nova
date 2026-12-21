@@ -1,0 +1,12 @@
+fn charge(price: usize, units: usize, discount: usize) -> usize {
+    let subtotal = price * units
+    if subtotal <= discount { return 0 }
+    let due = subtotal - discount
+    let tax = (due * 7 + 50) / 100
+    return due + tax
+}
+
+fn main() -> i32 {
+    if charge(53, 12, 36) == 642 { return 0 }
+    return 1
+}

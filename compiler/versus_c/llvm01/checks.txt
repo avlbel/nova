@@ -1,0 +1,14 @@
+steps libLLVM-19.so 5176 da2555749287fa3d15a12bce89aa03ed69558e0cd782db8f4ca874a024002a24
+steps libLLVM-17.so 5192 5114f1f09287b6b493097d5805a89ae649b193fda4b0d2c66bbc3bc0eaa19e62
+invoice libLLVM-19.so 5048 e724e05f67b3f62a34570a551c21de564ac253bc4803c3cb9247a1193637ae17
+invoice libLLVM-17.so 5048 e724e05f67b3f62a34570a551c21de564ac253bc4803c3cb9247a1193637ae17
+threshold libLLVM-19.so 4936 ee34fa2c98fae5e6380710eb191d7688fbecdb595d2957e5943c6bb5e303055b
+threshold libLLVM-17.so 4936 1c58f0ecc66e6c5a17b8c062973c04c9c262e145917024e0323d6b0b171ea9be
+programs per toolchain 9 traces 6
+refusals and missing components ok
+ABI cc sanitize False 8224 281
+ABI clang sanitize False 8224 281
+ABI libLLVM-19.so 8224 281 5e38a141ea6ba0b6021087f9c5d4037556fcfc09272ee01de4208addda4b5af2
+ABI libLLVM-17.so 8224 281 195dff0591a13969d6b74bdac9f422711678b815ab4e36154edb256bbd966301
+ABI cc sanitize True 8224 281
+ABI clang sanitize True 8224 281
