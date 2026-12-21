@@ -169,7 +169,7 @@ class Root(FrameWriter):
 
 def validate_capacity(capacity):
     if type(capacity) is not int or not 1 <= capacity < 2**32:
-        raise ValueError("stack capacity must be in 1..4294967295 words")
+        raise ValueError("stack capacity must be in 1..4294967295 elements")
 
 
 def lower(text, *, capacity=DEFAULT_CAPACITY, multiple=False):

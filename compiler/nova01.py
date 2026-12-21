@@ -1321,8 +1321,8 @@ def main():
     group = parser.add_mutually_exclusive_group()
     parser.add_argument("--backend", choices=("c11", "llvm"), action="append",
                         help="C11 by default or experimental LLVM for Linux x86-64")
-    parser.add_argument("--stack-capacity", type=int, action="append", metavar="WORDS",
-                        help="limit the LLVM root Array<usize> in words")
+    parser.add_argument("--stack-capacity", type=int, action="append", metavar="ELEMENTS",
+                        help="limit the LLVM root array in elements")
     group.add_argument("--emit-llvm", action="store_true", help="print LLVM IR with --backend llvm")
     group.add_argument("--object", action="store_true", help="write a PIC object with --backend llvm -o FILE")
     for flag in ["check", "emit-c", "inspect"]:
@@ -1370,7 +1370,7 @@ def main():
                 parser.error("choose only one --stack-capacity")
             args.stack_capacity = args.stack_capacity[0]
             if not 1 <= args.stack_capacity < 2**32:
-                parser.error("--stack-capacity must be in 1..4294967295 words")
+                parser.error("--stack-capacity must be in 1..4294967295 elements")
     elif args.emit_llvm or args.object or args.stack_capacity:
         parser.error("--emit-llvm, --object and --stack-capacity require --backend llvm")
     if args.library and not (args.check or args.emit_c or args.inspect or args.emit_llvm or args.object):

@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 from ir01 import checked_graphs
-from llvm_backend01 import driver, owner, scalar, write
+from llvm_backend01 import driver, owner, records, scalar, write
 from syntax01 import Error
 
 
@@ -14,17 +14,20 @@ def lower(source, *, library=False, capacity=None):
     """Select the supported lowering by graph structure after ordinary checks."""
     graphs = checked_graphs(source, library=library)
     driver.target()
-    uses_stack = not library and any(
-        op.op == "init" and op.type == owner.ARRAY for op in graphs["main"].ops
-    )
+    root = None
+    if not library:
+        main = graphs["main"]
+        root = next((v.type for v in main.ops if v.op == "init"), None)
     try:
-        if uses_stack:
+        if root == owner.ARRAY:
             limit = owner.DEFAULT_CAPACITY if capacity is None else capacity
             ir = owner.emit(graphs, capacity=limit, resize=True)
+        elif root and root.startswith("Array<") and root[6:-1] in main.f.comp.records:
+            ir = records.emit(graphs, capacity=capacity)
         else:
             if capacity is not None:
                 raise ValueError(
-                    "--stack-capacity requires a root Array<usize> in main"
+                    "--stack-capacity requires a supported root array in main"
                 )
             ir = scalar.module(
                 graphs,
