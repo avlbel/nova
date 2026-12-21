@@ -138,7 +138,7 @@ class Rows(Control, external.RecordExternal):
     pass
 
 
-def lower(text, mode):
+def lower(text, mode, *, rows=Rows):
     if mode not in MODES:
         raise ValueError(mode)
     graphs = checked_graphs(text, library=True)
@@ -156,6 +156,6 @@ def lower(text, mode):
         validate = partial(write.validate, resize=True)
     else:
         shape = records.Shape(next(iter(graphs.values())).f.comp, inner(array))
-        emitter = partial(Rows, mode=mode, choice="llvm", shape=shape)
+        emitter = partial(rows, mode=mode, choice="llvm", shape=shape)
         validate = partial(shape.validate, main=False)
     return scalar.module(graphs, True, emitter=emitter, validate=validate)

@@ -118,9 +118,9 @@ class Stop(Exception):
     pass
 
 
-def oracle(kind, text, op, i, j, side, n, mark, capacity, mode, initial):
+def oracle(kind, text, op, i, j, side, n, mark, capacity, mode, initial, shift=False):
     start = 0 if not side else PAGE - 8 * capacity
-    offset = start + mark * 8
+    offset = start + mark * 8 + ((-4 if side else 4) if shift else 0)
     buf = bytearray(b"\xa5" * PAGE)
     buf[offset : offset + 8 * n] = initial
     top = mark + n
@@ -213,7 +213,7 @@ def oracle(kind, text, op, i, j, side, n, mark, capacity, mode, initial):
     return error, n, top, buf
 
 
-def cases(kind, text, count):
+def cases(kind, text, count, shift=False):
     rng = Random(201371)
 
     def inputs():
@@ -246,7 +246,7 @@ def cases(kind, text, count):
         for side in range(2):
             args = op, i, j, side, n, mark, cap, mode
             raw = pack("8Q", *args) + initial
-            yield raw, oracle(kind, text, *args, initial)
+            yield raw, oracle(kind, text, *args, initial, shift)
 
 
 def check_state(raw, answer, state, data):
@@ -274,9 +274,19 @@ def check_state(raw, answer, state, data):
     assert data == buf, (raw[:64], error, "buffer")
 
 
-def exercise(tmp, label, cc, obj, inputs, san):
+def exercise(tmp, label, cc, obj, inputs, san, shift=False):
     exe = tmp / "probe"
-    build_c(cc, "-I", tmp, HERE / "external_guard.c", obj, "-o", exe, san=san)
+    build_c(
+        cc,
+        *(["-DSHIFT4"] if shift else []),
+        "-I",
+        tmp,
+        HERE / "external_guard.c",
+        obj,
+        "-o",
+        exe,
+        san=san,
+    )
     with tempfile.TemporaryFile(dir=tmp) as mem:
         mem.truncate(PAGE * 4)
         fd = mem.fileno()
@@ -342,7 +352,8 @@ def live(tmp, cc, obj, san):
 
 def verify(tmp, kind, args):
     text = module(kind)
-    inputs = list(cases(kind, text, args.count))
+    shift = args.shift and kind != "usize"
+    inputs = list(cases(kind, text, args.count, shift))
     src = tmp / "work.c"
     obj = tmp / "work.o"
     code = Compiler(text, compact=True).build(True)
@@ -352,7 +363,7 @@ def verify(tmp, kind, args):
     (tmp / "types.h").write_text(header)
 
     def check(label, cc):
-        exercise(tmp, kind + "-" + label, cc, obj, inputs, args.sanitize)
+        exercise(tmp, kind + "-" + label, cc, obj, inputs, args.sanitize, shift)
         if kind == "Item":
             live(tmp, cc, obj, args.sanitize)
 
@@ -366,6 +377,10 @@ def verify(tmp, kind, args):
         candidate = cursor.lower(text, args.cursor)
         assert (ir == candidate) == (args.cursor == "llvm")
         ir = candidate
+    if args.word:
+        from versus_c.llvm01 import record_word
+
+        ir = record_word.lower(text, args.word)
     if args.sanitize:
         path = tmp / "work.ll"
         path.write_text(ir.replace(") {\n", ") sanitize_address {\n"))
@@ -406,6 +421,8 @@ def verify(tmp, kind, args):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--lib", action="append")
+    parser.add_argument("--shift", action="store_true")
+    parser.add_argument("--word", choices=("single", "word", "combined"))
     parser.add_argument("--cursor", choices=("llvm", "fields", "bound", "both"))
     parser.add_argument("--count", type=int, default=1024)
     parser.add_argument("--kind", choices=TYPES, action="append")
@@ -413,7 +430,7 @@ def main():
     group.add_argument("--cli", action="store_true")
     group.add_argument("--sanitize", action="store_true")
     args = parser.parse_args()
-    if args.cli and args.cursor:
+    if sum(map(bool, (args.cli, args.cursor, args.word))) > 1:
         parser.error("the isolated controls are not CLI modes")
     if not __debug__ or args.count < 0:
         parser.error("keep assertions, nonnegative count")

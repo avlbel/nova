@@ -39,6 +39,11 @@ int main(int argc, char **argv) {
         memset(p+2*page,0xa5,page);
         Cell *base=(Cell *)(p+2*page);
         if (side) base += page/sizeof(Cell)-capacity;
+#ifdef SHIFT4
+        _Static_assert(_Alignof(Cell)==4, "test the natural alignment");
+        if (capacity>=page/sizeof(Cell)) return 11;
+        base=(Cell *)((unsigned char *)base+(side ? -4 : 4));
+#endif
         if (fread(base+mark,sizeof(Cell),n,stdin)!=n) return 5;
         s->stack=(NStack){base,mark+n,mode==1 ? 3 : 2,capacity};
         s->a=(A){{mode==2 ? NULL : &s->stack,mark,2},n,base+mark};

@@ -83,7 +83,7 @@ def inputs(text, initial, changed, n, where):
         yield raw, (error, n, n + 3, page)
 
 
-def verify(tmp, libs):
+def verify(tmp, libs, controls):
     obj = tmp / "work.o"
     src = tmp / "work.c"
     for label, text, initial, changed, n, where, fast in versions():
@@ -101,8 +101,8 @@ def verify(tmp, libs):
         assert bool(plan) == fast, label
         if plan:
             assert len(plan.indices) == 1
-        for mode in cursor.MODES:
-            ir = cursor.lower(text, mode)
+        for mode in controls.MODES:
+            ir = controls.lower(text, mode)
             for lib in libs:
                 os.environ["NOVA_LLVM_LIB"] = lib
                 probe.build.write_object(ir, obj)
@@ -119,8 +119,15 @@ def verify(tmp, libs):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--lib", action="append")
+    parser.add_argument("--word", action="store_true")
     args = parser.parse_args()
+    from versus_c.llvm01 import record_word
+
     if not __debug__:
         parser.error("keep assertions")
     with tempfile.TemporaryDirectory() as work:
-        verify(Path(work), args.lib or [os.environ["NOVA_LLVM_LIB"]])
+        verify(
+            Path(work),
+            args.lib or [os.environ["NOVA_LLVM_LIB"]],
+            record_word if args.word else cursor,
+        )
