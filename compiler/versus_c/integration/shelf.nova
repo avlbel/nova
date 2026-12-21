@@ -1,0 +1,22 @@
+struct Bin {
+    location: usize
+}
+
+fn zone(x: usize) -> usize {
+    return x / 37
+}
+
+fn classify(keys: &Array<usize>, bins: &mut Array<Bin>, zones: &mut Array<usize>) -> usize {
+    var p: usize = 0
+    while p < keys.len {
+        let rack = keys[p] % 2048
+        bins[p] = Bin { location: rack * 12 + 5 }
+        p = p + 1
+    }
+    var q: usize = 0
+    while q < bins.len {
+        zones[q] = zone(bins[q].location)
+        q = q + 1
+    }
+    return q
+}

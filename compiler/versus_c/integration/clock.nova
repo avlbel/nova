@@ -1,0 +1,33 @@
+struct Stamp {
+    second: usize
+    sequence: usize
+    original: usize
+}
+
+fn minute(t: usize) -> usize {
+    return t / 60
+}
+
+fn split(times: &Array<usize>, ids: &Array<usize>, events: &mut Array<Stamp>, minutes: &mut Array<usize>, ticks: &mut Array<usize>, channels: &mut Array<usize>) -> usize {
+    var i: usize = 0
+    while times.len > i {
+        events[i] = Stamp { sequence: ids[i] % 257, original: times[i], second: times[i] % 86400 }
+        i = i + 1
+    }
+    i = 0
+    while i < events.len {
+        minutes[i] = minute(events[i].second)
+        i = i + 1
+    }
+    var n: usize = 0
+    while n < events.len {
+        ticks[n] = events[n].second % 60
+        n = 1 + n
+    }
+    n = 0
+    while events.len > n {
+        channels[n] = events[n].sequence
+        n = n + 1
+    }
+    return n
+}
