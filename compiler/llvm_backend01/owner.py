@@ -53,14 +53,8 @@ def validate_main(ir):
     supported(ir, extra=allowed)
 
 
-class FrameWriter(Writer):
+class Mutator(Writer):
     width = 8
-    array = ARRAY
-
-    def __init__(self, *args, capacity, choice):
-        super().__init__(*args, choice=choice)
-        self.capacity = capacity
-        self.size = capacity * self.width
 
     def pointer(self, layout, base, *path):
         offsets = ", ".join(f"i32 {n}" for n in path)
@@ -68,6 +62,32 @@ class FrameWriter(Writer):
 
     def store(self, ty, x, p):
         self.emit(f"store {ty} {x}, ptr {p}")
+
+    def insert(self, data, n, x):
+        dest = self.temp(f"getelementptr {self.cell}, ptr {data}, i64 {n}")
+        self.store(self.cell, x, dest)
+
+    def move_tail(self, data, length, x):
+        count = self.temp(f"sub nuw i64 {length}, {x}")
+        size = self.temp(f"mul nuw i64 {count}, {self.width}")
+        self.intrinsics.add("declare ptr @memmove(ptr, ptr, i64)")
+        dest = self.temp(f"getelementptr {self.cell}, ptr {data}, i64 {x}")
+        source = self.temp(f"getelementptr {self.cell}, ptr {dest}, i64 1")
+        self.emit(f"call ptr @memmove(ptr {dest}, ptr {source}, i64 {size})")
+
+    def expr(self, v):
+        if v.op == "method":
+            return self.resize(v)
+        return super().expr(v)
+
+
+class FrameWriter(Mutator):
+    array = ARRAY
+
+    def __init__(self, *args, capacity, choice):
+        super().__init__(*args, choice=choice)
+        self.capacity = capacity
+        self.size = capacity * self.width
 
     def resize_target(self, receiver):
         # Only reachable for a direct, exclusive reborrow of the root.
@@ -89,27 +109,16 @@ class FrameWriter(Writer):
             full = self.temp(f"icmp uge i64 {n}, {self.capacity}")
             self.trap_if(full, v.site, "stack capacity")
             length = self.temp(f"add nuw i64 {n}, 1")
-            dest = self.temp(f"getelementptr {self.cell}, ptr {data}, i64 {n}")
-            self.store(self.cell, x, dest)
+            self.insert(data, n, x)
         elif v.tag == "truncate":
             self.trap_if(self.temp(f"icmp ugt i64 {x}, {n}"), v.site, "truncate")
             length = x
         else:
             self.trap_if(self.temp(f"icmp uge i64 {x}, {n}"), v.site, "remove")
             length = self.temp(f"sub nuw i64 {n}, 1")
-            count = self.temp(f"sub nuw i64 {length}, {x}")
-            size = self.temp(f"mul nuw i64 {count}, {self.width}")
-            self.intrinsics.add("declare ptr @memmove(ptr, ptr, i64)")
-            dest = self.temp(f"getelementptr {self.cell}, ptr {data}, i64 {x}")
-            source = self.temp(f"getelementptr {self.cell}, ptr {dest}, i64 1")
-            self.emit(f"call ptr @memmove(ptr {dest}, ptr {source}, i64 {size})")
+            self.move_tail(data, length, x)
         self.store("i64", length, length_ptr)
         self.store("i64", length, top)
-
-    def expr(self, v):
-        if v.op == "method":
-            return self.resize(v)
-        return super().expr(v)
 
 
 class Root(FrameWriter):
