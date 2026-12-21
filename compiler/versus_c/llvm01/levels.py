@@ -22,17 +22,18 @@ SETTINGS = {
 
 
 class Profiles:
+    settings = SETTINGS
     MODES = tuple(SETTINGS)
     mode = None
 
     def lower(self, text, mode):
-        if mode not in SETTINGS:
+        if mode not in self.settings:
             raise ValueError(mode)
         self.mode = mode
         return record_word.lower(text, "llvm" if mode == "llvm" else "word")
 
     def adapt(self, lib):
-        level, pipeline, unroll = SETTINGS[self.mode]
+        level, pipeline, unroll = self.settings[self.mode]
         machine = lib.LLVMCreateTargetMachine
         passes = lib.LLVMRunPasses
 
@@ -55,8 +56,8 @@ class Profiles:
 
 
 @contextmanager
-def profiles():
-    p = Profiles()
+def profiles(profile=Profiles):
+    p = profile()
     original = llvm_native.native_api
 
     def select(**kwargs):
