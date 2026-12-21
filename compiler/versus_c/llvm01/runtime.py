@@ -10,7 +10,7 @@ from time import perf_counter_ns
 
 from build import target, write_object
 from kernels import TASKS, SIZES, ORDERS, PAIRS, SEED, ROUNDS, case
-from trials.repair.native import SAN, invoke
+from trials.repair.native import SAN
 from versus_c.calls.measure import environment, read
 from versus_c.pipeline.report import ratios, band
 from versus_c.residue.kernels import TOOLCHAINS, digest, disassembly
@@ -152,7 +152,7 @@ class Scalar(Study):
             task = self.cases[name]
             task.verify(exe, kernel)
             for xs, ys, _ in task.samples.values():
-                assert invoke(exe, xs, 2)[0] == ys
+                assert self.invoke(exe, xs, 2)[0] == ys
             if inspect:
                 print(*key, disassembly(exe, report["symbol"]), flush=True)
         print("checked", len(builds), flush=True)
