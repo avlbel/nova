@@ -38,6 +38,15 @@ def sources():
     return code
 
 
+def edit(name, variant):
+    assert name in ("compact", "mixed32", "dense32")
+    assert variant in (0, 1, None)
+    text = sources()[name]
+    assert text.count(PRED) == 1
+    value = "true" if variant is None else str(variant)
+    return text.replace(PRED, f"item.stock > {value}")
+
+
 def model(name, index, rows):
     if name == "adjacent":
         return [a for a, b in zip(rows, rows[1:]) if a[-1] != b[-1]]
@@ -48,7 +57,7 @@ def model(name, index, rows):
     return [row for row in rows if row[-1] > index]
 
 
-def check(tmp, name, obj):
+def check(tmp, name, obj, *, first_threshold=0):
     from word_shapes import Array, Stack, Q
 
     dll = tmp / (obj.stem + ".so")
@@ -81,7 +90,7 @@ def check(tmp, name, obj):
                 (False, j % 2 == 0, x < 0, x > 20, x) if name == "flags" else (j, x)
                 for j, x in enumerate(seq)
             ]
-            kept = model(name, i, rows)
+            kept = model(name, i if i else first_threshold, rows)
 
             def raw(xs):
                 return b"".join(fmt.pack(*r) for r in xs)
