@@ -63,3 +63,47 @@ class PowerTests(unittest.TestCase):
             for d in range(1, 1 << w):
                 for x in range(1 << w):
                     self.assertEqual(power.model(x, d, w), x % d)
+
+    def test_driver(self):
+        from pathlib import Path
+        import subprocess as sp
+        import tempfile
+        import sys
+
+        driver = Path(__file__).parent / "versus_c/llvm01/build.py"
+        with tempfile.TemporaryDirectory() as work:
+            src = Path(work) / "read.nova"
+            text = read("a[i]%n").replace(
+                "r=a[a[i]%n]", "if a[i]%11==0 { r=a[a[i]%n] }"
+            )
+            src.write_text(text)
+            out = src.with_suffix(".ll")
+            out.write_text("unchanged")
+            cmd = [
+                sys.executable,
+                "-S",
+                driver,
+                "--library",
+                "--emit-llvm",
+                src,
+                "-o",
+                out,
+            ]
+            for flags in (
+                ["--remainder", "proof"],
+                ["--borrow", "--remainder", "invalid"],
+                ["--borrow", "--prepare-remainder", "--remainder", "mask"],
+            ):
+                p = sp.run([*cmd, *flags], capture_output=True)
+                self.assertNotEqual(p.returncode, 0)
+                self.assertEqual(out.read_text(), "unchanged")
+            for mode, name in (("proof", "proof"), ("both", "mask")):
+                for multiple in (False, True):
+                    flags = ["--borrow", "--remainder", name]
+                    if multiple:
+                        flags.append("--multiple")
+                    sp.run([*cmd, *flags], check=True)
+                    self.assertEqual(
+                        out.read_text(), power.lower(text, mode, multiple=multiple)
+                    )
+                    self.assertEqual(src.read_text(), text)

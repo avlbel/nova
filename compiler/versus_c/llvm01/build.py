@@ -85,13 +85,21 @@ def native(
     multiple=False,
     borrow=False,
     prepare_remainder=False,
+    remainder=None,
 ):
     target()
     if library and not (object_only or emit_llvm):
         raise ValueError("a library requires --object or --emit-llvm")
     if prepare_remainder and not borrow:
         raise ValueError("--prepare-remainder requires --borrow")
-    if borrow:
+    if remainder is not None:
+        if not borrow or prepare_remainder or remainder not in ("proof", "mask"):
+            raise ValueError("--remainder requires --borrow without --prepare-remainder")
+        from versus_c.llvm01.power import lower as controlled_read
+
+        mode = "both" if remainder == "mask" else "proof"
+        ir = controlled_read(text, mode, library=library, multiple=multiple)
+    elif borrow:
         if prepare_remainder:
             from versus_c.llvm01.divisor import lower as with_borrow
         else:
@@ -134,7 +142,13 @@ def main():
         action="store_true",
         help="allow one read-only &Array<usize> parameter per function",
     )
-    parser.add_argument(
+    remainders = parser.add_mutually_exclusive_group()
+    remainders.add_argument(
+        "--remainder",
+        choices=("proof", "mask"),
+        help="prepare remainders and prove exact indices, optionally split at powers of two (requires --borrow)",
+    )
+    remainders.add_argument(
         "--prepare-remainder",
         action="store_true",
         help="prepare remainders by an invariant array length (requires --borrow)",
@@ -155,6 +169,7 @@ def main():
             multiple=args.multiple,
             borrow=args.borrow,
             prepare_remainder=args.prepare_remainder,
+            remainder=args.remainder,
         )
     except (ValueError, OSError, RecursionError, sp.CalledProcessError) as exc:
         print(f"{args.source}: {exc}", file=sys.stderr)
