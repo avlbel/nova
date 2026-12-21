@@ -6,7 +6,7 @@ from pathlib import Path
 import sys
 
 from ir01 import checked_graphs
-from llvm_backend01 import driver, owner, records, scalar, write
+from llvm_backend01 import driver, external, owner, records, scalar, write
 from syntax01 import Error
 
 
@@ -19,7 +19,9 @@ def lower(source, *, library=False, capacity=None):
         main = graphs["main"]
         root = next((v.type for v in main.ops if v.op == "init"), None)
     try:
-        if root == owner.ARRAY:
+        if library and capacity is None:
+            ir = external.emit(graphs)
+        elif root == owner.ARRAY:
             limit = owner.DEFAULT_CAPACITY if capacity is None else capacity
             ir = owner.emit(graphs, capacity=limit, resize=True)
         elif root and root.startswith("Array<") and root[6:-1] in main.f.comp.records:
