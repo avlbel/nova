@@ -182,6 +182,10 @@ class Function:
         self.jump(test)
         self.start(out)
 
+    def assign(self, v, value):
+        ty = TYPES[self.ir.ops[v.root].type]
+        self.emit(f"store {ty} {value}, ptr %slot{v.root}")
+
     def block(self, region):
         for key in self.ir.regions[region]:
             if self.current is None:
@@ -189,9 +193,8 @@ class Function:
             v = self.ir.ops[key]
             args = self.ir.inputs(v)
             if v.op in ("let", "var", "assign"):
-                value = self.expr(args[0])
-                ty = TYPES[self.ir.ops[v.root].type]
-                self.emit(f"store {ty} {value}, ptr %slot{v.root}")
+                # Nova evaluates the RHS before the destination, even on failure.
+                self.assign(v, self.expr(args[0]))
             elif v.op == "do":
                 self.expr(args[0])
             elif v.op == "return":
