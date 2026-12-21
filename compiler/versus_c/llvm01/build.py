@@ -85,6 +85,7 @@ def native(
     multiple=False,
     borrow=False,
     write=False,
+    fixed_fields=False,
     prepare_remainder=False,
     remainder=None,
 ):
@@ -97,7 +98,13 @@ def native(
         raise ValueError("--write and --borrow are mutually exclusive")
     if write and remainder is not None:
         raise ValueError("--remainder requires --borrow")
-    if write:
+    if fixed_fields and not write:
+        raise ValueError("--fixed-fields requires --write")
+    if fixed_fields:
+        from versus_c.llvm01.descriptor import lower as fixed
+
+        ir = fixed(text, "snapshot", library=library, multiple=multiple)
+    elif write:
         from versus_c.llvm01.write import lower as with_write
 
         ir = with_write(text, library=library, multiple=multiple)
@@ -146,6 +153,11 @@ def main():
         action="store_true",
         help="optimize usize divisibility by odd literals",
     )
+    parser.add_argument(
+        "--fixed-fields",
+        action="store_true",
+        help="reuse length and data pointer for fixed-size exclusive arrays (requires --write)",
+    )
     arrays = parser.add_mutually_exclusive_group()
     arrays.add_argument(
         "--write",
@@ -184,6 +196,7 @@ def main():
             multiple=args.multiple,
             borrow=args.borrow,
             write=args.write,
+            fixed_fields=args.fixed_fields,
             prepare_remainder=args.prepare_remainder,
             remainder=args.remainder,
         )

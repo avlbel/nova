@@ -208,8 +208,8 @@ def main():
     parser.add_argument("--cli", action="store_true")
     parser.add_argument("--fields", choices=("length", "data", "snapshot"))
     p = parser.parse_args()
-    if p.cli and p.fields:
-        parser.error("this experiment is not a CLI mode")
+    if p.cli and p.fields not in (None, "snapshot"):
+        parser.error("only the combined snapshot is a CLI mode")
     if not __debug__ or p.cli and p.sanitize:
         parser.error("keep assertions, separate sanitized runs")
     bc.target()
@@ -254,6 +254,7 @@ def main():
                             "-S",
                             DRIVER,
                             "--write",
+                            *(["--fixed-fields"] if p.fields else []),
                             "--library",
                             "--object",
                             *(["--multiple"] if multi else []),

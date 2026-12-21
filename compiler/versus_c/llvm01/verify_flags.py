@@ -7,6 +7,7 @@ import subprocess as sp
 
 import div_time
 import power_time
+import snap_time
 from runtime import HERE, read, digest
 from verify import DRIVER, minimal, PYTHON
 
@@ -75,9 +76,39 @@ def verify_power(tmp):
     print("verified power", len(refs))
 
 
+def verify_snapshot(tmp):
+    refs = {
+        (r["case"], r["mode"]): r["obj"]
+        for r in read(HERE / "snap/builds.csv")
+        if r["tool"] == "gcc" and r["mode"] in ("llvm", "snapshot")
+    }
+    assert len(refs) == 2 * len(snap_time.TASKS)
+    src, out = tmp / "writes.nova", tmp / "writes.o"
+    for (task, variant), expected in refs.items():
+        src.write_text(snap_time.maker(task, variant).text)
+        out.unlink(missing_ok=True)
+        args = [
+            PYTHON,
+            "-S",
+            DRIVER,
+            "--library",
+            "--write",
+            "--object",
+            src,
+            "-o",
+            out,
+        ]
+        if variant == "snapshot":
+            args.append("--fixed-fields")
+        sp.run(args, env=minimal(os.environ["NOVA_LLVM_LIB"]), check=True)
+        assert digest(out.read_bytes()) == expected, (task, variant)
+    print("verified snapshot", len(refs))
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("keep assertions")
     with tempfile.TemporaryDirectory() as work:
         verify(Path(work), "div", div_time, "--prepare-remainder", "prepared")
         verify_power(Path(work))
+        verify_snapshot(Path(work))

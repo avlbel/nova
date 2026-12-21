@@ -44,3 +44,33 @@ class DescriptorTests(unittest.TestCase):
             self.assertEqual(descriptor.lower(code, "snapshot"), write.lower(code))
         with self.assertRaises(ValueError):
             descriptor.lower(CODE, "unknown")
+
+    def test_driver(self):
+        from pathlib import Path
+        import subprocess as sp
+        import tempfile
+        import sys
+
+        driver = Path(__file__).parent / "versus_c/llvm01/build.py"
+        with tempfile.TemporaryDirectory() as work:
+            src = Path(work) / "sample.nova"
+            out = src.with_suffix(".ll")
+            src.write_text(CODE)
+            out.write_text("unchanged")
+            cmd = [
+                sys.executable,
+                "-S",
+                driver,
+                "--library",
+                "--emit-llvm",
+                src,
+                "-o",
+                out,
+            ]
+            for flags in ([], ["--borrow"]):
+                p = sp.run([*cmd, *flags, "--fixed-fields"], capture_output=True)
+                self.assertNotEqual(p.returncode, 0)
+                self.assertEqual(out.read_text(), "unchanged")
+            for flags, mode in (([], "llvm"), (["--fixed-fields"], "snapshot")):
+                sp.run([*cmd, "--write", *flags], check=True)
+                self.assertEqual(out.read_text(), descriptor.lower(CODE, mode))
