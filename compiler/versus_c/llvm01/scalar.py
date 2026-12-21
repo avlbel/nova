@@ -186,6 +186,9 @@ class Function:
         ty = TYPES[self.ir.ops[v.root].type]
         self.emit(f"store {ty} {value}, ptr %slot{v.root}")
 
+    def finish(self, value):
+        self.end("ret void" if value is None else f"ret {TYPES[self.ir.result]} {value}")
+
     def block(self, region):
         for key in self.ir.regions[region]:
             if self.current is None:
@@ -198,10 +201,7 @@ class Function:
             elif v.op == "do":
                 self.expr(args[0])
             elif v.op == "return":
-                if args:
-                    self.end(f"ret {TYPES[self.ir.result]} {self.expr(args[0])}")
-                else:
-                    self.end("ret void")
+                self.finish(self.expr(args[0]) if args else None)
             elif v.op == "if":
                 yes, no, done = self.fresh(), self.fresh(), self.fresh()
                 self.branch(self.expr(args[0]), yes, no)

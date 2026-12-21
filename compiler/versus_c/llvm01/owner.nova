@@ -1,0 +1,29 @@
+fn increment(a: &mut Array<usize>, i: usize) -> usize {
+    a[i] = a[i] + 1
+    return a[i]
+}
+
+fn sum(a: &Array<usize>) -> usize {
+    var i: usize = 0
+    var total: usize = 0
+    while i < a.len {
+        total = total + a[i]
+        i = i + 1
+    }
+    return total
+}
+
+fn main() -> i32 {
+    var items = Array<usize>()
+    items.push(2)
+    items.push(5)
+    items.push(8)
+    if increment(&mut items, 0) != 3 { return 1 }
+    items.remove(1)
+    items.push(items[0] + items[1])
+    if sum(&items) != 22 { return 2 }
+    items.truncate(1)
+    items.push(6)
+    if items.len != 2 || items[0] != 3 || items[1] != 6 { return 3 }
+    return 0
+}
