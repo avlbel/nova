@@ -65,7 +65,10 @@ def refs():
 
 
 class Process:
-    def __init__(self, tool, env, parent, *, host=None):
+    def __init__(self, tool, env, parent, *, host=None, array_stack=False):
+        if array_stack and host is not None:
+            raise ValueError("standalone program cannot have a host")
+        self.array_stack = array_stack
         self.host = host
         self.tool, self.env = tool, env
         self.temp = tempfile.TemporaryDirectory(dir=parent)
@@ -85,6 +88,7 @@ class Process:
                     "-S",
                     HERE / "worker.py",
                     self.tool,
+                    *(["--array-stack"] if self.array_stack else []),
                     *([self.host] if self.host else []),
                 ],
                 env=self.env,

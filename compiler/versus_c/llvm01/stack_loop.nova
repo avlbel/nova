@@ -1,0 +1,28 @@
+fn change(a: &mut Array<usize>, i: usize) {
+    a[i] = a[i] + 7
+}
+
+fn total(a: &Array<usize>) -> usize {
+    var i: usize = 0
+    var acc: usize = 0
+    while i < a.len {
+        acc = acc + a[i]
+        i = i + 1
+    }
+    return acc
+}
+
+fn main() -> i32 {
+    var a = Array<usize>()
+    var i: usize = 0
+    while i < 4096 {
+        a.push(i)
+        i = i + 1
+    }
+    change(&mut a, 17)
+    a.remove(3)
+    let s = total(&a)
+    if s == 8386564 && a.len == 4095 { return 0 }
+    if s == 8390660 && a.len == 4096 { return 1 }
+    return 2
+}

@@ -11,11 +11,13 @@ from ir01 import optimize
 from versus_c.llvm01.scalar import module
 
 
-def compile_one(tool, source, output, *, host=None):
+def compile_one(tool, source, output, *, host=None, array_stack=False):
     target()
     obj = output.with_suffix(".o")
     start = perf_counter_ns()
     library = host is not None
+    if library and array_stack:
+        raise ValueError("array stack requires a standalone program")
     comp, graphs = optimize(source.read_text(), compact=True, library=library)
     front = perf_counter_ns()
     if tool == "llvm":
@@ -23,6 +25,10 @@ def compile_one(tool, source, output, *, host=None):
             from versus_c.llvm01.borrow import emit
 
             ir = emit(graphs, True)
+        elif array_stack:
+            from versus_c.llvm01.owner import emit
+
+            ir = emit(graphs)
         else:
             ir = module(graphs, False)
         write_object(ir, obj)
@@ -49,5 +55,6 @@ def compile_one(tool, source, output, *, host=None):
 
 
 if __name__ == "__main__":
-    tool, source, output = sys.argv[1:]
-    print(json.dumps(compile_one(tool, Path(source), Path(output))))
+    stack = sys.argv[1:2] == ["--array-stack"]
+    tool, source, output = sys.argv[2 if stack else 1 :]
+    print(json.dumps(compile_one(tool, Path(source), Path(output), array_stack=stack)))

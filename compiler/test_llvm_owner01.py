@@ -22,6 +22,15 @@ class OwnerTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 owner.lower(SOURCE, capacity=cap)
 
+    def test_shared_graph(self):
+        from ir01 import optimize
+
+        for text in (SOURCE, (HERE / "stack_loop.nova").read_text()):
+            graphs = optimize(text, compact=True, library=False)[1]
+            self.assertEqual(owner.emit(graphs), owner.lower(text))
+            with self.assertRaises(ValueError):
+                owner.emit(graphs, capacity=0)
+
     def test_reject(self):
         for text in (
             "fn main()->i32{return 0}",
