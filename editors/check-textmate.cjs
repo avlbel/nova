@@ -46,7 +46,7 @@ async function check() {
   let count = 0;
   for (const file of files) {
     const text = readFileSync(path.join(root, file), "utf8");
-    if (/^\s*fn[ \t]+@/m.test(text)) continue;
+    assert.doesNotMatch(text, /^\s*fn[ \t]+@/m, file);
     let state = tm.INITIAL;
     for (const line of text.split(/\r\n?|\n/)) {
       const row = grammar.tokenizeLine(line, state);

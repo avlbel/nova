@@ -88,7 +88,9 @@ printf '#include <iostream>\nint main(){return 0;}\n' | g++ -std=c++17 -x c++ - 
 python3 nova01.py --check examples/v01/compact.nova
 python3 nova01.py examples/v01/compact.nova -o "$tmp/compact"
 "$tmp/compact"
-python3 -m unittest test_llvm
+python3 nova01.py --backend llvm --object examples/v01/compact.nova -o "$tmp/compact.o"
+cc "$tmp/compact.o" -o "$tmp/compact-llvm"
+"$tmp/compact-llvm"
 python3 versus_c/stream/measure.py
 if [[ $mode == test ]]; then
   python3 -m unittest discover -v
