@@ -16,6 +16,23 @@ from compiler01 import (
 )
 
 
+def checked_output(parser, args):
+    """Check file identity, including hard links. None denotes stdout."""
+    out = args.o
+    if out is None:
+        if args.inspect or args.emit_c or args.emit_llvm:
+            return None
+        out = Path("a.out")
+    try:
+        same = out.samefile(args.source)
+    except FileNotFoundError:
+        # A new output has no file identity yet.
+        return out
+    if same:
+        parser.error("would overwrite source")
+    return out
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
@@ -105,9 +122,8 @@ def main():
         source = args.source.read_text(encoding="utf8")
         if native:
             from llvm_backend01.backend import run
-            if not args.check and (args.o or not (args.inspect or args.emit_llvm)):
-                if (args.o or Path("a.out")).resolve() == args.source.resolve():
-                    parser.error("would overwrite source")
+            if not args.check:
+                checked_output(parser, args)
             try:
                 run(args, source)
             except ValueError as exc:
@@ -128,9 +144,7 @@ def main():
         code = comp.build(args.library)
         if args.check:
             return 0
-        out = args.o
-        if out and out.resolve() == args.source.resolve():
-            parser.error("would overwrite source")
+        out = checked_output(parser, args)
         if args.inspect or args.emit_c:
             if args.inspect and args.opt_ir:
                 for name, result in comp.trace.items():
@@ -141,9 +155,6 @@ def main():
             else:
                 sys.stdout.write(text)
         else:
-            out = out or Path("a.out")
-            if out.resolve() == args.source.resolve():
-                parser.error("would overwrite source")
             subprocess.run(
                 ["cc", "-std=c11", "-O2", "-x", "c", "-", "-o", str(out)],
                 input=code,
