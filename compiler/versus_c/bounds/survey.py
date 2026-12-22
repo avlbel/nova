@@ -14,6 +14,7 @@ from nova01 import Compiler, Error
 from versus_c.bounds.proof import decisions, generate
 from versus_c.count.measure import write
 from versus_c.count.proof import generate as p1
+from versus_c.frozen import source as frozen_source
 from versus_c.stream.survey import corpus
 
 
@@ -22,7 +23,7 @@ def sources():
     with (HERE / "corpus.csv").open() as f:
         for record in csv.DictReader(f):
             name = record["source"]
-            src = texts[name]
+            src = frozen_source(name, texts)
             assert hashlib.sha256(src.encode()).hexdigest() == record["sha256"], name
             yield record["group"], name, src
 

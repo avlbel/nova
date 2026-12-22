@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
 from nova01 import Compiler, Error
 from versus_c.calls.measure import read, write
+from versus_c.frozen import source as frozen_source
 from versus_c.residue.kernels import HERE, digest
 from versus_c.residue.lower import Experiment
 
@@ -21,12 +22,11 @@ def attempt(c):
 
 
 def audit(name):
-    raw = (HERE.parents[1] / name).read_bytes()
-    text = raw.decode()
+    text = frozen_source(name)
     original, code = attempt(lambda: Compiler(text))
     row = dict(
         file=name,
-        source=digest(raw),
+        source=digest(text.encode()),
         accepted=int(original is not None),
         baseline=digest(code.encode()),
     )

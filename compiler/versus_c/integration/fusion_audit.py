@@ -10,6 +10,7 @@ import tempfile
 from audit import HERE, Error, corpus, digest, optimize, validate
 from mixed import SOURCE
 from test_irfusion01 import RANGE
+from versus_c.frozen import source as frozen_source
 from versus_c.ir_fusion.cases import cases, rejected
 
 CHOICES = {"lookup": {"fuse_lookup": True}, "stream": {"stream": True}}
@@ -19,7 +20,7 @@ def units():
     with (HERE / "audit.csv").open() as f:
         available = dict(corpus())
         for row in csv.DictReader(f):
-            text = available[row["source"]]
+            text = frozen_source(row["source"], available)
             assert digest(text) == row["input"]
             yield row["source"], text
     yield "+mixed", SOURCE

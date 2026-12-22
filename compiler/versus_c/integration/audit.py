@@ -13,6 +13,7 @@ import tempfile
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from ir01 import optimize
 from nova01 import Compiler, Error
+from versus_c.frozen import source as frozen_source
 from versus_c.propagate.survey import sources
 
 
@@ -191,7 +192,7 @@ def main():
         with file.open() as f:
             saved = list(csv.DictReader(f))
         sources_by_name = dict(corpus())
-        units = [(row["source"], sources_by_name[row["source"]]) for row in saved]
+        units = [(row["source"], frozen_source(row["source"], sources_by_name)) for row in saved]
     else:
         units = list(corpus())
     rows = [measure(k, s, args.cli) for k, s in units]

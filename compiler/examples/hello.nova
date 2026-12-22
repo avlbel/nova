@@ -1,3 +1,0 @@
-fn @main() {
-    console.print_line("Hello, world!")
-}

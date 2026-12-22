@@ -16,6 +16,7 @@ from nova01 import Compiler, Error
 from trials.fields.case import digest
 from trials.fields.measure import source, final_programs
 from versus_c.calls.measure import read, write
+from versus_c.frozen import source as frozen_source
 from versus_c.slices.lower import Experiment
 
 HERE = Path(__file__).resolve().parent
@@ -26,7 +27,7 @@ def bundles():
     body = {}
     for row in read(HERE.parent / "residue" / "corpus.csv"):
         name = row["file"]
-        text = (HERE.parents[1] / name).read_bytes().decode()
+        text = frozen_source(name)
         assert digest(text) == row["source"]
         body[name] = text
     tasks = {k: source(*args) for k, args in final_programs()[0].items() if args[1] == "nova"}
