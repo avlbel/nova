@@ -3,11 +3,18 @@
 import os
 
 import local_time as lt
-from wide_repeat import RepeatChecks, levels, runtime, select, wc, worst
+from wide_repeat import RepeatChecks, levels, pct, runtime, select, wc, worst
 
 
 class Repeat(RepeatChecks, lt.Study):
-    pass
+    def cells(self):
+        return sorted(set(super().cells()) | self.signals.keys())
+
+    def summary(self, groups):
+        super().summary(groups)
+        for key, old in sorted(self.signals.items()):
+            new = runtime.ratios(groups[key])
+            print("signal", *key, pct(old[0]), pct(new[0]), list(map(pct, new[1:])))
 
 
 def make(p, neighbors, variant):
@@ -16,6 +23,9 @@ def make(p, neighbors, variant):
     ratios = {k: runtime.ratios(v) for k, v in first.replay(parent).items()}
     repeat = Repeat(first.cases, 201469 + neighbors, 80, first.driver_bytes)
     repeat.kind, repeat.version, repeat.neighbors = first.kind, 19, neighbors
+    repeat.signals = {
+        k: r for k, r in ratios.items() if k[3] == k[4] and not 0.95 <= r[0] <= 1.05
+    }
     repeat.selected = select(ratios, neighbors)
     for base, gap, _ in wc.positions(neighbors):
         key = worst(ratios, f"{base}{gap}", "old" + base)
