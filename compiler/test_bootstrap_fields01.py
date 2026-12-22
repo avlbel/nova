@@ -1,0 +1,65 @@
+"""B3 pilot. The parser sees complete token streams and returns source indices."""
+
+from pathlib import Path
+import subprocess as sp
+import sys
+import tempfile
+from unittest import TestCase
+
+LIB = Path(__file__).parent / "bootstrap"
+
+
+class FieldLists(TestCase):
+    def test_reference(self):
+        p = sp.run(
+            [sys.executable, "-S", LIB / "fields_check.py", "--smoke"],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(p.returncode, 0, p.stderr)
+
+    def test_two_scopes(self):
+        source = "".join(
+            (LIB / name).read_text()
+            for name in ("lexer.nova", "names.nova", "fields.nova")
+        )
+        client = r"""
+fn main() -> i32 {
+    let source = "struct S { x: A }\nfn f(x: &Array<A>, x: B) {}"
+    var stream = Array<Token>()
+    if !scan(source, &mut stream, 40) { return 1 }
+    var codes = Array<usize>()
+    var slots = Array<usize>()
+    if !index_names(source, &stream, &mut codes, &mut slots, 40, 16) { return 2 }
+    var fields = Array<Field>()
+    var marks = Array<usize>()
+    let a = field_list(source, &stream, &codes, true, 3, &mut fields, &mut marks, 2, 40)
+    if a.status != 0 || a.at != 7 || fields.len != 1 { return 3 }
+    if fields[0].name != 3 || fields[0].begin != 5 || fields[0].end != 6 { return 4 }
+    let b = field_list(source, &stream, &codes, false, 11, &mut fields, &mut marks, 2, 40)
+    if b.status != 2 || b.first != 11 || b.at != 20 || b.split { return 5 }
+    if codes[3] != codes[b.first] || codes[b.first] != codes[b.at - 1] { return 6 }
+    if stream[b.at].line != 2 || stream[b.at].column != 21 { return 7 }
+    return 0
+}
+"""
+        with tempfile.TemporaryDirectory() as work:
+            folder = Path(work)
+            file = folder / "sample.nova"
+            file.write_text(source + client)
+            for args in ([], ["--opt-ir"]):
+                with self.subTest(args=args):
+                    exe = folder / "fields"
+                    sp.run(
+                        [
+                            sys.executable,
+                            "-S",
+                            LIB.parent / "nova01.py",
+                            file,
+                            *args,
+                            "-o",
+                            exe,
+                        ],
+                        check=True,
+                    )
+                    sp.run([exe], check=True, timeout=10)
