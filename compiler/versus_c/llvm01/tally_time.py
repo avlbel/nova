@@ -63,7 +63,7 @@ def audit(args, paths, builds):
         key = r["mode"], r["link"]
         if key in earlier:
             assert r["binary"] == earlier[key]
-        elif args.match or args.new:
+        if args.match or args.new:
             text = sp.check_output(
                 ["objdump", "-d", "--disassemble=fn_work", paths[key]], text=True
             )
@@ -76,7 +76,7 @@ def audit(args, paths, builds):
                 set(
                     x
                     for x in ins
-                    if x.startswith(("set", "padd", "psub", "pcmpeq", "cmov"))
+                    if x.startswith(("set", "padd", "psub", "pcmpeq", "cmov", "pshuf"))
                 )
             )
             print(
