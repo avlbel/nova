@@ -26,8 +26,11 @@ def rewrite(source):
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
 _lexer_spec = spec_from_file_location("_nova_lex", Path(__file__).with_name("{MODULE}"))
-_lexer = module_from_spec(_lexer_spec)
-_lexer_spec.loader.exec_module(_lexer)
+try:
+    _lexer = module_from_spec(_lexer_spec)
+    _lexer_spec.loader.exec_module(_lexer)
+except (ImportError, OSError) as exc:
+    raise SystemExit(f"cannot load Nova lexer {MODULE}: {{exc}}") from None
 
 '''
     at = source.index("class Parser:")
@@ -51,6 +54,8 @@ def build(folder, cc="gcc", sanitize=False):
         dst = folder / src.relative_to(root)
         dst.mkdir(exist_ok=True)
         for path in sorted(src.iterdir()):
+            if path.name == "nova01.py":
+                continue
             if path.suffix in (".py", ".h") and not path.name.startswith("test_"):
                 shutil.copyfile(path, dst / path.name)
     if cc:
@@ -78,7 +83,7 @@ def build(folder, cc="gcc", sanitize=False):
                 check=True,
             )
             (folder / "syntax01.py").write_text(syntax)
-    return folder / "nova01.py"
+    return Path(shutil.copyfile(root / "nova01.py", folder / "nova01.py"))
 
 
 def instrument(cc):
