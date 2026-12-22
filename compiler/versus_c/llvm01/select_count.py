@@ -97,13 +97,13 @@ def setup(path, mode):
     return db.runtime.digest(src.encode())
 
 
-def emit(path, mode, flags):
+def emit(path, mode, flags, variant=None):
     kind = mode.removeprefix("cl_")
     if mode in ("goose", "rust", "cpp"):
         return db.module(path, mode, flags)
     if kind != "c":
         if kind == "joined":
-            code, trace = generate(BASE)
+            code, trace = generate(BASE, variant)
             assert trace["work"]["fused"]
         else:
             code = baseline(SOURCES[kind])
@@ -144,15 +144,28 @@ def verify(root, paths):
     return result
 
 
-def run(args, root, folder, seed):
+def run(
+    args,
+    root,
+    folder,
+    seed,
+    *,
+    modes=MODES,
+    prepare=setup,
+    compiler=emit,
+    orderings=schedule,
+    audit=None,
+):
     paths, builds, costs = db.build(
         root,
         args.sanitize,
-        variants=MODES,
-        setup=setup,
-        emit=emit,
+        variants=modes,
+        setup=prepare,
+        emit=compiler,
         abi=lambda mode: "goose" if mode == "goose" else "c",
     )
+    if audit and not args.sanitize:
+        audit(args, paths, builds)
     inputs = verify(root, paths)
     print(len(paths), "validated", flush=True)
     if args.sanitize:
@@ -174,7 +187,7 @@ def run(args, root, folder, seed):
         write(folder, "builds", builds)
         write(folder, "costs", costs)
         write(folder, "inputs", inputs.values())
-        write(folder, "timing", direct.measure(root, paths, inputs, seed, schedule))
+        write(folder, "timing", direct.measure(root, paths, inputs, seed, orderings))
 
 
 def report(folder, schedule, seed, rounds):
