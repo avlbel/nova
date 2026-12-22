@@ -81,10 +81,11 @@ class Scope(unittest.TestCase):
     a.push(9)
     let r = &mut a
     a.remove(0)
-    return r.remove(0)
+    r.remove(0)
+    return 0
 }
 """
-        self.assertEqual(self.borrow(text).related[1]["pos"], "6:12")
+        self.assertEqual(self.borrow(text).related[1]["pos"], "6:5")
 
     def test_read_in_call_argument(self):
         source = ROW + "fn r(x: i32) -> i32 { return x }\n"
