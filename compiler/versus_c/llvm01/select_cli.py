@@ -79,7 +79,12 @@ class Commands:
 
 def audit(cli):
     counts = Counter()
+    historical = Counter()
+    additions = {
+        f"versus_c/llvm01/{x}.nova" for x in ("direct", "selected", "select_count")
+    }
     for name, library, text in corpus(True):
+        applies = library and text in (CHANGES, WIDE)
         for inspect in (False, True):
 
             def get(mode):
@@ -88,23 +93,30 @@ def audit(cli):
             before = get("base")
             assert before == get("plain"), name
             rc, out, err = get("select")
-            if rc or not inspect:
+            if applies and not inspect:
+                assert not rc and not err and out == generate(text)[0].encode()
+                assert out != before[1]
+            elif rc or not inspect:
                 assert before == (rc, out, err), name
             else:
                 selected = json.loads(out)
                 for entry in selected.values():
                     report = entry["ir"].pop("fusion")
-                    assert not report["applied"] and report["mode"] == "select"
+                    assert report["applied"] == applies and report["mode"] == "select"
                 assert selected == json.loads(before[1]) and not err
             if rc:
+                original = cli.invoke(text, "base", library, inspect, False)[0]
                 for mode in ("plain", "select"):
                     assert (
-                        cli.invoke(text, mode, library, inspect, False)[0]
-                        == cli.invoke(text, "base", library, inspect, False)[0]
+                        cli.invoke(text, mode, library, inspect, False)[0] == original
                     )
-        counts["error" if rc else "ok"] += 1
-    assert sum(counts.values()) == 230
-    print("corpus", dict(counts))
+        key = "error" if rc else "selected" if applies else "unchanged"
+        counts[key] += 1
+        if name not in additions:
+            historical[key] += 1
+    assert historical == dict(error=101, unchanged=129)
+    assert counts == dict(error=104, unchanged=130, selected=2)
+    print("legacy", dict(historical), "all", dict(counts))
 
 
 def schedule(seed):
