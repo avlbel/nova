@@ -216,12 +216,14 @@ def lower(ir, f, variant):
 
 
 class SumOutput(Output):
+    transform = staticmethod(lower)
+
     def checked_function(self, k, params, ret, body):
         f = super().checked_function(k, params, ret, body)
         if self._store_plan(k) is not None:
             return f
         try:
-            code, details = lower(self.graphs[k], f, self.variant)
+            code, details = self.transform(self.graphs[k], f, self.variant)
         except Keep as reason:
             self.trace[k]["digits"] = {"reason": str(reason)}
         else:

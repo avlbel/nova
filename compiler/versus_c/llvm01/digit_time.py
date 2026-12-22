@@ -35,19 +35,19 @@ PAIRS = tuple((p + a, p + b) for p in ("", "cl_") for a, b in LOCAL) + tuple(
 schedule = partial(direct.schedule, rounds=ROUNDS, pairs=PAIRS, links=("ld",))
 
 
-def setup(path, mode):
+def setup(path, mode, variants=wide.VARIANTS):
     kind = mode.removeprefix("cl_")
-    return db.prepare(path, "nova" if kind in (*wide.VARIANTS, "ir") else kind)
+    return db.prepare(path, "nova" if kind in (*variants, "ir") else kind)
 
 
-def emit(path, mode, flags):
+def emit(path, mode, flags, variants=wide.VARIANTS, compiler=wide.emit):
     kind = mode.removeprefix("cl_")
     if mode == kind and kind in (*COMMON, "c", "pair", "nova"):
         return db.module(path, kind, flags)
     if kind == "ir":
         (path / "work.c").write_text(baseline(DIRECT))
-    if kind in wide.VARIANTS:
-        code, trace = wide.emit(DIRECT, kind)
+    if kind in variants:
+        code, trace = compiler(DIRECT, kind)
         assert trace["work"]["digits"]["radices"] == list(NORMAL)
         (path / "work.c").write_text(code)
     if mode == "cl_nova":
@@ -85,9 +85,9 @@ def abi(mode):
     return base if base in (*COMMON, "c") else "nova"
 
 
-def build(root, sanitize, modes=MODES, compiler=emit):
+def build(root, sanitize, modes=MODES, compiler=emit, prepare=setup):
     result = db.build(
-        root, sanitize, variants=modes, setup=setup, emit=compiler, abi=abi
+        root, sanitize, variants=modes, setup=prepare, emit=compiler, abi=abi
     )
     if not sanitize:
         old = db.runtime.read(db.HERE / "direct19/builds.csv")
@@ -180,6 +180,7 @@ def report(
     variants=wide.VARIANTS,
     base="ir",
     target=0.90,
+    additional=None,
 ):
     groups, builds, peaks = summarize(folder, orderings, seed, rounds, modes)
     for variant in variants:
@@ -207,6 +208,8 @@ def report(
                 and limit <= 1.25
             )
             ok &= 0 < rss <= 32768 and size <= 1.15
+            if additional:
+                ok &= additional(groups, p, mode, stress)
             passed &= ok
             print(
                 mode,
