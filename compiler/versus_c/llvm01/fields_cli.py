@@ -12,8 +12,8 @@ from diagnostic_check import corpus, s
 from fields_guard import exercise, variants, sc, stage_cases, levels, isolate, probe
 from versus_c.llvm01 import adjacent_fields as app, rise_cases
 
-BASE = "f8176dfb6e212197b310171b92210a342e9e9099"
-NEW = "46140c3b1eb606350080e58524cfe3d4f5c93e7f"
+BASE = "a0c0fe6ce1d0c87cb5b0385bfe06e129f76cd1f8"
+NEW = "7a044a2e9b5bd1edff7186eeacc2d798b2bb8bf8"
 PAIRS = (("base", "base"), ("base", "plain"), ("plain", "neighbor"))
 TASKS = ("adjacent", "rise", "rollback", "overlap", "refusal", "joined")
 
