@@ -1,9 +1,7 @@
 """Experimental Nova 0.1 compiler. C11 by default, optional Linux x86-64 LLVM."""
 
 import argparse
-import json
 from pathlib import Path
-import subprocess
 import sys
 
 # Preserve Python imports used by tools and by older Nova clients.
@@ -144,6 +142,10 @@ def main():
         if not args.opt_ir or args.no_ir_eliminate or fusion:
             parser.error("--ir-reserve requires --opt-ir with check elimination and separate loops")
         reserve = args.ir_reserve[0]
+    failures = (OSError, UnicodeError, RecursionError)
+    if native or args.store_layout or not (args.check or args.emit_c or args.inspect):
+        import subprocess
+        failures += (subprocess.CalledProcessError,)
     try:
         source = args.source.read_text(encoding="utf8")
         if native:
@@ -188,7 +190,10 @@ def main():
                 if text is None:
                     parser.error("no such function for --focus")
             else:
-                text = json.dumps(comp.info, indent=2) + "\n" if args.inspect else code
+                text = code
+                if args.inspect:
+                    import json
+                    text = json.dumps(comp.info, indent=2) + "\n"
             if out:
                 out.write_text(text, encoding="utf8")
             else:
@@ -209,18 +214,14 @@ def main():
                 if text is not None:
                     sys.stdout.write(text)
         if args.diagnostics == "json":
+            import json
             diagnostic = dict(source=str(args.source), pos=e.pos, code=e.code,
                               message=e.message, related=e.related)
             print(json.dumps(diagnostic, separators=(",", ":")), file=sys.stderr)
         else:
             print(f"{args.source}: {e}", file=sys.stderr)
         return 1
-    except (
-        subprocess.CalledProcessError,
-        OSError,
-        UnicodeError,
-        RecursionError,
-    ) as e:
+    except failures as e:
         print(f"{args.source}: {e}", file=sys.stderr)
         return 1
     return 0

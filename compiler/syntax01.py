@@ -1,6 +1,5 @@
 """Nova 0.1 lexer and expression parser. Preserve source positions for diagnostics."""
 
-import json
 import re
 from dataclasses import dataclass
 
@@ -257,6 +256,7 @@ class Parser:
             x = node("init", typ, self.expr()) if t == "Store" else node("init", typ)
             self.need(")")
         elif t.startswith('"'):
+            import json
             try:
                 raw = json.loads(t).encode("utf-8")
             except (ValueError, UnicodeError):
