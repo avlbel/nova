@@ -1,5 +1,9 @@
 # Исследования Nova — передача в Codex
 
+## 22 декабря 2026 года по UTC. Перенос отбора в C11 по запросу
+
+После [#174](https://github.com/avlbel/nova/pull/174). [D122](compiler/versus_c/llvm01/SELECT_CLI.md), CLI `3b02666`, данные `54ea989` и `81b27c7`. Из `compiler` — `python3 -S -m unittest test_irselect01` и `python3 -S nova01.py --library --inspect --opt-ir --ir-fusion select versus_c/llvm01/selected.nova`. Из `versus_c/llvm01` — `python3 -S select_count.py`, `python3 -S select_cli.py --match`. Проверены 236 случаев, 840 пар CLI, отказы и инструментированные сборки. На длинном бинарном журнале подсчёт переходов быстрее поэтапного на 18–22%, медленнее прямого C на 26–40%. Следующий шаг — проверка доказанного инкремента по [плану D123](compiler/versus_c/llvm01/SELECT_COUNT_PLAN.md).
+
 ## 22 декабря 2026 года по UTC. Изолированное объединение отбора и свёртки
 
 После [#173](https://github.com/avlbel/nova/pull/173). [D121](compiler/versus_c/llvm01/SELECT.md) `14da8fb`, стенд `6f0211f`, обе серии `2167c0b`. В `compiler/versus_c/llvm01` запустить `python3 -S select_check.py`, `python3 -S select_time.py` и `python3 -S select_time.py --repeat`. Проверены GCC, Clang, ASan/UBSan, отказ при нехватке стека и приоритет ошибок. Время процесса на длинном бинарном журнале −16,05…−16,93% к исходным циклам Nova, без сокращения резерва. Проверить другой потребитель и перенос по [плану D122](compiler/versus_c/llvm01/SELECT_CLI_PLAN.md).
