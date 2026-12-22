@@ -70,9 +70,9 @@ def audit(args, paths, builds):
             assert r["binary"] == earlier[key]
 
 
-def report(folder, orderings, seed, rounds):
-    groups, builds, peaks = summarize(folder, orderings, seed, rounds, MODES)
-    for variant in vec.VARIANTS:
+def report(folder, orderings, seed, rounds, modes=MODES, variants=vec.VARIANTS):
+    groups, builds, peaks = summarize(folder, orderings, seed, rounds, modes)
+    for variant in variants:
         passed = True
         for p in ("", "cl_"):
             mode = p + variant

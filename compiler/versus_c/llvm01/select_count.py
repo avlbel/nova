@@ -88,11 +88,11 @@ PAIRS = tuple(
 HOST = db.driver().replace("direct_host.h", "select_count.h")
 
 
-def setup(path, mode):
+def setup(path, mode, sources=SOURCES):
     (path / "host.c").write_text(HOST)
     kind = mode.removeprefix("cl_")
     ext = {"cpp": "cpp", "rust": "rs", "goose": "goose", "c": "c"}.get(kind, "nova")
-    src = SOURCES[kind]
+    src = sources[kind]
     (path / ("work." + ext)).write_text(src)
     return db.runtime.digest(src.encode())
 
@@ -127,15 +127,15 @@ def model(raw):
     return (n, 0, 0), raw
 
 
-def verify(root, paths):
+def verify(root, paths, reference=model):
     data = direct.data
-    data.validate(root, paths, reference=model)
+    data.validate(root, paths, reference=reference)
     result = {}
     for s in data.samples(root, {}):
         path = root / s["key"]
         fmt = s["fmt"]
         raw = (root / (path.stem + ".bin")).read_bytes()
-        answer = model(raw)
+        answer = reference(raw)
         data.check(paths, path, fmt, answer)
         s.update(count=answer[0][0], time_sum=0, value_sum=0)
         result[s["key"]] = s
@@ -155,6 +155,8 @@ def run(
     compiler=emit,
     orderings=schedule,
     audit=None,
+    reference=model,
+    metadata=None,
 ):
     paths, builds, costs = db.build(
         root,
@@ -166,13 +168,15 @@ def run(
     )
     if audit and not args.sanitize:
         audit(args, paths, builds)
-    inputs = verify(root, paths)
+    inputs = verify(root, paths, reference)
     print(len(paths), "validated", flush=True)
     if args.sanitize:
         return
     assert len({r["host"] for r in builds if r["mode"] != "goose"}) == 1
     env = direct.journal.metadata(root)
     env.update(seed=seed, rounds=ROUNDS, driver=db.runtime.digest(HOST.encode()))
+    if metadata is not None:
+        env.update(metadata)
     if args.match:
         for name, rows in [("inputs", inputs.values()), ("builds", builds)]:
             assert [

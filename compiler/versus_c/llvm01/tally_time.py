@@ -56,8 +56,8 @@ def emit(path, mode, flags):
     sc.emit(path, m, flags, v)
 
 
-def audit(args, paths, builds, archive=ARCHIVE):
-    old = sc.db.runtime.read(sc.db.HERE / "select_count19/builds.csv")
+def audit(args, paths, builds, archive=ARCHIVE, prior="select_count19"):
+    old = sc.db.runtime.read(sc.db.HERE / prior / "builds.csv") if prior else []
     earlier = {(r["mode"], r["link"]): r["binary"] for r in old}
     for r in builds:
         key = r["mode"], r["link"]
@@ -76,7 +76,7 @@ def audit(args, paths, builds, archive=ARCHIVE):
                 set(
                     x
                     for x in ins
-                    if x.startswith(("set", "padd", "psub", "pcmpeq", "cmov", "pshuf"))
+                    if x.startswith(("set", "padd", "psub", "pcmp", "cmov", "pshuf"))
                 )
             )
             print(

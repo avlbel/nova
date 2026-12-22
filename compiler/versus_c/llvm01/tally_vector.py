@@ -4,23 +4,26 @@ from select_trial import generate
 from flow01 import require
 
 VARIANTS = ("omp", "sse2")
+# In the additional controls the same two loop bodies are compiled
+# without the reduction directive, with and without the compiler flag.
+PLAIN = ("plain", "local", "flag", "local_flag")
 HEADER = "#include <emmintrin.h>\n#include <string.h>\n#include <stddef.h>\n"
 
 
 def loop(variant, fields, record, array, acc, lhs, op, rhs):
     a = f"{array}->data"
     decl = []
-    if variant == "pointer":
+    if variant in ("pointer", "local", "local_flag"):
         decl = [f"const {record} *const nv_base={a};"]
         a = "nv_base"
     expr = f"{a}[nv_i].f_{lhs} {op} {a}[nv_i+1].f_{rhs}"
     prefix = "size_t nv_end = nova_select_n - (nova_select_n != 0);"
-    if variant in ("omp", "pointer"):
+    if variant in ("omp", "pointer", *PLAIN):
         return [
             prefix,
             "size_t nv_hits = 0;",
             *decl,
-            "#pragma omp simd reduction(+:nv_hits)",
+            *([] if variant in PLAIN else ["#pragma omp simd reduction(+:nv_hits)"]),
             "for (size_t nv_i=0; nv_i<nv_end; ++nv_i) {",
             f"nv_hits += (size_t)({expr});",
             "}",
@@ -69,7 +72,7 @@ def loop(variant, fields, record, array, acc, lhs, op, rhs):
 
 
 def emit(text, variant):
-    assert variant in (*VARIANTS, "pointer")
+    assert variant in (*VARIANTS, "pointer", *PLAIN)
 
     def vector(*args):
         return loop(variant, *args)
@@ -82,4 +85,6 @@ def emit(text, variant):
 
 
 def flags(variant):
-    return ["-fopenmp-simd"] if variant in ("omp", "pointer") else []
+    return (
+        ["-fopenmp-simd"] if variant in ("omp", "pointer", "flag", "local_flag") else []
+    )
