@@ -55,7 +55,8 @@ def exercise(tmp, kind, version, p, text, modes, cases=vectors):
     src = tmp / "work.c"
     src.write_text(code)
     obj = tmp / "work.o"
-    prefix = code[: code.index("size_t fn_work(")]
+    # Copy types only. Including functions preceding work defines them twice.
+    prefix = code[: code.index("\nsize_t fn_") + 1]
     (tmp / "types.h").write_text(
         prefix + "typedef S_Item Cell;\ntypedef Array_0_Item A;\n"
     )
