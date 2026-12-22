@@ -1,5 +1,9 @@
 # Исследования Nova — передача в Codex
 
+## 22 декабря 2026 года по UTC. Векторный счётчик в изолированном генераторе
+
+После [#177](https://github.com/avlbel/nova/pull/177) c31036c. [D125](compiler/versus_c/llvm01/TALLY_VECTOR.md) на двух порядках, стенд 8d9f47e, данные 3bcfc6d, разбор и проверка указателя 5dba08f. В compiler/versus_c/llvm01 повторить `python3 -S vector_time.py --match`, `python3 -S vector_time.py --repeat --match`, `python3 -S vector_diagnose.py`, `python3 -S vector_check.py --pointer --sanitize`. OpenMP SIMD и явный SSE2 не прошли общий порог. Быстрое ядро SSE2 на Clang не обеспечило выигрыша в полном процессе. С локальным указателем векторизация GCC подтверждена объектом и проверена на границах. Это отдельная форма без измерения времени. Следующий шаг — [D126](compiler/versus_c/llvm01/TALLY_POINTER_PLAN.md). В штатном C11 доступны только прежние флаги D122 и D123 для этой задачи.
+
 ## 22 декабря 2026 года по UTC. Две суммы журнала
 
 После [#176](https://github.com/avlbel/nova/pull/176) b037f3c, 850 тестов. [D124](compiler/versus_c/llvm01/CARRY.md), исходники 15aa69f и 830f723, две серии 6b2493a. Из compiler/versus_c/llvm01 запустить `python3 -S carry.py`, `python3 -S carry.py --repeat`, `python3 -S carry_control.py`. Две схемы проверены с независимым эталоном и ASan/UBSan, обе не прошли критерии. Оставить их в приложениях стенда. Следующая проверка — [векторный счётчик](compiler/versus_c/llvm01/TALLY_VECTOR_PLAN.md) по плану 5b0fffb.
