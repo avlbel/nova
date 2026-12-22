@@ -46,7 +46,11 @@ def vectors(kind, text, shift):
 
 
 def verify(tmp, kind, version, p):
-    text = scenario(kind)
+    ir = exercise(tmp, kind, version, p, scenario(kind), ("llvm", "word", "route"))
+    assert ir["llvm"] != ir["word"] == ir["route"]
+
+
+def exercise(tmp, kind, version, p, text, modes, cases=vectors):
     code = probe.Compiler(text, compact=True).build(True)
     src = tmp / "work.c"
     src.write_text(code)
@@ -58,7 +62,7 @@ def verify(tmp, kind, version, p):
 
     def check(mode, cc):
         for shift in (False, True):
-            inputs = list(vectors(kind, text, shift))
+            inputs = list(cases(kind, text, shift))
             probe.exercise(
                 tmp,
                 f"{kind}-{mode}-{version}-{int(shift)}",
@@ -74,11 +78,11 @@ def verify(tmp, kind, version, p):
             probe.build_c(cc, "-c", src, "-o", obj)
             check(cc, cc)
     ir = {}
-    for mode in ("llvm", "word", "route"):
+    for mode in modes:
         ir[mode] = p.lower(text, mode)
         probe.build.write_object(ir[mode], obj)
         check(mode, "cc")
-    assert ir["llvm"] != ir["word"] == ir["route"]
+    return ir
 
 
 if __name__ == "__main__":

@@ -35,8 +35,8 @@ def validate(root, version, sources, p):
     return groups, b
 
 
-def checked(tmp, sources, version, dump):
-    with levels.profiles(short.Checked) as p:
+def checked(tmp, sources, version, dump, profile=short.Short, verifier=short.Checked):
+    with levels.profiles(verifier) as p:
 
         def extra(path):
             if dump:
@@ -47,8 +47,8 @@ def checked(tmp, sources, version, dump):
                 pipeline=p.settings[p.mode][1].decode(),
             )
 
-        builds = sc.prepare(tmp, version, sources, MODES, p.lower, extra=extra)
-    with levels.profiles(short.Short) as p:
+        builds = sc.prepare(tmp, version, sources, profile.MODES, p.lower, extra=extra)
+    with levels.profiles(profile) as p:
         for r in builds:
             mode = r["mode"]
             name = r["module"]

@@ -24,15 +24,15 @@ def pairs():
         yield f"c{g}", f"c{g}"
 
 
-def workload(kind, density, factory):
-    kernels = {m: factory(vc.source(kind, m), m) for m in MODES}
+def workload(kind, density, factory, *, modes=MODES, comparisons=pairs):
+    kernels = {m: factory(vc.source(kind, m), m) for m in modes}
     samples = {}
     for n, reps in zip(ct.rk.SIZES, (65536, 512, 16), strict=True):
         for label, x in vc.inputs(kind, n, density):
             y = vc.model(kind, x)
             assert y[0] == (n - (kind == "adjacent")) * density // 8
             samples[f"{n}-{label}"] = x, y, reps
-    return ct.rk.Case(kernels, samples, tuple(pairs()), partial(verify, kind))
+    return ct.rk.Case(kernels, samples, tuple(comparisons()), partial(verify, kind))
 
 
 def verify(kind, exe, kernel):
@@ -66,6 +66,8 @@ def reference(kind, version, rows):
 
 
 class Study(ct.Study):
+    reference = staticmethod(reference)
+
     def programs(self):
         for name, case in self.cases.items():
             for tool in runtime.TOOLCHAINS:
@@ -185,7 +187,7 @@ class Study(ct.Study):
             paths[key] = exe
             rows[key] = dict(case=name, **report)
         builds = list(rows.values())
-        reference(self.kind, self.version, builds)
+        self.reference(self.kind, self.version, builds)
         print(
             "checked",
             self.kind,
@@ -200,7 +202,7 @@ class Study(ct.Study):
 
     def replay(self, root):
         groups = super().replay(root)
-        reference(self.kind, self.version, runtime.read(root / "builds.csv"))
+        self.reference(self.kind, self.version, runtime.read(root / "builds.csv"))
         env = json.loads((root / "env.json").read_text())
         assert (env["kind"], env["version"], env["cpu"]) == (self.kind, self.version, 0)
         ref = json.loads((runtime.HERE / f"short{self.version}/env.json").read_text())
@@ -208,7 +210,7 @@ class Study(ct.Study):
         return groups
 
 
-def summary(groups):
+def summary(groups, target="route", controls=ct.MODES):
     print("pairs", sum(map(len, groups.values())))
     ratios = {}
     for k, g in groups.items():
@@ -216,15 +218,15 @@ def summary(groups):
         ratios.setdefault(k[3:], {})[k[:3]] = scores
         if k[3] == k[4] and abs(scores[0] - 1) > 0.05:
             print("noise", k, round((scores[0] - 1) * 100, 2))
-    peak = max(x[4] for k, g in groups.items() if k[4].startswith("route") for x in g)
+    peak = max(x[4] for k, g in groups.items() if k[4].startswith(target) for x in g)
     print("peak KiB", peak)
     print("gap base min..max median% within110 all-splits-faster")
     all_ok = []
     for gap in GAPS:
-        r = f"route{gap}"
+        r = f"{target}{gap}"
         by = {}
-        for m in (*ct.MODES, "route"):
-            a = f"{m}{gap if m != 'route' else 0}"
+        for m in (*controls, target):
+            a = f"{m}{gap if m != target else 0}"
             rows = ratios[a, r]
             values = [x[0] for x in rows.values()]
             assert len(values) == 54
@@ -254,10 +256,16 @@ def summary(groups):
             and max(by["llvm"].values()) <= 1.05
             and max(by["c"].values()) <= 1.25
         )
+        if "route" in by:
+            values = list(by["route"].values())
+            ok = ok and median(values) <= 1.05 and max(values) <= 1.25
+        if "joint" in by:
+            values = list(by["joint"].values())
+            ok = ok and median(values) <= 1.0 and max(values) <= 1.25
         all_ok.append(ok)
         print("gate", gap, passed, fast, ok)
-    for m in ct.MODES:
-        rows = [ratios[f"{m}{g}", f"route{g}"] for g in GAPS]
+    for m in controls:
+        rows = [ratios[f"{m}{g}", f"{target}{g}"] for g in GAPS]
         columns = [[a[k][0] for a in rows] for k in rows[0]]
         print(
             "all",

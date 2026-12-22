@@ -61,7 +61,7 @@ fn work(a:&mut Array<R>,field:usize)->usize {{
 """
 
 
-def checks(dll, types):
+def checks(dll, types, *, adjacent=False):
     fn = C.CDLL(str(dll)).fn_work
     fn.argtypes = [C.POINTER(Array), Q]
     fn.restype = Q
@@ -85,7 +85,14 @@ def checks(dll, types):
         rng.shuffle(rows)
         orig = b"".join(fmt.pack(*r) for r in rows)
         for field in range(len(types) + 1):
-            kept = [r for r in rows if field < len(types) and r[field]]
+            if adjacent:
+                kept = [
+                    a
+                    for a, b in zip(rows, rows[1:])
+                    if field < len(types) and a[field] != b[field]
+                ]
+            else:
+                kept = [r for r in rows if field < len(types) and r[field]]
             expected = (
                 b"".join(fmt.pack(*r) for r in kept) + orig[len(kept) * fmt.size :]
             )
