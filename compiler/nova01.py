@@ -63,6 +63,8 @@ def main():
     )
     modes.add_argument("--opt-ir", action="store_true",
                        help="enable experimental structured IR with local Store specialization")
+    parser.add_argument("--ir-digits", action="store_true",
+                        help="try a checked fast path for signed digit pairs with --opt-ir")
     parser.add_argument("--ir-count", action="store_true",
                         help="prove conditional unit counts with --opt-ir, with or without stream")
     parser.add_argument("--ir-sum", action="store_true",
@@ -128,6 +130,9 @@ def main():
         fusion = args.ir_fusion[0]
     if args.ir_split and fusion != "stream":
         parser.error("--ir-split requires --opt-ir --ir-fusion stream")
+    if args.ir_digits and (not args.opt_ir or args.no_ir_eliminate or fusion
+                           or args.ir_count or args.ir_sum or args.ir_reserve):
+        parser.error("--ir-digits requires --opt-ir with elimination and no other loop proofs")
     if args.ir_count and (not args.opt_ir or args.no_ir_eliminate or fusion == "lookup"):
         parser.error("--ir-count requires --opt-ir with check elimination and excludes lookup")
     if args.ir_sum and (not args.opt_ir or args.no_ir_eliminate or fusion == "lookup"):
@@ -160,7 +165,7 @@ def main():
                 pack=not args.no_ir_pack, eliminate=not args.no_ir_eliminate,
                 fuse_lookup=fusion == "lookup", stream=fusion == "stream",
                 project=fusion == "project", select=fusion == "select",
-                split_frame=args.ir_split,
+                split_frame=args.ir_split, digits=args.ir_digits,
                 prove_count=args.ir_count, prove_sum=args.ir_sum, reserve=reserve,
             )
         else:
