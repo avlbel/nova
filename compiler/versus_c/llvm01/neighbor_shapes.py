@@ -6,7 +6,7 @@ import subprocess as sp
 from tempfile import TemporaryDirectory
 
 from short_cost import levels, sc
-from versus_c.llvm01 import neighbor
+from versus_c.llvm01 import neighbor, unroll
 import word_shapes as ws
 
 
@@ -39,7 +39,9 @@ def check(tmp, version, p):
                 run(cc, src)
         for mode in p.MODES:
             ir = p.lower(text, mode)
-            assert ("sub nuw i64" in ir) == (mode in ("trim", "joint", "current"))
+            assert ("sub nuw i64" in ir) == (
+                mode in ("trim", "joint", "current", *unroll.CANDIDATES)
+            )
             obj = tmp / "code.o"
             sc.build.write_object(ir, obj)
             run("cc", obj)
@@ -52,15 +54,16 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--version", required=True, type=int, choices=(17, 19))
     parser.add_argument("--lib", type=Path)
-    parser.add_argument("--current", action="store_true")
+    choice = parser.add_mutually_exclusive_group()
+    choice.add_argument("--current", action="store_true")
+    choice.add_argument("--unroll", action="store_true")
     a = parser.parse_args()
     if not __debug__:
         parser.error("keep assertions")
     sc.select(a.version, a.lib)
+    profile = neighbor.CurrentChecked if a.current else neighbor.Checked
     with (
         TemporaryDirectory() as work,
-        levels.profiles(
-            neighbor.CurrentChecked if a.current else neighbor.Checked
-        ) as p,
+        levels.profiles(unroll.Checked if a.unroll else profile) as p,
     ):
         check(Path(work), a.version, p)
