@@ -1,5 +1,6 @@
 """Cross the old and new CLI and render failures on the existing input corpus."""
 
+import argparse
 from collections import Counter
 import json
 from pathlib import Path
@@ -7,7 +8,7 @@ import subprocess as sp
 import sys
 from tempfile import TemporaryDirectory
 
-from diagnostic_cost import BASE, NEW, s
+from diagnostic_cost import BASE, NEW, MOVE_BASE, MOVE_NEW, MOVED, branches, s
 from detach_check import sources
 
 
@@ -23,8 +24,23 @@ def invoke(root, src, flags):
     return p.returncode, p.stdout, p.stderr
 
 
-def check(tmp):
-    trees = s.install(tmp, dict(base=s.files(BASE), related=s.files(NEW)))
+def corpus(moves):
+    yield from sources()
+    if moves:
+        yield "transfer", True, MOVED.decode()
+        yield "many", True, branches().decode()
+        yield "cycle", True, "fn f(a: Array<i32>) { loop { let b=a } }"
+        yield "read", True, "fn f(a: &Array<i32>) -> usize { let x=a\nreturn a.len }"
+        yield (
+            "exclusive",
+            True,
+            "fn f(a: &mut Array<i32>) -> usize { let x=a\nreturn a.len }",
+        )
+
+
+def check(tmp, moves=False):
+    first, second = (MOVE_BASE, MOVE_NEW) if moves else (BASE, NEW)
+    trees = s.install(tmp, dict(base=s.files(first), related=s.files(second)))
     base, new = trees["base", "warm"], trees["related", "warm"]
     src = tmp / "input.nova"
     for mode, flags in (
@@ -33,7 +49,7 @@ def check(tmp):
         ("LLVM", ["--backend", "llvm"]),
     ):
         totals = Counter()
-        for name, library, text in sources():
+        for name, library, text in corpus(moves):
             src.write_text(text, encoding="utf-8")
             opts = flags + (["--library"] if library else [])
             original = invoke(base, src, opts)
@@ -49,6 +65,24 @@ def check(tmp):
                 assert row["source"] == src.name and isinstance(row["related"], list)
                 line = "{source}: {pos}: {code}: {message}\n".format(**row)
                 assert line.encode() == original[2], (mode, name, library)
+                if moves:
+                    prev_rc, prev_out, prev_err = invoke(
+                        base, src, [*opts, "--diagnostics=json"]
+                    )
+                    assert (prev_rc, prev_out) == (rc, out)
+                    if row["code"] == "E_MOVE":
+                        assert row["related"] and dict(row, related=[]) == json.loads(
+                            prev_err
+                        )
+                        if name == "transfer":
+                            assert [r["pos"] for r in row["related"]] == [
+                                "3:17",
+                                "5:17",
+                            ]
+                        if name == "cycle":
+                            assert row["related"][0]["role"] == "loop"
+                    else:
+                        assert prev_err == err
                 totals[row["code"]] += 1
         print(mode, sum(totals.values()), dict(totals), flush=True)
 
@@ -56,5 +90,8 @@ def check(tmp):
 if __name__ == "__main__":
     if not __debug__:
         sys.exit("keep assertions")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--moves", action="store_true")
+    args = parser.parse_args()
     with TemporaryDirectory() as work:
-        check(Path(work))
+        check(Path(work), args.moves)
