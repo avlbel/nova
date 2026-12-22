@@ -50,12 +50,12 @@ def check(paths, path, fmt, answer=None, status=0, *, immutable=(), raw=None):
             ), (exe, fmt, n, x, y)
 
 
-def validate(root, paths, *, immutable=()):
+def validate(root, paths, *, immutable=(), reference=model):
     f = root / "probe"
     check(paths, f, "bin", status=3)
     for rows in app.boundaries():
         raw = rows.tobytes()
-        expected = model(raw)
+        expected = reference(raw)
         for fmt in FORMATS:
             f.write_bytes(encode(raw, fmt))
             check(paths, f, fmt, expected, immutable=immutable, raw=raw)
