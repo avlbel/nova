@@ -22,6 +22,9 @@ class Solo(Profile):
 
 
 class Study(vt.Study):
+    kinds = app.KINDS
+    model = staticmethod(app.model)
+
     def programs(self):
         for name, case in self.cases.items():
             for tool in runtime.TOOLCHAINS:
@@ -34,7 +37,7 @@ class Study(vt.Study):
 
     def validate(self, exe, kernel):
         for rows in app.boundaries():
-            assert self.invoke(exe, rows, 3)[0] == app.model(self.kind, rows)
+            assert self.invoke(exe, rows, 3)[0] == self.model(self.kind, rows)
         for case in self.cases.values():
             for rows, out, _ in case.samples.values():
                 assert self.invoke(exe, rows, 2)[0] == out
@@ -65,7 +68,7 @@ class Study(vt.Study):
         return paths, rows
 
     def reference(self, kind, version, rows):
-        assert kind in app.KINDS and version == 19
+        assert kind in self.kinds and version == 19
         first = {}
         for r in rows:
             mode = r["base"]

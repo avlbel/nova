@@ -62,8 +62,11 @@ def inputs(kind, n, fraction):
 
 def source(kind, mode):
     assert kind in KINDS
+    return comparison(mode, "id" if kind == "rollback" else "stock", ">", "id")
+
+
+def comparison(mode, lhs, op, rhs):
     text = vc.source("adjacent", mode)
-    lhs = "id" if kind == "rollback" else "stock"
     if mode in ("c", "skip", "cpp"):
         for i, j in (
             [("i-1", "i")]
@@ -72,21 +75,25 @@ def source(kind, mode):
         ):
             old = f"p[{i}].f_stock!=p[{j}].f_stock"
             assert text.count(old) == 1
-            text = text.replace(old, f"p[{i}].f_{lhs}>p[{j}].f_id")
+            text = text.replace(old, f"p[{i}].f_{lhs}{op}p[{j}].f_{rhs}")
         return text
     original = "item.stock != items[read + 1].stock"
     assert text.count(original) == 1
-    return text.replace(original, f"item.{lhs} > items[read + 1].id")
+    return text.replace(original, f"item.{lhs} {op} items[read + 1].{rhs}")
 
 
 def driver(kind):
+    return checker("FIRST" if kind == "rollback" else "STOCK", ">", "FIRST")
+
+
+def checker(left, op, right):
     text = vc.driver("adjacent").decode()
     for field in ("stock_g", "f_stock"):
         macro = f"#define STOCK(x) ((x).{field})"
         text = text.replace(
             macro, macro + "\n" + macro.replace("STOCK", "FIRST").replace("stock", "id")
         )
-    left = "FIRST" if kind == "rollback" else "STOCK"
     return text.replace(
-        "STOCK(source[i+1])!=STOCK(source[i])", f"{left}(source[i])>FIRST(source[i+1])"
+        "STOCK(source[i+1])!=STOCK(source[i])",
+        f"{left}(source[i]){op}{right}(source[i+1])",
     ).encode()
