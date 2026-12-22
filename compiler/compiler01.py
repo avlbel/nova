@@ -11,6 +11,7 @@ from memory01 import container_code, pool_methods, store_methods, write_link
 from dataclasses import dataclass
 from pathlib import Path
 from syntax01 import Parser, Error, Node, simple, prec
+from diagnostics01 import borrow_sites
 
 
 def base(t):
@@ -454,6 +455,7 @@ class Function:
 
     def __init__(self, comp, k, params, result, local=None, *, writer=None, byte_scans=None):
         self.local = local
+        self.function_name = k
         self.comp = comp
         self.params = params
         self.result = result
@@ -623,8 +625,12 @@ class Function:
                     continue
                 if append and b.path and b.path[0] != "len":
                     continue
+                related = ()
+                if k and k not in self.params:
+                    related = borrow_sites(self.comp.fns[self.function_name][3], p, k)
                 raise Error(
-                    p, "overlapping access through " + (k or "argument"), "E_BORROW"
+                    p, "overlapping access through " + (k or "argument"),
+                    "E_BORROW", related=related,
                 )
 
     def guess(self, x):

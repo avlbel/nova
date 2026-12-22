@@ -37,6 +37,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
     parser.add_argument("-o", type=Path)
+    parser.add_argument("--diagnostics", choices=("text", "json"), default="text",
+                        help="format Nova source errors on stderr")
     group = parser.add_mutually_exclusive_group()
     parser.add_argument("--backend", choices=("c11", "llvm"), action="append",
                         help="C11 by default or experimental LLVM for Linux x86-64")
@@ -126,6 +128,8 @@ def main():
                 checked_output(parser, args)
             try:
                 run(args, source)
+            except Error:
+                raise
             except ValueError as exc:
                 print(f"{args.source}: {exc}", file=sys.stderr)
                 return 1
@@ -161,8 +165,15 @@ def main():
                 text=True,
                 check=True,
             )
+    except Error as e:
+        if args.diagnostics == "json":
+            diagnostic = dict(source=str(args.source), pos=e.pos, code=e.code,
+                              message=e.message, related=e.related)
+            print(json.dumps(diagnostic, separators=(",", ":")), file=sys.stderr)
+        else:
+            print(f"{args.source}: {e}", file=sys.stderr)
+        return 1
     except (
-        Error,
         subprocess.CalledProcessError,
         OSError,
         UnicodeError,
