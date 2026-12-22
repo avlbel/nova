@@ -92,3 +92,38 @@ class MatrixTests(unittest.TestCase):
         self.assertEqual(
             gate(data, 32769), (16, 54, ["memory", "max c", "median current"])
         )
+
+
+class PhaseTests(unittest.TestCase):
+    def test_exact_masks_and_original_input(self):
+        from versus_c.llvm01 import phase_cases as phase
+        from versus_c.llvm01 import varied_cases as vc
+
+        original = dict(vc.inputs("adjacent", 4096, 1))["regular"]
+        cases = phase.samples()
+        self.assertEqual(len(cases), 8)
+        self.assertEqual(cases["4096-regular"][0], original)
+        for i, name in enumerate(phase.ORDERS):
+            x, y, reps = cases[name]
+            self.assertEqual((len(x), y[0], reps), (4096, 511, 512))
+            self.assertEqual(
+                [j for j in range(4095) if x[j] >> 32 != x[j + 1] >> 32],
+                list(range(i, 4088, 8)),
+            )
+            self.assertEqual(y[1:512], x[i:4088:8])
+            self.assertEqual(y[512:], x[511:])
+
+    def test_pair_count(self):
+        from versus_c.llvm01 import phase_cases as phase
+
+        pairs = list(phase.comparisons())
+        self.assertEqual(len(pairs), 64)
+        self.assertEqual(len(set(pairs)), len(pairs))
+        for pair in (
+            ("current16", "quad16"),
+            ("c32", "current16"),
+            ("c16", "quad48"),
+            ("current48", "current48"),
+            ("c32", "c32"),
+        ):
+            self.assertIn(pair, pairs)
