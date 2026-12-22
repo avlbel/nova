@@ -489,8 +489,9 @@ class Function:
         self.reads = set()
         self.writes = set()
         self.returns = set()
-        # A key means possibly moved. Values retain the transfer sites from
-        # alternative arms so an error can explain the conservative join.
+        # A nonempty tuple holds the move sites that can reach this point.
+        # An empty tuple preserves the old placement exclusion for a transfer
+        # on a path that exited. Only frozen_parent tests membership.
         self.moved = {}
         self.array_moves = []
         self.pending = []
@@ -602,7 +603,7 @@ class Function:
     def lookup(self, x, p):
         if x not in self.env:
             raise Error(p, "unknown variable " + x)
-        if x in self.moved:
+        if self.moved.get(x):
             sites = tuple(dict(role="move", pos=pos, name=x) for pos in self.moved[x])
             raise Error(p, "use after move: " + x, "E_MOVE", related=sites)
         return self.env[x]
@@ -619,7 +620,7 @@ class Function:
         for k, b in [
             (k, b)
             for k, b in self.env.items()
-            if k in self.live and k not in self.moved and k != v.via
+            if k in self.live and not self.moved.get(k) and k != v.via
         ] + [("", b) for b in self.pending]:
             if borrowed(b.t) and v.roots & b.roots and (write or unique(b.t)):
                 if append and b.t == "String":
@@ -1146,6 +1147,18 @@ class Function:
             self.emit("return false;}")
         self.emit("#else")
 
+    def join_moves(self, then_moves, then_exits, else_exits):
+        # Exiting arms still exclude an owner as a storage parent, but
+        # cannot transfer it on a path that reaches the next statement.
+        if else_exits:
+            self.moved = dict.fromkeys(self.moved, ())
+        for name, sites in then_moves.items():
+            if then_exits:
+                self.moved.setdefault(name, ())
+            elif sites != self.moved.get(name):
+                # An identical tuple was inherited before the split.
+                self.moved[name] = sites + self.moved.get(name, ())
+
     def block(self, body, after):
         owned = [] if self.frames else [k for k, t in self.params.items() if owner(t)]
         self.frames.append(owned)
@@ -1272,13 +1285,7 @@ class Function:
                 no = self.block(a[2], future)
                 self.facts = parent
                 self.emit("}")
-                # The else state is current. Prepend the then locations
-                # in source order. A move before the if occurs in both
-                # arms unchanged, and must be reported only once.
-                for name, sites in moved.items():
-                    other = self.moved.get(name, ())
-                    if sites != other:
-                        self.moved[name] = sites + other
+                self.join_moves(moved, yes, no)
                 exits = yes and no
             else:
                 scan = self.scans.get(id(s))

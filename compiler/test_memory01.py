@@ -169,6 +169,24 @@ leave_frame(&q.frame);""",
             3,
         )
 
+    def test_moved_return_and_reaching_path(self):
+        from test_reachable_moves01 import EARLY, LIMIT
+
+        for static in (True, False):
+            self.run_c(
+                EARLY + LIMIT,
+                """
+for(int i=0;i<100;i++){
+    assert(fn_read(true)==7 && fn_read(false)==5);
+    assert(fn_limited(true,true)==11 && fn_limited(false,true)==13);
+    for(size_t j=0;j<sizeof lanes_Array_0_i32/sizeof(NStack);j++)
+        assert(!lanes_Array_0_i32[j].depth && !lanes_Array_0_i32[j].top);
+}""",
+                2,
+                static,
+            )
+        self.run_c(LIMIT, "assert(fn_limited(false,true)==13);", 1)
+
     def test_move_in_branch(self):
         self.run_c(
             """fn consume(a: Array<i32>) {}
