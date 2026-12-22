@@ -76,6 +76,14 @@ class Exits(unittest.TestCase):
         self.conflict(LEAVE.replace("return 17", "return r.id"))
         self.conflict(NEXT.replace("continue", "if other { continue }"))
 
+    def test_witness_after_jump(self):
+        for suffix in ("break", "if other { break } else { return 12 }"):
+            text = LEAVE.replace("break", suffix).replace("return 17", "return r.id")
+            err = self.conflict(text)
+            self.assertEqual(err.related[1], dict(role="use", pos="13:12", name="r"))
+        err = self.conflict(LEAVE.replace("break", "continue"))
+        self.assertEqual(err.related[1], dict(role="loop_use", pos="6:11", name="r"))
+
     def test_earlier_jump_before_return(self):
         # Dropping the outer continuation just because a block ends with
         # return would silently admit these two programs.

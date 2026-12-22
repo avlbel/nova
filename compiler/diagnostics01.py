@@ -76,14 +76,29 @@ def borrow_sites(body, pos, name):
     block, index = path[0]
     witness = use(block[index], "statement_use")
     back_edge = None
+    # Ask the same transfer function which continuations a suffix can reach.
+    # These three markers can never collide with source identifiers.
+    fall, leave, repeat = object(), object(), object()
+    targets = {"break": {leave}, "continue": {repeat}}
+    paths = {fall}
     for level, (block, index) in enumerate(path):
         stmt = block[index]
         # An enclosing if contributes its continuation, never its other arm.
         # A loop can keep a name live even if it is only read at the top.
-        if level and stmt.op in ("while", "loop") and not back_edge:
-            back_edge = use(stmt, "loop_use")
-        if not witness:
-            witness = use(block[index + 1 :], "use")
+        if level and stmt.op in ("while", "loop"):
+            if not back_edge and (fall in paths or repeat in paths):
+                back_edge = use(stmt, "loop_use")
+            # A break skips the rest of the body. With another iteration the
+            # loop may eventually exit as well. A return has no continuation.
+            paths = {fall} if paths else set()
+        if not witness and fall in paths:
+            tail = block[index + 1 :]
+            witness = use(tail, "use")
+            if not witness:
+                reached = {fall}
+                for child in reversed(tail):
+                    reached = live_before(child, reached, targets)
+                paths = (paths - {fall}) | (reached & {fall, leave, repeat})
         for prior in reversed(block[:index]):
             if prior.op in ("let", "var") and prior.args[0] == name:
                 init = prior.args[2]
