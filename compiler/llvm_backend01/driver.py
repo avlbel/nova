@@ -69,21 +69,24 @@ def link(obj, output, *extra_objects):
     )
 
 
+LIBRARIES = ("libLLVM.so.19.1", "libLLVM-19.so", "libLLVM-17.so")
+
+
 def write_object(ir, path):
     from llvm_native import write_object as emit
 
     # ctypes.util.find_library may call external compiler drivers.
-    emit(ir, path, names=("libLLVM.so.19.1", "libLLVM-19.so", "libLLVM-17.so"))
+    emit(ir, path, names=LIBRARIES)
 
 
-def publish(ir, output, *, emit_llvm=False, object_only=False):
+def publish(ir, output, *, emit_llvm=False, object_only=False, object_writer=None):
     """Keep the previous output intact until every requested stage succeeds."""
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
         path = Path(tmp) / "result"
         if emit_llvm:
             path.write_text(ir)
         elif object_only:
-            write_object(ir, path)
+            (object_writer or write_object)(ir, path)
         else:
             obj = Path(tmp) / "work.o"
             write_object(ir, obj)
