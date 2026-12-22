@@ -1,4 +1,4 @@
-"""Source witnesses for a named borrow, computed only on rejection."""
+"""Shared borrow traversal. Source witnesses are computed only on rejection."""
 
 from syntax01 import Node
 

@@ -11,7 +11,7 @@ from memory01 import container_code, pool_methods, store_methods, write_link
 from dataclasses import dataclass
 from pathlib import Path
 from syntax01 import Parser, Error, Node, simple, prec
-from diagnostics01 import borrow_sites
+from diagnostics01 import borrow_sites, nodes as borrow_nodes
 
 
 def base(t):
@@ -1165,9 +1165,13 @@ class Function:
         saved = self.env.copy()
         live_after = self.live if hasattr(self, "live") else set()
         exits = False
-        suffix = [after]
+        # A local binding cannot be read after its block or by a new
+        # iteration. Only bindings in scope at entry can cross that edge.
+        suffix = [after.intersection(saved)]
         for statement in reversed(body):
-            suffix.append(suffix[-1] | set(statement.names()))
+            # Direct callees are functions. Keep method receivers and arguments.
+            reads = {n.args[0] for n in borrow_nodes(statement) if n.op == "id"}
+            suffix.append(suffix[-1] | reads)
         for i, s in enumerate(body):
             start_line = len(self.lines)
             p = s.pos
