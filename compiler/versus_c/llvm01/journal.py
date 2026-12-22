@@ -106,11 +106,14 @@ def run(args, root):
     if args.sanitize:
         return
     env = metadata(root)
+
+    def strings(rows):
+        return [{k: str(v) for k, v in row.items()} for row in rows]
+
+    if args.repeat:
+        assert strings(builds) == runtime.read(DEFAULT / "builds.csv")
+        assert strings(inputs.values()) == runtime.read(DEFAULT / "inputs.csv")
     if args.match:
-
-        def strings(rows):
-            return [{k: str(v) for k, v in row.items()} for row in rows]
-
         assert strings(builds) == runtime.read(args.folder / "builds.csv")
         assert strings(inputs.values()) == runtime.read(args.folder / "inputs.csv")
         assert env == json.loads((args.folder / "env.json").read_text())
@@ -129,12 +132,19 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("use Python without -O")
     parser = argparse.ArgumentParser()
-    parser.add_argument("--folder", type=Path, default=DEFAULT)
+    parser.add_argument("--folder", type=Path)
+    parser.add_argument(
+        "--repeat", action="store_true", help="use the second ordering and archive"
+    )
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--new", type=Path)
     group.add_argument("--match", action="store_true")
     group.add_argument("--sanitize", action="store_true")
     args = parser.parse_args()
+    if args.repeat:
+        SEED += 1
+    if not args.folder:
+        args.folder = HERE / "journal19_repeat" if args.repeat else DEFAULT
     if args.new or args.match or args.sanitize:
         if args.new and args.new.exists():
             parser.error("output already exists")
