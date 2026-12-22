@@ -36,7 +36,7 @@ def keys(selected):
     return sorted(full)
 
 
-class Repeat(wt.Study):
+class RepeatChecks:
     def schedule(self):
         rng = Random(self.seed)
         cells = keys(self.selected)
@@ -104,6 +104,10 @@ class Repeat(wt.Study):
                 list(map(int, verdicts)),
             )
         print("above limit old new both all splits", *counts)
+
+
+class Repeat(RepeatChecks, wt.Study):
+    pass
 
 
 def make(p, neighbors, variant):
