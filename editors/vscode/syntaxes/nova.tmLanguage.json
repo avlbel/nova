@@ -1,0 +1,38 @@
+{
+  "name": "Nova",
+  "scopeName": "source.nova",
+  "fileTypes": ["nova"],
+  "patterns": [
+    { "name": "comment.line.double-slash.nova", "match": "//.*$" },
+    {
+      "name": "string.quoted.double.nova",
+      "begin": "\"",
+      "end": "\"|$",
+      "patterns": [
+        { "name": "constant.character.escape.nova", "match": "\\\\(?:[\"\\\\/bfnrt]|u[0-9A-Fa-f]{4})" }
+      ]
+    },
+    {
+      "match": "\\b(fn)\\b[ \\t]+([a-zA-Z_][a-zA-Z_0-9]*)",
+      "captures": {
+        "1": { "name": "storage.type.declaration.nova" },
+        "2": { "name": "entity.name.function.nova" }
+      }
+    },
+    {
+      "match": "\\b(struct|entity)\\b[ \\t]+([a-zA-Z_][a-zA-Z_0-9]*)",
+      "captures": {
+        "1": { "name": "storage.type.declaration.nova" },
+        "2": { "name": "entity.name.type.nova" }
+      }
+    },
+    { "name": "storage.type.declaration.nova", "match": "\\b(fn|struct|entity|let|var)\\b" },
+    { "name": "storage.modifier.nova", "match": "\\b(mut)\\b" },
+    { "name": "storage.type.nova", "match": "\\b(bool|i32|usize|void|String|Array|Link|Pool|Store)\\b" },
+    { "name": "keyword.control.nova", "match": "\\b(if|else|while|loop|break|continue|return)\\b" },
+    { "name": "constant.language.nova", "match": "\\b(true|false|none)\\b" },
+    { "name": "constant.numeric.integer.nova", "match": "\\b[0-9]+\\b" },
+    { "name": "keyword.operator.nova", "match": "->|==|!=|<=|>=|&&|\\|\\||[=+*/%!&<>-]" },
+    { "name": "entity.name.function.call.nova", "match": "\\b[a-zA-Z_][a-zA-Z_0-9]*(?=[ \\t]*\\()" }
+  ]
+}

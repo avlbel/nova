@@ -1,0 +1,33 @@
+{
+  "name": "nova-syntax",
+  "displayName": "Nova 0.1",
+  "description": "Подсветка исходных файлов системного языка Nova 0.1",
+  "publisher": "avlbel",
+  "version": "0.1.0",
+  "private": true,
+  "files": ["language-configuration.json", "syntaxes/nova.tmLanguage.json"],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/avlbel/nova.git",
+    "directory": "editors/vscode"
+  },
+  "engines": { "vscode": "^1.75.0" },
+  "categories": ["Programming Languages"],
+  "contributes": {
+    "languages": [
+      {
+        "id": "nova",
+        "aliases": ["Nova", "nova"],
+        "extensions": [".nova"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "nova",
+        "scopeName": "source.nova",
+        "path": "./syntaxes/nova.tmLanguage.json"
+      }
+    ]
+  }
+}
