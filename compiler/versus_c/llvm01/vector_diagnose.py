@@ -14,17 +14,7 @@ def diagnose(tmp):
     }
     source = tmp / "work.c"
     code, _ = vec.emit(sc.BASE, "omp")
-    # Diagnostic variants only. Move the read of data out of the selected loop.
-    prefix, branch = code.split("#pragma omp", 1)
-    body, rest = branch.split("} else {", 1)
-    assert body.count("v_events->data") == 2
-    hoisted = (
-        prefix
-        + "const S_Item *const nv_base=v_events->data;\n#pragma omp"
-        + body.replace("v_events->data", "nv_base")
-        + "} else {"
-        + rest
-    )
+    hoisted, _ = vec.emit(sc.BASE, "pointer")
     simd = ["-fsimd-cost-model=unlimited"]
     dynamic = ["-fvect-cost-model=dynamic"]
     for cc, key, text, extra in [

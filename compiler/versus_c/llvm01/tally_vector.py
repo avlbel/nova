@@ -9,12 +9,17 @@ HEADER = "#include <emmintrin.h>\n#include <string.h>\n#include <stddef.h>\n"
 
 def loop(variant, fields, record, array, acc, lhs, op, rhs):
     a = f"{array}->data"
+    decl = []
+    if variant == "pointer":
+        decl = [f"const {record} *const nv_base={a};"]
+        a = "nv_base"
     expr = f"{a}[nv_i].f_{lhs} {op} {a}[nv_i+1].f_{rhs}"
     prefix = "size_t nv_end = nova_select_n - (nova_select_n != 0);"
-    if variant == "omp":
+    if variant in ("omp", "pointer"):
         return [
             prefix,
             "size_t nv_hits = 0;",
+            *decl,
             "#pragma omp simd reduction(+:nv_hits)",
             "for (size_t nv_i=0; nv_i<nv_end; ++nv_i) {",
             f"nv_hits += (size_t)({expr});",
@@ -64,7 +69,7 @@ def loop(variant, fields, record, array, acc, lhs, op, rhs):
 
 
 def emit(text, variant):
-    assert variant in VARIANTS
+    assert variant in (*VARIANTS, "pointer")
 
     def vector(*args):
         return loop(variant, *args)
@@ -77,4 +82,4 @@ def emit(text, variant):
 
 
 def flags(variant):
-    return ["-fopenmp-simd"] if variant == "omp" else []
+    return ["-fopenmp-simd"] if variant in ("omp", "pointer") else []

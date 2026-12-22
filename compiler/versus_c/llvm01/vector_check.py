@@ -48,12 +48,12 @@ def emit(text, variant):
     return code, trace["work"]["selection"].get("count_site")
 
 
-def layouts():
+def layouts(variants):
     wide = checks.BASE.replace("stock: i32", "stock: i32\n    stamp: i32")
     code, trace = vec.emit(wide, "sse2")
     assert trace["work"]["selection"] == {"reason": "two signed fields"}
     assert code == baseline(wide)
-    for variant in vec.VARIANTS:
+    for variant in variants:
         for rename in (False, True):
             text = checks.BASE
             if rename:
@@ -71,8 +71,8 @@ def layouts():
             assert site and fallback(before) == fallback(after)
 
 
-def exact(tmp, sanitize):
-    for variant in vec.VARIANTS:
+def exact(tmp, sanitize, variants):
+    for variant in variants:
         code, site = emit(checks.BASE, variant)
         assert site and ("_mm_cmp" if variant == "sse2" else "#pragma omp") in code
         (tmp / "exact.c").write_text(code + EXACT)
@@ -102,9 +102,11 @@ if __name__ == "__main__":
         raise SystemExit("use Python without -O")
     p = argparse.ArgumentParser()
     p.add_argument("--sanitize", action="store_true")
+    p.add_argument("--pointer", action="store_true")
     args = p.parse_args()
-    layouts()
+    variants = ("pointer",) if args.pointer else vec.VARIANTS
+    layouts(variants)
     with TemporaryDirectory() as work:
         tmp = Path(work)
-        exact(tmp, args.sanitize)
-        checks.verify(tmp, emit, vec.VARIANTS, args.sanitize, vec.flags)
+        exact(tmp, args.sanitize, variants)
+        checks.verify(tmp, emit, variants, args.sanitize, vec.flags)
