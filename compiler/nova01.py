@@ -77,12 +77,17 @@ def main():
                         help="disable removal of proven checks with --opt-ir")
     parser.add_argument("--no-compact", action="store_true",
                         help="disable automatic local Store specialization")
+    parser.add_argument("--partial", action="store_true",
+                        help="report verified functions and unknown dependencies on stdout with --inspect")
     parser.add_argument("--store-layout", action="store_true",
                         help="include local Store sizes and decisions with --inspect (C11, cc and nm)")
     args = parser.parse_args()
     if args.backend and len(args.backend) != 1:
         parser.error("choose only one --backend")
     native = args.backend == ["llvm"]
+    if args.partial and (not args.inspect or native or args.opt_ir or args.opt_ranges
+                         or args.store_layout or args.o):
+        parser.error("--partial requires plain C11 --inspect on stdout")
     if args.store_layout and (not args.inspect or native):
         parser.error("--store-layout requires --inspect with the C11 backend")
     if native:
@@ -161,7 +166,11 @@ def main():
             if args.inspect and args.opt_ir:
                 for name, result in comp.trace.items():
                     comp.info[name]["ir"] = report(result, graphs[name], fusion)
-            text = json.dumps(comp.info, indent=2) + "\n" if args.inspect else code
+            if args.partial:
+                from partial01 import report
+                text = json.dumps(report(source, comp.info, {}), indent=2) + "\n"
+            else:
+                text = json.dumps(comp.info, indent=2) + "\n" if args.inspect else code
             if out:
                 out.write_text(text, encoding="utf8")
             else:
@@ -174,6 +183,11 @@ def main():
                 check=True,
             )
     except Error as e:
+        if args.partial and e.code == "E_UNKNOWN":
+            from partial01 import recover
+            result = recover(source, e, compact=not args.no_compact)
+            if result is not None:
+                sys.stdout.write(json.dumps(result, indent=2) + "\n")
         if args.diagnostics == "json":
             diagnostic = dict(source=str(args.source), pos=e.pos, code=e.code,
                               message=e.message, related=e.related)
