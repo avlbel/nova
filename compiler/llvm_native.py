@@ -62,7 +62,11 @@ def check_status(lib, failed, message):
 
 
 def write_object(ir, path, *, names=None):
-    lib = native_api(names=names)
+    emit_object(native_api(names=names), ir, path)
+
+
+def emit_object(lib, ir, path, *, pipeline=b"default<O2>"):
+    """Emit using the same library instance that was selected by the driver."""
     with ExitStack() as cleanup:
         triple_ptr = lib.LLVMGetDefaultTargetTriple()
         cleanup.callback(lib.LLVMDisposeMessage, triple_ptr)
@@ -103,7 +107,7 @@ def write_object(ir, path, *, names=None):
 
         opts = lib.LLVMCreatePassBuilderOptions()
         cleanup.callback(lib.LLVMDisposePassBuilderOptions, opts)
-        err = lib.LLVMRunPasses(module, b"default<O2>", machine, opts)
+        err = lib.LLVMRunPasses(module, pipeline, machine, opts)
         if err:
             msg = lib.LLVMGetErrorMessage(err)
             cleanup.callback(lib.LLVMDisposeErrorMessage, msg)

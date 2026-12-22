@@ -44,7 +44,34 @@ def lower(source, *, library=False, capacity=None):
     return ir, info
 
 
+def publish_neighbor(source, output):
+    """Keep the original validation order and never change sibling functions."""
+    from llvm_backend01 import adjacent
+
+    graphs = checked_graphs(source, library=True)
+    driver.target()
+    try:
+        ir = adjacent.candidate(graphs)
+        if ir is None:
+            ir = external.emit(graphs)
+            return driver.publish(ir, output, object_only=True)
+
+        from llvm_native import native_api, emit_object
+
+        lib = native_api(names=driver.LIBRARIES)
+        if adjacent.supported(lib):
+            writer = partial(emit_object, lib, pipeline=adjacent.PASSES)
+        else:
+            writer = partial(emit_object, lib)
+            ir = external.emit(graphs)
+        return driver.publish(ir, output, object_only=True, object_writer=writer)
+    except scalar.Unsupported as exc:
+        raise Error(exc.function or "module", str(exc), "E_LLVM_SCOPE") from exc
+
+
 def run(args, source):
+    if args.llvm_neighbor:
+        return publish_neighbor(source, args.o.absolute())
     ir, info = lower(source, library=args.library, capacity=args.stack_capacity)
     if args.check:
         return

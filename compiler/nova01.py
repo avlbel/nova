@@ -42,6 +42,8 @@ def main():
     group = parser.add_mutually_exclusive_group()
     parser.add_argument("--backend", choices=("c11", "llvm"), action="append",
                         help="C11 by default or experimental LLVM for Linux x86-64")
+    parser.add_argument("--llvm-neighbor", action="store_true",
+                        help="try single-loop record specialization for LLVM library objects")
     parser.add_argument("--stack-capacity", type=int, action="append", metavar="ELEMENTS",
                         help="limit the LLVM root array in elements")
     group.add_argument("--emit-llvm", action="store_true", help="print LLVM IR with --backend llvm")
@@ -83,6 +85,8 @@ def main():
     if args.backend and len(args.backend) != 1:
         parser.error("choose only one --backend")
     native = args.backend == ["llvm"]
+    if args.llvm_neighbor and (not native or not args.object or not args.library or args.stack_capacity):
+        parser.error("--llvm-neighbor requires --backend llvm --library --object without --stack-capacity")
     if args.store_layout and (not args.inspect or native):
         parser.error("--store-layout requires --inspect with the C11 backend")
     if native:

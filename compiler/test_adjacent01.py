@@ -4,7 +4,8 @@ import unittest
 from itertools import product
 
 from ir01 import checked_graphs
-from versus_c.llvm01 import adjacent_lower as al, isolate, short_passes, stage_cases
+from llvm_backend01 import adjacent as al
+from versus_c.llvm01 import isolate, short_passes, stage_cases
 
 SRC = stage_cases.sources()["adjacent"]
 PRED = "item.stock != items[read + 1].stock"

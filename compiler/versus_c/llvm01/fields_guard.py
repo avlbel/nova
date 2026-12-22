@@ -10,7 +10,8 @@ from tempfile import TemporaryDirectory
 from varied_fault import levels, probe, site
 from ir01 import checked_graphs
 from isolate_probe import isolate, sc
-from versus_c.llvm01 import adjacent_fields as app, adjacent_lower as al, stage_cases
+from llvm_backend01 import adjacent as al
+from versus_c.llvm01 import adjacent_fields as app, stage_cases
 
 OPS = {"<": lt, ">": gt, "!=": ne}
 FIELDS = ("id", "stock")

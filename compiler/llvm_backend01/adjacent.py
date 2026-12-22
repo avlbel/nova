@@ -227,3 +227,17 @@ def candidate(graphs):
     emitter = partial(Adjacent, choice="llvm", shape=shape, proof=proof)
     validate = partial(shape.validate, main=False)
     return scalar.module(graphs, True, emitter=emitter, validate=validate) + METADATA
+
+
+def supported(lib):
+    """Version the pipeline by the loaded C API, never by a filename."""
+    import ctypes as C
+
+    version = getattr(lib, "LLVMGetVersion", None)
+    if version is None:
+        return False
+    version.argtypes = [C.POINTER(C.c_uint)] * 3
+    version.restype = None
+    parts = [C.c_uint() for _ in range(3)]
+    version(*map(C.byref, parts))
+    return parts[0].value == 19
