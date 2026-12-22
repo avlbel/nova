@@ -18,6 +18,26 @@ def nodes(root):
             stack.extend(reversed(item))
 
 
+def live_before(statement, after, jumps):
+    """Names that may be read by this statement or one of its continuations."""
+    op = statement.op
+    if op in jumps:
+        return jumps[op]
+    if op == "if":
+        condition, yes, no = statement.args
+        live = {n.args[0] for n in nodes(condition) if n.op == "id"}
+        for branch in (yes, no):
+            future = after
+            for child in reversed(branch):
+                future = live_before(child, future, jumps)
+            live.update(future)
+        return live
+    # A nested loop handles its own jumps. Before entering it conservatively
+    # include all its reads and the code after the loop, even if it runs forever.
+    reads = {n.args[0] for n in nodes(statement) if n.op == "id"}
+    return reads if op == "return" else after | reads
+
+
 def context(body, pos):
     """Return enclosing statement lists, from the innermost out."""
     pending = [(body, ())]

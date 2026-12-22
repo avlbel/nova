@@ -11,7 +11,7 @@ from memory01 import container_code, pool_methods, store_methods, write_link
 from dataclasses import dataclass
 from pathlib import Path
 from syntax01 import Parser, Error, Node, simple, prec
-from diagnostics01 import borrow_sites, nodes as borrow_nodes
+from diagnostics01 import borrow_sites, live_before
 
 
 def base(t):
@@ -826,7 +826,7 @@ class Function:
                 else:
                     self.touch(v, False, p)
                 if unique(v.t) or owner(v.t):
-                    for scope, header in reversed(self.loops):
+                    for scope, header, _ in reversed(self.loops):
                         if a[0] in scope:
                             site = dict(role="loop", pos=header, name=a[0])
                             raise Error(p, "move across loop", "E_MOVE", related=(site,))
@@ -1168,10 +1168,9 @@ class Function:
         # A local binding cannot be read after its block or by a new
         # iteration. Only bindings in scope at entry can cross that edge.
         suffix = [after.intersection(saved)]
+        jumps = self.loops[-1][2] if self.loops else {}
         for statement in reversed(body):
-            # Direct callees are functions. Keep method receivers and arguments.
-            reads = {n.args[0] for n in borrow_nodes(statement) if n.op == "id"}
-            suffix.append(suffix[-1] | reads)
+            suffix.append(live_before(statement, suffix[-1], jumps))
         for i, s in enumerate(body):
             start_line = len(self.lines)
             p = s.pos
@@ -1298,7 +1297,11 @@ class Function:
                     scan = None
                 if scan:
                     self.scan(scan)
-                self.loops.append((set(self.env), p))
+                scope = set(self.env)
+                # A break reaches the next statement. A continue may read
+                # any incoming name used at the head, in the body or later.
+                edges = {"break": future & scope, "continue": self.live & scope}
+                self.loops.append((scope, p, edges))
                 self.loop_frames.append(len(self.frames))
                 self.emit("for(;;){")
                 bindings = []
