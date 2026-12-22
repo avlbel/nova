@@ -65,9 +65,9 @@ class MoveDiagnostics(unittest.TestCase):
                 else:
                     Compiler(source).build(True)
 
-    def test_exiting_arm_stays_conservative(self):
+    def test_exiting_arm_has_no_following_use(self):
         text = HEADER + "if left { let b=a\nreturn b.len }\n" + END
-        self.sites(text, "4:8", site("2:17"))
+        Compiler(text).build(True)
 
     def test_no_sibling_or_duplicate(self):
         # The then arm has already been checked when the else arm fails.
