@@ -10,6 +10,15 @@ class Alignment(unittest.TestCase):
         self.samples = stage_cases.sources()
         self.source = self.samples["adjacent"]
 
+    def test_asan_keeps_alignment(self):
+        from versus_c.llvm01.varied_cases import sanitize_ir
+
+        for mode in ("llvm", "quad", "aligned"):
+            ir = self.p.lower(self.source, mode)
+            out = sanitize_ir(ir)
+            self.assertEqual(out.count(" sanitize_address "), 1)
+            self.assertEqual(out.replace(" sanitize_address", ""), ir)
+
     def test_scoped(self):
         extra = self.source[self.source.index("fn work(") :].replace(
             "fn work(", "fn copy("

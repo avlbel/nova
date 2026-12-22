@@ -6,7 +6,7 @@ import subprocess as sp
 from tempfile import TemporaryDirectory
 
 from short_cost import levels, sc
-from versus_c.llvm01 import neighbor, unroll
+from versus_c.llvm01 import align_hint, neighbor, unroll
 import word_shapes as ws
 
 
@@ -40,7 +40,7 @@ def check(tmp, version, p):
         for mode in p.MODES:
             ir = p.lower(text, mode)
             assert ("sub nuw i64" in ir) == (
-                mode in ("trim", "joint", "current", *unroll.CANDIDATES)
+                mode in ("trim", "joint", "current", "aligned", *unroll.CANDIDATES)
             )
             obj = tmp / "code.o"
             sc.build.write_object(ir, obj)
@@ -57,11 +57,14 @@ if __name__ == "__main__":
     choice = parser.add_mutually_exclusive_group()
     choice.add_argument("--current", action="store_true")
     choice.add_argument("--unroll", action="store_true")
+    choice.add_argument("--aligned", action="store_true")
     a = parser.parse_args()
     if not __debug__:
         parser.error("keep assertions")
     sc.select(a.version, a.lib)
     profile = neighbor.CurrentChecked if a.current else neighbor.Checked
+    if a.aligned:
+        profile = align_hint.Checked
     with (
         TemporaryDirectory() as work,
         levels.profiles(unroll.Checked if a.unroll else profile) as p,
