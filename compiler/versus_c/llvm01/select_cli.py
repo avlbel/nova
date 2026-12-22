@@ -35,6 +35,7 @@ CASES = {
 
 class Commands:
     base, new = BASE, NEW
+    cases, pairs, feature = CASES, PAIRS, "select"
     changed = ("journal", "changes")
 
     def options(self, mode):
@@ -48,7 +49,7 @@ class Commands:
         self.env = {"PATH": "", "PYTHONHASHSEED": "0"}
         paths = s.install(tmp, {"base": s.files(self.base), "plain": s.files(self.new)})
         self.roots = {k: paths[k, "warm"] for k in ("base", "plain")}
-        self.roots["select"] = self.roots["plain"]
+        self.roots[self.feature] = self.roots["plain"]
 
     def invoke(self, text, mode, library=True, inspect=False, json_error=True):
         src = self.tmp / "test.nova"
@@ -127,14 +128,14 @@ def audit(cli):
     print("legacy", dict(historical), "all", dict(counts))
 
 
-def schedule(seed):
-    return s.lay.schedule(CASES, PAIRS, ["warm"], ROUNDS, seed)
+def schedule(seed, cases=CASES, pairs=PAIRS):
+    return s.lay.schedule(cases, pairs, ["warm"], ROUNDS, seed)
 
 
 def collect(cli, root, seed, match):
     refs = {}
     outputs = []
-    for name, text in CASES.items():
+    for name, text in cli.cases.items():
         for mode in cli.roots:
             reply, _ = cli.invoke(text, mode)
             rc, out, err = refs[name, mode] = reply
@@ -149,8 +150,8 @@ def collect(cli, root, seed, match):
                 )
             )
         assert refs[name, "base"] == refs[name, "plain"]
-        assert (refs[name, "plain"] != refs[name, "select"]) == (name in cli.changed)
-        assert refs[name, "select"][1] == cli.expected(text)
+        assert (refs[name, "plain"] != refs[name, cli.feature]) == (name in cli.changed)
+        assert refs[name, cli.feature][1] == cli.expected(text)
     env = dict(
         base=cli.base,
         new=cli.new,
@@ -173,12 +174,12 @@ def collect(cli, root, seed, match):
     (root / "env.json").write_text(json.dumps(env, indent=2) + "\n")
     s.sc.write(root / "outputs.csv", outputs)
     rows = []
-    for row in schedule(seed):
+    for row in schedule(seed, cli.cases, cli.pairs):
         if not row["position"]:
             print("round", row["round"] + 1, flush=True)
         for side in "ba" if row["flip"] else "ab":
             name, mode = row["case"], row[side]
-            reply, row[side + "_ns"] = cli.invoke(CASES[name], mode)
+            reply, row[side + "_ns"] = cli.invoke(cli.cases[name], mode)
             assert reply == refs[name, mode]
         rows.append(row)
     s.sc.write(root / "times.csv", rows)
@@ -194,13 +195,15 @@ def report(root, seed, cli_type=Commands):
     )
     groups = defaultdict(list)
     for row, expected in zip(
-        runtime.read(root / "times.csv"), schedule(seed), strict=True
+        runtime.read(root / "times.csv"),
+        schedule(seed, cli_type.cases, cli_type.pairs),
+        strict=True,
     ):
         assert all(row[k] == str(v) for k, v in expected.items())
         groups[row["case"], row["a"], row["b"]].append(row)
-    for a, b in PAIRS:
+    for a, b in cli_type.pairs:
         ratios = []
-        for name in CASES:
+        for name in cli_type.cases:
             rows = groups[name, a, b]
             assert len(rows) == ROUNDS
             x = [int(r["b_ns"]) / int(r["a_ns"]) for r in rows]

@@ -467,6 +467,7 @@ def optimize(
     stream=False,
     project=False,
     select=False,
+    digits=False,
     split_frame=False,
     prove_count=False,
     prove_sum=False,
@@ -476,6 +477,13 @@ def optimize(
 ):
     """The historical IR API opts out of Store unless explicitly requested."""
     backend = Output
+    if digits:
+        if (not eliminate or fuse_lookup or stream or project or select or split_frame
+                or reserve is not None or prove_count or prove_sum):
+            raise ValueError("digit sums require elimination and a separate mode")
+        from digits01 import DigitOutput
+
+        backend = DigitOutput
     if select:
         if not eliminate or fuse_lookup or stream or project or split_frame or reserve is not None:
             raise ValueError("selection requires elimination and a separate fusion mode")
@@ -508,7 +516,7 @@ def optimize(
     final = backend(source, compact=compact, _parsed=front.program)
     final.narrow, final.trace, final.plans = Counter(), {}, {}
     graphs = {}
-    if project or select:
+    if project or select or digits:
         final.graphs = graphs
     if select:
         final.select_count = prove_count
@@ -555,7 +563,7 @@ def optimize(
 def report(result, graph, fusion):
     """Include actual emission decisions, omitting backend expressions."""
     fields = ("storage_bits", "index_checks_removed", "overflow_checks_removed",
-              "deferred", "count_sites", "sum_bounds", "reserve", "split")
+              "deferred", "count_sites", "sum_bounds", "reserve", "split", "digits")
     summary = {k: result[k] for k in fields if k in result}
     if fusion:
         entry = summary["fusion"] = {"mode": fusion, "applied": result["fused"]}
