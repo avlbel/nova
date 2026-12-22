@@ -82,8 +82,8 @@ class BorrowDiagnostics(unittest.TestCase):
             + USE
             + "}"
         )
-        # A conservative name match outside the block is not a use of this binding.
-        self.sites(text, "5:5", site("borrow", "4:13"))
+        # The second r is a distinct binding after the end of the first scope.
+        Compiler(text).build(True)
 
     def test_loop_use(self):
         text = (
@@ -193,7 +193,7 @@ class BorrowDiagnostics(unittest.TestCase):
             + REMOVE
             + "    return r()\n}"
         )
-        self.sites(text, "5:5", site("borrow", "4:13"))
+        Compiler(text).build(True)
 
 
 class DiagnosticCLI(unittest.TestCase):

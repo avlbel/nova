@@ -99,21 +99,21 @@ int main(int argc,char **argv) {
 """
 
 
-def fail_at(needle, reason):
-    lines = SOURCE.splitlines()
+def fail_at(needle, reason, source=SOURCE):
+    lines = source.splitlines()
     (number,) = [i for i, line in enumerate(lines, 1) if needle in line]
     column = lines[number - 1].index(needle) + 1
     return f"{number}:{column}: Nova trap: {reason}\n".encode()
 
 
-def check(tmp, code, cc, cap, static, sanitize):
+def check(tmp, code, cc, cap, static, sanitize, harness, errors):
     exe = tmp / "app"
     flags = ["-std=c11", "-O2", f"-DNOVA_CAP={cap}", *cc_flags(cc, sanitize)]
     if static:
         flags.append("-DNOVA_STATIC_STACKS")
     sp.run(
         [cc, *flags, "-x", "c", "-", "-o", exe],
-        input=(code + HARNESS).encode(),
+        input=(code + harness).encode(),
         check=True,
         cwd=tmp,
         timeout=60,
@@ -121,11 +121,7 @@ def check(tmp, code, cc, cap, static, sanitize):
     if sanitize:
         symbols = sp.check_output(["nm", exe])
         assert b"__asan_" in symbols and b"__ubsan_" in symbols
-    for args, err in (
-        ([], b""),
-        (["1"], fail_at("b[1]", "index out of range")),
-        (["0"], fail_at(f"a.push({cap + 1})", "stack capacity")),
-    ):
+    for args, err in (([], b""), *errors(cap)):
         proc = sp.run(
             [exe, *args],
             cwd=tmp,
@@ -140,7 +136,14 @@ def check(tmp, code, cc, cap, static, sanitize):
         ), (flags, cc, args, proc.returncode, proc.stdout, proc.stderr, err)
 
 
-def main():
+def errors(cap):
+    return (
+        (["1"], fail_at("b[1]", "index out of range")),
+        (["0"], fail_at(f"a.push({cap + 1})", "stack capacity")),
+    )
+
+
+def main(source=SOURCE, harness=HARNESS, failures=errors):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sanitize", action="store_true")
     args = parser.parse_args()
@@ -148,14 +151,23 @@ def main():
         parser.error("keep assertions")
     with TemporaryDirectory() as work:
         for name, compiler in (
-            ("C11", Compiler(SOURCE, compact=True)),
-            ("IR", optimize(SOURCE, compact=True)[0]),
+            ("C11", Compiler(source, compact=True)),
+            ("IR", optimize(source, compact=True)[0]),
         ):
             code = compiler.build(True)
             for cc in ("gcc", "clang"):
                 for cap in (1, 2):
                     for static in (False, True):
-                        check(Path(work), code, cc, cap, static, args.sanitize)
+                        check(
+                            Path(work),
+                            code,
+                            cc,
+                            cap,
+                            static,
+                            args.sanitize,
+                            harness,
+                            failures,
+                        )
                 print(
                     name,
                     cc,
