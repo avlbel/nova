@@ -40,15 +40,23 @@ def setup(path, mode, variants=wide.VARIANTS):
     return db.prepare(path, "nova" if kind in (*variants, "ir") else kind)
 
 
-def emit(path, mode, flags, variants=wide.VARIANTS, compiler=wide.emit):
+def emit(
+    path,
+    mode,
+    flags,
+    variants=wide.VARIANTS,
+    compiler=wide.emit,
+    text=DIRECT,
+    radices=NORMAL,
+):
     kind = mode.removeprefix("cl_")
     if mode == kind and kind in (*COMMON, "c", "pair", "nova"):
         return db.module(path, kind, flags)
     if kind == "ir":
-        (path / "work.c").write_text(baseline(DIRECT))
+        (path / "work.c").write_text(baseline(text))
     if kind in variants:
-        code, trace = compiler(DIRECT, kind)
-        assert trace["work"]["digits"]["radices"] == list(NORMAL)
+        code, trace = compiler(text, kind)
+        assert trace["work"]["digits"]["radices"] == list(radices)
         (path / "work.c").write_text(code)
     if mode == "cl_nova":
         db.command(
@@ -129,20 +137,32 @@ def extreme(root, paths, *, immutable):
                 )
 
 
-def check_digits(root, paths, inputs, sanitize):
+def check_digits(
+    root,
+    paths,
+    inputs,
+    sanitize,
+    *,
+    header_file="direct.h",
+    count=2,
+    oracle=None,
+    extra=(),
+):
     # Link the same measured object to an independent host that exposes every field.
     cases = bytearray()
     outputs = bytearray()
-    for key, meta in inputs.items():
-        if meta["fmt"] != "bin":
-            continue
-        raw = (root / key).read_bytes()
+    binary = [
+        (root / key).read_bytes()
+        for key, meta in inputs.items()
+        if meta["fmt"] == "bin"
+    ]
+    for raw in [*binary, *extra]:
         rows = list(iter_unpack("<ii", raw))
-        want = evaluate(rows, NORMAL)
+        want = oracle(rows) if oracle else evaluate(rows, NORMAL)
         cases.extend(pack("<I", len(rows)) + raw)
         outputs.extend((" ".join(map(str, want)) + "\n").encode())
-    header = '#include "direct.h"\n#include <stdio.h>\nextern S_Stats fn_work(Array_0_Item*);\n'
-    (root / "observe.c").write_text(header + driver(2))
+    header = f'#include "{header_file}"\n#include <stdio.h>\nextern S_Stats fn_work(Array_0_Item*);\n'
+    (root / "observe.c").write_text(header + driver(count))
     flags = [*db.SAN, "-no-pie"] if sanitize else []
     selected = sorted({mode for mode, link in paths if abi(mode) == "nova"})
     for mode in selected:
