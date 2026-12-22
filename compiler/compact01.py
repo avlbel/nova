@@ -72,42 +72,52 @@ def payload_order(fields):
     return sorted(payload, key=lambda k: rank.get(fields[k], 1))
 
 
-def plan_store(params, ret, body, records):
+def _rejected(reason, code, node=None):
+    if reason is not None:
+        reason["code"] = code
+        if node is not None:
+            reason["pos"] = node.pos
+    return None
+
+
+def plan_store(params, ret, body, records, *, reason=None):
     """Run after type checking. No calls, aliases or external handle sources."""
     if ret not in simple | {"void"} or not set(params.values()) <= simple:
-        return None
+        return _rejected(reason, "non_scalar_signature")
     stores = [s.args[2] for s in body if s.op in ("let", "var")
               and s.args[2].op == "init" and s.args[2].args[0].startswith("Store<")]
     if len(stores) != 1:
-        return None
+        return _rejected(reason, "need_one_top_level_store")
     store = stores[0]
     entity = store.args[0][6:-1]
     fields = records[entity]
     if fields.get("id") != "usize" or any(
         t not in simple and not ranged(t) and t != entity + "?" for t in fields.values()
     ):
-        return None
+        return _rejected(reason, "unsupported_schema", store)
     creates = {}
     deletes = False
     for x in nodes(body):
         if x.op == "init" and x is not store and x.args[0] != f"Array<{entity}?>":
-            return None
+            return _rejected(reason, "other_container", x)
         if x.op == "record" and x.args[0] != entity:
-            return None
+            return _rejected(reason, "other_record", x)
         if x.op == "unary" and x.args[0].startswith("&"):
-            return None
+            return _rejected(reason, "borrow", x)
         if x.op == "call":
             head, args = x.args
-            if head.op != "field" or head.args[1] == "set_id":
-                return None
+            if head.op != "field":
+                return _rejected(reason, "function_call", x)
+            if head.args[1] == "set_id":
+                return _rejected(reason, "id_mutation", x)
             if head.args[1] == "delete":
                 deletes = True
             if head.args[1] == "create":
                 if args[0].op != "record":
-                    return None
+                    return _rejected(reason, "indirect_create", x)
                 creates[id(x)] = dict(args[0].args[1])
     if not creates:
-        return None
+        return _rejected(reason, "no_create", store)
 
     layout = "Local"
     if not deletes:
@@ -164,7 +174,9 @@ def plan_store(params, ret, body, records):
                 known[a[0].args[0]] = proof(a[1])
 
     visit(body)
-    return None if creates else Plan(entity, tuple(sorted(bounds)), layout)
+    if creates:
+        return _rejected(reason, "nonzero_u32_id_unproved", next(iter(creates.values()))["id"])
+    return Plan(entity, tuple(sorted(bounds)), layout)
 
 
 def birth_bound(params, body):
