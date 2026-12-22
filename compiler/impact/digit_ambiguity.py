@@ -8,7 +8,7 @@ import subprocess as sp
 import sys
 from tempfile import TemporaryDirectory
 
-from digit_query import ROOT
+from digit_query import ROOT, historical
 
 
 def invoke(folder, source, action, digits=True):
@@ -16,7 +16,7 @@ def invoke(folder, source, action, digits=True):
     cmd = [
         sys.executable,
         "-S",
-        ROOT / "nova01.py",
+        folder / "d133" / "warm" / "nova01.py",
         "sample.nova",
         "--library",
         "--opt-ir",
@@ -71,5 +71,6 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("use Python without -O")
     with TemporaryDirectory() as work:
+        historical(Path(work))
         check(Path(work), "direct", 1048576, 8)
         check(Path(work), "close", 2097152, 4)
