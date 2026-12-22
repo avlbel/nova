@@ -1,0 +1,136 @@
+// B1. Byte spans in the original UTF-8 input. Lines and columns count from 1.
+// kind 0 = source text, 1 = logical newline, 2 = EOF.
+struct Token {
+    start: usize
+    end: usize
+    line: usize
+    column: usize
+    kind: usize
+}
+
+fn newline(b: usize) -> bool {
+    return b == 10 || b == 13
+}
+
+fn digit(b: usize) -> bool {
+    return b >= 48 && b <= 57
+}
+
+fn letter(b: usize) -> bool {
+    return b == 95 || (b >= 65 && b <= 90) || (b >= 97 && b <= 122)
+}
+
+fn paired(a: usize, b: usize) -> bool {
+    if b == 61 {
+        return a == 61 || a == 33 || a == 60 || a == 62
+    }
+    return (a == 45 && b == 62) || (a == b && (a == 38 || a == 124))
+}
+
+// No escape decoding here. The parser must see the original spelling.
+// If no closing quote exists, the opening quote alone is a token.
+fn quote_end(text: String, start: usize) -> usize {
+    var i = start + 1
+    while i < text.byte_len {
+        let c = text.byte(i)
+        if newline(c) { break }
+        if c == 34 { return i + 1 }
+        i = i + 1
+        if c == 92 {
+            if i == text.byte_len || newline(text.byte(i)) { break }
+            i = i + 1
+        }
+    }
+    return start
+}
+
+// The caller supplies an empty array with at least limit free slots.
+// False means the output cannot be used, even if it contains a prefix.
+fn scan(text: String, result: &mut Array<Token>, limit: usize) -> bool {
+    if result.len != 0 { return false }
+    let n = text.byte_len
+    var i: usize = 0
+    var line: usize = 1
+    var column: usize = 1
+    var opens: usize = 0
+    var closes: usize = 0
+    var no_quote = false
+    loop {
+        if i == n || newline(text.byte(i)) {
+            let at = i
+            if i < n {
+                let cr = text.byte(i) == 13
+                i = i + 1
+                if cr && i < n && text.byte(i) == 10 { i = i + 1 }
+            }
+            if opens == closes {
+                if result.len == limit { return false }
+                result.push(Token { start: at, end: i, line: line, column: column, kind: 1 })
+            }
+            if at == n { break }
+            line = line + 1
+            column = 1
+            no_quote = false
+            continue
+        }
+
+        let start = i
+        let b = text.byte(i)
+        i = i + 1
+        if b == 32 || b == 9 {
+            column = column + 1
+            continue
+        }
+        if b == 47 && i < n && text.byte(i) == 47 {
+            while i < n && !newline(text.byte(i)) { i = i + 1 }
+            column = column + text.slice_bytes(start, i).len
+            continue
+        }
+        var width: usize = 1
+        if letter(b) {
+            while i < n {
+                let c = text.byte(i)
+                if !letter(c) && !digit(c) { break }
+                i = i + 1
+            }
+            width = i - start
+        } else {
+            if digit(b) {
+                while i < n && digit(text.byte(i)) { i = i + 1 }
+                width = i - start
+            } else {
+                if b == 34 && !no_quote {
+                    let end = quote_end(text, start)
+                    if end == start {
+                        // All remaining quotes on this line are escaped. Starting
+                        // at any of them cannot uncover a later unescaped quote.
+                        no_quote = true
+                    } else {
+                        i = end
+                        width = text.slice_bytes(start, i).len
+                    }
+                } else {
+                    if b >= 128 {
+                        // The catch-all branch consumes exactly one Unicode scalar.
+                        while i < n && text.byte(i) >= 128 && text.byte(i) < 192 {
+                            i = i + 1
+                        }
+                    } else {
+                        if i < n && paired(b, text.byte(i)) {
+                            i = i + 1
+                            width = 2
+                        }
+                        if b == 40 || b == 91 { opens = opens + 1 }
+                        if b == 41 || b == 93 { closes = closes + 1 }
+                    }
+                }
+            }
+        }
+        if result.len == limit { return false }
+        result.push(Token { start: start, end: i, line: line, column: column, kind: 0 })
+        column = column + width
+    }
+    if result.len == limit { return false }
+    result.push(Token { start: n, end: n, line: 0, column: 0, kind: 2 })
+    return true
+}

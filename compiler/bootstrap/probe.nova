@@ -1,0 +1,32 @@
+struct Span {
+    start: usize
+    end: usize
+}
+
+fn words(text: String, result: &mut Array<Span>) {
+    var i: usize = 0
+    while i < text.byte_len {
+        if text.byte(i) == 32 {
+            i = i + 1
+            continue
+        }
+        let start = i
+        while i < text.byte_len && text.byte(i) != 32 {
+            i = i + 1
+        }
+        result.push(Span { start: start, end: i })
+    }
+}
+
+fn main() -> i32 {
+    let source = "fn  work Москва"
+    var spans = Array<Span>()
+    words(source, &mut spans)
+    if spans.len != 3 { return 1 }
+    let a = spans[1]
+    let b = spans[2]
+    if source.slice_bytes(a.start, a.end) != "work" { return 2 }
+    if source.slice_bytes(b.start, b.end) != "Москва" { return 3 }
+    if b.start != 9 || b.end != 21 { return 4 }
+    return 0
+}
