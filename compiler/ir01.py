@@ -510,6 +510,8 @@ def optimize(
     graphs = {}
     if project or select:
         final.graphs = graphs
+    if select:
+        final.select_count = prove_count
     final.eliminate, final.lookup = eliminate, {}
     deferred = set()
     count_sites = defaultdict(list)
