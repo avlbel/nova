@@ -72,7 +72,8 @@ def main():
             if mode == "other":
                 assert reason["reason"] == "power of two" and seen is None
                 continue
-            assert reason == dict(applied=False, reason="same radix")
+            assert reason == dict(applied=False, reason="same radix", operands=seen)
+            reason = {key: value for key, value in reason.items() if key != "operands"}
             assert len(seen) == 4
             if mode == "expression":
                 assert [x[1] for x in seen] == [None, r, r, r]
