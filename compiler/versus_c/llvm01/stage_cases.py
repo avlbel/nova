@@ -57,7 +57,7 @@ def model(name, index, rows):
     return [row for row in rows if row[-1] > index]
 
 
-def check(tmp, name, obj, *, first_threshold=0):
+def check(tmp, name, obj, *, first_threshold=0, symbol="fn_work"):
     from word_shapes import Array, Stack, Q
 
     dll = tmp / (obj.stem + ".so")
@@ -82,7 +82,7 @@ def check(tmp, name, obj, *, first_threshold=0):
     ]
     tests = 0
     for i in range({"dense8": 8, "dense32": 32}.get(name, 1)):
-        fn = getattr(lib, "fn_pick" + str(i) if name.startswith("dense") else "fn_work")
+        fn = getattr(lib, "fn_pick" + str(i) if name.startswith("dense") else symbol)
         fn.argtypes = [C.POINTER(Array)]
         fn.restype = Q
         for seq in samples:
