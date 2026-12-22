@@ -1,5 +1,6 @@
 """Audit isolated, pinned object drivers without importing the research tree."""
 
+import argparse
 from collections import Counter
 import os
 from pathlib import Path
@@ -106,9 +107,40 @@ def audit(tmp, version, *, memory):
         guard(tmp, d, version)
 
 
+def archives(tmp):
+    """Match the actual CLI to both controls on every accepted condition."""
+    from field_matrix import KINDS, decode
+
+    represented = {
+        (1, 1, "!="): "wide_solo19",
+        (1, 1, "<"): "wide_rise19",
+        (0, 0, ">"): "fields_rollback19",
+        (1, 0, ">"): "fields_overlap19",
+    }
+    represented.update({decode(k): f"matrix_{k}19" for k in KINDS})
+    assert len(represented) == 12
+    d = Driver(tmp, 19)
+    for a, b, op, text in variants():
+        folder = represented.pop((a, b, op))
+        rows = sc.read(sc.HERE / folder / "builds.csv")
+        for mode, base in (("plain", "llvm"), ("neighbor", "solo")):
+            (rc, err, obj), _ = d.invoke(text, mode)
+            assert not rc and not err
+            archived = {(r["source"], r["obj"]) for r in rows if r["base"] == base}
+            assert archived == {(sc.digest(text.encode()), obj)}, (folder, mode)
+        print(folder, "matched", flush=True)
+    assert not represented
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise ValueError("keep assertions")
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--archives", action="store_true")
+    if parser.parse_args().archives:
+        with TemporaryDirectory() as work:
+            archives(Path(work))
+        sys.exit(0)
     for version in (17, 19):
         with TemporaryDirectory() as work:
             audit(Path(work), version, memory=True)
