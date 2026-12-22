@@ -183,7 +183,11 @@ def source(kind, mode):
 def sanitize_ir(ir):
     """Add ASan to the single driver target, preserving function attributes."""
     lines = ir.splitlines(keepends=True)
-    (index,) = [i for i, line in enumerate(lines) if line.startswith("define ")]
+    (index,) = [
+        i
+        for i, line in enumerate(lines)
+        if line.startswith("define ") and " @fn_work(" in line
+    ]
     assert lines[index].endswith(" {\n")
     lines[index] = lines[index][:-3] + " sanitize_address {\n"
     return "".join(lines)
