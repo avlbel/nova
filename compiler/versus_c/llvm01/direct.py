@@ -51,9 +51,9 @@ def extremes(root, paths, immutable=IMMUTABLE):
             data.check(paths, f, fmt, (sums, state), immutable=immutable, raw=raw)
 
 
-def schedule(inputs, seed, rounds=ROUNDS, pairs=PAIRS):
+def schedule(inputs, seed, rounds=ROUNDS, pairs=PAIRS, *, links=LINKS):
     rng = Random(seed)
-    keys = list(product(inputs, LINKS, pairs))
+    keys = list(product(inputs, links, pairs))
     first = {k: rng.sample(range(rounds), rounds // 2) for k in keys}
     for r in range(rounds):
         rng.shuffle(keys)
@@ -131,6 +131,8 @@ def main(
     group.add_argument("--match", action="store_true")
     group.add_argument("--sanitize", action="store_true")
     args = parser.parse_args()
+    if args.repeat and len(seeds) < 2:
+        parser.error("no repeat is defined")
     seed = seeds[args.repeat]
     folder = (
         args.new

@@ -1,0 +1,24 @@
+struct Item {
+    id: i32
+    stock: i32
+}
+
+fn work(events: &Array<Item>) -> usize {
+    var changes = Array<Item>()
+    var pos: usize = 0
+    while pos + 1 < events.len {
+        let current = events[pos]
+        if current.id != events[pos + 1].id {
+            changes.push(current)
+        }
+        pos = pos + 1
+    }
+    var cursor: usize = 0
+    var total: usize = 0
+    while cursor < changes.len {
+        let previous = changes[cursor]
+        total = total + 1
+        cursor = cursor + 1
+    }
+    return total
+}
