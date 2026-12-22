@@ -10,16 +10,17 @@ from neighbor_cost import SOURCES, checked, levels, sc
 from versus_c.llvm01 import align_hint, loop_hint
 
 
-def schedule(candidate):
+def schedule(candidate, wide=False):
     pairs = (("llvm", "llvm"), ("llvm", candidate), ("quad", candidate))
-    return sc.schedule(
-        SOURCES, pairs, rounds=128, seed=201450 if candidate == "loop64" else 201440
-    )
+    seed = 201450 if candidate == "loop64" else 201440
+    return sc.schedule(SOURCES, pairs, rounds=128, seed=201452 if wide else seed)
 
 
-def validate(root, version, profile, candidate):
+def validate(root, version, profile, candidate, wide=False):
     p = profile()
-    groups = sc.replay(root, version, SOURCES, schedule(candidate), p.MODES, p.lower)
+    groups = sc.replay(
+        root, version, SOURCES, schedule(candidate, wide), p.MODES, p.lower
+    )
     baseline = {
         (r["module"], r["mode"]): r
         for r in sc.read(sc.HERE / f"unroll_cost{version}/builds.csv")
@@ -54,7 +55,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", required=True, type=int, choices=(17, 19))
     parser.add_argument("--data", type=Path)
-    parser.add_argument("--loop64", action="store_true")
+    series = parser.add_mutually_exclusive_group()
+    series.add_argument("--loop64", action="store_true")
+    series.add_argument(
+        "--wide", action="store_true", help="loop64 follow-up on LLVM 19"
+    )
     actions = parser.add_mutually_exclusive_group()
     actions.add_argument("--new", type=Path)
     actions.add_argument("--match", action="store_true")
@@ -62,12 +67,14 @@ def main():
     a = parser.parse_args()
     if not __debug__ or (a.new and (a.data or a.new.exists())):
         parser.error("keep assertions, use a fresh directory")
-    if a.loop64:
+    if a.wide and a.version != 19:
+        parser.error("--wide requires LLVM 19")
+    if a.loop64 or a.wide:
         profile, checker, candidate, prefix = (
             loop_hint.Cost,
             loop_hint.CostChecked,
             "loop64",
-            "loop",
+            "wide" if a.wide else "loop",
         )
     else:
         profile, checker, candidate, prefix = (
@@ -100,10 +107,10 @@ def main():
                         lib,
                         builds,
                         SOURCES,
-                        schedule(candidate),
+                        schedule(candidate, a.wide),
                         p.lower,
                     )
-    validate(root, a.version, profile, candidate)
+    validate(root, a.version, profile, candidate, a.wide)
 
 
 if __name__ == "__main__":
