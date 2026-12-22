@@ -44,7 +44,7 @@ python3 -S nova01.py versus_c/llvm01/close.nova --library --inspect --opt-ir --i
 
 ## Воспроизведение
 
-Из compiler. Первая команда только читает сохранённые числа. Для --match нужны jq и tiktoken с o200k_base. Для новой серии вместо --match указать --new с новым файлом.
+Из compiler. Первая команда только читает сохранённые числа. Для --match нужны jq и tiktoken с o200k_base. Для новой серии вместо --match указать --new с новым файлом. Для исторического --match и digit_ambiguity.py нужна история Git с `158000d`. Режим --new и digit_sites.py проверяют текущий компилятор, включая поле operands.
 
 ```sh
 python3 -S impact/digit_query.py
@@ -53,4 +53,4 @@ python3 -S impact/digit_ambiguity.py
 python3 impact/digit_sites.py
 ```
 
-Далее проверить [перенос свидетельства](DIGIT_SITES_CLI_PLAN.md) непосредственно в распознаватель. Стенд с временной подменой Python-функции в компилятор не переносить.
+Продолжение — [критерии D134](DIGIT_SITES_CLI_PLAN.md). Временная подмена Python-функции остаётся только на стенде.

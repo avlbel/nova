@@ -1,6 +1,7 @@
 """Preserve checked C when the signed split-sum guard cannot be proved."""
 
 import json
+from tempfile import TemporaryDirectory
 from pathlib import Path
 from unittest import TestCase
 
@@ -103,6 +104,29 @@ int main(void) {
                 facts = out.trace["work"]["digits"]
                 self.assertFalse(facts["applied"])
                 self.assertTrue(facts["reason"])
+
+    def test_operand_report_cli(self):
+        src = ONE.read_text().replace("2097152", "2097151", 1)
+        with TemporaryDirectory() as work:
+            path = Path(work) / "sample.nova"
+            path.write_text(src)
+            result = command(*ARGS, "--inspect", path)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            actual = json.loads(result.stdout)["work"]["ir"]["digits"]
+            self.assertEqual(
+                actual,
+                dict(
+                    applied=False,
+                    reason="same radix",
+                    operands=[
+                        ["21:35", 2097151],
+                        ["22:35", 2097152],
+                        ["23:28", 2097152],
+                        ["24:23", 2097152],
+                    ],
+                ),
+            )
+            self.assertEqual(result.stderr, "")
 
     def test_first_rejected_group(self):
         original = TWO.read_text()
