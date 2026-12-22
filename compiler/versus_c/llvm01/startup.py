@@ -197,9 +197,9 @@ def generate(tmp, root, versions, variants, cases, schedule, check, match):
     sc.write(root / "times.csv", samples)
 
 
-def replay(root, cases, schedule):
+def replay(root, cases, schedule, *, base=lay.BASE):
     env = json.loads((root / "env.json").read_text())
-    assert env["cpu"] == 0 and env["base"] == lay.BASE
+    assert env["cpu"] == 0 and env["base"] == base
     for (name, (text, args, rc)), r in zip(
         cases.items(), sc.read(root / "outputs.csv"), strict=True
     ):
