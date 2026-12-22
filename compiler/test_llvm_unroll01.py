@@ -51,3 +51,44 @@ class UnrollTests(unittest.TestCase):
         ir = self.p.lower(CODE + "\n" + extra, "quad")
         self.assertEqual(ir.count("!llvm.loop !"), 2)
         self.assertIn("!1 = distinct !{!1,", ir)
+
+
+class MatrixTests(unittest.TestCase):
+    def test_placements_are_independent(self):
+        from versus_c.llvm01 import unroll_matrix as matrix
+
+        focus = list(matrix.focus())
+        self.assertEqual(len(focus), 72)
+        self.assertEqual(len(set(focus)), len(focus))
+        for mode in matrix.VARIANTS:
+            self.assertIn(("c32", f"{mode}0"), focus)
+            self.assertIn(("c0", f"{mode}32"), focus)
+            self.assertIn((f"{mode}0", f"{mode}0"), focus)
+        for mode in unroll.CANDIDATES:
+            pairs = list(matrix.comparisons(mode, ("c", "llvm", "current")))
+            self.assertEqual(len(pairs), 28)
+            self.assertEqual(len(set(pairs)), len(pairs))
+            self.assertIn(("c16", f"{mode}48"), pairs)
+
+    def test_gate_requires_worst_position_and_all_controls(self):
+        from versus_c.llvm01.unroll_matrix import gate
+
+        keys = [
+            (d, t, f"{n}-{k}")
+            for d in range(3)
+            for t in range(2)
+            for n in range(3)
+            for k in range(3)
+        ]
+        data = {
+            m: dict.fromkeys(keys, 0.9)
+            for m in ("c", "gcc", "clang", "llvm", "joint", "route", "current")
+        }
+        self.assertEqual(gate(data, 32768), (18, 54, []))
+        data["c"][keys[0]] = 1.26
+        data["gcc"][keys[1]] = 1.11
+        data["clang"][keys[4]] = 1.12
+        data["current"] = dict.fromkeys(keys, 1.01)
+        self.assertEqual(
+            gate(data, 32769), (16, 54, ["memory", "max c", "median current"])
+        )

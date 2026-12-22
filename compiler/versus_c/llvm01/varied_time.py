@@ -89,7 +89,7 @@ class Study(ct.Study):
     def with_sanitizers(self, tmp):
         driver = tmp / "host.c"
         driver.write_bytes(self.driver_bytes)
-        for mode, kernel in self.cases["low"].kernels.items():
+        for mode, kernel in next(iter(self.cases.values())).kernels.items():
             if mode == "rust":
                 continue
             if kernel.backend == "llvm":
