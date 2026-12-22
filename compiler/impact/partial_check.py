@@ -77,6 +77,23 @@ def check(edges, missing, order):
         full.build(True)
         for k, r in result["checked"].items():
             assert full.info[k] == r
+    for name in NAMES:
+        subset = partial01.focus(result, name)
+        assert subset["focus"] == name and subset["status"] == result["status"]
+        assert subset["sha256"] == result["sha256"]
+        if name in expected:
+            assert not subset["checked"] and len(subset["unknown"]) == expected[name]
+            current = name
+            for _ in range(expected[name]):
+                edge = subset["unknown"][current]
+                assert edge == result["unknown"][current]
+                current = edge["callee"]
+            assert current not in NAMES
+        else:
+            assert not subset["unknown"] and subset["checked"] == {
+                name: result["checked"][name]
+            }
+    assert partial01.focus(result, "absent") is None
     return len(expected)
 
 
