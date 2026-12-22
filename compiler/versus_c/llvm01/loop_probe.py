@@ -29,6 +29,10 @@ def loop_bytes(folder):
     loop = body[offset : offset + 118]
     # The short backward jump must target the add at the start of these bytes.
     assert len(loop) == 118 and loop.endswith(BACK)
+    # The forward conditional exits to the same instruction before padding.
+    # Check its exact target before excluding only the relative displacement.
+    assert loop[7:9] == bytes.fromhex("0f 84")
+    assert offset + 13 + int.from_bytes(loop[9:13], "little", signed=True) == 0x36
     return dict(
         section=size,
         alignment=align,
@@ -37,6 +41,7 @@ def loop_bytes(folder):
         body=sc.digest(body),
         loop_offset=offset,
         hot=sc.digest(loop),
+        normalized=sc.digest(loop[:9] + loop[13:]),
     ), symbols
 
 
@@ -84,6 +89,7 @@ def check(tmp, version, p):
                     enough=enough,
                 )
             )
+    assert len({r["normalized"] for r in rows}) == 1
     return rows
 
 
