@@ -5,7 +5,7 @@ from statistics import median
 
 from align_probe import cases
 from unroll_time import GAPS, KIND, ct, levels, lt, pct, runtime, vc, vt
-from versus_c.llvm01 import align_hint
+from versus_c.llvm01 import align_hint, align_limits
 
 PEERS = ("cpp", "rust", "goose", "llvm", "current", "quad")
 POSITIONS = (0, 32)
@@ -93,6 +93,7 @@ def report(groups):
         "peak KiB", max(max(a, b) for rows in groups.values() for _, _, _, a, b in rows)
     )
     for g in POSITIONS:
+        failures = []
         for mode in ("c", *PEERS):
             rows = {
                 k: v
@@ -101,6 +102,12 @@ def report(groups):
                 and k[3] in ({f"c{j}" for j in GAPS} if mode == "c" else {f"{mode}{g}"})
             }
             assert len(rows) == (128 if mode == "c" else 32)
+            failures.extend(
+                (mode, reason)
+                for reason in align_limits.violations(
+                    mode, [v[0] for v in rows.values()]
+                )
+            )
             worst = max(rows, key=lambda k: rows[k][0])
             print(
                 g,
@@ -122,6 +129,7 @@ def report(groups):
                     ),
                     "/32",
                 )
+        print(g, "violations", failures)
 
 
 if __name__ == "__main__":
