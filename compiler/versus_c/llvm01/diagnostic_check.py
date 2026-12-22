@@ -8,7 +8,7 @@ import subprocess as sp
 import sys
 from tempfile import TemporaryDirectory
 
-from diagnostic_cost import BASE, NEW, MOVE_BASE, MOVE_NEW, MOVED, branches, s
+from diagnostic_cost import MOVED, branches, s, study, study_flags
 from detach_check import sources
 
 
@@ -38,8 +38,8 @@ def corpus(moves):
         )
 
 
-def check(tmp, moves=False):
-    first, second = (MOVE_BASE, MOVE_NEW) if moves else (BASE, NEW)
+def check(tmp, args):
+    first, second, _, _ = study(args)
     trees = s.install(tmp, dict(base=s.files(first), related=s.files(second)))
     base, new = trees["base", "warm"], trees["related", "warm"]
     src = tmp / "input.nova"
@@ -49,7 +49,7 @@ def check(tmp, moves=False):
         ("LLVM", ["--backend", "llvm"]),
     ):
         totals = Counter()
-        for name, library, text in corpus(moves):
+        for name, library, text in corpus(args.moves or args.reach):
             src.write_text(text, encoding="utf-8")
             opts = flags + (["--library"] if library else [])
             original = invoke(base, src, opts)
@@ -65,12 +65,12 @@ def check(tmp, moves=False):
                 assert row["source"] == src.name and isinstance(row["related"], list)
                 line = "{source}: {pos}: {code}: {message}\n".format(**row)
                 assert line.encode() == original[2], (mode, name, library)
-                if moves:
+                if args.moves or args.reach:
                     prev_rc, prev_out, prev_err = invoke(
                         base, src, [*opts, "--diagnostics=json"]
                     )
                     assert (prev_rc, prev_out) == (rc, out)
-                    if row["code"] == "E_MOVE":
+                    if args.moves and row["code"] == "E_MOVE":
                         assert row["related"] and dict(row, related=[]) == json.loads(
                             prev_err
                         )
@@ -91,7 +91,7 @@ if __name__ == "__main__":
     if not __debug__:
         sys.exit("keep assertions")
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--moves", action="store_true")
+    study_flags(parser)
     args = parser.parse_args()
     with TemporaryDirectory() as work:
-        check(Path(work), args.moves)
+        check(Path(work), args)
