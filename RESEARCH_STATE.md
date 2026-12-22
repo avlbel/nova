@@ -1,5 +1,9 @@
 # Исследования Nova — передача в Codex
 
+## 22 декабря 2026 года по UTC. Две суммы журнала
+
+После [#176](https://github.com/avlbel/nova/pull/176) b037f3c, 850 тестов. [D124](compiler/versus_c/llvm01/CARRY.md), исходники 15aa69f и 830f723, две серии 6b2493a. Из compiler/versus_c/llvm01 запустить `python3 -S carry.py`, `python3 -S carry.py --repeat`, `python3 -S carry_control.py`. Две схемы проверены с независимым эталоном и ASan/UBSan, обе не прошли критерии. Оставить их в приложениях стенда. Следующая проверка — [векторный счётчик](compiler/versus_c/llvm01/TALLY_VECTOR_PLAN.md) по плану 5b0fffb.
+
 ## 22 декабря 2026 года по UTC. Проверка единичного шага при отборе
 
 После [#175](https://github.com/avlbel/nova/pull/175), eb67606. [D123](compiler/versus_c/llvm01/SELECT_COUNT.md), измерения 4900429, компилятор 5f00c9f, CLI a6e6a1f. Из compiler запустить `python3 -S -m unittest test_irselect01 test_ircount01`, в versus_c/llvm01 — `python3 -S tally_time.py`, `python3 -S tally_time.py --repeat`, `python3 -S tally_cli.py --match`. Оба порядка прошли пороги, 236 случаев проверены в трёх режимах. Исключение одного переполнения только на быстром пути при двух флагах даёт −24…−27% к D122 на длинном бинарном журнале, в пределах 1,3% от C по медианам. Rust быстрее в самом цикле. Ближайшая проверка — [разряды двух сумм](compiler/versus_c/llvm01/CARRY_PLAN.md) по плану 69347f7.
