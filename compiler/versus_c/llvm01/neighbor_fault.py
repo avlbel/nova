@@ -53,6 +53,8 @@ def verify(tmp, version, p):
         ir = exercise(tmp, kind, version, p, text, p.MODES, cases)
         if kind == "live":
             assert ir["trim"] == ir["route"] and ir["joint"] == ir["narrow"]
+            if "current" in ir:
+                assert ir["current"] == ir["joint"]
         else:
             assert len(set(ir.values())) == len(p.MODES)
 
@@ -61,9 +63,15 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--version", type=int, required=True, choices=(17, 19))
     parser.add_argument("--lib", type=Path)
+    parser.add_argument("--current", action="store_true")
     args = parser.parse_args()
     if not __debug__:
         parser.error("keep assertions")
     lt.lc.sc.select(args.version, args.lib)
-    with TemporaryDirectory() as work, levels.profiles(neighbor.Checked) as p:
+    with (
+        TemporaryDirectory() as work,
+        levels.profiles(
+            neighbor.CurrentChecked if args.current else neighbor.Checked
+        ) as p,
+    ):
         verify(Path(work), args.version, p)

@@ -51,3 +51,19 @@ class NeighborTests(unittest.TestCase):
         self.assertIn("trunc i8", ir)
         padded = CODE.replace("id: i32", "id: bool")
         self.assertEqual(p.lower(padded, "joint"), p.lower(padded, "route"))
+
+    def test_exact_current_read(self):
+        p = neighbor.Current()
+        self.assertIn("icmp uge", p.lower(CODE, "joint"))
+        self.assertNotIn("icmp uge", p.lower(CODE, "current"))
+        for old, new in (
+            ("return write", "return read"),
+            ("let item = items[read]", "let item = items[read + 1]"),
+        ):
+            text = CODE.replace(old, new)
+            self.assertEqual(p.lower(text, "current"), p.lower(text, "joint"))
+        for text in (
+            CODE.replace("return write", "let x = items[write]\n    return write"),
+            CODE.replace("items[read + 1]", "items[read + 2]"),
+        ):
+            self.assertEqual(p.lower(text, "current").count("icmp uge"), 1)

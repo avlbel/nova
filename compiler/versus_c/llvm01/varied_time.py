@@ -259,6 +259,9 @@ def summary(groups, target="route", controls=ct.MODES):
         if "route" in by:
             values = list(by["route"].values())
             ok = ok and median(values) <= 1.05 and max(values) <= 1.25
+        if "joint" in by:
+            values = list(by["joint"].values())
+            ok = ok and median(values) <= 1.0 and max(values) <= 1.25
         all_ok.append(ok)
         print("gate", gap, passed, fast, ok)
     for m in controls:

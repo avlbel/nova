@@ -139,3 +139,34 @@ class Profile(short_passes.Short):
 
 class Checked(Profile, short_passes.Checked):
     pass
+
+
+class CurrentRows(Rows):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, variant="joint", **kwargs)
+        self.current_id = None
+        if self.bound:
+            (body,) = self.ir.ops[self.plan.loop].regions
+            first = self.ir.ops[self.ir.regions[body][0]]
+            (current,) = self.ir.inputs(first)
+            self.current_id = current.id
+
+    def guard_index(self, v, index, at, ref):
+        if v.id == self.current_id:
+            return
+        return super().guard_index(v, index, at, ref)
+
+
+class Current(Profile):
+    MODES = (*Profile.MODES, "current")
+    settings = {**Profile.settings, "current": Profile.settings["joint"]}
+
+    def lower(self, text, mode):
+        if mode != "current":
+            return super().lower(text, mode)
+        self.mode = mode
+        return cursor.lower(text, "both", rows=CurrentRows)
+
+
+class CurrentChecked(Current, short_passes.Checked):
+    pass

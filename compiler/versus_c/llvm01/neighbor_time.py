@@ -9,10 +9,14 @@ from varied_time import GAPS, ct, levels, lt, runtime, vc
 from versus_c.llvm01 import neighbor
 
 
+def controls(target):
+    return (*vt.MODES, "joint") if target == "current" else vt.MODES
+
+
 def comparisons(target):
     for gap in GAPS:
         r = f"{target}{gap}"
-        for m in vt.MODES:
+        for m in controls(target):
             yield f"{m}{gap}", r
         yield f"{target}0", r
 
@@ -24,11 +28,15 @@ class Study(vt.Study):
     def reference(self, kind, version, builds):
         previous = runtime.HERE / f"varied_{kind}{version}"
         peers = [r for r in builds if r["base"] != self.variant]
+        prefix = "neighbor"
+        if self.variant == "current":
+            previous = runtime.HERE / f"neighbor_joint{version}"
+            prefix = "current"
         runtime.match(previous, peers)
-        vt.reference(kind, version, peers)
+        vt.reference(kind, version, [r for r in peers if r["base"] != "joint"])
         expected = next(
             row
-            for row in runtime.read(runtime.HERE / f"neighbor_cost{version}/builds.csv")
+            for row in runtime.read(runtime.HERE / f"{prefix}_cost{version}/builds.csv")
             if row["module"] == kind and row["mode"] == self.variant
         )
         new = [r for r in builds if r["base"] == self.variant]
@@ -60,19 +68,25 @@ class Study(vt.Study):
 
 def make(target, version, p):
     kind = "adjacent"
+    extra = target == "current"
+    seed = (
+        (201429 + int(version == 17))
+        if extra
+        else (201422 + neighbor.CANDIDATES.index(target) + (3 if version == 17 else 0))
+    )
     study = Study(
         {
             name: vt.workload(
                 kind,
                 density,
                 lt.program(p),
-                modes=(*vt.MODES, target),
+                modes=(*controls(target), target),
                 comparisons=partial(comparisons, target),
             )
             for name, density in ct.TASKS.items()
         },
-        201422 + neighbor.CANDIDATES.index(target) + (3 if version == 17 else 0),
-        48,
+        seed,
+        40 if extra else 48,
         vc.driver(kind),
     )
     study.kind, study.version, study.variant = kind, version, target
@@ -82,12 +96,14 @@ def make(target, version, p):
 if __name__ == "__main__":
     version = int(os.getenv("LEVEL_VERSION", "19"))
     target = os.environ["VARIANT"]
-    if version not in (17, 19) or target not in neighbor.CANDIDATES:
+    if version not in (17, 19) or target not in (*neighbor.CANDIDATES, "current"):
         raise ValueError("specify VARIANT and LEVEL_VERSION")
-    with levels.profiles(neighbor.Profile) as p:
+    with levels.profiles(
+        neighbor.Current if target == "current" else neighbor.Profile
+    ) as p:
         study = make(target, version, p)
         runtime.cli(
             study,
             runtime.HERE / f"neighbor_{target}{version}",
-            partial(vt.summary, target=target, controls=vt.MODES),
+            partial(vt.summary, target=target, controls=controls(target)),
         )

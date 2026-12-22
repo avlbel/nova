@@ -10,7 +10,10 @@ from short_cost import checked, levels, sc
 from versus_c.llvm01 import neighbor
 
 
-MODES = neighbor.Profile.MODES
+class Cost(neighbor.Current):
+    MODES = ("llvm", "joint", "current")
+
+
 SOURCES = {
     k: v
     for k, v in sc.stage_cases.sources().items()
@@ -18,23 +21,34 @@ SOURCES = {
 }
 
 
-def schedule():
+def schedule(profile):
     return sc.schedule(
-        SOURCES, tuple(("llvm", m) for m in MODES), rounds=128, seed=201421
+        SOURCES,
+        tuple(("llvm", m) for m in profile.MODES),
+        rounds=128,
+        seed=201428 if profile is Cost else 201421,
     )
 
 
-def validate(root, version):
-    p = neighbor.Profile()
-    groups = sc.replay(root, version, SOURCES, schedule(), MODES, p.lower)
+def validate(root, version, profile):
+    p = profile()
+    groups = sc.replay(root, version, SOURCES, schedule(profile), p.MODES, p.lower)
     baseline = {
         (r["module"], r["mode"]): r
         for r in sc.read(sc.HERE / f"short{version}/builds.csv")
     }
+    if profile is Cost:
+        baseline.update(
+            {
+                (r["module"], r["mode"]): r
+                for r in sc.read(sc.HERE / f"neighbor_cost{version}/builds.csv")
+            }
+        )
     for row in sc.read(root / "builds.csv"):
         key, mode = row["module"], row["mode"]
-        if mode in ("llvm", "route") or key != "adjacent":
-            ref = baseline[key, "llvm" if mode == "llvm" else "route"]
+        control = mode in ("llvm", "route") or (profile is Cost and mode == "joint")
+        if control or key != "adjacent":
+            ref = baseline[key, mode if control else "route"]
             assert all(
                 row[field] == ref[field]
                 for field in ("ir", "obj", "optimized", "pipeline")
@@ -55,6 +69,7 @@ def main():
     parser.add_argument("--version", required=True, type=int, choices=(17, 19))
     parser.add_argument("--lib", type=Path)
     parser.add_argument("--data", type=Path)
+    parser.add_argument("--current", action="store_true")
     g = parser.add_mutually_exclusive_group()
     g.add_argument("--new", type=Path)
     g.add_argument("--match", action="store_true")
@@ -63,14 +78,15 @@ def main():
     if not __debug__ or (a.new and (a.data or a.new.exists())):
         parser.error("keep assertions, use fresh directories")
     version = a.version
-    root = a.new or a.data or sc.HERE / f"neighbor_cost{version}"
+    profile = Cost if a.current else neighbor.Profile
+    verifier = neighbor.CurrentChecked if a.current else neighbor.Checked
+    prefix = "current" if a.current else "neighbor"
+    root = a.new or a.data or sc.HERE / f"{prefix}_cost{version}"
     if a.new or a.match or a.check:
         lib = sc.select(version, a.lib)
         with TemporaryDirectory() as work:
             tmp = Path(work)
-            builds = checked(
-                tmp, SOURCES, version, None, neighbor.Profile, neighbor.Checked
-            )
+            builds = checked(tmp, SOURCES, version, None, profile, verifier)
             for row in builds:
                 if row["module"] == "adjacent":
                     print(row["mode"], row["text"], row["obj"][:12])
@@ -85,11 +101,18 @@ def main():
                 ] == sc.digest(lib.read_bytes())
                 print("matched", len(builds))
             if a.new:
-                with levels.profiles(neighbor.Profile) as p:
+                with levels.profiles(profile) as p:
                     sc.run(
-                        tmp, root, version, lib, builds, SOURCES, schedule(), p.lower
+                        tmp,
+                        root,
+                        version,
+                        lib,
+                        builds,
+                        SOURCES,
+                        schedule(profile),
+                        p.lower,
                     )
-    validate(root, version)
+    validate(root, version, profile)
 
 
 if __name__ == "__main__":

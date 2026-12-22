@@ -39,7 +39,7 @@ def check(tmp, version, p):
                 run(cc, src)
         for mode in p.MODES:
             ir = p.lower(text, mode)
-            assert ("sub nuw i64" in ir) == (mode in ("trim", "joint"))
+            assert ("sub nuw i64" in ir) == (mode in ("trim", "joint", "current"))
             obj = tmp / "code.o"
             sc.build.write_object(ir, obj)
             run("cc", obj)
@@ -52,9 +52,15 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--version", required=True, type=int, choices=(17, 19))
     parser.add_argument("--lib", type=Path)
+    parser.add_argument("--current", action="store_true")
     a = parser.parse_args()
     if not __debug__:
         parser.error("keep assertions")
     sc.select(a.version, a.lib)
-    with TemporaryDirectory() as work, levels.profiles(neighbor.Checked) as p:
+    with (
+        TemporaryDirectory() as work,
+        levels.profiles(
+            neighbor.CurrentChecked if a.current else neighbor.Checked
+        ) as p,
+    ):
         check(Path(work), a.version, p)
