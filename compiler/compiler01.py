@@ -489,7 +489,9 @@ class Function:
         self.reads = set()
         self.writes = set()
         self.returns = set()
-        self.moved = set()
+        # A key means possibly moved. Values retain the transfer sites from
+        # alternative arms so an error can explain the conservative join.
+        self.moved = {}
         self.array_moves = []
         self.pending = []
         self.loops = []
@@ -601,7 +603,8 @@ class Function:
         if x not in self.env:
             raise Error(p, "unknown variable " + x)
         if x in self.moved:
-            raise Error(p, "use after move: " + x, "E_MOVE")
+            sites = tuple(dict(role="move", pos=pos, name=x) for pos in self.moved[x])
+            raise Error(p, "use after move: " + x, "E_MOVE", related=sites)
         return self.env[x]
 
     def touch(self, v, write, p, append=False):
@@ -822,13 +825,15 @@ class Function:
                 else:
                     self.touch(v, False, p)
                 if unique(v.t) or owner(v.t):
-                    if any(a[0] in loop for loop in self.loops):
-                        raise Error(p, "move across loop", "E_MOVE")
+                    for scope, header in reversed(self.loops):
+                        if a[0] in scope:
+                            site = dict(role="loop", pos=header, name=a[0])
+                            raise Error(p, "move across loop", "E_MOVE", related=(site,))
                     if unique(v.t) and deref(v.t) == "Array<String>":
                         self.touch(v, True, p)
                     if owner(v.t):
                         self.touch(Value(v.t, v.c, v.roots, v.via, True), True, p)
-                    self.moved.add(a[0])
+                    self.moved[a[0]] = (p,)
                 result = self.temp(
                     v.t, v.c, v.roots if v.t.startswith("&") else frozenset(), v.path
                 )
@@ -1267,7 +1272,13 @@ class Function:
                 no = self.block(a[2], future)
                 self.facts = parent
                 self.emit("}")
-                self.moved |= moved
+                # The else state is current. Prepend the then locations
+                # in source order. A move before the if occurs in both
+                # arms unchanged, and must be reported only once.
+                for name, sites in moved.items():
+                    other = self.moved.get(name, ())
+                    if sites != other:
+                        self.moved[name] = sites + other
                 exits = yes and no
             else:
                 scan = self.scans.get(id(s))
@@ -1276,7 +1287,7 @@ class Function:
                     scan = None
                 if scan:
                     self.scan(scan)
-                self.loops.append(set(self.env))
+                self.loops.append((set(self.env), p))
                 self.loop_frames.append(len(self.frames))
                 self.emit("for(;;){")
                 bindings = []
@@ -1311,6 +1322,7 @@ class Function:
             self.unwind(len(self.frames) - 1)
         self.frames.pop()
         self.env = saved
-        self.moved.intersection_update(saved)
+        if self.moved:
+            self.moved = {k: v for k, v in self.moved.items() if k in saved}
         self.live = live_after
         return exits
