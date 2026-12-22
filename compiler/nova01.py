@@ -77,10 +77,14 @@ def main():
                         help="disable removal of proven checks with --opt-ir")
     parser.add_argument("--no-compact", action="store_true",
                         help="disable automatic local Store specialization")
+    parser.add_argument("--store-layout", action="store_true",
+                        help="include local Store sizes and decisions with --inspect (C11, cc and nm)")
     args = parser.parse_args()
     if args.backend and len(args.backend) != 1:
         parser.error("choose only one --backend")
     native = args.backend == ["llvm"]
+    if args.store_layout and (not args.inspect or native):
+        parser.error("--store-layout requires --inspect with the C11 backend")
     if native:
         if args.emit_c or args.opt_ir or args.opt_ranges or args.no_compact:
             parser.error("--backend llvm excludes C emission and C optimization flags")
@@ -150,6 +154,10 @@ def main():
             return 0
         out = checked_output(parser, args)
         if args.inspect or args.emit_c:
+            if args.store_layout:
+                from store_layout01 import report as store_report
+                for name, entries in store_report(comp, code).items():
+                    comp.info[name]["store_layout"] = entries
             if args.inspect and args.opt_ir:
                 for name, result in comp.trace.items():
                     comp.info[name]["ir"] = report(result, graphs[name], fusion)
