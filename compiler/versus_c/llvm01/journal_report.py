@@ -64,11 +64,16 @@ def report(folder, schedule, rounds):
     print("cell: [median AB BA early late Q1 Q3] % wins A_ns B_ns")
     groups = defaultdict(list)
     noise = defaultdict(int)
+    share = defaultdict(list)
     for (link, key, ref), rows in sorted(cells.items()):
         s = inputs[key]
         assert (
             len(rows) == rounds and sum(r["order"] == "AB" for r in rows) == rounds // 2
         )
+        if ref == "llvm":
+            share[link, int(s["n"]), s["fmt"]].append(
+                median(int(r["Akernel"]) / int(r["Afull"]) for r in rows)
+            )
         for field in ("kernel", "full"):
             ratios, wins = stats(rows, field)
             groups[link, int(s["n"]), s["fmt"], ref, field].append(ratios)
@@ -90,6 +95,13 @@ def report(folder, schedule, rounds):
     for link in LINKS:
         for n in (4096, LIMIT):
             for fmt in FORMATS:
+                print(
+                    link,
+                    n,
+                    fmt,
+                    "stock kernel share %",
+                    round(100 * median(share[link, n, fmt]), 2),
+                )
                 for field in ("kernel", "full"):
                     xs = [groups[link, n, fmt, ref, field] for ref in MODES]
                     assert all(len(g) == 4 for g in xs)
