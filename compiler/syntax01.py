@@ -6,8 +6,9 @@ from dataclasses import dataclass
 
 
 class Error(ValueError):
-    def __init__(self, pos, message, code="E_TYPE"):
+    def __init__(self, pos, message, code="E_TYPE", *, related=()):
         self.pos, self.code, self.message = pos, code, message
+        self.related = related
         super().__init__(f"{pos}: {code}: {message}")
 
 
