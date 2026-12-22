@@ -1,0 +1,33 @@
+struct Item {
+    id: i32
+    stock: i32
+}
+
+struct Stats {
+    count: usize
+    time_high: i32
+    time_low: i32
+}
+
+fn work(items: &Array<Item>) -> Stats {
+    var count: usize = 0
+    var i: usize = 0
+    var th: i32 = 0
+    var tl: i32 = 0
+    while i + 1 < items.len {
+        let row = items[i]
+        if row.id != items[i + 1].id {
+            count = count + 1
+            th = th + row.stock / 2097152
+            tl = tl + row.stock % 2097152
+            th = th + tl / 2097152
+            tl = tl % 2097152
+        }
+        i = i + 1
+    }
+    return Stats {
+        count: count,
+        time_high: th,
+        time_low: tl
+    }
+}

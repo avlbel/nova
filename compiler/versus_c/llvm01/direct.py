@@ -88,10 +88,13 @@ def run(
     archive="direct19",
     sample_source=None,
     check_inputs=None,
+    reference=data.model,
+    extra_cases=extremes,
+    driver_source=driver,
 ):
     paths, builds, costs = builder(root, args.sanitize)
-    data.validate(root, paths, immutable=immutable)
-    extremes(root, paths, immutable)
+    data.validate(root, paths, immutable=immutable, reference=reference)
+    extra_cases(root, paths, immutable)
     sample = sample_source or data.samples
     inputs = {s["key"]: s for s in sample(root, paths, immutable=immutable)}
     if check_inputs:
@@ -107,7 +110,9 @@ def run(
         return
     assert len(paths) == len(modes) * len(LINKS)
     env = journal.metadata(root)
-    env.update(seed=seed, rounds=rounds, driver=runtime.digest(driver().encode()))
+    env.update(
+        seed=seed, rounds=rounds, driver=runtime.digest(driver_source().encode())
+    )
     if args.match:
         assert strings(builds) == runtime.read(folder / "builds.csv")
         assert strings(inputs.values()) == runtime.read(folder / "inputs.csv")
