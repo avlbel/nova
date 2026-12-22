@@ -112,7 +112,17 @@ def consumer(ir, tmp, initial, node, result):
     return row, actions
 
 
-def plan(ir, f):
+def unit_count(ir, initial, actions, result):
+    if len(initial) != 2 or len(actions) != 1 or not zero(ir, initial[1]):
+        return None
+    acc = initial[1]
+    add, target = ir.inputs(actions[0])
+    if read(target, acc) and step(ir, add, acc) and read(ir.inputs(result)[0], acc):
+        return add
+    return None
+
+
+def plan(ir, f, prove_count):
     args = [v for v in ir.ops if v.op == "param"]
     require(len(args) == 1 and args[0].type.startswith("&Array<"), "immutable input")
     source = args[0]
@@ -142,6 +152,22 @@ def plan(ir, f):
     end = span(second)[1]
     array = f"v_{source.tag}"
     frame = f"v_{tmp.tag}.frame"
+    lo, hi = span(actions[0])[0], span(actions[-1])[1]
+    fold_lines = code[lo:hi]
+    info = {}
+    addition = unit_count(ir, initial, actions, result) if prove_count else None
+    if addition:
+        # After k neighbor tests this counter is at most k, and there
+        # are at most max(len-1, 0) tests. Keep the fallback untouched.
+        matches = [
+            i
+            for i, site_id in f.arithmetic_sites.items()
+            if site_id == ir.sites[addition.id]
+        ]
+        if len(matches) == 1 and lo <= matches[0] < hi and code[matches[0]]:
+            fold_lines[matches[0] - lo] = ""
+            info["count_site"] = addition.site
+
     # Open the frame even for an empty input. Only the producer is total:
     # at most n-(n!=0) pushes, with no later effect or possible overflow.
     # Initializers moved ahead of it are scalar literals. The original loop
@@ -154,7 +180,7 @@ def plan(ir, f):
         "for (size_t nova_select_i=0; nova_select_i+1<nova_select_n; ++nova_select_i) {",
         f"const {f.ct(record)} v_{row.tag}={array}->data[nova_select_i];",
         f"if (v_{row.tag}.f_{lhs} {op} {array}->data[nova_select_i+1].f_{rhs}) {{",
-        *code[span(actions[0])[0] : span(actions[-1])[1]],
+        *fold_lines,
         "}",
         "}",
         "} else {",
@@ -170,6 +196,7 @@ def plan(ir, f):
         fold=second.site,
         guard="max(len-1,0) <= free",
         accumulators=len(initial) - 1,
+        **info,
     )
 
 
@@ -179,7 +206,7 @@ class SelectionOutput(Output):
         if self._store_plan(k) is not None:
             return f
         try:
-            code, details = plan(self.graphs[k], f)
+            code, details = plan(self.graphs[k], f, self.select_count)
         except Keep as reason:
             self.trace[k]["selection"] = {"reason": str(reason)}
         else:

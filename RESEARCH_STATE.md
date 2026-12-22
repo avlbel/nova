@@ -1,5 +1,9 @@
 # Исследования Nova — передача в Codex
 
+## 22 декабря 2026 года по UTC. Проверка единичного шага при отборе
+
+После [#175](https://github.com/avlbel/nova/pull/175), eb67606. [D123](compiler/versus_c/llvm01/SELECT_COUNT.md), измерения 4900429, компилятор 5f00c9f, CLI a6e6a1f. Из compiler запустить `python3 -S -m unittest test_irselect01 test_ircount01`, в versus_c/llvm01 — `python3 -S tally_time.py`, `python3 -S tally_time.py --repeat`, `python3 -S tally_cli.py --match`. Оба порядка прошли пороги, 236 случаев проверены в трёх режимах. Исключение одного переполнения только на быстром пути при двух флагах даёт −24…−27% к D122 на длинном бинарном журнале, в пределах 1,3% от C по медианам. Rust быстрее в самом цикле. Ближайшая проверка — [разряды двух сумм](compiler/versus_c/llvm01/CARRY_PLAN.md) по плану 69347f7.
+
 ## 22 декабря 2026 года по UTC. Перенос отбора в C11 по запросу
 
 После [#174](https://github.com/avlbel/nova/pull/174). [D122](compiler/versus_c/llvm01/SELECT_CLI.md), CLI `3b02666`, данные `54ea989` и `81b27c7`. Из `compiler` — `python3 -S -m unittest test_irselect01` и `python3 -S nova01.py --library --inspect --opt-ir --ir-fusion select versus_c/llvm01/selected.nova`. Из `versus_c/llvm01` — `python3 -S select_count.py`, `python3 -S select_cli.py --match`. Проверены 236 случаев, 840 пар CLI, отказы и инструментированные сборки. На длинном бинарном журнале подсчёт переходов быстрее поэтапного на 18–22%, медленнее прямого C на 26–40%. Следующий шаг — проверка доказанного инкремента по [плану D123](compiler/versus_c/llvm01/SELECT_COUNT_PLAN.md).
