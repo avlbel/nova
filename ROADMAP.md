@@ -36,7 +36,7 @@
 | Экспериментальный Python API | [Эффекты](compiler/effects01.py), [диапазоны вызовов](compiler/propagate01.py) | Сопоставить общие доказательства и порядок проходов |
 | Исследовательские стенды | [Once](compiler/versus_c/pipeline/PROOFS.md), [Carry и Private](compiler/versus_c/records/FIELDS.md), [Prefix и Forward](compiler/versus_c/records/PREFIX.md) | [Общее размещение](compiler/versus_c/records/LINKED.md) и [ширина аргумента](compiler/versus_c/records/WIDTH.md) проверены. Проверены [условные факты на IR](compiler/versus_c/integration/FIELD.md), [Project](compiler/versus_c/integration/PROJECT.md) и [Capture](compiler/versus_c/integration/CAPTURE.md). Перенесён вариант Capture, остальные версии остаются в стендах |
 
-1. **Ближайшая задача.** После [D126](compiler/versus_c/llvm01/TALLY_POINTER.md) проверить [широкое накопление](compiler/versus_c/llvm01/WIDE_SUM_PLAN.md) для сумм из D120 с точным сохранением наблюдаемых разрядов i32. Для смешанных модулей LLVM пока сохранять отказ. В project остаются цена выпуска объекта, page в GCC и clock в Clang (D70), в split — объём запасного пути (D65).
+1. **Ближайшая задача.** После [D127](compiler/versus_c/llvm01/WIDE_SUM.md) проверить [однократный обход с интервалом](compiler/versus_c/llvm01/DIGIT_INTERVAL_PLAN.md) для наблюдаемых разрядов. Для смешанных модулей LLVM пока сохранять отказ. В project остаются цена выпуска объекта, page в GCC и clock в Clang (D70), в split — объём запасного пути (D65).
 2. **Перенос.** Согласовать общие факты о диапазонах, эффектах и зависимостях. Подключать проходы по одному через явно выбираемый режим. Сохранить возможность отключить каждый проход для диагностики и воспроизвести обычную сборку. При недостаточном доказательстве сохранять исходный путь.
 3. **Приёмка.** Через один и тот же компилятор прогнать накопленные наборы по [методике](BENCHMARKS.md). Сравнить со штатной сборкой и ручным C, проверить также C++, Rust и доступные альтернативы. Заранее задать пороги, измерить время, память, размер бинарника, стоимость сборки и отказа. Сверить результаты, наблюдаемые эффекты, первую ошибку, лимиты памяти и сведения для агента. Отдельно проверить короткие и длинные входы на разных компиляторах и процессорах.
 4. **Включение по умолчанию.** Принимать отдельное решение для каждого прошедшего проверку преобразования. Зафиксировать ограничения, способ отключения и регрессионные тесты. Обновить [руководство](compiler/NOVA01.md) и [архитектуру](ARCHITECTURE.md).
@@ -130,7 +130,7 @@
 ## Стартовый запрос для следующей сессии
 
 ```text
-Продолжаем Nova на русском. Изучи AGENTS.md и материалы передачи, раздел интеграции ROADMAP.md и TALLY_VECTOR.md в compiler/versus_c/llvm01. Сверь Git и окружение. Из compiler запусти python3 -S -m unittest test_irselect01 test_ircount01. В versus_c/llvm01 выполни python3 -S vector_time.py и python3 -S vector_time.py --repeat.
+Продолжаем Nova на русском. Изучи AGENTS.md и материалы передачи, раздел интеграции ROADMAP.md и WIDE_SUM.md в compiler/versus_c/llvm01. Сверь Git и окружение. В versus_c/llvm01 запусти python3 -S digit_check.py, python3 -S digit_time.py и python3 -S digit_time.py --stress --repeat.
 
-Проверь широкое накопление по compiler/versus_c/llvm01/WIDE_SUM_PLAN.md. Сверь каждое поле, ошибки, лимиты и худший случай. Сравни полное время и ядро, отказы и стоимость сборки. Не меняй умолчаний.
+Проверь однократный обход по compiler/versus_c/llvm01/DIGIT_INTERVAL_PLAN.md. Сравни полное время и ядро, отказы и стоимость сборки. Сохрани каждое поле, ошибки и лимиты. Не меняй умолчаний.
 ```

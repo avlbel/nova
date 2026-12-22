@@ -1,5 +1,9 @@
 # Исследования Nova — передача в Codex
 
+## 22 декабря 2026 года по UTC. Широкая сумма с сохранением видимых разрядов
+
+После [#179](https://github.com/avlbel/nova/pull/179), 10f8afd. [D127](compiler/versus_c/llvm01/WIDE_SUM.md) — код adf9652, обычные и крайние входы 3889973. В compiler/versus_c/llvm01 запустить `python3 -S digit_check.py`, `python3 -S digit_time.py --match` и `python3 -S digit_time.py --stress --repeat --match`. Подтверждена арифметика восстановления. В обычных условиях близко к C i64, на одной принятой строке ядро GCC вдвое медленнее прежней Nova, процесс до +14,55% на Clang. Не переносить. Следующий шаг — [D128](compiler/versus_c/llvm01/DIGIT_INTERVAL_PLAN.md) b74cb76, раздельные префикс и суффикс.
+
 ## 22 декабря 2026 года по UTC. Вынос указателя и векторизация
 
 После [#178](https://github.com/avlbel/nova/pull/178), a57fefc. [D126](compiler/versus_c/llvm01/TALLY_POINTER.md) — стенд 7cb94c1, данные 774a879, 90 112 пар, две задачи с одинаковым ABI. Из compiler/versus_c/llvm01 выполнить `python3 -S pointer_time.py --match` и `python3 -S pointer_time.py --cross --repeat --match`. Локальный указатель и OpenMP SIMD дали быстрый цикл GCC, но пройдена лишь одна из восьми проверок. В компилятор не переносить. Следующий шаг — [D127](compiler/versus_c/llvm01/WIDE_SUM_PLAN.md), план 3553562. Сравнить все поля пар и проверить худший случай обратного прохода.
