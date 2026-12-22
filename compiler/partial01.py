@@ -102,3 +102,15 @@ def focus(data, name):
         checked=checked,
         unknown=unknown,
     )
+
+
+def render(data, name):
+    """Preserve the full format unless an exact declaration was requested."""
+    import json
+
+    if name is None:
+        return json.dumps(data, indent=2) + "\n"
+    subset = focus(data, name)
+    if subset is not None:
+        return json.dumps(subset, separators=(",", ":")) + "\n"
+    return None
