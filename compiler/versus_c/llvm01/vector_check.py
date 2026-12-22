@@ -71,11 +71,15 @@ def layouts(variants):
             assert site and fallback(before) == fallback(after)
 
 
-def exact(tmp, sanitize, variants):
+def exact(tmp, sanitize, variants, source=checks.BASE, driver=EXACT):
     for variant in variants:
-        code, site = emit(checks.BASE, variant)
-        assert site and ("_mm_cmp" if variant == "sse2" else "#pragma omp") in code
-        (tmp / "exact.c").write_text(code + EXACT)
+        code, site = emit(source, variant)
+        assert site
+        if variant in vec.PLAIN:
+            assert "#pragma omp" not in code
+        else:
+            assert ("_mm_cmp" if variant == "sse2" else "#pragma omp") in code
+        (tmp / "exact.c").write_text(code + driver)
         for cc in ("gcc", "clang"):
             args = vec.flags(variant)
             if sanitize:
