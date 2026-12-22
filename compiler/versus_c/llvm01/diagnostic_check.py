@@ -24,8 +24,8 @@ def invoke(root, src, flags):
     return p.returncode, p.stdout, p.stderr
 
 
-def corpus(moves):
-    yield from sources()
+def corpus(moves, revision=None):
+    yield from sources(revision)
     if moves:
         yield "transfer", True, MOVED.decode()
         yield "many", True, branches().decode()

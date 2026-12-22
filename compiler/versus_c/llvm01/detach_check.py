@@ -22,15 +22,39 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def sources():
+def sources(revision=None):
     from owner_cases import cases
 
-    files = sp.check_output(
-        ["git", "ls-files", "-z", "--", "*.nova"], text=True, cwd=COMPILER
-    )
-    for path in sorted(filter(None, files.split("\0"))):
+    if revision is None:
+        files = sp.check_output(
+            ["git", "ls-files", "-z", "--", "*.nova"], text=True, cwd=COMPILER
+        )
+    else:
+        files = sp.check_output(
+            [
+                "git",
+                "ls-tree",
+                "-r",
+                "--full-tree",
+                "--name-only",
+                "-z",
+                revision + ":compiler",
+            ],
+            text=True,
+            cwd=COMPILER,
+        )
+    for path in sorted(f for f in files.split("\0") if f.endswith(".nova")):
+        text = (
+            (COMPILER / path).read_text()
+            if revision is None
+            else sp.check_output(
+                ["git", "show", revision + ":compiler/" + path],
+                text=True,
+                cwd=COMPILER,
+            )
+        )
         for library in (False, True):
-            yield path, library, (COMPILER / path).read_text()
+            yield path, library, text
     for c in cases():
         yield c.label, False, c.source
     for i, bad in enumerate(

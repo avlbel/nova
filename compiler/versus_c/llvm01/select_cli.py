@@ -34,10 +34,19 @@ CASES = {
 
 
 class Commands:
+    base, new = BASE, NEW
+    changed = ("journal", "changes")
+
+    def options(self, mode):
+        return ["--ir-fusion", "select"] if mode == "select" else []
+
+    def expected(self, text):
+        return generate(text)[0].encode()
+
     def __init__(self, tmp):
         self.tmp = tmp
         self.env = {"PATH": "", "PYTHONHASHSEED": "0"}
-        paths = s.install(tmp, {"base": s.files(BASE), "plain": s.files(NEW)})
+        paths = s.install(tmp, {"base": s.files(self.base), "plain": s.files(self.new)})
         self.roots = {k: paths[k, "warm"] for k in ("base", "plain")}
         self.roots["select"] = self.roots["plain"]
 
@@ -49,8 +58,7 @@ class Commands:
             flags += ["--diagnostics=json"]
         if library:
             flags += ["--library"]
-        if mode == "select":
-            flags += ["--ir-fusion", "select"]
+        flags += self.options(mode)
         cmd = [sys.executable, "-S", self.roots[mode] / "nova01.py", src.name, *flags]
         start = perf_counter_ns()
         p = sp.run(cmd, env=self.env, cwd=self.tmp, capture_output=True, timeout=30)
@@ -83,7 +91,7 @@ def audit(cli):
     additions = {
         f"versus_c/llvm01/{x}.nova" for x in ("direct", "selected", "select_count")
     }
-    for name, library, text in corpus(True):
+    for name, library, text in corpus(True, NEW):
         applies = library and text in (CHANGES, WIDE)
         for inspect in (False, True):
 
@@ -141,13 +149,11 @@ def collect(cli, root, seed, match):
                 )
             )
         assert refs[name, "base"] == refs[name, "plain"]
-        assert (refs[name, "plain"] != refs[name, "select"]) == (
-            name in ("journal", "changes")
-        )
-        assert refs[name, "select"][1] == generate(text)[0].encode()
+        assert (refs[name, "plain"] != refs[name, "select"]) == (name in cli.changed)
+        assert refs[name, "select"][1] == cli.expected(text)
     env = dict(
-        base=BASE,
-        new=NEW,
+        base=cli.base,
+        new=cli.new,
         cpu=0,
         python=platform.python_version(),
         os=platform.platform(),
@@ -178,11 +184,11 @@ def collect(cli, root, seed, match):
     s.sc.write(root / "times.csv", rows)
 
 
-def report(root, seed):
+def report(root, seed, cli_type=Commands):
     env = json.loads((root / "env.json").read_text())
     assert (env["base"], env["new"], env["seed"], env["rounds"]) == (
-        BASE,
-        NEW,
+        cli_type.base,
+        cli_type.new,
         seed,
         ROUNDS,
     )
