@@ -9,7 +9,7 @@ from journal_data import LIMIT
 from journal_report import pct, stats
 
 
-def report(folder, schedule, seed, rounds):
+def summarize(folder, schedule, seed, rounds, modes):
     def read(name):
         return runtime.read(folder / (name + ".csv"))
 
@@ -22,7 +22,7 @@ def report(folder, schedule, seed, rounds):
     peaks = defaultdict(int)
     assert (
         len(inputs) == 16
-        and len(builds) == len(MODES) * 2
+        and len(builds) == len(modes) * 2
         and len(costs) == 3 * len(builds)
     )
     for row, expected in zip(read("timing"), schedule(inputs, seed), strict=True):
@@ -92,6 +92,11 @@ def report(folder, schedule, seed, rounds):
             pct(median(r[0] for r in g)),
             pct(max(r[0] for r in g)),
         )
+    return groups, builds, peaks
+
+
+def report(folder, schedule, seed, rounds):
+    groups, _, peaks = summarize(folder, schedule, seed, rounds, MODES)
     for a, b in (("solo", "c"), ("orig", "c"), ("c", "nova")):
         passed = True
         for link in LINKS:

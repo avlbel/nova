@@ -37,7 +37,7 @@ PAIRS = (
 )
 
 
-def extremes(root, paths):
+def extremes(root, paths, immutable=IMMUTABLE):
     f = root / "extreme"
     for sign in (-1, 1):
         # Every timestamp decreases. Each subtotal exceeds signed i32.
@@ -48,24 +48,24 @@ def extremes(root, paths):
         assert sums[0] == data.LIMIT - 1 and all(abs(v) > 2**31 for v in sums[1:])
         for fmt in data.FORMATS:
             f.write_bytes(data.encode(raw, fmt))
-            data.check(paths, f, fmt, (sums, state), immutable=IMMUTABLE, raw=raw)
+            data.check(paths, f, fmt, (sums, state), immutable=immutable, raw=raw)
 
 
-def schedule(inputs, seed):
+def schedule(inputs, seed, rounds=ROUNDS, pairs=PAIRS):
     rng = Random(seed)
-    keys = list(product(inputs, LINKS, PAIRS))
-    first = {k: rng.sample(range(ROUNDS), ROUNDS // 2) for k in keys}
-    for r in range(ROUNDS):
+    keys = list(product(inputs, LINKS, pairs))
+    first = {k: rng.sample(range(rounds), rounds // 2) for k in keys}
+    for r in range(rounds):
         rng.shuffle(keys)
         for key in keys:
             yield r, *key, "AB" if r in first[key] else "BA"
 
 
-def measure(root, paths, inputs, seed):
+def measure(root, paths, inputs, seed, orderings=schedule):
     for case in inputs.values():
         for exe in paths.values():
             journal.invoke(root, exe, case)
-    for r, key, link, (a, b), order in schedule(inputs, seed):
+    for r, key, link, (a, b), order in orderings(inputs, seed):
         row = dict(round=r, key=key, link=link, a=a, b=b, order=order)
         for side in order:
             mode = a if side == "A" else b
@@ -74,11 +74,23 @@ def measure(root, paths, inputs, seed):
         yield row
 
 
-def run(args, root, folder, seed):
-    paths, builds, costs = build(root, args.sanitize)
-    data.validate(root, paths, immutable=IMMUTABLE)
-    extremes(root, paths)
-    inputs = {s["key"]: s for s in data.samples(root, paths, immutable=IMMUTABLE)}
+def run(
+    args,
+    root,
+    folder,
+    seed,
+    *,
+    builder=build,
+    modes=MODES,
+    immutable=IMMUTABLE,
+    rounds=ROUNDS,
+    orderings=schedule,
+    archive="direct19",
+):
+    paths, builds, costs = builder(root, args.sanitize)
+    data.validate(root, paths, immutable=immutable)
+    extremes(root, paths, immutable)
+    inputs = {s["key"]: s for s in data.samples(root, paths, immutable=immutable)}
 
     def strings(rows):
         return [{k: str(v) for k, v in row.items()} for row in rows]
@@ -87,9 +99,9 @@ def run(args, root, folder, seed):
     print(len(paths), "executables validated", flush=True)
     if args.sanitize:
         return
-    assert len(paths) == len(MODES) * len(LINKS)
+    assert len(paths) == len(modes) * len(LINKS)
     env = journal.metadata(root)
-    env.update(seed=seed, rounds=ROUNDS, driver=runtime.digest(driver().encode()))
+    env.update(seed=seed, rounds=rounds, driver=runtime.digest(driver().encode()))
     if args.match:
         assert strings(builds) == runtime.read(folder / "builds.csv")
         assert strings(inputs.values()) == runtime.read(folder / "inputs.csv")
@@ -97,16 +109,18 @@ def run(args, root, folder, seed):
         print("inputs, environment, builds and refusal matched")
     if args.new:
         if args.repeat:
-            assert strings(builds) == runtime.read(HERE / "direct19/builds.csv")
+            assert strings(builds) == runtime.read(HERE / archive / "builds.csv")
         folder.mkdir()
         (folder / "env.json").write_text(json.dumps(env, indent=2) + "\n")
         journal.write(folder, "builds", builds)
         journal.write(folder, "costs", costs)
         journal.write(folder, "inputs", inputs.values())
-        journal.write(folder, "timing", measure(root, paths, inputs, seed))
+        journal.write(folder, "timing", measure(root, paths, inputs, seed, orderings))
 
 
-if __name__ == "__main__":
+def main(
+    run, report, seeds=SEEDS, orderings=schedule, rounds=ROUNDS, archive="direct19"
+):
     if not __debug__:
         raise SystemExit("use Python without -O")
     parser = argparse.ArgumentParser()
@@ -117,11 +131,11 @@ if __name__ == "__main__":
     group.add_argument("--match", action="store_true")
     group.add_argument("--sanitize", action="store_true")
     args = parser.parse_args()
-    seed = SEEDS[args.repeat]
+    seed = seeds[args.repeat]
     folder = (
         args.new
         or args.folder
-        or HERE / ("direct19_repeat" if args.repeat else "direct19")
+        or HERE / (archive + "_repeat" if args.repeat else archive)
     )
     if args.new or args.match or args.sanitize:
         if args.new and (folder.exists() or os.sched_getaffinity(0) != {0}):
@@ -129,6 +143,10 @@ if __name__ == "__main__":
         with TemporaryDirectory() as tmp:
             run(args, Path(tmp), folder, seed)
     if not args.sanitize:
-        from direct_report import report
+        report(folder, orderings, seed, rounds)
 
-        report(folder, schedule, seed, ROUNDS)
+
+if __name__ == "__main__":
+    from direct_report import report
+
+    main(run, report)
