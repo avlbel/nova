@@ -6,11 +6,11 @@ import ir01
 from select_records import SelectionOutput
 
 
-def generate(text, variant=None):
+def generate(text, variant=None, *, backend=SelectionOutput):
     front = ir01.Frontend(text, compact=False)
     front.typed, front.functions = {}, {}
     front.build(library=True)
-    final = SelectionOutput(text, compact=True, _parsed=front.program)
+    final = backend(text, compact=True, _parsed=front.program)
     final.variant = variant
     final.narrow, final.trace, final.plans = Counter(), {}, {}
     final.eliminate, final.lookup, final.graphs = True, {}, {}
