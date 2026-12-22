@@ -146,7 +146,9 @@ def shared(path, mode, flags):
         )
 
 
-def build(root, sanitize=False):
+def build(
+    root, sanitize=False, *, variants=MODES, setup=prepare, emit=module, abi=None
+):
     flags = FLAGS + (SAN if sanitize else [])
     ref = runtime.read(HERE / "journal19/builds.csv")
     old = {(r["mode"], r["link"]): r for r in ref}
@@ -156,19 +158,19 @@ def build(root, sanitize=False):
         linker = shutil.which(LLD)
         assert linker
         (root / "ld.lld").symlink_to(Path(linker).absolute())
-    for mode in MODES:
+    for mode in variants:
         if sanitize and mode in (*FILTERS, "rust"):
             continue
         path = root / mode
         path.mkdir()
         (path / "host.c").write_text(driver())
-        src = prepare(path, mode)
+        src = setup(path, mode)
         binaries = {}
         for i in range(1 if sanitize else 4):
             start = perf_counter_ns()
-            module(path, mode, flags)
+            emit(path, mode, flags)
             t = perf_counter_ns()
-            shared(path, mode, flags)
+            shared(path, mode if abi is None else abi(mode), flags)
             end = perf_counter_ns()
             obj = digest(path / "work.o")
             for link in ["ld"] if sanitize else LINKS[:: 1 if i % 2 == 0 else -1]:
@@ -244,5 +246,6 @@ def build(root, sanitize=False):
             ("llvm", "solo"),
             ("nova", "pair"),
         ):
-            assert len({r["host"] for r in builds if r["mode"] in modes}) == 1
+            if set(variants).intersection(modes):
+                assert len({r["host"] for r in builds if r["mode"] in modes}) == 1
     return paths, builds, costs
