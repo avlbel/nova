@@ -36,10 +36,13 @@ def keys(selected):
     return sorted(full)
 
 
-class Repeat(wt.Study):
+class RepeatChecks:
+    def cells(self):
+        return keys(self.selected)
+
     def schedule(self):
         rng = Random(self.seed)
-        cells = keys(self.selected)
+        cells = self.cells()
         flips = {k: rng.sample([0, 1] * (self.rounds // 2), self.rounds) for k in cells}
         for i in range(self.rounds):
             for j, key in enumerate(rng.sample(cells, len(cells))):
@@ -104,6 +107,10 @@ class Repeat(wt.Study):
                 list(map(int, verdicts)),
             )
         print("above limit old new both all splits", *counts)
+
+
+class Repeat(RepeatChecks, wt.Study):
+    pass
 
 
 def make(p, neighbors, variant):
