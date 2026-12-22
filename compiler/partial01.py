@@ -78,3 +78,39 @@ def recover(source, first, *, compact=True):
         return report(source, compiler.info, unknown)
     except (Error, RecursionError):
         return None
+
+
+def focus(data, name):
+    """Project an internal report onto one declaration and its explanation."""
+    if name in data["checked"]:
+        checked, unknown = {name: data["checked"][name]}, {}
+    elif name in data["unknown"]:
+        checked, unknown = {}, {}
+        current = name
+        while True:
+            row = data["unknown"][current]
+            unknown[current] = row
+            if row["reason"] == "missing":
+                break
+            current = row["callee"]
+    else:
+        return None
+    return dict(
+        status=data["status"],
+        sha256=data["sha256"],
+        focus=name,
+        checked=checked,
+        unknown=unknown,
+    )
+
+
+def render(data, name):
+    """Preserve the full format unless an exact declaration was requested."""
+    import json
+
+    if name is None:
+        return json.dumps(data, indent=2) + "\n"
+    subset = focus(data, name)
+    if subset is not None:
+        return json.dumps(subset, separators=(",", ":")) + "\n"
+    return None
