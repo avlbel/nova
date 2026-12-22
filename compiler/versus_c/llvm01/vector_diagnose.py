@@ -14,14 +14,30 @@ def diagnose(tmp):
     }
     source = tmp / "work.c"
     code, _ = vec.emit(sc.BASE, "omp")
-    source.write_text(code)
-    loc = next(n for n, s in enumerate(code.splitlines(), 1) if "#pragma omp" in s)
-    print("directive", loc)
-    for cc, key, extra in [
-        ("gcc", "omp", []),
-        ("clang", "cl_omp", []),
-        ("gcc", "diagnostic", ["-fsimd-cost-model=unlimited"]),
+    # Diagnostic variants only. Move the read of data out of the selected loop.
+    prefix, branch = code.split("#pragma omp", 1)
+    body, rest = branch.split("} else {", 1)
+    assert body.count("v_events->data") == 2
+    hoisted = (
+        prefix
+        + "const S_Item *const nv_base=v_events->data;\n#pragma omp"
+        + body.replace("v_events->data", "nv_base")
+        + "} else {"
+        + rest
+    )
+    simd = ["-fsimd-cost-model=unlimited"]
+    dynamic = ["-fvect-cost-model=dynamic"]
+    for cc, key, text, extra in [
+        ("gcc", "omp", code, []),
+        ("clang", "cl_omp", code, []),
+        ("gcc", "unlimited", code, simd),
+        ("gcc", "dynamic", code, dynamic),
+        ("gcc", "pointer", hoisted, []),
+        ("gcc", "pointer-unlimited", hoisted, simd),
+        ("gcc", "pointer-dynamic", hoisted, dynamic),
     ]:
+        source.write_text(text)
+        loc = next(n for n, s in enumerate(text.splitlines(), 1) if "#pragma omp" in s)
         remark = "-fopt-info-vec-all" if cc == "gcc" else "-Rpass=loop-vectorize"
         cmd = [
             cc,
@@ -41,7 +57,7 @@ def diagnose(tmp):
             cmd, cwd=tmp, capture_output=True, check=True, text=True, env=env()
         )
         digest = db.digest(tmp / "work.o")
-        if not extra:
+        if key in ("omp", "cl_omp"):
             assert digest == old[key, "ld"] == old[key, "lld"]
         print(key, digest)
         for msg in proc.stderr.splitlines():
