@@ -163,6 +163,26 @@ def report(groups, target):
         print("gate", j, *matrix.gate(data, peak))
     assert len(all_c) == 54 and all(len(v) == 16 for v in all_c.values())
     print("all C within110", sum(max(v) <= 1.10 for v in all_c.values()))
+    print("base median% within110-all worst% over125 all-splits-over125")
+    for mode in CONTROLS:
+        by_input = {}
+        selected = {}
+        for key, scores in ratios.items():
+            if key[3].rstrip("0123456789") == mode:
+                selected[key] = scores
+                by_input.setdefault(key[:3], []).append(scores[0])
+        assert len(by_input) == 54
+        assert all(len(v) == (16 if mode == "c" else 4) for v in by_input.values())
+        worst = max(selected, key=lambda k: selected[k][0])
+        print(
+            mode,
+            pct(median(x[0] for x in selected.values())),
+            sum(max(v) <= 1.10 for v in by_input.values()),
+            pct(selected[worst][0]),
+            sum(v[0] > 1.25 for v in selected.values()),
+            sum(min(v) > 1.25 for v in selected.values()),
+            *worst,
+        )
 
 
 if __name__ == "__main__":
