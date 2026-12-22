@@ -86,16 +86,22 @@ def run(
     rounds=ROUNDS,
     orderings=schedule,
     archive="direct19",
+    sample_source=None,
+    check_inputs=None,
 ):
     paths, builds, costs = builder(root, args.sanitize)
     data.validate(root, paths, immutable=immutable)
     extremes(root, paths, immutable)
-    inputs = {s["key"]: s for s in data.samples(root, paths, immutable=immutable)}
+    sample = sample_source or data.samples
+    inputs = {s["key"]: s for s in sample(root, paths, immutable=immutable)}
+    if check_inputs:
+        check_inputs(root, paths, inputs, args.sanitize)
 
     def strings(rows):
         return [{k: str(v) for k, v in row.items()} for row in rows]
 
-    assert strings(inputs.values()) == runtime.read(HERE / "journal19/inputs.csv")
+    if sample_source is None:
+        assert strings(inputs.values()) == runtime.read(HERE / "journal19/inputs.csv")
     print(len(paths), "executables validated", flush=True)
     if args.sanitize:
         return
