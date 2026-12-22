@@ -15,6 +15,19 @@ KEYS = list(
 
 
 class Wide(unittest.TestCase):
+    def test_instrument_only_driver_target(self):
+        from versus_c.llvm01.varied_cases import sanitize_ir
+
+        helper = "define i64 @fn_work_other(i64 %arg0) {\n"
+        work = "define i64 @fn_work(ptr %arg0) align 32 {\n"
+        text = helper + work + "define i64 @fn_last(i64 %arg0) {\n"
+        self.assertEqual(
+            sanitize_ir(text), text.replace("32 {", "32 sanitize_address {")
+        )
+        for bad in (helper, work + work):
+            with self.assertRaises(ValueError):
+                sanitize_ir(bad)
+
     def test_grid(self):
         for neighbors, count in ((False, 64), (True, 34)):
             modes = (*w.CONTROLS, *(w.MODULES if neighbors else ("solo",)))
