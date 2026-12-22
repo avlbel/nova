@@ -94,9 +94,7 @@ class Study(ct.Study):
                 continue
             if kernel.backend == "llvm":
                 src = tmp / "probe.ll"
-                ir = kernel.generate()
-                assert ir.count(") {\n") == 1
-                src.write_text(ir.replace(") {\n", ") sanitize_address {\n"))
+                src.write_text(vc.sanitize_ir(kernel.generate()))
                 exe = tmp / "probe"
                 sp.run(
                     [
