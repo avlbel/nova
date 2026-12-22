@@ -7,7 +7,7 @@ from statistics import median
 from tempfile import TemporaryDirectory
 
 from short_cost import checked, levels, sc
-from versus_c.llvm01 import neighbor
+from versus_c.llvm01 import neighbor, unroll
 
 
 class Cost(neighbor.Current):
@@ -26,7 +26,7 @@ def schedule(profile):
         SOURCES,
         tuple(("llvm", m) for m in profile.MODES),
         rounds=128,
-        seed=201428 if profile is Cost else 201421,
+        seed={neighbor.Profile: 201421, Cost: 201428, unroll.Profile: 201431}[profile],
     )
 
 
@@ -37,16 +37,17 @@ def validate(root, version, profile):
         (r["module"], r["mode"]): r
         for r in sc.read(sc.HERE / f"short{version}/builds.csv")
     }
-    if profile is Cost:
+    if profile in (Cost, unroll.Profile):
+        previous = "current" if profile is unroll.Profile else "neighbor"
         baseline.update(
             {
                 (r["module"], r["mode"]): r
-                for r in sc.read(sc.HERE / f"neighbor_cost{version}/builds.csv")
+                for r in sc.read(sc.HERE / f"{previous}_cost{version}/builds.csv")
             }
         )
     for row in sc.read(root / "builds.csv"):
         key, mode = row["module"], row["mode"]
-        control = mode in ("llvm", "route") or (profile is Cost and mode == "joint")
+        control = (key, mode) in baseline
         if control or key != "adjacent":
             ref = baseline[key, mode if control else "route"]
             assert all(
@@ -69,7 +70,9 @@ def main():
     parser.add_argument("--version", required=True, type=int, choices=(17, 19))
     parser.add_argument("--lib", type=Path)
     parser.add_argument("--data", type=Path)
-    parser.add_argument("--current", action="store_true")
+    choice = parser.add_mutually_exclusive_group()
+    choice.add_argument("--current", action="store_true")
+    choice.add_argument("--unroll", action="store_true")
     g = parser.add_mutually_exclusive_group()
     g.add_argument("--new", type=Path)
     g.add_argument("--match", action="store_true")
@@ -81,6 +84,8 @@ def main():
     profile = Cost if a.current else neighbor.Profile
     verifier = neighbor.CurrentChecked if a.current else neighbor.Checked
     prefix = "current" if a.current else "neighbor"
+    if a.unroll:
+        profile, verifier, prefix = unroll.Profile, unroll.Checked, "unroll"
     root = a.new or a.data or sc.HERE / f"{prefix}_cost{version}"
     if a.new or a.match or a.check:
         lib = sc.select(version, a.lib)
