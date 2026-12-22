@@ -27,3 +27,11 @@ class Profile(align_hint.Profile):
 
 class Checked(Profile, align_hint.Checked):
     pass
+
+
+class Cost(Profile):
+    MODES = ("llvm", "quad", "loop64")
+
+
+class CostChecked(Cost, Checked):
+    pass
