@@ -6,7 +6,7 @@ from struct import pack
 from tempfile import TemporaryDirectory
 
 from varied_fault import exercise, levels, lt, probe, scenario, site, vc, vectors
-from versus_c.llvm01 import align_hint, neighbor, unroll
+from versus_c.llvm01 import align_hint, loop_hint, neighbor, unroll
 
 
 def failing(kind, text, shift):
@@ -52,6 +52,9 @@ def verify(tmp, version, p):
     ):
         ir = exercise(tmp, kind, version, p, text, p.MODES, cases)
         if kind == "live":
+            if "loop64" in ir:
+                assert ir["loop64"] == ir["quad"]
+                continue
             if "aligned" in ir:
                 assert ir["aligned"] == ir["quad"]
                 continue
@@ -73,6 +76,7 @@ if __name__ == "__main__":
     choice.add_argument("--current", action="store_true")
     choice.add_argument("--unroll", action="store_true")
     choice.add_argument("--aligned", action="store_true")
+    choice.add_argument("--loop64", action="store_true")
     args = parser.parse_args()
     if not __debug__:
         parser.error("keep assertions")
@@ -80,6 +84,8 @@ if __name__ == "__main__":
     profile = neighbor.CurrentChecked if args.current else neighbor.Checked
     if args.aligned:
         profile = align_hint.Checked
+    if args.loop64:
+        profile = loop_hint.CostChecked
     with (
         TemporaryDirectory() as work,
         levels.profiles(unroll.Checked if args.unroll else profile) as p,
