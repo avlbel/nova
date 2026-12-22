@@ -119,13 +119,13 @@ def make(p, neighbors):
     return study
 
 
-def report(groups, neighbors):
+def report(groups, neighbors, *, positions=None):
     ratios = {k: runtime.ratios(rows) for k, rows in groups.items()}
     peak = max(b for rows in groups.values() for _, _, _, _, b in rows)
     checks = [r[0] for k, r in ratios.items() if k[3] == k[4]]
     print("pairs", sum(map(len, groups.values())), "peak KiB", peak)
     print("noise", sum(not 0.95 <= v <= 1.05 for v in checks), "/", len(checks))
-    for base, gap, peer in wc.positions(neighbors):
+    for base, gap, peer in positions or wc.positions(neighbors):
         target = f"{base}{gap}"
         data = {m: {} for m in wc.CONTROLS}
         direct = {}

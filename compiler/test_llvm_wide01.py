@@ -72,3 +72,30 @@ class Wide(unittest.TestCase):
         data["quad"] = dict.fromkeys(KEYS, 1.01)
         data["quad"][KEYS[-1]] = 1.26
         self.assertEqual(w.gate(data, 1)[-1], ["median quad", "max quad"])
+
+
+class Rising(unittest.TestCase):
+    def test_signed_and_equal(self):
+        from array import array
+        from versus_c.llvm01 import rise_cases as rise
+
+        words = rise.vc
+        values = (words.HIGH, words.LOW, -1, 0, 0, words.HIGH, words.LOW)
+        rows = array("Q", [words.word(i, v) for i, v in enumerate(values)])
+        result = rise.model(rows)
+        self.assertEqual(list(result), [3, rows[1], rows[2], rows[4], *rows[3:]])
+        for tiny in (rows[:0], rows[:1]):
+            self.assertEqual(list(rise.model(tiny)), [0, *tiny])
+
+    def test_counts_and_implementations(self):
+        from versus_c.llvm01 import rise_cases as rise
+
+        for fraction in (1, 4, 7):
+            cases = list(rise.inputs(257, fraction))
+            self.assertEqual(len(cases), 3)
+            for _, rows, out in cases:
+                self.assertEqual(out[0], 32 * fraction)
+                self.assertEqual(out[1 + out[0] :], rows[out[0] :])
+        for mode in ("c", "cpp", "skip", "rust", "goose", "llvm"):
+            self.assertNotEqual(rise.source(mode), rise.vc.source("adjacent", mode))
+        self.assertNotEqual(rise.driver(), rise.vc.driver("adjacent"))
