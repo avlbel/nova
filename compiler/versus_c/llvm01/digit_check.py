@@ -84,13 +84,13 @@ def mutations():
         yield DIRECT.replace("1048576", str(r))
 
 
-def audit():
+def audit(variants=VARIANTS, compiler=emit):
     assert program() == DIRECT
     refused = 0
     for text in mutations():
         original = baseline(text)
-        for variant in VARIANTS:
-            code, trace = emit(text, variant)
+        for variant in variants:
+            code, trace = compiler(text, variant)
             assert trace["work"]["digits"]["reason"] and original == code, text
             refused += 1
     renamed = (
@@ -98,8 +98,8 @@ def audit():
         .replace("th", "upper")
         .replace("stock", "delta")
     )
-    for variant in VARIANTS:
-        code, trace = emit(renamed, variant)
+    for variant in variants:
+        code, trace = compiler(renamed, variant)
         assert trace["reduce"]["digits"]["variant"] == variant and "nv_pairs" in code
     print("refused", refused, flush=True)
 
@@ -108,7 +108,7 @@ def encode(rows):
     return pack("<I", len(rows)) + b"".join(pack("<ii", *item) for item in rows)
 
 
-def test(root, sanitize):
+def test(root, sanitize, variants=VARIANTS, compiler=emit, source=samples):
     totals = Counter()
     for radii, cond, cols in cases():
         text = program(radii, cond, cols)
@@ -116,7 +116,7 @@ def test(root, sanitize):
         replies = bytearray()
         traps = {}
         counts = Counter()
-        for rows in samples(min(radii)):
+        for rows in source(min(radii)):
             result = evaluate(rows, radii, cond, cols)
             if isinstance(result, str):
                 assert len(rows) > min(radii)
@@ -125,11 +125,11 @@ def test(root, sanitize):
             ok.extend(encode(rows))
             replies.extend((" ".join(map(str, result)) + "\n").encode())
             counts["fast" if len(rows) <= min(radii) else "fallback"] += 1
-        for variant in ("base", *VARIANTS):
+        for variant in ("base", *variants):
             if variant == "base":
                 code = baseline(text)
             else:
-                code, trace = emit(text, variant)
+                code, trace = compiler(text, variant)
                 assert trace["work"]["digits"]["radices"] == list(radii)
             (root / "test.c").write_text(code + driver(len(radii)))
             for cc in ("gcc", "clang"):
