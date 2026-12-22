@@ -14,6 +14,8 @@ NEW = "b0ae0231a610e9075e4f988f629129157c98b580"
 MOVE_BASE = "e1edccc5d0789d844fee031be822538834f93aa1"
 MOVE_NEW = "76bbccc9582470be291ab4f0190998b46d415249"
 REACH_NEW = "da9653bb882fead9dcab208b51ade9d71402861a"
+SCOPE_BASE = "23a7e34a9afd84f5630415dc31c01126bd5bee93"
+SCOPE_NEW = "188262ee6aa2f77d8c0489204bdfdf98d2e0a3ac"
 MOVED = b"""fn split(a: Array<i32>, left: bool) -> usize {
     if left {
         let b = a
@@ -44,6 +46,17 @@ def branches():
     return ("\n".join(rows) + "\nreturn 0\n}\n").encode()
 
 
+def scopes():
+    prefix = b"""struct Row { id: i32 }
+fn many(flag: bool) -> i32 {
+    var a = Array<Row>()
+    a.push(Row { id: 1 })
+    var result = 0
+"""
+    block = b"if flag { let r = &a[0]\nresult = result + r.id }\n"
+    return prefix + 96 * block + b"return result\n}\n"
+
+
 def cases(moves=False):
     common = s.programs()
     inputs = {k: common[k] for k in ("check", "inspect", "llvm")}
@@ -60,9 +73,12 @@ def study_flags(parser):
     select = parser.add_mutually_exclusive_group()
     select.add_argument("--moves", action="store_true")
     select.add_argument("--reach", action="store_true")
+    select.add_argument("--scope", action="store_true")
 
 
 def study(args):
+    if args.scope:
+        return SCOPE_BASE, SCOPE_NEW, 201455, "scope_cost"
     if args.reach:
         return MOVE_NEW, REACH_NEW, 201448, "reach_cost"
     if args.moves:
@@ -108,7 +124,9 @@ def main():
     choice.add_argument("--new", type=Path)
     choice.add_argument("--match", action="store_true")
     args = parser.parse_args()
-    inputs = cases(args.moves or args.reach)
+    inputs = cases(args.moves or args.reach or args.scope)
+    if args.scope:
+        inputs["scopes"] = scopes(), ["--check", "--library"], 0
     base, new, seed, prefix = study(args)
     if not __debug__ or (args.new and (args.data or args.new.exists())):
         parser.error("keep assertions, use a fresh directory")

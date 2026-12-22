@@ -187,6 +187,24 @@ for(int i=0;i<100;i++){
             )
         self.run_c(LIMIT, "assert(fn_limited(false,true)==13);", 1)
 
+    def test_borrow_paths_on_single_slot(self):
+        from test_borrow_scope01 import ROW, NAME, LOCAL, BLOCK
+        from test_borrow_exit01 import EARLY, LEAVE, NEXT
+
+        src = ROW + NAME + LOCAL + BLOCK + EARLY
+        src += LEAVE.replace("route(", "leave(") + NEXT.replace("route(", "next(")
+        self.run_c(src, """
+for (int i = 0; i < 10; ++i) {
+    assert(fn_by_name() == 12 && fn_by_block(true) == 7);
+    assert(fn_by_loop(i) == 9 * i);
+    assert(fn_route(true, false) == 12 && fn_route(false, false) == 9);
+    assert(fn_leave(true, false) == 17 && fn_leave(false, false) == 9);
+    assert(fn_next(true, false) == 0 && fn_next(false, false) == 6);
+    for (size_t j = 0; j < sizeof lanes_Array_0_Row / sizeof(NStack); ++j)
+        assert(!lanes_Array_0_Row[j].depth && !lanes_Array_0_Row[j].top);
+}
+""", cap=1, static=True)
+
     def test_move_in_branch(self):
         self.run_c(
             """fn consume(a: Array<i32>) {}

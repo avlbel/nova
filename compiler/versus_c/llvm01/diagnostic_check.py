@@ -49,7 +49,7 @@ def check(tmp, args):
         ("LLVM", ["--backend", "llvm"]),
     ):
         totals = Counter()
-        for name, library, text in corpus(args.moves or args.reach):
+        for name, library, text in corpus(args.moves or args.reach or args.scope):
             src.write_text(text, encoding="utf-8")
             opts = flags + (["--library"] if library else [])
             original = invoke(base, src, opts)
@@ -65,7 +65,7 @@ def check(tmp, args):
                 assert row["source"] == src.name and isinstance(row["related"], list)
                 line = "{source}: {pos}: {code}: {message}\n".format(**row)
                 assert line.encode() == original[2], (mode, name, library)
-                if args.moves or args.reach:
+                if args.moves or args.reach or args.scope:
                     prev_rc, prev_out, prev_err = invoke(
                         base, src, [*opts, "--diagnostics=json"]
                     )

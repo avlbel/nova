@@ -1,4 +1,4 @@
-"""Source witnesses for a named borrow, computed only on rejection."""
+"""Shared borrow traversal. Source witnesses are computed only on rejection."""
 
 from syntax01 import Node
 
@@ -16,6 +16,26 @@ def nodes(root):
                 stack.append(item.args)
         elif isinstance(item, (list, tuple)):
             stack.extend(reversed(item))
+
+
+def live_before(statement, after, jumps):
+    """Names that may be read by this statement or one of its continuations."""
+    op = statement.op
+    if op in jumps:
+        return jumps[op]
+    if op == "if":
+        condition, yes, no = statement.args
+        live = {n.args[0] for n in nodes(condition) if n.op == "id"}
+        for branch in (yes, no):
+            future = after
+            for child in reversed(branch):
+                future = live_before(child, future, jumps)
+            live.update(future)
+        return live
+    # A nested loop handles its own jumps. Before entering it conservatively
+    # include all its reads and the code after the loop, even if it runs forever.
+    reads = {n.args[0] for n in nodes(statement) if n.op == "id"}
+    return reads if op == "return" else after | reads
 
 
 def context(body, pos):
@@ -56,14 +76,29 @@ def borrow_sites(body, pos, name):
     block, index = path[0]
     witness = use(block[index], "statement_use")
     back_edge = None
+    # Ask the same transfer function which continuations a suffix can reach.
+    # These three markers can never collide with source identifiers.
+    fall, leave, repeat = object(), object(), object()
+    targets = {"break": {leave}, "continue": {repeat}}
+    paths = {fall}
     for level, (block, index) in enumerate(path):
         stmt = block[index]
         # An enclosing if contributes its continuation, never its other arm.
         # A loop can keep a name live even if it is only read at the top.
-        if level and stmt.op in ("while", "loop") and not back_edge:
-            back_edge = use(stmt, "loop_use")
-        if not witness:
-            witness = use(block[index + 1 :], "use")
+        if level and stmt.op in ("while", "loop"):
+            if not back_edge and (fall in paths or repeat in paths):
+                back_edge = use(stmt, "loop_use")
+            # A break skips the rest of the body. With another iteration the
+            # loop may eventually exit as well. A return has no continuation.
+            paths = {fall} if paths else set()
+        if not witness and fall in paths:
+            tail = block[index + 1 :]
+            witness = use(tail, "use")
+            if not witness:
+                reached = {fall}
+                for child in reversed(tail):
+                    reached = live_before(child, reached, targets)
+                paths = (paths - {fall}) | (reached & {fall, leave, repeat})
         for prior in reversed(block[:index]):
             if prior.op in ("let", "var") and prior.args[0] == name:
                 init = prior.args[2]
