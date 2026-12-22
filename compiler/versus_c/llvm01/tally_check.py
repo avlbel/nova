@@ -66,7 +66,7 @@ def trial(src, variant):
     return code, trace["work"]["selection"].get("count_site")
 
 
-def verify(tmp, emit, variants, sanitize):
+def verify(tmp, emit, variants, sanitize, flags=lambda variant: ()):
     totals = Counter()
     for variant in variants:
         for text in negative():
@@ -89,6 +89,7 @@ def verify(tmp, emit, variants, sanitize):
                     "-std=c11",
                     "-O2",
                     *args,
+                    *flags(variant),
                     "-DNOVA_CAP=7",
                     "test.c",
                     "-o",

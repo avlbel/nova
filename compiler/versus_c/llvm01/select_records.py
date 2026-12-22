@@ -169,19 +169,25 @@ def plan(ir, f, variant=None):
             fold_lines[idx - lo] = ""
         elif variant == "predicate":
             fold_lines = [f"v_{initial[1].tag} += (size_t)({condition});"]
-        else:
+        elif not callable(variant):
             raise ValueError(variant)
     if not addition or variant != "predicate":
         fold_lines = [f"if ({condition}) {{", *fold_lines, "}"]
+    if addition and callable(variant):
+        loop = variant(fields, f.ct(record), array, f"v_{initial[1].tag}", lhs, op, rhs)
+    else:
+        loop = [
+            "for (size_t nova_select_i=0; nova_select_i+1<nova_select_n; ++nova_select_i) {",
+            f"const {f.ct(record)} v_{row.tag}={array}->data[nova_select_i];",
+            *fold_lines,
+            "}",
+        ]
     combined = [
         *code[:start],
         *code[init:fold],
         f"const size_t nova_select_n = {array}->len;",
         f"if (nova_select_n - (nova_select_n != 0) <= {frame}.stack->capacity - {frame}.mark) {{",
-        "for (size_t nova_select_i=0; nova_select_i+1<nova_select_n; ++nova_select_i) {",
-        f"const {f.ct(record)} v_{row.tag}={array}->data[nova_select_i];",
-        *fold_lines,
-        "}",
+        *loop,
         "} else {",
         *code[start:init],
         *code[fold:end],

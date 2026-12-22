@@ -56,7 +56,7 @@ def emit(path, mode, flags):
     sc.emit(path, m, flags, v)
 
 
-def audit(args, paths, builds):
+def audit(args, paths, builds, archive=ARCHIVE):
     old = sc.db.runtime.read(sc.db.HERE / "select_count19/builds.csv")
     earlier = {(r["mode"], r["link"]): r["binary"] for r in old}
     for r in builds:
@@ -83,7 +83,7 @@ def audit(args, paths, builds):
                 *key, "bytes", r["length"], "entry", r["entry"], "ops", ops, flush=True
             )
     if args.new and args.repeat:
-        first = sc.db.runtime.read(sc.db.HERE / ARCHIVE / "builds.csv")
+        first = sc.db.runtime.read(sc.db.HERE / archive / "builds.csv")
         assert [{k: str(v) for k, v in row.items()} for row in builds] == first
 
 
