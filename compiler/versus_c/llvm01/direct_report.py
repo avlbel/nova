@@ -50,7 +50,7 @@ def summarize(folder, schedule, seed, rounds, modes):
             b["size"],
             b["entry"],
             b["length"],
-            peaks[pair],
+            peaks.get(pair, "-"),
             round(median(int(r["module_ns"]) for r in c) / 1e6, 2),
             round(median(total) / 1e6, 2),
         )
