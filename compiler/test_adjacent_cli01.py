@@ -10,6 +10,7 @@ import unittest
 
 from llvm_backend01 import adjacent, driver
 from llvm_native import native_api
+from versus_c.llvm01 import adjacent_fields as app
 from versus_c.llvm01.stage_cases import sources
 
 ROOT = Path(__file__).parent.resolve()
@@ -55,12 +56,17 @@ class NeighborCLI(unittest.TestCase):
             ("--backend", "llvm", "--object", "-o", "out.o"),
             ("--backend", "llvm", "--library", "--check"),
             (*STANDARD, "--stack-capacity", "10"),
+            (*STANDARD, "--partial", "--focus", "work"),
             (*STANDARD[:-1], "input.nova"),
         ):
             with self.subTest(args=args):
                 self.invoke(SRC, FLAG, *args, status=2)
 
     def test_first_error(self):
+        try:
+            driver.target()
+        except ValueError as exc:
+            self.skipTest(str(exc))
         env = dict(NOVA_LLVM_LIB=str(self.root / "missing.so"))
         for text in (
             "fn bad(",
@@ -90,3 +96,30 @@ class NeighborCLI(unittest.TestCase):
             trial = self.invoke(text, *STANDARD, FLAG)
             self.assertEqual(plain != trial, text == SRC and adjacent.supported(lib))
             self.assertEqual(self.invoke(text, *STANDARD), plain)
+
+    def test_linked_result_and_tail(self):
+        try:
+            driver.target()
+            native_api(names=driver.LIBRARIES)
+        except (OSError, ValueError) as exc:
+            self.skipTest(str(exc))
+        for kind in app.KINDS:
+            self.invoke(app.source(kind, "llvm"), *STANDARD, FLAG)
+            exe = self.root / "check"
+            sp.run(
+                ["cc", "-O2", "-x", "c", "-", "-x", "none", self.out, "-o", exe],
+                input=app.driver(kind),
+                check=True,
+                timeout=20,
+            )
+            # The C harness checks both canaries and the descriptor independently.
+            for rows in app.boundaries():
+                with self.subTest(kind=kind, length=len(rows)):
+                    p = sp.run(
+                        [exe, str(len(rows)), "2"],
+                        input=rows.tobytes(),
+                        capture_output=True,
+                        timeout=10,
+                    )
+                    self.assertEqual(p.returncode, 0, p.stderr)
+                    self.assertEqual(p.stdout[16:], app.model(kind, rows).tobytes())
