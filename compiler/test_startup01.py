@@ -78,3 +78,60 @@ for kind, fields in study.DOMAINS.items():
             cwd=Path(__file__).parent / "versus_c",
             check=True,
         )
+
+    def test_short_commands_do_not_request_external_tools(self):
+        from pathlib import Path
+        import subprocess
+        import sys
+
+        # Observe direct CLI imports without assuming which support modules
+        # the Python standard library itself happens to import.
+        src = """
+import builtins, sys
+real = builtins.__import__
+seen = set()
+def observe(name, context=None, *args, **kwargs):
+    if context and context.get('__name__') == 'nova01' and name in ('json', 'subprocess'):
+        seen.add(name)
+    return real(name, context, *args, **kwargs)
+builtins.__import__ = observe
+import nova01
+assert nova01.main() == 0
+assert seen == ({'json'} if '--inspect' in sys.argv else set()), seen
+"""
+        root = Path(__file__).parent
+        for args in (["--check"], ["--emit-c", "--opt-ir"], ["--inspect"]):
+            with self.subTest(args=args):
+                subprocess.run(
+                    [
+                        sys.executable,
+                        "-S",
+                        "-c",
+                        src,
+                        *args,
+                        "examples/v01/compact.nova",
+                    ],
+                    cwd=root,
+                    stdout=subprocess.DEVNULL,
+                    check=True,
+                )
+
+    def test_external_failure(self):
+        from contextlib import redirect_stderr
+        from io import StringIO
+        from pathlib import Path
+        import subprocess
+        from unittest.mock import patch
+        import nova01
+
+        source = Path(__file__).parent / "examples/v01/compact.nova"
+        failure = subprocess.CalledProcessError(9, ["cc"])
+        with (
+            patch("sys.argv", ["nova01.py", str(source)]),
+            patch("subprocess.run", side_effect=failure) as invoke,
+            redirect_stderr(StringIO()) as err,
+        ):
+            self.assertEqual(nova01.main(), 1)
+        invoke.assert_called_once()
+        self.assertIn(str(failure), err.getvalue())
+        self.assertNotIn("Traceback", err.getvalue())
