@@ -207,7 +207,7 @@ def parse(parser):
         return ("error", e.pos, e.code, e.message, e.related)
 
 
-def programs(root, sanitize=False):
+def programs(root, sanitize=False, compilers=("gcc", "clang")):
     code = check((HERE / "lexer.nova").read_text())
     path = root / "lexer.c"
     sp.run(
@@ -225,13 +225,13 @@ def programs(root, sanitize=False):
     )
     assert path.read_text() == code
     runners = {}
-    for cc in ("gcc", "clang"):
+    for cc in compilers:
         flags = FLAGS.copy()
         if sanitize:
             flags += [*SAN, "-no-pie"]
             if cc == "clang" and os.getenv("CLANG_SAN_RESOURCE"):
                 flags += ["-resource-dir", os.environ["CLANG_SAN_RESOURCE"]]
-        exe = root / cc
+        exe = root / Path(cc).name
         sp.run(
             [cc, *flags, "-I", root, HERE / "bridge.c", HERE / "probe.c", "-o", exe],
             check=True,
@@ -343,11 +343,28 @@ def main():
         raise SystemExit("use Python without -O")
     p = argparse.ArgumentParser()
     p.add_argument("--sanitize", action="store_true")
+    p.add_argument(
+        "--smoke", action="store_true", help="no Git or second compiler needed"
+    )
     p.add_argument("--length", type=int, default=3)
     p.add_argument("--random", type=int, default=3000)
     p.add_argument("--seed", type=int, default=2201)
     args = p.parse_args()
     with tempfile.TemporaryDirectory() as work:
+        if args.smoke:
+            audit = Audit(programs(Path(work), args.sanitize, ("cc",)))
+            audit.compare(
+                (
+                    (HERE / name).read_bytes().decode()
+                    for name in ("probe.nova", "lexer.nova")
+                ),
+                parse_all=True,
+                capacity=True,
+            )
+            audit.compare(special(), parse_all=True, capacity=True)
+            audit.compare(short(2))
+            audit.report()
+            return
         runners = programs(Path(work), args.sanitize)
         audit = Audit(runners)
         audit.compare((s for _, s in corpus()), parse_all=True, capacity=True)
