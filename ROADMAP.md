@@ -38,7 +38,7 @@
 | Экспериментальный Python API | [Эффекты](compiler/effects01.py), [диапазоны вызовов](compiler/propagate01.py) | Сопоставить общие доказательства и порядок проходов |
 | Исследовательские стенды | [Once](compiler/versus_c/pipeline/PROOFS.md), [Carry и Private](compiler/versus_c/records/FIELDS.md), [Prefix и Forward](compiler/versus_c/records/PREFIX.md) | [Общее размещение](compiler/versus_c/records/LINKED.md) и [ширина аргумента](compiler/versus_c/records/WIDTH.md) проверены. Проверены [условные факты на IR](compiler/versus_c/integration/FIELD.md), [Project](compiler/versus_c/integration/PROJECT.md) и [Capture](compiler/versus_c/integration/CAPTURE.md). Перенесён вариант Capture, остальные версии остаются в стендах |
 
-1. **Ближайшая задача.** После [D132](compiler/versus_c/llvm01/START_DEFER.md) проверить [стоимость выборки одного решения IR](compiler/impact/DIGIT_QUERY_PLAN.md) с контролем через jq. Для смешанных модулей LLVM пока сохранять отказ. В project остаются цена выпуска объекта, page в GCC и clock в Clang (D70), в split — объём запасного пути (D65).
+1. **Ближайшая задача.** После [D133](compiler/impact/DIGIT_QUERY.md) проверить [перенос позиций и значений при разных основаниях](compiler/impact/DIGIT_SITES_CLI_PLAN.md) в ir.digits. Для смешанных модулей LLVM пока сохранять отказ. В project остаются цена выпуска объекта, page в GCC и clock в Clang (D70), в split — объём запасного пути (D65).
 2. **Перенос.** Согласовать общие факты о диапазонах, эффектах и зависимостях. Подключать проходы по одному через явно выбираемый режим. Сохранить возможность отключить каждый проход для диагностики и воспроизвести обычную сборку. При недостаточном доказательстве сохранять исходный путь.
 3. **Приёмка.** Через один и тот же компилятор прогнать накопленные наборы по [методике](BENCHMARKS.md). Сравнить со штатной сборкой и ручным C, проверить также C++, Rust и доступные альтернативы. Заранее задать пороги, измерить время, память, размер бинарника, стоимость сборки и отказа. Сверить результаты, наблюдаемые эффекты, первую ошибку, лимиты памяти и сведения для агента. Отдельно проверить короткие и длинные входы на разных компиляторах и процессорах.
 4. **Включение по умолчанию.** Принимать отдельное решение для каждого прошедшего проверку преобразования. Зафиксировать ограничения, способ отключения и регрессионные тесты. Обновить [руководство](compiler/NOVA01.md) и [архитектуру](ARCHITECTURE.md).
@@ -132,7 +132,7 @@
 ## Стартовый запрос для следующей сессии
 
 ```text
-Продолжаем Nova на русском. Изучи AGENTS.md и материалы передачи, раздел интеграции ROADMAP.md и START_DEFER.md в compiler/versus_c/llvm01. Сверь Git и окружение. В versus_c/llvm01 запусти python3 -S start_literal.py и python3 -S defer_check.py --accept aee2cc8.
+Продолжаем Nova на русском. Изучи AGENTS.md и материалы передачи, раздел интеграции ROADMAP.md и compiler/impact/DIGIT_QUERY.md. Сверь Git и окружение. Из compiler запусти python3 -S impact/digit_ambiguity.py и python3 impact/digit_sites.py.
 
-Проверь стоимость выборки по compiler/impact/DIGIT_QUERY_PLAN.md. Сравни с действующей фильтрацией JSON. Не меняй интерфейс без подтверждённой экономии.
+Проверь перенос по compiler/impact/DIGIT_SITES_CLI_PLAN.md. Сверь позиции, значения, цену команды и токены ответа. Не меняй принимаемые программы, C и порядок ошибок.
 ```
