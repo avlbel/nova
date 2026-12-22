@@ -6,6 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import tally_check as checks
 import tally_vector as vec
+from select_check import baseline
 
 EXACT = r"""
 #include <assert.h>
@@ -47,6 +48,29 @@ def emit(text, variant):
     return code, trace["work"]["selection"].get("count_site")
 
 
+def layouts():
+    wide = checks.BASE.replace("stock: i32", "stock: i32\n    stamp: i32")
+    code, trace = vec.emit(wide, "sse2")
+    assert trace["work"]["selection"] == {"reason": "two signed fields"}
+    assert code == baseline(wide)
+    for variant in vec.VARIANTS:
+        for rename in (False, True):
+            text = checks.BASE
+            if rename:
+                text = (
+                    text.replace("stock", "alt")
+                    .replace("events", "log")
+                    .replace("total", "hits")
+                )
+            before, _ = checks.generate(text, "guardless")
+            after, site = emit(text, variant)
+
+            def fallback(code):
+                return code.split("nova_select_n", 1)[1].split("} else {", 1)[1]
+
+            assert site and fallback(before) == fallback(after)
+
+
 def exact(tmp, sanitize):
     for variant in vec.VARIANTS:
         code, site = emit(checks.BASE, variant)
@@ -79,6 +103,7 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--sanitize", action="store_true")
     args = p.parse_args()
+    layouts()
     with TemporaryDirectory() as work:
         tmp = Path(work)
         exact(tmp, args.sanitize)
