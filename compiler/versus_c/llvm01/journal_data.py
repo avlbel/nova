@@ -28,8 +28,8 @@ def encode(raw, fmt):
     ).encode()
 
 
-def check(paths, path, fmt, answer=None, status=0):
-    for exe in paths.values():
+def check(paths, path, fmt, answer=None, status=0, *, immutable=(), raw=None):
+    for (mode, _), exe in paths.items():
         p = sp.run([exe, fmt, path, "dump"], capture_output=True, timeout=10)
         assert p.returncode == status and not p.stderr, (
             exe,
@@ -42,10 +42,15 @@ def check(paths, path, fmt, answer=None, status=0):
         else:
             line, data = p.stdout.split(b"\n", 1)
             n, x, y, ns = map(int, line.split())
-            assert ((n, x, y), data) == answer and ns > 0, (exe, fmt, n, x, y)
+            sums, state = answer
+            assert (
+                (n, x, y) == sums
+                and data == (raw if mode in immutable else state)
+                and ns > 0
+            ), (exe, fmt, n, x, y)
 
 
-def validate(root, paths):
+def validate(root, paths, *, immutable=()):
     f = root / "probe"
     check(paths, f, "bin", status=3)
     for rows in app.boundaries():
@@ -53,7 +58,7 @@ def validate(root, paths):
         expected = model(raw)
         for fmt in FORMATS:
             f.write_bytes(encode(raw, fmt))
-            check(paths, f, fmt, expected)
+            check(paths, f, fmt, expected, immutable=immutable, raw=raw)
     for fmt, raw, status in (
         ("bin", bytes(7), 4),
         ("bin", bytes(8 * LIMIT + 1), 6),
@@ -70,7 +75,7 @@ def validate(root, paths):
         check(paths, f, fmt, status=status)
 
 
-def samples(root, paths):
+def samples(root, paths, *, immutable=()):
     for n in (4096, LIMIT):
         for fraction in (1, 4, 7):
             for order, rows, out in app.inputs("rollback", n, fraction):
@@ -83,7 +88,7 @@ def samples(root, paths):
                     key = f"{n}-{fraction}-{order}.{fmt}"
                     path = root / key
                     path.write_bytes(encode(raw, fmt))
-                    check(paths, path, fmt, (sums, state))
+                    check(paths, path, fmt, (sums, state), immutable=immutable, raw=raw)
                     yield dict(
                         key=key,
                         n=n,
