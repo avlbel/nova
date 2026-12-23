@@ -196,7 +196,12 @@ fn signature_c(text: String, tokens: &Array<Token>, heads: &Array<Header>,
     let header = heads[h]
     let name = tokens[header.name]
     if name.end - name.start > 48 || header.after - header.first > 64 { return false }
-    if !declared_c(text, &tokens, types[fields.len + h].atom, &mut out, cap) { return false }
+    let result = types[fields.len + h].atom
+    if result == 0 {
+        if !append_c(&mut out, cap, "void ") { return false }
+    } else {
+        if !declared_c(text, &tokens, result, &mut out, cap) { return false }
+    }
     if !append_c(&mut out, cap, "fn_") { return false }
     if !append_c(&mut out, cap, text.slice_bytes(name.start, name.end)) { return false }
     if !append_c(&mut out, cap, "(") { return false }
@@ -224,13 +229,14 @@ fn signature_c(text: String, tokens: &Array<Token>, heads: &Array<Header>,
 // Mode 8 also forwards shared array parameters to direct calls.
 // Mode 9 adds exclusive parameters and whole-element stores.
 // Mode 10 allows explicit reborrows within a single call.
+// Mode 11 adds procedures and standalone calls without a result.
 fn emit_module(text: String, tokens: &Array<Token>, heads: &Array<Header>,
           fields: &Array<Field>, stmts: &Array<Stmt>, nodes: &Array<Expr>,
           targets: &Array<usize>, types: &Array<Declared>, local: &mut Array<usize>,
           answers: &Array<Projection>, info: &Array<Inference>,
           scratch: &mut Array<usize>, room: usize, out: &mut Array<usize>,
           cap: usize, records: bool, mode: usize) -> bool {
-    if mode > 10 { return false }
+    if mode > 11 { return false }
     if out.len != 0 || scratch.len != 0 || heads.len == 0 { return false }
     if answers.len != heads.len || info.len != nodes.len { return false }
     var h: usize = 0
@@ -241,6 +247,7 @@ fn emit_module(text: String, tokens: &Array<Token>, heads: &Array<Header>,
             }
         } else {
             if answers[h].kind != 1 { return false }
+            if mode < 11 && types[fields.len + h].atom == 0 { return false }
         }
         h = h + 1
     }
@@ -301,7 +308,10 @@ fn emit_module(text: String, tokens: &Array<Token>, heads: &Array<Header>,
                     if s.kind == 4 { continue }
                 }
             }
-            if s.one == 0 { return false }
+            if s.one == 0 {
+                if mode < 11 || s.kind != 6 || !append_c(&mut out, cap, "return;\n") { return false }
+                continue
+            }
             if mode == 1 && (s.kind != 6 || (j < stmts.len && stmts[j].at < header.end)) {
                 return false
             }
@@ -314,6 +324,7 @@ fn emit_module(text: String, tokens: &Array<Token>, heads: &Array<Header>,
                 if !ordered_c(text, &tokens, &nodes, &targets, &info, end,
                               &mut scratch, room, &mut out, cap) { return false }
             }
+            if s.kind == 10 { continue }
             if s.kind == 3 {
                 if !append_c(&mut out, cap, "if(!") { return false }
                 if !tmp_c(&mut out, cap, end - 1) { return false }

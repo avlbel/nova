@@ -5,7 +5,6 @@ from collections import Counter
 from hashlib import sha256
 from itertools import product
 from pathlib import Path
-import random
 import resource
 import signal
 import tempfile
@@ -187,49 +186,7 @@ def directed(root, exe, cc, san, smoke):
     emit_check.compile_source(
         exe, SOURCE.replace("bump(&mut y,k)", "bump(&mut x,k)"), False
     )
-    units = []
-    for i, program in enumerate((v.check(SOURCE), host.READER_PREAMBLE + raw)):
-        unit = probe.build(root, cc, program + DRIVER, san)
-        units.append(unit.rename(root / f"reborrow{i}"))
-    offsets = [0, 1, 2, 3, probe.MAX]
-    cases = list(product(range(5), range(4), offsets, offsets, offsets, range(2)))
-    if smoke:
-        cases = random.Random(437).sample(cases, 120) + [
-            (4, 3, 0, 1, 2, 0),
-            (0, 0, 0, 0, 0, 1),
-            (4, 3, 0, 3, 1, 0),
-        ]
-    counts = Counter()
-    changed = Counter()
-    digest = sha256(SOURCE.encode())
-    for case in cases:
-        oracle = expected(*case)
-        for unit in units:
-            got = memory.observe(unit, root / "memory", case)
-            assert got == oracle, (unit, case, got, oracle)
-        counts[oracle[0][2].decode().strip() or "ok"] += 1
-        if oracle[0][0]:
-            changed[
-                sum(
-                    x != y
-                    for x, y in zip(
-                        memory.DATA, memory.PACK.unpack(oracle[1]), strict=True
-                    )
-                )
-            ] += 1
-        digest.update(repr((case, got)).encode())
-    if not smoke:
-        assert set(changed) >= {0, 1, 2}, changed
-    print(
-        "reborrow",
-        cc,
-        san,
-        len(cases),
-        dict(counts),
-        dict(changed),
-        digest.hexdigest(),
-        flush=True,
-    )
+    memory.check_mapped(root, cc, san, smoke, "reborrow", SOURCE, DRIVER, expected, raw)
 
 
 def coverage(root, exe, cc, san):

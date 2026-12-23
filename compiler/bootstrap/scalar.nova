@@ -14,7 +14,7 @@ struct Inference {
 fn scalar_shape(text: String, tokens: &Array<Token>, s: Stmt, nodes: &Array<Expr>,
                 begin: usize, records: bool, mode: usize) -> bool {
     let readers = mode >= 7
-    if s.kind > 2 && s.kind != 5 && s.kind != 6 { return false }
+    if s.kind > 2 && s.kind != 5 && s.kind != 6 && !(mode >= 11 && s.kind == 10) { return false }
     if s.ty != 0 && s.ty != s.at + 4 { return false }
     var i = begin
     while i < s.one {
@@ -192,6 +192,9 @@ fn prepare_scalar(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                     let f = heads[h]
                     if f.body != 0 && f.after - f.first == x.count - 1 {
                         p.atom = types[fields.len + h].atom
+                        // Only the root of a statement may be a procedure.
+                        // This tag cannot name a record or an array parameter.
+                        if p.atom == 0 && mode >= 11 && i + 1 == end { p.atom = tokens.len + 5 }
                         // A head id names a function, not a local temporary.
                         info[head].rank = 1
                         var end_arg = i
@@ -269,6 +272,7 @@ fn scalar_expr(text: String, tokens: &Array<Token>, codes: &Array<usize>,
     prepare_scalar(text, &tokens, &codes, &heads, &fields, &types, &targets,
                    &local, &nodes, begin, end, mode, &mut info)
     var i = end - 1
+    if info[i].atom == tokens.len + 5 && want != tokens.len + 5 { return verdict(5, 0, 0, 0) }
     if !infer { info[i].need = want + 1 }
     var from_child = end
     loop {

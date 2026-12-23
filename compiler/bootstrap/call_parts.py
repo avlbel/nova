@@ -7,7 +7,9 @@ from compiler01 import Compiler
 import emit_check
 
 
-def call_module(source, exe, *, require_all=False, readers=False, stores=False):
+def call_module(
+    source, exe, *, require_all=False, readers=False, stores=False, procedures=False
+):
     # Python still validates the full module. Try callees before callers but
     # preserve declaration order in each request to the standalone emitter.
     compiler = Compiler(source)
@@ -41,7 +43,7 @@ def call_module(source, exe, *, require_all=False, readers=False, stores=False):
     accepted = set()
     for name in compiler.done:
         _, params, result, _ = compiler.fns[name]
-        if result == "void" or any(
+        if (result == "void" and not procedures) or any(
             "&" in t
             and not (readers and t.startswith("&Array<"))
             and not (stores and t.startswith("&mut Array<"))
@@ -53,7 +55,11 @@ def call_module(source, exe, *, require_all=False, readers=False, stores=False):
             raise ValueError("split bootstrap library before adding functions")
         run = sp.run([exe], input=sample.encode(), capture_output=True, timeout=30)
         if run.returncode == 2 and not run.stderr and not run.stdout:
-            if require_all and not any("&" in t for t in params.values()):
+            if (
+                require_all
+                and result != "void"
+                and not any("&" in t for t in params.values())
+            ):
                 raise ValueError("unsupported value function: " + name)
             continue
         if run.returncode or run.stderr or not run.stdout:
