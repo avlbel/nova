@@ -1,0 +1,20 @@
+coverage 29 32 46994 sift_call sort_calls swap_call
+coverage 38 41 71589 sift_call sort_calls swap_call
+procedure admission ok
+procedures gcc False 5000 {'ok': 451, '4:25: Nova trap: index out of range': 1750, '18:13: Nova trap: index out of range': 1660, '13:5: Nova trap: index out of range': 135, '23:10: Nova trap: index out of range': 574, '4:30: Nova trap: index out of range': 400, '14:10: Nova trap: overflow': 30} {0: 4249, 1: 26, 2: 274} 0a543deb65e0cd1b5a0c318266ff3c141669eab99148f265b68b851c09090788
+procedures ok
+coverage 29 32 46994 sift_call sort_calls swap_call
+coverage 38 41 71589 sift_call sort_calls swap_call
+procedure admission ok
+procedures gcc True 5000 {'ok': 451, '4:25: Nova trap: index out of range': 1750, '18:13: Nova trap: index out of range': 1660, '13:5: Nova trap: index out of range': 135, '23:10: Nova trap: index out of range': 574, '4:30: Nova trap: index out of range': 400, '14:10: Nova trap: overflow': 30} {0: 4249, 1: 26, 2: 274} 0a543deb65e0cd1b5a0c318266ff3c141669eab99148f265b68b851c09090788
+procedures ok
+coverage 29 32 46994 sift_call sort_calls swap_call
+coverage 38 41 71589 sift_call sort_calls swap_call
+procedure admission ok
+procedures clang False 5000 {'ok': 451, '4:25: Nova trap: index out of range': 1750, '18:13: Nova trap: index out of range': 1660, '13:5: Nova trap: index out of range': 135, '23:10: Nova trap: index out of range': 574, '4:30: Nova trap: index out of range': 400, '14:10: Nova trap: overflow': 30} {0: 4249, 1: 26, 2: 274} 0a543deb65e0cd1b5a0c318266ff3c141669eab99148f265b68b851c09090788
+procedures ok
+coverage 29 32 46994 sift_call sort_calls swap_call
+coverage 38 41 71589 sift_call sort_calls swap_call
+procedure admission ok
+procedures clang True 5000 {'ok': 451, '4:25: Nova trap: index out of range': 1750, '18:13: Nova trap: index out of range': 1660, '13:5: Nova trap: index out of range': 135, '23:10: Nova trap: index out of range': 574, '4:30: Nova trap: index out of range': 400, '14:10: Nova trap: overflow': 30} {0: 4249, 1: 26, 2: 274} 0a543deb65e0cd1b5a0c318266ff3c141669eab99148f265b68b851c09090788
+procedures ok

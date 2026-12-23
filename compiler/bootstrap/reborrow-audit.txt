@@ -1,0 +1,20 @@
+coverage 29 29 43121
+coverage 38 38 67476
+reborrow shapes {True: 276, False: 2098} 05e95ebdaed41c2a269c4dc022ceadca0f0b5d3e0f3915650ad601e9ad7d8673
+reborrow gcc False 5000 {'10:13: Nova trap: index out of range': 3966, '14:48: Nova trap: index out of range': 380, '6:5: Nova trap: index out of range': 15, 'ok': 235, '16:5: Nova trap: index out of range': 95, '11:10: Nova trap: overflow': 269, '6:23: Nova trap: overflow': 40} {0: 3200, 1: 1455, 2: 110} c4a113a10d3640b93210ab3a98d509617e5a6f3abde2035c2e7770a6c395181a
+reborrow ok
+coverage 29 29 43121
+coverage 38 38 67476
+reborrow shapes {True: 276, False: 2098} 05e95ebdaed41c2a269c4dc022ceadca0f0b5d3e0f3915650ad601e9ad7d8673
+reborrow gcc True 5000 {'10:13: Nova trap: index out of range': 3966, '14:48: Nova trap: index out of range': 380, '6:5: Nova trap: index out of range': 15, 'ok': 235, '16:5: Nova trap: index out of range': 95, '11:10: Nova trap: overflow': 269, '6:23: Nova trap: overflow': 40} {0: 3200, 1: 1455, 2: 110} c4a113a10d3640b93210ab3a98d509617e5a6f3abde2035c2e7770a6c395181a
+reborrow ok
+coverage 29 29 43121
+coverage 38 38 67476
+reborrow shapes {True: 276, False: 2098} 05e95ebdaed41c2a269c4dc022ceadca0f0b5d3e0f3915650ad601e9ad7d8673
+reborrow clang False 5000 {'10:13: Nova trap: index out of range': 3966, '14:48: Nova trap: index out of range': 380, '6:5: Nova trap: index out of range': 15, 'ok': 235, '16:5: Nova trap: index out of range': 95, '11:10: Nova trap: overflow': 269, '6:23: Nova trap: overflow': 40} {0: 3200, 1: 1455, 2: 110} c4a113a10d3640b93210ab3a98d509617e5a6f3abde2035c2e7770a6c395181a
+reborrow ok
+coverage 29 29 43121
+coverage 38 38 67476
+reborrow shapes {True: 276, False: 2098} 05e95ebdaed41c2a269c4dc022ceadca0f0b5d3e0f3915650ad601e9ad7d8673
+reborrow clang True 5000 {'10:13: Nova trap: index out of range': 3966, '14:48: Nova trap: index out of range': 380, '6:5: Nova trap: index out of range': 15, 'ok': 235, '16:5: Nova trap: index out of range': 95, '11:10: Nova trap: overflow': 269, '6:23: Nova trap: overflow': 40} {0: 3200, 1: 1455, 2: 110} c4a113a10d3640b93210ab3a98d509617e5a6f3abde2035c2e7770a6c395181a
+reborrow ok
