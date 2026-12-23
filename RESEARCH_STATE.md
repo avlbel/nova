@@ -1,5 +1,33 @@
 # Исследования Nova — передача в Codex
 
+## 23 декабря 2026 года по UTC. Байты и срезы UTF-8 в B4
+
+После [#229](https://github.com/avlbel/nova/pull/229) `ecc79dd`. [Проверены](compiler/bootstrap/VIEWS.md) границы срезов и порядок аргументов `50f9ded`, [данные](compiler/bootstrap/views-audit.txt) `5c9a21d`. По 7 116 исполнений на GCC и Clang в обоих режимах, 901 тест. Из compiler/bootstrap выполнить `python3 -S views_check.py --smoke`. Далее подставить в смешанную сборку 24 функции генератора и 23 функции модуля разбора.
+
+## 23 декабря 2026 года по UTC. Повторный выпуск с прямыми вызовами
+
+После [#228](https://github.com/avlbel/nova/pull/228) `7eb3fcc`. [Смешанная сборка](compiler/bootstrap/CYCLE.md) `2cac0a3`, [CLI](compiler/bootstrap/cycle-cli.txt) `dcf1db8`, [инструментирование](compiler/bootstrap/cycle-san.txt) `9ca0881`. 14 собственных определений и 13 модуля разбора, по 4 716 совпадений CLI на GCC и Clang, 900 тестов. Из compiler/bootstrap выполнить `python3 -S cycle_check.py`. Далее проверить срезы и байты UTF-8. Цена запуска открыта до общей серии.
+
+## 23 декабря 2026 года по UTC. Прямые вызовы B4
+
+После [#227](https://github.com/avlbel/nova/pull/227) `86ed6a9`. [Вызовы по значению](compiler/bootstrap/CALLS.md) `39deaaf`, [данные](compiler/bootstrap/calls-audit.txt) `739502e`. Проверены отказы при рекурсии и первая ошибка аргументов. Пройдены 899 тестов. Из compiler/bootstrap выполнить `python3 -S calls_check.py --smoke`. Далее проверить повторный выпуск определений и установку с прямыми вызовами.
+
+## 23 декабря 2026 года по UTC. Сложение при фиксированных адресах B4
+
+После [#226](https://github.com/avlbel/nova/pull/226) `84e671f`. [Проверены](compiler/bootstrap/ADD.md) три формы сложения. Измеренная ревизия `422ed5e`, две серии `d9fceaf`, 898 тестов. Отставание на задаче C при GCC повторилось. Порог выгоды для замены сложения не пройден. Из compiler/bootstrap выполнить `python3 -S add_time.py --match add-results`. Следующий шаг B4 — вызовы по значению. Для дальнейшего разбора регрессии проверить форму ветвления.
+
+## 23 декабря 2026 года по UTC. Циклы B4 и исполнение автоматов
+
+После [#225](https://github.com/avlbel/nova/pull/225) `b634581`. [Проверены циклы](compiler/bootstrap/LOOPS.md) `3c5ba78`, [данные](compiler/bootstrap/loops-audit.txt) `8bf0c44`. Пройдены 898 тестов. Из compiler/bootstrap выполнить `python3 -S loops_check.py --smoke`. [Новые измерения](compiler/trials/replacements/native/B4.md) `54d46b8`, данные `c10aa0c`. Все 16 модулей выпущены через B4. На ручных вариантах порог до 1,10 к C пройден в 2/4 задач с каждым компилятором. Отдельно проверить сложение и размещение кода. Затем перейти к вызовам по значению.
+
+## 23 декабря 2026 года по UTC. Присваивание var в B4
+
+После [#224](https://github.com/avlbel/nova/pull/224) `144ffce`. [Обновление локальных значений](compiler/bootstrap/UPDATES.md) `1aef7b5`, [данные](compiler/bootstrap/update-audit.txt) `c96a577`. В --updates на GCC и Clang совпали по 13 824 запуска и 3 456 под ASan и UBSan. Пройдены 897 тестов. Из compiler/bootstrap выполнить `python3 -S update_check.py --smoke`. Следующий шаг — while, loop и переходы по break и continue.
+
+## 23 декабря 2026 года по UTC. Нулевой литерал в штатном C11
+
+После [#223](https://github.com/avlbel/nova/pull/223) `cd82210`. [Регрессия](compiler/test_literal_zero01.py) `029de22`, [исправление](compiler/NOVA01.md#нулевой-литерал-в-делении) `21f2b92`. На 15 360 входах Clang исчезли 189 предупреждений, исходы не изменились. Пройдены 895 тестов на отдельной базе до объединения с блоками и 896 после объединения. В compiler выполнить `python3 -m unittest -v test_literal_zero01`. Это изменение штатного выпуска C11. Отдельный B4 продолжается с присваивания var.
+
 ## 23 декабря 2026 года по UTC. Инициализаторы и ветви в B4
 
 После [#222](https://github.com/avlbel/nova/pull/222) `2d14d25`. [Проверяемые выражения в блоках](compiler/bootstrap/BLOCKS.md) `8bb7e17`, [данные](compiler/bootstrap/block-audit.txt) `957a14a` и [проверка CLI](compiler/bootstrap/block-cli.txt) `462e7b6`. Из compiler/bootstrap выполнить `python3 -S block_check.py --smoke`. Пройдены 894 теста и 4 716 команд на установку. Смешанная сборка по-прежнему включает 12 собственных определений. В --blocks проверены let, var и if. Следующая граница — запись в var. Устранять предупреждение деления на нулевой литерал в обычном C11 отдельно.
