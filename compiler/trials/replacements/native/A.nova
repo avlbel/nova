@@ -1,0 +1,29 @@
+fn apply(pack: usize, n: usize, live: bool) -> usize {
+    var p = pack
+    var i: usize = 0
+    var mode = live
+    var sum: usize = 0
+    while i < n {
+        let d = p % 8
+        if d == 0 {
+            mode = false
+        } else {
+            if !mode {
+                if d == 4 && sum > 0 {
+                    sum = sum - 1
+                }
+                mode = d >= 5
+            } else {
+                if d >= 5 {
+                    sum = sum + 3
+                } else {
+                    sum = sum + 1
+                }
+                mode = d < 6
+            }
+        }
+        i = i + 1
+        p = p / 8
+    }
+    return sum
+}
