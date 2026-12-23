@@ -48,7 +48,7 @@ int main(void) {
             assert(record<=1 && start>=next && start<size);
             const size_t previous=fields.len;
             S_Step s=fn_field_list(text,&tokens,&codes,record,start,&fields,&marks,limit,space);
-            assert(s.f_at<size && s.f_status<=9 && fields.len>=previous && fields.len<=limit);
+            assert(s.f_at<size && s.f_status<=14 && s.f_status!=8 && fields.len>=previous && fields.len<=limit);
             assert(!s.f_status || j+1==lists);
             next=s.f_at;
             const size_t emitted=s.f_status ? 0 : fields.len-previous;
