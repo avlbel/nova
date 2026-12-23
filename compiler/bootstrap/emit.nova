@@ -212,12 +212,19 @@ fn emit_module(text: String, tokens: &Array<Token>, heads: &Array<Header>,
             let s = stmts[j]
             if s.one == 0 { return false }
             j = j + 1
+            var wrap = true
             if s.kind == 5 {
                 if depth == 64 { return false }
                 depth = depth + 1
                 local[s.at] = parent
                 parent = j
-                if !append_c(&mut out, cap, "if(") { return false }
+                // Non-string binary expressions already have outer parentheses.
+                // A string comparison emits a call, possibly prefixed with !.
+                if nodes[s.one - 1].kind == 12 && info[s.one - 2].atom != 4 {
+                    wrap = false
+                }
+                if !append_c(&mut out, cap, "if") { return false }
+                if wrap && !append_c(&mut out, cap, "(") { return false }
             } else {
                 if s.kind == 6 {
                     if !append_c(&mut out, cap, "return ") { return false }
@@ -231,7 +238,8 @@ fn emit_module(text: String, tokens: &Array<Token>, heads: &Array<Header>,
             if !result_c(text, &tokens, &nodes, &targets, &info, s.one,
                         &mut scratch, room, &mut out, cap) { return false }
             if s.kind == 5 {
-                if !append_c(&mut out, cap, "){\n") { return false }
+                if wrap && !append_c(&mut out, cap, ")") { return false }
+                if !append_c(&mut out, cap, "{\n") { return false }
             } else {
                 if !append_c(&mut out, cap, ";\n") { return false }
             }
