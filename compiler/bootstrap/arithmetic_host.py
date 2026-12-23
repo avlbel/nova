@@ -1,4 +1,4 @@
-"""Build the separate single-return arithmetic compiler from Nova via Python."""
+"""Build the separate checked arithmetic compiler from Nova via Python."""
 
 from argparse import ArgumentParser
 import os
@@ -12,14 +12,14 @@ import verify as v
 PREAMBLE = emit_check.PREAMBLE + (v.HERE / "arithmetic_runtime.h").read_text()
 
 
-def build(path, cc="gcc", sanitize=False):
-    flags = v.FLAGS + ["-DEMIT_RECORDS=1", "-DEMIT_MODULE=fn_emit_arithmetic"]
+def build(path, cc="gcc", sanitize=False, *, blocks=False):
+    flags = v.FLAGS + ["-DEMIT_RECORDS=1", f"-DEMIT_MODE={2 if blocks else 1}"]
     if sanitize:
         flags.extend([*v.SAN, "-no-pie"])
         if cc == "clang" and os.getenv("CLANG_SAN_RESOURCE"):
             flags.extend(["-resource-dir", os.environ["CLANG_SAN_RESOURCE"]])
     with tempfile.TemporaryDirectory() as work:
-        source = emit_check.program() + (v.HERE / "arithmetic.nova").read_text()
+        source = emit_check.program()
         (Path(work) / "lexer.c").write_text(v.check(source))
         sp.run(
             [cc, *flags, "-I", work, v.HERE / "emit_driver.c", "-o", path],
@@ -33,5 +33,6 @@ if __name__ == "__main__":
     opt.add_argument("output", type=Path)
     opt.add_argument("--cc", choices=["gcc", "clang"], default="gcc")
     opt.add_argument("--sanitize", action="store_true")
+    opt.add_argument("--blocks", action="store_true")
     args = opt.parse_args()
-    build(args.output, args.cc, args.sanitize)
+    build(args.output, args.cc, args.sanitize, blocks=args.blocks)

@@ -188,12 +188,17 @@ def historical_emitter(revision):
         "lexer names fields headers literals expr program bind order "
         "signature projection locals scalar emit"
     )
-    return "".join(
-        sp.check_output(
+    def source(part):
+        return sp.check_output(
             ["git", "-C", v.HERE, "show", f"{revision}:compiler/bootstrap/{part}.nova"]
         ).decode()
-        for part in parts.split()
-    )
+
+    text = "".join(map(source, parts.split()))
+    # The file existed for the earlier standalone probe too. Only a
+    # reference in emit.nova made it part of the measured input.
+    if "ordered_c(" in text:
+        text += source("arithmetic")
+    return text
 
 
 def verify(save, rounds, keys=KEYS):
