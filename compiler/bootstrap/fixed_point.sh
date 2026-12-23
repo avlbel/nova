@@ -2,6 +2,10 @@
 # Independent B5 probe for the bounded stdin compiler on Linux LP64.
 set -euo pipefail
 ulimit -c 0
+if (( $# > 1 )) || { (( $# == 1 )) && [[ ${1:-} != --corpus ]]; }; then
+    echo 'usage: bash fixed_point.sh [--corpus]' >&2
+    exit 2
+fi
 cd "$(dirname "$0")"
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
@@ -71,6 +75,9 @@ for cc in gcc clang; do
         { "$work/check" fail > "$work/out" 2> "$work/err" || status=$?; } 2>/dev/null
         test "$status" -eq 134 && test ! -s "$work/out" || exit 1
         cmp "$work/trap" "$work/err"
+        if (( $# )); then
+            bash fixed_corpus.sh "$work" "$cc" "$step"
+        fi
         for bad in 'fn f(){missing()}' 'fn f(x:&Array<usize>){x[0]=1}' \
             'fn f()->usize{return false}' 'fn g(){g()}' 'fn f('; do
             status=0

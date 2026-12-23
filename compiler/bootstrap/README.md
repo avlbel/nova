@@ -99,3 +99,5 @@ python3 -S scalar_check.py --smoke
 [Повторный выпуск всех тел функций](WHOLE.md) — emit_host.py --places, проверка `python3 -S places_check.py --smoke`.
 
 Границы последнего шага описаны в [проверке полей и срезов](PLACES.md). Исправление для [пустого среза](EMPTY_VIEW.md) действует и в штатном C11. После начального шага можно [повторить выпуск без Python](repeat_whole.sh). Для [сверки поколений генератора](FIXED_POINT.md) выполнить `bash fixed_point.sh`.
+
+Для [независимых проверок B5](CORPUS.md) выполнить `bash fixed_point.sh --corpus`. Дополнительный запуск с `B5_SANITIZE=1` инструментирует три новых примера.
