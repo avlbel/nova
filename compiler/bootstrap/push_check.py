@@ -243,9 +243,20 @@ def coverage(root, exe, cc, san):
     prior = root / "procedures"
     host.build(prior, cc, san, procedures=True)
     emit_check.compile_source(prior, SOURCE, False)
+    small = "fn yes()->usize{return 1}"
+    for n in [65536, 65537, emit_check.PUSH_INPUT, emit_check.PUSH_INPUT + 1]:
+        emit_check.compile_source(prior, small.ljust(n), n <= 65536)
+        emit_check.compile_source(exe, small.ljust(n), n <= emit_check.PUSH_INPUT)
     for src in [order_check.program(), emit_check.program()]:
         old, _ = call_module(src, prior, readers=True, stores=True, procedures=True)
-        new, code = call_module(src, exe, readers=True, stores=True, procedures=True)
+        new, code = call_module(
+            src,
+            exe,
+            readers=True,
+            stores=True,
+            procedures=True,
+            input_limit=emit_check.PUSH_INPUT,
+        )
         assert old.keys() <= new.keys()
         print(
             "coverage",

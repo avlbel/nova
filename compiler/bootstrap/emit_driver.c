@@ -14,7 +14,7 @@
 #define EMIT_RECORDS 0
 #endif
 
-enum { INPUT = 65536, OUTPUT = 32 * INPUT + 256 };
+enum { INPUT = EMIT_MODE >= 12 ? 131072 : 65536, OUTPUT = 32 * INPUT + 256 };
 
 static bool valid_utf8(const uint8_t *p, size_t n) {
     for (size_t i = 0; i < n;) {
