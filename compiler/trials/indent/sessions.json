@@ -1,0 +1,434 @@
+{
+  "01": [
+    {
+      "command": "show",
+      "body": "",
+      "report": "Измени функцию на Nova 0.1. Верни целиком функцию с той же сигнатурой без пояснений и Markdown. Оформление свободное. Можно использовать скалярные usize и bool, let (неизменяемое), var, if/else, while, break, continue, &&, ||, !, сравнения и арифметику + - * / %. По одному оператору на строку, без точки с запятой. Вызовы и внешние функции запрещены. Старайся сохранить скорость ручного C. Проверь мысленно границы.\n\nНа входе n от 0 до 5, pack от 0 до 8^n-1 и флаг live. В pack ровно n восьмеричных цифр с учётом нулей. Обход от младшей к старшей. Выполни изменение ниже, во всех остальных ситуациях сохрани прежнее поведение. Открытые проверки неполны.\n\nПоменяй обработку сбоя 7. В активном режиме при непустой серии он завершает серию как раньше, но теперь оставляет режим активным и добавляет ещё 2 к сумме за серию длины от двух. В активном режиме с пустой серией и в неактивном режиме сбой ведёт себя как прежде. При завершении серии по иной причине бонуса нет.\n\nfn apply(pack: usize, n: usize, live: bool) -> usize {\n    var active = live\n    var run: usize = 0\n    var sum: usize = 0\n    var data = pack\n    var i: usize = 0\n    while i < n {\n        let d = data % 8\n        data = data / 8\n        i = i + 1\n        if active {\n            if d == 7 {\n                active = false\n                if run > 0 {\n                    sum = sum + run\n                    run = 0\n                }\n            } else {\n                if d == 0 {\n                    sum = sum + run\n                    run = 0\n                } else {\n                    run = run + 1\n                }\n            }\n        } else {\n            if d == 1 {\n                active = true\n            }\n        }\n    }\n    return sum + run\n}\n",
+      "more": true,
+      "start": 172723680088193,
+      "end": 172723680333652
+    },
+    {
+      "command": "send",
+      "body": "fn apply(pack: usize, n: usize, live: bool) -> usize {\n    var active = live\n    var run: usize = 0\n    var sum: usize = 0\n    var data = pack\n    var i: usize = 0\n    while i < n {\n        let d = data % 8\n        data = data / 8\n        i = i + 1\n        if active {\n            if d == 7 {\n                if run > 0 {\n                    sum = sum + run\n                    if run >= 2 {\n                        sum = sum + 2\n                    }\n                    run = 0\n                } else {\n                    active = false\n                }\n            } else {\n                if d == 0 {\n                    sum = sum + run\n                    run = 0\n                } else {\n                    run = run + 1\n                }\n            }\n        } else {\n            if d == 1 {\n                active = true\n            }\n        }\n    }\n    return sum + run\n}\n",
+      "report": "Открытые тесты прошли. Конец.\n",
+      "more": false,
+      "start": 172730214284104,
+      "end": 172730405482852
+    }
+  ],
+  "02": [
+    {
+      "command": "show",
+      "body": "",
+      "report": "Измени функцию на Nova 0.1. Верни целиком функцию с той же сигнатурой без пояснений и Markdown. Оформление свободное. Можно использовать скалярные usize и bool, let (неизменяемое), var, if/else, while, break, continue, &&, ||, !, сравнения и арифметику + - * / %. По одному оператору на строку, без точки с запятой. Вызовы и внешние функции запрещены. Старайся сохранить скорость ручного C. Проверь мысленно границы.\n\nНа входе n от 0 до 5, pack от 0 до 8^n-1 и флаг live. В pack ровно n восьмеричных цифр с учётом нулей. Обход от младшей к старшей. Выполни изменение ниже, во всех остальных ситуациях сохрани прежнее поведение. Открытые проверки неполны.\n\nПоменяй обработку сбоя 7. В активном режиме при непустой серии он завершает серию как раньше, но теперь оставляет режим активным и добавляет ещё 2 к сумме за серию длины от двух. В активном режиме с пустой серией и в неактивном режиме сбой ведёт себя как прежде. При завершении серии по иной причине бонуса нет.\n\nfn apply(pack: usize, n: usize, live: bool) -> usize {\nvar active = live\nvar run: usize = 0\nvar sum: usize = 0\nvar data = pack\nvar i: usize = 0\nwhile i < n {\nlet d = data % 8\ndata = data / 8\ni = i + 1\nif active {\nif d == 7 {\nactive = false\nif run > 0 {\nsum = sum + run\nrun = 0\n}\n} else {\nif d == 0 {\nsum = sum + run\nrun = 0\n} else {\nrun = run + 1\n}\n}\n} else {\nif d == 1 {\nactive = true\n}\n}\n}\nreturn sum + run\n}\n",
+      "more": true,
+      "start": 172729056294941,
+      "end": 172729056375312
+    },
+    {
+      "command": "send",
+      "body": "fn apply(pack: usize, n: usize, live: bool) -> usize {\n    var active = live\n    var run: usize = 0\n    var sum: usize = 0\n    var data = pack\n    var i: usize = 0\n    while i < n {\n        let d = data % 8\n        data = data / 8\n        i = i + 1\n        if active {\n            if d == 7 {\n                if run > 0 {\n                    sum = sum + run\n                    if run >= 2 {\n                        sum = sum + 2\n                    }\n                    run = 0\n                } else {\n                    active = false\n                }\n            } else {\n                if d == 0 {\n                    sum = sum + run\n                    run = 0\n                } else {\n                    run = run + 1\n                }\n            }\n        } else {\n            if d == 1 {\n                active = true\n            }\n        }\n    }\n    return sum + run\n}\n",
+      "report": "Открытые тесты прошли. Конец.\n",
+      "more": false,
+      "start": 172736082459206,
+      "end": 172736286530281
+    }
+  ],
+  "03": [
+    {
+      "command": "show",
+      "body": "",
+      "report": "Измени функцию на Nova 0.1. Верни целиком функцию с той же сигнатурой без пояснений и Markdown. Оформление свободное. Можно использовать скалярные usize и bool, let (неизменяемое), var, if/else, while, break, continue, &&, ||, !, сравнения и арифметику + - * / %. По одному оператору на строку, без точки с запятой. Вызовы и внешние функции запрещены. Старайся сохранить скорость ручного C. Проверь мысленно границы.\n\nНа входе n от 0 до 5, pack от 0 до 8^n-1 и флаг live. В pack ровно n восьмеричных цифр с учётом нулей. Обход от младшей к старшей. Выполни изменение ниже, во всех остальных ситуациях сохрани прежнее поведение. Открытые проверки неполны.\n\nПоменяй обработку сбоя 7. В активном режиме при непустой серии он завершает серию как раньше, но теперь оставляет режим активным и добавляет ещё 2 к сумме за серию длины от двух. В активном режиме с пустой серией и в неактивном режиме сбой ведёт себя как прежде. При завершении серии по иной причине бонуса нет.\n\nfn apply(pack: usize, n: usize, live: bool) -> usize {\n var active = live\n var run: usize = 0\n var sum: usize = 0\n var data = pack\n var i: usize = 0\n while i < n {\n  let d = data % 8\n  data = data / 8\n  i = i + 1\n  if active {\n   if d == 7 {\n    active = false\n    if run > 0 {\n     sum = sum + run\n     run = 0\n    }\n   } else {\n    if d == 0 {\n     sum = sum + run\n     run = 0\n    } else {\n     run = run + 1\n    }\n   }\n  } else {\n   if d == 1 {\n    active = true\n   }\n  }\n }\n return sum + run\n}\n",
+      "more": true,
+      "start": 172734452527199,
+      "end": 172734452642162
+    },
+    {
+      "command": "send",
+      "body": "fn apply(pack: usize, n: usize, live: bool) -> usize {\n var active = live\n var run: usize = 0\n var sum: usize = 0\n var data = pack\n var i: usize = 0\n while i < n {\n  let d = data % 8\n  data = data / 8\n  i = i + 1\n  if active {\n   if d == 7 {\n    if run > 0 {\n     sum = sum + run\n     if run >= 2 {\n      sum = sum + 2\n     }\n     run = 0\n    } else {\n     active = false\n    }\n   } else {\n    if d == 0 {\n     sum = sum + run\n     run = 0\n    } else {\n     run = run + 1\n    }\n   }\n  } else {\n   if d == 1 {\n    active = true\n   }\n  }\n }\n return sum + run\n}\n",
+      "report": "Открытые тесты прошли. Конец.\n",
+      "more": false,
+      "start": 172741074908015,
+      "end": 172741330629515
+    }
+  ],
+  "04": [
+    {
+      "command": "show",
+      "body": "",
+      "report": "Измени функцию на Nova 0.1. Верни целиком функцию с той же сигнатурой без пояснений и Markdown. Оформление свободное. Можно использовать скалярные usize и bool, let (неизменяемое), var, if/else, while, break, continue, &&, ||, !, сравнения и арифметику + - * / %. По одному оператору на строку, без точки с запятой. Вызовы и внешние функции запрещены. Старайся сохранить скорость ручного C. Проверь мысленно границы.\n\nНа входе n от 0 до 5, pack от 0 до 8^n-1 и флаг live. В pack ровно n восьмеричных цифр с учётом нулей. Обход от младшей к старшей. Выполни изменение ниже, во всех остальных ситуациях сохрани прежнее поведение. Открытые проверки неполны.\n\nЦифра 6 при открытом проходе теперь закрывает его сразу после начисления очков. В закрытом состоянии шестёрка, которая открывает проход, по-прежнему не даёт очков. Дополнительно при закрытом проходе цифра 4 теперь отнимает одно очко, только если очки есть, и не открывает проход.\n\nfn apply(pack: usize, n: usize, live: bool) -> usize {\nvar open = live\nvar score: usize = 0\nvar i: usize = 0\nvar data = pack\nwhile i < n {\nlet d = data % 8\ndata = data / 8\ni = i + 1\nif d == 0 {\nopen = false\n} else {\nif open {\nif d >= 5 {\nscore = score + 3\nif d == 7 {\nopen = false\n}\n} else {\nscore = score + 1\n}\n} else {\nif d >= 5 {\nopen = true\n}\n}\n}\n}\nreturn score\n}\n",
+      "more": true,
+      "start": 172749357023457,
+      "end": 172749357127564
+    },
+    {
+      "command": "send",
+      "body": "fn apply(pack: usize, n: usize, live: bool) -> usize {\n    var open = live\n    var score: usize = 0\n    var i: usize = 0\n    var data = pack\n    while i < n {\n        let d = data % 8\n        data = data / 8\n        i = i + 1\n        if d == 0 {\n            open = false\n            continue\n        }\n        if open {\n            if d >= 5 {\n                score = score + 3\n                if d >= 6 {\n                    open = false\n                }\n            } else {\n                score = score + 1\n            }\n        } else {\n            if d >= 5 {\n                open = true\n            }\n            if d == 4 && score > 0 {\n                score = score - 1\n            }\n        }\n    }\n    return score\n}\n",
+      "report": "Открытые тесты прошли. Конец.\n",
+      "more": false,
+      "start": 172755829936520,
+      "end": 172756019545830
+    }
+  ],
+  "05": [
+    {
+      "command": "show",
+      "body": "",
+      "report": "Измени функцию на Nova 0.1. Верни целиком функцию с той же сигнатурой без пояснений и Markdown. Оформление свободное. Можно использовать скалярные usize и bool, let (неизменяемое), var, if/else, while, break, continue, &&, ||, !, сравнения и арифметику + - * / %. По одному оператору на строку, без точки с запятой. Вызовы и внешние функции запрещены. Старайся сохранить скорость ручного C. Проверь мысленно границы.\n\nНа входе n от 0 до 5, pack от 0 до 8^n-1 и флаг live. В pack ровно n восьмеричных цифр с учётом нулей. Обход от младшей к старшей. Выполни изменение ниже, во всех остальных ситуациях сохрани прежнее поведение. Открытые проверки неполны.\n\nЦифра 6 при открытом проходе теперь закрывает его сразу после начисления очков. В закрытом состоянии шестёрка, которая открывает проход, по-прежнему не даёт очков. Дополнительно при закрытом проходе цифра 4 теперь отнимает одно очко, только если очки есть, и не открывает проход.\n\nfn apply(pack: usize, n: usize, live: bool) -> usize {\n var open = live\n var score: usize = 0\n var i: usize = 0\n var data = pack\n while i < n {\n  let d = data % 8\n  data = data / 8\n  i = i + 1\n  if d == 0 {\n   open = false\n  } else {\n   if open {\n    if d >= 5 {\n     score = score + 3\n     if d == 7 {\n      open = false\n     }\n    } else {\n     score = score + 1\n    }\n   } else {\n    if d >= 5 {\n     open = true\n    }\n   }\n  }\n }\n return score\n}\n",
+      "more": true,
+      "start": 172753913251921,
+      "end": 172753913352563
+    },
+    {
+      "command": "send",
+      "body": "fn apply(pack: usize, n: usize, live: bool) -> usize {\n    var open = live\n    var score: usize = 0\n    var i: usize = 0\n    var data = pack\n    while i < n {\n        let d = data % 8\n        data = data / 8\n        i = i + 1\n        if d == 0 {\n            open = false\n        } else {\n            if open {\n                if d >= 5 {\n                    score = score + 3\n                    if d >= 6 {\n                        open = false\n                    }\n                } else {\n                    score = score + 1\n                }\n            } else {\n                if d >= 5 {\n                    open = true\n                }\n                if d == 4 && score > 0 {\n                    score = score - 1\n                }\n            }\n        }\n    }\n    return score\n}\n",
+      "report": "Открытые тесты прошли. Конец.\n",
+      "more": false,
+      "start": 172760722371779,
+      "end": 172760921125544
+    }
+  ],
+  "06": [
+    {
+      "command": "show",
+      "body": "",
+      "report": "Измени функцию на Nova 0.1. Верни целиком функцию с той же сигнатурой без пояснений и Markdown. Оформление свободное. Можно использовать скалярные usize и bool, let (неизменяемое), var, if/else, while, break, continue, &&, ||, !, сравнения и арифметику + - * / %. По одному оператору на строку, без точки с запятой. Вызовы и внешние функции запрещены. Старайся сохранить скорость ручного C. Проверь мысленно границы.\n\nНа входе n от 0 до 5, pack от 0 до 8^n-1 и флаг live. В pack ровно n восьмеричных цифр с учётом нулей. Обход от младшей к старшей. Выполни изменение ниже, во всех остальных ситуациях сохрани прежнее поведение. Открытые проверки неполны.\n\nЦифра 6 при открытом проходе теперь закрывает его сразу после начисления очков. В закрытом состоянии шестёрка, которая открывает проход, по-прежнему не даёт очков. Дополнительно при закрытом проходе цифра 4 теперь отнимает одно очко, только если очки есть, и не открывает проход.\n\nfn apply(pack: usize, n: usize, live: bool) -> usize {\n    var open = live\n    var score: usize = 0\n    var i: usize = 0\n    var data = pack\n    while i < n {\n        let d = data % 8\n        data = data / 8\n        i = i + 1\n        if d == 0 {\n            open = false\n        } else {\n            if open {\n                if d >= 5 {\n                    score = score + 3\n                    if d == 7 {\n                        open = false\n                    }\n                } else {\n                    score = score + 1\n                }\n            } else {\n                if d >= 5 {\n                    open = true\n                }\n            }\n        }\n    }\n    return score\n}\n",
+      "more": true,
+      "start": 172761338273148,
+      "end": 172761338348080
+    },
+    {
+      "command": "send",
+      "body": "fn apply(pack: usize, n: usize, live: bool) -> usize {\n    var open = live\n    var score: usize = 0\n    var i: usize = 0\n    var data = pack\n    while i < n {\n        let d = data % 8\n        data = data / 8\n        i = i + 1\n        if d == 0 {\n            open = false\n        } else {\n            if open {\n                if d >= 5 {\n                    score = score + 3\n                    if d >= 6 {\n                        open = false\n                    }\n                } else {\n                    score = score + 1\n                }\n            } else {\n                if d >= 5 {\n                    open = true\n                } else {\n                    if d == 4 && score > 0 {\n                        score = score - 1\n                    }\n                }\n            }\n        }\n    }\n    return score\n}\n",
+      "report": "Открытые тесты прошли. Конец.\n",
+      "more": false,
+      "start": 172768092709313,
+      "end": 172768229122741
+    }
+  ],
+  "07": [
+    {
+      "command": "show",
+      "body": "",
+      "report": "Измени функцию на Nova 0.1. Верни целиком функцию с той же сигнатурой без пояснений и Markdown. Оформление свободное. Можно использовать скалярные usize и bool, let (неизменяемое), var, if/else, while, break, continue, &&, ||, !, сравнения и арифметику + - * / %. По одному оператору на строку, без точки с запятой. Вызовы и внешние функции запрещены. Старайся сохранить скорость ручного C. Проверь мысленно границы.\n\nНа входе n от 0 до 5, pack от 0 до 8^n-1 и флаг live. В pack ровно n восьмеричных цифр с учётом нулей. Обход от младшей к старшей. Выполни изменение ниже, во всех остальных ситуациях сохрани прежнее поведение. Открытые проверки неполны.\n\nПри активной скидке цифра 3 сразу после принятого товара теперь означает возврат вместо обычной покупки. Вычти только последнюю фактически начисленную стоимость товара и очисти память о товаре. Цифра 3 без запомненного товара остаётся обычным товаром. Любая команда управления (0 или 7) очищает эту память. Цифра 6 при активной скидке по-прежнему пропускается и сохраняет память. Другие покупки заменяют память.\n\nfn apply(pack: usize, n: usize, live: bool) -> usize {\n    var sale = live\n    var total: usize = 0\n    var i: usize = 0\n    var data = pack\n    while i < n {\n        let d = data % 8\n        data = data / 8\n        i = i + 1\n        if d == 7 {\n            sale = true\n        } else {\n            if d == 0 {\n                sale = false\n            } else {\n                if sale {\n                    if d == 6 { continue }\n                    if d > 2 {\n                        total = total + (d - 2)\n                    } else {\n                        total = total + 1\n                    }\n                } else {\n                    total = total + d\n                }\n            }\n        }\n    }\n    return total\n}\n",
+      "more": true,
+      "start": 172780332731216,
+      "end": 172780332813379
+    },
+    {
+      "command": "send",
+      "body": "fn apply(pack: usize, n: usize, live: bool) -> usize {\n    var sale = live\n    var total: usize = 0\n    var last: usize = 0\n    var i: usize = 0\n    var data = pack\n    while i < n {\n        let d = data % 8\n        data = data / 8\n        i = i + 1\n        if d == 0 || d == 7 {\n            sale = d == 7\n            last = 0\n            continue\n        }\n        if sale {\n            if d == 6 {\n                continue\n            }\n            if d == 3 && last > 0 {\n                total = total - last\n                last = 0\n                continue\n            }\n            if d > 2 {\n                last = d - 2\n            } else {\n                last = 1\n            }\n        } else {\n            last = d\n        }\n        total = total + last\n    }\n    return total\n}\n",
+      "report": "Открытые тесты прошли. Конец.\n",
+      "more": false,
+      "start": 172787656662349,
+      "end": 172787801236683
+    }
+  ],
+  "08": [
+    {
+      "command": "show",
+      "body": "",
+      "report": "Измени функцию на Nova 0.1. Верни целиком функцию с той же сигнатурой без пояснений и Markdown. Оформление свободное. Можно использовать скалярные usize и bool, let (неизменяемое), var, if/else, while, break, continue, &&, ||, !, сравнения и арифметику + - * / %. По одному оператору на строку, без точки с запятой. Вызовы и внешние функции запрещены. Старайся сохранить скорость ручного C. Проверь мысленно границы.\n\nНа входе n от 0 до 5, pack от 0 до 8^n-1 и флаг live. В pack ровно n восьмеричных цифр с учётом нулей. Обход от младшей к старшей. Выполни изменение ниже, во всех остальных ситуациях сохрани прежнее поведение. Открытые проверки неполны.\n\nПри активной скидке цифра 3 сразу после принятого товара теперь означает возврат вместо обычной покупки. Вычти только последнюю фактически начисленную стоимость товара и очисти память о товаре. Цифра 3 без запомненного товара остаётся обычным товаром. Любая команда управления (0 или 7) очищает эту память. Цифра 6 при активной скидке по-прежнему пропускается и сохраняет память. Другие покупки заменяют память.\n\nfn apply(pack: usize, n: usize, live: bool) -> usize {\n var sale = live\n var total: usize = 0\n var i: usize = 0\n var data = pack\n while i < n {\n  let d = data % 8\n  data = data / 8\n  i = i + 1\n  if d == 7 {\n   sale = true\n  } else {\n   if d == 0 {\n    sale = false\n   } else {\n    if sale {\n     if d == 6 { continue }\n     if d > 2 {\n      total = total + (d - 2)\n     } else {\n      total = total + 1\n     }\n    } else {\n     total = total + d\n    }\n   }\n  }\n }\n return total\n}\n",
+      "more": true,
+      "start": 172782564538674,
+      "end": 172782564615980
+    },
+    {
+      "command": "send",
+      "body": "fn apply(pack: usize, n: usize, live: bool) -> usize {\n var sale = live\n var total: usize = 0\n var last: usize = 0\n var i: usize = 0\n var data = pack\n while i < n {\n  let d = data % 8\n  data = data / 8\n  i = i + 1\n  if d == 0 || d == 7 {\n   sale = d == 7\n   last = 0\n   continue\n  }\n  if sale {\n   if d == 6 {\n    continue\n   }\n   if d == 3 && last != 0 {\n    total = total - last\n    last = 0\n    continue\n   }\n   if d > 2 {\n    last = d - 2\n   } else {\n    last = 1\n   }\n  } else {\n   last = d\n  }\n  total = total + last\n }\n return total\n}\n",
+      "report": "Открытые тесты прошли. Конец.\n",
+      "more": false,
+      "start": 172789212999670,
+      "end": 172789375333929
+    }
+  ],
+  "09": [
+    {
+      "command": "show",
+      "body": "",
+      "report": "Измени функцию на Nova 0.1. Верни целиком функцию с той же сигнатурой без пояснений и Markdown. Оформление свободное. Можно использовать скалярные usize и bool, let (неизменяемое), var, if/else, while, break, continue, &&, ||, !, сравнения и арифметику + - * / %. По одному оператору на строку, без точки с запятой. Вызовы и внешние функции запрещены. Старайся сохранить скорость ручного C. Проверь мысленно границы.\n\nНа входе n от 0 до 5, pack от 0 до 8^n-1 и флаг live. В pack ровно n восьмеричных цифр с учётом нулей. Обход от младшей к старшей. Выполни изменение ниже, во всех остальных ситуациях сохрани прежнее поведение. Открытые проверки неполны.\n\nПри активной скидке цифра 3 сразу после принятого товара теперь означает возврат вместо обычной покупки. Вычти только последнюю фактически начисленную стоимость товара и очисти память о товаре. Цифра 3 без запомненного товара остаётся обычным товаром. Любая команда управления (0 или 7) очищает эту память. Цифра 6 при активной скидке по-прежнему пропускается и сохраняет память. Другие покупки заменяют память.\n\nfn apply(pack: usize, n: usize, live: bool) -> usize {\nvar sale = live\nvar total: usize = 0\nvar i: usize = 0\nvar data = pack\nwhile i < n {\nlet d = data % 8\ndata = data / 8\ni = i + 1\nif d == 7 {\nsale = true\n} else {\nif d == 0 {\nsale = false\n} else {\nif sale {\nif d == 6 { continue }\nif d > 2 {\ntotal = total + (d - 2)\n} else {\ntotal = total + 1\n}\n} else {\ntotal = total + d\n}\n}\n}\n}\nreturn total\n}\n",
+      "more": true,
+      "start": 172786354241142,
+      "end": 172786354315013
+    },
+    {
+      "command": "send",
+      "body": "fn apply(pack: usize, n: usize, live: bool) -> usize {\n    var sale = live\n    var total: usize = 0\n    var last: usize = 0\n    var i: usize = 0\n    var data = pack\n    while i < n {\n        let d = data % 8\n        data = data / 8\n        i = i + 1\n        if d == 0 || d == 7 {\n            sale = d == 7\n            last = 0\n            continue\n        }\n        if sale {\n            if d == 6 {\n                continue\n            }\n            if d == 3 && last > 0 {\n                total = total - last\n                last = 0\n                continue\n            }\n            if d > 2 {\n                last = d - 2\n            } else {\n                last = 1\n            }\n        } else {\n            last = d\n        }\n        total = total + last\n    }\n    return total\n}\n",
+      "report": "Открытые тесты прошли. Конец.\n",
+      "more": false,
+      "start": 172793650539522,
+      "end": 172793830067502
+    }
+  ],
+  "10": [
+    {
+      "command": "show",
+      "body": "",
+      "report": "Измени функцию на Nova 0.1. Верни целиком функцию с той же сигнатурой без пояснений и Markdown. Оформление свободное. Можно использовать скалярные usize и bool, let (неизменяемое), var, if/else, while, break, continue, &&, ||, !, сравнения и арифметику + - * / %. По одному оператору на строку, без точки с запятой. Вызовы и внешние функции запрещены. Старайся сохранить скорость ручного C. Проверь мысленно границы.\n\nНа входе n от 0 до 5, pack от 0 до 8^n-1 и флаг live. В pack ровно n восьмеричных цифр с учётом нулей. Обход от младшей к старшей. Выполни изменение ниже, во всех остальных ситуациях сохрани прежнее поведение. Открытые проверки неполны.\n\nЕсли режим строгий и уже есть отложенная цифра, при новой цифре 1…5, меньшей отложенной, теперь отбрасывай только отложенную, а новую откладывай. Дополнительно команда 6 в строгом режиме при наличии отложенной цифры теперь засчитывает её один раз и выходит из строгого режима без сброса суммы. Все остальные правила, в том числе поведение 6 без отложенной цифры и завершение потока, сохрани.\n\nfn apply(pack: usize, n: usize, live: bool) -> usize {\n    var strict = live\n    var pending: usize = 0\n    var total: usize = 0\n    var i: usize = 0\n    var data = pack\n    while i < n {\n        let d = data % 8\n        data = data / 8\n        i = i + 1\n        if d == 0 {\n            pending = 0\n        } else {\n            if d >= 6 {\n                if d == 6 {\n                    total = 0\n                    pending = 0\n                } else {\n                    strict = !strict\n                }\n            } else {\n                if pending > 0 {\n                    if strict {\n                        total = total + pending + d\n                    } else {\n                        total = total + d\n                    }\n                    pending = 0\n                } else {\n                    pending = d\n                }\n            }\n        }\n    }\n    if !strict { return total + pending }\n    return total\n}\n",
+      "more": true,
+      "start": 172803301160211,
+      "end": 172803301288133
+    },
+    {
+      "command": "send",
+      "body": "fn apply(pack: usize, n: usize, live: bool) -> usize {\n    var strict = live\n    var pending: usize = 0\n    var total: usize = 0\n    var i: usize = 0\n    var data = pack\n    while i < n {\n        let d = data % 8\n        data = data / 8\n        i = i + 1\n        if d == 0 {\n            pending = 0\n        } else {\n            if d >= 6 {\n                if d == 6 {\n                    if strict && pending > 0 {\n                        total = total + pending\n                        strict = false\n                    } else {\n                        total = 0\n                    }\n                    pending = 0\n                } else {\n                    strict = !strict\n                }\n            } else {\n                if pending == 0 || (strict && d < pending) {\n                    pending = d\n                } else {\n                    if strict {\n                        total = total + pending + d\n                    } else {\n                        total = total + d\n                    }\n                    pending = 0\n                }\n            }\n        }\n    }\n    if !strict {\n        return total + pending\n    }\n    return total\n}\n",
+      "report": "Открытые тесты прошли. Конец.\n",
+      "more": false,
+      "start": 172811330661991,
+      "end": 172811495067148
+    }
+  ],
+  "11": [
+    {
+      "command": "show",
+      "body": "",
+      "report": "Измени функцию на Nova 0.1. Верни целиком функцию с той же сигнатурой без пояснений и Markdown. Оформление свободное. Можно использовать скалярные usize и bool, let (неизменяемое), var, if/else, while, break, continue, &&, ||, !, сравнения и арифметику + - * / %. По одному оператору на строку, без точки с запятой. Вызовы и внешние функции запрещены. Старайся сохранить скорость ручного C. Проверь мысленно границы.\n\nНа входе n от 0 до 5, pack от 0 до 8^n-1 и флаг live. В pack ровно n восьмеричных цифр с учётом нулей. Обход от младшей к старшей. Выполни изменение ниже, во всех остальных ситуациях сохрани прежнее поведение. Открытые проверки неполны.\n\nЕсли режим строгий и уже есть отложенная цифра, при новой цифре 1…5, меньшей отложенной, теперь отбрасывай только отложенную, а новую откладывай. Дополнительно команда 6 в строгом режиме при наличии отложенной цифры теперь засчитывает её один раз и выходит из строгого режима без сброса суммы. Все остальные правила, в том числе поведение 6 без отложенной цифры и завершение потока, сохрани.\n\nfn apply(pack: usize, n: usize, live: bool) -> usize {\n var strict = live\n var pending: usize = 0\n var total: usize = 0\n var i: usize = 0\n var data = pack\n while i < n {\n  let d = data % 8\n  data = data / 8\n  i = i + 1\n  if d == 0 {\n   pending = 0\n  } else {\n   if d >= 6 {\n    if d == 6 {\n     total = 0\n     pending = 0\n    } else {\n     strict = !strict\n    }\n   } else {\n    if pending > 0 {\n     if strict {\n      total = total + pending + d\n     } else {\n      total = total + d\n     }\n     pending = 0\n    } else {\n     pending = d\n    }\n   }\n  }\n }\n if !strict { return total + pending }\n return total\n}\n",
+      "more": true,
+      "start": 172808615869567,
+      "end": 172808615956337
+    },
+    {
+      "command": "send",
+      "body": "fn apply(pack: usize, n: usize, live: bool) -> usize {\n    var strict = live\n    var pending: usize = 0\n    var total: usize = 0\n    var i: usize = 0\n    var data = pack\n    while i < n {\n        let d = data % 8\n        data = data / 8\n        i = i + 1\n        if d == 0 {\n            pending = 0\n            continue\n        }\n        if d == 7 {\n            strict = !strict\n            continue\n        }\n        if d == 6 {\n            if strict && pending > 0 {\n                total = total + pending\n                strict = false\n            } else {\n                total = 0\n            }\n            pending = 0\n            continue\n        }\n        if pending == 0 || (strict && d < pending) {\n            pending = d\n        } else {\n            if strict {\n                total = total + pending + d\n            } else {\n                total = total + d\n            }\n            pending = 0\n        }\n    }\n    if !strict {\n        return total + pending\n    }\n    return total\n}\n",
+      "report": "Открытые тесты прошли. Конец.\n",
+      "more": false,
+      "start": 172816939643912,
+      "end": 172817153660046
+    }
+  ],
+  "12": [
+    {
+      "command": "show",
+      "body": "",
+      "report": "Измени функцию на Nova 0.1. Верни целиком функцию с той же сигнатурой без пояснений и Markdown. Оформление свободное. Можно использовать скалярные usize и bool, let (неизменяемое), var, if/else, while, break, continue, &&, ||, !, сравнения и арифметику + - * / %. По одному оператору на строку, без точки с запятой. Вызовы и внешние функции запрещены. Старайся сохранить скорость ручного C. Проверь мысленно границы.\n\nНа входе n от 0 до 5, pack от 0 до 8^n-1 и флаг live. В pack ровно n восьмеричных цифр с учётом нулей. Обход от младшей к старшей. Выполни изменение ниже, во всех остальных ситуациях сохрани прежнее поведение. Открытые проверки неполны.\n\nЕсли режим строгий и уже есть отложенная цифра, при новой цифре 1…5, меньшей отложенной, теперь отбрасывай только отложенную, а новую откладывай. Дополнительно команда 6 в строгом режиме при наличии отложенной цифры теперь засчитывает её один раз и выходит из строгого режима без сброса суммы. Все остальные правила, в том числе поведение 6 без отложенной цифры и завершение потока, сохрани.\n\nfn apply(pack: usize, n: usize, live: bool) -> usize {\nvar strict = live\nvar pending: usize = 0\nvar total: usize = 0\nvar i: usize = 0\nvar data = pack\nwhile i < n {\nlet d = data % 8\ndata = data / 8\ni = i + 1\nif d == 0 {\npending = 0\n} else {\nif d >= 6 {\nif d == 6 {\ntotal = 0\npending = 0\n} else {\nstrict = !strict\n}\n} else {\nif pending > 0 {\nif strict {\ntotal = total + pending + d\n} else {\ntotal = total + d\n}\npending = 0\n} else {\npending = d\n}\n}\n}\n}\nif !strict { return total + pending }\nreturn total\n}\n",
+      "more": true,
+      "start": 172827348759152,
+      "end": 172827348864170
+    },
+    {
+      "command": "send",
+      "body": "fn apply(pack: usize, n: usize, live: bool) -> usize {\n    var strict = live\n    var pending: usize = 0\n    var total: usize = 0\n    var i: usize = 0\n    var data = pack\n    while i < n {\n        let d = data % 8\n        data = data / 8\n        i = i + 1\n        if d == 0 {\n            pending = 0\n            continue\n        }\n        if d == 7 {\n            strict = !strict\n            continue\n        }\n        if d == 6 {\n            if strict && pending > 0 {\n                total = total + pending\n                strict = false\n            } else {\n                total = 0\n            }\n            pending = 0\n            continue\n        }\n        if pending == 0 || (strict && d < pending) {\n            pending = d\n            continue\n        }\n        if strict {\n            total = total + pending\n        }\n        total = total + d\n        pending = 0\n    }\n    if !strict { return total + pending }\n    return total\n}\n",
+      "report": "Открытые тесты прошли. Конец.\n",
+      "more": false,
+      "start": 172834846455399,
+      "end": 172835063470876
+    }
+  ],
+  "13": [
+    {
+      "command": "show",
+      "body": "",
+      "report": "Измени функцию на Nova 0.1. Верни целиком функцию с той же сигнатурой без пояснений и Markdown. Оформление свободное. Можно использовать скалярные usize и bool, let (неизменяемое), var, if/else, while, break, continue, &&, ||, !, сравнения и арифметику + - * / %. По одному оператору на строку, без точки с запятой. Вызовы и внешние функции запрещены. Старайся сохранить скорость ручного C. Проверь мысленно границы.\n\nНа входе n от 0 до 5, pack от 0 до 8^n-1 и флаг live. В pack ровно n восьмеричных цифр с учётом нулей. Обход от младшей к старшей. Выполни изменение ниже, во всех остальных ситуациях сохрани прежнее поведение. Открытые проверки неполны.\n\nЕсли режим строгий и уже есть отложенная цифра, при новой цифре 1…5, меньшей отложенной, теперь отбрасывай только отложенную, а новую откладывай. Дополнительно команда 6 в строгом режиме при наличии отложенной цифры теперь засчитывает её один раз и выходит из строгого режима без сброса суммы. Все остальные правила, в том числе поведение 6 без отложенной цифры и завершение потока, сохрани.\n\nfn apply(pack: usize, n: usize, live: bool) -> usize {\n    var strict = live\n    var pending: usize = 0\n    var total: usize = 0\n    var i: usize = 0\n    var data = pack\n    while i < n {\n        let d = data % 8\n        data = data / 8\n        i = i + 1\n        if d == 0 {\n            pending = 0\n        } else {\n            if d >= 6 {\n                if d == 6 {\n                    total = 0\n                    pending = 0\n                } else {\n                    strict = !strict\n                }\n            } else {\n                if pending > 0 {\n                    if strict {\n                        total = total + pending + d\n                    } else {\n                        total = total + d\n                    }\n                    pending = 0\n                } else {\n                    pending = d\n                }\n            }\n        }\n    }\n    if !strict { return total + pending }\n    return total\n}\n",
+      "more": true,
+      "start": 172836226323830,
+      "end": 172836226417832
+    },
+    {
+      "command": "send",
+      "body": "fn apply(pack: usize, n: usize, live: bool) -> usize {\n    var strict = live\n    var pending: usize = 0\n    var total: usize = 0\n    var i: usize = 0\n    var data = pack\n    while i < n {\n        let d = data % 8\n        data = data / 8\n        i = i + 1\n        if d == 0 {\n            pending = 0\n            continue\n        }\n        if d == 7 {\n            strict = !strict\n            continue\n        }\n        if d == 6 {\n            if strict && pending > 0 {\n                total = total + pending\n                strict = false\n            } else {\n                total = 0\n            }\n            pending = 0\n            continue\n        }\n        if pending == 0 || (strict && d < pending) {\n            pending = d\n            continue\n        }\n        if strict {\n            total = total + pending + d\n        } else {\n            total = total + d\n        }\n        pending = 0\n    }\n    if !strict {\n        return total + pending\n    }\n    return total\n}\n",
+      "report": "Открытые тесты прошли. Конец.\n",
+      "more": false,
+      "start": 172844617754488,
+      "end": 172844810440833
+    }
+  ],
+  "14": [
+    {
+      "command": "show",
+      "body": "",
+      "report": "Измени функцию на Nova 0.1. Верни целиком функцию с той же сигнатурой без пояснений и Markdown. Оформление свободное. Можно использовать скалярные usize и bool, let (неизменяемое), var, if/else, while, break, continue, &&, ||, !, сравнения и арифметику + - * / %. По одному оператору на строку, без точки с запятой. Вызовы и внешние функции запрещены. Старайся сохранить скорость ручного C. Проверь мысленно границы.\n\nНа входе n от 0 до 5, pack от 0 до 8^n-1 и флаг live. В pack ровно n восьмеричных цифр с учётом нулей. Обход от младшей к старшей. Выполни изменение ниже, во всех остальных ситуациях сохрани прежнее поведение. Открытые проверки неполны.\n\nЕсли режим строгий и уже есть отложенная цифра, при новой цифре 1…5, меньшей отложенной, теперь отбрасывай только отложенную, а новую откладывай. Дополнительно команда 6 в строгом режиме при наличии отложенной цифры теперь засчитывает её один раз и выходит из строгого режима без сброса суммы. Все остальные правила, в том числе поведение 6 без отложенной цифры и завершение потока, сохрани.\n\nfn apply(pack: usize, n: usize, live: bool) -> usize {\n var strict = live\n var pending: usize = 0\n var total: usize = 0\n var i: usize = 0\n var data = pack\n while i < n {\n  let d = data % 8\n  data = data / 8\n  i = i + 1\n  if d == 0 {\n   pending = 0\n  } else {\n   if d >= 6 {\n    if d == 6 {\n     total = 0\n     pending = 0\n    } else {\n     strict = !strict\n    }\n   } else {\n    if pending > 0 {\n     if strict {\n      total = total + pending + d\n     } else {\n      total = total + d\n     }\n     pending = 0\n    } else {\n     pending = d\n    }\n   }\n  }\n }\n if !strict { return total + pending }\n return total\n}\n",
+      "more": true,
+      "start": 172842313708125,
+      "end": 172842313829278
+    },
+    {
+      "command": "send",
+      "body": "fn apply(pack: usize, n: usize, live: bool) -> usize {\n var strict = live\n var pending: usize = 0\n var total: usize = 0\n var i: usize = 0\n var data = pack\n while i < n {\n  let d = data % 8\n  data = data / 8\n  i = i + 1\n  if d == 0 {\n   pending = 0\n   continue\n  }\n  if d == 7 {\n   strict = !strict\n   continue\n  }\n  if d == 6 {\n   if strict && pending > 0 {\n    total = total + pending\n    strict = false\n   } else {\n    total = 0\n   }\n   pending = 0\n   continue\n  }\n  if pending == 0 || (strict && d < pending) {\n   pending = d\n   continue\n  }\n  if strict {\n   total = total + pending + d\n  } else {\n   total = total + d\n  }\n  pending = 0\n }\n if !strict {\n  return total + pending\n }\n return total\n}\n",
+      "report": "Открытые тесты прошли. Конец.\n",
+      "more": false,
+      "start": 172849653834861,
+      "end": 172849832665392
+    }
+  ],
+  "15": [
+    {
+      "command": "show",
+      "body": "",
+      "report": "Измени функцию на Nova 0.1. Верни целиком функцию с той же сигнатурой без пояснений и Markdown. Оформление свободное. Можно использовать скалярные usize и bool, let (неизменяемое), var, if/else, while, break, continue, &&, ||, !, сравнения и арифметику + - * / %. По одному оператору на строку, без точки с запятой. Вызовы и внешние функции запрещены. Старайся сохранить скорость ручного C. Проверь мысленно границы.\n\nНа входе n от 0 до 5, pack от 0 до 8^n-1 и флаг live. В pack ровно n восьмеричных цифр с учётом нулей. Обход от младшей к старшей. Выполни изменение ниже, во всех остальных ситуациях сохрани прежнее поведение. Открытые проверки неполны.\n\nЕсли режим строгий и уже есть отложенная цифра, при новой цифре 1…5, меньшей отложенной, теперь отбрасывай только отложенную, а новую откладывай. Дополнительно команда 6 в строгом режиме при наличии отложенной цифры теперь засчитывает её один раз и выходит из строгого режима без сброса суммы. Все остальные правила, в том числе поведение 6 без отложенной цифры и завершение потока, сохрани.\n\nfn apply(pack: usize, n: usize, live: bool) -> usize {\nvar strict = live\nvar pending: usize = 0\nvar total: usize = 0\nvar i: usize = 0\nvar data = pack\nwhile i < n {\nlet d = data % 8\ndata = data / 8\ni = i + 1\nif d == 0 {\npending = 0\n} else {\nif d >= 6 {\nif d == 6 {\ntotal = 0\npending = 0\n} else {\nstrict = !strict\n}\n} else {\nif pending > 0 {\nif strict {\ntotal = total + pending + d\n} else {\ntotal = total + d\n}\npending = 0\n} else {\npending = d\n}\n}\n}\n}\nif !strict { return total + pending }\nreturn total\n}\n",
+      "more": true,
+      "start": 172853844154591,
+      "end": 172853844234562
+    },
+    {
+      "command": "send",
+      "body": "fn apply(pack: usize, n: usize, live: bool) -> usize {\n    var strict = live\n    var pending: usize = 0\n    var total: usize = 0\n    var i: usize = 0\n    var data = pack\n    while i < n {\n        let d = data % 8\n        data = data / 8\n        i = i + 1\n        if d == 0 {\n            pending = 0\n            continue\n        }\n        if d == 7 {\n            strict = !strict\n            continue\n        }\n        if d == 6 {\n            if strict && pending > 0 {\n                total = total + pending\n                strict = false\n            } else {\n                total = 0\n            }\n            pending = 0\n            continue\n        }\n        if pending == 0 || (strict && d < pending) {\n            pending = d\n            continue\n        }\n        if strict {\n            total = total + pending + d\n        } else {\n            total = total + d\n        }\n        pending = 0\n    }\n    if !strict {\n        return total + pending\n    }\n    return total\n}\n",
+      "report": "Открытые тесты прошли. Конец.\n",
+      "more": false,
+      "start": 172861591001521,
+      "end": 172861750908235
+    }
+  ],
+  "16": [
+    {
+      "command": "show",
+      "body": "",
+      "report": "Измени функцию на Nova 0.1. Верни целиком функцию с той же сигнатурой без пояснений и Markdown. Оформление свободное. Можно использовать скалярные usize и bool, let (неизменяемое), var, if/else, while, break, continue, &&, ||, !, сравнения и арифметику + - * / %. По одному оператору на строку, без точки с запятой. Вызовы и внешние функции запрещены. Старайся сохранить скорость ручного C. Проверь мысленно границы.\n\nНа входе n от 0 до 5, pack от 0 до 8^n-1 и флаг live. В pack ровно n восьмеричных цифр с учётом нулей. Обход от младшей к старшей. Выполни изменение ниже, во всех остальных ситуациях сохрани прежнее поведение. Открытые проверки неполны.\n\nПри активной скидке цифра 3 сразу после принятого товара теперь означает возврат вместо обычной покупки. Вычти только последнюю фактически начисленную стоимость товара и очисти память о товаре. Цифра 3 без запомненного товара остаётся обычным товаром. Любая команда управления (0 или 7) очищает эту память. Цифра 6 при активной скидке по-прежнему пропускается и сохраняет память. Другие покупки заменяют память.\n\nfn apply(pack: usize, n: usize, live: bool) -> usize {\nvar sale = live\nvar total: usize = 0\nvar i: usize = 0\nvar data = pack\nwhile i < n {\nlet d = data % 8\ndata = data / 8\ni = i + 1\nif d == 7 {\nsale = true\n} else {\nif d == 0 {\nsale = false\n} else {\nif sale {\nif d == 6 { continue }\nif d > 2 {\ntotal = total + (d - 2)\n} else {\ntotal = total + 1\n}\n} else {\ntotal = total + d\n}\n}\n}\n}\nreturn total\n}\n",
+      "more": true,
+      "start": 172862900423006,
+      "end": 172862900660879
+    },
+    {
+      "command": "send",
+      "body": "fn apply(pack: usize, n: usize, live: bool) -> usize {\n    var sale = live\n    var total: usize = 0\n    var last: usize = 0\n    var i: usize = 0\n    var data = pack\n    while i < n {\n        let d = data % 8\n        data = data / 8\n        i = i + 1\n        if d == 0 || d == 7 {\n            sale = d == 7\n            last = 0\n            continue\n        }\n        if sale {\n            if d == 6 {\n                continue\n            }\n            if d == 3 && last > 0 {\n                total = total - last\n                last = 0\n                continue\n            }\n            if d > 2 {\n                last = d - 2\n            } else {\n                last = 1\n            }\n        } else {\n            last = d\n        }\n        total = total + last\n    }\n    return total\n}\n",
+      "report": "Открытые тесты прошли. Конец.\n",
+      "more": false,
+      "start": 172870059635739,
+      "end": 172870250949996
+    }
+  ],
+  "17": [
+    {
+      "command": "show",
+      "body": "",
+      "report": "Измени функцию на Nova 0.1. Верни целиком функцию с той же сигнатурой без пояснений и Markdown. Оформление свободное. Можно использовать скалярные usize и bool, let (неизменяемое), var, if/else, while, break, continue, &&, ||, !, сравнения и арифметику + - * / %. По одному оператору на строку, без точки с запятой. Вызовы и внешние функции запрещены. Старайся сохранить скорость ручного C. Проверь мысленно границы.\n\nНа входе n от 0 до 5, pack от 0 до 8^n-1 и флаг live. В pack ровно n восьмеричных цифр с учётом нулей. Обход от младшей к старшей. Выполни изменение ниже, во всех остальных ситуациях сохрани прежнее поведение. Открытые проверки неполны.\n\nПри активной скидке цифра 3 сразу после принятого товара теперь означает возврат вместо обычной покупки. Вычти только последнюю фактически начисленную стоимость товара и очисти память о товаре. Цифра 3 без запомненного товара остаётся обычным товаром. Любая команда управления (0 или 7) очищает эту память. Цифра 6 при активной скидке по-прежнему пропускается и сохраняет память. Другие покупки заменяют память.\n\nfn apply(pack: usize, n: usize, live: bool) -> usize {\n var sale = live\n var total: usize = 0\n var i: usize = 0\n var data = pack\n while i < n {\n  let d = data % 8\n  data = data / 8\n  i = i + 1\n  if d == 7 {\n   sale = true\n  } else {\n   if d == 0 {\n    sale = false\n   } else {\n    if sale {\n     if d == 6 { continue }\n     if d > 2 {\n      total = total + (d - 2)\n     } else {\n      total = total + 1\n     }\n    } else {\n     total = total + d\n    }\n   }\n  }\n }\n return total\n}\n",
+      "more": true,
+      "start": 172867921685812,
+      "end": 172867921780068
+    },
+    {
+      "command": "send",
+      "body": "fn apply(pack: usize, n: usize, live: bool) -> usize {\n    var sale = live\n    var total: usize = 0\n    var last: usize = 0\n    var i: usize = 0\n    var data = pack\n    while i < n {\n        let d = data % 8\n        data = data / 8\n        i = i + 1\n        if d == 0 || d == 7 {\n            sale = d == 7\n            last = 0\n            continue\n        }\n        if sale {\n            if d == 6 {\n                continue\n            }\n            if d == 3 && last != 0 {\n                total = total - last\n                last = 0\n                continue\n            }\n            if d > 2 {\n                last = d - 2\n            } else {\n                last = 1\n            }\n        } else {\n            last = d\n        }\n        total = total + last\n    }\n    return total\n}\n",
+      "report": "Открытые тесты прошли. Конец.\n",
+      "more": false,
+      "start": 172874790206562,
+      "end": 172874952243803
+    }
+  ],
+  "18": [
+    {
+      "command": "show",
+      "body": "",
+      "report": "Измени функцию на Nova 0.1. Верни целиком функцию с той же сигнатурой без пояснений и Markdown. Оформление свободное. Можно использовать скалярные usize и bool, let (неизменяемое), var, if/else, while, break, continue, &&, ||, !, сравнения и арифметику + - * / %. По одному оператору на строку, без точки с запятой. Вызовы и внешние функции запрещены. Старайся сохранить скорость ручного C. Проверь мысленно границы.\n\nНа входе n от 0 до 5, pack от 0 до 8^n-1 и флаг live. В pack ровно n восьмеричных цифр с учётом нулей. Обход от младшей к старшей. Выполни изменение ниже, во всех остальных ситуациях сохрани прежнее поведение. Открытые проверки неполны.\n\nПри активной скидке цифра 3 сразу после принятого товара теперь означает возврат вместо обычной покупки. Вычти только последнюю фактически начисленную стоимость товара и очисти память о товаре. Цифра 3 без запомненного товара остаётся обычным товаром. Любая команда управления (0 или 7) очищает эту память. Цифра 6 при активной скидке по-прежнему пропускается и сохраняет память. Другие покупки заменяют память.\n\nfn apply(pack: usize, n: usize, live: bool) -> usize {\n    var sale = live\n    var total: usize = 0\n    var i: usize = 0\n    var data = pack\n    while i < n {\n        let d = data % 8\n        data = data / 8\n        i = i + 1\n        if d == 7 {\n            sale = true\n        } else {\n            if d == 0 {\n                sale = false\n            } else {\n                if sale {\n                    if d == 6 { continue }\n                    if d > 2 {\n                        total = total + (d - 2)\n                    } else {\n                        total = total + 1\n                    }\n                } else {\n                    total = total + d\n                }\n            }\n        }\n    }\n    return total\n}\n",
+      "more": true,
+      "start": 172874939162584,
+      "end": 172874939274132
+    },
+    {
+      "command": "send",
+      "body": "fn apply(pack: usize, n: usize, live: bool) -> usize {\n    var sale = live\n    var total: usize = 0\n    var last: usize = 0\n    var i: usize = 0\n    var data = pack\n    while i < n {\n        let d = data % 8\n        data = data / 8\n        i = i + 1\n        if d == 0 || d == 7 {\n            sale = d == 7\n            last = 0\n            continue\n        }\n        if sale {\n            if d == 6 {\n                continue\n            }\n            if d == 3 && last != 0 {\n                total = total - last\n                last = 0\n                continue\n            }\n            if d > 2 {\n                last = d - 2\n            } else {\n                last = 1\n            }\n        } else {\n            last = d\n        }\n        total = total + last\n    }\n    return total\n}\n",
+      "report": "Открытые тесты прошли. Конец.\n",
+      "more": false,
+      "start": 172881846719250,
+      "end": 172882042891567
+    }
+  ],
+  "19": [
+    {
+      "command": "show",
+      "body": "",
+      "report": "Измени функцию на Nova 0.1. Верни целиком функцию с той же сигнатурой без пояснений и Markdown. Оформление свободное. Можно использовать скалярные usize и bool, let (неизменяемое), var, if/else, while, break, continue, &&, ||, !, сравнения и арифметику + - * / %. По одному оператору на строку, без точки с запятой. Вызовы и внешние функции запрещены. Старайся сохранить скорость ручного C. Проверь мысленно границы.\n\nНа входе n от 0 до 5, pack от 0 до 8^n-1 и флаг live. В pack ровно n восьмеричных цифр с учётом нулей. Обход от младшей к старшей. Выполни изменение ниже, во всех остальных ситуациях сохрани прежнее поведение. Открытые проверки неполны.\n\nПоменяй обработку сбоя 7. В активном режиме при непустой серии он завершает серию как раньше, но теперь оставляет режим активным и добавляет ещё 2 к сумме за серию длины от двух. В активном режиме с пустой серией и в неактивном режиме сбой ведёт себя как прежде. При завершении серии по иной причине бонуса нет.\n\nfn apply(pack: usize, n: usize, live: bool) -> usize {\n var active = live\n var run: usize = 0\n var sum: usize = 0\n var data = pack\n var i: usize = 0\n while i < n {\n  let d = data % 8\n  data = data / 8\n  i = i + 1\n  if active {\n   if d == 7 {\n    active = false\n    if run > 0 {\n     sum = sum + run\n     run = 0\n    }\n   } else {\n    if d == 0 {\n     sum = sum + run\n     run = 0\n    } else {\n     run = run + 1\n    }\n   }\n  } else {\n   if d == 1 {\n    active = true\n   }\n  }\n }\n return sum + run\n}\n",
+      "more": true,
+      "start": 172890575405640,
+      "end": 172890575501375
+    },
+    {
+      "command": "send",
+      "body": "fn apply(pack: usize, n: usize, live: bool) -> usize {\n var active = live\n var run: usize = 0\n var sum: usize = 0\n var data = pack\n var i: usize = 0\n while i < n {\n  let d = data % 8\n  data = data / 8\n  i = i + 1\n  if active {\n   if d == 7 {\n    if run > 0 {\n     sum = sum + run\n     if run >= 2 {\n      sum = sum + 2\n     }\n     run = 0\n    } else {\n     active = false\n    }\n   } else {\n    if d == 0 {\n     sum = sum + run\n     run = 0\n    } else {\n     run = run + 1\n    }\n   }\n  } else {\n   if d == 1 {\n    active = true\n   }\n  }\n }\n return sum + run\n}\n",
+      "report": "Открытые тесты прошли. Конец.\n",
+      "more": false,
+      "start": 172897260326182,
+      "end": 172897438174080
+    }
+  ],
+  "20": [
+    {
+      "command": "show",
+      "body": "",
+      "report": "Измени функцию на Nova 0.1. Верни целиком функцию с той же сигнатурой без пояснений и Markdown. Оформление свободное. Можно использовать скалярные usize и bool, let (неизменяемое), var, if/else, while, break, continue, &&, ||, !, сравнения и арифметику + - * / %. По одному оператору на строку, без точки с запятой. Вызовы и внешние функции запрещены. Старайся сохранить скорость ручного C. Проверь мысленно границы.\n\nНа входе n от 0 до 5, pack от 0 до 8^n-1 и флаг live. В pack ровно n восьмеричных цифр с учётом нулей. Обход от младшей к старшей. Выполни изменение ниже, во всех остальных ситуациях сохрани прежнее поведение. Открытые проверки неполны.\n\nПоменяй обработку сбоя 7. В активном режиме при непустой серии он завершает серию как раньше, но теперь оставляет режим активным и добавляет ещё 2 к сумме за серию длины от двух. В активном режиме с пустой серией и в неактивном режиме сбой ведёт себя как прежде. При завершении серии по иной причине бонуса нет.\n\nfn apply(pack: usize, n: usize, live: bool) -> usize {\n    var active = live\n    var run: usize = 0\n    var sum: usize = 0\n    var data = pack\n    var i: usize = 0\n    while i < n {\n        let d = data % 8\n        data = data / 8\n        i = i + 1\n        if active {\n            if d == 7 {\n                active = false\n                if run > 0 {\n                    sum = sum + run\n                    run = 0\n                }\n            } else {\n                if d == 0 {\n                    sum = sum + run\n                    run = 0\n                } else {\n                    run = run + 1\n                }\n            }\n        } else {\n            if d == 1 {\n                active = true\n            }\n        }\n    }\n    return sum + run\n}\n",
+      "more": true,
+      "start": 172895979499138,
+      "end": 172895979592618
+    },
+    {
+      "command": "send",
+      "body": "fn apply(pack: usize, n: usize, live: bool) -> usize {\n    var active = live\n    var run: usize = 0\n    var sum: usize = 0\n    var data = pack\n    var i: usize = 0\n    while i < n {\n        let d = data % 8\n        data = data / 8\n        i = i + 1\n        if active {\n            if d == 7 {\n                if run > 0 {\n                    sum = sum + run\n                    if run >= 2 {\n                        sum = sum + 2\n                    }\n                    run = 0\n                } else {\n                    active = false\n                }\n            } else {\n                if d == 0 {\n                    sum = sum + run\n                    run = 0\n                } else {\n                    run = run + 1\n                }\n            }\n        } else {\n            if d == 1 {\n                active = true\n            }\n        }\n    }\n    return sum + run\n}\n",
+      "report": "Открытые тесты прошли. Конец.\n",
+      "more": false,
+      "start": 172903146078740,
+      "end": 172903334665774
+    }
+  ],
+  "21": [
+    {
+      "command": "show",
+      "body": "",
+      "report": "Измени функцию на Nova 0.1. Верни целиком функцию с той же сигнатурой без пояснений и Markdown. Оформление свободное. Можно использовать скалярные usize и bool, let (неизменяемое), var, if/else, while, break, continue, &&, ||, !, сравнения и арифметику + - * / %. По одному оператору на строку, без точки с запятой. Вызовы и внешние функции запрещены. Старайся сохранить скорость ручного C. Проверь мысленно границы.\n\nНа входе n от 0 до 5, pack от 0 до 8^n-1 и флаг live. В pack ровно n восьмеричных цифр с учётом нулей. Обход от младшей к старшей. Выполни изменение ниже, во всех остальных ситуациях сохрани прежнее поведение. Открытые проверки неполны.\n\nПоменяй обработку сбоя 7. В активном режиме при непустой серии он завершает серию как раньше, но теперь оставляет режим активным и добавляет ещё 2 к сумме за серию длины от двух. В активном режиме с пустой серией и в неактивном режиме сбой ведёт себя как прежде. При завершении серии по иной причине бонуса нет.\n\nfn apply(pack: usize, n: usize, live: bool) -> usize {\nvar active = live\nvar run: usize = 0\nvar sum: usize = 0\nvar data = pack\nvar i: usize = 0\nwhile i < n {\nlet d = data % 8\ndata = data / 8\ni = i + 1\nif active {\nif d == 7 {\nactive = false\nif run > 0 {\nsum = sum + run\nrun = 0\n}\n} else {\nif d == 0 {\nsum = sum + run\nrun = 0\n} else {\nrun = run + 1\n}\n}\n} else {\nif d == 1 {\nactive = true\n}\n}\n}\nreturn sum + run\n}\n",
+      "more": true,
+      "start": 172908817135332,
+      "end": 172908817215271
+    },
+    {
+      "command": "send",
+      "body": "fn apply(pack: usize, n: usize, live: bool) -> usize {\n    var active = live\n    var run: usize = 0\n    var sum: usize = 0\n    var data = pack\n    var i: usize = 0\n    while i < n {\n        let d = data % 8\n        data = data / 8\n        i = i + 1\n        if active {\n            if d == 7 {\n                if run > 0 {\n                    sum = sum + run\n                    if run >= 2 {\n                        sum = sum + 2\n                    }\n                    run = 0\n                } else {\n                    active = false\n                }\n            } else {\n                if d == 0 {\n                    sum = sum + run\n                    run = 0\n                } else {\n                    run = run + 1\n                }\n            }\n        } else {\n            if d == 1 {\n                active = true\n            }\n        }\n    }\n    return sum + run\n}\n",
+      "report": "Открытые тесты прошли. Конец.\n",
+      "more": false,
+      "start": 172916152224979,
+      "end": 172916308712220
+    }
+  ],
+  "22": [
+    {
+      "command": "show",
+      "body": "",
+      "report": "Измени функцию на Nova 0.1. Верни целиком функцию с той же сигнатурой без пояснений и Markdown. Оформление свободное. Можно использовать скалярные usize и bool, let (неизменяемое), var, if/else, while, break, continue, &&, ||, !, сравнения и арифметику + - * / %. По одному оператору на строку, без точки с запятой. Вызовы и внешние функции запрещены. Старайся сохранить скорость ручного C. Проверь мысленно границы.\n\nНа входе n от 0 до 5, pack от 0 до 8^n-1 и флаг live. В pack ровно n восьмеричных цифр с учётом нулей. Обход от младшей к старшей. Выполни изменение ниже, во всех остальных ситуациях сохрани прежнее поведение. Открытые проверки неполны.\n\nЦифра 6 при открытом проходе теперь закрывает его сразу после начисления очков. В закрытом состоянии шестёрка, которая открывает проход, по-прежнему не даёт очков. Дополнительно при закрытом проходе цифра 4 теперь отнимает одно очко, только если очки есть, и не открывает проход.\n\nfn apply(pack: usize, n: usize, live: bool) -> usize {\n var open = live\n var score: usize = 0\n var i: usize = 0\n var data = pack\n while i < n {\n  let d = data % 8\n  data = data / 8\n  i = i + 1\n  if d == 0 {\n   open = false\n  } else {\n   if open {\n    if d >= 5 {\n     score = score + 3\n     if d == 7 {\n      open = false\n     }\n    } else {\n     score = score + 1\n    }\n   } else {\n    if d >= 5 {\n     open = true\n    }\n   }\n  }\n }\n return score\n}\n",
+      "more": true,
+      "start": 172912421088289,
+      "end": 172912421297684
+    },
+    {
+      "command": "send",
+      "body": "fn apply(pack: usize, n: usize, live: bool) -> usize {\n var open = live\n var score: usize = 0\n var i: usize = 0\n var data = pack\n while i < n {\n  let d = data % 8\n  data = data / 8\n  i = i + 1\n  if d == 0 {\n   open = false\n  } else {\n   if open {\n    if d >= 5 {\n     score = score + 3\n     if d >= 6 {\n      open = false\n     }\n    } else {\n     score = score + 1\n    }\n   } else {\n    if d >= 5 {\n     open = true\n    } else {\n     if d == 4 && score > 0 {\n      score = score - 1\n     }\n    }\n   }\n  }\n }\n return score\n}\n",
+      "report": "Открытые тесты прошли. Конец.\n",
+      "more": false,
+      "start": 172918766761660,
+      "end": 172918916202336
+    }
+  ],
+  "23": [
+    {
+      "command": "show",
+      "body": "",
+      "report": "Измени функцию на Nova 0.1. Верни целиком функцию с той же сигнатурой без пояснений и Markdown. Оформление свободное. Можно использовать скалярные usize и bool, let (неизменяемое), var, if/else, while, break, continue, &&, ||, !, сравнения и арифметику + - * / %. По одному оператору на строку, без точки с запятой. Вызовы и внешние функции запрещены. Старайся сохранить скорость ручного C. Проверь мысленно границы.\n\nНа входе n от 0 до 5, pack от 0 до 8^n-1 и флаг live. В pack ровно n восьмеричных цифр с учётом нулей. Обход от младшей к старшей. Выполни изменение ниже, во всех остальных ситуациях сохрани прежнее поведение. Открытые проверки неполны.\n\nЦифра 6 при открытом проходе теперь закрывает его сразу после начисления очков. В закрытом состоянии шестёрка, которая открывает проход, по-прежнему не даёт очков. Дополнительно при закрытом проходе цифра 4 теперь отнимает одно очко, только если очки есть, и не открывает проход.\n\nfn apply(pack: usize, n: usize, live: bool) -> usize {\n    var open = live\n    var score: usize = 0\n    var i: usize = 0\n    var data = pack\n    while i < n {\n        let d = data % 8\n        data = data / 8\n        i = i + 1\n        if d == 0 {\n            open = false\n        } else {\n            if open {\n                if d >= 5 {\n                    score = score + 3\n                    if d == 7 {\n                        open = false\n                    }\n                } else {\n                    score = score + 1\n                }\n            } else {\n                if d >= 5 {\n                    open = true\n                }\n            }\n        }\n    }\n    return score\n}\n",
+      "more": true,
+      "start": 172917231988467,
+      "end": 172917232257024
+    },
+    {
+      "command": "send",
+      "body": "fn apply(pack: usize, n: usize, live: bool) -> usize {\n    var open = live\n    var score: usize = 0\n    var i: usize = 0\n    var data = pack\n    while i < n {\n        let d = data % 8\n        data = data / 8\n        i = i + 1\n        if d == 0 {\n            open = false\n        } else {\n            if open {\n                if d >= 5 {\n                    score = score + 3\n                    if d >= 6 {\n                        open = false\n                    }\n                } else {\n                    score = score + 1\n                }\n            } else {\n                if d >= 5 {\n                    open = true\n                } else {\n                    if d == 4 && score > 0 {\n                        score = score - 1\n                    }\n                }\n            }\n        }\n    }\n    return score\n}\n",
+      "report": "Открытые тесты прошли. Конец.\n",
+      "more": false,
+      "start": 172923453398006,
+      "end": 172923648634128
+    }
+  ],
+  "24": [
+    {
+      "command": "show",
+      "body": "",
+      "report": "Измени функцию на Nova 0.1. Верни целиком функцию с той же сигнатурой без пояснений и Markdown. Оформление свободное. Можно использовать скалярные usize и bool, let (неизменяемое), var, if/else, while, break, continue, &&, ||, !, сравнения и арифметику + - * / %. По одному оператору на строку, без точки с запятой. Вызовы и внешние функции запрещены. Старайся сохранить скорость ручного C. Проверь мысленно границы.\n\nНа входе n от 0 до 5, pack от 0 до 8^n-1 и флаг live. В pack ровно n восьмеричных цифр с учётом нулей. Обход от младшей к старшей. Выполни изменение ниже, во всех остальных ситуациях сохрани прежнее поведение. Открытые проверки неполны.\n\nЦифра 6 при открытом проходе теперь закрывает его сразу после начисления очков. В закрытом состоянии шестёрка, которая открывает проход, по-прежнему не даёт очков. Дополнительно при закрытом проходе цифра 4 теперь отнимает одно очко, только если очки есть, и не открывает проход.\n\nfn apply(pack: usize, n: usize, live: bool) -> usize {\nvar open = live\nvar score: usize = 0\nvar i: usize = 0\nvar data = pack\nwhile i < n {\nlet d = data % 8\ndata = data / 8\ni = i + 1\nif d == 0 {\nopen = false\n} else {\nif open {\nif d >= 5 {\nscore = score + 3\nif d == 7 {\nopen = false\n}\n} else {\nscore = score + 1\n}\n} else {\nif d >= 5 {\nopen = true\n}\n}\n}\n}\nreturn score\n}\n",
+      "more": true,
+      "start": 172928584560898,
+      "end": 172928584645765
+    },
+    {
+      "command": "send",
+      "body": "fn apply(pack: usize, n: usize, live: bool) -> usize {\n    var open = live\n    var score: usize = 0\n    var i: usize = 0\n    var data = pack\n    while i < n {\n        let d = data % 8\n        data = data / 8\n        i = i + 1\n        if d == 0 {\n            open = false\n        } else {\n            if open {\n                if d >= 5 {\n                    score = score + 3\n                    if d >= 6 {\n                        open = false\n                    }\n                } else {\n                    score = score + 1\n                }\n            } else {\n                if d >= 5 {\n                    open = true\n                } else {\n                    if d == 4 && score > 0 {\n                        score = score - 1\n                    }\n                }\n            }\n        }\n    }\n    return score\n}\n",
+      "report": "Открытые тесты прошли. Конец.\n",
+      "more": false,
+      "start": 172935410298891,
+      "end": 172935567238820
+    }
+  ]
+}
