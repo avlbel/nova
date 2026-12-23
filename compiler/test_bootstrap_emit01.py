@@ -2,6 +2,8 @@
 
 import subprocess as sp
 import sys
+import tempfile
+from pathlib import Path
 from unittest import TestCase
 from test_bootstrap_expr01 import LIB
 
@@ -229,3 +231,38 @@ class Emitter(TestCase):
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertIn("index out of range", p.stdout)
         self.assertIn("places ok", p.stdout)
+
+    def test_complete_generator(self):
+        with tempfile.TemporaryDirectory() as work:
+            folder = Path(work) / "compiler"
+            p = sp.run(
+                [sys.executable, "-S", LIB / "emit_host.py", folder, "--places"],
+                text=True,
+                capture_output=True,
+                timeout=240,
+            )
+            self.assertEqual(p.returncode, 0, p.stderr)
+            # Check both complete units with a fresh invocation of stage one.
+            prefix = b"".join(
+                (LIB / file).read_bytes()
+                for file in (
+                    "../runtime01.h",
+                    "emit_runtime.h",
+                    "arithmetic_runtime.h",
+                    "views_runtime.h",
+                )
+            )
+            parts = (
+                "lexer names fields headers literals expr program bind order".split()
+            )
+            for name in ("parser.c", "bootstrap.c"):
+                src = b"".join((LIB / (part + ".nova")).read_bytes() for part in parts)
+                run = sp.run(
+                    [folder / "emit"], input=src, capture_output=True, timeout=30
+                )
+                self.assertEqual((run.returncode, run.stderr), (0, b""))
+                self.assertTrue(run.stdout)
+                self.assertTrue(prefix + run.stdout == (folder / name).read_bytes())
+                parts.extend(
+                    "signature projection locals scalar emit arithmetic".split()
+                )
