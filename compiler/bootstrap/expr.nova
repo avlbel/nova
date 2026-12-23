@@ -1,0 +1,252 @@
+// Append to literals.nova. Postorder. count is the number of direct children.
+// kind: 1 none, 2 literal, 3 string, 4 id, 5 unary, 6 bind, 7 init,
+// 8 record, 9 field, 10 index, 11 call, 12 binary.
+// at is Parser.expr's entry token. label names this child in a record.
+struct Expr {
+    kind: usize
+    at: usize
+    data: usize
+    count: usize
+    label: usize
+}
+
+struct Pending {
+    phase: usize
+    at: usize
+    level: usize
+    condition: bool
+    compared: bool
+    data: usize
+    count: usize
+}
+
+fn enter_expr(at: usize, level: usize, condition: bool) -> Pending {
+    return Pending { phase: 0, at: at, level: level, condition: condition,
+                     compared: false, data: 0, count: 0 }
+}
+
+fn precedence(op: String) -> usize {
+    if op == "||" { return 1 }
+    if op == "&&" { return 2 }
+    if op == "==" || op == "!=" { return 3 }
+    if op == "<" || op == ">" || op == "<=" || op == ">=" { return 4 }
+    if op == "+" || op == "-" { return 5 }
+    if op == "*" || op == "/" || op == "%" { return 6 }
+    return 0
+}
+
+fn number_token(text: String, t: Token) -> bool {
+    if t.kind != 0 { return false }
+    let b = text.byte(t.start)
+    if b < 128 { return digit(b) }
+    return decimal_digit(text, t.start) < 10
+}
+
+fn emit_expr(nodes: &mut Array<Expr>, limit: usize, kind: usize,
+             at: usize, data: usize, count: usize) -> bool {
+    if nodes.len >= limit { return false }
+    nodes.push(Expr { kind: kind, at: at, data: data, count: count, label: 0 })
+    return true
+}
+
+// Phases 0, 1, 2 are prefix, postfix and infix. Other phases resume a
+// parent after parsing a child, except 11 which begins a record field.
+// Every path reaching the bottom of the loop starts a child expression.
+fn expression(text: String, tokens: &Array<Token>, codes: &Array<usize>,
+              start: usize, condition: bool, nodes: &mut Array<Expr>,
+              stack: &mut Array<Pending>, limit: usize, levels: usize) -> Step {
+    var i = start
+    var depth: usize = 0
+    var p = enter_expr(i, 1, condition)
+    loop {
+        let t = tokens[i]
+        let word = text.slice_bytes(t.start, t.end)
+        var child_level: usize = 1
+        var child_condition = false
+        let phase = p.phase
+        if phase == 0 {
+            if p.condition && word == "let" {
+                i = i + 1
+                let name = tokens[i]
+                if codes[i] == 0 || reserved(text.slice_bytes(name.start, name.end)) { return state(1, i) }
+                i = i + 1
+                if !spells(text, tokens[i], "=") { return state(19, i) }
+                i = i + 1
+                p.phase = 5
+                child_level = 7
+                child_condition = true
+            }
+            if word == "(" {
+                i = i + 1
+                p.phase = 3
+            }
+            if word == "-" || word == "!" || word == "&" {
+                i = i + 1
+                if word == "&" && spells(text, tokens[i], "mut") { i = i + 1 }
+                p.data = i
+                p.phase = 4
+                child_level = 7
+                child_condition = p.condition
+            }
+            if generic(word) {
+                let ty = field_type(text, tokens, codes, i)
+                if ty.status != 0 { return ty }
+                if ty.split { return Step { status: 16, at: ty.at, first: 0, split: true } }
+                if !spells(text, tokens[ty.at], "(") { return state(16, ty.at) }
+                i = ty.at + 1
+                p.data = ty.at
+                p.phase = 6
+                if word != "Store" {
+                    p.count = 0
+                    continue
+                }
+                p.count = 1
+            }
+            if p.phase == 0 {
+                var kind: usize = 4
+                if word == "none" {
+                    kind = 1
+                }
+                if t.kind == 0 && text.byte(t.start) == 34 {
+                    let size = literal_size(text, t)
+                    if !size.valid { return state(21, i) }
+                    kind = 3
+                }
+                if word == "true" || word == "false" || number_token(text, t) {
+                    kind = 2
+                }
+                if kind == 4 {
+                    if codes[i] == 0 || reserved(word) { return state(1, i) }
+                    if !p.condition && spells(text, tokens[i + 1], "{") {
+                        i = i + 2
+                        while tokens[i].kind == 1 { i = i + 1 }
+                        if !spells(text, tokens[i], "}") {
+                            p.phase = 11
+                            continue
+                        }
+                        kind = 8
+                    }
+                }
+                if !emit_expr(&mut nodes, limit, kind, p.at, 0, 0) { return state(9, p.at) }
+                i = i + 1
+                p.phase = 1
+                continue
+            }
+        }
+        if phase == 1 {
+            if word == "." {
+                i = i + 1
+                let name = tokens[i]
+                if codes[i] == 0 || reserved(text.slice_bytes(name.start, name.end)) { return state(1, i) }
+                if !emit_expr(&mut nodes, limit, 9, p.at, i, 1) { return state(9, p.at) }
+                i = i + 1
+                continue
+            }
+            if word == "[" {
+                i = i + 1
+                p.phase = 8
+            }
+            if word == "(" {
+                i = i + 1
+                if spells(text, tokens[i], ")") {
+                    if !emit_expr(&mut nodes, limit, 11, p.at, 0, 1) { return state(9, p.at) }
+                    i = i + 1
+                    continue
+                }
+                p.phase = 9
+                p.count = 1
+            }
+            if p.phase == 1 {
+                p.phase = 2
+                continue
+            }
+        }
+        if phase == 2 {
+            let priority = precedence(word)
+            if priority < p.level {
+                if depth == 0 { return state(0, i) }
+                depth = depth - 1
+                p = stack[depth]
+                continue
+            }
+            p.data = i
+            i = i + 1
+            if priority == 3 || priority == 4 {
+                if p.compared { return state(22, i) }
+                p.compared = true
+            }
+            child_level = priority + 1
+            child_condition = p.condition
+            p.phase = 10
+        }
+        if phase == 3 {
+            if word != ")" { return state(20, i) }
+            i = i + 1
+            p.phase = 1
+            continue
+        }
+        if phase == 4 || phase == 5 {
+            if !emit_expr(&mut nodes, limit, p.phase + 1, p.at, p.data, 1) { return state(9, p.at) }
+            p.phase = 1
+            continue
+        }
+        if phase == 6 {
+            if word != ")" { return state(20, i) }
+            if !emit_expr(&mut nodes, limit, 7, p.at, p.data, p.count) { return state(9, p.at) }
+            i = i + 1
+            p.phase = 1
+            continue
+        }
+        if phase == 7 {
+            nodes[nodes.len - 1].label = p.data
+            p.count = p.count + 1
+            while tokens[i].kind == 1 { i = i + 1 }
+            if spells(text, tokens[i], "}") {
+                if !emit_expr(&mut nodes, limit, 8, p.at, 0, p.count) { return state(9, p.at) }
+                i = i + 1
+                p.phase = 1
+                continue
+            }
+            if !spells(text, tokens[i], ",") { return state(7, i) }
+            i = i + 1
+            while tokens[i].kind == 1 { i = i + 1 }
+            p.phase = 11
+            continue
+        }
+        if phase == 8 {
+            if word != "]" { return state(14, i) }
+            if !emit_expr(&mut nodes, limit, 10, p.at, 0, 2) { return state(9, p.at) }
+            i = i + 1
+            p.phase = 1
+            continue
+        }
+        if phase == 9 {
+            p.count = p.count + 1
+            if word == ")" {
+                if !emit_expr(&mut nodes, limit, 11, p.at, 0, p.count) { return state(9, p.at) }
+                i = i + 1
+                p.phase = 1
+                continue
+            }
+            if word != "," { return state(7, i) }
+            i = i + 1
+        }
+        if phase == 10 {
+            if !emit_expr(&mut nodes, limit, 12, p.at, p.data, 2) { return state(9, p.at) }
+            p.phase = 2
+            continue
+        }
+        if phase == 11 {
+            if codes[i] == 0 || reserved(word) { return state(1, i) }
+            p.data = i
+            i = i + 1
+            if !spells(text, tokens[i], ":") { return state(3, i) }
+            i = i + 1
+            p.phase = 7
+        }
+        if depth >= levels { return state(9, i) }
+        if depth == stack.len { stack.push(p) } else { stack[depth] = p }
+        depth = depth + 1
+        p = enter_expr(i, child_level, child_condition)
+    }
+}
