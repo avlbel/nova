@@ -177,6 +177,8 @@ def generated(n, seed):
 
 
 class Audit:
+    expected = Expected
+
     def __init__(self, runners):
         self.runners = runners
         self.stats = Counter()
@@ -188,7 +190,7 @@ class Audit:
     def add(self, s, limits=False):
         self.stats["sources"] += 1
         try:
-            p = Expected(s)
+            p = self.expected(s)
         except v.Error:
             self.stats["syntax"] += 1
             return
