@@ -211,6 +211,7 @@ fn check_profile(text: String, tokens: &Array<Token>, codes: &Array<usize>,
     let updates = mode >= 3
     let loops = mode >= 4
     let calls = mode >= 5
+    let readers = mode >= 7
     if answers.len != 0 || heads.len > limit { return state(9, 0) }
     if heads.len > 0 && local.len < tokens.len { return state(9, 0) }
     if extended {
@@ -229,6 +230,9 @@ fn check_profile(text: String, tokens: &Array<Token>, codes: &Array<usize>,
         let t = types[j]
         var atom = t.atom
         if t.form != 0 || (!extended && atom == 4) { atom = 0 }
+        // An array parameter is never a value. Tag its element type
+        // above the largest possible record token in this module.
+        if readers && t.form == 1 { atom = tokens.len + 5 + t.atom }
         local[fields[j].name] = atom
         j = j + 1
     }
@@ -246,7 +250,7 @@ fn check_profile(text: String, tokens: &Array<Token>, codes: &Array<usize>,
             if extended {
                 j = head.first
                 while j < head.after {
-                    if types[j].form != 0 { ok = false }
+                    if types[j].form != 0 && !(readers && types[j].form == 1) { ok = false }
                     j = j + 1
                 }
             }
@@ -266,12 +270,12 @@ fn check_profile(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                             var rhs = s
                             rhs.kind = 2
                             rhs.one = s.two
-                            if !scalar_shape(text, &tokens, rhs, &nodes, s.one, records, calls) { ok = false }
+                            if !scalar_shape(text, &tokens, rhs, &nodes, s.one, records, calls, readers) { ok = false }
                         }
                     } else {
                         var statement = s
                         if loops && s.kind == 3 { statement.kind = 5 }
-                        if !scalar_shape(text, &tokens, statement, &nodes, ni, records, calls) { ok = false }
+                        if !scalar_shape(text, &tokens, statement, &nodes, ni, records, calls, readers) { ok = false }
                     }
                 } else {
                     if !local_shape(s, &nodes, ni) { ok = false }

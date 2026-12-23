@@ -152,6 +152,44 @@ fn emit_c(text: String, tokens: &Array<Token>, heads: &Array<Header>,
                        &mut out, cap, false, 0)
 }
 
+fn array_name_c(text: String, tokens: &Array<Token>, atom: usize,
+                out: &mut Array<usize>, cap: usize) -> bool {
+    if !append_c(&mut out, cap, "Array_0_") { return false }
+    if atom == 1 { return append_c(&mut out, cap, "i32") }
+    if atom == 2 { return append_c(&mut out, cap, "usize") }
+    if atom == 3 { return append_c(&mut out, cap, "bool") }
+    return atom >= 5 && name_c(text, tokens[atom - 5], &mut out, cap)
+}
+
+// After checking, local is scratch. Mark one slot per required element
+// type before reusing the table for parent links during statement emission.
+fn arrays_c(text: String, tokens: &Array<Token>, types: &Array<Declared>,
+            local: &mut Array<usize>, out: &mut Array<usize>, cap: usize) -> bool {
+    var i: usize = 0
+    while i < local.len {
+        local[i] = 0
+        i = i + 1
+    }
+    i = 0
+    while i < types.len {
+        let t = types[i]
+        i = i + 1
+        if t.form != 1 { continue }
+        // Slots 0..2 are scalar. A record name precedes both braces and EOF.
+        var slot = t.atom - 1
+        if t.atom >= 5 { slot = t.atom - 5 + 3 }
+        if slot >= local.len { return false }
+        if local[slot] != 0 { continue }
+        local[slot] = 1
+        if !append_c(&mut out, cap, "typedef struct {NFrame frame;size_t len;") { return false }
+        if !declared_c(text, &tokens, t.atom, &mut out, cap) { return false }
+        if !append_c(&mut out, cap, "*data;} ") { return false }
+        if !array_name_c(text, &tokens, t.atom, &mut out, cap) { return false }
+        if !append_c(&mut out, cap, ";\n") { return false }
+    }
+    return true
+}
+
 fn signature_c(text: String, tokens: &Array<Token>, heads: &Array<Header>,
                fields: &Array<Field>, types: &Array<Declared>, h: usize,
                out: &mut Array<usize>, cap: usize) -> bool {
@@ -166,7 +204,12 @@ fn signature_c(text: String, tokens: &Array<Token>, heads: &Array<Header>,
     if k == header.after && !append_c(&mut out, cap, "void") { return false }
     while k < header.after {
         if k != header.first && !append_c(&mut out, cap, ",") { return false }
-        if !declared_c(text, &tokens, types[k].atom, &mut out, cap) { return false }
+        if types[k].form == 1 {
+            if !array_name_c(text, &tokens, types[k].atom, &mut out, cap) { return false }
+            if !append_c(&mut out, cap, " *") { return false }
+        } else {
+            if types[k].form != 0 || !declared_c(text, &tokens, types[k].atom, &mut out, cap) { return false }
+        }
         if !variable_c(&mut out, cap, fields[k].name) { return false }
         k = k + 1
     }
@@ -177,14 +220,14 @@ fn signature_c(text: String, tokens: &Array<Token>, heads: &Array<Header>,
 // single-return probe. Mode 2 materializes operands in each block.
 // Mode 3 also accepts checked updates to whole local values.
 // Mode 4 adds loops. Mode 5 adds direct calls with forward declarations.
-// Mode 6 adds borrowed string views.
+// Mode 6 adds borrowed string views. Mode 7 reads shared array parameters.
 fn emit_module(text: String, tokens: &Array<Token>, heads: &Array<Header>,
           fields: &Array<Field>, stmts: &Array<Stmt>, nodes: &Array<Expr>,
           targets: &Array<usize>, types: &Array<Declared>, local: &mut Array<usize>,
           answers: &Array<Projection>, info: &Array<Inference>,
           scratch: &mut Array<usize>, room: usize, out: &mut Array<usize>,
           cap: usize, records: bool, mode: usize) -> bool {
-    if mode > 6 { return false }
+    if mode > 7 { return false }
     if out.len != 0 || scratch.len != 0 || heads.len == 0 { return false }
     if answers.len != heads.len || info.len != nodes.len { return false }
     var h: usize = 0
@@ -198,6 +241,7 @@ fn emit_module(text: String, tokens: &Array<Token>, heads: &Array<Header>,
         }
         h = h + 1
     }
+    if mode == 7 && !arrays_c(text, &tokens, &types, &mut local, &mut out, cap) { return false }
     if mode >= 5 {
         h = 0
         while h < heads.len {

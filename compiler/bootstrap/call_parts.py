@@ -7,7 +7,7 @@ from compiler01 import Compiler
 import emit_check
 
 
-def call_module(source, exe, *, require_all=False):
+def call_module(source, exe, *, require_all=False, readers=False):
     # Python still validates the full module. Try callees before callers but
     # preserve declaration order in each request to the standalone emitter.
     compiler = Compiler(source)
@@ -41,7 +41,10 @@ def call_module(source, exe, *, require_all=False):
     accepted = set()
     for name in compiler.done:
         _, params, result, _ = compiler.fns[name]
-        if result == "void" or any("&" in t for t in (result, *params.values())):
+        if result == "void" or any(
+            "&" in t and not (readers and t.startswith("&Array<"))
+            for t in (result, *params.values())
+        ):
             continue
         sample, _ = extract(accepted | {name})
         if len(sample.encode()) > 65536:

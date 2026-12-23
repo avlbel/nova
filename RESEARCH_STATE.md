@@ -1,5 +1,9 @@
 # Исследования Nova — передача в Codex
 
+## 23 декабря 2026 года по UTC. Чтение параметров &Array в B4
+
+После [#231](https://github.com/avlbel/nova/pull/231) `10f16e8`. [Проверены](compiler/bootstrap/READERS.md) длина, элемент и поле записи по общей ссылке `ac3f9a4`, [данные](compiler/bootstrap/readers-audit.txt) `4e2ea52`. 4 480 наборов на каждую связку, 903 теста. Из compiler/bootstrap выполнить `python3 -S readers_check.py --smoke`. Далее подставить в смешанную сборку 33 функции генератора и 26 функций модуля разбора с проверкой ABI.
+
 ## 23 декабря 2026 года по UTC. Повторный выпуск со строками
 
 После [#230](https://github.com/avlbel/nova/pull/230) `85fd74d`. [Смешанная установка](compiler/bootstrap/VIEW_CYCLE.md) `521b764`, [CLI](compiler/bootstrap/view-cycle-cli.txt) `f338074`, [инструментирование](compiler/bootstrap/view-cycle-san.txt) `2b347e9`. 24 собственных определения и 23 в разборе, по 4 716 совпадений CLI на GCC и Clang, 902 теста. Из compiler/bootstrap выполнить `python3 -S cycle_check.py --views`. Далее проверить чтение через &Array. Замер цены установки выделен в общую серию.
