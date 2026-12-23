@@ -1,0 +1,182 @@
+// Append to projection.nova. Input is a single module passed by B3,
+// signatures and bind_names. All rows use Projection, with extra kinds
+// 6 shadow, 7 invalid type, 8 unreachable, 9 missing return, 10 bad literal.
+fn verdict(kind: usize, at: usize, want: usize, detail: usize) -> Projection {
+    return Projection { kind: kind, at: at, want: want, detail: detail }
+}
+
+// A call anywhere in a function changes module visit order, even after
+// a rejected statement. Check the *whole* shape before looking at errors.
+fn local_shape(s: Stmt, nodes: &Array<Expr>, begin: usize) -> bool {
+    if s.kind > 2 && s.kind != 5 && s.kind != 6 { return false }
+    if s.ty != 0 && s.ty != s.at + 4 { return false }
+    if s.one == 0 { return s.kind == 6 }
+    let first = nodes[begin].kind
+    if s.one == begin + 1 { return first == 4 || first == 2 }
+    return s.one == begin + 2 && first == 4 && nodes[begin + 1].kind == 9
+}
+
+// Names point directly at the atom stored under their declaration token.
+// Atom 0 here denotes a parameter outside this profile, never a valid value.
+fn local_expr(text: String, tokens: &Array<Token>, codes: &Array<usize>,
+              heads: &Array<Header>, fields: &Array<Field>, types: &Array<Declared>,
+              targets: &Array<usize>, local: &Array<usize>, nodes: &Array<Expr>,
+              begin: usize, end: usize, want: usize, infer: bool) -> Projection {
+    let base = nodes[begin]
+    let root = nodes[end - 1]
+    var atom: usize = 0
+    if base.kind == 2 {
+        let t = tokens[base.at]
+        if spells(text, t, "true") || spells(text, t, "false") {
+            atom = 3
+        } else {
+            let b = range_bound(text, t)
+            if !b.valid || (want != 2 && b.value > 2147483647) {
+                return verdict(10, base.at, 0, 0)
+            }
+            atom = 1
+            if want == 2 { atom = 2 }
+        }
+    } else {
+        let link = targets[base.at]
+        if link == 0 { return verdict(2, base.at, 0, 0) }
+        atom = local[link - 1]
+        if atom == 0 { return verdict(5, 0, 0, 0) }
+        if root.kind == 9 {
+            var field: usize = 0
+            if atom >= 5 {
+                let record = heads[local[atom - 5]]
+                var j = record.first
+                while j < record.after {
+                    if codes[fields[j].name] == codes[root.data] {
+                        field = types[j].atom
+                        break
+                    }
+                    j = j + 1
+                }
+            }
+            if field == 0 { return verdict(3, root.at, 0, root.data) }
+            atom = field
+        }
+    }
+    if !infer && atom != want { return verdict(4, root.at, want, atom) }
+    return verdict(1, root.at, want, atom)
+}
+
+// Parent links live under 'if' tokens. The next token starts a condition
+// and is never a declaration. Save the first arm's exit bit there while
+// walking the second. Both empty arms and simultaneous ends are legal.
+fn local_body(text: String, tokens: &Array<Token>, codes: &Array<usize>,
+              globals: &Array<usize>, heads: &Array<Header>, fields: &Array<Field>,
+              stmts: &Array<Stmt>, nodes: &Array<Expr>, targets: &Array<usize>,
+              types: &Array<Declared>, local: &mut Array<usize>,
+              h: usize, start: usize, stop: usize, first: usize) -> Projection {
+    let head = heads[h]
+    let result = types[fields.len + h].atom
+    var i = start
+    var ni = first
+    var parent: usize = 0
+    var exits = false
+    loop {
+        while parent != 0 {
+            let outer = stmts[parent - 1]
+            if i == outer.finish {
+                exits = outer.other < i && exits && local[outer.at + 1] == 1
+                parent = local[outer.at]
+            } else {
+                if i == outer.other {
+                    local[outer.at + 1] = 0
+                    if exits { local[outer.at + 1] = 1 }
+                    exits = false
+                }
+                break
+            }
+        }
+        if i == stop { break }
+        let s = stmts[i]
+        i = i + 1
+        if exits { return verdict(8, s.at, 0, 0) }
+        var want = result
+        var infer = false
+        if s.kind <= 2 {
+            if targets[s.at + 1] != s.at + 2 { return verdict(6, s.at, 0, s.at + 1) }
+            if s.ty == 0 {
+                infer = true
+                want = 0
+            } else {
+                want = atom_of(text, &tokens, &codes, &globals, s.at + 3)
+                if want == 0 { return verdict(7, s.at, 0, s.at + 3) }
+                if want == 4 { return verdict(5, 0, 0, 0) }
+            }
+        }
+        if s.kind == 5 { want = 3 }
+        if s.one == 0 {
+            if result != 0 { return verdict(4, s.at, result, 0) }
+        } else {
+            let decision = local_expr(text, &tokens, &codes, &heads, &fields,
+                                      &types, &targets, &local, &nodes, ni, s.one, want, infer)
+            if decision.kind != 1 { return decision }
+            ni = s.one
+            if s.kind <= 2 { local[s.at + 1] = decision.detail }
+        }
+        if s.kind == 5 {
+            local[s.at] = parent
+            parent = i
+        }
+        exits = s.kind == 6
+    }
+    if !exits && result != 0 { return verdict(9, head.name - 1, 0, 0) }
+    return verdict(1, head.name, result, result)
+}
+
+fn check_locals(text: String, tokens: &Array<Token>, codes: &Array<usize>,
+                globals: &Array<usize>, heads: &Array<Header>, fields: &Array<Field>,
+                stmts: &Array<Stmt>, nodes: &Array<Expr>, targets: &Array<usize>,
+                types: &Array<Declared>, local: &mut Array<usize>,
+                answers: &mut Array<Projection>, limit: usize) -> Step {
+    if answers.len != 0 || heads.len > limit { return state(9, 0) }
+    if heads.len > 0 && local.len < tokens.len { return state(9, 0) }
+    var h: usize = 0
+    while h < heads.len {
+        local[heads[h].name] = h
+        h = h + 1
+    }
+    var j: usize = 0
+    while j < fields.len {
+        let t = types[j]
+        var atom = t.atom
+        if t.form != 0 || atom == 4 { atom = 0 }
+        local[fields[j].name] = atom
+        j = j + 1
+    }
+    h = 0
+    var si: usize = 0
+    var ni: usize = 0
+    while h < heads.len {
+        let head = heads[h]
+        if head.body == 0 {
+            answers.push(verdict(0, 0, 0, 0))
+        } else {
+            let start = si
+            let first = ni
+            var ok = true
+            while si < stmts.len && stmts[si].at < head.end {
+                let s = stmts[si]
+                if !local_shape(s, &nodes, ni) { ok = false }
+                if s.one != 0 { ni = s.one }
+                if s.two != 0 { ni = s.two }
+                si = si + 1
+            }
+            if ok {
+                let row = local_body(text, &tokens, &codes, &globals, &heads, &fields,
+                                     &stmts, &nodes, &targets, &types, &mut local,
+                                     h, start, si, first)
+                answers.push(row)
+            } else {
+                answers.push(verdict(5, 0, 0, 0))
+            }
+        }
+        h = h + 1
+    }
+    return state(0, tokens.len - 1)
+}

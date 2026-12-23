@@ -1,0 +1,32 @@
+tokens 15421 functions 57 records 18
+shape newline binary
+shape digit binary
+shape letter binary
+shape paired binary
+shape state record
+shape utf8_width binary
+shape enter_expr record
+shape verdict record
+kinds {5: 57}
+let {'binary': 18, 'call': 48, 'field': 9, 'index': 58, 'record': 6, 'simple': 15, 'string': 1}
+var {'binary': 10, 'call': 2, 'simple': 81}
+if {'binary': 286, 'call': 26, 'simple': 14, 'unary': 41}
+return {'binary': 24, 'call': 117, 'record': 33, 'simple': 95}
+== sanitize ==
+self {'sources': 1, 'status0': 1, 'kind0': 18, 'kind5': 57, 'mixed': 1, 'status9': 2} 7bc4a5de4935f15c0418a28cdb6d6afa4d433bd0a5c1f539c677d4aa332ae10b 6326ae4ca2d022f109527a8642b73901687f2af0766830791f6b1ad3f68fa777
+priority ok
+cases {'sources': 429, 'status0': 391, 'kind0': 890, 'kind5': 303, 'mixed': 76, 'status9': 741, 'kind1': 41, 'ok': 39, 'kind6': 3, 'error': 276, 'kind7': 43, 'kind2': 97, 'kind8': 3, 'kind9': 4, 'kind4': 124, 'kind3': 4, 'kind10': 3, 'syntax': 2, 'status24': 1, 'status25': 35} 28feed00014bf5b3f7f3a31a77cb830ffaedd6b98c17261827b9b906217fb443 6237b8577159960bcc0afc1677c2f7162c9e1e5796646d19c9c66e4ad8be9d6b
+all {'sources': 30429, 'status0': 30391, 'kind0': 90890, 'kind5': 303, 'mixed': 76, 'status9': 741, 'kind1': 10608, 'ok': 8048, 'kind6': 3608, 'error': 22267, 'kind7': 2112, 'kind2': 4450, 'kind8': 19, 'kind9': 2814, 'kind4': 22378, 'kind3': 5627, 'kind10': 1479, 'syntax': 2, 'status24': 1, 'status25': 35} d1d4ebf4b7bdec9900ce6178f03985ce9e24db532e2fd05285f333748ff6f773 9aa6044e7f497613e5039ae637a2c44d77725dfa474cc0fa8e47fd211ad28602
+depth ok 16384
+== ordinary ==
+self {'sources': 1, 'status0': 1, 'kind0': 18, 'kind5': 57, 'mixed': 1, 'status9': 2} 7bc4a5de4935f15c0418a28cdb6d6afa4d433bd0a5c1f539c677d4aa332ae10b 6326ae4ca2d022f109527a8642b73901687f2af0766830791f6b1ad3f68fa777
+priority ok
+cases {'sources': 429, 'status0': 391, 'kind0': 890, 'kind5': 303, 'mixed': 76, 'status9': 741, 'kind1': 41, 'ok': 39, 'kind6': 3, 'error': 276, 'kind7': 43, 'kind2': 97, 'kind8': 3, 'kind9': 4, 'kind4': 124, 'kind3': 4, 'kind10': 3, 'syntax': 2, 'status24': 1, 'status25': 35} 28feed00014bf5b3f7f3a31a77cb830ffaedd6b98c17261827b9b906217fb443 6237b8577159960bcc0afc1677c2f7162c9e1e5796646d19c9c66e4ad8be9d6b
+all {'sources': 180429, 'status0': 180391, 'kind0': 540890, 'kind5': 303, 'mixed': 76, 'status9': 741, 'kind1': 63221, 'ok': 48321, 'kind6': 21432, 'error': 131994, 'kind7': 11886, 'kind2': 26267, 'kind8': 136, 'kind9': 17002, 'kind4': 133047, 'kind3': 33272, 'kind10': 8786, 'syntax': 2, 'status24': 1, 'status25': 35} 82bbf5a3a69ec1b6317824ac304e37d34f32fe76bc74d732f39aa845622f3bf4 32c5fdbf578f0643615cca32985b581008cf620570d331689cb3b18e85d22e7a
+depth ok 16384
+== scheduled ==
+gcc plain 252108 a1a62c9f7c8a5293edb252fdf95fae03ff7c1ca608d5f81ceb36d58fca6e87d7
+gcc ir 249324 f75ff6a98147a0c14edde27207a2deda84b97885f55a762ecfd58eab475be36b
+clang plain 252108 a1a62c9f7c8a5293edb252fdf95fae03ff7c1ca608d5f81ceb36d58fca6e87d7
+clang ir 249324 f75ff6a98147a0c14edde27207a2deda84b97885f55a762ecfd58eab475be36b
+scheduled {'sources': 10066, 'status0': 10064, 'kind0': 30086, 'kind5': 68, 'mixed': 11, 'status9': 20108, 'kind1': 3486, 'ok': 2680, 'kind6': 1126, 'error': 7373, 'kind7': 642, 'kind2': 1496, 'kind8': 9, 'kind9': 970, 'kind4': 7469, 'kind3': 1897, 'kind10': 499, 'status24': 1, 'status25': 1} ce326507555570bd730b9075f086691f8aa30e1088472a669bfb822ea7cde15b f150a58ce7e55e6ef8ac27c124e5afcc88faf60efde96682452edd2bff42085e
