@@ -1,4 +1,4 @@
-// Separate B4 experiment. Consume only checked return expressions.
+// Emit checked statements before their consumer. The final temporary is t(end-1).
 // Temporary names share indices with the postorder node array.
 fn tmp_c(out: &mut Array<usize>, cap: usize, i: usize) -> bool {
     return append_c(&mut out, cap, "t") && decimal_c(&mut out, cap, i)
@@ -125,63 +125,5 @@ fn ordered_c(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
         }
         i = i + 1
     }
-    if !(depth == 0 && append_c(&mut out, cap, "return ")) { return false }
-    return tmp_c(&mut out, cap, end - 1) && append_c(&mut out, cap, ";\n")
-}
-
-
-// Standalone probe, one return per function. Same module ABI as emit_module.
-fn emit_arithmetic(text: String, tokens: &Array<Token>, heads: &Array<Header>,
-          fields: &Array<Field>, stmts: &Array<Stmt>, nodes: &Array<Expr>,
-          targets: &Array<usize>, types: &Array<Declared>, local: &mut Array<usize>,
-          answers: &Array<Projection>, info: &Array<Inference>,
-          scratch: &mut Array<usize>, room: usize, out: &mut Array<usize>,
-          cap: usize, records: bool) -> bool {
-    if out.len != 0 || scratch.len != 0 || heads.len == 0 { return false }
-    if answers.len != heads.len || info.len != nodes.len { return false }
-    var h: usize = 0
-    while h < heads.len {
-        if answers[h].kind == 0 {
-            if !records || !schema_c(text, &tokens, heads[h], &fields, &types, &mut out, cap) {
-                return false
-            }
-        } else {
-            if answers[h].kind != 1 { return false }
-        }
-        h = h + 1
-    }
-    h = 0
-    var j: usize = 0
-    while h < heads.len {
-        let header = heads[h]
-        if header.body == 0 {
-            h = h + 1
-            continue
-        }
-        let name = tokens[header.name]
-        if name.end - name.start > 48 || header.after - header.first > 64 { return false }
-        if !declared_c(text, &tokens, types[fields.len + h].atom, &mut out, cap) { return false }
-        if !append_c(&mut out, cap, "fn_") { return false }
-        if !append_c(&mut out, cap, text.slice_bytes(name.start, name.end)) { return false }
-        if !append_c(&mut out, cap, "(") { return false }
-        var k = header.first
-        if k == header.after && !append_c(&mut out, cap, "void") { return false }
-        while k < header.after {
-            if k != header.first && !append_c(&mut out, cap, ",") { return false }
-            if !declared_c(text, &tokens, types[k].atom, &mut out, cap) { return false }
-            if !variable_c(&mut out, cap, fields[k].name) { return false }
-            k = k + 1
-        }
-        if !append_c(&mut out, cap, ") {\n") { return false }
-        if j == stmts.len || stmts[j].at >= header.end { return false }
-        let s = stmts[j]
-        if s.kind != 6 || s.one == 0 { return false }
-        j = j + 1
-        if j < stmts.len && stmts[j].at < header.end { return false }
-        if !ordered_c(text, &tokens, &nodes, &targets, &info, s.one,
-                      &mut scratch, room, &mut out, cap) { return false }
-        if !append_c(&mut out, cap, "}\n") { return false }
-        h = h + 1
-    }
-    return j == stmts.len
+    return depth == 0
 }

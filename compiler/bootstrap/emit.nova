@@ -149,15 +149,18 @@ fn emit_c(text: String, tokens: &Array<Token>, heads: &Array<Header>,
           cap: usize) -> bool {
     return emit_module(text, &tokens, &heads, &fields, &stmts, &nodes, &targets,
                        &types, &mut local, &answers, &info, &mut scratch, room,
-                       &mut out, cap, false)
+                       &mut out, cap, false, 0)
 }
 
+// mode 0 keeps total expressions inline. Mode 1 is the isolated
+// single-return probe. Mode 2 materializes operands in each block.
 fn emit_module(text: String, tokens: &Array<Token>, heads: &Array<Header>,
           fields: &Array<Field>, stmts: &Array<Stmt>, nodes: &Array<Expr>,
           targets: &Array<usize>, types: &Array<Declared>, local: &mut Array<usize>,
           answers: &Array<Projection>, info: &Array<Inference>,
           scratch: &mut Array<usize>, room: usize, out: &mut Array<usize>,
-          cap: usize, records: bool) -> bool {
+          cap: usize, records: bool, mode: usize) -> bool {
+    if mode > 2 { return false }
     if out.len != 0 || scratch.len != 0 || heads.len == 0 { return false }
     if answers.len != heads.len || info.len != nodes.len { return false }
     var h: usize = 0
@@ -212,6 +215,13 @@ fn emit_module(text: String, tokens: &Array<Token>, heads: &Array<Header>,
             let s = stmts[j]
             if s.one == 0 { return false }
             j = j + 1
+            if mode == 1 && (s.kind != 6 || (j < stmts.len && stmts[j].at < header.end)) {
+                return false
+            }
+            if mode != 0 {
+                if !ordered_c(text, &tokens, &nodes, &targets, &info, s.one,
+                              &mut scratch, room, &mut out, cap) { return false }
+            }
             var wrap = true
             if s.kind == 5 {
                 if depth == 64 { return false }
@@ -220,7 +230,7 @@ fn emit_module(text: String, tokens: &Array<Token>, heads: &Array<Header>,
                 parent = j
                 // Non-string binary expressions already have outer parentheses.
                 // A string comparison emits a call, possibly prefixed with !.
-                if nodes[s.one - 1].kind == 12 && info[s.one - 2].atom != 4 {
+                if mode == 0 && nodes[s.one - 1].kind == 12 && info[s.one - 2].atom != 4 {
                     wrap = false
                 }
                 if !append_c(&mut out, cap, "if") { return false }
@@ -235,8 +245,12 @@ fn emit_module(text: String, tokens: &Array<Token>, heads: &Array<Header>,
                     if !append_c(&mut out, cap, "=") { return false }
                 }
             }
-            if !result_c(text, &tokens, &nodes, &targets, &info, s.one,
-                        &mut scratch, room, &mut out, cap) { return false }
+            if mode == 0 {
+                if !result_c(text, &tokens, &nodes, &targets, &info, s.one,
+                             &mut scratch, room, &mut out, cap) { return false }
+            } else {
+                if !tmp_c(&mut out, cap, s.one - 1) { return false }
+            }
             if s.kind == 5 {
                 if wrap && !append_c(&mut out, cap, ")") { return false }
                 if !append_c(&mut out, cap, "{\n") { return false }
