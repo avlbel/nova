@@ -1,0 +1,27 @@
+== sanitize ==
+verified functions 9 61 newline digit letter paired generic basic utf8_width precedence statement_kind
+library 17539 19 atoms 199
+self {'sources': 1, 'status0': 1, 'kind0': 19, 'kind1': 9, 'kind5': 52, 'mixed': 1, 'status9': 2} 05de48d97236557b5c32b21c68072a5b4da22cf849d702014e59869372b0037b 523ba28de68284db59ac3503d6563f88e1f960c5d56b49280e747555412d6dad
+priority ok
+cases {'sources': 8986, 'status0': 8955, 'kind0': 8946, 'kind1': 423, 'kind5': 245, 'mixed': 69, 'status9': 292, 'ok': 364, 'atoms': 1323, 'kind10': 728, 'error': 8522, 'kind2': 1159, 'kind3': 1016, 'kind11': 190, 'kind4': 4484, 'kind12': 937, 'kind13': 1, 'syntax': 2, 'status24': 1, 'status25': 28, 'kind8': 3, 'kind6': 3, 'kind7': 1, 'kind9': 4} 1acc923ede7651eda1d07634e0ace7424ed6660e7f998f2aff9938ecf0351ae9 46a8778bb0c0efbeb9dd9dcdf93a83fdbb6554694059ac12aca9f4cd328e91f6
+all {'sources': 53986, 'status0': 53829, 'kind0': 53820, 'kind1': 16656, 'kind5': 245, 'mixed': 69, 'status9': 292, 'ok': 16597, 'atoms': 184366, 'kind10': 4611, 'error': 37163, 'kind2': 5978, 'kind3': 3207, 'kind11': 553, 'kind4': 17983, 'kind12': 2508, 'kind13': 2316, 'syntax': 128, 'status24': 1, 'status25': 28, 'kind8': 3, 'kind6': 3, 'kind7': 1, 'kind9': 4} ebfaf4bfe89e7dcc9069d0536b04557b0ba84ae160a3eae90f8e49f438f83e11 47bdb87c5190accc2aaa98467d7c6efe89d8d443989e215f4e5942cbdd16aad6
+expression depth ok 16384
+== ordinary ==
+verified functions 9 61 newline digit letter paired generic basic utf8_width precedence statement_kind
+library 17539 19 atoms 199
+self {'sources': 1, 'status0': 1, 'kind0': 19, 'kind1': 9, 'kind5': 52, 'mixed': 1, 'status9': 2} 05de48d97236557b5c32b21c68072a5b4da22cf849d702014e59869372b0037b 523ba28de68284db59ac3503d6563f88e1f960c5d56b49280e747555412d6dad
+priority ok
+cases {'sources': 8986, 'status0': 8955, 'kind0': 8946, 'kind1': 423, 'kind5': 245, 'mixed': 69, 'status9': 292, 'ok': 364, 'atoms': 1323, 'kind10': 728, 'error': 8522, 'kind2': 1159, 'kind3': 1016, 'kind11': 190, 'kind4': 4484, 'kind12': 937, 'kind13': 1, 'syntax': 2, 'status24': 1, 'status25': 28, 'kind8': 3, 'kind6': 3, 'kind7': 1, 'kind9': 4} 1acc923ede7651eda1d07634e0ace7424ed6660e7f998f2aff9938ecf0351ae9 46a8778bb0c0efbeb9dd9dcdf93a83fdbb6554694059ac12aca9f4cd328e91f6
+all {'sources': 258986, 'status0': 258237, 'kind0': 258228, 'kind1': 90984, 'kind5': 245, 'mixed': 69, 'status9': 292, 'ok': 90925, 'atoms': 1019982, 'kind10': 21911, 'error': 167243, 'kind2': 27891, 'kind3': 13154, 'kind11': 2134, 'kind4': 80045, 'kind12': 9078, 'kind13': 13023, 'syntax': 720, 'status24': 1, 'status25': 28, 'kind8': 3, 'kind6': 3, 'kind7': 1, 'kind9': 4} 4a42faa2c8035a55bff9a43c011330031a7a5e4f0831dc8547b43cfdab98e914 535358ae27ce4d3138a82b26358dbc0474a35f3aa7a29bda85fa41b35f1e60d8
+expression depth ok 16384
+== scheduled ==
+verified functions 9 61 newline digit letter paired generic basic utf8_width precedence statement_kind
+library 17539 19 atoms 199
+gcc plain 284875 afa743b402f795dbca809f8a272332376901a3b1b277c06fed7b3409ff3881e5
+gcc ir 281893 e9ec76754411707ad2baefd475e9ede0f575fbbc0f80ac1f6cb2b53bd85fa2eb
+clang plain 284875 afa743b402f795dbca809f8a272332376901a3b1b277c06fed7b3409ff3881e5
+clang ir 281893 e9ec76754411707ad2baefd475e9ede0f575fbbc0f80ac1f6cb2b53bd85fa2eb
+scheduled {'sources': 20043, 'status0': 19994, 'kind0': 20003, 'kind1': 7258, 'kind5': 55, 'mixed': 4, 'status9': 39979, 'ok': 7249, 'atoms': 79757, 'kind10': 1682, 'error': 12741, 'kind2': 2131, 'kind3': 949, 'kind11': 160, 'kind4': 6087, 'kind12': 691, 'kind13': 1041, 'syntax': 49} 00d033fdc0e560b8c9744a20d1944fdbc69368fb451a0aa9cab6e36e81928711 dd3711bf0191e5eead4900d04cbf77243afe4943a6885deea4758f6270772087
+== subset ==
+subset 9 newline digit letter paired generic basic utf8_width precedence statement_kind
+extracted {'sources': 1, 'status0': 1, 'kind1': 9, 'ok': 1, 'atoms': 199, 'status9': 2} cada708c7e924df73a4edecc40281196486f00acb646810ed8cac263c6aa4f12 68ec8f82374d3b6842e1a96c0866844fdca43c7d4ecea742fbd88a6c8e605847

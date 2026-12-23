@@ -20,6 +20,8 @@
 
 [Локальные типы и выходы из веток](bootstrap/LOCAL.md) проверяются отдельно через `python3 -S bootstrap/local_check.py --smoke`. Применимость к целому модулю требует покрытия всех его функций.
 
+[Скалярные операции B4](bootstrap/SCALAR.md) проверяют 9 из 61 собственных функций. Из bootstrap выполнить `python3 -S scalar_scope.py`. Проход пока доступен только в отдельной библиотеке.
+
 ```sh
 python3 nova01.py --check examples/v01/compact.nova
 python3 nova01.py --inspect --library examples/v01/choose.nova

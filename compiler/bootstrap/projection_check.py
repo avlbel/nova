@@ -242,9 +242,13 @@ class Audit:
             assert rows == p.rows, (s[:200], p.rows[:8], rows[:8])
             self.stats.update(f"kind{r[0]}" for r in rows)
             self.stats[p.compare(s, rows)] += 1
+            offset = self.extra(p, rows, raw, offset)
         assert offset == len(raw)
         self.batch.clear()
         self.size = 0
+
+    def extra(self, expected, rows, raw, offset):
+        return offset
 
     def report(self, label):
         self.flush()
