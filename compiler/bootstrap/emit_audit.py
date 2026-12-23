@@ -1,0 +1,107 @@
+"""Audit the new frontend against the original Python CLI and the B4 corpus."""
+
+from argparse import ArgumentParser
+from hashlib import sha256
+from pathlib import Path
+import subprocess as sp
+import sys
+import tempfile
+
+import audit_cli as cli
+import bound_audit
+import emit_check
+import emit_host
+import host
+import tree_host
+import verify as v
+
+
+def jobs():
+    for index, s in enumerate((emit_check.library(), emit_check.program())):
+        for mode in cli.COMMANDS:
+            for diag in (0, 1):
+                yield ("emit", index, -1), s.encode(), mode, diag
+    yield from bound_audit.jobs(True)
+
+
+def check(root, cc, sanitize, count):
+    folder = root / cc
+    exe = emit_host.build(folder, cc, sanitize)
+    code = (folder / "definitions.c").read_bytes()
+    print(
+        cc,
+        "definitions",
+        len(code),
+        sha256(code).hexdigest(),
+        "module",
+        (folder / tree_host.MODULE).stat().st_size,
+        flush=True,
+    )
+    emit_check.reject({cc: folder / "emit"})
+    if sanitize:
+        sp.run(
+            [
+                sys.executable,
+                "-S",
+                v.HERE / "bound_compare.py",
+                "--schedule",
+                "--child",
+                folder,
+                "--random",
+                str(count),
+            ],
+            env=host.instrument(cc),
+            check=True,
+        )
+    else:
+        source = emit_check.program()
+        for flags in ([], ["--opt-ir"]):
+            src = folder / "own.nova"
+            src.write_text(source)
+
+            def generate(script):
+                return sp.check_output(
+                    [
+                        sys.executable,
+                        "-S",
+                        script,
+                        "--library",
+                        "--emit-c",
+                        *flags,
+                        src,
+                    ],
+                    timeout=60,
+                )
+
+            baseline = generate(v.HERE.parent / "nova01.py")
+            assert generate(exe) == baseline
+            if not flags:
+                assert (
+                    emit_host.assemble(source, code.decode())
+                    == (folder / "bootstrap.c").read_text()
+                )
+            print(cc, flags, len(baseline), sha256(baseline).hexdigest(), flush=True)
+    return exe
+
+
+def main():
+    if not __debug__:
+        raise SystemExit("use Python without -O")
+    opt = ArgumentParser()
+    opt.add_argument("--sanitize", action="store_true")
+    opt.add_argument("--random", type=int, default=20000)
+    args = opt.parse_args()
+    with tempfile.TemporaryDirectory() as work:
+        root = Path(work)
+        runs = [host.build(root / "python", None)]
+        for cc in ("gcc", "clang"):
+            runs.append(check(root, cc, args.sanitize, args.random))
+        assert (root / "gcc/definitions.c").read_bytes() == (
+            root / "clang/definitions.c"
+        ).read_bytes()
+        if not args.sanitize:
+            cli.audit(root, False, 0, 1, 0, None, runs, jobs())
+
+
+if __name__ == "__main__":
+    main()

@@ -18,7 +18,14 @@ MODULE = "_nova_parse" + sysconfig.get_config_var("EXT_SUFFIX")
 
 
 def build(
-    folder, cc="gcc", sanitize=False, *, c_source=None, bindings=False, schedule=False
+    folder,
+    cc="gcc",
+    sanitize=False,
+    *,
+    c_source=None,
+    bindings=False,
+    schedule=False,
+    generate=None,
 ):
     bindings = bindings or schedule
     if sys.implementation.name != "cpython" or unicodedata.unidata_version != "15.0.0":
@@ -52,7 +59,8 @@ def build(
                     program = bind_check.program
             else:
                 program = program_check.program
-            (Path(work) / "lexer.c").write_text(v.check(program()))
+            generator = v.check if generate is None else generate
+            (Path(work) / "lexer.c").write_text(generator(program()))
             sp.run(
                 [
                     cc,
