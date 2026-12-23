@@ -1,0 +1,20 @@
+coverage 27 29 43121 expire prepare_names
+coverage 35 37 65819 expire prepare_names
+store shapes {False: 424, True: 26} 677058527373cad480439ea60a4ed56677550fa7daf7f48d59177dba1099a0e4
+stores gcc False 8640 {'7:16: Nova trap: index out of range': 2880, '5:23: Nova trap: index out of range': 2880, 'ok': 396, '5:30: Nova trap: index out of range': 1080, '7:23: Nova trap: index out of range': 720, '7:9: Nova trap: index out of range': 280, '5:9: Nova trap: index out of range': 40, '5:13: Nova trap: index out of range': 190, '5:23: Nova trap: overflow': 54, '7:16: Nova trap: overflow': 120} d96573b66c9460cf8bc28bd25a1a237b195b68ff8e254bf75273898b286eaf2e
+stores ok
+coverage 27 29 43121 expire prepare_names
+coverage 35 37 65819 expire prepare_names
+store shapes {False: 424, True: 26} 677058527373cad480439ea60a4ed56677550fa7daf7f48d59177dba1099a0e4
+stores gcc True 8640 {'7:16: Nova trap: index out of range': 2880, '5:23: Nova trap: index out of range': 2880, 'ok': 396, '5:30: Nova trap: index out of range': 1080, '7:23: Nova trap: index out of range': 720, '7:9: Nova trap: index out of range': 280, '5:9: Nova trap: index out of range': 40, '5:13: Nova trap: index out of range': 190, '5:23: Nova trap: overflow': 54, '7:16: Nova trap: overflow': 120} d96573b66c9460cf8bc28bd25a1a237b195b68ff8e254bf75273898b286eaf2e
+stores ok
+coverage 27 29 43121 expire prepare_names
+coverage 35 37 65819 expire prepare_names
+store shapes {False: 424, True: 26} 677058527373cad480439ea60a4ed56677550fa7daf7f48d59177dba1099a0e4
+stores clang False 8640 {'7:16: Nova trap: index out of range': 2880, '5:23: Nova trap: index out of range': 2880, 'ok': 396, '5:30: Nova trap: index out of range': 1080, '7:23: Nova trap: index out of range': 720, '7:9: Nova trap: index out of range': 280, '5:9: Nova trap: index out of range': 40, '5:13: Nova trap: index out of range': 190, '5:23: Nova trap: overflow': 54, '7:16: Nova trap: overflow': 120} d96573b66c9460cf8bc28bd25a1a237b195b68ff8e254bf75273898b286eaf2e
+stores ok
+coverage 27 29 43121 expire prepare_names
+coverage 35 37 65819 expire prepare_names
+store shapes {False: 424, True: 26} 677058527373cad480439ea60a4ed56677550fa7daf7f48d59177dba1099a0e4
+stores clang True 8640 {'7:16: Nova trap: index out of range': 2880, '5:23: Nova trap: index out of range': 2880, 'ok': 396, '5:30: Nova trap: index out of range': 1080, '7:23: Nova trap: index out of range': 720, '7:9: Nova trap: index out of range': 280, '5:9: Nova trap: index out of range': 40, '5:13: Nova trap: index out of range': 190, '5:23: Nova trap: overflow': 54, '7:16: Nova trap: overflow': 120} d96573b66c9460cf8bc28bd25a1a237b195b68ff8e254bf75273898b286eaf2e
+stores ok
