@@ -1,0 +1,215 @@
+// Append to scalar.nova. Emit ASCII C definitions for the library ABI.
+// A failed write invalidates the entire output. Only the caller publishes it.
+fn append_c(out: &mut Array<usize>, cap: usize, s: String) -> bool {
+    if s.byte_len > cap - out.len { return false }
+    var i: usize = 0
+    while i < s.byte_len {
+        out.push(s.byte(i))
+        i = i + 1
+    }
+    return true
+}
+
+fn decimal_c(out: &mut Array<usize>, cap: usize, n: usize) -> bool {
+    var place: usize = 1
+    while place <= n / 10 { place = place * 10 }
+    while place > 0 {
+        if out.len == cap { return false }
+        out.push(48 + n / place % 10)
+        place = place / 10
+    }
+    return true
+}
+
+fn type_c(out: &mut Array<usize>, cap: usize, atom: usize) -> bool {
+    if atom == 1 { return append_c(&mut out, cap, "int32_t ") }
+    if atom == 2 { return append_c(&mut out, cap, "size_t ") }
+    if atom == 3 { return append_c(&mut out, cap, "bool ") }
+    if atom == 4 { return append_c(&mut out, cap, "NString ") }
+    return false
+}
+
+// Decode the literal with B3, independently of C escape syntax.
+// Octal escapes have exactly three digits even next to another digit.
+fn string_c(text: String, t: Token, scratch: &mut Array<usize>, room: usize,
+            out: &mut Array<usize>, cap: usize) -> bool {
+    let first = scratch.len
+    if !literal_into(text, t, &mut scratch, room) { return false }
+    let n = scratch.len - first
+    if n > 1024 { return false }
+    if !append_c(&mut out, cap, "(NString){(const uint8_t *)\"") { return false }
+    var i = first
+    while i < scratch.len {
+        let c = scratch[i]
+        if cap - out.len < 4 { return false }
+        out.push(92)
+        out.push(48 + c / 64)
+        out.push(48 + c / 8 % 8)
+        out.push(48 + c % 8)
+        i = i + 1
+    }
+    return append_c(&mut out, cap, "\",") && decimal_c(&mut out, cap, n) && append_c(&mut out, cap, "}")
+}
+
+fn variable_c(out: &mut Array<usize>, cap: usize, index: usize) -> bool {
+    return append_c(&mut out, cap, "v") && decimal_c(&mut out, cap, index)
+}
+
+// Walk by checked parent links. Only pure, total operations are admitted.
+fn value_c(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
+           targets: &Array<usize>, info: &Array<Inference>, end: usize,
+           scratch: &mut Array<usize>, room: usize, out: &mut Array<usize>,
+           cap: usize) -> bool {
+    var i = end - 1
+    var prev = end
+    var depth: usize = 0
+    loop {
+        let x = nodes[i]
+        let p = info[i]
+        let t = tokens[x.at]
+        if x.kind == 12 {
+            if p.rank == 0 || p.rank > 4 { return false }
+            let right = i - 1
+            let left = info[right].start - 1
+            let strings = info[left].atom == 4
+            let op = tokens[x.data]
+            if prev == end {
+                if depth == 64 { return false }
+                depth = depth + 1
+                if strings {
+                    if spells(text, op, "!=") && !append_c(&mut out, cap, "!") { return false }
+                    if !append_c(&mut out, cap, "text_equal(") { return false }
+                } else {
+                    if !append_c(&mut out, cap, "(") { return false }
+                }
+                i = left
+                continue
+            }
+            if prev == left {
+                if strings {
+                    if !append_c(&mut out, cap, ",") { return false }
+                } else {
+                    if !append_c(&mut out, cap, text.slice_bytes(op.start, op.end)) { return false }
+                }
+                i = right
+                prev = end
+                continue
+            }
+            if !append_c(&mut out, cap, ")") { return false }
+            depth = depth - 1
+        } else {
+            if x.kind == 5 {
+                if p.atom != 3 { return false }
+                if prev == end {
+                    if depth == 64 { return false }
+                    depth = depth + 1
+                    if !append_c(&mut out, cap, "(!") { return false }
+                    i = i - 1
+                    continue
+                }
+                if !append_c(&mut out, cap, ")") { return false }
+                depth = depth - 1
+            } else {
+                if x.kind == 4 {
+                    if !variable_c(&mut out, cap, targets[x.at] - 1) { return false }
+                } else {
+                    if x.kind == 3 {
+                        if !string_c(text, t, &mut scratch, room, &mut out, cap) { return false }
+                    } else {
+                        if x.kind != 2 { return false }
+                        if p.atom == 3 {
+                            if !append_c(&mut out, cap, text.slice_bytes(t.start, t.end)) { return false }
+                        } else {
+                            let number = range_bound(text, t)
+                            if !number.valid || !decimal_c(&mut out, cap, number.value) { return false }
+                            if p.atom == 2 && !append_c(&mut out, cap, "ULL") { return false }
+                        }
+                    }
+                }
+            }
+        }
+        if i == end - 1 { return true }
+        prev = i
+        i = p.parent
+    }
+}
+
+fn emit_c(text: String, tokens: &Array<Token>, heads: &Array<Header>,
+          fields: &Array<Field>, stmts: &Array<Stmt>, nodes: &Array<Expr>,
+          targets: &Array<usize>, types: &Array<Declared>, local: &mut Array<usize>,
+          answers: &Array<Projection>, info: &Array<Inference>,
+          scratch: &mut Array<usize>, room: usize, out: &mut Array<usize>,
+          cap: usize) -> bool {
+    if out.len != 0 || scratch.len != 0 || heads.len == 0 { return false }
+    if answers.len != heads.len || info.len != nodes.len { return false }
+    var h: usize = 0
+    while h < heads.len {
+        if answers[h].kind != 1 { return false }
+        h = h + 1
+    }
+    h = 0
+    var j: usize = 0
+    while h < heads.len {
+        let header = heads[h]
+        let name = tokens[header.name]
+        if name.end - name.start > 48 || header.after - header.first > 64 { return false }
+        if !type_c(&mut out, cap, types[fields.len + h].atom) { return false }
+        if !append_c(&mut out, cap, "fn_") { return false }
+        if !append_c(&mut out, cap, text.slice_bytes(name.start, name.end)) { return false }
+        if !append_c(&mut out, cap, "(") { return false }
+        var k = header.first
+        if k == header.after && !append_c(&mut out, cap, "void") { return false }
+        while k < header.after {
+            if k != header.first && !append_c(&mut out, cap, ",") { return false }
+            if !type_c(&mut out, cap, types[k].atom) { return false }
+            if !variable_c(&mut out, cap, fields[k].name) { return false }
+            k = k + 1
+        }
+        if !append_c(&mut out, cap, ") {\n") { return false }
+        var parent: usize = 0
+        var depth: usize = 0
+        loop {
+            while parent != 0 {
+                let outer = stmts[parent - 1]
+                if j == outer.finish {
+                    if !append_c(&mut out, cap, "}\n") { return false }
+                    parent = local[outer.at]
+                    depth = depth - 1
+                } else {
+                    if j == outer.other && !append_c(&mut out, cap, "}else{\n") { return false }
+                    break
+                }
+            }
+            if j == stmts.len || stmts[j].at >= header.end { break }
+            let s = stmts[j]
+            if s.one == 0 { return false }
+            j = j + 1
+            if s.kind == 5 {
+                if depth == 64 { return false }
+                depth = depth + 1
+                local[s.at] = parent
+                parent = j
+                if !append_c(&mut out, cap, "if(") { return false }
+            } else {
+                if s.kind == 6 {
+                    if !append_c(&mut out, cap, "return ") { return false }
+                } else {
+                    if s.kind > 2 { return false }
+                    if !type_c(&mut out, cap, info[s.one - 1].atom) { return false }
+                    if !variable_c(&mut out, cap, s.at + 1) { return false }
+                    if !append_c(&mut out, cap, "=") { return false }
+                }
+            }
+            if !value_c(text, &tokens, &nodes, &targets, &info, s.one,
+                        &mut scratch, room, &mut out, cap) { return false }
+            if s.kind == 5 {
+                if !append_c(&mut out, cap, "){\n") { return false }
+            } else {
+                if !append_c(&mut out, cap, ";\n") { return false }
+            }
+        }
+        if !append_c(&mut out, cap, "}\n") { return false }
+        h = h + 1
+    }
+    return true
+}
