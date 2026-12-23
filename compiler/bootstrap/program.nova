@@ -1,0 +1,149 @@
+// Append to the declaration and expression components. Statements are in
+// preorder. one and two are exclusive ends in the postorder Expr array,
+// or zero for an absent expression. ty is the end of an explicit local type.
+struct Stmt {
+    kind: usize
+    at: usize
+    end: usize
+    ty: usize
+    one: usize
+    two: usize
+    other: usize
+    finish: usize
+}
+
+struct BodyBudget {
+    statements: usize
+    nodes: usize
+    levels: usize
+}
+
+fn statement_kind(word: String) -> usize {
+    if word == "var" { return 1 }
+    if word == "let" { return 2 }
+    if word == "while" { return 3 }
+    if word == "loop" { return 4 }
+    if word == "if" { return 5 }
+    if word == "return" { return 6 }
+    if word == "break" { return 7 }
+    if word == "continue" { return 8 }
+    return 9
+}
+
+// The caller has seen the opening brace at start. While a compound statement
+// is open, its finish slot is a link to the enclosing statement plus one.
+// At the closing brace we replace that link with the finished subtree end.
+fn block(text: String, tokens: &Array<Token>, codes: &Array<usize>, start: usize,
+         stmts: &mut Array<Stmt>, nodes: &mut Array<Expr>,
+         stack: &mut Array<Pending>, cap: BodyBudget) -> Step {
+    var i = start + 1
+    var parent: usize = 0
+    loop {
+        while tokens[i].kind == 1 { i = i + 1 }
+        let at = i
+        let t = tokens[i]
+        if spells(text, t, "}") {
+            i = i + 1
+            if parent == 0 { return state(0, i) }
+            let k = parent - 1
+            let outer = stmts[k]
+            if outer.kind == 5 && outer.other == 0 && spells(text, tokens[i], "else") {
+                i = i + 1
+                if !spells(text, tokens[i], "{") { return state(15, i) }
+                stmts[k].other = stmts.len
+                i = i + 1
+                continue
+            }
+            parent = outer.finish
+            if outer.other == 0 { stmts[k].other = stmts.len }
+            stmts[k].finish = stmts.len
+            stmts[k].end = i
+        } else {
+            var kind = statement_kind(text.slice_bytes(t.start, t.end))
+            if kind != 9 { i = i + 1 }
+            var ty: usize = 0
+            if kind == 1 || kind == 2 {
+                let name = tokens[i]
+                if codes[i] == 0 || reserved(text.slice_bytes(name.start, name.end)) { return state(1, i) }
+                i = i + 1
+                var split = false
+                if spells(text, tokens[i], ":") {
+                    let part = field_type(text, tokens, codes, i + 1)
+                    if part.status != 0 { return part }
+                    i = part.at
+                    split = part.split
+                    ty = i
+                    if split { ty = i + 1 }
+                }
+                if !split && !spells(text, tokens[i], "=") { return state(19, i) }
+                i = i + 1
+            }
+            var one: usize = 0
+            var two: usize = 0
+            let cond = kind == 3 || kind == 5
+            let value = kind == 6 && tokens[i].kind != 1 && !spells(text, tokens[i], "}")
+            if kind <= 2 || cond || value || kind == 9 {
+                let x = expression(text, tokens, codes, i, cond, &mut nodes, &mut stack,
+                                   cap.nodes, cap.levels)
+                if x.status != 0 { return x }
+                i = x.at
+                one = nodes.len
+            }
+            if kind == 9 {
+                if spells(text, tokens[i], "=") {
+                    let y = expression(text, tokens, codes, i + 1, false, &mut nodes, &mut stack,
+                                       cap.nodes, cap.levels)
+                    if y.status != 0 { return y }
+                    i = y.at
+                    two = nodes.len
+                } else {
+                    if nodes[one - 1].kind != 11 { return state(23, i) }
+                    kind = 10
+                }
+            }
+            let nested = cond || kind == 4
+            if nested && !spells(text, tokens[i], "{") { return state(15, i) }
+            if stmts.len >= cap.statements { return state(9, at) }
+            let after = stmts.len + 1
+            if nested {
+                stmts.push(Stmt { kind: kind, at: at, end: 0, ty: ty, one: one,
+                                  two: two, other: 0, finish: parent })
+                parent = after
+                i = i + 1
+                continue
+            }
+            stmts.push(Stmt { kind: kind, at: at, end: i, ty: ty, one: one,
+                              two: two, other: after, finish: after })
+        }
+        if tokens[i].kind == 0 && !spells(text, tokens[i], "}") { return state(6, i) }
+    }
+}
+
+// Input: a complete B1 stream, its B2 codes, and the old bucket array.
+// Only status zero makes all four output arrays ready for the next pass.
+fn parse_file(text: String, tokens: &Array<Token>, codes: &Array<usize>,
+              heads: &mut Array<Header>, fields: &mut Array<Field>,
+              globals: &mut Array<usize>, local: &mut Array<usize>,
+              stmts: &mut Array<Stmt>, nodes: &mut Array<Expr>,
+              stack: &mut Array<Pending>, budget: Budget, cap: BodyBudget) -> Step {
+    if heads.len != 0 || fields.len != 0 || local.len != 0 { return state(9, 0) }
+    if stmts.len != 0 || nodes.len != 0 { return state(9, 0) }
+    if !prepare_names(&mut globals, tokens.len, budget) { return state(9, 0) }
+    var i: usize = 0
+    loop {
+        while tokens[i].kind == 1 { i = i + 1 }
+        if tokens[i].kind == 2 { return state(0, i) }
+        let part = declaration(text, tokens, codes, &mut heads, &mut fields,
+                               &mut globals, &mut local, budget, i, false)
+        if part.status != 0 { return part }
+        i = part.at
+        let k = heads.len - 1
+        if heads[k].body != 0 {
+            let body = block(text, tokens, codes, i, &mut stmts, &mut nodes, &mut stack, cap)
+            if body.status != 0 { return body }
+            i = body.at
+            heads[k].end = i
+        }
+        if tokens[i].kind == 0 && !spells(text, tokens[i], "}") { return state(6, i) }
+    }
+}
