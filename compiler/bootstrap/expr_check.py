@@ -16,10 +16,10 @@ import literals_check as lit
 import names_check as names
 import verify as v
 from syntax01 import Node, prec
+from materialize import decode
 
 REPLY = struct.Struct("<6Q")
 NODE = struct.Struct("<5Q")
-OPS = "invalid none literal string id unary bind init record field index call binary".split()
 
 
 def program():
@@ -82,62 +82,6 @@ class Observe(v.Parser):
                 (start, condition, (0, self.i, 0, False), tree, self.high, self.deepest)
             )
         return tree
-
-
-def decode(items, begin, end, words):
-    """Use only the indices and arities, without a second grammar."""
-    stack = []
-    for kind, at, data, count, label in words:
-        assert 1 <= kind < len(OPS) and begin <= at < end and count <= len(stack)
-        op = OPS[kind]
-        word, pos = items[at]
-        children = stack[len(stack) - count :]
-        del stack[len(stack) - count :]
-        args = [x for _, x in children]
-        if op != "record":
-            assert not any(key for key, _ in children)
-        if op not in ("unary", "init", "field", "binary"):
-            assert data == 0
-        if op == "none":
-            assert not count and word == "none"
-        elif op in ("literal", "id"):
-            assert not count
-            args = [word]
-        elif op == "string":
-            assert not count
-            ok, value = lit.oracle(word, pos)
-            assert ok
-            args = [value]
-        elif op == "unary":
-            assert count == 1 and data in (at + 1, at + 2) and data < end
-            if data == at + 2:
-                assert word == "&" and items[at + 1][0] == "mut"
-                word = "&mut "
-            args.insert(0, word)
-        elif op == "bind":
-            assert count == 1 and word == "let"
-            args.insert(0, items[at + 1][0])
-        elif op == "init":
-            assert at < data < end and items[data][0] == "("
-            args.insert(0, f.canonical(items, at, data))
-        elif op == "record":
-            assert all(at < key < end for key, _ in children)
-            args = [word, [(items[key][0], x) for key, x in children]]
-        elif op == "field":
-            assert count == 1 and at < data < end and items[data - 1][0] == "."
-            args.append(items[data][0])
-        elif op == "index":
-            assert count == 2
-        elif op == "call":
-            assert count
-            args = [args[0], args[1:]]
-        elif op == "binary":
-            assert count == 2 and at < data < end and items[data][0] in prec
-            args.insert(0, items[data][0])
-        stack.append((label, Node(pos, op, tuple(args))))
-    ((label, tree),) = stack
-    assert label == 0
-    return tree
 
 
 def examples():
@@ -335,7 +279,13 @@ class Audit:
                 elif tree is None:
                     assert offset == stop
                 else:
-                    actual = decode(items, start, step[1], words)
+                    actual = decode(
+                        items,
+                        start,
+                        step[1],
+                        words,
+                        lambda at: lit.oracle(*items[at])[1],
+                    )
                     assert actual == tree, (s[:200], start, tree, actual)
                 offset = stop
         assert offset == len(data)

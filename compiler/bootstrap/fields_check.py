@@ -13,6 +13,7 @@ import unicodedata
 import names_check as names
 import verify as v
 from syntax01 import reserved, generic, simple
+from materialize import canonical
 
 REQ = struct.Struct("<4Q")
 LIST = struct.Struct("<2Q")
@@ -40,13 +41,6 @@ class Reference(v.Parser):
         if outer:
             self.spans.append((begin - 2, begin, self.i))
         return value
-
-
-def canonical(items, lo, hi):
-    return "".join(
-        "mut " if w == "mut" else str(int(w)) if w.isdecimal() else w
-        for w, _ in items[lo:hi]
-    )
 
 
 def failure(p, err, items, declarations):
