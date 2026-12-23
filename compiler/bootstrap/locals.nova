@@ -71,7 +71,7 @@ fn local_body(text: String, tokens: &Array<Token>, codes: &Array<usize>,
               stmts: &Array<Stmt>, nodes: &Array<Expr>, targets: &Array<usize>,
               types: &Array<Declared>, local: &mut Array<usize>,
               h: usize, start: usize, stop: usize, first: usize,
-              extended: bool, views: bool, info: &mut Array<Inference>) -> Projection {
+              extended: bool, mode: usize, info: &mut Array<Inference>) -> Projection {
     let head = heads[h]
     let result = types[fields.len + h].atom
     var i = start
@@ -156,11 +156,11 @@ fn local_body(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                 if nodes[end - 1].kind == 8 {
                     decision = record_expr(text, &tokens, &codes, &globals, &heads, &fields,
                                            &types, &targets, &mut local, &nodes, ni, end,
-                                           want, infer, views, &mut info)
+                                           want, infer, mode, &mut info)
                 } else {
                     decision = scalar_expr(text, &tokens, &codes, &heads, &fields,
                                            &types, &targets, &local, &nodes, ni, end,
-                                           want, infer, views, &mut info)
+                                           want, infer, mode, &mut info)
                 }
             } else {
                 decision = local_expr(text, &tokens, &codes, &heads, &fields,
@@ -210,7 +210,6 @@ fn check_profile(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                 info: &mut Array<Inference>, space: usize, records: bool, mode: usize) -> Step {
     let updates = mode >= 3
     let loops = mode >= 4
-    let calls = mode >= 5
     let readers = mode >= 7
     if answers.len != 0 || heads.len > limit { return state(9, 0) }
     if heads.len > 0 && local.len < tokens.len { return state(9, 0) }
@@ -270,12 +269,12 @@ fn check_profile(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                             var rhs = s
                             rhs.kind = 2
                             rhs.one = s.two
-                            if !scalar_shape(text, &tokens, rhs, &nodes, s.one, records, calls, readers) { ok = false }
+                            if !scalar_shape(text, &tokens, rhs, &nodes, s.one, records, mode) { ok = false }
                         }
                     } else {
                         var statement = s
                         if loops && s.kind == 3 { statement.kind = 5 }
-                        if !scalar_shape(text, &tokens, statement, &nodes, ni, records, calls, readers) { ok = false }
+                        if !scalar_shape(text, &tokens, statement, &nodes, ni, records, mode) { ok = false }
                     }
                 } else {
                     if !local_shape(s, &nodes, ni) { ok = false }
@@ -287,7 +286,7 @@ fn check_profile(text: String, tokens: &Array<Token>, codes: &Array<usize>,
             if ok {
                 let row = local_body(text, &tokens, &codes, &globals, &heads, &fields,
                                      &stmts, &nodes, &targets, &types, &mut local,
-                                     h, start, si, first, extended, mode >= 6, &mut info)
+                                     h, start, si, first, extended, mode, &mut info)
                 answers.push(row)
             } else {
                 answers.push(verdict(5, 0, 0, 0))

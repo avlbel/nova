@@ -12,7 +12,8 @@ struct Inference {
 }
 
 fn scalar_shape(text: String, tokens: &Array<Token>, s: Stmt, nodes: &Array<Expr>,
-                begin: usize, records: bool, calls: bool, readers: bool) -> bool {
+                begin: usize, records: bool, mode: usize) -> bool {
+    let readers = mode >= 7
     if s.kind > 2 && s.kind != 5 && s.kind != 6 { return false }
     if s.ty != 0 && s.ty != s.at + 4 { return false }
     var i = begin
@@ -22,7 +23,7 @@ fn scalar_shape(text: String, tokens: &Array<Token>, s: Stmt, nodes: &Array<Expr
             i = i + 1
             continue
         }
-        if calls && x.kind == 11 {
+        if mode >= 5 && x.kind == 11 {
             if x.count == 0 || x.count > 65 { return false }
             i = i + 1
             continue
@@ -33,7 +34,10 @@ fn scalar_shape(text: String, tokens: &Array<Token>, s: Stmt, nodes: &Array<Expr
             continue
         }
         if x.kind == 5 {
-            if spells(text, tokens[x.at], "&") { return false }
+            if spells(text, tokens[x.at], "&") {
+                // A borrow must be explicit, shared and based on a single name.
+                if mode < 8 || x.data != x.at + 1 || nodes[i - 1].kind != 4 { return false }
+            }
         } else {
             if x.kind == 9 {
                 if nodes[i - 1].kind != 4 && !(readers && nodes[i - 1].kind == 10) { return false }
@@ -67,7 +71,8 @@ fn member_type(codes: &Array<usize>, heads: &Array<Header>, fields: &Array<Field
 fn prepare_scalar(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                   heads: &Array<Header>, fields: &Array<Field>, types: &Array<Declared>,
                   targets: &Array<usize>, local: &Array<usize>, nodes: &Array<Expr>,
-                  begin: usize, end: usize, views: bool, info: &mut Array<Inference>) {
+                  begin: usize, end: usize, mode: usize, info: &mut Array<Inference>) {
+    let views = mode >= 6
     var i = begin
     while i < end {
         let x = nodes[i]
@@ -115,6 +120,10 @@ fn prepare_scalar(text: String, tokens: &Array<Token>, codes: &Array<usize>,
             p.start = info[i - 1].start
             p.atom = 1
             if spells(text, tokens[x.at], "!") { p.atom = 3 }
+            if spells(text, tokens[x.at], "&") {
+                p.atom = 0
+                p.rank = 1
+            }
         }
         if x.kind == 11 {
             // Call children are the callee and its arguments, in source order.
@@ -163,9 +172,21 @@ fn prepare_scalar(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                         while slot > f.first {
                             slot = slot - 1
                             let arg = end_arg - 1
-                            // Passing an array is outside the reader profile.
-                            if types[slot].form != 0 { p.atom = 0 }
-                            info[arg].need = types[slot].atom + 1
+                            let param = types[slot]
+                            if param.form == 0 {
+                                info[arg].need = param.atom + 1
+                            } else {
+                                // Only an existing shared parameter of the exact
+                                // element type. A zero need on a direct argument
+                                // means pass the descriptor pointer unchanged.
+                                var id = arg
+                                if nodes[arg].kind == 5 && info[arg].rank == 1 { id = arg - 1 }
+                                if mode < 8 || param.form != 1 || nodes[id].kind != 4 {
+                                    p.atom = 0
+                                } else {
+                                    if info[id].rank != param.atom + 1 { p.atom = 0 }
+                                }
+                            }
                             info[arg].parent = i
                             end_arg = info[arg].start
                         }
@@ -201,10 +222,10 @@ fn prepare_scalar(text: String, tokens: &Array<Token>, codes: &Array<usize>,
 fn scalar_expr(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                heads: &Array<Header>, fields: &Array<Field>, types: &Array<Declared>,
                targets: &Array<usize>, local: &Array<usize>, nodes: &Array<Expr>,
-               begin: usize, end: usize, want: usize, infer: bool, views: bool,
+               begin: usize, end: usize, want: usize, infer: bool, mode: usize,
                info: &mut Array<Inference>) -> Projection {
     prepare_scalar(text, &tokens, &codes, &heads, &fields, &types, &targets,
-                   &local, &nodes, begin, end, views, &mut info)
+                   &local, &nodes, begin, end, mode, &mut info)
     var i = end - 1
     if !infer { info[i].need = want + 1 }
     var from_child = end
@@ -232,6 +253,10 @@ fn scalar_expr(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                 // source order. The return link was set in prepare_scalar.
                 var arg = i - 1
                 while info[arg].start > begin_arg { arg = info[arg].start - 1 }
+                if info[arg].need == 0 {
+                    from_child = arg
+                    continue
+                }
                 i = arg
                 from_child = end
                 continue
@@ -277,6 +302,9 @@ fn scalar_expr(text: String, tokens: &Array<Token>, codes: &Array<usize>,
             if p.rank > 4 { atom = t }
         }
         if x.kind == 5 && from_child == end {
+            // A valid shared argument was consumed by its call. A borrow
+            // in any other expression is outside this profile.
+            if p.rank == 1 { return verdict(5, 0, 0, 0) }
             let child = nodes[i - 1]
             if atom == 1 && child.kind == 2 && spells(text, tokens[child.at], "2147483648") {
                 info[i - 1].atom = 1
@@ -326,7 +354,7 @@ fn scalar_expr(text: String, tokens: &Array<Token>, codes: &Array<usize>,
 fn record_expr(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                globals: &Array<usize>, heads: &Array<Header>, fields: &Array<Field>,
                types: &Array<Declared>, targets: &Array<usize>, local: &mut Array<usize>,
-               nodes: &Array<Expr>, begin: usize, end: usize, want: usize, infer: bool, views: bool,
+               nodes: &Array<Expr>, begin: usize, end: usize, want: usize, infer: bool, mode: usize,
                info: &mut Array<Inference>) -> Projection {
     let root = nodes[end - 1]
     let bad = verdict(14, root.at, 0, 0)
@@ -375,7 +403,7 @@ fn record_expr(text: String, tokens: &Array<Token>, codes: &Array<usize>,
         if nodes[i].label != 0 {
             let need = info[i].atom
             let row = scalar_expr(text, &tokens, &codes, &heads, &fields, &types,
-                                  &targets, &local, &nodes, start, i + 1, need, false, views, &mut info)
+                                  &targets, &local, &nodes, start, i + 1, need, false, mode, &mut info)
             if row.kind != 1 { return row }
             start = i + 1
         }

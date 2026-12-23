@@ -1,0 +1,24 @@
+coverage 26 27 41203 field_type
+coverage 33 35 63901 declared_type field_type
+order 16
+shared shapes {True: 40, False: 560} f4d8ec50b1ea20f7458fc2d2b70edf9af50ee2fac1022d359e385acf21953857
+shared gcc False 4480 {'7:53: Nova trap: index out of range': 1400, 'ok': 1651, '14:11: Nova trap: index out of range': 264, '8:50: Nova trap: index out of range': 464, '10:11: Nova trap: index out of range': 519, '15:11: Nova trap: index out of range': 110, '16:12: Nova trap: overflow': 72} b73e56ea6b852424adc4b854d429a1f15f4dd51934af5a2543fb507f5b8982ef
+shared ok
+coverage 26 27 41203 field_type
+coverage 33 35 63901 declared_type field_type
+order 16
+shared shapes {True: 40, False: 560} f4d8ec50b1ea20f7458fc2d2b70edf9af50ee2fac1022d359e385acf21953857
+shared gcc True 4480 {'7:53: Nova trap: index out of range': 1400, 'ok': 1651, '14:11: Nova trap: index out of range': 264, '8:50: Nova trap: index out of range': 464, '10:11: Nova trap: index out of range': 519, '15:11: Nova trap: index out of range': 110, '16:12: Nova trap: overflow': 72} b73e56ea6b852424adc4b854d429a1f15f4dd51934af5a2543fb507f5b8982ef
+shared ok
+coverage 26 27 41203 field_type
+coverage 33 35 63901 declared_type field_type
+order 16
+shared shapes {True: 40, False: 560} f4d8ec50b1ea20f7458fc2d2b70edf9af50ee2fac1022d359e385acf21953857
+shared clang False 4480 {'7:53: Nova trap: index out of range': 1400, 'ok': 1651, '14:11: Nova trap: index out of range': 264, '8:50: Nova trap: index out of range': 464, '10:11: Nova trap: index out of range': 519, '15:11: Nova trap: index out of range': 110, '16:12: Nova trap: overflow': 72} b73e56ea6b852424adc4b854d429a1f15f4dd51934af5a2543fb507f5b8982ef
+shared ok
+coverage 26 27 41203 field_type
+coverage 33 35 63901 declared_type field_type
+order 16
+shared shapes {True: 40, False: 560} f4d8ec50b1ea20f7458fc2d2b70edf9af50ee2fac1022d359e385acf21953857
+shared clang True 4480 {'7:53: Nova trap: index out of range': 1400, 'ok': 1651, '14:11: Nova trap: index out of range': 264, '8:50: Nova trap: index out of range': 464, '10:11: Nova trap: index out of range': 519, '15:11: Nova trap: index out of range': 110, '16:12: Nova trap: overflow': 72} b73e56ea6b852424adc4b854d429a1f15f4dd51934af5a2543fb507f5b8982ef
+shared ok
