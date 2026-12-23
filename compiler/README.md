@@ -10,6 +10,8 @@
 
 [B4 на Nova](bootstrap/BIND.md) связывает обращения с объявлениями. Отдельная [установка с привязками](bootstrap/BOUND.md) из compiler выполняется командой `python3 -S bootstrap/tree_host.py "$(mktemp -d)/compiler" --bindings`. В ней условное связывание за границей профиля, обычная команда использует Python.
 
+При ключе [--schedule](bootstrap/SCHEDULE.md) тот же сборщик дополнительно передаёт порядок проверки сигнатур и тел. Пример `python3 -S bootstrap/tree_host.py "$(mktemp -d)/compiler" --schedule`. Сборщик напечатает путь к новой команде. Python остаётся необходим.
+
 [Объявленные типы](bootstrap/SIGNATURE.md) проверяются в отдельной библиотеке через `python3 -S bootstrap/signature_check.py --smoke`. Это представление параметров, полей и результатов для следующего этапа проверки тел.
 
 ```sh
