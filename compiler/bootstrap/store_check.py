@@ -41,13 +41,14 @@ fn toggle(mask:&mut Array<bool>,words:&mut Array<i32>,a:usize)->i32{
     return words[a]
 }"""
 
-DRIVER = r"""
+DRIVER_HEAD = r"""
 #include <fcntl.h>
 #include <sys/mman.h>
 #include <unistd.h>
 int main(int argc, char **argv){
     if(argc != 8) return 2;
-    S_Item items[] = {{-3,true},{7,false}};
+"""
+EXTRA_CHECKS = r"""    S_Item items[] = {{-3,true},{7,false}};
     Array_0_Item array = {.data=items, .len=2};
     if(fn_record(&array,1,0)!=-3 || !items[1].f_marked) return 3;
     int32_t words[]={0,-4,9};
@@ -56,7 +57,8 @@ int main(int argc, char **argv){
     Array_0_bool flags={.data=mask,.len=2};
     if(fn_toggle(&flags,&data,1)!=-5 || mask[0] || !mask[1] || mask[2] ||
        words[0] || words[2]!=9) return 4;
-    int fd=open(argv[1],O_RDWR);
+"""
+DRIVER_BODY = r"""    int fd=open(argv[1],O_RDWR);
     if(fd<0) return 5;
     size_t *p=mmap(NULL,9*sizeof(*p),PROT_READ|PROT_WRITE,MAP_SHARED,fd,0);
     if(p==MAP_FAILED || close(fd)) return 6;
@@ -72,6 +74,8 @@ int main(int argc, char **argv){
     return munmap(p,9*sizeof(*p))?9:0;
 }
 """
+
+DRIVER = DRIVER_HEAD + EXTRA_CHECKS + DRIVER_BODY
 
 DATA = [73, 0, 1, 2, probe.MAX, 2, 0, probe.MAX, 17]
 PACK = struct.Struct("=9Q")

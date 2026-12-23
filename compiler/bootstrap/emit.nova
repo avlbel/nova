@@ -223,13 +223,14 @@ fn signature_c(text: String, tokens: &Array<Token>, heads: &Array<Header>,
 // Mode 6 adds borrowed string views. Mode 7 reads shared array parameters.
 // Mode 8 also forwards shared array parameters to direct calls.
 // Mode 9 adds exclusive parameters and whole-element stores.
+// Mode 10 allows explicit reborrows within a single call.
 fn emit_module(text: String, tokens: &Array<Token>, heads: &Array<Header>,
           fields: &Array<Field>, stmts: &Array<Stmt>, nodes: &Array<Expr>,
           targets: &Array<usize>, types: &Array<Declared>, local: &mut Array<usize>,
           answers: &Array<Projection>, info: &Array<Inference>,
           scratch: &mut Array<usize>, room: usize, out: &mut Array<usize>,
           cap: usize, records: bool, mode: usize) -> bool {
-    if mode > 9 { return false }
+    if mode > 10 { return false }
     if out.len != 0 || scratch.len != 0 || heads.len == 0 { return false }
     if answers.len != heads.len || info.len != nodes.len { return false }
     var h: usize = 0
