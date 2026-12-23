@@ -17,7 +17,7 @@ import verify as v
 MODULE = "_nova_parse" + sysconfig.get_config_var("EXT_SUFFIX")
 
 
-def build(folder, cc="gcc", sanitize=False):
+def build(folder, cc="gcc", sanitize=False, *, c_source=None):
     if sys.implementation.name != "cpython" or unicodedata.unidata_version != "15.0.0":
         raise RuntimeError("use CPython 3.12 with Unicode 15.0.0")
 
@@ -43,7 +43,9 @@ def build(folder, cc="gcc", sanitize=False):
                     sysconfig.get_path("include"),
                     "-I",
                     work,
-                    v.HERE / "tree.c",
+                    "-I",
+                    v.HERE,
+                    c_source if c_source is not None else v.HERE / "tree.c",
                     "-o",
                     dst / MODULE,
                 ],
