@@ -52,3 +52,5 @@ python3 -S scalar_check.py --smoke
 [Проверка условий и повреждённого текста](CONDITIONS.md) распространяется на оба варианта emit. Для короткой проверки из compiler/bootstrap выполнить `python3 -S emit_check.py --smoke`. Для проверки границы принятия через Clang выполнить `python3 -S emit_mutate.py`.
 
 [Арифметика для одного return](ARITHMETIC.md) собирается через arithmetic_host.py отдельно от обоих вариантов emit_host.py. Для быстрой проверки выполнить `python3 -S arithmetic_nested.py --count 6 --rows 4`.
+
+[Инициализация и ветви](BLOCKS.md) доступны через arithmetic_host.py --blocks. Для проверки выполнить `python3 -S block_check.py --smoke`.
