@@ -19,6 +19,10 @@ try:
 except (ImportError, OSError) as exc:
     raise SystemExit(f"cannot load Nova parser {_path.name}: {exc}") from None
 
+BINDINGS = "@BINDINGS@" == "yes"
+if BINDINGS:
+    from bind_values import Targets
+
 EXPECTED = {
     3: ":",
     4: "<",
@@ -47,6 +51,8 @@ def reject(items, step):
     token, pos = items[at]
     if split:
         token = "="
+    if status == 24:
+        raise Error(pos, "conditional binding outside B4 profile", "E_B4")
     if status in (10, 11):
         message = "expected usize bound" if status == 10 else "empty integer range"
         raise Error(items[first][1], message, "E_RANGE_TYPE")
@@ -66,7 +72,15 @@ class Parser:
         self.text = text
 
     def parse(self):
-        step, items, h, f, s, e, literals = _native.parse(self.text)
+        reply = _native.parse(self.text)
+        if len(reply) != (8 if BINDINGS else 7):
+            raise SystemExit("incompatible Nova parser extension")
+        if BINDINGS:
+            step, items, h, f, s, e, literals, links = reply
+            if not step[0]:
+                self.bindings = Targets(items, memoryview(links).cast("Q"))
+        else:
+            step, items, h, f, s, e, literals = reply
         if step[0]:
             reject(items, step)
         heads = list(struct.iter_unpack("=6Q", h))
