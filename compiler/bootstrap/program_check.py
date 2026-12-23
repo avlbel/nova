@@ -14,12 +14,11 @@ import fields_check as f
 import headers_check as h
 import names_check as names
 import verify as v
-from syntax01 import Node
+from materialize import restore
 
 REQ = struct.Struct("<7Q")
 REPLY = struct.Struct("<9Q")
 STMT = struct.Struct("<8Q")
-KINDS = "invalid var let while loop if return break continue assign do".split()
 PARTS = "lexer names fields headers literals expr program".split()
 
 
@@ -85,64 +84,6 @@ class Observe(h.Observe):
         self.check_tables()
         assert self.tok == ""
         return 0, self.i, 0, False
-
-
-def restore(items, heads, stmts, nodes):
-    """Recover function bodies from the output alone. Keep end sites for checking."""
-    si = ni = 0
-    ends = []
-    bodies = {}
-
-    def block(stop):
-        nonlocal si, ni
-        out = []
-        while si < stop:
-            kind, at, end, ty, x, y, other, finish = stmts[si]
-            si += 1
-            assert si <= other <= finish <= stop and at < end < len(items)
-            word, pos = items[at]
-            op = KINDS[kind]
-            assert kind and (kind >= 9 or word == op)
-            assert bool(x) or op in ("break", "continue", "loop", "return")
-            assert not x or op not in ("break", "continue", "loop")
-            assert bool(y) == (op == "assign")
-            assert not ty or op in ("var", "let")
-            args = []
-            for last in (x, y):
-                if last:
-                    assert ni < last <= len(nodes)
-                    args.append(e.decode(items, at, end, nodes[ni:last]))
-                    ni = last
-            if op in ("var", "let"):
-                typ = None
-                if ty:
-                    assert at + 3 < ty < end and items[at + 2][0] == ":"
-                    typ = f.canonical(items, at + 3, ty)
-                    if items[ty - 1][0] == ">=":
-                        typ = typ.removesuffix("=")
-                args = [items[at + 1][0], typ, *args]
-            if op in ("if", "while", "loop"):
-                assert op == "if" or other == finish
-                left = block(other)
-                right = block(finish)
-                args = [args[0] if args else None, left, right]
-            else:
-                assert si == other == finish
-                if op == "return" and not args:
-                    args = [None]
-            ends.append(end)
-            out.append(Node(pos, op, tuple(args)))
-        return out
-
-    for name, _, _, _, body, end in heads:
-        if body:
-            stop = si
-            while stop < len(stmts) and stmts[stop][1] < end:
-                assert stmts[stop][1] > body
-                stop += 1
-            bodies[items[name][0]] = block(stop)
-    assert si == len(stmts) and ni == len(nodes)
-    return bodies, ends
 
 
 def examples():
@@ -329,7 +270,13 @@ class Audit:
                     and fields == parser.spans
                     and row[8] == parser.high
                 )
-                bodies, ends = restore(parser.original, heads, stmts, nodes)
+                bodies, ends = restore(
+                    parser.original,
+                    heads,
+                    stmts,
+                    nodes,
+                    lambda at: e.lit.oracle(*parser.original[at])[1],
+                )
                 assert ends == parser.ends and bodies == {
                     k: x[3] for k, x in parser.functions.items()
                 }, s[:240]

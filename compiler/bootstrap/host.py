@@ -44,7 +44,7 @@ except (ImportError, OSError) as exc:
     )
 
 
-def build(folder, cc="gcc", sanitize=False):
+def build(folder, cc="gcc", sanitize=False, *, prepare=None):
     """Only create a new destination. Never install in the source tree."""
     root = v.HERE.parent
     syntax = (root / "syntax01.py").read_text()
@@ -84,6 +84,8 @@ def build(folder, cc="gcc", sanitize=False):
                 check=True,
             )
             (folder / "syntax01.py").write_text(syntax)
+    if prepare is not None:
+        prepare(folder)
     return Path(shutil.copyfile(root / "nova01.py", folder / "nova01.py"))
 
 

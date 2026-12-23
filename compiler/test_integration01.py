@@ -68,7 +68,8 @@ fn f(test: bool) -> i32 {
                     compile_module(text, True, ir)
 
     def test_one_parse_and_one_store_selection(self):
-        from syntax01 import Parser
+        # Observe the parser selected by Compiler, including private B3 builds.
+        from compiler01 import Parser
         from compact01 import plan_store
 
         with (
