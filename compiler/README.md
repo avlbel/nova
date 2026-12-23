@@ -26,6 +26,8 @@
 
 [Конструкторы записей](bootstrap/RECORD.md) довели покрытие проверки тел до 12 из 63 функций. Из bootstrap выполнить `python3 -S record_check.py --smoke`.
 
+[Вариант с передачей записей по значению](bootstrap/EMIT_RECORD.md) создаётся из bootstrap через `out=$(mktemp -d)` и `python3 -S emit_host.py "$out/compiler" --records`. При повторной сборке генератора на Nova получены определения 12 функций, в расширении парсера используются 11.
+
 ```sh
 python3 nova01.py --check examples/v01/compact.nova
 python3 nova01.py --inspect --library examples/v01/choose.nova

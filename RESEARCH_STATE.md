@@ -1,5 +1,9 @@
 # Исследования Nova — передача в Codex
 
+## 23 декабря 2026 года по UTC. Передача записей и смешанный фронтенд
+
+После [#219](https://github.com/avlbel/nova/pull/219) `6f64ddc`. [Выдача записей](compiler/bootstrap/EMIT_RECORD.md) `de70ced`, ABI `a87a023`, время `612d446`, команды `25e6f9c`. В повторной сборке emit получены определения 12 функций, в расширении парсера 11. Пройдены 892 теста и 4 716 команд на установку. Из compiler/bootstrap выполнить `python3 -S emit_abi.py --smoke` и `python3 -S tree_time.py --records --match record-results`. Включение только через emit_host.py --records. Сначала устранить предупреждение Clang в if, затем проверить арифметику в генераторе с учётом порядка и места первой ошибки.
+
 ## 23 декабря 2026 года по UTC. Конструкторы записей B4
 
 После [#218](https://github.com/avlbel/nova/pull/218) `adcb108`. [Проверка состава и значений](compiler/bootstrap/RECORD.md) `ab404d0`, [данные](compiler/bootstrap/record-audit.txt) `511a3b6`. Из compiler/bootstrap выполнить `python3 -S record_check.py --smoke`. 891 тест прошёл, проверяются 12 из 63 функций. Следом сверить ABI объявлений и передачу записей по значению, затем расширить смешанную сборку. Прежняя установка использует девять определений C от Nova.
