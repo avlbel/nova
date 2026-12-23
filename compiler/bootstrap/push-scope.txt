@@ -1,0 +1,27 @@
+order 48709 2e6a896f520cbd95f3af419a850ce5b9038d686ee22bf2bca50cfca0b6a37e81
+bodies 42 of 47
+baseline body bytes replaced 117276 of 184850
+definitions 86254 c98dd14ef534b6281805dec66e74f0a6542ea01dc8c6aecda8b6f766921d72f4
+unit 167257 4e581f3e98dfa542aaa7f659b282af5b072b96a5fc977bfa246655c343dd968f
+block needs expression
+expression direct
+parse_file needs block
+scan direct
+visit_plan direct
+emit 122609 c9a54890eab4fa01b74694ceb7b8d39925da6333166897c29f3878d9c4736510
+bodies 78 of 90
+baseline body bytes replaced 282904 of 460455
+definitions 210467 e684b8668b157d1f5327fd067d1a19c017adf1e5f6437d7b41585d63c1addabb
+unit 405352 6afb37dfcbc84d0eaa5a3e764d1750dba6f1766cc0f7770c7db166aa074c3af4
+block needs expression
+check_locals needs check_values
+check_profile needs local_body
+check_values needs check_profile
+expression direct
+local_body needs record_expr scalar_expr
+parse_file needs block
+prepare_scalar direct
+record_expr needs scalar_expr
+scalar_expr needs prepare_scalar
+scan direct
+visit_plan direct
