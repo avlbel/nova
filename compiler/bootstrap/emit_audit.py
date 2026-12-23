@@ -24,9 +24,9 @@ def jobs():
     yield from bound_audit.jobs(True)
 
 
-def check(root, cc, sanitize, count):
+def check(root, cc, sanitize, count, records):
     folder = root / cc
-    exe = emit_host.build(folder, cc, sanitize)
+    exe = emit_host.build(folder, cc, sanitize, records=records)
     code = (folder / "definitions.c").read_bytes()
     print(
         cc,
@@ -37,7 +37,7 @@ def check(root, cc, sanitize, count):
         (folder / tree_host.MODULE).stat().st_size,
         flush=True,
     )
-    emit_check.reject({cc: folder / "emit"})
+    emit_check.reject({cc: folder / "emit"}, records)
     if sanitize:
         sp.run(
             [
@@ -77,7 +77,7 @@ def check(root, cc, sanitize, count):
             assert generate(exe) == baseline
             if not flags:
                 assert (
-                    emit_host.assemble(source, code.decode())
+                    emit_host.assemble(source, code.decode(), records=records)
                     == (folder / "bootstrap.c").read_text()
                 )
             print(cc, flags, len(baseline), sha256(baseline).hexdigest(), flush=True)
@@ -90,12 +90,13 @@ def main():
     opt = ArgumentParser()
     opt.add_argument("--sanitize", action="store_true")
     opt.add_argument("--random", type=int, default=20000)
+    opt.add_argument("--records", action="store_true")
     args = opt.parse_args()
     with tempfile.TemporaryDirectory() as work:
         root = Path(work)
         runs = [host.build(root / "python", None)]
         for cc in ("gcc", "clang"):
-            runs.append(check(root, cc, args.sanitize, args.random))
+            runs.append(check(root, cc, args.sanitize, args.random, args.records))
         assert (root / "gcc/definitions.c").read_bytes() == (
             root / "clang/definitions.c"
         ).read_bytes()

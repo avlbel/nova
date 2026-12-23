@@ -6,6 +6,10 @@
 #error Assertions required in the research driver
 #endif
 
+#ifndef EMIT_RECORDS
+#define EMIT_RECORDS 0
+#endif
+
 enum { INPUT = 65536, OUTPUT = 32 * INPUT + 256 };
 
 static bool valid_utf8(const uint8_t *p, size_t n) {
@@ -52,11 +56,11 @@ static int compile(NString text, size_t capacity) {
     if (!s.f_status) s=fn_signatures(text,&tokens,&codes,&slots,&heads,&fields,&types,size);
     if (!s.f_status) s=fn_bind_names(text,&tokens,&codes,&heads,&fields,&slots,&local,
                                      &stmts,&nodes,&targets,&work,size,size);
-    if (!s.f_status) s=fn_check_locals(text,&tokens,&codes,&slots,&heads,&fields,
+    if (!s.f_status) s=fn_check_values(text,&tokens,&codes,&slots,&heads,&fields,
                                        &stmts,&nodes,&targets,&types,&local,&answers,
-                                       heads.len,true,&info,nodes.len);
-    if (!s.f_status && fn_emit_c(text,&tokens,&heads,&fields,&stmts,&nodes,&targets,
-                                 &types,&local,&answers,&info,&scratch,n,&out,capacity)) {
+                                       heads.len,true,&info,nodes.len,EMIT_RECORDS);
+    if (!s.f_status && fn_emit_module(text,&tokens,&heads,&fields,&stmts,&nodes,&targets,
+                                 &types,&local,&answers,&info,&scratch,n,&out,capacity,EMIT_RECORDS)) {
         code=0;
         for (size_t i=0; i<out.len; i++) {
             assert(out.data[i]<128);
