@@ -3,6 +3,9 @@
 #include <Python.h>
 #include "bridge.c"
 #include "python_tokens.h"
+#ifdef NOVA_B4
+#include "tree_bind.h"
+#endif
 
 _Static_assert(sizeof(S_Header)==48 && sizeof(S_Field)==24 &&
                sizeof(S_Stmt)==64 && sizeof(S_Expr)==40, "LP64 tree layout");
@@ -136,8 +139,24 @@ static PyObject *parse(PyObject *self, PyObject *source) {
         PyErr_SetString(PyExc_SystemError,"Nova parser exceeded token bound");
         goto done;
     }
+#ifdef NOVA_B4
+    result=PyTuple_New(8);
+    if (!result) goto done;
+    leave_frame(&stack.frame);
+    PyObject *links=step.f_status ? PyBytes_FromStringAndSize(NULL,0)
+        : bind_tree(text,&tokens,&codes,&heads,&fields,&slots,&local,
+                    &stmts,&nodes,stack_stack.data,&step);
+    if (!links) goto failed;
+    PyTuple_SET_ITEM(result,7,links);
+    if (step.f_at>=count || (step.f_status==0 && step.f_at!=count-1) ||
+        step.f_status==9) {
+        PyErr_SetString(PyExc_SystemError,"bad Nova binding bounds");
+        goto failed;
+    }
+#else
     result=PyTuple_New(7);
     if (!result) goto done;
+#endif
     PyObject *status=Py_BuildValue("(nnni)",(Py_ssize_t)step.f_status,
         (Py_ssize_t)step.f_at,(Py_ssize_t)step.f_first,(int)step.f_split);
     if (!status) goto failed;
