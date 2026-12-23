@@ -1,0 +1,147 @@
+// Append to the B3 library. Input tables must come from the same successful
+// parse_file. The result is a token-indexed table, not a semantic verdict.
+// Name references and declarations point to the name token plus one.
+// Zero on a use means unresolved. A declaration pointing elsewhere shadows
+// a live name. Only a later consumer decides which problem is observed first.
+struct Active {
+    stop: usize
+    code: usize
+}
+
+// Below the current expression, entries are block ends or live names.
+// At and above its base, they hold roots of completed subexpressions.
+fn save_active(work: &mut Array<Active>, space: usize, depth: usize,
+               stop: usize, code: usize) -> bool {
+    if depth >= space { return false }
+    let entry = Active { stop: stop, code: code }
+    if depth == work.len {
+        work.push(entry)
+    } else {
+        work[depth] = entry
+    }
+    return true
+}
+
+fn expire(local: &mut Array<usize>, work: &Array<Active>, top: usize,
+          index: usize) -> usize {
+    var depth = top
+    while depth > 0 && work[depth - 1].stop <= index {
+        depth = depth - 1
+        let code = work[depth].code
+        if code != 0 { local[code - 1] = 0 }
+    }
+    return depth
+}
+
+// Postorder. A call has its head followed by zero or more arguments.
+// Only an id directly in head position uses the function namespace.
+fn bind_expr(text: String, tokens: &Array<Token>, codes: &Array<usize>,
+             globals: &Array<usize>, local: &Array<usize>, nodes: &Array<Expr>,
+             begin: usize, end: usize, targets: &mut Array<usize>,
+             work: &mut Array<Active>, space: usize, base_depth: usize) -> Step {
+    var i = begin
+    var depth = base_depth
+    while i < end {
+        let x = nodes[i]
+        depth = depth - x.count
+        if x.kind == 6 { return state(24, x.at) }
+        if x.kind == 4 {
+            targets[x.at] = local[codes[x.at] - 1]
+        }
+        if x.kind == 11 {
+            let head = nodes[work[depth].stop]
+            if head.kind == 4 {
+                let decl = globals[codes[head.at] - 1]
+                var target: usize = 0
+                if decl != 0 && spells(text, tokens[decl - 2], "fn") {
+                    target = decl
+                }
+                targets[head.at] = target
+            }
+        }
+        if !save_active(&mut work, space, depth, i, 0) { return state(9, x.at) }
+        depth = depth + 1
+        i = i + 1
+    }
+    return state(0, end)
+}
+
+fn bind_names(text: String, tokens: &Array<Token>, codes: &Array<usize>,
+              heads: &Array<Header>, fields: &Array<Field>, globals: &Array<usize>,
+              local: &mut Array<usize>, stmts: &Array<Stmt>, nodes: &Array<Expr>,
+              targets: &mut Array<usize>, work: &mut Array<Active>,
+              limit: usize, space: usize) -> Step {
+    if targets.len != 0 || work.len != 0 || limit < tokens.len { return state(9, 0) }
+    if heads.len != 0 && local.len < tokens.len { return state(9, 0) }
+    while targets.len < tokens.len {
+        let j = targets.len
+        if j < local.len { local[j] = 0 }
+        targets.push(0)
+    }
+    var h: usize = 0
+    var si: usize = 0
+    var ni: usize = 0
+    var depth: usize = 0
+    while h < heads.len {
+        let head = heads[h]
+        h = h + 1
+        if head.body == 0 { continue }
+        var stop = si
+        while stop < stmts.len && stmts[stop].at < head.end {
+            stop = stmts[stop].finish
+        }
+        var p = head.first
+        while p < head.after {
+            let name = fields[p].name
+            let code = codes[name]
+            if !save_active(&mut work, space, depth, stop, code) { return state(9, name) }
+            local[code - 1] = name + 1
+            targets[name] = name + 1
+            depth = depth + 1
+            p = p + 1
+        }
+        while si < stop {
+            depth = expire(&mut local, &work, depth, si)
+            let s = stmts[si]
+            if s.one != 0 {
+                let a = bind_expr(text, &tokens, &codes, &globals, &local, &nodes,
+                                  ni, s.one, &mut targets, &mut work, space, depth)
+                if a.status != 0 { return a }
+                ni = s.one
+            }
+            if s.two != 0 {
+                let b = bind_expr(text, &tokens, &codes, &globals, &local, &nodes,
+                                  ni, s.two, &mut targets, &mut work, space, depth)
+                if b.status != 0 { return b }
+                ni = s.two
+            }
+            if s.kind == 1 || s.kind == 2 {
+                let name = s.at + 1
+                let code = codes[name]
+                let prior = local[code - 1]
+                if prior == 0 {
+                    var end = stop
+                    if depth > 0 { end = work[depth - 1].stop }
+                    if !save_active(&mut work, space, depth, end, code) { return state(9, name) }
+                    local[code - 1] = name + 1
+                    targets[name] = name + 1
+                    depth = depth + 1
+                } else {
+                    targets[name] = prior
+                }
+            }
+            si = si + 1
+            // Push the second branch first. Empty branches need no marker.
+            if s.finish > s.other {
+                if !save_active(&mut work, space, depth, s.finish, 0) { return state(9, s.at) }
+                depth = depth + 1
+            }
+            if s.other > si {
+                if !save_active(&mut work, space, depth, s.other, 0) { return state(9, s.at) }
+                depth = depth + 1
+            }
+        }
+        depth = expire(&mut local, &work, depth, stop)
+    }
+    return state(0, tokens.len - 1)
+}
