@@ -72,7 +72,7 @@ fn packed_c(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
 }
 
 // Calls use only materialized values. No evaluation order is left to C.
-fn invoke_c(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
+fn invoke_c(text: String, tokens: &Array<Token>, nodes: &Array<Expr>, targets: &Array<usize>,
             info: &Array<Inference>, i: usize, out: &mut Array<usize>, cap: usize) -> bool {
     let head = info[i].start
     if !append_c(&mut out, cap, "fn_") { return false }
@@ -84,7 +84,13 @@ fn invoke_c(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
         if info[j].parent == i {
             if !first && !append_c(&mut out, cap, ",") { return false }
             first = false
-            if !tmp_c(&mut out, cap, j) { return false }
+            if info[j].need == 0 {
+                let id = info[j].start
+                let link = targets[nodes[id].at]
+                if link == 0 || !variable_c(&mut out, cap, link - 1) { return false }
+            } else {
+                if !tmp_c(&mut out, cap, j) { return false }
+            }
         }
         j = j + 1
     }
@@ -149,7 +155,7 @@ fn ordered_c(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
     while i < end {
         let x = nodes[i]
         let p = info[i]
-        if (x.kind == 4 && p.rank != 0) || (x.kind == 9 && p.rank == 1) {
+        if (x.kind == 4 && p.rank != 0) || ((x.kind == 9 || x.kind == 5) && p.rank == 1) {
             i = i + 1
             continue
         }
@@ -180,7 +186,7 @@ fn ordered_c(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
                         if !calculate_c(text, &tokens, &nodes, &info, i, &mut out, cap) { return false }
                     } else {
                         if x.kind == 11 {
-                            if !invoke_c(text, &tokens, &nodes, &info, i, &mut out, cap) { return false }
+                            if !invoke_c(text, &tokens, &nodes, &targets, &info, i, &mut out, cap) { return false }
                         } else {
                             if x.kind == 8 {
                                 if !packed_c(text, &tokens, &nodes, start, i, &mut out, cap) { return false }
