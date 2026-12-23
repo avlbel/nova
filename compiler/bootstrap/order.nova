@@ -1,0 +1,168 @@
+// Append to bind.nova. Edges are header indices. Events identify functions
+// by their name tokens. The fixed prefix up to a cycle still has to be run.
+struct CallRange {
+    first: usize
+    after: usize
+    cursor: usize
+    parent: usize
+    color: usize
+}
+
+struct Visit {
+    kind: usize
+    name: usize
+}
+
+struct CallBudget {
+    ranges: usize
+    calls: usize
+    events: usize
+}
+
+// Identifiers in this profile are ASCII. Prefixes sort before extensions.
+fn name_less(text: String, tokens: &Array<Token>, heads: &Array<Header>,
+             a: usize, b: usize) -> bool {
+    if a == b { return false }
+    let left = tokens[heads[a].name]
+    let right = tokens[heads[b].name]
+    var i = left.start
+    var j = right.start
+    while i < left.end && j < right.end {
+        let x = text.byte(i)
+        let y = text.byte(j)
+        if x != y { return x < y }
+        i = i + 1
+        j = j + 1
+    }
+    return j < right.end
+}
+
+fn swap_call(calls: &mut Array<usize>, a: usize, b: usize) {
+    let v = calls[a]
+    calls[a] = calls[b]
+    calls[b] = v
+}
+
+// A max-heap on calls[first..first+size). No additional array or recursion.
+fn sift_call(text: String, tokens: &Array<Token>, heads: &Array<Header>,
+             calls: &mut Array<usize>, first: usize, size: usize, root: usize) {
+    var i = root
+    while i < size / 2 {
+        var child = i * 2 + 1
+        if child + 1 < size && name_less(text, &tokens, &heads,
+                                         calls[first + child], calls[first + child + 1]) {
+            child = child + 1
+        }
+        if !name_less(text, &tokens, &heads, calls[first + i], calls[first + child]) {
+            break
+        }
+        swap_call(&mut calls, first + i, first + child)
+        i = child
+    }
+}
+
+fn sort_calls(text: String, tokens: &Array<Token>, heads: &Array<Header>,
+              calls: &mut Array<usize>, first: usize) {
+    var size = calls.len - first
+    var parent = size / 2
+    while parent > 0 {
+        parent = parent - 1
+        sift_call(text, &tokens, &heads, &mut calls, first, size, parent)
+    }
+    while size > 1 {
+        size = size - 1
+        swap_call(&mut calls, first, first + size)
+        sift_call(text, &tokens, &heads, &mut calls, first, size, 0)
+    }
+}
+
+// Reuse the local table after binding. A nonzero slot denotes a function
+// name token, never a spelling shared with a variable or a field.
+fn call_ranges(text: String, tokens: &Array<Token>, heads: &Array<Header>,
+               targets: &Array<usize>, local: &mut Array<usize>,
+               ranges: &mut Array<CallRange>, calls: &mut Array<usize>,
+               cap: CallBudget) -> Step {
+    if ranges.len != 0 || calls.len != 0 || cap.ranges < heads.len {
+        return state(9, 0)
+    }
+    if heads.len == 0 { return state(0, 0) }
+    if local.len < tokens.len { return state(9, 0) }
+    var i: usize = 0
+    while i < tokens.len {
+        local[i] = 0
+        i = i + 1
+    }
+    var h: usize = 0
+    while h < heads.len {
+        if heads[h].body != 0 { local[heads[h].name] = h + 1 }
+        h = h + 1
+    }
+    h = 0
+    while h < heads.len {
+        let item = heads[h]
+        let first = calls.len
+        if item.body != 0 {
+            i = item.body + 1
+            while i < item.end {
+                let target = targets[i]
+                if target != 0 && local[target - 1] != 0 {
+                    if calls.len >= cap.calls { return state(9, i) }
+                    calls.push(local[target - 1] - 1)
+                }
+                i = i + 1
+            }
+            sort_calls(text, &tokens, &heads, &mut calls, first)
+        }
+        let after = calls.len
+        ranges.push(CallRange { first: first, after: after, cursor: first,
+                                parent: 0, color: 0 })
+        h = h + 1
+    }
+    return state(0, tokens.len - 1)
+}
+
+// Colors 0,1,2 are unseen, active and finished. The parent of an active
+// header is its caller index plus one. Repeated edges to finished nodes
+// cost one cursor advance but never schedule a second visit.
+fn visit_plan(heads: &Array<Header>, ranges: &mut Array<CallRange>,
+              calls: &Array<usize>, events: &mut Array<Visit>, limit: usize) -> Step {
+    if events.len != 0 || ranges.len != heads.len { return state(9, 0) }
+    var root: usize = 0
+    while root < heads.len {
+        var h = root
+        root = root + 1
+        if heads[h].body == 0 || ranges[h].color == 2 { continue }
+        loop {
+            let item = heads[h]
+            if ranges[h].color == 0 {
+                if events.len >= limit { return state(9, item.name) }
+                events.push(Visit { kind: 1, name: item.name })
+                ranges[h].color = 1
+            }
+            let at = ranges[h].cursor
+            if at < ranges[h].after {
+                ranges[h].cursor = at + 1
+                let child = calls[at]
+                let color = ranges[child].color
+                if color == 1 {
+                    let name = heads[child].name
+                    if events.len >= limit { return state(9, name) }
+                    events.push(Visit { kind: 3, name: name })
+                    return state(0, name)
+                }
+                if color == 0 {
+                    ranges[child].parent = h + 1
+                    h = child
+                }
+            } else {
+                if events.len >= limit { return state(9, item.name) }
+                events.push(Visit { kind: 2, name: item.name })
+                ranges[h].color = 2
+                let parent = ranges[h].parent
+                if parent == 0 { break }
+                h = parent - 1
+            }
+        }
+    }
+    return state(0, 0)
+}
