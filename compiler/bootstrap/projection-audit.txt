@@ -1,0 +1,13 @@
+functions 52 records 18 tokens 13628
+return 246 {'binary': 21, 'id': 38, 'literal': 54, 'record': 32, 'call': 101}
+return_id {'param': 1, 'decl': 37}
+id 2349 {'param': 835, 'decl': 1264, 'call': 250}
+field 497 {'param': 176, 'indirect': 59, 'decl': 229, 'record_parameter': 33}
+== sanitize ==
+self {'sources': 1, 'status0': 1, 'kind0': 18, 'kind5': 52, 'mixed': 1, 'status9': 2} ed6fc609d6b781f9c82c8019ba7c1c8aa4cbaeeb8c512566754f4f4af53f462c 10e646a790238f7f493d7423ec42fd5a77c137fb1757828e23dd4aa151fb8004
+cases {'sources': 782, 'status0': 744, 'kind0': 2019, 'kind5': 515, 'mixed': 292, 'status9': 1458, 'syntax': 2, 'ok': 50, 'kind4': 195, 'error': 402, 'kind3': 99, 'kind2': 111, 'kind1': 50, 'status24': 1, 'status25': 35} a311463c2e919c0489cbd8e39e4e2a091686edf74b18fcd90d572623025a2fc7 97b3b390287bcc7fa423dfcaa26f6fd1705a3f63ceae6a3fb10496a3be71f4e0
+all {'sources': 10782, 'status0': 10744, 'kind0': 32019, 'kind5': 10515, 'mixed': 6783, 'status9': 1458, 'syntax': 2, 'ok': 190, 'kind4': 9050, 'error': 3771, 'kind3': 4522, 'kind2': 4973, 'kind1': 1831, 'status24': 1, 'status25': 35} a25dfe623eca657c438234cb53f5cf900de116abe3bc5c15efb6195ff2608e7f d116b2c040cc6a8f89a1b216abd85fa16b2f16770f2801dbc7e33984399f9982
+== ordinary ==
+self {'sources': 1, 'status0': 1, 'kind0': 18, 'kind5': 52, 'mixed': 1, 'status9': 2} ed6fc609d6b781f9c82c8019ba7c1c8aa4cbaeeb8c512566754f4f4af53f462c 10e646a790238f7f493d7423ec42fd5a77c137fb1757828e23dd4aa151fb8004
+cases {'sources': 782, 'status0': 744, 'kind0': 2019, 'kind5': 515, 'mixed': 292, 'status9': 1458, 'syntax': 2, 'ok': 50, 'kind4': 195, 'error': 402, 'kind3': 99, 'kind2': 111, 'kind1': 50, 'status24': 1, 'status25': 35} a311463c2e919c0489cbd8e39e4e2a091686edf74b18fcd90d572623025a2fc7 97b3b390287bcc7fa423dfcaa26f6fd1705a3f63ceae6a3fb10496a3be71f4e0
+all {'sources': 50782, 'status0': 50744, 'kind0': 152019, 'kind5': 50716, 'mixed': 32976, 'status9': 1458, 'syntax': 2, 'ok': 664, 'kind4': 44014, 'error': 17104, 'kind3': 22379, 'kind2': 25247, 'kind1': 8710, 'status24': 1, 'status25': 35} c07d2930cbaef7fab245742558387579faf32c01ce741ccde8c0ce5b98d6eea7 d2af4837b3e0761225241abcc286a10f021028772b62054f55f6ccc0e3aaa05a
