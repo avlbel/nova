@@ -18,6 +18,8 @@
 
 [Первый проход по выражениям](bootstrap/PROJECTION.md) сверяет тип возвращаемого параметра или поля записи. Запуск из compiler через `python3 -S bootstrap/projection_check.py --smoke`. Обычная проверка программы остаётся обязательной.
 
+[Локальные типы и выходы из веток](bootstrap/LOCAL.md) проверяются отдельно через `python3 -S bootstrap/local_check.py --smoke`. Применимость к целому модулю требует покрытия всех его функций.
+
 ```sh
 python3 nova01.py --check examples/v01/compact.nova
 python3 nova01.py --inspect --library examples/v01/choose.nova
