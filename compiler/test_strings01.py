@@ -49,6 +49,22 @@ fn main() -> i32 {
         for bad in [r'"\q"', r'"\ud800"', r'"\u110"', '"missing', '"a\nb"']:
             self.reject("fn bad() -> String { return " + bad + " }", "E_SYNTAX")
 
+    def test_empty_view_pointer(self):
+        for method in ("slice_bytes", "slice"):
+            with self.subTest(method=method):
+                self.run_c(
+                    f"fn cut(s:String,i:usize)->String{{return s.{method}(i,i)}}",
+                    """
+                    NString zero = fn_cut((NString){NULL,0},0);
+                    assert(!zero.data && !zero.len);
+                    const uint8_t bytes[] = {42};
+                    NString start = fn_cut((NString){bytes,0},0);
+                    assert(start.data==bytes && !start.len);
+                    NString end = fn_cut((NString){bytes,1},1);
+                    assert(end.data==bytes+1 && !end.len);
+                    """,
+                )
+
     def test_unicode_slices(self):
         # Include every UTF-8 width, an embedded NUL and a combining mark.
         lines = []

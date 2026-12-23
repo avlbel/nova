@@ -24,7 +24,8 @@ static inline size_t text_len(NString s) {
 static inline NString text_slice_bytes(NString s, size_t lo, size_t hi, const char *site) {
     check(lo <= hi && hi <= s.len, "string slice bounds", site);
     check(text_boundary(s, lo) && text_boundary(s, hi), "UTF-8 boundary", site);
-    return (NString){s.data + lo, hi - lo};
+    /* An empty external view can have a null base. Even +0 requires an array. */
+    return (NString){lo ? s.data + lo : s.data, hi - lo};
 }
 
 /* Walk the prefix only once, remembering the start of the selected range. */
@@ -36,7 +37,7 @@ static inline NString text_slice(NString s, size_t lo, size_t hi, const char *si
         do { ++pos; } while (!text_boundary(s, pos));
         if (n + 1 == lo) start = pos;
     }
-    return (NString){s.data + start, pos - start};
+    return (NString){start ? s.data + start : s.data, pos - start};
 }
 
 typedef struct {
