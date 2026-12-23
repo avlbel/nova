@@ -24,15 +24,16 @@ import verify as v
 KEYS = ("python", "lexer", "tree", "clang")
 FIELDS = "stage order round case key reps ns rss_kib digest raw_ns transfer_ns".split()
 WITH_OLD = ("python", "old", "tree", "prior", "clang")
+WITH_BINDINGS = ("python", "tree", "bound", "clang", "bound-clang")
 OLD = "19e01ed9148bc0c98162064466a2161e2ea70af8"
 DIGEST = "7d37cba96e37ac61bd1db163b2c60cd3c0bc02eb6045cd87af3591c4b5134030"
 ROUNDS = 32
 
 
-def inputs():
+def inputs(keys=KEYS):
     cases = dict(linear.sources())
     cases["program"] = program_check.program()
-    return {
+    docs = {
         k: cases[k]
         for k in (
             "small",
@@ -45,6 +46,11 @@ def inputs():
             "escaped",
         )
     }
+    if keys == WITH_BINDINGS:
+        import bind_check
+
+        docs["binder"] = bind_check.program()
+    return docs
 
 
 def install(root, keys):
@@ -61,9 +67,11 @@ def install(root, keys):
         if k in ("python", "lexer"):
             cli = host.build(folder, "gcc" if k == "lexer" else None)
         else:
-            cc = "gcc" if k in ("tree", "old") else "clang"
+            cc = "gcc" if k in ("tree", "old", "bound") else "clang"
             adapter = baseline if k in ("old", "prior") else None
-            cli = tree_host.build(folder, cc, c_source=adapter)
+            cli = tree_host.build(
+                folder, cc, c_source=adapter, bindings=k in ("bound", "bound-clang")
+            )
         elapsed = perf_counter_ns() - start
         size = sum(p.stat().st_size for p in folder.glob("*.so"))
         ht.instrument(cli)
@@ -110,7 +118,7 @@ def measure(folder, stage, name, length):
 
 def run(root, save, rounds, keys=KEYS):
     assert len(os.sched_getaffinity(0)) == 1
-    docs = {k: s.encode() for k, s in inputs().items()}
+    docs = {k: s.encode() for k, s in inputs(keys).items()}
     env = dict(
         platform=platform.platform(),
         cpu=sorted(os.sched_getaffinity(0)),
@@ -155,7 +163,7 @@ def verify(save, rounds, keys=KEYS):
     assert len(env["cpu"]) == 1 and env["rounds"] == rounds and env["seed"] == ht.SEED
     assert [row[0] for row in env["build"]] == list(keys)
     docs = env["docs"]
-    samples = inputs()
+    samples = inputs(keys)
     assert list(docs) == list(samples)
     for name, doc in docs.items():
         data = samples[name].encode()
@@ -171,7 +179,7 @@ def verify(save, rounds, keys=KEYS):
             raw, transfer = map(int, row[9:])
             assert n == reps(stage, docs[name]["size"]) and ns > 0 and rss > 0
             assert row[8] == docs[name][stage]
-            if stage == "hot" and k in ("tree", "clang", "old", "prior"):
+            if stage == "hot" and k not in ("python", "lexer"):
                 assert raw > 0 and transfer > 0
             else:
                 assert not raw and not transfer
@@ -190,6 +198,8 @@ def verify(save, rounds, keys=KEYS):
                     targets = [("python", k)]
                     if keys == WITH_OLD and k in ("tree", "clang"):
                         targets.append(("old" if k == "tree" else "prior", k + "-prev"))
+                    if keys == WITH_BINDINGS and k in ("bound", "bound-clang"):
+                        targets.append(("tree" if k == "bound" else "clang", k + "-b3"))
                     for baseline, label in targets:
                         times, memory = zip(
                             *(
@@ -225,11 +235,13 @@ if __name__ == "__main__":
     group.add_argument("--new", type=Path)
     group.add_argument("--match", type=Path)
     p.add_argument("--small", action="store_true")
-    p.add_argument(
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--bindings", action="store_true", help="compare B3 and B4")
+    mode.add_argument(
         "--sparse", action="store_true", help="compare old and new error transfer"
     )
     args = p.parse_args()
-    keys = WITH_OLD if args.sparse else KEYS
+    keys = WITH_OLD if args.sparse else WITH_BINDINGS if args.bindings else KEYS
     rounds = 1 if args.small else ROUNDS
     if args.new:
         with tempfile.TemporaryDirectory() as work:
