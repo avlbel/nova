@@ -1,0 +1,17 @@
+emit: OK
+prefix.h: OK
+c11.sh: OK
+gcc library ok
+emit: OK
+prefix.h: OK
+c11.sh: OK
+gcc library ok
+emit: OK
+prefix.h: OK
+c11.sh: OK
+clang library ok
+emit: OK
+prefix.h: OK
+c11.sh: OK
+clang library ok
+cross rebuild and refusals ok

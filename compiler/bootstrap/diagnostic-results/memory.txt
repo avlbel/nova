@@ -1,0 +1,48 @@
+gcc release
+sites 220 {'ok': 85, 'E_BORROW': 129, 'outside': 3, 'E_ESCAPE': 2, 'E_MOVE': 1} fa1ca6b29dbe15d4456ed5ccaac64812b4e65d4f8da9895231e5fa34967632a7
+coverage 29 29 43121
+coverage 39 39 70774
+reborrow shapes {True: 276, False: 2098} 05e95ebdaed41c2a269c4dc022ceadca0f0b5d3e0f3915650ad601e9ad7d8673
+reborrow gcc False 5000 {'10:13: Nova trap: index out of range': 3966, '14:48: Nova trap: index out of range': 380, '6:5: Nova trap: index out of range': 15, 'ok': 235, '16:5: Nova trap: index out of range': 95, '11:10: Nova trap: overflow': 269, '6:23: Nova trap: overflow': 40} {0: 3200, 1: 1455, 2: 110} c4a113a10d3640b93210ab3a98d509617e5a6f3abde2035c2e7770a6c395181a
+reborrow ok
+coverage 42 47 133281 block expression parse_file scan visit_plan
+coverage 78 90 343538 block check_locals check_profile check_values expression local_body parse_file prepare_scalar record_expr scalar_expr scan visit_plan
+place shapes {False: 570, True: 15}
+places gcc False 5000 {'11:9: Nova trap: index out of range': 450, '8:20: Nova trap: index out of range': 450, '5:13: Nova trap: string slice bounds': 3000, '5:13: Nova trap: UTF-8 boundary': 500, 'ok': 304, '12:20: Nova trap: index out of range': 120, '8:9: Nova trap: index out of range': 108, '8:20: Nova trap: overflow': 40, '12:20: Nova trap: overflow': 28} 855846357eaecf9d1ff02b63c32a96334c32cc689a63fa8571121dd0adfde7c1
+places ok
+gcc san
+sites 220 {'ok': 85, 'E_BORROW': 129, 'outside': 3, 'E_ESCAPE': 2, 'E_MOVE': 1} fa1ca6b29dbe15d4456ed5ccaac64812b4e65d4f8da9895231e5fa34967632a7
+coverage 29 29 43121
+coverage 39 39 70774
+reborrow shapes {True: 276, False: 2098} 05e95ebdaed41c2a269c4dc022ceadca0f0b5d3e0f3915650ad601e9ad7d8673
+reborrow gcc True 5000 {'10:13: Nova trap: index out of range': 3966, '14:48: Nova trap: index out of range': 380, '6:5: Nova trap: index out of range': 15, 'ok': 235, '16:5: Nova trap: index out of range': 95, '11:10: Nova trap: overflow': 269, '6:23: Nova trap: overflow': 40} {0: 3200, 1: 1455, 2: 110} c4a113a10d3640b93210ab3a98d509617e5a6f3abde2035c2e7770a6c395181a
+reborrow ok
+coverage 42 47 133281 block expression parse_file scan visit_plan
+coverage 78 90 343538 block check_locals check_profile check_values expression local_body parse_file prepare_scalar record_expr scalar_expr scan visit_plan
+place shapes {False: 570, True: 15}
+places gcc True 5000 {'11:9: Nova trap: index out of range': 450, '8:20: Nova trap: index out of range': 450, '5:13: Nova trap: string slice bounds': 3000, '5:13: Nova trap: UTF-8 boundary': 500, 'ok': 304, '12:20: Nova trap: index out of range': 120, '8:9: Nova trap: index out of range': 108, '8:20: Nova trap: overflow': 40, '12:20: Nova trap: overflow': 28} 855846357eaecf9d1ff02b63c32a96334c32cc689a63fa8571121dd0adfde7c1
+places ok
+clang release
+sites 220 {'ok': 85, 'E_BORROW': 129, 'outside': 3, 'E_ESCAPE': 2, 'E_MOVE': 1} fa1ca6b29dbe15d4456ed5ccaac64812b4e65d4f8da9895231e5fa34967632a7
+coverage 29 29 43121
+coverage 39 39 70774
+reborrow shapes {True: 276, False: 2098} 05e95ebdaed41c2a269c4dc022ceadca0f0b5d3e0f3915650ad601e9ad7d8673
+reborrow clang False 5000 {'10:13: Nova trap: index out of range': 3966, '14:48: Nova trap: index out of range': 380, '6:5: Nova trap: index out of range': 15, 'ok': 235, '16:5: Nova trap: index out of range': 95, '11:10: Nova trap: overflow': 269, '6:23: Nova trap: overflow': 40} {0: 3200, 1: 1455, 2: 110} c4a113a10d3640b93210ab3a98d509617e5a6f3abde2035c2e7770a6c395181a
+reborrow ok
+coverage 42 47 133281 block expression parse_file scan visit_plan
+coverage 78 90 343538 block check_locals check_profile check_values expression local_body parse_file prepare_scalar record_expr scalar_expr scan visit_plan
+place shapes {False: 570, True: 15}
+places clang False 5000 {'11:9: Nova trap: index out of range': 450, '8:20: Nova trap: index out of range': 450, '5:13: Nova trap: string slice bounds': 3000, '5:13: Nova trap: UTF-8 boundary': 500, 'ok': 304, '12:20: Nova trap: index out of range': 120, '8:9: Nova trap: index out of range': 108, '8:20: Nova trap: overflow': 40, '12:20: Nova trap: overflow': 28} 855846357eaecf9d1ff02b63c32a96334c32cc689a63fa8571121dd0adfde7c1
+places ok
+clang san
+sites 220 {'ok': 85, 'E_BORROW': 129, 'outside': 3, 'E_ESCAPE': 2, 'E_MOVE': 1} fa1ca6b29dbe15d4456ed5ccaac64812b4e65d4f8da9895231e5fa34967632a7
+coverage 29 29 43121
+coverage 39 39 70774
+reborrow shapes {True: 276, False: 2098} 05e95ebdaed41c2a269c4dc022ceadca0f0b5d3e0f3915650ad601e9ad7d8673
+reborrow clang True 5000 {'10:13: Nova trap: index out of range': 3966, '14:48: Nova trap: index out of range': 380, '6:5: Nova trap: index out of range': 15, 'ok': 235, '16:5: Nova trap: index out of range': 95, '11:10: Nova trap: overflow': 269, '6:23: Nova trap: overflow': 40} {0: 3200, 1: 1455, 2: 110} c4a113a10d3640b93210ab3a98d509617e5a6f3abde2035c2e7770a6c395181a
+reborrow ok
+coverage 42 47 133281 block expression parse_file scan visit_plan
+coverage 78 90 343538 block check_locals check_profile check_values expression local_body parse_file prepare_scalar record_expr scalar_expr scan visit_plan
+place shapes {False: 570, True: 15}
+places clang True 5000 {'11:9: Nova trap: index out of range': 450, '8:20: Nova trap: index out of range': 450, '5:13: Nova trap: string slice bounds': 3000, '5:13: Nova trap: UTF-8 boundary': 500, 'ok': 304, '12:20: Nova trap: index out of range': 120, '8:9: Nova trap: index out of range': 108, '8:20: Nova trap: overflow': 40, '12:20: Nova trap: overflow': 28} 855846357eaecf9d1ff02b63c32a96334c32cc689a63fa8571121dd0adfde7c1
+places ok
