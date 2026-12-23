@@ -68,3 +68,5 @@ python3 -S scalar_check.py --smoke
 [Строки](VIEWS.md) — arithmetic_host.py --views, проверка `python3 -S views_check.py --smoke`.
 
 [Сборка со строками](VIEW_CYCLE.md) — emit_host.py --views, проверка `python3 -S cycle_check.py --views`.
+
+[Чтение массива](READERS.md) — arithmetic_host.py --readers, проверка `python3 -S readers_check.py --smoke`.
