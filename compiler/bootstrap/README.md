@@ -62,3 +62,5 @@ python3 -S scalar_check.py --smoke
 [Проверка сложения](ADD.md) в циклах не дала оснований менять генератор.
 
 [Вызовы по значению](CALLS.md) включаются через arithmetic_host.py --calls. Для проверки выполнить `python3 -S calls_check.py --smoke`.
+
+[Повторный выпуск с вызовами](CYCLE.md) — emit_host.py --calls, проверка `python3 -S cycle_check.py`.

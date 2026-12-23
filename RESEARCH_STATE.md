@@ -1,5 +1,9 @@
 # Исследования Nova — передача в Codex
 
+## 23 декабря 2026 года по UTC. Повторный выпуск с прямыми вызовами
+
+После [#228](https://github.com/avlbel/nova/pull/228) `7eb3fcc`. [Смешанная сборка](compiler/bootstrap/CYCLE.md) `2cac0a3`, [CLI](compiler/bootstrap/cycle-cli.txt) `dcf1db8`, [инструментирование](compiler/bootstrap/cycle-san.txt) `9ca0881`. 14 собственных определений и 13 модуля разбора, по 4 716 совпадений CLI на GCC и Clang, 900 тестов. Из compiler/bootstrap выполнить `python3 -S cycle_check.py`. Далее проверить срезы и байты UTF-8. Цена запуска открыта до общей серии.
+
 ## 23 декабря 2026 года по UTC. Прямые вызовы B4
 
 После [#227](https://github.com/avlbel/nova/pull/227) `86ed6a9`. [Вызовы по значению](compiler/bootstrap/CALLS.md) `39deaaf`, [данные](compiler/bootstrap/calls-audit.txt) `739502e`. Проверены отказы при рекурсии и первая ошибка аргументов. Пройдены 899 тестов. Из compiler/bootstrap выполнить `python3 -S calls_check.py --smoke`. Далее проверить повторный выпуск определений и установку с прямыми вызовами.
