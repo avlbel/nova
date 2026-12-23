@@ -40,6 +40,19 @@ fn main() -> i32 {
     if b.status != 2 || b.first != 11 || b.at != 20 || b.split { return 5 }
     if codes[3] != codes[b.first] || codes[b.first] != codes[b.at - 1] { return 6 }
     if stream[b.at].line != 2 || stream[b.at].column != 21 { return 7 }
+    let bounds = "int[000..18446744073709551615] int[1..18446744073709551616] int[٢..0] int[2..0"
+    var numbers = Array<Token>()
+    if !scan(bounds, &mut numbers, 32) { return 8 }
+    let top = range_type(bounds, &numbers, 0)
+    if top.status != 0 || top.at != 7 { return 9 }
+    let max = range_bound(bounds, numbers[5])
+    if !max.valid || max.value != 18446744073709551615 { return 10 }
+    let overflow = range_type(bounds, &numbers, 7)
+    if overflow.status != 10 || overflow.first != 7 || overflow.at != 13 { return 11 }
+    let reversed = range_type(bounds, &numbers, 14)
+    if reversed.status != 11 || reversed.first != 14 || reversed.at != 21 { return 12 }
+    let missing = range_type(bounds, &numbers, 21)
+    if missing.status != 14 || missing.at != 27 { return 13 }
     return 0
 }
 """

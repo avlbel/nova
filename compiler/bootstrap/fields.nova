@@ -13,7 +13,8 @@ struct Step {
 }
 
 // 0 success, 1 name, 2 duplicate, 3 colon, 4 '<', 5 '>', 6 newline,
-// 7 comma, 8 range type needs the reference parser, 9 storage exhausted.
+// 7 comma, 8 reserved, 9 storage exhausted, 10 invalid bound, 11 empty range,
+// 12 unexpected end, 13 dot, 14 ']'. For 10 and 11 first locates 'int'.
 fn state(status: usize, at: usize) -> Step {
     return Step { status: status, at: at, first: 0, split: false }
 }
@@ -39,6 +40,78 @@ fn reserved(word: String) -> bool {
     return word == "true" || word == "false"
 }
 
+// Only called for one non-ASCII scalar in valid UTF-8.
+fn scalar_value(text: String, start: usize) -> usize {
+    let a = text.byte(start)
+    let b = text.byte(start + 1) % 64
+    if a < 224 { return a % 32 * 64 + b }
+    let c = b * 64 + text.byte(start + 2) % 64
+    if a < 240 { return a % 16 * 4096 + c }
+    return a % 8 * 262144 + c * 64 + text.byte(start + 3) % 64
+}
+
+// Unicode 15.0. Each decimal set starts at its zero and has ten digits.
+// B1 produces exactly one scalar for the non-ASCII fallback token.
+fn decimal_digit(text: String, start: usize) -> usize {
+    let zeros = "٠۰߀०০੦૦୦௦౦೦൦෦๐໐༠၀႐០᠐᥆᧐᪀᪐᭐᮰᱀᱐꘠꣐꤀꧐꧰꩐꯰０𐒠𐴰𑁦𑃰𑄶𑇐𑋰𑑐𑓐𑙐𑛀𑜰𑣠𑥐𑱐𑵐𑶠𑽐𖩠𖫀𖭐𝟎𝟘𝟢𝟬𝟶𞅀𞋰𞓰𞥐🯰"
+    let cp = scalar_value(text, start)
+    var i: usize = 0
+    while i < zeros.byte_len {
+        let base = scalar_value(zeros, i)
+        if cp < base { break }
+        if cp < base + 10 { return cp - base }
+        let a = zeros.byte(i)
+        if a < 224 {
+            i = i + 2
+        } else {
+            if a < 240 { i = i + 3 } else { i = i + 4 }
+        }
+    }
+    return 10
+}
+
+struct Bound {
+    value: usize
+    valid: bool
+}
+
+// Guard the multiply and the add before evaluating either. 64-bit host.
+fn range_bound(text: String, t: Token) -> Bound {
+    let bad = Bound { value: 0, valid: false }
+    if t.kind != 0 || t.end - t.start > 100 { return bad }
+    if text.byte(t.start) >= 128 {
+        let d = decimal_digit(text, t.start)
+        return Bound { value: d, valid: d < 10 }
+    }
+    var i = t.start
+    var value: usize = 0
+    while i < t.end {
+        let b = text.byte(i)
+        if !digit(b) { return bad }
+        let d = b - 48
+        if value > 1844674407370955161 || (value == 1844674407370955161 && d > 5) { return bad }
+        value = value * 10 + d
+        i = i + 1
+    }
+    return Bound { value: value, valid: true }
+}
+
+// 'int' and '[' are already known. Reading EOF fails without consuming it.
+fn range_type(text: String, tokens: &Array<Token>, start: usize) -> Step {
+    let i = start + 2
+    if tokens[i].kind == 2 { return state(12, i) }
+    let low = range_bound(text, tokens[i])
+    if !low.valid { return Step { status: 10, at: i + 1, first: start, split: false } }
+    if !spells(text, tokens[i + 1], ".") { return state(13, i + 1) }
+    if !spells(text, tokens[i + 2], ".") { return state(13, i + 2) }
+    if tokens[i + 3].kind == 2 { return state(12, i + 3) }
+    let high = range_bound(text, tokens[i + 3])
+    if !high.valid { return Step { status: 10, at: i + 4, first: start, split: false } }
+    if !spells(text, tokens[i + 4], "]") { return state(14, i + 4) }
+    if low.value > high.value { return Step { status: 11, at: i + 5, first: start, split: false } }
+    return state(0, i + 5)
+}
+
 // A type has one leaf. Each generic prefix owes exactly one '>' after it.
 // A virtual '=' left over from '>=' is always an error inside a field list.
 fn field_type(text: String, tokens: &Array<Token>, codes: &Array<usize>, start: usize) -> Step {
@@ -53,7 +126,12 @@ fn field_type(text: String, tokens: &Array<Token>, codes: &Array<usize>, start: 
         }
         if codes[i] == 0 { return state(1, i) }
         let word = text.slice_bytes(t.start, t.end)
-        if word == "int" && spells(text, tokens[i + 1], "[") { return state(8, i) }
+        if word == "int" && spells(text, tokens[i + 1], "[") {
+            let span = range_type(text, tokens, i)
+            if span.status != 0 { return span }
+            i = span.at
+            break
+        }
         if generic(word) {
             i = i + 1
             if !spells(text, tokens[i], "<") { return state(4, i) }

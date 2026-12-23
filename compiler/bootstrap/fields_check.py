@@ -8,6 +8,7 @@ import random
 import struct
 import subprocess as sp
 import tempfile
+import unicodedata
 
 import names_check as names
 import verify as v
@@ -29,14 +30,8 @@ class Collect(v.Parser):
         return super().fields(stop, record)
 
 
-class Range(Exception):
-    pass
-
-
 class Reference(v.Parser):
     def typ(self):
-        if self.tok == "int" and self.items[self.i + 1][0] == "[":
-            raise Range
         begin = self.i
         outer = self.level == 0
         self.level += 1
@@ -45,6 +40,38 @@ class Reference(v.Parser):
         if outer:
             self.spans.append((begin - 2, begin, self.i))
         return value
+
+
+def canonical(items, lo, hi):
+    return "".join(
+        "mut " if w == "mut" else str(int(w)) if w.isdecimal() else w
+        for w, _ in items[lo:hi]
+    )
+
+
+def failure(p, err, items, declarations):
+    assert not err.related
+    if err.code == "E_RANGE_TYPE":
+        (first,) = [i for i in range(p.i) if items[i][1] == err.pos]
+        assert items[first][0] == "int"
+        return {"expected usize bound": 10, "empty integer range": 11}[
+            err.message
+        ], first
+    assert err.code == "E_SYNTAX" and err.pos == items[p.i][1]
+    if err.message == "expected name":
+        return 1, 0
+    if err.message == "duplicate " + items[p.i - 1][0]:
+        (first,) = [k for k in declarations if items[k][0] == items[p.i - 1][0]]
+        return 2, first
+    if err.message == "unexpected end":
+        return 12, 0
+    expected = {3: ":", 4: "<", 5: ">", 6: "\n", 7: ",", 13: ".", 14: "]"}
+    (status,) = [
+        num
+        for num, word in expected.items()
+        if err.message == f"expected {word!r}, got {p.tok!r}"
+    ]
+    return status, 0
 
 
 def reference(items, start, record):
@@ -56,29 +83,15 @@ def reference(items, start, record):
     first = 0
     try:
         table = p.fields("}" if record else ")", record)
-    except Range:
-        status = 8
     except v.Error as err:
-        assert err.code == "E_SYNTAX" and err.pos == items[p.i][1] and not err.related
-        duplicate = items[p.i - 1][0]
-        if err.message == "expected name":
-            status = 1
-        elif err.message == "duplicate " + duplicate:
-            status = 2
-            (first,) = [k for k, _, _ in p.spans if items[k][0] == duplicate]
-        else:
-            (status,) = [
-                num
-                for num, expected in enumerate((":", "<", ">", "\n", ","), 3)
-                if err.message == f"expected {expected!r}, got {p.tok!r}"
-            ]
+        status, first = failure(p, err, items, (k for k, _, _ in p.spans))
     else:
         status = 0
         # The same spans must reconstruct the Python type strings and order.
         recovered = [
             (
                 items[k][0],
-                "".join(w + " " if w == "mut" else w for w, _ in items[lo:hi]),
+                canonical(items, lo, hi),
             )
             for k, lo, hi in p.spans
         ]
@@ -89,7 +102,68 @@ def reference(items, start, record):
     return (status, p.i, first, split), p.spans if not status else []
 
 
+def bounds():
+    for value in (0, 1, 9, 10, 2**32 - 1, 2**63, 2**64 - 2, 2**64 - 1, 2**64):
+        for size in (1, 100, 101):
+            yield str(value).zfill(size)
+    yield from (
+        "",
+        " ",
+        "0x1",
+        "3_9",
+        "9" * 65536,
+        "-1",
+        "+0",
+        "é",
+        "²",
+        "٣",
+        "𐒠",
+        "９",
+        "𝟟",
+        "12٣",
+        "٤٥",
+        "Ⅳ",
+        "0+1",
+        "🙂",
+    )
+
+
+def ranges():
+    for token in bounds():
+        yield f"fn f(a: int[{token}..18446744073709551615]) {{}}"
+        yield f"struct S {{ a: &mut Array<int[0..{token}]> }}"
+    for tail in (
+        "",
+        "1",
+        "1.",
+        "1..",
+        "1..0",
+        "1..0>",
+        "1..0]",
+        "3.1]",
+        "1...2]",
+        "0//x\n..1]",
+        "0..1]?",
+        "0..1]>=",
+        "bogus, a:42",
+    ):
+        yield "fn f(a: int[" + tail
+        yield "struct S { a: Store<int[" + tail + ">= }"
+    yield "fn f(t: int[1..3], t: int[-1..0]) {}"
+    yield "fn f(t: int[2..1], t: int[-1..0]) {}"
+
+
+def decimal_cases():
+    print("Unicode", unicodedata.unidata_version, flush=True)
+    for cp in range(128, 0x110000):
+        if chr(cp).isdecimal():
+            for n in (cp - 1, cp, cp + 1):
+                yield f"fn f(x: int[{chr(n)}..{unicodedata.decimal(chr(cp))}]) {{}}"
+                yield f"fn f(x: int[{unicodedata.decimal(chr(cp))}..{chr(n)}]) {{}}"
+
+
 def examples():
+    yield from ranges()
     yield "fn f() {}\nstruct S {}\nentity E { k: usize }\nfn g(k: i32) {}"
     yield "struct S { a:i32 }\nstruct T {a:i32\n a a: bool}\n"
     yield "fn a(x:A,y:B){}\r\nfn b(x:i32, x, x: bool) {}"
@@ -168,6 +242,7 @@ def fuzz(count, seed):
         ">",
     ]
     gens = sorted(generic)
+    nums = [w for w in bounds() if len(w) <= 101]
     for i in range(count):
         record = bool(i % 2)
         start, end, sep = (
@@ -177,6 +252,14 @@ def fuzz(count, seed):
         for j in range(rng.randrange(7)):
             k = rng.choice(words) if rng.randrange(3) == 0 else f"x{rng.randrange(8)}"
             t = rng.choice(types)
+            if rng.randrange(3) == 0:
+
+                def number():
+                    if rng.randrange(2):
+                        return rng.choice(nums)
+                    return str(rng.getrandbits(rng.choice((4, 32, 63, 64, 65))))
+
+                t = f"int[{number()}..{number()}]"
             for _ in range(rng.randrange(5)):
                 if rng.randrange(2):
                     t = rng.choice(gens) + "<" + t + ">"
@@ -308,6 +391,7 @@ def main():
     p = ArgumentParser()
     p.add_argument("--smoke", action="store_true")
     p.add_argument("--sanitize", action="store_true")
+    p.add_argument("--unicode", action="store_true", help="check all non-ASCII scalars")
     p.add_argument("--random", type=int, default=3000)
     p.add_argument("--seed", type=int, default=2251)
     args = p.parse_args()
@@ -316,10 +400,19 @@ def main():
             Path(work), args.smoke, args.sanitize, program, "fields_probe.c"
         )
         audit = Audit(runners)
+        if args.unicode:
+            print("Unicode", unicodedata.unidata_version, flush=True)
+            for cp in range(128, 0x110000):
+                if not 0xD800 <= cp <= 0xDFFF:
+                    audit.doc(f"fn f(a: int[{chr(cp)}..9]) {{}}")
+            audit.report()
+            return
         if not args.smoke:
             for _, s in v.corpus():
                 audit.doc(s, True)
             audit.report()
+            for s in decimal_cases():
+                audit.doc(s)
         audit.doc(program(), True)
         for s in examples():
             audit.doc(s, True)
