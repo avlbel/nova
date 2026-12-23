@@ -77,6 +77,14 @@ def cases():
         yield f"bad{n}", '"' + '\\"' * (n // 2)
 
 
+def instrument(cli):
+    folder = cli.parent
+    (folder / "hot.py").write_text(HOT)
+    src = cli.read_text()
+    assert src.count("    sys.exit(main())") == 1
+    cli.write_text(src.replace("    sys.exit(main())", PEAK))
+
+
 def install(root):
     for k in KEYS:
         folder = root / k
@@ -97,10 +105,7 @@ def install(root):
                 )
             )
         elapsed = perf_counter_ns() - start
-        (folder / "hot.py").write_text(HOT)
-        src = cli.read_text()
-        assert src.count("    sys.exit(main())") == 1
-        cli.write_text(src.replace("    sys.exit(main())", PEAK))
+        instrument(cli)
         yield (
             k,
             elapsed,
@@ -110,9 +115,9 @@ def install(root):
         )
 
 
-def parsers(root):
+def parsers(root, keys=KEYS):
     out = {}
-    for k in KEYS:
+    for k in keys:
         spec = importlib.util.spec_from_file_location(
             "syntax_" + k, root / k / "syntax01.py"
         )
@@ -134,7 +139,7 @@ def test(parsing, random):
     print("checked", i + 1, flush=True)
 
 
-def schedule(docs, rounds):
+def schedule(docs, rounds, variants=KEYS):
     rng = Random(SEED)
     for stage in ("hot", "cli"):
         tasks = []
@@ -142,7 +147,7 @@ def schedule(docs, rounds):
             names = list(docs)
             rng.shuffle(names)
             for name in names:
-                keys = list(KEYS)
+                keys = list(variants)
                 rng.shuffle(keys)
                 tasks.append((r, name, keys))
         for order in ("ab", "ba"):
@@ -194,15 +199,25 @@ def measure(root, doc, stage, name, key):
     return (n, ns, peak, wall, digest)
 
 
-def run(root, save, small, control):
-    info = list(install(root))
-    parsing = parsers(root)
+def run(
+    root,
+    save,
+    small,
+    control,
+    *,
+    setup=install,
+    variants=KEYS,
+    inputs=cases,
+    count=ROUNDS,
+):
+    info = list(setup(root))
+    parsing = parsers(root, variants)
     test(parsing, control)
     if not save:
         return
     assert len(os.sched_getaffinity(0)) == 1
     docs = {}
-    examples = dict(cases())
+    examples = dict(inputs())
     for name, s in examples.items():
         data = s.encode()
         reference = v.Parser(s).items
@@ -233,9 +248,9 @@ def run(root, save, small, control):
             sha256(p.stderr.rstrip(b"\n")).hexdigest(),
         )
         for stage in ("hot", "cli"):
-            for key in KEYS:
+            for key in variants:
                 measure(root, docs[name], stage, name, key)
-    rounds = 1 if small else ROUNDS
+    rounds = 1 if small else count
     save.mkdir()
     env = dict(
         platform=platform.platform(),
@@ -254,7 +269,7 @@ def run(root, save, small, control):
         out = csv.writer(f, lineterminator="\n")
         out.writerow(FIELDS)
         last = None
-        for stage, order, r, name, k in schedule(docs, rounds):
+        for stage, order, r, name, k in schedule(docs, rounds, variants):
             if last != (stage, order, r):
                 last = stage, order, r
                 print(*last, flush=True)
@@ -265,13 +280,13 @@ def run(root, save, small, control):
             )
 
 
-def verify(save, small):
+def verify(save, small, *, variants=KEYS, inputs=cases, count=ROUNDS):
     env = json.loads((save / "host.json").read_text())
-    rounds = 1 if small else ROUNDS
+    rounds = 1 if small else count
     assert env["rounds"] == rounds and env["seed"] == SEED and len(env["cpu"]) == 1
     docs = env["docs"]
-    assert list(docs) == list(dict(cases()))
-    for name, s in cases():
+    assert list(docs) == list(dict(inputs()))
+    for name, s in inputs():
         tokens = v.Parser(s).items
         assert docs[name][:3] == [
             len(s.encode()),
@@ -282,7 +297,7 @@ def verify(save, small):
     with (save / "run.csv").open() as f:
         reader = csv.reader(f)
         assert next(reader) == FIELDS
-        for point, row in zip(schedule(docs, rounds), reader, strict=True):
+        for point, row in zip(schedule(docs, rounds, variants), reader, strict=True):
             stage, order, r, name, k = point
             assert [str(x) for x in point] == row[:5]
             length, _, stream, _, answer = docs[name]
@@ -299,7 +314,7 @@ def verify(save, small):
                 def series(key):
                     return [results[stage, order, r, name, key] for r in range(rounds)]
 
-                for k in KEYS:
+                for k in variants:
                     data = series(k)
                     times, memory = zip(
                         *(
@@ -322,6 +337,8 @@ def verify(save, small):
                         sum(x < 1 for x in times),
                         round(median(memory), 4),
                     )
+
+    return results
 
 
 if __name__ == "__main__":

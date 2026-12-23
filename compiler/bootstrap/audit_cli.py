@@ -121,15 +121,21 @@ def digest(h, values):
         h.update(data)
 
 
-def audit(root, mutate, index, shards, first, stop):
-    runs = [host.build(root / (cc or "python"), cc) for cc in (None, "gcc", "clang")]
+def audit(root, mutate, index, shards, first, stop, runs=None, cases=None):
+    if runs is None:
+        runs = [
+            host.build(root / (cc or "python"), cc) for cc in (None, "gcc", "clang")
+        ]
+    assert len(runs) >= 2
     file = root / "run" / "sample.nova"
     file.parent.mkdir()
     status, counts = Counter(), Counter()
     inp = hashlib.sha256()
     out = hashlib.sha256()
     seen = 0
-    for i, (key, data, mode, diag) in enumerate(jobs(mutate)):
+    for i, (key, data, mode, diag) in enumerate(
+        jobs(mutate) if cases is None else cases
+    ):
         if i < first or i % shards != index:
             continue
         if stop is not None and i >= stop:
