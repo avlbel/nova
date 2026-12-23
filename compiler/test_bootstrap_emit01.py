@@ -266,3 +266,13 @@ class Emitter(TestCase):
                 parts.extend(
                     "signature projection locals scalar emit arithmetic".split()
                 )
+
+    def test_driver_diagnostics(self):
+        p = sp.run(
+            [sys.executable, "-S", LIB / "driver_check.py", "--smoke"],
+            text=True,
+            capture_output=True,
+            timeout=180,
+        )
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn("directed ok", p.stdout)
