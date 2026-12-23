@@ -40,6 +40,16 @@ check_kit() {
     test "$status" = 134
     test ! -s "$work/out"
     printf '3:9: Nova trap: stack capacity\n' | cmp - "$work/err"
+    local length
+    length=$(wc -c < "$work/body")
+    bash "$kit/c11.sh" --capacity="$length" < "$work/probe.nova" | cmp - "$work/lib.c"
+    refuse bash "$kit/c11.sh" --diagnostics=json --capacity="$((length-1))" < "$work/probe.nova"
+    grep -q '"code":"B4_EMIT"' "$work/err"
+    refuse bash "$kit/c11.sh" --diagnostics=json --capacity=4194561 < "$work/probe.nova"
+    grep -q '"reason":"arguments"' "$work/err"
+    for bad in --capacity= --capacity=-1 --capacity=+3 --capacity=0x40 --capacity=--diagnostics=json; do
+        refuse bash "$kit/c11.sh" "$bad" < "$work/probe.nova"
+    done
     refuse bash "$kit/c11.sh" 7 < "$work/probe.nova"
     local reason
     for reason in E_SYNTAX B4_PROFILE B4_BORROW B4_INPUT;do

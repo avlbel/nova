@@ -278,6 +278,16 @@ class Emitter(TestCase):
             ok = sp.run(wrapper, input=src, capture_output=True, timeout=30)
             self.assertEqual((ok.returncode, ok.stderr), (0, b""))
             self.assertTrue(ok.stdout == (folder / "bootstrap.c").read_bytes())
+            size = len(ok.stdout) - len(prefix)
+            for limit, status in [(size, 0), (size - 1, 2)]:
+                p = sp.run(
+                    [*wrapper, f"--capacity={limit}"],
+                    input=src,
+                    capture_output=True,
+                    timeout=30,
+                )
+                self.assertEqual(p.returncode, status, p.stderr)
+                self.assertTrue(p.stdout == (b"" if status else ok.stdout))
             bad = sp.run(wrapper, input=b"fn f(", capture_output=True, timeout=30)
             self.assertEqual((bad.returncode, bad.stdout), (2, b""))
             self.assertIn(b'"code":"E_SYNTAX"', bad.stderr)
