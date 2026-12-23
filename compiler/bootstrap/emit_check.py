@@ -272,19 +272,43 @@ if a {{
         yield "\n".join(docs), main
 
 
+def conditions():
+    src = """fn compare(x:usize,b:bool,s:String)->usize{
+    if x==1 {return 1}
+    if s=="yes" {return 2}
+    if !b {return 3}
+    if b && s!="no" {return 4}
+    if b {return 5}
+    return 0
+}"""
+    tests = [
+        (1, 0, "yes", 1),
+        (0, 0, "yes", 2),
+        (0, 0, "no", 3),
+        (0, 1, "", 4),
+        (0, 1, "no", 5),
+    ]
+    return src, [
+        f"assert(fn_compare({x},{b},{c_string(s)})=={answer});"
+        for x, b, s, answer in tests
+    ]
+
+
 def run_c(folder, cc, code, main, san):
     flags = v.FLAGS.copy()
     if san:
         flags.extend([*v.SAN, "-no-pie"])
         if cc == "clang" and os.getenv("CLANG_SAN_RESOURCE"):
             flags.extend(["-resource-dir", os.environ["CLANG_SAN_RESOURCE"]])
+    if cc == "clang":
+        flags.append("-Werror=parentheses-equality")
     src = folder / "run.c"
     src.write_text(
         code + "\n#include <assert.h>\nint main(void){\n" + "\n".join(main) + "\n}\n"
     )
     exe = folder / "run"
     proc = sp.run(
-        [cc, *flags, "-Wno-parentheses-equality", src, "-o", exe],
+        [cc, *flags, src, "-o", exe],
         capture_output=True,
         timeout=120,
     )
@@ -309,6 +333,14 @@ def main():
             root, args.smoke, args.sanitize, program, "emit_driver.c"
         )
         reject(runners)
+        example, tests = conditions()
+        for exe in runners.values():
+            unit = compile_source(exe, example)
+            assert "if((v" not in unit
+        run_c(
+            root, "cc" if args.smoke else "clang", PREAMBLE + unit, tests, args.sanitize
+        )
+        print("conditions ok", flush=True)
         digest = sha256()
         for i, (src, checks) in enumerate(
             [own(), *cases(5 if args.smoke else args.random, args.seed, args.rows)]

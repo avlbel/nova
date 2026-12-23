@@ -1,5 +1,9 @@
 # Исследования Nova — передача в Codex
 
+## 23 декабря 2026 года по UTC. Проверка выдачи условий B4
+
+После [#220](https://github.com/avlbel/nova/pull/220) `921bc64`. [Выдача if](compiler/bootstrap/CONDITIONS.md) `d75d929`, [данные](compiler/bootstrap/condition-audit.txt) `93c8538` и [CLI](compiler/bootstrap/condition-cli.txt) `403a03e`. В отдельной установке --records 12 функций генератора и 11 функций расширения парсера выпущены самой Nova. Пройдены 892 теста и 4 716 команд на установку. Из compiler/bootstrap выполнить `python3 -S emit_mutate.py` и `python3 -S emit_check.py --smoke`. Далее проверить порядок остановок при арифметике в генераторе.
+
 ## 23 декабря 2026 года по UTC. Передача записей и смешанный фронтенд
 
 После [#219](https://github.com/avlbel/nova/pull/219) `6f64ddc`. [Выдача записей](compiler/bootstrap/EMIT_RECORD.md) `de70ced`, ABI `a87a023`, время `612d446`, команды `25e6f9c`. В повторной сборке emit получены определения 12 функций, в расширении парсера 11. Пройдены 892 теста и 4 716 команд на установку. Из compiler/bootstrap выполнить `python3 -S emit_abi.py --smoke` и `python3 -S tree_time.py --records --match record-results`. Включение только через emit_host.py --records. Сначала устранить предупреждение Clang в if, затем проверить арифметику в генераторе с учётом порядка и места первой ошибки.

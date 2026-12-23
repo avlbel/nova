@@ -87,6 +87,8 @@ def native(root, cc, sanitize, code, records=False):
     scratch.write_text(code)
     exe = root / "emit"
     flags = v.FLAGS.copy()
+    if cc == "clang":
+        flags.append("-Werror=parentheses-equality")
     if records:
         flags.append("-DEMIT_RECORDS=1")
     if sanitize:
@@ -97,7 +99,6 @@ def native(root, cc, sanitize, code, records=False):
         [
             cc,
             *flags,
-            "-Wno-parentheses-equality",
             "-I",
             root,
             v.HERE / "emit_driver.c",
