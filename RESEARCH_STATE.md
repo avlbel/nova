@@ -1,5 +1,9 @@
 # Исследования Nova — передача в Codex
 
+## 23 декабря 2026 года по UTC. Присваивание var в B4
+
+После [#224](https://github.com/avlbel/nova/pull/224) `144ffce`. [Обновление локальных значений](compiler/bootstrap/UPDATES.md) `1aef7b5`, [данные](compiler/bootstrap/update-audit.txt) `c96a577`. В --updates на GCC и Clang совпали по 13 824 запуска и 3 456 под ASan и UBSan. Пройдены 897 тестов. Из compiler/bootstrap выполнить `python3 -S update_check.py --smoke`. Следующий шаг — while, loop и переходы по break и continue.
+
 ## 23 декабря 2026 года по UTC. Нулевой литерал в штатном C11
 
 После [#223](https://github.com/avlbel/nova/pull/223) `cd82210`. [Регрессия](compiler/test_literal_zero01.py) `029de22`, [исправление](compiler/NOVA01.md#нулевой-литерал-в-делении) `21f2b92`. На 15 360 входах Clang исчезли 189 предупреждений, исходы не изменились. Пройдены 895 тестов на отдельной базе до объединения с блоками и 896 после объединения. В compiler выполнить `python3 -m unittest -v test_literal_zero01`. Это изменение штатного выпуска C11. Отдельный B4 продолжается с присваивания var.
