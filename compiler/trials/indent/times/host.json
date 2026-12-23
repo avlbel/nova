@@ -1,0 +1,10 @@
+{
+  "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+  "host": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "core": 0,
+  "seeds": [
+    231221,
+    231222
+  ],
+  "model": "AMD EPYC 9V74 80-Core Processor"
+}
