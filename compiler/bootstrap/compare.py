@@ -53,6 +53,10 @@ def compile_driver(root, name, source):
     return out
 
 
+def baseline(key):
+    return "c-clang" if key.endswith("-clang") else "c"
+
+
 def build(root, key, driver):
     folder = root / key
     folder.mkdir(exist_ok=True)
