@@ -28,7 +28,7 @@
 
 [Вариант с передачей записей по значению](bootstrap/EMIT_RECORD.md) создаётся из bootstrap через `out=$(mktemp -d)` и `python3 -S emit_host.py "$out/compiler" --records`. При повторной сборке генератора на Nova получены определения 12 функций, в расширении парсера используются 11.
 
-В [сборке --push](bootstrap/PUSH_CYCLE.md) на Nova выпущены тела 78 из 90 функций собственного генератора и 42 из 47 функций для расширения разбора. Из bootstrap выполнить `out=$(mktemp -d)` и `python3 -S emit_host.py "$out/compiler" --push`. Компилятор Python остаётся необходимым. Все варианты сравниваются в [руководстве по самохостингу](bootstrap/README.md).
+В [сборке --places](bootstrap/WHOLE.md) на Nova выпущены тела 90 из 90 функций собственного генератора и 47 из 47 функций для расширения разбора. Из bootstrap выполнить `out=$(mktemp -d)` и `python3 -S emit_host.py "$out/compiler" --places`. Компилятор Python остаётся необходимым. Все варианты сравниваются в [руководстве по самохостингу](bootstrap/README.md).
 
 ```sh
 python3 nova01.py --check examples/v01/compact.nova

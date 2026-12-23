@@ -134,16 +134,23 @@ fn local_body(text: String, tokens: &Array<Token>, codes: &Array<usize>,
         }
         var end = s.one
         if s.kind == 9 {
-            if nodes[s.one - 1].kind == 10 {
-                // Check an indexed place just like a read, then require an
-                // exclusive parameter. Code generation must not read the slot.
+            if nodes[s.one - 1].kind == 10 || nodes[s.one - 1].kind == 9 {
+                // Check the projected type, then the write permission of
+                // the root. Code generation must not read the slot.
                 let lhs = scalar_expr(text, &tokens, &codes, &heads, &fields,
                                       &types, &targets, &local, &nodes, ni, s.one,
                                       0, true, mode, &mut info)
                 if lhs.kind != 1 { return lhs }
                 let link = targets[nodes[ni].at]
-                if mode < 9 || link == 0 || local[link - 1] <= 2 * (tokens.len + 5) {
-                    return verdict(5, 0, 0, 0)
+                if mode < 9 || link == 0 { return verdict(5, 0, 0, 0) }
+                if nodes[s.one - 1].kind == 9 && s.one == ni + 2 {
+                    // A field of a local var. Exclude string and array lengths.
+                    if mode < 13 || info[ni].atom < 5 || link < 2 || link - 1 < head.body {
+                        return verdict(5, 0, 0, 0)
+                    }
+                    if !spells(text, tokens[link - 2], "var") { return verdict(5, 0, 0, 0) }
+                } else {
+                    if local[link - 1] <= 2 * (tokens.len + 5) { return verdict(5, 0, 0, 0) }
                 }
                 want = lhs.detail
             } else {
@@ -292,7 +299,11 @@ fn check_profile(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                     }
                     if updates && s.kind == 9 {
                         var place = s.one == ni + 1 && nodes[ni].kind == 4
-                        if mode >= 9 && s.one >= ni + 3 && nodes[ni].kind == 4 && nodes[s.one - 1].kind == 10 {
+                        var indexed = s.one >= ni + 3 && nodes[s.one - 1].kind == 10
+                        if mode >= 13 && s.one >= ni + 2 && nodes[s.one - 1].kind == 9 {
+                            indexed = s.one == ni + 2 || nodes[s.one - 2].kind == 10
+                        }
+                        if mode >= 9 && nodes[ni].kind == 4 && indexed {
                             var lhs = s
                             lhs.kind = 2
                             place = scalar_shape(text, &tokens, lhs, &nodes, ni, records, mode)

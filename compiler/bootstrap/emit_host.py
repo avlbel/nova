@@ -66,8 +66,17 @@ def match_arrays(comp, selected, definitions, prefix):
     return definitions
 
 
-def assemble(source, definitions, *, records=False, calls=None, views=False):
+def assemble(
+    source, definitions, *, records=False, calls=None, views=False, whole=False
+):
     """The Python compiler still checks the entire module, including these bodies."""
+    comp = Compiler(source)
+    raw = comp.build(library=True)
+    if whole:
+        if not records or calls is not None or not views:
+            raise ValueError("invalid whole-module mode")
+        calls = dict.fromkeys(comp.fns)
+        original = definitions
     selected = (
         calls
         if calls is not None
@@ -77,8 +86,6 @@ def assemble(source, definitions, *, records=False, calls=None, views=False):
             else dict(scalar_scope.extract(scalar_check.program()))
         )
     )
-    comp = Compiler(source)
-    raw = comp.build(library=True)
     bodies = "".join(comp.done.values())
     if not raw.endswith(bodies) or not bodies:
         raise ValueError("review changed library layout")
@@ -111,13 +118,25 @@ def assemble(source, definitions, *, records=False, calls=None, views=False):
     if names != list(selected):
         raise ValueError("missing, reordered or duplicate definitions")
     for name, fragment in selected.items():
-        if source.count(fragment) != 1 or name not in comp.done:
+        if (not whole and source.count(fragment) != 1) or name not in comp.done:
             raise ValueError("different source for " + name)
         _, params, result, _ = comp.fns[name]
         arguments = ",".join(map(ctype, params.values())) or "void"
         decls.append(f"{ctype(result)} fn_{name}({arguments});\n")
     # Prototypes enforce the expected ABI in the same translation unit.
     remaining = "".join(c for k, c in comp.done.items() if k not in selected)
+    if whole:
+        import arithmetic_host
+
+        # Do not link the reference implementation, even for one function.
+        # Compare actual C declarations after dropping numbered parameters.
+        end = definitions.index(" {\n")
+        proto = definitions[: definitions.rfind("\n", 0, end) + 1]
+        tokens = r"\w+|[^\s]"
+        actual = re.findall(tokens, re.sub(r"\bv[0-9]+\b", "", proto))
+        if remaining or actual != re.findall(tokens, "".join(decls)):
+            raise ValueError("unexpected whole-module ABI")
+        return arithmetic_host.READER_PREAMBLE + original
     return prefix + "".join(decls) + definitions + remaining
 
 
@@ -215,7 +234,12 @@ def build(
     forward=False,
     stores=False,
     push=False,
+    places=False,
 ):
+    if places:
+        import whole_host
+
+        return whole_host.build(folder, cc, sanitize)
     mode = profile(calls, views, readers, forward, stores, push)
     records = records or bool(mode)
     if not __debug__:
@@ -258,6 +282,7 @@ if __name__ == "__main__":
     mode.add_argument("--forward", action="store_true")
     mode.add_argument("--stores", action="store_true")
     mode.add_argument("--push", action="store_true")
+    mode.add_argument("--places", action="store_true")
     args = opt.parse_args()
     print(
         build(
@@ -270,5 +295,6 @@ if __name__ == "__main__":
             forward=args.forward,
             stores=args.stores,
             push=args.push,
+            places=args.places,
         )
     )
