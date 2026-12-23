@@ -154,13 +154,14 @@ fn emit_c(text: String, tokens: &Array<Token>, heads: &Array<Header>,
 
 // mode 0 keeps total expressions inline. Mode 1 is the isolated
 // single-return probe. Mode 2 materializes operands in each block.
+// Mode 3 also accepts checked updates to whole local values.
 fn emit_module(text: String, tokens: &Array<Token>, heads: &Array<Header>,
           fields: &Array<Field>, stmts: &Array<Stmt>, nodes: &Array<Expr>,
           targets: &Array<usize>, types: &Array<Declared>, local: &mut Array<usize>,
           answers: &Array<Projection>, info: &Array<Inference>,
           scratch: &mut Array<usize>, room: usize, out: &mut Array<usize>,
           cap: usize, records: bool, mode: usize) -> bool {
-    if mode > 2 { return false }
+    if mode > 3 { return false }
     if out.len != 0 || scratch.len != 0 || heads.len == 0 { return false }
     if answers.len != heads.len || info.len != nodes.len { return false }
     var h: usize = 0
@@ -218,8 +219,13 @@ fn emit_module(text: String, tokens: &Array<Token>, heads: &Array<Header>,
             if mode == 1 && (s.kind != 6 || (j < stmts.len && stmts[j].at < header.end)) {
                 return false
             }
+            var end = s.one
+            if s.kind == 9 {
+                if mode < 3 || s.two <= s.one { return false }
+                end = s.two
+            }
             if mode != 0 {
-                if !ordered_c(text, &tokens, &nodes, &targets, &info, s.one,
+                if !ordered_c(text, &tokens, &nodes, &targets, &info, end,
                               &mut scratch, room, &mut out, cap) { return false }
             }
             var wrap = true
@@ -239,9 +245,14 @@ fn emit_module(text: String, tokens: &Array<Token>, heads: &Array<Header>,
                 if s.kind == 6 {
                     if !append_c(&mut out, cap, "return ") { return false }
                 } else {
-                    if s.kind > 2 { return false }
-                    if !declared_c(text, &tokens, info[s.one - 1].atom, &mut out, cap) { return false }
-                    if !variable_c(&mut out, cap, s.at + 1) { return false }
+                    if s.kind == 9 {
+                        let link = targets[nodes[s.one - 1].at]
+                        if link == 0 || !variable_c(&mut out, cap, link - 1) { return false }
+                    } else {
+                        if s.kind > 2 { return false }
+                        if !declared_c(text, &tokens, info[end - 1].atom, &mut out, cap) { return false }
+                        if !variable_c(&mut out, cap, s.at + 1) { return false }
+                    }
                     if !append_c(&mut out, cap, "=") { return false }
                 }
             }
@@ -249,7 +260,7 @@ fn emit_module(text: String, tokens: &Array<Token>, heads: &Array<Header>,
                 if !result_c(text, &tokens, &nodes, &targets, &info, s.one,
                              &mut scratch, room, &mut out, cap) { return false }
             } else {
-                if !tmp_c(&mut out, cap, s.one - 1) { return false }
+                if !tmp_c(&mut out, cap, end - 1) { return false }
             }
             if s.kind == 5 {
                 if wrap && !append_c(&mut out, cap, ")") { return false }

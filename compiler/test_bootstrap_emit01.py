@@ -48,3 +48,14 @@ class Emitter(TestCase):
         )
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertIn("blocks ok", p.stdout)
+
+    def test_checked_updates(self):
+        p = sp.run(
+            [sys.executable, "-S", LIB / "update_check.py", "--smoke"],
+            text=True,
+            capture_output=True,
+            timeout=180,
+        )
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn("sequential 2450", p.stdout)
+        self.assertIn("updates ok", p.stdout)

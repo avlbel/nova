@@ -110,27 +110,42 @@ fn local_body(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                 if !extended && want == 4 { return verdict(5, 0, 0, 0) }
             }
         }
+        var end = s.one
+        if s.kind == 9 {
+            let at = nodes[s.one - 1].at
+            let link = targets[at]
+            if link == 0 { return verdict(2, at, 0, 0) }
+            want = local[link - 1]
+            if want == 0 || want == 4 { return verdict(5, 0, 0, 0) }
+            // Parameters precede the body. The keyword immediately before
+            // a bound local distinguishes mutable declarations from let.
+            if link < 2 || link - 1 < head.body || !spells(text, tokens[link - 2], "var") {
+                return verdict(5, 0, 0, 0)
+            }
+            ni = s.one
+            end = s.two
+        }
         if s.kind == 5 { want = 3 }
-        if s.one == 0 {
+        if end == 0 {
             if result != 0 { return verdict(4, s.at, result, 0) }
         } else {
             var decision = verdict(5, 0, 0, 0)
             if extended {
-                if nodes[s.one - 1].kind == 8 {
+                if nodes[end - 1].kind == 8 {
                     decision = record_expr(text, &tokens, &codes, &globals, &heads, &fields,
-                                           &types, &targets, &mut local, &nodes, ni, s.one,
+                                           &types, &targets, &mut local, &nodes, ni, end,
                                            want, infer, &mut info)
                 } else {
                     decision = scalar_expr(text, &tokens, &codes, &heads, &fields,
-                                           &types, &targets, &local, &nodes, ni, s.one,
+                                           &types, &targets, &local, &nodes, ni, end,
                                            want, infer, &mut info)
                 }
             } else {
                 decision = local_expr(text, &tokens, &codes, &heads, &fields,
-                                      &types, &targets, &local, &nodes, ni, s.one, want, infer)
+                                      &types, &targets, &local, &nodes, ni, end, want, infer)
             }
             if decision.kind != 1 { return decision }
-            ni = s.one
+            ni = end
             if s.kind <= 2 { local[s.at + 1] = decision.detail }
         }
         if s.kind == 5 {
@@ -160,6 +175,17 @@ fn check_values(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                 types: &Array<Declared>, local: &mut Array<usize>,
                 answers: &mut Array<Projection>, limit: usize, extended: bool,
                 info: &mut Array<Inference>, space: usize, records: bool) -> Step {
+    return check_profile(text, &tokens, &codes, &globals, &heads, &fields, &stmts,
+                         &nodes, &targets, &types, &mut local, &mut answers, limit,
+                         extended, &mut info, space, records, false)
+}
+
+fn check_profile(text: String, tokens: &Array<Token>, codes: &Array<usize>,
+                globals: &Array<usize>, heads: &Array<Header>, fields: &Array<Field>,
+                stmts: &Array<Stmt>, nodes: &Array<Expr>, targets: &Array<usize>,
+                types: &Array<Declared>, local: &mut Array<usize>,
+                answers: &mut Array<Projection>, limit: usize, extended: bool,
+                info: &mut Array<Inference>, space: usize, records: bool, updates: bool) -> Step {
     if answers.len != 0 || heads.len > limit { return state(9, 0) }
     if heads.len > 0 && local.len < tokens.len { return state(9, 0) }
     if extended {
@@ -202,7 +228,20 @@ fn check_values(text: String, tokens: &Array<Token>, codes: &Array<usize>,
             while si < stmts.len && stmts[si].at < head.end {
                 let s = stmts[si]
                 if extended {
-                    if !scalar_shape(text, &tokens, s, &nodes, ni, records) { ok = false }
+                    if updates && s.kind == 9 {
+                        if s.one != ni + 1 || nodes[ni].kind != 4 || s.two <= s.one {
+                            ok = false
+                        } else {
+                            // Check the right subtree with the same shape restrictions
+                            // as an initializer. Leave the statement table unchanged.
+                            var rhs = s
+                            rhs.kind = 2
+                            rhs.one = s.two
+                            if !scalar_shape(text, &tokens, rhs, &nodes, s.one, records) { ok = false }
+                        }
+                    } else {
+                        if !scalar_shape(text, &tokens, s, &nodes, ni, records) { ok = false }
+                    }
                 } else {
                     if !local_shape(s, &nodes, ni) { ok = false }
                 }
