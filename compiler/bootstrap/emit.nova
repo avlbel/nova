@@ -230,13 +230,14 @@ fn signature_c(text: String, tokens: &Array<Token>, heads: &Array<Header>,
 // Mode 9 adds exclusive parameters and whole-element stores.
 // Mode 10 allows explicit reborrows within a single call.
 // Mode 11 adds procedures and standalone calls without a result.
+// Mode 12 appends one element to a borrowed exclusive array.
 fn emit_module(text: String, tokens: &Array<Token>, heads: &Array<Header>,
           fields: &Array<Field>, stmts: &Array<Stmt>, nodes: &Array<Expr>,
           targets: &Array<usize>, types: &Array<Declared>, local: &mut Array<usize>,
           answers: &Array<Projection>, info: &Array<Inference>,
           scratch: &mut Array<usize>, room: usize, out: &mut Array<usize>,
           cap: usize, records: bool, mode: usize) -> bool {
-    if mode > 11 { return false }
+    if mode > 12 { return false }
     if out.len != 0 || scratch.len != 0 || heads.len == 0 { return false }
     if answers.len != heads.len || info.len != nodes.len { return false }
     var h: usize = 0
@@ -320,11 +321,19 @@ fn emit_module(text: String, tokens: &Array<Token>, heads: &Array<Header>,
                 if mode < 3 || s.two <= s.one { return false }
                 end = s.two
             }
+            let push = mode >= 12 && s.kind == 10 && info[end - 1].rank == 6
+            if push { end = end - 1 }
             if mode != 0 {
                 if !ordered_c(text, &tokens, &nodes, &targets, &info, end,
                               &mut scratch, room, &mut out, cap) { return false }
             }
-            if s.kind == 10 { continue }
+            if s.kind == 10 {
+                if push {
+                    let link = targets[nodes[info[end].start].at]
+                    if link == 0 || !push_c(tokens[nodes[end].at], link - 1, end - 1, &mut out, cap) { return false }
+                }
+                continue
+            }
             if s.kind == 3 {
                 if !append_c(&mut out, cap, "if(!") { return false }
                 if !tmp_c(&mut out, cap, end - 1) { return false }

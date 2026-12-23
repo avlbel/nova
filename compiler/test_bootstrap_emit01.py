@@ -197,3 +197,14 @@ class Emitter(TestCase):
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertIn("index out of range", p.stdout)
         self.assertIn("procedures ok", p.stdout)
+
+    def test_array_push(self):
+        p = sp.run(
+            [sys.executable, "-S", LIB / "push_check.py", "--smoke"],
+            text=True,
+            capture_output=True,
+            timeout=180,
+        )
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn("index out of range", p.stdout)
+        self.assertIn("push ok", p.stdout)
