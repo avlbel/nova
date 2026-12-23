@@ -60,9 +60,21 @@ static int compile(NString text, size_t capacity) {
     if (!s.f_status) s=fn_signatures(text,&tokens,&codes,&slots,&heads,&fields,&types,size);
     if (!s.f_status) s=fn_bind_names(text,&tokens,&codes,&heads,&fields,&slots,&local,
                                      &stmts,&nodes,&targets,&work,size,size);
+    if (!s.f_status && EMIT_MODE >= 5) {
+        ARRAY(ranges, CallRange, S_CallRange, heads.len);
+        ARRAY(calls, usize, size_t, size);
+        ARRAY(events, Visit, S_Visit, 2 * heads.len);
+        S_CallBudget plan={heads.len,size,2 * heads.len};
+        s=fn_call_ranges(text,&tokens,&heads,&targets,&local,&ranges,&calls,plan);
+        if (!s.f_status) s=fn_visit_plan(&heads,&ranges,&calls,&events,plan.f_events);
+        if (s.f_at) s.f_status=1; /* cycle, including calls in a skipped arm */
+        RELEASE(events);
+        RELEASE(calls);
+        RELEASE(ranges);
+    }
     if (!s.f_status) s=fn_check_profile(text,&tokens,&codes,&slots,&heads,&fields,
                                        &stmts,&nodes,&targets,&types,&local,&answers,
-                                       heads.len,true,&info,nodes.len,EMIT_RECORDS,EMIT_MODE>=3,EMIT_MODE>=4);
+                                       heads.len,true,&info,nodes.len,EMIT_RECORDS,EMIT_MODE);
     if (!s.f_status && fn_emit_module(text,&tokens,&heads,&fields,&stmts,&nodes,&targets,
                                  &types,&local,&answers,&info,&scratch,n,&out,capacity,EMIT_RECORDS,EMIT_MODE)) {
         code=0;

@@ -70,3 +70,14 @@ class Emitter(TestCase):
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertIn("loop shapes", p.stdout)
         self.assertIn("loops ok", p.stdout)
+
+    def test_direct_calls(self):
+        p = sp.run(
+            [sys.executable, "-S", LIB / "calls_check.py", "--smoke"],
+            text=True,
+            capture_output=True,
+            timeout=180,
+        )
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn("call boundaries ok", p.stdout)
+        self.assertIn("calls ok", p.stdout)

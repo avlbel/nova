@@ -12,12 +12,17 @@ struct Inference {
 }
 
 fn scalar_shape(text: String, tokens: &Array<Token>, s: Stmt, nodes: &Array<Expr>,
-                begin: usize, records: bool) -> bool {
+                begin: usize, records: bool, calls: bool) -> bool {
     if s.kind > 2 && s.kind != 5 && s.kind != 6 { return false }
     if s.ty != 0 && s.ty != s.at + 4 { return false }
     var i = begin
     while i < s.one {
         let x = nodes[i]
+        if calls && x.kind == 11 {
+            if x.count == 0 || x.count > 65 { return false }
+            i = i + 1
+            continue
+        }
         if x.kind == 8 {
             if !records || i + 1 != s.one { return false }
             i = i + 1
@@ -83,6 +88,39 @@ fn prepare_scalar(text: String, tokens: &Array<Token>, codes: &Array<usize>,
             p.atom = 1
             if spells(text, tokens[x.at], "!") { p.atom = 3 }
         }
+        if x.kind == 11 {
+            // Call children are the callee and its arguments, in source order.
+            // Collect the expected types from right to left without executing.
+            var head = i
+            var count = x.count - 1
+            while count > 0 {
+                head = info[head - 1].start
+                count = count - 1
+            }
+            head = head - 1
+            p.start = info[head].start
+            if nodes[head].kind == 4 {
+                let target = targets[nodes[head].at]
+                if target != 0 {
+                    let h = local[target - 1]
+                    let f = heads[h]
+                    if f.body != 0 && f.after - f.first == x.count - 1 {
+                        p.atom = types[fields.len + h].atom
+                        // A head id names a function, not a local temporary.
+                        info[head].rank = 1
+                        var end_arg = i
+                        var slot = f.after
+                        while slot > f.first {
+                            slot = slot - 1
+                            let arg = end_arg - 1
+                            info[arg].need = types[slot].atom + 1
+                            info[arg].parent = i
+                            end_arg = info[arg].start
+                        }
+                    }
+                }
+            }
+        }
         if x.kind == 12 {
             let op = tokens[x.data]
             p.rank = precedence(text.slice_bytes(op.start, op.end))
@@ -122,6 +160,20 @@ fn scalar_expr(text: String, tokens: &Array<Token>, codes: &Array<usize>,
         let x = nodes[i]
         let p = info[i]
         var atom = p.atom
+        if x.kind == 11 {
+            if atom == 0 { return verdict(5, 0, 0, 0) }
+            var begin_arg = p.start + 1
+            if from_child != end { begin_arg = from_child + 1 }
+            if begin_arg < i {
+                // At most 64 siblings. Descend into the next argument in
+                // source order. The return link was set in prepare_scalar.
+                var arg = i - 1
+                while info[arg].start > begin_arg { arg = info[arg].start - 1 }
+                i = arg
+                from_child = end
+                continue
+            }
+        }
         if x.kind == 12 {
             let right = i - 1
             let left = info[right].start - 1
