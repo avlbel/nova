@@ -1,0 +1,8 @@
+gcc definitions 13076 604b37e96e9e0bfc24215a1a2affacca654605161adb5a4a0b488ccd05ebf2a9 module 528216
+edges 58 limits 7
+mixed calls ok
+41328 {'ok': 23591, 'E_SYNTAX': 17106, 'outside': 553, 'E_RANGE_TYPE': 78} retained 57
+clang definitions 13076 604b37e96e9e0bfc24215a1a2affacca654605161adb5a4a0b488ccd05ebf2a9 module 299776
+edges 58 limits 7
+mixed calls ok
+41328 {'ok': 23591, 'E_SYNTAX': 17106, 'outside': 553, 'E_RANGE_TYPE': 78} retained 57
