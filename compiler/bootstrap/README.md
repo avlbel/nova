@@ -28,13 +28,14 @@ src=../examples/v01/choose.nova
 python3 -S ../nova01.py --library --inspect "$src" > "$out/ref.json"
 python3 -S "$out/plan/nova01.py" --library --inspect "$src" > "$out/new.json"
 cmp "$out/ref.json" "$out/new.json"
-cat lexer.nova names.nova fields.nova headers.nova literals.nova expr.nova program.nova bind.nova order.nova signature.nova projection.nova > "$out/library.nova"
+cat lexer.nova names.nova fields.nova headers.nova literals.nova expr.nova program.nova bind.nova order.nova signature.nova projection.nova locals.nova scalar.nova > "$out/library.nova"
 python3 -S subset.py "$out/library.nova"
 python3 -S ../nova01.py --library --emit-c "$out/library.nova" -o "$out/ref.c"
 python3 -S "$out/plan/nova01.py" --library --emit-c "$out/library.nova" -o "$out/new.c"
 cmp "$out/ref.c" "$out/new.c"
 python3 -S projection_check.py --smoke
 python3 -S projection_scope.py
+python3 -S scalar_check.py --smoke
 ```
 
 Совпадение C в этой проверке показывает, что опытная установка может обработать текущий исходник библиотеки. В [проверке повторной сборки](tree_cycle.py) `python3 -S tree_cycle.py --schedule` сравниваются три поколения C и расширения **для компонента до order включительно**. До B5 ещё нужны самостоятельные проверка тел, контроль памяти и выпуск кода на достаточном подмножестве языка.
@@ -43,5 +44,5 @@ python3 -S projection_scope.py
 
 1. [B0](B0.md) проверяет профиль после обычной компиляции. [B1](B1.md) задаёт токены и позиции. [B2](NAMES.md) присваивает коды написаниям имён. Одинаковое написание в разных областях ещё не означает одно объявление.
 2. [Заголовки](HEADERS.md), [литералы](LITERALS.md), [выражения](EXPR.md) и [операторы](PROGRAM.md) дают индексные таблицы целого файла. Их принимает [первый семантический проход](BIND.md). Затем [порядок вызовов](ORDER.md) отделяет построение зависимостей от момента первой ошибки.
-3. [Типы заголовков](SIGNATURE.md), [простой возврат](PROJECTION.md) и [локальные значения в ветках](LOCAL.md) проверяются отдельно. В рабочие установки из таблицы эти проходы пока не включены. Следом проверить бинарные выражения, начиная с пяти функций библиотеки, где только этот вид узлов выходит за границу прохода.
+3. [Типы заголовков](SIGNATURE.md), [простой возврат](PROJECTION.md) и [локальные значения в ветках](LOCAL.md) проверяются отдельно. В рабочие установки из таблицы эти проходы пока не включены. [Скалярные операции](SCALAR.md) позволили проверить девять функций целиком. Следом выпустить для них C11.
 4. Перед подключением следующего прохода проверять его по отдельному эталону. Для сборки повторять аудит всей команды, стоимость, пик памяти, приоритет ошибок и отрицательные случаи частичных отчётов. Команды --match в отчётах проверяют сохранённые данные. Для новых серий нужен отдельный путь.

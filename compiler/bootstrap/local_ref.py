@@ -8,13 +8,13 @@ class Failure(Exception):
     pass
 
 
-def profile(body):
+def profile(body, supported=None):
     for stmt in body:
         if stmt.op not in ("let", "var", "if", "return"):
             return False
         if stmt.op == "if":
             expr, yes, no = stmt.args
-            if not (profile(yes) and profile(no)):
+            if not (profile(yes, supported) and profile(no, supported)):
                 return False
         elif stmt.op == "return":
             (expr,) = stmt.args
@@ -24,6 +24,10 @@ def profile(body):
             _, hint, expr = stmt.args
             if hint and not hint.isidentifier():
                 return False
+        if supported:
+            if not supported(expr):
+                return False
+            continue
         if expr.op in ("id", "literal"):
             continue
         if expr.op != "field" or expr.args[0].op != "id":
@@ -32,13 +36,21 @@ def profile(body):
 
 
 class Expected(base.Expected):
+    supported = None
+
     def decision(self, tree, name):
         site, params, result, body = tree.functions[name]
-        if not profile(body):
+        if not profile(body, self.supported):
             return base.OUTSIDE
+        if self.supported:
+            if any(t.startswith("&") for t in params.values()):
+                return base.OUTSIDE
+            self.types["String"] = 4
         self.types["void"] = 0
 
         def value(expr, want, env):
+            if self.supported:
+                return self.scalar(tree, expr, want, env)
             first = self.index[expr.pos]
             if expr.op == "literal":
                 text = expr.args[0]
@@ -86,7 +98,7 @@ class Expected(base.Expected):
                     key, hint, expr = stmt.args
                     if key in env:
                         raise Failure(6, pos, 0, pos + 1)
-                    if hint == "String":
+                    if not self.supported and hint == "String":
                         raise Failure(*base.OUTSIDE)
                     if hint and hint not in self.types:
                         raise Failure(7, pos, 0, pos + 3)
@@ -123,7 +135,7 @@ class Expected(base.Expected):
             if kind in (0, 1):
                 continue
             word, pos = self.items[at]
-            other = self.items[detail][0] if kind in (3, 6, 7) else ""
+            other = self.items[detail][0] if kind in (3, 6, 7, 13) else ""
             if kind == 4:
                 message = f"expected {names[want]}, got {names[detail]}"
             else:
@@ -135,6 +147,9 @@ class Expected(base.Expected):
                     8: "unreachable statement",
                     9: "missing return",
                     10: "literal out of range",
+                    11: "invalid operands",
+                    12: "strings support == and !=",
+                    13: "unknown string field " + other,
                 }[kind]
             expected = ["E_TYPE", pos, message, ()]
             break

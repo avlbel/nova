@@ -1,0 +1,200 @@
+// Append to locals.nova. All indices are absolute in the B3 postorder.
+// start = first node of subtree, atom = provisional hint, then checked type.
+// missing encodes the token of the first unknown read while guessing, +1.
+// need is zero to infer, otherwise atom + 1 (one demands void).
+struct Inference {
+    start: usize
+    atom: usize
+    missing: usize
+    parent: usize
+    need: usize
+    rank: usize
+}
+
+fn scalar_shape(text: String, tokens: &Array<Token>, s: Stmt, nodes: &Array<Expr>,
+                begin: usize) -> bool {
+    if s.kind > 2 && s.kind != 5 && s.kind != 6 { return false }
+    if s.ty != 0 && s.ty != s.at + 4 { return false }
+    var i = begin
+    while i < s.one {
+        let x = nodes[i]
+        if x.kind == 5 {
+            if spells(text, tokens[x.at], "&") { return false }
+        } else {
+            if x.kind == 9 {
+                if nodes[i - 1].kind != 4 { return false }
+            } else {
+                if x.kind != 2 && x.kind != 3 && x.kind != 4 && x.kind != 12 {
+                    return false
+                }
+            }
+        }
+        i = i + 1
+    }
+    return true
+}
+
+fn member_type(codes: &Array<usize>, heads: &Array<Header>, fields: &Array<Field>,
+               types: &Array<Declared>, local: &Array<usize>, atom: usize,
+               name: usize) -> usize {
+    if atom < 5 { return 0 }
+    let record = heads[local[atom - 5]]
+    var j = record.first
+    while j < record.after {
+        if codes[fields[j].name] == codes[name] { return types[j].atom }
+        j = j + 1
+    }
+    return 0
+}
+
+// Compute potential hints. An unresolved id is deferred until the check
+// actually consults its hint or visits the name. Comparisons hide the
+// operand hints when the comparison itself is used as another operand.
+fn prepare_scalar(text: String, tokens: &Array<Token>, codes: &Array<usize>,
+                  heads: &Array<Header>, fields: &Array<Field>, types: &Array<Declared>,
+                  targets: &Array<usize>, local: &Array<usize>, nodes: &Array<Expr>,
+                  begin: usize, end: usize, info: &mut Array<Inference>) {
+    var i = begin
+    while i < end {
+        let x = nodes[i]
+        var p = Inference { start: i, atom: 0, missing: 0, parent: end, need: 0, rank: 0 }
+        if x.kind == 2 {
+            if !number_token(text, tokens[x.at]) { p.atom = 3 }
+        }
+        if x.kind == 3 { p.atom = 4 }
+        if x.kind == 4 {
+            let link = targets[x.at]
+            if link == 0 { p.missing = x.at + 1 } else { p.atom = local[link - 1] }
+        }
+        if x.kind == 9 {
+            let obj = info[i - 1]
+            p.start = i - 1
+            p.missing = obj.missing
+            p.atom = member_type(&codes, &heads, &fields, &types, &local, obj.atom, x.data)
+            if obj.atom == 4 { p.atom = 2 }
+        }
+        if x.kind == 5 {
+            p.start = info[i - 1].start
+            p.atom = 1
+            if spells(text, tokens[x.at], "!") { p.atom = 3 }
+        }
+        if x.kind == 12 {
+            let op = tokens[x.data]
+            p.rank = precedence(text.slice_bytes(op.start, op.end))
+            let rhs = info[i - 1]
+            let lhs = info[rhs.start - 1]
+            p.start = lhs.start
+            if p.rank <= 4 {
+                p.atom = 3
+            } else {
+                p.atom = lhs.atom
+                p.missing = lhs.missing
+                if lhs.atom == 0 && lhs.missing == 0 {
+                    p.atom = rhs.atom
+                    p.missing = rhs.missing
+                }
+            }
+        }
+        info[i] = p
+        i = i + 1
+    }
+}
+
+// Explicit depth-first traversal. The type of a checked left operand,
+// rather than its tentative hint, is required on the right. Every child
+// that is actually visited gets its final atom on successful exit.
+fn scalar_expr(text: String, tokens: &Array<Token>, codes: &Array<usize>,
+               heads: &Array<Header>, fields: &Array<Field>, types: &Array<Declared>,
+               targets: &Array<usize>, local: &Array<usize>, nodes: &Array<Expr>,
+               begin: usize, end: usize, want: usize, infer: bool,
+               info: &mut Array<Inference>) -> Projection {
+    prepare_scalar(text, &tokens, &codes, &heads, &fields, &types, &targets,
+                   &local, &nodes, begin, end, &mut info)
+    var i = end - 1
+    if !infer { info[i].need = want + 1 }
+    var from_child = end
+    loop {
+        let x = nodes[i]
+        let p = info[i]
+        var atom = p.atom
+        if x.kind == 12 {
+            let right = i - 1
+            let left = info[right].start - 1
+            if from_child == end {
+                var need: usize = 4
+                if p.rank > 2 {
+                    let a = info[left]
+                    let b = info[right]
+                    if a.missing != 0 { return verdict(2, a.missing - 1, 0, 0) }
+                    need = 0
+                    if a.atom != 0 {
+                        need = a.atom + 1
+                    } else {
+                        if b.missing != 0 { return verdict(2, b.missing - 1, 0, 0) }
+                        if b.atom != 0 {
+                            need = b.atom + 1
+                        } else {
+                            if p.rank > 4 { need = p.need }
+                        }
+                    }
+                }
+                info[left].need = need
+                info[left].parent = i
+                i = left
+                continue
+            }
+            let t = info[left].atom
+            if from_child == left {
+                if t == 4 && p.rank != 3 { return verdict(12, x.at, 0, 0) }
+                info[right].need = t + 1
+                info[right].parent = i
+                i = right
+                from_child = end
+                continue
+            }
+            if t > 4 || (t == 3 && p.rank > 3) { return verdict(11, x.at, 0, 0) }
+            atom = 3
+            if p.rank > 4 { atom = t }
+        }
+        if x.kind == 5 && from_child == end {
+            let child = nodes[i - 1]
+            if atom == 1 && child.kind == 2 && spells(text, tokens[child.at], "2147483648") {
+                info[i - 1].atom = 1
+            } else {
+                info[i - 1].need = atom + 1
+                info[i - 1].parent = i
+                i = i - 1
+                continue
+            }
+        }
+        if x.kind == 2 && atom == 0 {
+            let number = range_bound(text, tokens[x.at])
+            if !number.valid || (p.need != 3 && number.value > 2147483647) {
+                return verdict(10, x.at, 0, 0)
+            }
+            atom = 1
+            if p.need == 3 { atom = 2 }
+        }
+        if x.kind == 4 || x.kind == 9 {
+            if p.missing != 0 { return verdict(2, p.missing - 1, 0, 0) }
+            if x.kind == 4 {
+                if atom == 0 { return verdict(5, 0, 0, 0) }
+            } else {
+                let obj = info[i - 1].atom
+                if obj == 0 { return verdict(5, 0, 0, 0) }
+                if obj == 4 {
+                    let name = tokens[x.data]
+                    if !spells(text, name, "len") && !spells(text, name, "byte_len") {
+                        return verdict(13, x.at, 0, x.data)
+                    }
+                }
+                if atom == 0 { return verdict(3, x.at, 0, x.data) }
+            }
+        }
+        if p.need != 0 && atom + 1 != p.need { return verdict(4, x.at, p.need - 1, atom) }
+        info[i].atom = atom
+        if p.parent == end { return verdict(1, x.at, want, atom) }
+        from_child = i
+        i = p.parent
+    }
+}
