@@ -36,10 +36,26 @@ def supported(data):
     return True
 
 
-def jobs():
+def schedule_cases():
+    import order_ref
+    import order_check
+
+    for index, s in enumerate(chain([order_check.program()], order_ref.tricky())):
+        for mode in cli.COMMANDS:
+            for diag in (0, 1):
+                yield ("plan", index, -1), s.encode(), mode, diag
+
+
+def jobs(schedule=False):
     previous = None
     excluded = 0
-    for job in chain(extra(), tree_audit.programs(), cli.jobs(False), linear.quoted()):
+    for job in chain(
+        schedule_cases() if schedule else (),
+        extra(),
+        tree_audit.programs(),
+        cli.jobs(False),
+        linear.quoted(),
+    ):
         if job[1] != previous:
             previous = job[1]
             keep = supported(previous)
@@ -56,14 +72,19 @@ def main():
     opt = ArgumentParser()
     opt.add_argument("--index", type=int, default=0)
     opt.add_argument("--shards", type=int, default=1)
+    opt.add_argument("--schedule", action="store_true")
     args = opt.parse_args()
     assert 0 <= args.index < args.shards
     with tempfile.TemporaryDirectory() as work:
         root = Path(work)
         runs = [host.build(root / "python", None)]
         for cc in ("gcc", "clang"):
-            runs.append(tree_host.build(root / cc, cc, bindings=True))
-        cli.audit(root, False, args.index, args.shards, 0, None, runs, jobs())
+            runs.append(
+                tree_host.build(root / cc, cc, bindings=True, schedule=args.schedule)
+            )
+        cli.audit(
+            root, False, args.index, args.shards, 0, None, runs, jobs(args.schedule)
+        )
 
 
 if __name__ == "__main__":

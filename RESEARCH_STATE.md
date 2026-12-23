@@ -1,5 +1,9 @@
 # Исследования Nova — передача в Codex
 
+## 23 декабря 2026 года по UTC. B4 определяет очередность проверки в CLI
+
+После [#206](https://github.com/avlbel/nova/pull/206) `3298e5e`. [Результаты и команды](compiler/bootstrap/SCHEDULE.md) `339cd3c`. Из compiler/bootstrap выполнить `python3 -S schedule_check.py --smoke`, затем `python3 -S tree_time.py --schedule --match schedule-results` и с schedule-repeat. Все 4 680 общих команд совпали. Восстановление --partial первоначально потеряло visit, исправлено и проверено на 4 164 графах. Для 2 048 функций собран и исполнен C, при обратном ребре E_CYCLE вместо исчерпания стека Python. Время проверки order 0,9181–0,9382 к штатному Python, пик выше в 1,1420–1,1426 раза. Условное связывание за границей, B5 открыт. Все 886 тестов общего кандидата прошли. Следом проверить чтение параметра и поля в return на основе [типов заголовков](compiler/bootstrap/SIGNATURE.md), соблюдая порядок ошибок.
+
 ## 23 декабря 2026 года по UTC. Отдельная сборка B4 с разрешением имён
 
 После [#205](https://github.com/avlbel/nova/pull/205) `98b36ed`. [Установка и результаты](compiler/bootstrap/BOUND.md) `334c828`. Из compiler/bootstrap выполнить `python3 -S tree_host.py "$(mktemp -d)/compiler" --bindings`, проверка данных `python3 -S tree_time.py --bindings --match bound-results` и с bound-repeat. Сверены 4 266 общих команд, исключены 144 с условным связыванием. Первый проход на своём тексте до 1,0970 времени B3, повтор до 1,0451. Смена умолчания не обоснована. Проверить совместную сборку с порядком функций и восстановлением --partial.

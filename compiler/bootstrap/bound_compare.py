@@ -20,14 +20,26 @@ import tree_host
 import verify as v
 
 
-def compare(folder, count):
+def compare(folder, count, schedule):
     spec = spec_from_file_location("tree_adapter", folder / "tree_adapter.py")
     mod = module_from_spec(spec)
     spec.loader.exec_module(mod)
-    assert mod.BINDINGS
+    assert mod.BINDINGS and mod.SCHEDULE == schedule
+    extra = ()
+    if schedule:
+        import order_check
+        import order_ref
+
+        extra = chain(
+            [order_check.program(), "".join(f"struct T{i}{{}}" for i in range(4096))],
+            order_ref.tricky(),
+            order_ref.exhaustive(),
+            order_ref.generated(count, 2459),
+        )
     stats = Counter()
     saved = []
     items = chain(
+        extra,
         [bind_check.program(), program_check.program()],
         (s for _, s in v.corpus()),
         bind_samples.directed(),
@@ -56,6 +68,9 @@ def compare(folder, count):
             assert result.functions == expected.tree.functions
             assert result.records == expected.tree.records
             assert result.entities == expected.tree.entities
+            if schedule:
+                p = order_ref.Schedule(s)
+                assert result.events == [(kind, p.items[i][0]) for kind, i in p.events]
             links = result.bindings.links
             assert links.readonly and links.tolist() == expected.targets
             if j < 10 or j % 500 == 0:
@@ -87,20 +102,24 @@ def main():
     opt.add_argument("--sanitize", action="store_true")
     opt.add_argument("--child", type=Path)
     opt.add_argument("--cc", choices=("gcc", "clang"))
+    opt.add_argument("--schedule", action="store_true")
     args = opt.parse_args()
     if args.child:
-        compare(args.child, args.random)
+        compare(args.child, args.random, args.schedule)
         return
     with tempfile.TemporaryDirectory() as work:
         for cc in [args.cc] if args.cc else ["gcc", "clang"]:
             folder = Path(work) / cc
-            tree_host.build(folder, cc, args.sanitize, bindings=True)
+            tree_host.build(
+                folder, cc, args.sanitize, bindings=True, schedule=args.schedule
+            )
             env = host.instrument(cc) if args.sanitize else None
             sp.run(
                 [
                     sys.executable,
                     "-S",
                     __file__,
+                    *(["--schedule"] if args.schedule else []),
                     "--child",
                     str(folder),
                     "--random",
