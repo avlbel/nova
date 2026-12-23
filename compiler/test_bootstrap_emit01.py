@@ -19,3 +19,22 @@ class Emitter(TestCase):
         self.assertIn("conditions ok", p.stdout)
         self.assertIn("edges", p.stdout)
         self.assertIn("batch 1", p.stdout)
+
+    def test_checked_return(self):
+        p = sp.run(
+            [
+                sys.executable,
+                "-S",
+                LIB / "arithmetic_nested.py",
+                "--count",
+                "6",
+                "--rows",
+                "4",
+            ],
+            text=True,
+            capture_output=True,
+            timeout=180,
+        )
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn("edges 7 refused 8", p.stdout)
+        self.assertIn("cc ordinary 6 4", p.stdout)
