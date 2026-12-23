@@ -20,7 +20,13 @@
 
 [Локальные типы и выходы из веток](bootstrap/LOCAL.md) проверяются отдельно через `python3 -S bootstrap/local_check.py --smoke`. Применимость к целому модулю требует покрытия всех его функций.
 
-[Скалярные операции B4](bootstrap/SCALAR.md) проверяют 9 из 61 собственных функций. Из bootstrap выполнить `python3 -S scalar_scope.py`. Проход пока доступен только в отдельной библиотеке.
+[Скалярные операции B4](bootstrap/SCALAR.md) проверили 9 из 61 собственных функций в первом опыте. Из bootstrap выполнить `python3 -S scalar_scope.py`. Проход используется малым генератором emit.
+
+[Первый выпуск C11 на Nova](bootstrap/EMIT.md) подключён к отдельной копии CLI. Из bootstrap выполнить `out=$(mktemp -d)` и `python3 -S emit_host.py "$out/compiler"`. В ней девять определений C для самого фронтенда выпущены генератором на Nova. Он также доступен отдельно как emit в каталоге установки.
+
+[Конструкторы записей](bootstrap/RECORD.md) довели покрытие проверки тел до 12 из 63 функций. Из bootstrap выполнить `python3 -S record_check.py --smoke`.
+
+[Вариант с передачей записей по значению](bootstrap/EMIT_RECORD.md) создаётся из bootstrap через `out=$(mktemp -d)` и `python3 -S emit_host.py "$out/compiler" --records`. При повторной сборке генератора на Nova получены определения 12 функций, в расширении парсера используются 11.
 
 ```sh
 python3 nova01.py --check examples/v01/compact.nova

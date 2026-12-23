@@ -186,8 +186,8 @@ def compile_one(folder, src, cc, llvm=False, san=False):
     return exe
 
 
-def apps(folder, src, n, san):
-    pair = checks(src, n)
+def apps(folder, src, n, san, checker=checks):
+    pair = checker(src, n)
     for cc in ("gcc", "clang"):
         for code in pair["c11"]:
             yield compile_one(folder, code, cc, san=san)
@@ -196,8 +196,8 @@ def apps(folder, src, n, san):
             yield compile_one(folder, code, "gcc", llvm=True)
 
 
-def execute(folder, src, count, tests, expected, san):
-    for exe in apps(folder, src, count, san):
+def execute(folder, src, count, tests, expected, san, checker=checks):
+    for exe in apps(folder, src, count, san, checker):
         proc = sp.run([exe], input=tests, capture_output=True, timeout=20)
         assert not proc.returncode and not proc.stderr and proc.stdout == expected, (
             proc.returncode,
@@ -205,7 +205,7 @@ def execute(folder, src, count, tests, expected, san):
         )
 
 
-def all_a(folder, san):
+def all_a(folder, san, checker=checks):
     raw = bytearray()
     for n in range(6):
         for x in range(8**n):
@@ -214,11 +214,11 @@ def all_a(folder, san):
     expected = b"".join(struct.pack("<Q", v) for v in matrix.judge.expected("A"))
     docs = matrix.inputs()
     for name in matrix.SOURCES:
-        execute(folder, docs["A", name], 2, raw, expected, san)
+        execute(folder, docs["A", name], 2, raw, expected, san, checker)
     print("A", len(docs) // 4, len(raw) // 24, sha256(expected).hexdigest(), flush=True)
 
 
-def extra(folder, rng, count, san):
+def extra(folder, rng, count, san, checker=checks):
     words = {
         0,
         1,
@@ -257,11 +257,11 @@ def extra(folder, rng, count, san):
             expected.extend(struct.pack("<Q", val))
         digest.update(s.encode())
         digest.update(expected)
-        execute(folder, s, 2, tests, expected, san)
+        execute(folder, s, 2, tests, expected, san, checker)
     print("extra", count, len(rows), digest.hexdigest(), flush=True)
 
 
-def traps(folder, san):
+def traps(folder, san, checker=checks):
     for s, n, x, why in [
         (text(initial=MAX), 0, 1, "overflow"),
         (text(div=0), 0, 1, "zero divisor"),
@@ -270,7 +270,7 @@ def traps(folder, san):
         (text(after="acc=acc-99"), 2, 0, "overflow"),
     ]:
         first = None
-        for exe in apps(folder, s, n, san):
+        for exe in apps(folder, s, n, san, checker):
             r = sp.run([exe, str(x), "3", "1"], capture_output=True, timeout=4)
             assert (
                 r.returncode == -signal.SIGABRT

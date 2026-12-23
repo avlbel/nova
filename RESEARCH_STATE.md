@@ -1,5 +1,25 @@
 # Исследования Nova — передача в Codex
 
+## 23 декабря 2026 года по UTC. Передача записей и смешанный фронтенд
+
+После [#219](https://github.com/avlbel/nova/pull/219) `6f64ddc`. [Выдача записей](compiler/bootstrap/EMIT_RECORD.md) `de70ced`, ABI `a87a023`, время `612d446`, команды `25e6f9c`. В повторной сборке emit получены определения 12 функций, в расширении парсера 11. Пройдены 892 теста и 4 716 команд на установку. Из compiler/bootstrap выполнить `python3 -S emit_abi.py --smoke` и `python3 -S tree_time.py --records --match record-results`. Включение только через emit_host.py --records. Сначала устранить предупреждение Clang в if, затем проверить арифметику в генераторе с учётом порядка и места первой ошибки.
+
+## 23 декабря 2026 года по UTC. Конструкторы записей B4
+
+После [#218](https://github.com/avlbel/nova/pull/218) `adcb108`. [Проверка состава и значений](compiler/bootstrap/RECORD.md) `ab404d0`, [данные](compiler/bootstrap/record-audit.txt) `511a3b6`. Из compiler/bootstrap выполнить `python3 -S record_check.py --smoke`. 891 тест прошёл, проверяются 12 из 63 функций. Следом сверить ABI объявлений и передачу записей по значению, затем расширить смешанную сборку. Прежняя установка использует девять определений C от Nova.
+
+## 23 декабря 2026 года по UTC. Первый выпуск C11 самой Nova
+
+После [#216](https://github.com/avlbel/nova/pull/216) `7f7809e`. [Повторная сборка девяти функций](compiler/bootstrap/EMIT.md) `4b39e96`, измерения `fdfba95`, проверка `0497eaa`. 4 716 команд совпали с Python. 890 тестов прошли. Из compiler/bootstrap выполнить `python3 -S emit_check.py --smoke` или `python3 -S tree_time.py --emit --match emit-results`. Время полной команды близко к --schedule, дороже установка. Далее проверить на Nova состав и типы полей записи, затем ABI до расширения генератора. Обычная команда пока не использует этот путь.
+
+## 23 декабря 2026 года по UTC. Контроль расположения двух копий
+
+После [#216](https://github.com/avlbel/nova/pull/216) `7f7809e`. [Проверены роли и позиции](compiler/versus_c/decay/PLACE.md) `f7f2833`, данные `696ef95`. Из compiler/versus_c/decay выполнить `python3 -S place.py --match placement`. На агентской A подтверждён выигрыш LLVM от выбора. Для GCC в C11 по-прежнему отставание от C минимум 27% по исходным медианам. До интеграции разобрать 23 перехода GCC, сохранив контроль разброса. Для B4 остаётся первый выпуск C11 на Nova.
+
+## 23 декабря 2026 года по UTC. Выбор общей прибавки
+
+После [#215](https://github.com/avlbel/nova/pull/215) `4615ccd`. [Выбор в двух ветках](compiler/versus_c/decay/CHOICE.md) `dac6ef4`, измерения `d5fb823`, машинный код `30857a4`. Из compiler/versus_c/decay выполнить `python3 -S choose_check.py --match choice-results`. В прямом LLVM агентская A и digits укладываются в 1,10 к C. На dependent осталось 1,1133. В C11 после Clang время менялось даже при одинаковом машинном коде. Перед переносом измерить шум и перестановку адресов одинаковых функций. Для B4 остаётся первый выпуск C11 на Nova.
+
 ## 23 декабря 2026 года по UTC. Верхняя граница прибавок в цикле
 
 После [#214](https://github.com/avlbel/nova/pull/214) `94db20a`. [Изолированный опыт](compiler/versus_c/decay/README.md) `ea3602b`, пилот `6faf5ee` и измерения `d70fe7c`. Из compiler/versus_c/decay выполнить `python3 -S measure.py --match results`. Ручная A в пределах 1,10 к C. Осталось проверить переносимость на агентские формы, условный выбор значения в двух ветках и замедление LLVM на digits. CLI не изменён. Для B4 следующий шаг — первый выпуск C11 на Nova.
