@@ -267,6 +267,21 @@ class Emitter(TestCase):
                     "signature projection locals scalar emit arithmetic".split()
                 )
 
+            kit = Path(work) / "portable compiler"
+            p = sp.run(
+                ["bash", LIB / "build_b4.sh", "--seed", folder / "emit", kit],
+                capture_output=True,
+                timeout=240,
+            )
+            self.assertEqual(p.returncode, 0, p.stderr)
+            wrapper = ["bash", kit / "c11.sh", "--diagnostics=json"]
+            ok = sp.run(wrapper, input=src, capture_output=True, timeout=30)
+            self.assertEqual((ok.returncode, ok.stderr), (0, b""))
+            self.assertTrue(ok.stdout == (folder / "bootstrap.c").read_bytes())
+            bad = sp.run(wrapper, input=b"fn f(", capture_output=True, timeout=30)
+            self.assertEqual((bad.returncode, bad.stdout), (2, b""))
+            self.assertIn(b'"code":"E_SYNTAX"', bad.stderr)
+
     def test_driver_diagnostics(self):
         p = sp.run(
             [sys.executable, "-S", LIB / "driver_check.py", "--smoke"],
