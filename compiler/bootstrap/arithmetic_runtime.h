@@ -37,4 +37,3 @@ static inline size_t nv_unsigned(size_t x, char op, size_t y, const char *site) 
     }
     nv_stop(site, "overflow");
 }
-

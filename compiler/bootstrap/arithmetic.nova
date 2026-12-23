@@ -185,4 +185,3 @@ fn emit_arithmetic(text: String, tokens: &Array<Token>, heads: &Array<Header>,
     }
     return j == stmts.len
 }
-
