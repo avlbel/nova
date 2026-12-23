@@ -16,8 +16,14 @@ import tree_host
 import verify as v
 
 
-def jobs():
-    for index, s in enumerate((emit_check.library(), emit_check.program())):
+def jobs(samples=None):
+    if samples is None:
+        texts = (emit_check.library(), emit_check.program())
+    else:
+        # Keep the compiler under test current. Only the two input texts change.
+        texts = tuple((samples / name).read_bytes().decode("utf-8")
+                      for name in ("library.nova", "generator.nova"))
+    for index, s in enumerate(texts):
         for mode in cli.COMMANDS:
             for diag in (0, 1):
                 yield ("emit", index, -1), s.encode(), mode, diag
@@ -153,6 +159,7 @@ def main():
         raise SystemExit("use Python without -O")
     opt = ArgumentParser()
     opt.add_argument("--sanitize", action="store_true")
+    opt.add_argument("--samples", type=Path, help="directory with fixed CLI input texts")
     opt.add_argument("--random", type=int, default=20000)
     mode = opt.add_mutually_exclusive_group()
     mode.add_argument("--records", action="store_true")
@@ -164,6 +171,8 @@ def main():
     mode.add_argument("--push", action="store_true")
     mode.add_argument("--places", action="store_true")
     args = opt.parse_args()
+    if args.samples and args.sanitize:
+        opt.error("--samples is only used for the non-instrumented CLI comparison")
     with tempfile.TemporaryDirectory() as work:
         root = Path(work)
         runs = [host.build(root / "python", None)]
@@ -193,7 +202,7 @@ def main():
                     root / "clang" / file
                 ).read_bytes()
         if not args.sanitize:
-            cli.audit(root, False, 0, 1, 0, None, runs, jobs())
+            cli.audit(root, False, 0, 1, 0, None, runs, jobs(args.samples))
 
 
 if __name__ == "__main__":
