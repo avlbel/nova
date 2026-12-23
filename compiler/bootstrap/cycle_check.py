@@ -14,7 +14,7 @@ SOURCE = """struct Pair { x: i32
     y: i32 }
 fn front(p:Pair)->i32 { return mid(p) }
 fn parent(x:String)->usize { return unsupported(x) }
-fn unsupported(x:String)->usize { return x.byte(0) }
+fn unsupported(x:String)->usize { return x.slice_bytes(0,x.byte_len).byte(0) }
 
 // The position of each error must survive selection.
 fn mid(p:Pair)->i32 {
@@ -59,6 +59,50 @@ int main(int argc, char **argv){
     assert first[2].startswith(b"11:29:") and first[2].endswith(b"zero divisor\n")
     assert second[0] == -signal.SIGABRT and second[2].startswith(b"9:")
     print("mixed calls ok", flush=True)
+
+
+def slices(root, exe, cc, san):
+    source = """struct Bound {lo:usize
+hi:usize}
+fn width(x:String,r:Bound)->usize{
+    let part=x.slice_bytes(r.lo,r.hi)
+    return part.len
+}
+fn size(x:String,r:Bound)->usize{
+    return width(x,r)+x.byte_len
+}
+"""
+    selected, definitions = call_module(source, exe, require_all=True)
+    assert list(selected) == ["width", "size"]
+    mixed = emit_host.assemble(
+        source, definitions, records=True, calls=selected, views=True
+    )
+    try:
+        call_module(SOURCE, exe, require_all=True)
+    except ValueError as exc:
+        assert str(exc) == "unsupported value function: unsupported"
+    else:
+        raise AssertionError("ignored incomplete coverage")
+    main = r"""
+int main(int argc, char **argv){
+    (void)argv;
+    S_Bound r = {argc == 1 ? 0 : 1, argc > 2 ? SIZE_MAX : 2};
+    return fn_size((NString){(const uint8_t *)"\320\226",2},r) != 3;
+}
+"""
+    outcomes = []
+    for program in (v.check(source), mixed):
+        unit = probe.build(root, cc, program + main, san)
+        outcomes.append([probe.observe(unit, ["1"] * i) for i in range(3)])
+    assert outcomes[0] == outcomes[1], outcomes
+    assert outcomes[0][0] == (0, b"", b"")
+    for result, why in zip(
+        outcomes[0][1:], ("UTF-8 boundary", "string slice bounds"), strict=True
+    ):
+        assert result == (-signal.SIGABRT, b"", f"4:14: Nova trap: {why}\n".encode()), (
+            result
+        )
+    print("mixed views ok", flush=True)
 
 
 if __name__ == "__main__":

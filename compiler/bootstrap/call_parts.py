@@ -7,7 +7,7 @@ from compiler01 import Compiler
 import emit_check
 
 
-def call_module(source, exe):
+def call_module(source, exe, *, require_all=False):
     # Python still validates the full module. Try callees before callers but
     # preserve declaration order in each request to the standalone emitter.
     compiler = Compiler(source)
@@ -48,6 +48,8 @@ def call_module(source, exe):
             raise ValueError("split bootstrap library before adding functions")
         run = sp.run([exe], input=sample.encode(), capture_output=True, timeout=30)
         if run.returncode == 2 and not run.stderr and not run.stdout:
+            if require_all:
+                raise ValueError("unsupported value function: " + name)
             continue
         if run.returncode or run.stderr or not run.stdout:
             raise ValueError(("emitter error", name, run.returncode, run.stderr[:300]))

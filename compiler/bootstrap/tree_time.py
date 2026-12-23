@@ -28,6 +28,7 @@ WITH_SCHEDULE = ("python", "bound", "plan", "bound-clang", "plan-clang")
 WITH_EMIT = ("python", "plan", "emit", "plan-clang", "emit-clang")
 WITH_RECORDS = ("python", "emit", "records", "emit-clang", "records-clang")
 WITH_CALLS = ("python", "records", "calls", "records-clang", "calls-clang")
+WITH_VIEWS = ("python", "calls", "views", "calls-clang", "views-clang")
 WITH_BINDINGS = ("python", "tree", "bound", "clang", "bound-clang")
 OLD = "19e01ed9148bc0c98162064466a2161e2ea70af8"
 DIGEST = "7d37cba96e37ac61bd1db163b2c60cd3c0bc02eb6045cd87af3591c4b5134030"
@@ -50,17 +51,17 @@ def inputs(keys=KEYS):
             "escaped",
         )
     }
-    if keys in (WITH_BINDINGS, WITH_SCHEDULE, WITH_EMIT, WITH_RECORDS, WITH_CALLS):
+    if keys in (WITH_BINDINGS, WITH_SCHEDULE, WITH_EMIT, WITH_RECORDS, WITH_CALLS, WITH_VIEWS):
         import bind_check
 
         docs["binder"] = bind_check.program()
-    if keys in (WITH_SCHEDULE, WITH_EMIT, WITH_RECORDS, WITH_CALLS):
+    if keys in (WITH_SCHEDULE, WITH_EMIT, WITH_RECORDS, WITH_CALLS, WITH_VIEWS):
         import order_check
         import order_ref
 
         docs["order"] = order_check.program()
         docs["chain"] = order_ref.long_chain(256, False)
-    if keys in (WITH_EMIT, WITH_RECORDS, WITH_CALLS):
+    if keys in (WITH_EMIT, WITH_RECORDS, WITH_CALLS, WITH_VIEWS):
         import emit_check
 
         docs["emit"] = emit_check.program()
@@ -80,7 +81,7 @@ def install(root, keys):
         start = perf_counter_ns()
         if k in ("python", "lexer"):
             cli = host.build(folder, "gcc" if k == "lexer" else None)
-        elif k.removesuffix("-clang") in ("emit", "records", "calls"):
+        elif k.removesuffix("-clang") in ("emit", "records", "calls", "views"):
             import emit_host
 
             cli = emit_host.build(
@@ -88,6 +89,7 @@ def install(root, keys):
                 "clang" if k.endswith("-clang") else "gcc",
                 records=k.startswith("records"),
                 calls=k.startswith("calls"),
+                views=k.startswith("views"),
             )
         else:
             cc = "gcc" if k in ("tree", "old", "bound", "plan") else "clang"
@@ -213,7 +215,7 @@ def verify(save, rounds, keys=KEYS):
     assert [row[0] for row in env["build"]] == list(keys)
     docs = env["docs"]
     samples = inputs(keys)
-    if keys in (WITH_EMIT, WITH_RECORDS, WITH_CALLS) and sha256(samples["emit"].encode()).hexdigest() != docs["emit"]["source"]:
+    if keys in (WITH_EMIT, WITH_RECORDS, WITH_CALLS, WITH_VIEWS) and sha256(samples["emit"].encode()).hexdigest() != docs["emit"]["source"]:
         samples["emit"] = historical_emitter(env["revision"])
     assert list(docs) == list(samples)
     for name, doc in docs.items():
@@ -267,6 +269,10 @@ def verify(save, rounds, keys=KEYS):
                         targets.append(
                             (k.replace("calls", "records"), k + "-records")
                         )
+                    if keys == WITH_VIEWS and k in ("views", "views-clang"):
+                        targets.append(
+                            (k.replace("views", "calls"), k + "-calls")
+                        )
                     for baseline, label in targets:
                         times, memory = zip(
                             *(
@@ -311,6 +317,7 @@ if __name__ == "__main__":
     mode.add_argument("--emit", action="store_true", help="compare the mixed C build")
     mode.add_argument("--records", action="store_true", help="compare generated record functions")
     mode.add_argument("--calls", action="store_true", help="compare generated calls")
+    mode.add_argument("--views", action="store_true", help="compare generated views")
     args = p.parse_args()
     keys = WITH_OLD if args.sparse else WITH_BINDINGS if args.bindings else KEYS
     if args.schedule:
@@ -321,6 +328,8 @@ if __name__ == "__main__":
         keys = WITH_RECORDS
     if args.calls:
         keys = WITH_CALLS
+    if args.views:
+        keys = WITH_VIEWS
     rounds = 1 if args.small else ROUNDS
     if args.new:
         with tempfile.TemporaryDirectory() as work:
