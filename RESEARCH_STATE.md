@@ -1,5 +1,9 @@
 # Исследования Nova — передача в Codex
 
+## 23 декабря 2026 года по UTC. Верхняя граница прибавок в цикле
+
+После [#214](https://github.com/avlbel/nova/pull/214) `94db20a`. [Изолированный опыт](compiler/versus_c/decay/README.md) `ea3602b`, пилот `6faf5ee` и измерения `d70fe7c`. Из compiler/versus_c/decay выполнить `python3 -S measure.py --match results`. Ручная A в пределах 1,10 к C. Осталось проверить переносимость на агентские формы, условный выбор значения в двух ветках и замедление LLVM на digits. CLI не изменён. Для B4 следующий шаг — первый выпуск C11 на Nova.
+
 ## 23 декабря 2026 года по UTC. Скалярные операции на Nova
 
 После [#213](https://github.com/avlbel/nova/pull/213) `45ad253`. [B4](compiler/bootstrap/SCALAR.md) `f13ad8b`, [данные](compiler/bootstrap/scalar-audit.txt) `ce8e1ce`. Полностью покрыты 258 168 модулей основной серии и девять собственных функций. 889 тестов прошли. Из compiler/bootstrap выполнить `python3 -S scalar_check.py --smoke` и `python3 -S scalar_scope.py`. Следом генерация C11 на Nova для этого подмножества с проверкой на реальной сборке, затем конструкторы записей. Обычная и опытные команды проверяют типы на Python. Для автоматов остаётся оценка суммы по убывающему слову.
