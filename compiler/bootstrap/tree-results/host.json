@@ -1,0 +1,82 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": [
+    0
+  ],
+  "python": "3.12.14",
+  "revision": "590a5e4b5f94f1220d7a10d519746412e1ea2e6b",
+  "build": [
+    [
+      "python",
+      7662742,
+      0
+    ],
+    [
+      "lexer",
+      310610612,
+      21104
+    ],
+    [
+      "tree",
+      1326868664,
+      64016
+    ],
+    [
+      "clang",
+      854681675,
+      63704
+    ]
+  ],
+  "seed": 2241,
+  "rounds": 32,
+  "docs": {
+    "small": {
+      "size": 41,
+      "source": "aee796e2573affecc85951c88720fa4275ffc66304dbadf2cbc43d7f51b48d04",
+      "hot": "553bc671582874be48371426836a4f8642c75272e58aabb9e6f398bac16d57cd",
+      "cli": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "self": {
+      "size": 4432,
+      "source": "f4da880a714bc896c8c17005909a5c2c59cc9f8d25881defa5cf911c672862bf",
+      "hot": "21c8b7174a1645b75b00ecb12006403b0faa70cd0f3c9aceb2daed8b3f6933cf",
+      "cli": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "program": {
+      "size": 37370,
+      "source": "6ab29336f6c853e0c0223427af594ca4d46e217d5fef8db15934cfcee700169d",
+      "hot": "d29854f90763ea41ee02927d4e37b5a4155783e5b325ee1d024352d6a9839c37",
+      "cli": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lib64": {
+      "size": 2732,
+      "source": "a8bbd07bf6115bdda2a36e1dfa3bcebf9461a99567b716ffd76827e86f5b6684",
+      "hot": "23088df3be852157fdbb198a4407aacc8437490d80c0a0ae08df797a036e40ae",
+      "cli": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lib1024": {
+      "size": 45908,
+      "source": "8c0a774a7a103507b687e24919ed8c30b82620ba891fb38b589eccf0e2255eda",
+      "hot": "db2c0011fea3e09fe77d13cf1b857c2293e9b9e5d385cdf98647df21842321f0",
+      "cli": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "early": {
+      "size": 65537,
+      "source": "3b4f877ac98009504091d83e7f8fd9d3c89b5ae3a7b42bfafd2ac63214738af5",
+      "hot": "a1265bdcf425aa8c31c4281a0c112387f365971d4ce713f3cf5fd13bf76cf06f",
+      "cli": "aa209a854bb2cae9daebeb57a58d3cfab66dd66b3689eea24ed042f33beb9e02"
+    },
+    "bad4096": {
+      "size": 4097,
+      "source": "c5ee762ab2ea714ec320b6891a42a60673b1e53333a57700527a501ed8eb9e79",
+      "hot": "a1265bdcf425aa8c31c4281a0c112387f365971d4ce713f3cf5fd13bf76cf06f",
+      "cli": "aa209a854bb2cae9daebeb57a58d3cfab66dd66b3689eea24ed042f33beb9e02"
+    },
+    "escaped": {
+      "size": 35754,
+      "source": "9b27f3e2d9ce55feb098685d4b7dd4958a2f8984a9818c98a076c27317461cdc",
+      "hot": "afb9b990ea84a76755e80565da595a8cc2abf0943e1e5872cdefbde18efda975",
+      "cli": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}
