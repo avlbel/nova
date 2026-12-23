@@ -68,7 +68,7 @@ def compile_source(exe, src, ok=True, cap=None):
     return r.stdout.decode("ascii")
 
 
-def edge_cases():
+def edge_cases(calls=False):
     def nested(n):
         return (
             "fn n(x:bool)->usize{" + "if x{" * n + "return 0" + "}" * n + "\nreturn 1}"
@@ -90,7 +90,7 @@ def edge_cases():
 
     for func, n in [
         (nested, 64),
-        (prefix, 64),
+        (prefix, 255 if calls else 64),
         (string, 1024),
         (params, 64),
         (name, 48),
@@ -122,9 +122,15 @@ def edge_cases():
         "fn f()->bool{return false && x}",
         "fn f(x:bool)->bool{let x=false\nreturn x}",
     ):
-        yield s, False
+        ok = calls and s in (
+            "fn f(x:usize)->usize{return x+1}",
+            "fn f()->i32{return -1}",
+            "fn f()->bool{var b=true\nb=false\nreturn b}",
+            "fn f()->bool{while true {return true}\nreturn false}",
+        )
+        yield s, ok
         if s:
-            yield valid + "\n" + s, False
+            yield valid + "\n" + s, ok
     for raw in (
         b"\x80",
         b"\xf0",
@@ -137,8 +143,8 @@ def edge_cases():
         yield valid.encode() + b"//" + raw, False
 
 
-def reject(runners, records=False):
-    cases = list(edge_cases())
+def reject(runners, records=False, calls=False):
+    cases = list(edge_cases(calls))
     for exe in runners.values():
         for src, ok in cases:
             compile_source(

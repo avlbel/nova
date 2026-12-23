@@ -81,3 +81,13 @@ class Emitter(TestCase):
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertIn("call boundaries ok", p.stdout)
         self.assertIn("calls ok", p.stdout)
+
+    def test_mixed_calls(self):
+        p = sp.run(
+            [sys.executable, "-S", LIB / "cycle_check.py"],
+            text=True,
+            capture_output=True,
+            timeout=180,
+        )
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn("mixed calls ok", p.stdout)

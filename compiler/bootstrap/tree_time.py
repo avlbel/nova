@@ -27,6 +27,7 @@ WITH_OLD = ("python", "old", "tree", "prior", "clang")
 WITH_SCHEDULE = ("python", "bound", "plan", "bound-clang", "plan-clang")
 WITH_EMIT = ("python", "plan", "emit", "plan-clang", "emit-clang")
 WITH_RECORDS = ("python", "emit", "records", "emit-clang", "records-clang")
+WITH_CALLS = ("python", "records", "calls", "records-clang", "calls-clang")
 WITH_BINDINGS = ("python", "tree", "bound", "clang", "bound-clang")
 OLD = "19e01ed9148bc0c98162064466a2161e2ea70af8"
 DIGEST = "7d37cba96e37ac61bd1db163b2c60cd3c0bc02eb6045cd87af3591c4b5134030"
@@ -49,17 +50,17 @@ def inputs(keys=KEYS):
             "escaped",
         )
     }
-    if keys in (WITH_BINDINGS, WITH_SCHEDULE, WITH_EMIT, WITH_RECORDS):
+    if keys in (WITH_BINDINGS, WITH_SCHEDULE, WITH_EMIT, WITH_RECORDS, WITH_CALLS):
         import bind_check
 
         docs["binder"] = bind_check.program()
-    if keys in (WITH_SCHEDULE, WITH_EMIT, WITH_RECORDS):
+    if keys in (WITH_SCHEDULE, WITH_EMIT, WITH_RECORDS, WITH_CALLS):
         import order_check
         import order_ref
 
         docs["order"] = order_check.program()
         docs["chain"] = order_ref.long_chain(256, False)
-    if keys in (WITH_EMIT, WITH_RECORDS):
+    if keys in (WITH_EMIT, WITH_RECORDS, WITH_CALLS):
         import emit_check
 
         docs["emit"] = emit_check.program()
@@ -79,10 +80,15 @@ def install(root, keys):
         start = perf_counter_ns()
         if k in ("python", "lexer"):
             cli = host.build(folder, "gcc" if k == "lexer" else None)
-        elif k in ("emit", "emit-clang", "records", "records-clang"):
+        elif k.removesuffix("-clang") in ("emit", "records", "calls"):
             import emit_host
 
-            cli = emit_host.build(folder, "clang" if k.endswith("-clang") else "gcc",records=k.startswith("records"))
+            cli = emit_host.build(
+                folder,
+                "clang" if k.endswith("-clang") else "gcc",
+                records=k.startswith("records"),
+                calls=k.startswith("calls"),
+            )
         else:
             cc = "gcc" if k in ("tree", "old", "bound", "plan") else "clang"
             adapter = baseline if k in ("old", "prior") else None
@@ -207,7 +213,7 @@ def verify(save, rounds, keys=KEYS):
     assert [row[0] for row in env["build"]] == list(keys)
     docs = env["docs"]
     samples = inputs(keys)
-    if keys in (WITH_EMIT, WITH_RECORDS) and sha256(samples["emit"].encode()).hexdigest() != docs["emit"]["source"]:
+    if keys in (WITH_EMIT, WITH_RECORDS, WITH_CALLS) and sha256(samples["emit"].encode()).hexdigest() != docs["emit"]["source"]:
         samples["emit"] = historical_emitter(env["revision"])
     assert list(docs) == list(samples)
     for name, doc in docs.items():
@@ -257,6 +263,10 @@ def verify(save, rounds, keys=KEYS):
                         targets.append(
                             ("emit" if k == "records" else "emit-clang", k + "-emit")
                         )
+                    if keys == WITH_CALLS and k in ("calls", "calls-clang"):
+                        targets.append(
+                            (k.replace("calls", "records"), k + "-records")
+                        )
                     for baseline, label in targets:
                         times, memory = zip(
                             *(
@@ -300,6 +310,7 @@ if __name__ == "__main__":
     mode.add_argument("--schedule", action="store_true", help="compare B4 visit order")
     mode.add_argument("--emit", action="store_true", help="compare the mixed C build")
     mode.add_argument("--records", action="store_true", help="compare generated record functions")
+    mode.add_argument("--calls", action="store_true", help="compare generated calls")
     args = p.parse_args()
     keys = WITH_OLD if args.sparse else WITH_BINDINGS if args.bindings else KEYS
     if args.schedule:
@@ -308,6 +319,8 @@ if __name__ == "__main__":
         keys = WITH_EMIT
     if args.records:
         keys = WITH_RECORDS
+    if args.calls:
+        keys = WITH_CALLS
     rounds = 1 if args.small else ROUNDS
     if args.new:
         with tempfile.TemporaryDirectory() as work:
