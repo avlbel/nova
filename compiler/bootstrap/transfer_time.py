@@ -2,6 +2,7 @@
 
 from argparse import ArgumentParser
 import csv
+import gc
 from hashlib import sha256
 from importlib.util import module_from_spec, spec_from_file_location
 import json
@@ -220,6 +221,7 @@ def measure(save):
                     mod.restore = impl.restore
                     actual = run(mod.Parser, text)
                     assert actual == expected and digest(actual) == docs[name]["hot"]
+                    gc.collect()
                     tracemalloc.start()
                     run(mod.Parser, text)
                     peaks[key] = tracemalloc.get_traced_memory()[1]
@@ -233,6 +235,7 @@ def measure(save):
                 text = texts[name]
                 mod.restore = mods[key].restore
                 mod._native.parse = lambda _, value=saved[name]: value
+                gc.collect()
                 run(mod.Parser, text)
                 start = perf_counter_ns()
                 for _ in range(n):
