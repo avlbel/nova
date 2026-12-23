@@ -6,6 +6,8 @@
 
 Первый потребитель потока — [индекс имён](bootstrap/NAMES.md). Фрагменты этой библиотеки компонуются в одном исходнике перед передачей компилятору.
 
+Первый участок [парсера B3](bootstrap/FIELDS.md) сопоставляет списки полей и параметров с эталоном и обрабатывает вложенные контейнеры без рекурсии.
+
 ```sh
 python3 nova01.py --check examples/v01/compact.nova
 python3 nova01.py --inspect --library examples/v01/choose.nova

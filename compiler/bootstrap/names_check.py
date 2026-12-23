@@ -101,9 +101,9 @@ def oracle(source):
     return codes, first
 
 
-def build(root, smoke, sanitize):
+def build(root, smoke, sanitize, component=program, probe="names_probe.c"):
     src = root / "b2.nova"
-    src.write_text(program())
+    src.write_text(component())
     base = v.check(src.read_text())
     out = {}
     for mode in ("plain", "ir"):
@@ -134,7 +134,7 @@ def build(root, smoke, sanitize):
                     flags += ["-resource-dir", os.environ["CLANG_SAN_RESOURCE"]]
             out[name] = root / name
             sp.run(
-                [cc, *flags, "-I", root, v.HERE / "names_probe.c", "-o", out[name]],
+                [cc, *flags, "-I", root, v.HERE / probe, "-o", out[name]],
                 check=True,
             )
     return out
