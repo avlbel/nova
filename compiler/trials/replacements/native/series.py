@@ -10,7 +10,9 @@ import platform
 import random
 from statistics import median, quantiles
 import subprocess as sp
+import sys
 import tempfile
+from time import perf_counter_ns
 
 import matrix as m
 
@@ -31,7 +33,7 @@ def read(path, fields):
         return list(reader)
 
 
-def new(folder):
+def new(folder, b4=False):
     assert os.sched_getaffinity(0) == {0}
     assert "LLVM-19" in os.environ["NOVA_LLVM_LIB"]
     folder.mkdir()
@@ -50,9 +52,30 @@ def new(folder):
         host[cmd] = sp.check_output(
             [cmd, "--version"], text=True, stderr=sp.STDOUT
         ).splitlines()[0]
-    (folder / "host.json").write_text(json.dumps(host, indent=2) + "\n")
     with tempfile.TemporaryDirectory() as work:
-        seen = m.prepare(Path(work), folder / "build.csv")
+        root = Path(work)
+        if b4:
+            base = m.CLI.parent / "bootstrap"
+            tool = root / "emit"
+            start = perf_counter_ns()
+            sp.run(
+                [sys.executable, "-S", base / "arithmetic_host.py", tool, "--loops"],
+                check=True,
+                timeout=120,
+            )
+            host["b4_build_ns"] = perf_counter_ns() - start
+            host["b4_size"] = tool.stat().st_size
+            host["b4_sha"] = sha256(tool.read_bytes()).hexdigest()
+            host["revision"] = sp.check_output(
+                ["git", "-C", base, "rev-parse", "HEAD"], text=True
+            ).strip()
+            preamble = (base / "emit_runtime.h").read_bytes() + (
+                base / "arithmetic_runtime.h"
+            ).read_bytes()
+            (root / "preamble.h").write_bytes(preamble)
+            host["preamble_sha"] = sha256(preamble).hexdigest()
+        (folder / "host.json").write_text(json.dumps(host, indent=2) + "\n")
+        seen = m.prepare(root, folder / "build.csv", b4)
         for seed in SEEDS:
             with (folder / f"{seed}.csv").open("x") as f:
                 w = csv.writer(f, lineterminator="\n")
@@ -74,9 +97,16 @@ def new(folder):
                     print("timed", seed, key[0], key[1], key[2][:9], flush=True)
 
 
-def audit(folder):
+def audit(folder, b4=False):
+    host = json.loads((folder / "host.json").read_text())
+    assert host["seeds"] == list(SEEDS) and host["core"] == 0
+    assert b4 == ("b4_sha" in host)
+    if b4:
+        assert host["b4_build_ns"] > 0 and host["b4_size"] > 0
+        assert len(host["b4_sha"]) == len(host["preamble_sha"]) == 64
+        print("b4", host["revision"], host["b4_build_ns"], host["b4_size"])
     builds = read(folder / "build.csv", m.FIELDS)
-    assert [(r["cc"], r["task"], r["mode"]) for r in builds] == m.matrix()
+    assert [(r["cc"], r["task"], r["mode"]) for r in builds] == m.matrix(b4)
     seen = {}
 
     def group(r):
@@ -90,7 +120,7 @@ def audit(folder):
         assert int(r["position"], 16) > 0 and int(r["size"]) > int(r["symbol_bytes"])
         assert len(r["sha"]) == 64
         t, mode = r["task"], r["mode"]
-        if mode.startswith(("llvm-", "c11-")):
+        if mode.startswith(("llvm-", "c11-", "b4-")):
             src = docs[t, mode.split("-")[1]].encode()
         else:
             src = {
@@ -136,7 +166,7 @@ def audit(folder):
             for mode in seen[k]:
                 gates[seed, k[0], k[1], mode] = limit
     for cc in m.TOOLS:
-        for mode in m.MODES:
+        for mode in m.modes(b4):
             row = [max(gates[seed, cc, t, mode] for seed in SEEDS) for t in m.TASKS]
             subset = [r for r in builds if r["cc"] == cc and r["mode"] == mode]
             print(
@@ -160,7 +190,8 @@ if __name__ == "__main__":
     mode = opt.add_mutually_exclusive_group(required=True)
     mode.add_argument("--new", type=Path)
     mode.add_argument("--match", type=Path)
+    opt.add_argument("--b4", action="store_true")
     args = opt.parse_args()
     if args.new:
-        new(args.new)
-    audit(args.new or args.match)
+        new(args.new, args.b4)
+    audit(args.new or args.match, args.b4)

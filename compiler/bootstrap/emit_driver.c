@@ -62,7 +62,7 @@ static int compile(NString text, size_t capacity) {
                                      &stmts,&nodes,&targets,&work,size,size);
     if (!s.f_status) s=fn_check_profile(text,&tokens,&codes,&slots,&heads,&fields,
                                        &stmts,&nodes,&targets,&types,&local,&answers,
-                                       heads.len,true,&info,nodes.len,EMIT_RECORDS,EMIT_MODE>=3);
+                                       heads.len,true,&info,nodes.len,EMIT_RECORDS,EMIT_MODE>=3,EMIT_MODE>=4);
     if (!s.f_status && fn_emit_module(text,&tokens,&heads,&fields,&stmts,&nodes,&targets,
                                  &types,&local,&answers,&info,&scratch,n,&out,capacity,EMIT_RECORDS,EMIT_MODE)) {
         code=0;

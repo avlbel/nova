@@ -155,13 +155,14 @@ fn emit_c(text: String, tokens: &Array<Token>, heads: &Array<Header>,
 // mode 0 keeps total expressions inline. Mode 1 is the isolated
 // single-return probe. Mode 2 materializes operands in each block.
 // Mode 3 also accepts checked updates to whole local values.
+// Mode 4 adds loops and transfers within a loop.
 fn emit_module(text: String, tokens: &Array<Token>, heads: &Array<Header>,
           fields: &Array<Field>, stmts: &Array<Stmt>, nodes: &Array<Expr>,
           targets: &Array<usize>, types: &Array<Declared>, local: &mut Array<usize>,
           answers: &Array<Projection>, info: &Array<Inference>,
           scratch: &mut Array<usize>, room: usize, out: &mut Array<usize>,
           cap: usize, records: bool, mode: usize) -> bool {
-    if mode > 3 { return false }
+    if mode > 4 { return false }
     if out.len != 0 || scratch.len != 0 || heads.len == 0 { return false }
     if answers.len != heads.len || info.len != nodes.len { return false }
     var h: usize = 0
@@ -214,8 +215,27 @@ fn emit_module(text: String, tokens: &Array<Token>, heads: &Array<Header>,
             }
             if j == stmts.len || stmts[j].at >= header.end { break }
             let s = stmts[j]
-            if s.one == 0 { return false }
             j = j + 1
+            if mode >= 4 {
+                if s.kind == 7 || s.kind == 8 {
+                    if s.kind == 7 {
+                        if !append_c(&mut out, cap, "break;\n") { return false }
+                    } else {
+                        if !append_c(&mut out, cap, "continue;\n") { return false }
+                    }
+                    continue
+                }
+                if s.kind == 3 || s.kind == 4 {
+                    if depth == 64 { return false }
+                    depth = depth + 1
+                    local[s.at] = parent
+                    parent = j
+                    // Include all condition temporaries inside the loop.
+                    if !append_c(&mut out, cap, "for(;;){\n") { return false }
+                    if s.kind == 4 { continue }
+                }
+            }
+            if s.one == 0 { return false }
             if mode == 1 && (s.kind != 6 || (j < stmts.len && stmts[j].at < header.end)) {
                 return false
             }
@@ -227,6 +247,12 @@ fn emit_module(text: String, tokens: &Array<Token>, heads: &Array<Header>,
             if mode != 0 {
                 if !ordered_c(text, &tokens, &nodes, &targets, &info, end,
                               &mut scratch, room, &mut out, cap) { return false }
+            }
+            if s.kind == 3 {
+                if !append_c(&mut out, cap, "if(!") { return false }
+                if !tmp_c(&mut out, cap, end - 1) { return false }
+                if !append_c(&mut out, cap, ")break;\n") { return false }
+                continue
             }
             var wrap = true
             if s.kind == 5 {
