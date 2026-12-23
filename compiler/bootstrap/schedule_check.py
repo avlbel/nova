@@ -108,7 +108,11 @@ def depth(root, folders, n, loop, ir):
             capture_output=True,
             timeout=90,
         )
-        if key == "python" and n > 1000 and b"RecursionError" in run.stderr:
+        if (
+            key == "python"
+            and n > 1000
+            and b"maximum recursion depth exceeded" in run.stderr
+        ):
             assert run.returncode and not run.stdout
             outcomes.append("RecursionError")
             continue
@@ -138,6 +142,51 @@ def depth(root, folders, n, loop, ir):
     print("depth", n, loop, ir, outcomes, flush=True)
 
 
+def partial(root, folders):
+    # Recovery after a missing callee needs a different, filtered graph.
+    src = root / "unknown.nova"
+    for suffix in ("", "fn later() { later() }"):
+        src.write_text(
+            "fn missing() { nope() }\nfn user() { missing() }\n"
+            "fn safe(x:i32) -> i32 { return x }\n" + suffix
+        )
+        for focus in ([], ["--focus", "user"], ["--focus", "safe"]):
+            expected = None
+            for folder in folders:
+                p = sp.run(
+                    [
+                        sys.executable,
+                        "-S",
+                        folder / "nova01.py",
+                        "--library",
+                        "--inspect",
+                        "--partial",
+                        *focus,
+                        "--diagnostics",
+                        "json",
+                        src,
+                    ],
+                    capture_output=True,
+                    timeout=30,
+                )
+                assert p.returncode == 1 and json.loads(p.stderr)["code"] == "E_UNKNOWN"
+                if suffix:
+                    assert not p.stdout
+                else:
+                    value = json.loads(p.stdout)
+                    assert value["status"] == "unknown"
+                    assert set(value["checked"]) == (
+                        set() if "user" in focus else {"safe"}
+                    )
+                    assert set(value["unknown"]) == (
+                        set() if "safe" in focus else {"user", "missing"}
+                    )
+                reply = p.stdout, p.stderr
+                assert expected is None or expected == reply
+                expected = reply
+    print("partial ok", flush=True)
+
+
 def controls(folder):
     sp.run(
         [
@@ -146,6 +195,11 @@ def controls(folder):
             "-c",
             """
 import tree_adapter as a
+from compiler01 import Compiler
+def unavailable(*args):
+    raise AssertionError("ordinary check still uses recursive visit")
+Compiler.visit = unavailable
+Compiler("fn caller(){callee()}\\nfn callee(){}").build(True)
 s="fn x(a:i32) -> i32 {return a}"
 p=a.Parser(s).parse()
 assert p.events == [(1, "x"), (2, "x")]
@@ -179,6 +233,7 @@ def main():
         for folder in folders[1:]:
             tree_host.build(folder, folder.name, schedule=True)
             controls(folder)
+        partial(root, folders)
         for n in [32] if args.smoke else [256, 2048]:
             for loop in (False, True):
                 for ir in (False, True):
