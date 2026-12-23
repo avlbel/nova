@@ -11,6 +11,7 @@ import tempfile
 
 import host
 import program_check as programs
+import sparse_check
 import tree_host
 import verify as v
 
@@ -34,6 +35,7 @@ def compare(folder, count):
     spec = spec_from_file_location("tree_adapter", folder / "tree_adapter.py")
     mod = module_from_spec(spec)
     spec.loader.exec_module(mod)
+    sparse_check.check(mod, v.Parser, result)
     for source, error in (
         (None, TypeError),
         (b"abc", TypeError),
