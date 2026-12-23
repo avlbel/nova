@@ -58,3 +58,5 @@ python3 -S scalar_check.py --smoke
 [Запись в var](UPDATES.md) включается через arithmetic_host.py --updates. Для проверки выполнить `python3 -S update_check.py --smoke`.
 
 [Циклы](LOOPS.md) включаются через arithmetic_host.py --loops. Для проверки выполнить `python3 -S loops_check.py --smoke`. [Время исполнения](../trials/replacements/native/B4.md) проверено отдельно.
+
+[Проверка сложения](ADD.md) в циклах не дала оснований менять генератор.
