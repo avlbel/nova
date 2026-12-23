@@ -33,6 +33,8 @@ WITH_READERS = (
     "python", "records", "calls", "views", "readers",
     "records-clang", "calls-clang", "views-clang", "readers-clang",
 )
+WITH_FORWARD = ("python", "readers", "forward", "readers-clang", "forward-clang")
+MIXED = (WITH_EMIT, WITH_RECORDS, WITH_CALLS, WITH_VIEWS, WITH_READERS, WITH_FORWARD)
 WITH_BINDINGS = ("python", "tree", "bound", "clang", "bound-clang")
 OLD = "19e01ed9148bc0c98162064466a2161e2ea70af8"
 DIGEST = "7d37cba96e37ac61bd1db163b2c60cd3c0bc02eb6045cd87af3591c4b5134030"
@@ -55,17 +57,17 @@ def inputs(keys=KEYS):
             "escaped",
         )
     }
-    if keys in (WITH_BINDINGS, WITH_SCHEDULE, WITH_EMIT, WITH_RECORDS, WITH_CALLS, WITH_VIEWS, WITH_READERS):
+    if keys in (WITH_BINDINGS, WITH_SCHEDULE, *MIXED):
         import bind_check
 
         docs["binder"] = bind_check.program()
-    if keys in (WITH_SCHEDULE, WITH_EMIT, WITH_RECORDS, WITH_CALLS, WITH_VIEWS, WITH_READERS):
+    if keys in (WITH_SCHEDULE, *MIXED):
         import order_check
         import order_ref
 
         docs["order"] = order_check.program()
         docs["chain"] = order_ref.long_chain(256, False)
-    if keys in (WITH_EMIT, WITH_RECORDS, WITH_CALLS, WITH_VIEWS, WITH_READERS):
+    if keys in MIXED:
         import emit_check
 
         docs["emit"] = emit_check.program()
@@ -85,7 +87,7 @@ def install(root, keys):
         start = perf_counter_ns()
         if k in ("python", "lexer"):
             cli = host.build(folder, "gcc" if k == "lexer" else None)
-        elif k.removesuffix("-clang") in ("emit", "records", "calls", "views", "readers"):
+        elif k.removesuffix("-clang") in ("emit", "records", "calls", "views", "readers", "forward"):
             import emit_host
 
             cli = emit_host.build(
@@ -95,6 +97,7 @@ def install(root, keys):
                 calls=k.startswith("calls"),
                 views=k.startswith("views"),
                 readers=k.startswith("readers"),
+                forward=k.startswith("forward"),
             )
         else:
             cc = "gcc" if k in ("tree", "old", "bound", "plan") else "clang"
@@ -220,7 +223,7 @@ def verify(save, rounds, keys=KEYS):
     assert [row[0] for row in env["build"]] == list(keys)
     docs = env["docs"]
     samples = inputs(keys)
-    if keys in (WITH_EMIT, WITH_RECORDS, WITH_CALLS, WITH_VIEWS, WITH_READERS) and sha256(samples["emit"].encode()).hexdigest() != docs["emit"]["source"]:
+    if keys in MIXED and sha256(samples["emit"].encode()).hexdigest() != docs["emit"]["source"]:
         samples["emit"] = historical_emitter(env["revision"])
     assert list(docs) == list(samples)
     for name, doc in docs.items():
@@ -282,6 +285,10 @@ def verify(save, rounds, keys=KEYS):
                         targets.append(
                             (k.replace("readers", "views"), k + "-views")
                         )
+                    if keys == WITH_FORWARD and k in ("forward", "forward-clang"):
+                        targets.append(
+                            (k.replace("forward", "readers"), k + "-readers")
+                        )
                     for baseline, label in targets:
                         times, memory = zip(
                             *(
@@ -328,6 +335,7 @@ if __name__ == "__main__":
     mode.add_argument("--calls", action="store_true", help="compare generated calls")
     mode.add_argument("--views", action="store_true", help="compare generated views")
     mode.add_argument("--readers", action="store_true", help="compare all mixed B4 stages")
+    mode.add_argument("--forward", action="store_true", help="compare shared array calls")
     args = p.parse_args()
     keys = WITH_OLD if args.sparse else WITH_BINDINGS if args.bindings else KEYS
     if args.schedule:
@@ -342,6 +350,8 @@ if __name__ == "__main__":
         keys = WITH_VIEWS
     if args.readers:
         keys = WITH_READERS
+    if args.forward:
+        keys = WITH_FORWARD
     rounds = 1 if args.small else ROUNDS
     if args.new:
         with tempfile.TemporaryDirectory() as work:
