@@ -1,5 +1,9 @@
 # Исследования Nova — передача в Codex
 
+## 23 декабря 2026 года по UTC. Конструкторы записей B4
+
+После [#218](https://github.com/avlbel/nova/pull/218) `adcb108`. [Проверка состава и значений](compiler/bootstrap/RECORD.md) `ab404d0`, [данные](compiler/bootstrap/record-audit.txt) `511a3b6`. Из compiler/bootstrap выполнить `python3 -S record_check.py --smoke`. 891 тест прошёл, проверяются 12 из 63 функций. Следом сверить ABI объявлений и передачу записей по значению, затем расширить смешанную сборку. Прежняя установка использует девять определений C от Nova.
+
 ## 23 декабря 2026 года по UTC. Первый выпуск C11 самой Nova
 
 После [#216](https://github.com/avlbel/nova/pull/216) `7f7809e`. [Повторная сборка девяти функций](compiler/bootstrap/EMIT.md) `4b39e96`, измерения `fdfba95`, проверка `0497eaa`. 4 716 команд совпали с Python. 890 тестов прошли. Из compiler/bootstrap выполнить `python3 -S emit_check.py --smoke` или `python3 -S tree_time.py --emit --match emit-results`. Время полной команды близко к --schedule, дороже установка. Далее проверить на Nova состав и типы полей записи, затем ABI до расширения генератора. Обычная команда пока не использует этот путь.
