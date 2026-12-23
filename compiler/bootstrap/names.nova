@@ -1,0 +1,52 @@
+// B2. Append after lexer.nova. Input must be the successful stream for text.
+// Equal spelling in this file has one code, even across scopes. The code is
+// the first token index + 1. Zero is reserved for non-identifier tokens.
+
+fn name_hash(word: String) -> usize {
+    var h: usize = 1
+    var i: usize = 0
+    while i < word.byte_len {
+        // The intermediate fits even in 32 bits.
+        h = (h * 251 + word.byte(i)) % 16777213
+        i = i + 1
+    }
+    return h
+}
+
+fn index_names(text: String, tokens: &Array<Token>,
+               codes: &mut Array<usize>, slots: &mut Array<usize>,
+               limit: usize, buckets: usize) -> bool {
+    if codes.len != 0 || slots.len != 0 || tokens.len > limit { return false }
+    while slots.len < buckets { slots.push(0) }
+    var i: usize = 0
+    while i < tokens.len {
+        let t = tokens[i]
+        var code: usize = 0
+        if t.kind == 0 && letter(text.byte(t.start)) {
+            if buckets == 0 { return false }
+            let word = text.slice_bytes(t.start, t.end)
+            var slot = name_hash(word) % buckets
+            var left = buckets
+            while left != 0 {
+                let prior = slots[slot]
+                if prior == 0 {
+                    code = i + 1
+                    slots[slot] = code
+                    break
+                }
+                let old = tokens[prior - 1]
+                if word == text.slice_bytes(old.start, old.end) {
+                    code = prior
+                    break
+                }
+                left = left - 1
+                slot = slot + 1
+                if slot == buckets { slot = 0 }
+            }
+            if code == 0 { return false }
+        }
+        codes.push(code)
+        i = i + 1
+    }
+    return true
+}

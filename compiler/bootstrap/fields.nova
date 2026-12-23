@@ -1,0 +1,128 @@
+// Append after lexer.nova and names.nova. All indices refer to one B1 stream.
+struct Field {
+    name: usize
+    begin: usize
+    end: usize
+}
+
+struct Step {
+    status: usize
+    at: usize
+    first: usize
+    split: bool
+}
+
+// 0 success, 1 name, 2 duplicate, 3 colon, 4 '<', 5 '>', 6 newline,
+// 7 comma, 8 range type needs the reference parser, 9 storage exhausted.
+fn state(status: usize, at: usize) -> Step {
+    return Step { status: status, at: at, first: 0, split: false }
+}
+
+fn spells(text: String, t: Token, word: String) -> bool {
+    return t.kind == 0 && text.slice_bytes(t.start, t.end) == word
+}
+
+fn generic(word: String) -> bool {
+    return word == "Array" || word == "Pool" || word == "Store" || word == "Link"
+}
+
+fn basic(word: String) -> bool {
+    return word == "bool" || word == "usize" || word == "i32" || word == "String"
+}
+
+fn reserved(word: String) -> bool {
+    if basic(word) || generic(word) { return true }
+    if word == "struct" || word == "entity" || word == "none" || word == "fn" { return true }
+    if word == "let" || word == "var" || word == "return" || word == "mut" { return true }
+    if word == "if" || word == "else" || word == "while" || word == "loop" { return true }
+    if word == "break" || word == "continue" || word == "void" { return true }
+    return word == "true" || word == "false"
+}
+
+// A type has one leaf. Each generic prefix owes exactly one '>' after it.
+// A virtual '=' left over from '>=' is always an error inside a field list.
+fn field_type(text: String, tokens: &Array<Token>, codes: &Array<usize>, start: usize) -> Step {
+    var i = start
+    var depth: usize = 0
+    loop {
+        let t = tokens[i]
+        if spells(text, t, "&") {
+            i = i + 1
+            if spells(text, tokens[i], "mut") { i = i + 1 }
+            continue
+        }
+        if codes[i] == 0 { return state(1, i) }
+        let word = text.slice_bytes(t.start, t.end)
+        if word == "int" && spells(text, tokens[i + 1], "[") { return state(8, i) }
+        if generic(word) {
+            i = i + 1
+            if !spells(text, tokens[i], "<") { return state(4, i) }
+            i = i + 1
+            depth = depth + 1
+            continue
+        }
+        if !basic(word) && reserved(word) { return state(1, i) }
+        i = i + 1
+        if spells(text, tokens[i], "?") { i = i + 1 }
+        break
+    }
+    while depth != 0 {
+        if spells(text, tokens[i], ">=") {
+            if depth != 1 { return Step { status: 5, at: i, first: 0, split: true } }
+            return Step { status: 0, at: i, first: 0, split: true }
+        }
+        if !spells(text, tokens[i], ">") { return state(5, i) }
+        depth = depth - 1
+        i = i + 1
+    }
+    return state(0, i)
+}
+
+// The caller starts after '(' or '{'. Reuse marks and append fields only for
+// disjoint lists traversed in source order. The first call gets empty marks.
+// Code k indexes cell k-1. Store the actual local declaration index plus one.
+fn field_list(text: String, tokens: &Array<Token>, codes: &Array<usize>,
+              record: bool, start: usize, fields: &mut Array<Field>,
+              marks: &mut Array<usize>, limit: usize, space: usize) -> Step {
+    if space < tokens.len { return state(9, start) }
+    while marks.len < tokens.len { marks.push(0) }
+    var i = start
+    if record {
+        while tokens[i].kind == 1 { i = i + 1 }
+    }
+    loop {
+        let t = tokens[i]
+        if (record && spells(text, t, "}")) || (!record && spells(text, t, ")")) {
+            return state(0, i + 1)
+        }
+        let code = codes[i]
+        if code == 0 || reserved(text.slice_bytes(t.start, t.end)) { return state(1, i) }
+        let name = i
+        i = i + 1
+        let prior = marks[code - 1]
+        if prior > start {
+            return Step { status: 2, at: i, first: prior - 1, split: false }
+        }
+        if !spells(text, tokens[i], ":") { return state(3, i) }
+        let begin = i + 1
+        let ty = field_type(text, tokens, codes, begin)
+        if ty.status != 0 { return ty }
+        i = ty.at
+        if ty.split {
+            if record { return Step { status: 6, at: i, first: 0, split: true } }
+            return Step { status: 7, at: i, first: 0, split: true }
+        }
+        if fields.len >= limit { return state(9, name) }
+        fields.push(Field { name: name, begin: begin, end: i })
+        marks[code - 1] = name + 1
+        if record {
+            if tokens[i].kind == 0 && !spells(text, tokens[i], "}") { return state(6, i) }
+            while tokens[i].kind == 1 { i = i + 1 }
+        } else {
+            if spells(text, tokens[i], ")") { return state(0, i + 1) }
+            if !spells(text, tokens[i], ",") { return state(7, i) }
+            i = i + 1
+            if spells(text, tokens[i], ")") { return state(1, i) }
+        }
+    }
+}
