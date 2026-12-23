@@ -1,0 +1,116 @@
+// Append to fields.nova. Input must be a B1 token in its original UTF-8 text.
+// Offsets are bytes. A zero next index is an invalid escape or raw character.
+struct Unit {
+    value: usize
+    next: usize
+}
+
+struct LiteralSize {
+    valid: bool
+    bytes: usize
+}
+
+fn hex_digit(c: usize) -> usize {
+    if digit(c) { return c - 48 }
+    if c >= 65 && c <= 70 { return c - 55 }
+    if c >= 97 && c <= 102 { return c - 87 }
+    return 16
+}
+
+// 65536 is outside one UTF-16 code unit.
+fn hex_unit(text: String, start: usize, end: usize) -> usize {
+    if end - start < 4 { return 65536 }
+    var n: usize = 0
+    var i = start
+    while i < start + 4 {
+        let d = hex_digit(text.byte(i))
+        if d == 16 { return 65536 }
+        n = n * 16 + d
+        i = i + 1
+    }
+    return n
+}
+
+fn utf8_width(value: usize) -> usize {
+    if value < 128 { return 1 }
+    if value < 2048 { return 2 }
+    if value < 65536 { return 3 }
+    return 4
+}
+
+// Precondition: i is inside a token, before end (the closing quote).
+fn literal_unit(text: String, i: usize, end: usize) -> Unit {
+    let bad = Unit { value: 0, next: 0 }
+    let b = text.byte(i)
+    if b < 32 || b == 34 { return bad }
+    if b >= 128 {
+        let cp = scalar_value(text, i)
+        return Unit { value: cp, next: i + utf8_width(cp) }
+    }
+    if b != 92 { return Unit { value: b, next: i + 1 } }
+    if i + 1 == end { return bad }
+    let tag = text.byte(i + 1)
+    let next = i + 2
+    if tag == 34 || tag == 92 || tag == 47 { return Unit { value: tag, next: next } }
+    if tag == 98 { return Unit { value: 8, next: next } }
+    if tag == 102 { return Unit { value: 12, next: next } }
+    if tag == 110 { return Unit { value: 10, next: next } }
+    if tag == 114 { return Unit { value: 13, next: next } }
+    if tag == 116 { return Unit { value: 9, next: next } }
+    if tag != 117 { return bad }
+    let high = hex_unit(text, next, end)
+    if high == 65536 { return bad }
+    if high < 55296 || high >= 57344 { return Unit { value: high, next: next + 4 } }
+    // A high surrogate must be followed immediately by an escaped low one.
+    if high >= 56320 || end - next < 10 { return bad }
+    if text.byte(next + 4) != 92 || text.byte(next + 5) != 117 { return bad }
+    let low = hex_unit(text, next + 6, end)
+    if low < 56320 || low >= 57344 { return bad }
+    let cp = 65536 + (high - 55296) * 1024 + (low - 56320)
+    return Unit { value: cp, next: next + 10 }
+}
+
+fn literal_size(text: String, t: Token) -> LiteralSize {
+    let bad = LiteralSize { valid: false, bytes: 0 }
+    if t.kind != 0 || t.end - t.start < 2 { return bad }
+    let end = t.end - 1
+    if text.byte(t.start) != 34 || text.byte(end) != 34 { return bad }
+    var i = t.start + 1
+    var n: usize = 0
+    while i < end {
+        let unit = literal_unit(text, i, end)
+        if unit.next == 0 { return bad }
+        n = n + utf8_width(unit.value)
+        i = unit.next
+    }
+    return LiteralSize { valid: true, bytes: n }
+}
+
+// Append one usize per UTF-8 byte. Validate before the first write.
+fn literal_into(text: String, t: Token, out: &mut Array<usize>, limit: usize) -> bool {
+    let size = literal_size(text, t)
+    if !size.valid || out.len > limit || size.bytes > limit - out.len { return false }
+    var i = t.start + 1
+    while i < t.end - 1 {
+        let unit = literal_unit(text, i, t.end - 1)
+        let cp = unit.value
+        if cp < 128 {
+            out.push(cp)
+        } else {
+            if cp < 2048 {
+                out.push(192 + cp / 64)
+            } else {
+                if cp < 65536 {
+                    out.push(224 + cp / 4096)
+                } else {
+                    out.push(240 + cp / 262144)
+                    out.push(128 + cp / 4096 % 64)
+                }
+                out.push(128 + cp / 64 % 64)
+            }
+            out.push(128 + cp % 64)
+        }
+        i = unit.next
+    }
+    return true
+}
