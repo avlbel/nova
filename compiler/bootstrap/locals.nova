@@ -78,11 +78,19 @@ fn local_body(text: String, tokens: &Array<Token>, codes: &Array<usize>,
     var ni = first
     var parent: usize = 0
     var exits = false
+    // Innermost loop, stored as a one-based statement index. The loop
+    // keyword, its next token and its closing brace cannot declare names.
+    var active_loop: usize = 0
     loop {
         while parent != 0 {
             let outer = stmts[parent - 1]
             if i == outer.finish {
-                exits = outer.other < i && exits && local[outer.at + 1] == 1
+                if outer.kind == 5 {
+                    exits = outer.other < i && exits && local[outer.at + 1] == 1
+                } else {
+                    exits = outer.kind == 4 && local[outer.end - 1] == 0
+                    active_loop = local[outer.at + 1]
+                }
                 parent = local[outer.at]
             } else {
                 if i == outer.other {
@@ -97,6 +105,20 @@ fn local_body(text: String, tokens: &Array<Token>, codes: &Array<usize>,
         let s = stmts[i]
         i = i + 1
         if exits { return verdict(8, s.at, 0, 0) }
+        if s.kind == 7 || s.kind == 8 {
+            if active_loop == 0 { return verdict(5, 0, 0, 0) }
+            if s.kind == 7 { local[stmts[active_loop - 1].end - 1] = 1 }
+            exits = true
+            continue
+        }
+        if s.kind == 3 || s.kind == 4 {
+            local[s.at] = parent
+            local[s.at + 1] = active_loop
+            local[s.end - 1] = 0
+            active_loop = i
+            parent = i
+            if s.kind == 4 { continue }
+        }
         var want = result
         var infer = false
         if s.kind <= 2 {
@@ -125,7 +147,7 @@ fn local_body(text: String, tokens: &Array<Token>, codes: &Array<usize>,
             ni = s.one
             end = s.two
         }
-        if s.kind == 5 { want = 3 }
+        if s.kind == 3 || s.kind == 5 { want = 3 }
         if end == 0 {
             if result != 0 { return verdict(4, s.at, result, 0) }
         } else {
@@ -177,7 +199,7 @@ fn check_values(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                 info: &mut Array<Inference>, space: usize, records: bool) -> Step {
     return check_profile(text, &tokens, &codes, &globals, &heads, &fields, &stmts,
                          &nodes, &targets, &types, &mut local, &mut answers, limit,
-                         extended, &mut info, space, records, false)
+                         extended, &mut info, space, records, false, false)
 }
 
 fn check_profile(text: String, tokens: &Array<Token>, codes: &Array<usize>,
@@ -185,7 +207,7 @@ fn check_profile(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                 stmts: &Array<Stmt>, nodes: &Array<Expr>, targets: &Array<usize>,
                 types: &Array<Declared>, local: &mut Array<usize>,
                 answers: &mut Array<Projection>, limit: usize, extended: bool,
-                info: &mut Array<Inference>, space: usize, records: bool, updates: bool) -> Step {
+                info: &mut Array<Inference>, space: usize, records: bool, updates: bool, loops: bool) -> Step {
     if answers.len != 0 || heads.len > limit { return state(9, 0) }
     if heads.len > 0 && local.len < tokens.len { return state(9, 0) }
     if extended {
@@ -228,6 +250,10 @@ fn check_profile(text: String, tokens: &Array<Token>, codes: &Array<usize>,
             while si < stmts.len && stmts[si].at < head.end {
                 let s = stmts[si]
                 if extended {
+                    if loops && (s.kind == 4 || s.kind == 7 || s.kind == 8) {
+                        si = si + 1
+                        continue
+                    }
                     if updates && s.kind == 9 {
                         if s.one != ni + 1 || nodes[ni].kind != 4 || s.two <= s.one {
                             ok = false
@@ -240,7 +266,9 @@ fn check_profile(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                             if !scalar_shape(text, &tokens, rhs, &nodes, s.one, records) { ok = false }
                         }
                     } else {
-                        if !scalar_shape(text, &tokens, s, &nodes, ni, records) { ok = false }
+                        var statement = s
+                        if loops && s.kind == 3 { statement.kind = 5 }
+                        if !scalar_shape(text, &tokens, statement, &nodes, ni, records) { ok = false }
                     }
                 } else {
                     if !local_shape(s, &nodes, ni) { ok = false }
