@@ -10,6 +10,8 @@
 
 [B4 на Nova](bootstrap/BIND.md) связывает обращения с объявлениями. Сверка на отдельных копиях семантического анализатора сохраняет приоритет ошибок. Обычная команда пока использует Python.
 
+[Объявленные типы](bootstrap/SIGNATURE.md) проверяются в отдельной библиотеке через `python3 -S bootstrap/signature_check.py --smoke`. Это представление параметров, полей и результатов для следующего этапа проверки тел.
+
 ```sh
 python3 nova01.py --check examples/v01/compact.nova
 python3 nova01.py --inspect --library examples/v01/choose.nova
