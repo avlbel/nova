@@ -1,0 +1,18 @@
+control pair 39:13: Nova trap: zero divisor
+control neg 36:13: Nova trap: overflow
+control both 42:12: Nova trap: zero divisor
+candidate gcc ordinary 962 {'overflow': 186, 'ok': 732, 'zero divisor': 44} 24a53ad7f0307655de17a67ce586ec73c853c978e779bfec20b2c3bdd379360d
+candidate clang ordinary 962 {'overflow': 186, 'ok': 732, 'zero divisor': 44} 24a53ad7f0307655de17a67ce586ec73c853c978e779bfec20b2c3bdd379360d
+control pair 39:13: Nova trap: zero divisor
+control neg 36:13: Nova trap: overflow
+control both 42:12: Nova trap: zero divisor
+candidate gcc san 962 {'overflow': 186, 'ok': 732, 'zero divisor': 44} 24a53ad7f0307655de17a67ce586ec73c853c978e779bfec20b2c3bdd379360d
+candidate clang san 962 {'overflow': 186, 'ok': 732, 'zero divisor': 44} 24a53ad7f0307655de17a67ce586ec73c853c978e779bfec20b2c3bdd379360d
+edges 7 refused 8
+gcc ordinary 96 24 3461 {'zero divisor': 695, 'overflow': 887, '0': 423, '1': 299} 7c20ef70cc5098d6ceba457566526597763eccb0ac05a88f9dfcc4ede8c73d74
+edges 7 refused 8
+clang ordinary 96 24 3461 {'zero divisor': 695, 'overflow': 887, '0': 423, '1': 299} 7c20ef70cc5098d6ceba457566526597763eccb0ac05a88f9dfcc4ede8c73d74
+edges 7 refused 8
+gcc san 48 16 3463 {'zero divisor': 256, 'overflow': 305, '1': 125, '0': 82} 92e24990f1de0ef66e442ae78fa1b6db64e702f9a2f982d1862ef0c868ced28e
+edges 7 refused 8
+clang san 48 16 3463 {'zero divisor': 256, 'overflow': 305, '1': 125, '0': 82} 92e24990f1de0ef66e442ae78fa1b6db64e702f9a2f982d1862ef0c868ced28e
