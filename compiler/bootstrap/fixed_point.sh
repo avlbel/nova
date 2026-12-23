@@ -2,13 +2,16 @@
 # Independent B5 probe for the bounded stdin compiler on Linux LP64.
 set -euo pipefail
 ulimit -c 0
-if (( $# > 1 )) || { (( $# == 1 )) && [[ ${1:-} != --corpus ]]; }; then
-    echo 'usage: bash fixed_point.sh [--corpus]' >&2
+if (( $# > 1 )) || { (( $# )) && [[ $1 != --corpus && $1 != --admission ]]; }; then
+    echo 'usage: bash fixed_point.sh [--corpus|--admission]' >&2
     exit 2
 fi
 cd "$(dirname "$0")"
 work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
+if [[ ${1:-} == --admission ]]; then
+    python3 -S fixed_admission.py "$work/admission"
+fi
 cat lexer.nova names.nova fields.nova headers.nova literals.nova expr.nova \
     program.nova bind.nova order.nova > "$work/parser.nova"
 cat "$work/parser.nova" signature.nova projection.nova locals.nova scalar.nova \
@@ -75,8 +78,10 @@ for cc in gcc clang; do
         { "$work/check" fail > "$work/out" 2> "$work/err" || status=$?; } 2>/dev/null
         test "$status" -eq 134 && test ! -s "$work/out" || exit 1
         cmp "$work/trap" "$work/err"
-        if (( $# )); then
+        if [[ ${1:-} == --corpus ]]; then
             bash fixed_corpus.sh "$work" "$cc" "$step"
+        elif [[ ${1:-} == --admission ]]; then
+            bash fixed_admission.sh "$work" "$cc" "$step"
         fi
         for bad in 'fn f(){missing()}' 'fn f(x:&Array<usize>){x[0]=1}' \
             'fn f()->usize{return false}' 'fn g(){g()}' 'fn f('; do
