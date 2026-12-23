@@ -1,0 +1,20 @@
+gcc definitions 340315 c3565b3c1a2db1fac60ea0b406e1e276eeb329e7a6b4246fe717e8ffd4f110fa module 499304
+edges 58 limits 7
+mixed calls ok
+mixed views ok
+mixed readers ok
+mixed forward ok
+mixed stores ok
+mixed push ok
+gcc parser 138513 d9e054e0c32b4529c1f440f4b2533bf62ab7ff6c4d1caf165566c71aaed740cf
+41328 {'ok': 23591, 'E_SYNTAX': 17106, 'outside': 553, 'E_RANGE_TYPE': 78} retained 57
+clang definitions 340315 c3565b3c1a2db1fac60ea0b406e1e276eeb329e7a6b4246fe717e8ffd4f110fa module 293080
+edges 58 limits 7
+mixed calls ok
+mixed views ok
+mixed readers ok
+mixed forward ok
+mixed stores ok
+mixed push ok
+clang parser 138513 d9e054e0c32b4529c1f440f4b2533bf62ab7ff6c4d1caf165566c71aaed740cf
+41328 {'ok': 23591, 'E_SYNTAX': 17106, 'outside': 553, 'E_RANGE_TYPE': 78} retained 57
