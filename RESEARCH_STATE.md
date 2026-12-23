@@ -1,5 +1,9 @@
 # Исследования Nova — передача в Codex
 
+## 23 декабря 2026 года по UTC. Цена смешанных установок B4
+
+После [#233](https://github.com/avlbel/nova/pull/233) `7605e85`. [Общая серия](compiler/bootstrap/MIXED_COST.md) на `29e05dc`, [данные](compiler/bootstrap/mixed-results/run.csv) `31c0904`. Для readers к Python медианы отношений времени повторного разбора 0,573 и 0,582, запуска CLI 0,938 и 0,947 при GCC и Clang. Медиана отношения пика памяти CLI 1,064. Между соседними этапами нет замедления свыше 10% в обоих порядках на одном тексте. Для проверки из compiler/bootstrap выполнить `python3 -S tree_time.py --readers --match mixed-results`. На коде этой ревизии прошли 904 теста, по 4 716 сравнений CLI и 41 328 текстов на инструментированное расширение. Установка --readers остаётся отдельной. Следующий шаг B4 — вызов с общей ссылкой на массив, сверка первого отказа и повторная сборка.
+
 ## 23 декабря 2026 года по UTC. Подстановка читателей в B4
 
 После [#232](https://github.com/avlbel/nova/pull/232) `1888900`. [Смешанная установка](compiler/bootstrap/READER_CYCLE.md) `29e05dc`, [CLI](compiler/bootstrap/reader-cycle-cli.txt) `2cb353a`, [инструментирование](compiler/bootstrap/reader-cycle-san.txt) `74ebf80`. 33 из 87 определений генератора и 26 из 47 модуля разбора, по 4 716 совпадений CLI на GCC и Clang, 904 теста. Из compiler/bootstrap выполнить `python3 -S cycle_check.py --readers`. Далее [сопоставить затраты четырёх вариантов](compiler/bootstrap/READER_CYCLE_PLAN.md) и проверить передачу общей ссылки.
