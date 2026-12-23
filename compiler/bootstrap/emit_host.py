@@ -40,12 +40,16 @@ def records_module(source):
     return "\n".join(parts), functions
 
 
-def assemble(source, definitions, *, records=False):
+def assemble(source, definitions, *, records=False, calls=None):
     """The Python compiler still checks the entire module, including these bodies."""
     selected = (
-        records_module(source)[1]
-        if records
-        else dict(scalar_scope.extract(scalar_check.program()))
+        calls
+        if calls is not None
+        else (
+            records_module(source)[1]
+            if records
+            else dict(scalar_scope.extract(scalar_check.program()))
+        )
     )
     comp = Compiler(source)
     raw = comp.build(library=True)
@@ -68,7 +72,14 @@ def assemble(source, definitions, *, records=False):
         before, after = prefix.split(schemas)
         prefix = before + schemas + after
     decls = []
-    names = re.findall(r"^\w+ fn_(\w+)\(", definitions, flags=re.MULTILINE)
+    names = re.findall(r"^\w+ fn_(\w+)\([^;\n]*\) \{", definitions, flags=re.MULTILINE)
+    if calls is not None:
+        prototypes = re.findall(
+            r"^\w+ fn_(\w+)\([^;\n]*\);$", definitions, flags=re.MULTILINE
+        )
+        if prototypes != names:
+            raise ValueError("unexpected prototypes")
+        prefix += (v.HERE / "arithmetic_runtime.h").read_text()
     if names != list(selected):
         raise ValueError("missing, reordered or duplicate definitions")
     for name, fragment in selected.items():
@@ -82,7 +93,7 @@ def assemble(source, definitions, *, records=False):
     return prefix + "".join(decls) + definitions + remaining
 
 
-def native(root, cc, sanitize, code, records=False):
+def native(root, cc, sanitize, code, records=False, calls=False):
     scratch = root / "lexer.c"
     scratch.write_text(code)
     exe = root / "emit"
@@ -91,6 +102,8 @@ def native(root, cc, sanitize, code, records=False):
         flags.append("-Werror=parentheses-equality")
     if records:
         flags.append("-DEMIT_RECORDS=1")
+    if calls:
+        flags.append("-DEMIT_MODE=5")
     if sanitize:
         flags.extend([*v.SAN, "-no-pie"])
         if cc == "clang" and os.getenv("CLANG_SAN_RESOURCE"):
@@ -110,31 +123,50 @@ def native(root, cc, sanitize, code, records=False):
     return exe
 
 
-def cycle(root, cc, sanitize=False, records=False):
+def cycle(root, cc, sanitize=False, records=False, calls=False):
     """Compile the selected module twice. Stage two runs the first-stage definitions."""
     text = emit_check.program()
-    sample = records_module(text)[0] if records else emit_check.library()
+
+    def emit(stage):
+        if calls:
+            return with_calls(text, stage)
+        sample = records_module(text)[0] if records else emit_check.library()
+        code = emit_check.compile_source(stage, sample)
+        return code, assemble(text, code, records=records)
+
     raw = v.check(text)
-    stage0 = native(root, cc, sanitize, raw, records)
-    first = emit_check.compile_source(stage0, sample)
-    rebuilt = assemble(text, first, records=records)
+    stage0 = native(root, cc, sanitize, raw, records, calls)
+    first, rebuilt = emit(stage0)
     if rebuilt == raw:
         raise ValueError("no substitution")
-    stage1 = native(root, cc, sanitize, rebuilt, records)
-    second = emit_check.compile_source(stage1, sample)
-    if second != first or assemble(text, second, records=records) != rebuilt:
+    stage1 = native(root, cc, sanitize, rebuilt, records, calls)
+    second, repeated = emit(stage1)
+    if second != first or repeated != rebuilt:
         raise ValueError("unstable definitions")
     return second
 
 
-def build(folder, cc="gcc", sanitize=False, *, records=False):
+def with_calls(text, stage):
+    from call_parts import call_module
+
+    previous = records_module(text)[1]
+    selected, code = call_module(text, stage)
+    if not previous.keys() < selected.keys():
+        raise ValueError("lost earlier definition or no new coverage")
+    return code, assemble(text, code, records=True, calls=selected)
+
+
+def build(folder, cc="gcc", sanitize=False, *, records=False, calls=False):
+    records = records or calls
     if not __debug__:
         raise RuntimeError("use Python without -O")
     with tempfile.TemporaryDirectory() as work:
         root = Path(work)
-        definitions = cycle(root, cc, sanitize, records)
+        definitions = cycle(root, cc, sanitize, records, calls)
 
         def generate(src):
+            if calls:
+                return with_calls(src, root / "emit")[1]
             if not records:
                 return assemble(src, definitions)
             parser = emit_check.compile_source(root / "emit", records_module(src)[0])
@@ -158,6 +190,8 @@ if __name__ == "__main__":
     opt = ArgumentParser()
     opt.add_argument("folder", type=Path)
     opt.add_argument("--cc", choices=("gcc", "clang"), default="gcc")
-    opt.add_argument("--records", action="store_true")
+    mode = opt.add_mutually_exclusive_group()
+    mode.add_argument("--records", action="store_true")
+    mode.add_argument("--calls", action="store_true")
     args = opt.parse_args()
-    print(build(args.folder, args.cc, records=args.records))
+    print(build(args.folder, args.cc, records=args.records, calls=args.calls))

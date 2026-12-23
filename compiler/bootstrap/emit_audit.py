@@ -24,9 +24,9 @@ def jobs():
     yield from bound_audit.jobs(True)
 
 
-def check(root, cc, sanitize, count, records):
+def check(root, cc, sanitize, count, records, calls):
     folder = root / cc
-    exe = emit_host.build(folder, cc, sanitize, records=records)
+    exe = emit_host.build(folder, cc, sanitize, records=records, calls=calls)
     code = (folder / "definitions.c").read_bytes()
     print(
         cc,
@@ -37,7 +37,15 @@ def check(root, cc, sanitize, count, records):
         (folder / tree_host.MODULE).stat().st_size,
         flush=True,
     )
-    emit_check.reject({cc: folder / "emit"}, records)
+    emit_check.reject({cc: folder / "emit"}, records or calls, calls)
+    if calls:
+        import cycle_check
+
+        cycle_check.check(folder, folder / "emit", cc, sanitize)
+        again, rebuilt = emit_host.with_calls(emit_check.program(), folder / "emit")
+        assert (
+            again.encode() == code and rebuilt == (folder / "bootstrap.c").read_text()
+        )
     if sanitize:
         sp.run(
             [
@@ -75,7 +83,7 @@ def check(root, cc, sanitize, count, records):
 
             baseline = generate(v.HERE.parent / "nova01.py")
             assert generate(exe) == baseline
-            if not flags:
+            if not flags and not calls:
                 assert (
                     emit_host.assemble(source, code.decode(), records=records)
                     == (folder / "bootstrap.c").read_text()
@@ -90,13 +98,17 @@ def main():
     opt = ArgumentParser()
     opt.add_argument("--sanitize", action="store_true")
     opt.add_argument("--random", type=int, default=20000)
-    opt.add_argument("--records", action="store_true")
+    mode = opt.add_mutually_exclusive_group()
+    mode.add_argument("--records", action="store_true")
+    mode.add_argument("--calls", action="store_true")
     args = opt.parse_args()
     with tempfile.TemporaryDirectory() as work:
         root = Path(work)
         runs = [host.build(root / "python", None)]
         for cc in ("gcc", "clang"):
-            runs.append(check(root, cc, args.sanitize, args.random, args.records))
+            runs.append(
+                check(root, cc, args.sanitize, args.random, args.records, args.calls)
+            )
         assert (root / "gcc/definitions.c").read_bytes() == (
             root / "clang/definitions.c"
         ).read_bytes()
