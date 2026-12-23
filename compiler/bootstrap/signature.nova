@@ -1,0 +1,99 @@
+// Append to order.nova. Input must be a complete, successful B3 parse.
+// form 0 value, 1 &Array, 2 &mut Array. base 0 void, 1 i32, 2 usize,
+// 3 bool, 4 String, 5 + the name token for a nominal struct.
+// Slots [0, fields.len) hold parameters and record members, followed by
+// one result per header (void for record headers and omitted returns).
+struct Declared {
+    form: usize
+    atom: usize
+}
+
+fn atom_of(text: String, tokens: &Array<Token>, codes: &Array<usize>,
+           globals: &Array<usize>, at: usize) -> usize {
+    let t = tokens[at]
+    if spells(text, t, "i32") { return 1 }
+    if spells(text, t, "usize") { return 2 }
+    if spells(text, t, "bool") { return 3 }
+    if spells(text, t, "String") { return 4 }
+    let code = codes[at]
+    if code == 0 { return 0 }
+    let link = globals[code - 1]
+    if link == 0 || !spells(text, tokens[link - 2], "struct") { return 0 }
+    return link + 4
+}
+
+// Zero is never a valid explicit atom. Only an omitted result denotes void.
+fn declared_type(text: String, tokens: &Array<Token>, codes: &Array<usize>,
+                 globals: &Array<usize>, begin: usize, end: usize) -> Declared {
+    if end == begin + 1 {
+        return Declared { form: 0, atom: atom_of(text, &tokens, &codes, &globals, begin) }
+    }
+    let bad = Declared { form: 0, atom: 0 }
+    if !spells(text, tokens[begin], "&") { return bad }
+    var i = begin + 1
+    var form: usize = 1
+    if spells(text, tokens[i], "mut") {
+        i = i + 1
+        form = 2
+    }
+    // B3 has already checked '<' and '>'. Only a single plain atom fits.
+    if end != i + 4 || !spells(text, tokens[i], "Array") { return bad }
+    let atom = atom_of(text, &tokens, &codes, &globals, i + 2)
+    if atom == 0 || atom == 4 { return bad }
+    return Declared { form: form, atom: atom }
+}
+
+// Status 25 excludes the module from this experiment. It is not a user
+// diagnostic. As in B0, consider entities, then record fields, then functions.
+fn signatures(text: String, tokens: &Array<Token>, codes: &Array<usize>,
+              globals: &Array<usize>, heads: &Array<Header>, fields: &Array<Field>,
+              types: &mut Array<Declared>, limit: usize) -> Step {
+    if types.len != 0 || fields.len > limit || heads.len > limit - fields.len {
+        return state(9, 0)
+    }
+    var h: usize = 0
+    while h < heads.len {
+        let name = heads[h].name
+        if spells(text, tokens[name - 1], "entity") { return state(25, name) }
+        h = h + 1
+    }
+    var i: usize = 0
+    while i < fields.len {
+        let f = fields[i]
+        types.push(declared_type(text, &tokens, &codes, &globals, f.begin, f.end))
+        i = i + 1
+    }
+    h = 0
+    while h < heads.len {
+        let record = heads[h]
+        if record.body == 0 {
+            i = record.first
+            while i < record.after {
+                let t = types[i]
+                if t.form != 0 || t.atom == 0 || t.atom > 3 { return state(25, record.name) }
+                i = i + 1
+            }
+        }
+        h = h + 1
+    }
+    h = 0
+    while h < heads.len {
+        let item = heads[h]
+        if item.body != 0 {
+            i = item.first
+            while i < item.after {
+                if types[i].atom == 0 { return state(25, item.name) }
+                i = i + 1
+            }
+        }
+        if item.result == 0 {
+            types.push(Declared { form: 0, atom: 0 })
+        } else {
+            let r = declared_type(text, &tokens, &codes, &globals, item.result, item.body)
+            if r.form != 0 || r.atom == 0 || r.atom == 4 { return state(25, item.name) }
+            types.push(r)
+        }
+        h = h + 1
+    }
+    return state(0, tokens.len - 1)
+}

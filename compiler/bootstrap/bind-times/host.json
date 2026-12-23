@@ -1,0 +1,42 @@
+{
+  "cpu": [
+    4
+  ],
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "rounds": 24,
+  "seed": 2417,
+  "revision": "cfb5cbb64c7d15e939c287e42d8ad7a3316f7bc7",
+  "build": {
+    "gcc": {
+      "ns": 2156381432,
+      "size": 67912,
+      "cc": "gcc (Debian 14.2.0-19) 14.2.0",
+      "c": "c7c367a97293f7f2e70ebfbe11f54651cac2c633eed62e757651217f699ea390"
+    },
+    "gcc-ir": {
+      "ns": 2090930846,
+      "size": 67912,
+      "cc": "gcc (Debian 14.2.0-19) 14.2.0",
+      "c": "216432822d6151820a555dd938d580dbcc57db895e8c5de13631d073325a88d6"
+    },
+    "clang": {
+      "ns": 2178956518,
+      "size": 67696,
+      "cc": "Debian clang version 19.1.7 (3+b1)",
+      "c": "c7c367a97293f7f2e70ebfbe11f54651cac2c633eed62e757651217f699ea390"
+    },
+    "clang-ir": {
+      "ns": 1810685088,
+      "size": 67696,
+      "cc": "Debian clang version 19.1.7 (3+b1)",
+      "c": "216432822d6151820a555dd938d580dbcc57db895e8c5de13631d073325a88d6"
+    }
+  },
+  "docs": {
+    "self": "92cb3dc3ad3a7b855206016cff643512978415f53ece1d88cf691ddb670b1db9",
+    "64": "00e693b25822d75e66e4359af3e9a4ca2d74b3999ca80a44c5e90318c74f5d73",
+    "128": "651fc534900e794872b8a9f09ef37fd514152c9ab5b9e0c792fdea47ff234862",
+    "256": "b23734f836695825307b7b8e2033c3e6867fea3f32615a7ffd03bcd2670471e2",
+    "512": "5c5ce125f394fb01486e930b784c26ade1fc5abc269e895f63837a0004589786"
+  }
+}
