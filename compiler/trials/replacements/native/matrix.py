@@ -42,8 +42,12 @@ def inputs():
     return out
 
 
-def matrix():
-    return [(cc, t, m) for cc in TOOLS for t in TASKS for m in MODES]
+def modes(b4):
+    return MODES + tuple("b4-" + k for k in SOURCES) if b4 else MODES
+
+
+def matrix(b4=False):
+    return [(cc, t, m) for cc in TOOLS for t in TASKS for m in modes(b4)]
 
 
 def key(cc, t, mode):
@@ -61,7 +65,7 @@ def build(root, cc, t, mode, docs, shared):
     flags = ["-O3", "-fPIC"]
     obj = p / "work.o"
     src = ""
-    if mode.startswith(("c11-", "llvm-")):
+    if mode.startswith(("c11-", "llvm-", "b4-")):
         src = docs[t, mode.split("-")[1]]
         (p / "work.nova").write_text(src)
     if mode == "goose":
@@ -106,6 +110,30 @@ def build(root, cc, t, mode, docs, shared):
                 "work.goose",
             )
             run(cc, *flags, "-std=gnu11", "-c", "work.c", "-o", obj)
+        elif mode.startswith("b4-"):
+            with (
+                (p / "work.nova").open("rb") as src_in,
+                (p / "work.c").open("wb") as out,
+            ):
+                sp.run(
+                    [root / "emit"],
+                    cwd=p,
+                    stdin=src_in,
+                    stdout=out,
+                    check=True,
+                    timeout=60,
+                )
+            run(
+                cc,
+                *flags,
+                "-std=c11",
+                "-include",
+                root / "preamble.h",
+                "-c",
+                "work.c",
+                "-o",
+                obj,
+            )
         elif mode.startswith("llvm-"):
             run(
                 sys.executable,
@@ -179,14 +207,14 @@ def build(root, cc, t, mode, docs, shared):
     ]
 
 
-def prepare(root, path):
+def prepare(root, path, b4=False):
     docs = inputs()
     shared = {}
     seen = {}
     with path.open("x") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(FIELDS)
-        for cc, t, m in matrix():
+        for cc, t, m in matrix(b4):
             row = build(root, cc, t, m, docs, shared)
             exe = root / key(cc, t, m) / "app"
             k = (cc, t, row[-2])
@@ -196,7 +224,7 @@ def prepare(root, path):
                 seen[k] = exe
             w.writerow(row)
             print(cc, t, m, row[5], row[6], row[7], row[8][:9], flush=True)
-    print("verified", len(matrix()), "unique", len(seen), flush=True)
+    print("verified", len(matrix(b4)), "unique", len(seen), flush=True)
     return seen
 
 
