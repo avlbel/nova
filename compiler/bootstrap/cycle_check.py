@@ -106,12 +106,20 @@ int main(int argc, char **argv){
     print("mixed views ok", flush=True)
 
 
-def arrays(root, exe, cc, san):
-    from readers_check import SOURCE, DRIVER
+def arrays(root, exe, cc, san, forward=False):
+    from readers_check import DRIVER
+
+    names = ["read", "checked"]
+    if forward:
+        from forward_check import SOURCE
+
+        names = ["read", "index", "live", "pick", "add", "checked", "step"]
+    else:
+        from readers_check import SOURCE
 
     source = SOURCE.replace("@", "")
     selected, definitions = call_module(source, exe, readers=True)
-    assert list(selected) == ["read", "checked"]
+    assert list(selected) == names
 
     def assemble(defs):
         return emit_host.assemble(
@@ -137,20 +145,27 @@ def arrays(root, exe, cc, san):
         outcomes.append([probe.observe(unit, list(map(str, case))) for case in cases])
     assert outcomes[0] == outcomes[1], outcomes
     assert [r[0] for r in outcomes[0]] == [0, -signal.SIGABRT, -signal.SIGABRT, 0]
-    print("mixed readers ok", flush=True)
+    print("mixed forward ok" if forward else "mixed readers ok", flush=True)
 
 
 if __name__ == "__main__":
     parser = ArgumentParser()
     parser.add_argument("--views", action="store_true")
     parser.add_argument("--readers", action="store_true")
+    parser.add_argument("--forward", action="store_true")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as work:
         root = Path(work)
         exe = root / "emit"
-        arithmetic_host.build(exe, calls=True, views=args.views, readers=args.readers)
+        arithmetic_host.build(
+            exe,
+            calls=True,
+            views=args.views,
+            readers=args.readers,
+            forward=args.forward,
+        )
         check(root, exe, "gcc", False)
-        if args.readers:
-            arrays(root, exe, "gcc", False)
+        if args.readers or args.forward:
+            arrays(root, exe, "gcc", False, args.forward)
         if args.views:
             slices(root, exe, "gcc", False)

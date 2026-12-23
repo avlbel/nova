@@ -121,9 +121,7 @@ def assemble(source, definitions, *, records=False, calls=None, views=False):
     return prefix + "".join(decls) + definitions + remaining
 
 
-def native(
-    root, cc, sanitize, code, records=False, calls=False, views=False, readers=False
-):
+def native(root, cc, sanitize, code, records=False, mode=0):
     scratch = root / "lexer.c"
     scratch.write_text(code)
     exe = root / "emit"
@@ -132,14 +130,8 @@ def native(
         flags.append("-Werror=parentheses-equality")
     if records:
         flags.append("-DEMIT_RECORDS=1")
-    if calls:
-        flags.append(
-            "-DEMIT_MODE=7"
-            if readers
-            else "-DEMIT_MODE=6"
-            if views
-            else "-DEMIT_MODE=5"
-        )
+    if mode:
+        flags.append(f"-DEMIT_MODE={mode}")
     if sanitize:
         flags.extend([*v.SAN, "-no-pie"])
         if cc == "clang" and os.getenv("CLANG_SAN_RESOURCE"):
@@ -159,32 +151,31 @@ def native(
     return exe
 
 
-def cycle(
-    root, cc, sanitize=False, records=False, calls=False, views=False, readers=False
-):
+def cycle(root, cc, sanitize=False, records=False, mode=0):
     """Compile the selected module twice. Stage two runs the first-stage definitions."""
     text = emit_check.program()
 
     def emit(stage):
-        if calls:
-            return with_calls(text, stage, views, readers)
+        if mode:
+            return with_calls(text, stage, mode)
         sample = records_module(text)[0] if records else emit_check.library()
         code = emit_check.compile_source(stage, sample)
         return code, assemble(text, code, records=records)
 
     raw = v.check(text)
-    stage0 = native(root, cc, sanitize, raw, records, calls, views, readers)
+    stage0 = native(root, cc, sanitize, raw, records, mode)
     first, rebuilt = emit(stage0)
     if rebuilt == raw:
         raise ValueError("no substitution")
-    stage1 = native(root, cc, sanitize, rebuilt, records, calls, views, readers)
+    stage1 = native(root, cc, sanitize, rebuilt, records, mode)
     second, repeated = emit(stage1)
     if second != first or repeated != rebuilt:
         raise ValueError("unstable definitions")
     return second
 
 
-def with_calls(text, stage, views=False, readers=False):
+def with_calls(text, stage, mode):
+    views, readers = mode >= 6, mode >= 7
     from call_parts import call_module
 
     previous = records_module(text)[1]
@@ -192,6 +183,10 @@ def with_calls(text, stage, views=False, readers=False):
     if not previous.keys() < selected.keys():
         raise ValueError("lost earlier definition or no new coverage")
     return code, assemble(text, code, records=True, calls=selected, views=views)
+
+
+def profile(calls=False, views=False, readers=False, forward=False):
+    return 8 if forward else 7 if readers else 6 if views else 5 if calls else 0
 
 
 def build(
@@ -203,19 +198,19 @@ def build(
     calls=False,
     views=False,
     readers=False,
+    forward=False,
 ):
-    views = views or readers
-    calls = calls or views
-    records = records or calls
+    mode = profile(calls, views, readers, forward)
+    records = records or bool(mode)
     if not __debug__:
         raise RuntimeError("use Python without -O")
     with tempfile.TemporaryDirectory() as work:
         root = Path(work)
-        definitions = cycle(root, cc, sanitize, records, calls, views, readers)
+        definitions = cycle(root, cc, sanitize, records, mode)
 
         def generate(src):
-            if calls:
-                return with_calls(src, root / "emit", views, readers)[1]
+            if mode:
+                return with_calls(src, root / "emit", mode)[1]
             if not records:
                 return assemble(src, definitions)
             parser = emit_check.compile_source(root / "emit", records_module(src)[0])
@@ -244,6 +239,7 @@ if __name__ == "__main__":
     mode.add_argument("--calls", action="store_true")
     mode.add_argument("--views", action="store_true")
     mode.add_argument("--readers", action="store_true")
+    mode.add_argument("--forward", action="store_true")
     args = opt.parse_args()
     print(
         build(
@@ -253,5 +249,6 @@ if __name__ == "__main__":
             calls=args.calls,
             views=args.views,
             readers=args.readers,
+            forward=args.forward,
         )
     )

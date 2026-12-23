@@ -144,3 +144,13 @@ class Emitter(TestCase):
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertIn("index out of range", p.stdout)
         self.assertIn("shared ok", p.stdout)
+
+    def test_mixed_forward(self):
+        p = sp.run(
+            [sys.executable, "-S", LIB / "cycle_check.py", "--forward"],
+            text=True,
+            capture_output=True,
+            timeout=180,
+        )
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn("mixed forward ok", p.stdout)

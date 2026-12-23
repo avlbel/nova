@@ -24,12 +24,20 @@ def jobs():
     yield from bound_audit.jobs(True)
 
 
-def check(root, cc, sanitize, count, records, calls, views, readers):
+def check(root, cc, sanitize, count, records, calls, views, readers, forward):
+    readers = readers or forward
     views = views or readers
     calls = calls or views
     folder = root / cc
     exe = emit_host.build(
-        folder, cc, sanitize, records=records, calls=calls, views=views, readers=readers
+        folder,
+        cc,
+        sanitize,
+        records=records,
+        calls=calls,
+        views=views,
+        readers=readers,
+        forward=forward,
     )
     code = (folder / "definitions.c").read_bytes()
     print(
@@ -50,8 +58,12 @@ def check(root, cc, sanitize, count, records, calls, views, readers):
             cycle_check.slices(folder, folder / "emit", cc, sanitize)
         if readers:
             cycle_check.arrays(folder, folder / "emit", cc, sanitize)
+        if forward:
+            cycle_check.arrays(folder, folder / "emit", cc, sanitize, True)
         again, rebuilt = emit_host.with_calls(
-            emit_check.program(), folder / "emit", views, readers
+            emit_check.program(),
+            folder / "emit",
+            emit_host.profile(calls, views, readers, forward),
         )
         assert (
             again.encode() == code and rebuilt == (folder / "bootstrap.c").read_text()
@@ -113,6 +125,7 @@ def main():
     mode.add_argument("--calls", action="store_true")
     mode.add_argument("--views", action="store_true")
     mode.add_argument("--readers", action="store_true")
+    mode.add_argument("--forward", action="store_true")
     args = opt.parse_args()
     with tempfile.TemporaryDirectory() as work:
         root = Path(work)
@@ -128,6 +141,7 @@ def main():
                     args.calls,
                     args.views,
                     args.readers,
+                    args.forward,
                 )
             )
         assert (root / "gcc/definitions.c").read_bytes() == (
