@@ -1,0 +1,215 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "cpu": [
+    0
+  ],
+  "rounds": 32,
+  "seed": 2753,
+  "baseline": "f7ba0574eaffad459510a232a9f6a6b232e839a320c5a0fbd955246f21cd230b",
+  "revision": "49fdd7f197a3e3db99053f2526507187633762ac",
+  "builds": {
+    "gcc": {
+      "version": "gcc (Debian 14.2.0-19) 14.2.0",
+      "docs": {
+        "small": {
+          "answer": "553bc671582874be48371426836a4f8642c75272e58aabb9e6f398bac16d57cd",
+          "source": "aee796e2573affecc85951c88720fa4275ffc66304dbadf2cbc43d7f51b48d04",
+          "peak": {
+            "base": 5200,
+            "direct": 5000
+          }
+        },
+        "self": {
+          "answer": "21c8b7174a1645b75b00ecb12006403b0faa70cd0f3c9aceb2daed8b3f6933cf",
+          "source": "f4da880a714bc896c8c17005909a5c2c59cc9f8d25881defa5cf911c672862bf",
+          "peak": {
+            "base": 201814,
+            "direct": 201766
+          }
+        },
+        "program": {
+          "answer": "d29854f90763ea41ee02927d4e37b5a4155783e5b325ee1d024352d6a9839c37",
+          "source": "6ab29336f6c853e0c0223427af594ca4d46e217d5fef8db15934cfcee700169d",
+          "peak": {
+            "base": 1888293,
+            "direct": 1888317
+          }
+        },
+        "lib64": {
+          "answer": "23088df3be852157fdbb198a4407aacc8437490d80c0a0ae08df797a036e40ae",
+          "source": "a8bbd07bf6115bdda2a36e1dfa3bcebf9461a99567b716ffd76827e86f5b6684",
+          "peak": {
+            "base": 171724,
+            "direct": 171508
+          }
+        },
+        "lib1024": {
+          "answer": "db2c0011fea3e09fe77d13cf1b857c2293e9b9e5d385cdf98647df21842321f0",
+          "source": "8c0a774a7a103507b687e24919ed8c30b82620ba891fb38b589eccf0e2255eda",
+          "peak": {
+            "base": 3016212,
+            "direct": 3016012
+          }
+        },
+        "early": {
+          "answer": "a1265bdcf425aa8c31c4281a0c112387f365971d4ce713f3cf5fd13bf76cf06f",
+          "source": "3b4f877ac98009504091d83e7f8fd9d3c89b5ae3a7b42bfafd2ac63214738af5",
+          "peak": {
+            "base": 1925,
+            "direct": 1917
+          }
+        },
+        "bad4096": {
+          "answer": "a1265bdcf425aa8c31c4281a0c112387f365971d4ce713f3cf5fd13bf76cf06f",
+          "source": "c5ee762ab2ea714ec320b6891a42a60673b1e53333a57700527a501ed8eb9e79",
+          "peak": {
+            "base": 1917,
+            "direct": 1917
+          }
+        },
+        "escaped": {
+          "answer": "afb9b990ea84a76755e80565da595a8cc2abf0943e1e5872cdefbde18efda975",
+          "source": "9b27f3e2d9ce55feb098685d4b7dd4958a2f8984a9818c98a076c27317461cdc",
+          "peak": {
+            "base": 1970448,
+            "direct": 1970256
+          }
+        },
+        "binder": {
+          "answer": "c542bff42d2a90b99f8e75a7baffcbcb9fad15a928caae13cd8c3e587ae2b936",
+          "source": "92cb3dc3ad3a7b855206016cff643512978415f53ece1d88cf691ddb670b1db9",
+          "peak": {
+            "base": 2121855,
+            "direct": 2121855
+          }
+        },
+        "order": {
+          "answer": "baeda90fe11741594c2fe7658e39eac0ae2fb63b991ec2ece601dc9c86e8c15c",
+          "source": "2e6a896f520cbd95f3af419a850ce5b9038d686ee22bf2bca50cfca0b6a37e81",
+          "peak": {
+            "base": 2571134,
+            "direct": 2571134
+          }
+        },
+        "chain": {
+          "answer": "77e244b81a291ced675cb3e7402911866bfa7100d89a4d9029c9b66529204be0",
+          "source": "2f32b4b17f89e1f444fec2696937111f71987b36b89fad94c6096f3801096074",
+          "peak": {
+            "base": 555752,
+            "direct": 555640
+          }
+        },
+        "emit": {
+          "answer": "88dfd12436cf1aa9311a263f21e155594b6ec1b1b6eda86592c090e035b77d34",
+          "source": "dd88ec4d76eb352f9beababea269321c34360092a90ecdd609b21bcc50ee172a",
+          "peak": {
+            "base": 6477065,
+            "direct": 6477065
+          }
+        }
+      }
+    },
+    "clang": {
+      "version": "Debian clang version 19.1.7 (3+b1)",
+      "docs": {
+        "small": {
+          "answer": "553bc671582874be48371426836a4f8642c75272e58aabb9e6f398bac16d57cd",
+          "source": "aee796e2573affecc85951c88720fa4275ffc66304dbadf2cbc43d7f51b48d04",
+          "peak": {
+            "base": 4984,
+            "direct": 4800
+          }
+        },
+        "self": {
+          "answer": "21c8b7174a1645b75b00ecb12006403b0faa70cd0f3c9aceb2daed8b3f6933cf",
+          "source": "f4da880a714bc896c8c17005909a5c2c59cc9f8d25881defa5cf911c672862bf",
+          "peak": {
+            "base": 201630,
+            "direct": 201606
+          }
+        },
+        "program": {
+          "answer": "d29854f90763ea41ee02927d4e37b5a4155783e5b325ee1d024352d6a9839c37",
+          "source": "6ab29336f6c853e0c0223427af594ca4d46e217d5fef8db15934cfcee700169d",
+          "peak": {
+            "base": 1888149,
+            "direct": 1888189
+          }
+        },
+        "lib64": {
+          "answer": "23088df3be852157fdbb198a4407aacc8437490d80c0a0ae08df797a036e40ae",
+          "source": "a8bbd07bf6115bdda2a36e1dfa3bcebf9461a99567b716ffd76827e86f5b6684",
+          "peak": {
+            "base": 171612,
+            "direct": 171420
+          }
+        },
+        "lib1024": {
+          "answer": "db2c0011fea3e09fe77d13cf1b857c2293e9b9e5d385cdf98647df21842321f0",
+          "source": "8c0a774a7a103507b687e24919ed8c30b82620ba891fb38b589eccf0e2255eda",
+          "peak": {
+            "base": 3016140,
+            "direct": 3015956
+          }
+        },
+        "early": {
+          "answer": "a1265bdcf425aa8c31c4281a0c112387f365971d4ce713f3cf5fd13bf76cf06f",
+          "source": "3b4f877ac98009504091d83e7f8fd9d3c89b5ae3a7b42bfafd2ac63214738af5",
+          "peak": {
+            "base": 1925,
+            "direct": 1917
+          }
+        },
+        "bad4096": {
+          "answer": "a1265bdcf425aa8c31c4281a0c112387f365971d4ce713f3cf5fd13bf76cf06f",
+          "source": "c5ee762ab2ea714ec320b6891a42a60673b1e53333a57700527a501ed8eb9e79",
+          "peak": {
+            "base": 1917,
+            "direct": 1917
+          }
+        },
+        "escaped": {
+          "answer": "afb9b990ea84a76755e80565da595a8cc2abf0943e1e5872cdefbde18efda975",
+          "source": "9b27f3e2d9ce55feb098685d4b7dd4958a2f8984a9818c98a076c27317461cdc",
+          "peak": {
+            "base": 1970408,
+            "direct": 1970240
+          }
+        },
+        "binder": {
+          "answer": "c542bff42d2a90b99f8e75a7baffcbcb9fad15a928caae13cd8c3e587ae2b936",
+          "source": "92cb3dc3ad3a7b855206016cff643512978415f53ece1d88cf691ddb670b1db9",
+          "peak": {
+            "base": 2121855,
+            "direct": 2121855
+          }
+        },
+        "order": {
+          "answer": "baeda90fe11741594c2fe7658e39eac0ae2fb63b991ec2ece601dc9c86e8c15c",
+          "source": "2e6a896f520cbd95f3af419a850ce5b9038d686ee22bf2bca50cfca0b6a37e81",
+          "peak": {
+            "base": 2571134,
+            "direct": 2571134
+          }
+        },
+        "chain": {
+          "answer": "77e244b81a291ced675cb3e7402911866bfa7100d89a4d9029c9b66529204be0",
+          "source": "2f32b4b17f89e1f444fec2696937111f71987b36b89fad94c6096f3801096074",
+          "peak": {
+            "base": 555752,
+            "direct": 555640
+          }
+        },
+        "emit": {
+          "answer": "88dfd12436cf1aa9311a263f21e155594b6ec1b1b6eda86592c090e035b77d34",
+          "source": "dd88ec4d76eb352f9beababea269321c34360092a90ecdd609b21bcc50ee172a",
+          "peak": {
+            "base": 6477065,
+            "direct": 6477065
+          }
+        }
+      }
+    }
+  }
+}
