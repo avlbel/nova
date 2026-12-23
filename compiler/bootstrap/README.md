@@ -66,3 +66,5 @@ python3 -S scalar_check.py --smoke
 [Повторный выпуск с вызовами](CYCLE.md) — emit_host.py --calls, проверка `python3 -S cycle_check.py`.
 
 [Строки](VIEWS.md) — arithmetic_host.py --views, проверка `python3 -S views_check.py --smoke`.
+
+[Сборка со строками](VIEW_CYCLE.md) — emit_host.py --views, проверка `python3 -S cycle_check.py --views`.
