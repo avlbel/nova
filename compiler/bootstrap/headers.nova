@@ -1,0 +1,94 @@
+// Append to fields.nova. All indices except first and after refer to B1.
+// The kind is tokens[name - 1]. Zero body means record, zero result means
+// no explicit return type. Otherwise the result type spans [result, body).
+struct Header {
+    name: usize
+    first: usize
+    after: usize
+    result: usize
+    body: usize
+    end: usize
+}
+
+struct Budget {
+    headers: usize
+    fields: usize
+    space: usize
+}
+
+// Opaque body. Braces inside a string are part of a single B1 token.
+// This checks a delimiter, never the validity of the statements inside.
+fn skip_body(text: String, tokens: &Array<Token>, start: usize) -> Step {
+    var depth: usize = 1
+    var i = start + 1
+    while tokens[i].kind != 2 {
+        if spells(text, tokens[i], "{") { depth = depth + 1 }
+        if spells(text, tokens[i], "}") {
+            depth = depth - 1
+            if depth == 0 { return state(0, i + 1) }
+        }
+        i = i + 1
+    }
+    return Step { status: 18, at: i, first: start, split: false }
+}
+
+// Pass the bucket array from index_names as globals. Its content is dead
+// after indexing. Local marks start empty and are reused by field_list.
+// Success describes every header. Discard both outputs after any failure.
+fn headers(text: String, tokens: &Array<Token>, codes: &Array<usize>,
+           heads: &mut Array<Header>, fields: &mut Array<Field>,
+           globals: &mut Array<usize>, local: &mut Array<usize>, budget: Budget) -> Step {
+    if heads.len != 0 || fields.len != 0 || local.len != 0 { return state(9, 0) }
+    if budget.space < tokens.len || globals.len < tokens.len { return state(9, 0) }
+    var i: usize = 0
+    while i < tokens.len {
+        globals[i] = 0
+        i = i + 1
+    }
+    i = 0
+    loop {
+        while tokens[i].kind == 1 { i = i + 1 }
+        if tokens[i].kind == 2 { return state(0, i) }
+        let kind = tokens[i]
+        let name = i + 1
+        let t = tokens[name]
+        let code = codes[name]
+        if code == 0 || reserved(text.slice_bytes(t.start, t.end)) { return state(1, name) }
+        i = name + 1
+        let prior = globals[code - 1]
+        if prior != 0 { return Step { status: 2, at: i, first: prior - 1, split: false } }
+        let record = spells(text, kind, "struct") || spells(text, kind, "entity")
+        if record {
+            if !spells(text, tokens[i], "{") { return state(15, i) }
+        } else {
+            if !spells(text, kind, "fn") { return state(17, i) }
+            if !spells(text, tokens[i], "(") { return state(16, i) }
+        }
+        let first = fields.len
+        let part = field_list(text, tokens, codes, record, i + 1, &mut fields, &mut local,
+                              budget.fields, budget.space)
+        if part.status != 0 { return part }
+        i = part.at
+        var result: usize = 0
+        var body: usize = 0
+        if !record {
+            if spells(text, tokens[i], "->") {
+                result = i + 1
+                let ty = field_type(text, tokens, codes, result)
+                if ty.status != 0 { return ty }
+                if ty.split { return Step { status: 15, at: ty.at, first: 0, split: true } }
+                i = ty.at
+            }
+            if !spells(text, tokens[i], "{") { return state(15, i) }
+            body = i
+            let end = skip_body(text, tokens, body)
+            if end.status != 0 { return end }
+            i = end.at
+        }
+        if heads.len >= budget.headers { return state(9, name) }
+        heads.push(Header { name: name, first: first, after: fields.len,
+                            result: result, body: body, end: i })
+        globals[code - 1] = name + 1
+        if tokens[i].kind == 0 && !spells(text, tokens[i], "}") { return state(6, i) }
+    }
+}
