@@ -189,12 +189,69 @@ def stores(root, exe, cc, san):
     print("mixed stores ok", flush=True)
 
 
+def push(root, exe, cc, san):
+    import procedure_check
+    import push_check
+    import reborrow_check
+    import store_check
+
+    common = [
+        (4, 3, 0, 1, 1, 0),
+        (4, 3, 0, 0, 1, 1),
+        (0, 0, 0, 0, 0, 1),
+        (2, 1, 0, 0, 0, 1),
+        (4, 3, 5, 3, 1, 0),
+        (3, 1, 1, 0, 0, 1),
+        (4, 3, 0, 1, 2, 1),
+        (4, 3, 0, 0, 2, 1),
+        (4, 3, 0, 0, 2, 0),
+    ]
+    limits = [
+        (0, 0, 0, 0, 0, 0, 0, 0),
+        (2, 0, 2, 0, 0, 0, 0, 0),
+        (0, 0, 0, 0, 0, 0, 0, 1),
+        (2, 0, 0, 0, 0, 0, 1, 1),
+        (2, 0, 1, 0, 0, 0, 0, 0),
+        (2, 1, 3, 0, 1, 0, 1, 0),
+        (2, 1, 1, 0, 0, probe.MAX, 1, 0),
+        (2, 1, 3, 0, 3, 0, 1, 0),
+    ]
+    for test, names, cases, observe in [
+        (
+            reborrow_check,
+            ["run", "bump", "peek", "pair", "repeat"],
+            common,
+            store_check.observe,
+        ),
+        (
+            procedure_check,
+            ["run", "update", "exchange", "copy", "reverse", "noop"],
+            common,
+            store_check.observe,
+        ),
+        (push_check, ["run", "read", "extra"], limits, push_check.observe),
+    ]:
+        selected, definitions = call_module(
+            test.SOURCE, exe, readers=True, stores=True, procedures=True
+        )
+        assert list(selected) == names, selected.keys()
+        mixed = emit_host.assemble(
+            test.SOURCE, definitions, records=True, calls=selected, views=True
+        )
+        unit = probe.build(root, cc, mixed + test.DRIVER, san)
+        for case in cases:
+            got = observe(unit, root / "memory", case)
+            assert got == test.expected(*case), (case, got)
+    print("mixed push ok", flush=True)
+
+
 if __name__ == "__main__":
     parser = ArgumentParser()
     parser.add_argument("--views", action="store_true")
     parser.add_argument("--readers", action="store_true")
     parser.add_argument("--forward", action="store_true")
     parser.add_argument("--stores", action="store_true")
+    parser.add_argument("--push", action="store_true")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as work:
         root = Path(work)
@@ -206,11 +263,14 @@ if __name__ == "__main__":
             readers=args.readers,
             forward=args.forward,
             stores=args.stores,
+            push=args.push,
         )
         check(root, exe, "gcc", False)
         if args.readers or args.forward:
             arrays(root, exe, "gcc", False, args.forward)
         if args.stores:
             stores(root, exe, "gcc", False)
+        if args.push:
+            push(root, exe, "gcc", False)
         if args.views:
             slices(root, exe, "gcc", False)

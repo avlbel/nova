@@ -24,7 +24,10 @@ def jobs():
     yield from bound_audit.jobs(True)
 
 
-def check(root, cc, sanitize, count, records, calls, views, readers, forward, stores):
+def check(
+    root, cc, sanitize, count, records, calls, views, readers, forward, stores, push
+):
+    stores = stores or push
     forward = forward or stores
     readers = readers or forward
     views = views or readers
@@ -40,6 +43,7 @@ def check(root, cc, sanitize, count, records, calls, views, readers, forward, st
         readers=readers,
         forward=forward,
         stores=stores,
+        push=push,
     )
     code = (folder / "definitions.c").read_bytes()
     print(
@@ -51,7 +55,9 @@ def check(root, cc, sanitize, count, records, calls, views, readers, forward, st
         (folder / tree_host.MODULE).stat().st_size,
         flush=True,
     )
-    emit_check.reject({cc: folder / "emit"}, records or calls, calls, views, readers)
+    emit_check.reject(
+        {cc: folder / "emit"}, records or calls, calls, views, readers, push
+    )
     if calls:
         import cycle_check
 
@@ -64,10 +70,12 @@ def check(root, cc, sanitize, count, records, calls, views, readers, forward, st
             cycle_check.arrays(folder, folder / "emit", cc, sanitize, True)
         if stores:
             cycle_check.stores(folder, folder / "emit", cc, sanitize)
+        if push:
+            cycle_check.push(folder, folder / "emit", cc, sanitize)
         again, rebuilt = emit_host.with_calls(
             emit_check.program(),
             folder / "emit",
-            emit_host.profile(calls, views, readers, forward, stores),
+            emit_host.profile(calls, views, readers, forward, stores, push),
         )
         assert (
             again.encode() == code and rebuilt == (folder / "bootstrap.c").read_text()
@@ -131,6 +139,7 @@ def main():
     mode.add_argument("--readers", action="store_true")
     mode.add_argument("--forward", action="store_true")
     mode.add_argument("--stores", action="store_true")
+    mode.add_argument("--push", action="store_true")
     args = opt.parse_args()
     with tempfile.TemporaryDirectory() as work:
         root = Path(work)
@@ -148,6 +157,7 @@ def main():
                     args.readers,
                     args.forward,
                     args.stores,
+                    args.push,
                 )
             )
         assert (root / "gcc/definitions.c").read_bytes() == (
