@@ -4,6 +4,8 @@
 
 Самохостинг начинается с [проверяемого профиля](bootstrap/B0.md) и [лексера на Nova](bootstrap/B1.md). Обычная команда сохраняет Python в качестве эталона.
 
+Первый потребитель потока — [индекс имён](bootstrap/NAMES.md). Фрагменты этой библиотеки компонуются в одном исходнике перед передачей компилятору.
+
 ```sh
 python3 nova01.py --check examples/v01/compact.nova
 python3 nova01.py --inspect --library examples/v01/choose.nova
