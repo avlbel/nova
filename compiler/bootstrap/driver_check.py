@@ -44,8 +44,8 @@ def decode(raw, error):
     return d
 
 
-def directed(exe):
-    cases = (
+def examples():
+    return (
         (b"fn f(", "E_SYNTAX", "name", "EOF", [5, 5]),
         (b"fn f(a:int[4..2]){}", "E_RANGE_TYPE", "empty", "1:8", [7, 10]),
         (b"fn keep(x:&i32)->&i32{return x}", "B4_PROFILE", "signature", "1:4", [3, 7]),
@@ -63,7 +63,10 @@ def directed(exe):
         (b"\xf0\x9f", "B4_INPUT", "utf8", None, None),
         (b" " * 131073, "B4_INPUT", "size", None, None),
     )
-    for data, code, reason, pos, span in cases:
+
+
+def directed(exe):
+    for data, code, reason, pos, span in examples():
         assert invoke(exe, data) == (2, b"", b"")
         d = refusal(exe, data)
         assert d == dict(code=code, reason=reason, pos=pos, span=span), (data[:90], d)
