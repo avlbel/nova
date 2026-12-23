@@ -162,6 +162,7 @@ fn local_body(text: String, tokens: &Array<Token>, codes: &Array<usize>,
             end = s.two
         }
         if s.kind == 3 || s.kind == 5 { want = 3 }
+        if s.kind == 10 { want = tokens.len + 5 }
         if end == 0 {
             if result != 0 { return verdict(4, s.at, result, 0) }
         } else {

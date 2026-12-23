@@ -174,6 +174,10 @@ fn ordered_c(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
             if !tmp_c(&mut out, cap, i) || !append_c(&mut out, cap, "=") { return false }
             if !tmp_c(&mut out, cap, i - 1) || !append_c(&mut out, cap, ";}\n") { return false }
         } else {
+            if x.kind == 11 && p.atom == tokens.len + 5 {
+                if i + 1 != end || depth != 0 { return false }
+                return invoke_c(text, &tokens, &nodes, &targets, &info, i, &mut out, cap) && append_c(&mut out, cap, ";\n")
+            }
             if !declared_c(text, &tokens, p.atom, &mut out, cap) { return false }
             if !tmp_c(&mut out, cap, i) || !append_c(&mut out, cap, "=") { return false }
             if x.kind == 10 || (x.kind == 9 && p.rank >= 4) {

@@ -68,7 +68,7 @@ DRIVER_BODY = r"""    int fd=open(argv[1],O_RDWR);
     Array_0_usize out={.data=x[0]?p+1:NULL,.len=x[0]};
     Array_0_usize other={.data=x[1]?p+5:NULL,.len=x[1]};
     size_t value=fn_run(&out,&other,x[2],x[3],x[4],x[5]);
-    if(out.len!=x[0] || out.data!=p+1 || other.len!=x[1] ||
+    if(out.len!=x[0] || out.data!=(x[0]?p+1:NULL) || other.len!=x[1] ||
        other.data!=(x[1]?p+5:NULL)) return 8;
     printf("%zu\n",value);
     return munmap(p,9*sizeof(*p))?9:0;
@@ -112,6 +112,47 @@ def observe(unit, path, case):
     path.write_bytes(PACK.pack(*DATA))
     got = probe.observe(unit, [str(path), *map(str, case)])
     return got, path.read_bytes()
+
+
+def check_mapped(root, cc, san, smoke, label, source, driver, expected, raw):
+    units = []
+    for i, program in enumerate((v.check(source), host.READER_PREAMBLE + raw)):
+        unit = probe.build(root, cc, program + driver, san)
+        units.append(unit.rename(root / f"{label}{i}"))
+    offsets = [0, 1, 2, 3, probe.MAX]
+    cases = list(product(range(5), range(4), offsets, offsets, offsets, range(2)))
+    if smoke:
+        cases = random.Random(437).sample(cases, 120) + [
+            (4, 3, 0, 1, 2, 0),
+            (0, 0, 0, 0, 0, 1),
+            (4, 3, 0, 3, 1, 0),
+        ]
+    counts = Counter()
+    changed = Counter()
+    digest = sha256(source.encode())
+    for case in cases:
+        oracle = expected(*case)
+        for unit in units:
+            got = observe(unit, root / "memory", case)
+            assert got == oracle, (unit, case, got, oracle)
+        counts[oracle[0][2].decode().strip() or "ok"] += 1
+        if oracle[0][0]:
+            changed[
+                sum(x != y for x, y in zip(DATA, PACK.unpack(oracle[1]), strict=True))
+            ] += 1
+        digest.update(repr((case, got)).encode())
+    if not smoke:
+        assert set(changed) >= {0, 1, 2}, changed
+    print(
+        label,
+        cc,
+        san,
+        len(cases),
+        dict(counts),
+        dict(changed),
+        digest.hexdigest(),
+        flush=True,
+    )
 
 
 def directed(root, exe, cc, san, smoke):
