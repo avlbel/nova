@@ -174,7 +174,7 @@ fn arrays_c(text: String, tokens: &Array<Token>, types: &Array<Declared>,
     while i < types.len {
         let t = types[i]
         i = i + 1
-        if t.form != 1 { continue }
+        if t.form != 1 && t.form != 2 { continue }
         // Slots 0..2 are scalar. A record name precedes both braces and EOF.
         var slot = t.atom - 1
         if t.atom >= 5 { slot = t.atom - 5 + 3 }
@@ -204,7 +204,7 @@ fn signature_c(text: String, tokens: &Array<Token>, heads: &Array<Header>,
     if k == header.after && !append_c(&mut out, cap, "void") { return false }
     while k < header.after {
         if k != header.first && !append_c(&mut out, cap, ",") { return false }
-        if types[k].form == 1 {
+        if types[k].form == 1 || types[k].form == 2 {
             if !array_name_c(text, &tokens, types[k].atom, &mut out, cap) { return false }
             if !append_c(&mut out, cap, " *") { return false }
         } else {
@@ -222,13 +222,14 @@ fn signature_c(text: String, tokens: &Array<Token>, heads: &Array<Header>,
 // Mode 4 adds loops. Mode 5 adds direct calls with forward declarations.
 // Mode 6 adds borrowed string views. Mode 7 reads shared array parameters.
 // Mode 8 also forwards shared array parameters to direct calls.
+// Mode 9 adds exclusive parameters and whole-element stores.
 fn emit_module(text: String, tokens: &Array<Token>, heads: &Array<Header>,
           fields: &Array<Field>, stmts: &Array<Stmt>, nodes: &Array<Expr>,
           targets: &Array<usize>, types: &Array<Declared>, local: &mut Array<usize>,
           answers: &Array<Projection>, info: &Array<Inference>,
           scratch: &mut Array<usize>, room: usize, out: &mut Array<usize>,
           cap: usize, records: bool, mode: usize) -> bool {
-    if mode > 8 { return false }
+    if mode > 9 { return false }
     if out.len != 0 || scratch.len != 0 || heads.len == 0 { return false }
     if answers.len != heads.len || info.len != nodes.len { return false }
     var h: usize = 0
@@ -336,8 +337,17 @@ fn emit_module(text: String, tokens: &Array<Token>, heads: &Array<Header>,
                     if !append_c(&mut out, cap, "return ") { return false }
                 } else {
                     if s.kind == 9 {
-                        let link = targets[nodes[s.one - 1].at]
-                        if link == 0 || !variable_c(&mut out, cap, link - 1) { return false }
+                        let lhs = s.one - 1
+                        if nodes[lhs].kind == 10 {
+                            // B0 evaluates the entire RHS before the index. Its
+                            // value is in a temporary. Emit the place only once.
+                            if mode < 9 || !ordered_c(text, &tokens, &nodes, &targets, &info,
+                                                       lhs, &mut scratch, room, &mut out, cap) { return false }
+                            if !read_c(text, &tokens, &nodes, &targets, &info, lhs, &mut out, cap) { return false }
+                        } else {
+                            let link = targets[nodes[lhs].at]
+                            if link == 0 || !variable_c(&mut out, cap, link - 1) { return false }
+                        }
                     } else {
                         if s.kind > 2 { return false }
                         if !declared_c(text, &tokens, info[end - 1].atom, &mut out, cap) { return false }

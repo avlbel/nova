@@ -87,6 +87,7 @@ fn prepare_scalar(text: String, tokens: &Array<Token>, codes: &Array<usize>,
             if p.atom > tokens.len + 5 {
                 // On an id, rank 1 means callee, higher ranks mean
                 // element type + 1. Neither can be read as a value.
+                if p.atom > 2 * (tokens.len + 5) { p.atom = p.atom - (tokens.len + 5) }
                 p.rank = p.atom - tokens.len - 4
                 p.atom = 0
             }
@@ -184,7 +185,10 @@ fn prepare_scalar(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                                 if mode < 8 || param.form != 1 || nodes[id].kind != 4 {
                                     p.atom = 0
                                 } else {
-                                    if info[id].rank != param.atom + 1 { p.atom = 0 }
+                                    let link = targets[nodes[id].at]
+                                    if info[id].rank != param.atom + 1 || link == 0 || local[link - 1] > 2 * (tokens.len + 5) {
+                                        p.atom = 0
+                                    }
                                 }
                             }
                             info[arg].parent = i
