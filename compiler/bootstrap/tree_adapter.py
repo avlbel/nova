@@ -20,6 +20,7 @@ except (ImportError, OSError) as exc:
     raise SystemExit(f"cannot load Nova parser {_path.name}: {exc}") from None
 
 BINDINGS = "@BINDINGS@" == "yes"
+SCHEDULE = "@SCHEDULE@" == "yes"
 if BINDINGS:
     from bind_values import Targets
 
@@ -73,12 +74,17 @@ class Parser:
 
     def parse(self):
         reply = _native.parse(self.text)
-        if len(reply) != (8 if BINDINGS else 7):
+        if len(reply) != (9 if SCHEDULE else 8 if BINDINGS else 7):
             raise SystemExit("incompatible Nova parser extension")
         if BINDINGS:
-            step, items, h, f, s, e, literals, links = reply
+            step, items, h, f, s, e, literals, links = reply[:8]
             if not step[0]:
                 self.bindings = Targets(items, memoryview(links).cast("Q"))
+                if SCHEDULE:
+                    self.events = [
+                        (kind, items[at][0])
+                        for kind, at in struct.iter_unpack("=2Q", reply[8])
+                    ]
         else:
             step, items, h, f, s, e, literals = reply
         if step[0]:

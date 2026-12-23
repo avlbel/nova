@@ -140,14 +140,20 @@ static PyObject *parse(PyObject *self, PyObject *source) {
         goto done;
     }
 #ifdef NOVA_B4
-    result=PyTuple_New(8);
+    PyObject *events=NULL;
+    result=PyTuple_New(BOUND_REPLY);
     if (!result) goto done;
     leave_frame(&stack.frame);
     PyObject *links=step.f_status ? PyBytes_FromStringAndSize(NULL,0)
         : bind_tree(text,&tokens,&codes,&heads,&fields,&slots,&local,
-                    &stmts,&nodes,stack_stack.data,&step);
+                    &stmts,&nodes,stack_stack.data,&step,&events);
     if (!links) goto failed;
     PyTuple_SET_ITEM(result,7,links);
+#ifdef NOVA_ORDER
+    if (!events && step.f_status) events=PyBytes_FromStringAndSize(NULL,0);
+    if (!events) goto failed;
+    PyTuple_SET_ITEM(result,8,events);
+#endif
     if (step.f_at>=count || (step.f_status==0 && step.f_at!=count-1) ||
         step.f_status==9) {
         PyErr_SetString(PyExc_SystemError,"bad Nova binding bounds");
