@@ -895,6 +895,10 @@ class Function:
         self.traps = True
         if op in ("/", "%"):
             self.guard(f"{b}!=0", "zero divisor", p)
+            if r.op == "literal" and int(r.args[0]) == 0:
+                # The guard above always traps. Keep a typed placeholder for
+                # later lowering, without spelling a division by zero in C.
+                return self.temp(t, "0")
             if t == "i32":
                 self.guard(f"!({a}==INT32_MIN && {b} == -1)", "overflow", p)
         elif t == "i32":
