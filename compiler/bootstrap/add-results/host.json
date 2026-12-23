@@ -1,0 +1,12 @@
+{
+  "core": 0,
+  "seeds": [
+    231307,
+    231317
+  ],
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "revision": "422ed5ee17137dc52163deb36840a841a24facd7",
+  "model": "AMD EPYC 9V74 80-Core Processor",
+  "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+  "clang": "Debian clang version 19.1.7 (3+b1)"
+}
