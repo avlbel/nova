@@ -24,9 +24,12 @@ def jobs():
     yield from bound_audit.jobs(True)
 
 
-def check(root, cc, sanitize, count, records, calls):
+def check(root, cc, sanitize, count, records, calls, views):
+    calls = calls or views
     folder = root / cc
-    exe = emit_host.build(folder, cc, sanitize, records=records, calls=calls)
+    exe = emit_host.build(
+        folder, cc, sanitize, records=records, calls=calls, views=views
+    )
     code = (folder / "definitions.c").read_bytes()
     print(
         cc,
@@ -37,12 +40,16 @@ def check(root, cc, sanitize, count, records, calls):
         (folder / tree_host.MODULE).stat().st_size,
         flush=True,
     )
-    emit_check.reject({cc: folder / "emit"}, records or calls, calls)
+    emit_check.reject({cc: folder / "emit"}, records or calls, calls, views)
     if calls:
         import cycle_check
 
         cycle_check.check(folder, folder / "emit", cc, sanitize)
-        again, rebuilt = emit_host.with_calls(emit_check.program(), folder / "emit")
+        if views:
+            cycle_check.slices(folder, folder / "emit", cc, sanitize)
+        again, rebuilt = emit_host.with_calls(
+            emit_check.program(), folder / "emit", views
+        )
         assert (
             again.encode() == code and rebuilt == (folder / "bootstrap.c").read_text()
         )
@@ -101,13 +108,22 @@ def main():
     mode = opt.add_mutually_exclusive_group()
     mode.add_argument("--records", action="store_true")
     mode.add_argument("--calls", action="store_true")
+    mode.add_argument("--views", action="store_true")
     args = opt.parse_args()
     with tempfile.TemporaryDirectory() as work:
         root = Path(work)
         runs = [host.build(root / "python", None)]
         for cc in ("gcc", "clang"):
             runs.append(
-                check(root, cc, args.sanitize, args.random, args.records, args.calls)
+                check(
+                    root,
+                    cc,
+                    args.sanitize,
+                    args.random,
+                    args.records,
+                    args.calls,
+                    args.views,
+                )
             )
         assert (root / "gcc/definitions.c").read_bytes() == (
             root / "clang/definitions.c"
