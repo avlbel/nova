@@ -10,6 +10,16 @@ from selection01 import SCALARS, counted, read, zero, step
 WINDOW = 1024
 
 
+class RadixMismatch(Keep):
+    """Preserve just the four right operands at the first rejection."""
+
+    def __init__(self, operands):
+        super().__init__("same radix")
+        self.operands = [
+            [v.site, int(v.tag) if v.op == "literal" else None] for v in operands
+        ]
+
+
 @dataclass(frozen=True)
 class Digits:
     high: str
@@ -58,9 +68,9 @@ def digits(ir, row, body):
             "summand",
         )
     require(x.tag == y.tag, "same summand")
-    require(
-        all(i.op == "literal" and i.tag == a.tag for i in (a, b, c, d)), "same radix"
-    )
+    operands = (a, b, c, d)
+    if not all(i.op == "literal" and i.tag == a.tag for i in operands):
+        raise RadixMismatch(operands)
     radix = int(a.tag)
     require(2 <= radix <= 2**30 and radix & (radix - 1) == 0, "power of two")
     return Digits(hi.tag, lo.tag, x.tag, radix), (hi.id, lo.id)
@@ -239,7 +249,10 @@ class DigitOutput(Output):
         try:
             code, details = lower(self.graphs[k], f)
         except Keep as reason:
-            self.trace[k]["digits"] = {"applied": False, "reason": str(reason)}
+            info = {"applied": False, "reason": str(reason)}
+            if isinstance(reason, RadixMismatch):
+                info["operands"] = reason.operands
+            self.trace[k]["digits"] = info
         else:
             f.lines[:] = code
             self.trace[k]["digits"] = details

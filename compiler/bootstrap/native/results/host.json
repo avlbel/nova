@@ -1,0 +1,73 @@
+{
+  "revision": "fe3cb68e62d00a6a27e75ef3f1897d048a912a58",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": [
+    "AMD EPYC 9V74 80-Core Processor",
+    "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext cpuid_fault vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr arat npt nrip_save tsc_scale vmcb_clean flushbyasid pausefilter pfthreshold v_vmsave_vmload avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm arch_capabilities"
+  ],
+  "affinity": [
+    0
+  ],
+  "python": "3.12.14",
+  "tools": {
+    "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+    "clang": "Debian clang version 19.1.7 (3+b1)",
+    "g++": "g++ (Debian 14.2.0-19) 14.2.0",
+    "rustc": "rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)",
+    "go": "go version go1.24.4 linux/amd64",
+    "goose": "goose v2026.6 (runtime 7dae532b125a)"
+  },
+  "docs": {
+    "short": [
+      41,
+      18,
+      "6daf15031290e907",
+      "aee796e2573affecc85951c88720fa4275ffc66304dbadf2cbc43d7f51b48d04"
+    ],
+    "self": [
+      4432,
+      994,
+      "31de8b13bae80617",
+      "f4da880a714bc896c8c17005909a5c2c59cc9f8d25881defa5cf911c672862bf"
+    ],
+    "repo": [
+      112728,
+      32740,
+      "3d12581cd9e398bf",
+      "1a6a95923e31dfc0debdfee45ed97686e67b298f4416612958de90ceb923d06d"
+    ],
+    "long": [
+      1127290,
+      327392,
+      "8c06e988cb8ff85b",
+      "6068fb94ce047132528a5b0685a9c6fa698758ad3d9dc0b67cd29e440b54a8bc"
+    ],
+    "comments": [
+      262145,
+      4035,
+      "33a24f3533b596f9",
+      "0597d848677eb471969cbc33f3cdf802c73128a86cb05ee5fde9435221d2b50f"
+    ],
+    "quotes": [
+      262158,
+      33612,
+      "65cbc94ac3ecd74f",
+      "d3aa62940e52c1f3807665af372aeaf18a99caa4352346efb71d3b8bcbda2aea"
+    ],
+    "dense": [
+      262155,
+      262157,
+      "0182e108b82b83a4",
+      "1209a812c2f8df153054c103380441e1822ca7ee2a29c8d201cec623b92a1c1d"
+    ],
+    "broken": [
+      262145,
+      262147,
+      "a7c2f308c07c1a80",
+      "4b5d171a990160fda73e956a0812fc41c2ba3dc071775ce8c7289aad1846a197"
+    ]
+  },
+  "rounds": 24,
+  "load": 67108864,
+  "seed": 2231
+}

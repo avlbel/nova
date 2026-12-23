@@ -1,0 +1,111 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": [
+    0
+  ],
+  "python": "3.12.14",
+  "revision": "1e4862a7050c065ae63dde2747d7c8b3892dfdb2",
+  "docs": {
+    "small": [
+      41,
+      18,
+      "e9d7a40445d46b7ccd0b960c5b8c3529cdb6d8005e2a4bf1196776062579b1bb",
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "self": [
+      4432,
+      994,
+      "2ef6767a15f49bc3976005d2e2e81f983deb925dc87a6d86a041109e92ae7001",
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "repo": [
+      112728,
+      32740,
+      "c30b72ac2074f04f337f88032fdc3362fd785a4dc206ac40b0ad539dcd65fd51",
+      1,
+      "5c6b26e62a17b266f4b992bb38d2c82776d24f36b11c0165d608ced62dd8be1d"
+    ],
+    "lib64": [
+      2732,
+      1026,
+      "63473e10b743525bc0369a733ac87055496a2c573b322bf34d8940f0da3b5522",
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "lib1024": [
+      45908,
+      16386,
+      "a725019cc1d8b13330b1a553cee1aee552bdf456d10f3520900b36271c590280",
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "comments": [
+      262170,
+      5828,
+      "f98622106721f40a363a1a1784b3b5a769f4d436d4fc01ead234e101f64db714",
+      0,
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "early": [
+      65537,
+      65539,
+      "205a4be205f8476021b6c71e41181547561e11046c023bbde09399e14b79c7dd",
+      1,
+      "aa209a854bb2cae9daebeb57a58d3cfab66dd66b3689eea24ed042f33beb9e02"
+    ],
+    "bad512": [
+      513,
+      515,
+      "989b70e32fe8cbb56791a6d566049e75124e072333d7ed9e39e37df2c9d5c938",
+      1,
+      "aa209a854bb2cae9daebeb57a58d3cfab66dd66b3689eea24ed042f33beb9e02"
+    ],
+    "bad1024": [
+      1025,
+      1027,
+      "61fce4ce818f02894d205cced4a8314e119b948d27c229c29c8193f354c7a507",
+      1,
+      "aa209a854bb2cae9daebeb57a58d3cfab66dd66b3689eea24ed042f33beb9e02"
+    ],
+    "bad2048": [
+      2049,
+      2051,
+      "b3b4076b7825e8c6f0fff05d34039d3023fa6f3b999a4f7ee2acea02cc9069f4",
+      1,
+      "aa209a854bb2cae9daebeb57a58d3cfab66dd66b3689eea24ed042f33beb9e02"
+    ],
+    "bad4096": [
+      4097,
+      4099,
+      "d077350fc6e9b67ef9639bdb724edda50064c5837904cd70fde5fc317153df76",
+      1,
+      "aa209a854bb2cae9daebeb57a58d3cfab66dd66b3689eea24ed042f33beb9e02"
+    ]
+  },
+  "build": [
+    [
+      "python",
+      12076291,
+      0
+    ],
+    [
+      "linear",
+      4150627,
+      0
+    ],
+    [
+      "gcc",
+      228393736,
+      21104
+    ],
+    [
+      "clang",
+      242942173,
+      20928
+    ]
+  ],
+  "seed": 2241,
+  "rounds": 24
+}

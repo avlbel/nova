@@ -1,6 +1,7 @@
 """Preserve checked C when the signed split-sum guard cannot be proved."""
 
 import json
+from tempfile import TemporaryDirectory
 from pathlib import Path
 from unittest import TestCase
 
@@ -103,6 +104,81 @@ int main(void) {
                 facts = out.trace["work"]["digits"]
                 self.assertFalse(facts["applied"])
                 self.assertTrue(facts["reason"])
+
+    def test_operand_report_cli(self):
+        src = ONE.read_text().replace("2097152", "2097151", 1)
+        with TemporaryDirectory() as work:
+            path = Path(work) / "sample.nova"
+            path.write_text(src)
+            result = command(*ARGS, "--inspect", path)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            actual = json.loads(result.stdout)["work"]["ir"]["digits"]
+            self.assertEqual(
+                actual,
+                dict(
+                    applied=False,
+                    reason="same radix",
+                    operands=[
+                        ["21:35", 2097151],
+                        ["22:35", 2097152],
+                        ["23:28", 2097152],
+                        ["24:23", 2097152],
+                    ],
+                ),
+            )
+            self.assertEqual(result.stderr, "")
+
+    def test_first_rejected_group(self):
+        original = TWO.read_text()
+        for index in range(8):
+            with self.subTest(index=index):
+                parts = original.split("1048576")
+                operands = []
+                text = parts[0]
+                for i, tail in enumerate(parts[1:]):
+                    number = 32 if i == index else 1048576
+                    site = (
+                        f"{text.count(chr(10)) + 1}:{len(text) - text.rfind(chr(10))}"
+                    )
+                    operands.append([site, number])
+                    text += str(number) + tail
+                comp = optimize(text, digits=True)[0]
+                start = index // 4 * 4
+                self.assertEqual(
+                    comp.trace["work"]["digits"],
+                    dict(
+                        applied=False,
+                        reason="same radix",
+                        operands=operands[start : start + 4],
+                    ),
+                )
+                self.assertEqual(comp.build(True), optimize(text)[0].build(True))
+
+    def test_first_reason_only(self):
+        src = ONE.read_text().replace("2097152", "3")
+        expected = {"applied": False, "reason": "power of two"}
+        self.assertEqual(
+            optimize(src, digits=True)[0].trace["work"]["digits"], expected
+        )
+        src = TWO.read_text().replace("1048576", "3", 4).replace("1048576", "16", 1)
+        self.assertEqual(
+            optimize(src, digits=True)[0].trace["work"]["digits"], expected
+        )
+
+    def test_radix_expression(self):
+        for word, site, value in (
+            ("(\n   16 + 0\n   )", "22:4", None),
+            ("(-1)", "21:36", None),
+            ("row.stock", "21:35", None),
+            ("0", "21:35", 0),
+            ("02097152", "21:35", 2097152),
+        ):
+            with self.subTest(word=word):
+                src = ONE.read_text().replace("2097152", word, 1)
+                info = optimize(src, digits=True)[0].trace["work"]["digits"]
+                self.assertEqual(info["reason"], "same radix")
+                self.assertEqual(info["operands"][0], [site, value])
+                self.assertEqual([x[1] for x in info["operands"][1:]], [2097152] * 3)
 
     def test_mixed_and_compact(self):
         src = ONE.read_text() + "\nfn plain(k: i32) -> i32 { return k }"

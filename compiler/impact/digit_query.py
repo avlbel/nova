@@ -31,7 +31,16 @@ def module(name, n, changed):
     return prefix + "\n".join(functions)
 
 
-def measure(tmp):
+def historical(tmp):
+    # The D133 byte and token counts refer to the CLI before operands existed.
+    sys.path.insert(0, str(ROOT / "versus_c/llvm01"))
+    import startup
+
+    rev = "158000d0ab390863869480bed8a3eb7c6ebb5f36"
+    return startup.install(tmp, {"d133": startup.files(rev)})["d133", "warm"]
+
+
+def measure(tmp, match):
     import tiktoken
 
     enc = tiktoken.get_encoding("o200k_base")
@@ -48,12 +57,13 @@ def measure(tmp):
     def digest(text):
         return sha256(text.encode()).hexdigest()
 
+    driver = historical(tmp) if match else ROOT
     for name in ("direct", "close"):
         for n in (1, 4, 16, 64):
             for changed in (0, 1):
                 source = module(name, n, changed)
                 (tmp / "sample.nova").write_text(source)
-                cmd = [sys.executable, "-S", ROOT / "nova01.py", *COMMAND.split()[3:]]
+                cmd = [sys.executable, "-S", driver / "nova01.py", *COMMAND.split()[3:]]
                 run = sp.run(
                     cmd,
                     env={"PATH": ""},
@@ -72,7 +82,14 @@ def measure(tmp):
                     for key, row in full.items()
                 )
                 if changed:
-                    assert target == {"applied": False, "reason": "same radix"}
+                    assert (
+                        target["applied"] is False and target["reason"] == "same radix"
+                    )
+                    if match:
+                        assert "operands" not in target
+                    else:
+                        r = 1048576 if name == "direct" else 2097152
+                        assert [x[1] for x in target["operands"]] == [r - 1, r, r, r]
                 else:
                     assert (
                         target["window_pairs"] == 1024
@@ -162,7 +179,7 @@ if __name__ == "__main__":
     args = p.parse_args()
     if args.match or args.new:
         with TemporaryDirectory() as work:
-            rows = list(measure(Path(work)))
+            rows = list(measure(Path(work), args.match))
         if args.new:
             with args.new.open("x", newline="") as out:
                 w = csv.DictWriter(out, fieldnames=rows[0], lineterminator="\n")
