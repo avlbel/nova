@@ -77,14 +77,14 @@ def environment():
     }
 
 
-def schedule(rounds):
-    rng = Random(c.SEED)
+def schedule(rounds, study=c):
+    rng = Random(study.SEED)
     points = []
     for r in range(rounds):
         names = [k for k, _ in c.documents()]
         rng.shuffle(names)
         for doc in names:
-            keys = list(c.VARIANTS)
+            keys = list(study.VARIANTS)
             rng.shuffle(keys)
             points.append((r, doc, keys))
     for order in ["ab", "ba"]:
@@ -100,14 +100,14 @@ def writer(path, fields):
         yield out
 
 
-def run(root, save, small):
+def run(root, save, small, study=c):
     save.mkdir()
     env = environment()
     assert len(env["affinity"]) == 1
     rounds = 1 if small else ROUNDS
     load = (1 if small else 64) * c.MIB
     docs = corpus()
-    env.update(docs=docs, rounds=rounds, load=load, seed=c.SEED)
+    env.update(docs=docs, rounds=rounds, load=load, seed=study.SEED)
     (save / "host.json").write_text(
         json.dumps(env, indent=2, ensure_ascii=False) + "\n"
     )
@@ -115,13 +115,13 @@ def run(root, save, small):
         (root / (doc + ".txt")).write_bytes(source.encode())
     driver = c.compile_driver(root, "measure", c.SRC / "measure.c")
     exes = {}
-    rng = Random(c.SEED)
+    rng = Random(study.SEED)
     for out in writer(save / "build.csv", BUILD):
         for r in range(-1, 1 if small else 7):
-            keys = list(c.VARIANTS)
+            keys = list(study.VARIANTS)
             rng.shuffle(keys)
             for key in keys:
-                exe, ns = c.build(root, key, driver)
+                exe, ns = study.build(root, key, driver)
                 exes[key] = exe
                 text = int(
                     sp.check_output(["size", exe], text=True).splitlines()[1].split()[0]
@@ -146,13 +146,13 @@ def run(root, save, small):
         return (size, n, count, *result, wall)
 
     for doc in docs:
-        for key in c.VARIANTS:
+        for key in study.VARIANTS:
             point(doc, key, 1)
     with (save / "run.csv").open("x", newline="") as f:
         out = csv.writer(f, lineterminator="\n")
         out.writerow(RUN.split())
         last = None
-        for order, r, doc, key in schedule(rounds):
+        for order, r, doc, key in schedule(rounds, study):
             if last != (order, r):
                 f.flush()
                 last = order, r
@@ -170,19 +170,19 @@ def read(path, fields):
             yield row
 
 
-def verify(save, small):
+def verify(save, small, study=c):
     env = json.loads((save / "host.json").read_text())
     docs = corpus()
     assert env["docs"] == {k: list(v) for k, v in docs.items()}
     rounds = 1 if small else ROUNDS
     load = (1 if small else 64) * c.MIB
-    assert (env["rounds"], env["load"], env["seed"]) == (rounds, load, c.SEED)
+    assert (env["rounds"], env["load"], env["seed"]) == (rounds, load, study.SEED)
     assert len(env["affinity"]) == 1
     builds = {}
-    rng = Random(c.SEED)
+    rng = Random(study.SEED)
     rows = read(save / "build.csv", BUILD)
     for r in range(-1, 1 if small else 7):
-        keys = list(c.VARIANTS)
+        keys = list(study.VARIANTS)
         rng.shuffle(keys)
         if r >= 0:
             for k in keys:
@@ -192,11 +192,13 @@ def verify(save, small):
                 assert values[0] > 0 and values[1] >= values[2] > 0
                 builds.setdefault(k, []).append(values)
     assert not list(rows)
-    for k in c.VARIANTS:
+    for k in study.VARIANTS:
         ns, size, text = map(median, zip(*builds[k]))
         print(k, round(ns / 1e6, 2), size, text)
     results = {}
-    for row, point in zip(read(save / "run.csv", RUN), schedule(rounds), strict=True):
+    for row, point in zip(
+        read(save / "run.csv", RUN), schedule(rounds, study), strict=True
+    ):
         order, r, doc, key = point
         assert (row["order"], int(row["round"]), row["doc"], row["variant"]) == point
         n, tokens, h, _ = docs[doc]
@@ -223,11 +225,11 @@ def verify(save, small):
     print("order doc variant ns/B rssKiB vs p25 p50 p75 wins")
     for order in ("ab", "ba"):
         for doc in docs:
-            for key in c.VARIANTS:
+            for key in study.VARIANTS:
                 times, peaks = zip(
                     *(results[order, r, doc, key] for r in range(rounds))
                 )
-                base = "c-clang" if key.endswith("-clang") else "c"
+                base = study.baseline(key)
                 ratios = [
                     a / results[order, r, doc, base][0] for r, a in enumerate(times)
                 ]
@@ -246,6 +248,8 @@ def verify(save, small):
                     *(round(x, 4) for x in quart),
                     sum(x < 1 for x in ratios),
                 )
+
+    return results
 
 
 if __name__ == "__main__":
