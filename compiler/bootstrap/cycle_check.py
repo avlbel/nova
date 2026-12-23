@@ -1,5 +1,6 @@
 """Mixed call generation on a module with forward calls and excluded dependencies."""
 
+from argparse import ArgumentParser
 from pathlib import Path
 import signal
 import tempfile
@@ -106,8 +107,13 @@ int main(int argc, char **argv){
 
 
 if __name__ == "__main__":
+    parser = ArgumentParser()
+    parser.add_argument("--views", action="store_true")
+    args = parser.parse_args()
     with tempfile.TemporaryDirectory() as work:
         root = Path(work)
         exe = root / "emit"
-        arithmetic_host.build(exe, calls=True)
+        arithmetic_host.build(exe, calls=True, views=args.views)
         check(root, exe, "gcc", False)
+        if args.views:
+            slices(root, exe, "gcc", False)

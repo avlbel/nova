@@ -102,3 +102,13 @@ class Emitter(TestCase):
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertIn("UTF-8 boundary", p.stdout)
         self.assertIn("views ok", p.stdout)
+
+    def test_mixed_views(self):
+        p = sp.run(
+            [sys.executable, "-S", LIB / "cycle_check.py", "--views"],
+            text=True,
+            capture_output=True,
+            timeout=180,
+        )
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn("mixed views ok", p.stdout)
