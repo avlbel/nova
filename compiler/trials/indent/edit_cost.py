@@ -176,6 +176,37 @@ def report(data):
                     )
 
 
+def sensitivity(data):
+    """Same styled answer on both sides, an extra control after the main run."""
+    enc = tiktoken.get_encoding("o200k_base")
+    logs = json.loads((HERE / "sessions.json").read_text())
+    for group in ("all", *"ABCD", "four", "one", "zero"):
+        full, edits = [], []
+        for r in data:
+            if (r["target"], r["mode"], r["numbered"]) != ("styled", "multi", 0):
+                continue
+            if group not in ("all", r["task"], r["style"]):
+                continue
+            seat = r["seat"]
+            body = tasks.layout(logs[seat][-1]["body"], r["style"])
+            assert sha256(body.encode()).hexdigest() == r["text_sha"]
+            cmd = f"python3 -S {TERMINAL} {seat} "
+            show = len(enc.encode_ordinary(cmd + "show\n"))
+            send = len(enc.encode_ordinary(cmd + "send\n" + body))
+            full.append(r["baseline_in"] + show + send)
+            edits.append(r["total"])
+        rates = [100 * (1 - n / d) for n, d in zip(edits, full, strict=True)]
+        print(
+            "same-style",
+            group,
+            len(full),
+            sum(full),
+            sum(edits),
+            round(median(rates), 3),
+            sum(x > 0 for x in rates),
+        )
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("use Python without -O")
@@ -197,3 +228,4 @@ if __name__ == "__main__":
     else:
         assert (HERE / "edits.csv").read_text() == buf.getvalue()
     report(data)
+    sensitivity(data)
