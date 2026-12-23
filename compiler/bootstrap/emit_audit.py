@@ -24,11 +24,12 @@ def jobs():
     yield from bound_audit.jobs(True)
 
 
-def check(root, cc, sanitize, count, records, calls, views):
+def check(root, cc, sanitize, count, records, calls, views, readers):
+    views = views or readers
     calls = calls or views
     folder = root / cc
     exe = emit_host.build(
-        folder, cc, sanitize, records=records, calls=calls, views=views
+        folder, cc, sanitize, records=records, calls=calls, views=views, readers=readers
     )
     code = (folder / "definitions.c").read_bytes()
     print(
@@ -40,15 +41,17 @@ def check(root, cc, sanitize, count, records, calls, views):
         (folder / tree_host.MODULE).stat().st_size,
         flush=True,
     )
-    emit_check.reject({cc: folder / "emit"}, records or calls, calls, views)
+    emit_check.reject({cc: folder / "emit"}, records or calls, calls, views, readers)
     if calls:
         import cycle_check
 
         cycle_check.check(folder, folder / "emit", cc, sanitize)
         if views:
             cycle_check.slices(folder, folder / "emit", cc, sanitize)
+        if readers:
+            cycle_check.arrays(folder, folder / "emit", cc, sanitize)
         again, rebuilt = emit_host.with_calls(
-            emit_check.program(), folder / "emit", views
+            emit_check.program(), folder / "emit", views, readers
         )
         assert (
             again.encode() == code and rebuilt == (folder / "bootstrap.c").read_text()
@@ -109,6 +112,7 @@ def main():
     mode.add_argument("--records", action="store_true")
     mode.add_argument("--calls", action="store_true")
     mode.add_argument("--views", action="store_true")
+    mode.add_argument("--readers", action="store_true")
     args = opt.parse_args()
     with tempfile.TemporaryDirectory() as work:
         root = Path(work)
@@ -123,6 +127,7 @@ def main():
                     args.records,
                     args.calls,
                     args.views,
+                    args.readers,
                 )
             )
         assert (root / "gcc/definitions.c").read_bytes() == (

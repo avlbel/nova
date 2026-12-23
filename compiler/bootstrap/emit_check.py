@@ -68,7 +68,7 @@ def compile_source(exe, src, ok=True, cap=None):
     return r.stdout.decode("ascii")
 
 
-def edge_cases(calls=False, views=False):
+def edge_cases(calls=False, views=False, readers=False):
     def nested(n):
         return (
             "fn n(x:bool)->usize{" + "if x{" * n + "return 0" + "}" * n + "\nreturn 1}"
@@ -130,6 +130,8 @@ def edge_cases(calls=False, views=False):
         )
         if views and s == "fn f(x:String)->usize{return x.len}":
             ok = True
+        if readers and s == "fn f(x:&Array<usize>)->usize{return 0}":
+            ok = True
         yield s, ok
         if s:
             yield valid + "\n" + s, ok
@@ -145,8 +147,8 @@ def edge_cases(calls=False, views=False):
         yield valid.encode() + b"//" + raw, False
 
 
-def reject(runners, records=False, calls=False, views=False):
-    cases = list(edge_cases(calls, views))
+def reject(runners, records=False, calls=False, views=False, readers=False):
+    cases = list(edge_cases(calls, views, readers))
     for exe in runners.values():
         for src, ok in cases:
             compile_source(

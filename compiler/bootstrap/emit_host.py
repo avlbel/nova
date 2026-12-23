@@ -40,6 +40,32 @@ def records_module(source):
     return "\n".join(parts), functions
 
 
+def match_arrays(comp, selected, definitions, prefix):
+    # Descriptors stay in Python's preamble. Require the exact field tokens
+    # (including the element type) from the standalone generator first.
+    arrays = {}
+    for name in selected:
+        for t in comp.fns[name][1].values():
+            if t.startswith("&Array<"):
+                typename = ctype(t).removesuffix(" *")
+                element = ctype(t[len("&Array<") : -1])
+                arrays[typename] = (
+                    "typedef struct {NFrame frame;size_t len;"
+                    + element
+                    + " *data;} "
+                    + typename
+                    + ";"
+                )
+    dense = "".join(prefix.split())
+    for schema in arrays.values():
+        line, sep, definitions = definitions.partition("\n")
+        if not sep or schema != line or dense.count("".join(schema.split())) != 1:
+            raise ValueError("unexpected array ABI")
+    if definitions.startswith("typedef "):
+        raise ValueError("extra descriptor")
+    return definitions
+
+
 def assemble(source, definitions, *, records=False, calls=None, views=False):
     """The Python compiler still checks the entire module, including these bodies."""
     selected = (
@@ -69,8 +95,8 @@ def assemble(source, definitions, *, records=False, calls=None, views=False):
         ):
             raise ValueError("unexpected record ABI")
         definitions = definitions[len(schemas) :]
-        before, after = prefix.split(schemas)
-        prefix = before + schemas + after
+        if calls is not None:
+            definitions = match_arrays(comp, selected, definitions, prefix)
     decls = []
     names = re.findall(r"^\w+ fn_(\w+)\([^;\n]*\) \{", definitions, flags=re.MULTILINE)
     if calls is not None:
@@ -80,7 +106,7 @@ def assemble(source, definitions, *, records=False, calls=None, views=False):
         if prototypes != names:
             raise ValueError("unexpected prototypes")
         prefix += (v.HERE / "arithmetic_runtime.h").read_text()
-        if views:
+        if views and "NString" in prefix:
             prefix += (v.HERE / "views_runtime.h").read_text()
     if names != list(selected):
         raise ValueError("missing, reordered or duplicate definitions")
@@ -95,7 +121,9 @@ def assemble(source, definitions, *, records=False, calls=None, views=False):
     return prefix + "".join(decls) + definitions + remaining
 
 
-def native(root, cc, sanitize, code, records=False, calls=False, views=False):
+def native(
+    root, cc, sanitize, code, records=False, calls=False, views=False, readers=False
+):
     scratch = root / "lexer.c"
     scratch.write_text(code)
     exe = root / "emit"
@@ -105,7 +133,13 @@ def native(root, cc, sanitize, code, records=False, calls=False, views=False):
     if records:
         flags.append("-DEMIT_RECORDS=1")
     if calls:
-        flags.append("-DEMIT_MODE=6" if views else "-DEMIT_MODE=5")
+        flags.append(
+            "-DEMIT_MODE=7"
+            if readers
+            else "-DEMIT_MODE=6"
+            if views
+            else "-DEMIT_MODE=5"
+        )
     if sanitize:
         flags.extend([*v.SAN, "-no-pie"])
         if cc == "clang" and os.getenv("CLANG_SAN_RESOURCE"):
@@ -125,51 +159,63 @@ def native(root, cc, sanitize, code, records=False, calls=False, views=False):
     return exe
 
 
-def cycle(root, cc, sanitize=False, records=False, calls=False, views=False):
+def cycle(
+    root, cc, sanitize=False, records=False, calls=False, views=False, readers=False
+):
     """Compile the selected module twice. Stage two runs the first-stage definitions."""
     text = emit_check.program()
 
     def emit(stage):
         if calls:
-            return with_calls(text, stage, views)
+            return with_calls(text, stage, views, readers)
         sample = records_module(text)[0] if records else emit_check.library()
         code = emit_check.compile_source(stage, sample)
         return code, assemble(text, code, records=records)
 
     raw = v.check(text)
-    stage0 = native(root, cc, sanitize, raw, records, calls, views)
+    stage0 = native(root, cc, sanitize, raw, records, calls, views, readers)
     first, rebuilt = emit(stage0)
     if rebuilt == raw:
         raise ValueError("no substitution")
-    stage1 = native(root, cc, sanitize, rebuilt, records, calls, views)
+    stage1 = native(root, cc, sanitize, rebuilt, records, calls, views, readers)
     second, repeated = emit(stage1)
     if second != first or repeated != rebuilt:
         raise ValueError("unstable definitions")
     return second
 
 
-def with_calls(text, stage, views=False):
+def with_calls(text, stage, views=False, readers=False):
     from call_parts import call_module
 
     previous = records_module(text)[1]
-    selected, code = call_module(text, stage, require_all=views)
+    selected, code = call_module(text, stage, require_all=views, readers=readers)
     if not previous.keys() < selected.keys():
         raise ValueError("lost earlier definition or no new coverage")
     return code, assemble(text, code, records=True, calls=selected, views=views)
 
 
-def build(folder, cc="gcc", sanitize=False, *, records=False, calls=False, views=False):
+def build(
+    folder,
+    cc="gcc",
+    sanitize=False,
+    *,
+    records=False,
+    calls=False,
+    views=False,
+    readers=False,
+):
+    views = views or readers
     calls = calls or views
     records = records or calls
     if not __debug__:
         raise RuntimeError("use Python without -O")
     with tempfile.TemporaryDirectory() as work:
         root = Path(work)
-        definitions = cycle(root, cc, sanitize, records, calls, views)
+        definitions = cycle(root, cc, sanitize, records, calls, views, readers)
 
         def generate(src):
             if calls:
-                return with_calls(src, root / "emit", views)[1]
+                return with_calls(src, root / "emit", views, readers)[1]
             if not records:
                 return assemble(src, definitions)
             parser = emit_check.compile_source(root / "emit", records_module(src)[0])
@@ -197,6 +243,7 @@ if __name__ == "__main__":
     mode.add_argument("--records", action="store_true")
     mode.add_argument("--calls", action="store_true")
     mode.add_argument("--views", action="store_true")
+    mode.add_argument("--readers", action="store_true")
     args = opt.parse_args()
     print(
         build(
@@ -205,5 +252,6 @@ if __name__ == "__main__":
             records=args.records,
             calls=args.calls,
             views=args.views,
+            readers=args.readers,
         )
     )
