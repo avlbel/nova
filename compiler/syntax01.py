@@ -47,12 +47,24 @@ reserved = (
     | generic
 )
 ident = r"[a-zA-Z_][a-zA-Z_0-9]*"
-tokens = re.compile(
-    r'"(?:[^"\\]|\\.)*"|'
+_ordinary = (
     r"//.*|[ \t]+|"
     + ident
     + r"|[0-9]+|->|==|!=|<=|>=|&&|\|\||[(){}\[\]<>:,.=+*/%!&-]|."
 )
+
+tokens = re.compile(r'"(?:[^"\\]|\\.)*"|' + _ordinary)
+_tail = re.compile(_ordinary)
+
+
+def _escaped_row(row):
+    for match in tokens.finditer(row):
+        yield match
+        if match[0] == '"':
+            # No unescaped quote follows. Starting again at any of the
+            # remaining escaped quotes cannot find a closer either.
+            yield from _tail.finditer(row, match.end())
+            return
 
 
 class Parser:
@@ -60,7 +72,9 @@ class Parser:
         self.items = []
         depth = 0
         for line, row in enumerate(text.replace("\r\n", "\n").replace("\r", "\n").split("\n"), 1):
-            for m in tokens.finditer(row):
+            # A second failed opener requires an escaped quote.
+            spans = _escaped_row(row) if '\\"' in row else tokens.finditer(row)
+            for m in spans:
                 t = m[0]
                 if t.startswith("//") or t[0] in " \t":
                     continue

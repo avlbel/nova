@@ -20,6 +20,10 @@ class PrivateBuild(TestCase):
         with self.assertRaisesRegex(ValueError, "review changed"):
             host.rewrite(changed)
 
+        changed = syntax.replace("_tail.finditer", "tokens.finditer")
+        with self.assertRaisesRegex(ValueError, "review changed"):
+            host.rewrite(changed)
+
     def test_failed_build_has_no_driver(self):
         with tempfile.TemporaryDirectory() as work:
             folder = Path(work) / "failed"

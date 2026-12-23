@@ -12,14 +12,15 @@ import tempfile
 
 import verify as v
 
-ORIGINAL = "ce3e28320e7b69ddb47c8b8acaa66fd1741b8039fab2b4bf371b644dbaeb3535"
+ORIGINAL = "1d7843a8e514f47415c5e995a37f50c9a9d973c1372a48e37a9aad59c379e06a"
 MODULE = "_nova_lex" + sysconfig.get_config_var("EXT_SUFFIX")
 
 
 def rewrite(source):
     start = source.index("        self.items = []")
     end = source.index("        self.i = 0", start)
-    if sha256(source[start:end].encode()).hexdigest() != ORIGINAL:
+    lexer = source.index("ident = ")
+    if sha256(source[lexer:end].encode()).hexdigest() != ORIGINAL:
         raise ValueError("review changed Python lexer before replacing it")
     load = f'''
 # Only in an isolated bootstrap build. Resolve the sibling file explicitly.
