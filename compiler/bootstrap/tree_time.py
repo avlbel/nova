@@ -38,7 +38,11 @@ WITH_STORES = (
     "python", "readers", "forward", "stores",
     "readers-clang", "forward-clang", "stores-clang",
 )
-MIXED = (WITH_EMIT, WITH_RECORDS, WITH_CALLS, WITH_VIEWS, WITH_READERS, WITH_FORWARD, WITH_STORES)
+WITH_PUSH = (
+    "python", "readers", "forward", "stores", "push",
+    "readers-clang", "forward-clang", "stores-clang", "push-clang",
+)
+MIXED = (WITH_EMIT, WITH_RECORDS, WITH_CALLS, WITH_VIEWS, WITH_READERS, WITH_FORWARD, WITH_STORES, WITH_PUSH)
 WITH_BINDINGS = ("python", "tree", "bound", "clang", "bound-clang")
 OLD = "19e01ed9148bc0c98162064466a2161e2ea70af8"
 DIGEST = "7d37cba96e37ac61bd1db163b2c60cd3c0bc02eb6045cd87af3591c4b5134030"
@@ -91,7 +95,7 @@ def install(root, keys):
         start = perf_counter_ns()
         if k in ("python", "lexer"):
             cli = host.build(folder, "gcc" if k == "lexer" else None)
-        elif k.removesuffix("-clang") in ("emit", "records", "calls", "views", "readers", "forward", "stores"):
+        elif k.removesuffix("-clang") in ("emit", "records", "calls", "views", "readers", "forward", "stores", "push"):
             import emit_host
 
             cli = emit_host.build(
@@ -103,6 +107,7 @@ def install(root, keys):
                 readers=k.startswith("readers"),
                 forward=k.startswith("forward"),
                 stores=k.startswith("stores"),
+                push=k.startswith("push"),
             )
         else:
             cc = "gcc" if k in ("tree", "old", "bound", "plan") else "clang"
@@ -298,6 +303,10 @@ def verify(save, rounds, keys=KEYS):
                         targets.append(
                             (k.replace("stores", "forward"), k + "-forward")
                         )
+                    if "push" in keys and k in ("push", "push-clang"):
+                        targets.append(
+                            (k.replace("push", "stores"), k + "-stores")
+                        )
                     for baseline, label in targets:
                         times, memory = zip(
                             *(
@@ -346,6 +355,7 @@ if __name__ == "__main__":
     mode.add_argument("--readers", action="store_true", help="compare all mixed B4 stages")
     mode.add_argument("--forward", action="store_true", help="compare shared array calls")
     mode.add_argument("--stores", action="store_true", help="compare exclusive stores")
+    mode.add_argument("--push", action="store_true", help="compare bounded array append")
     args = p.parse_args()
     keys = WITH_OLD if args.sparse else WITH_BINDINGS if args.bindings else KEYS
     if args.schedule:
@@ -364,6 +374,8 @@ if __name__ == "__main__":
         keys = WITH_FORWARD
     if args.stores:
         keys = WITH_STORES
+    if args.push:
+        keys = WITH_PUSH
     rounds = 1 if args.small else ROUNDS
     if args.new:
         with tempfile.TemporaryDirectory() as work:

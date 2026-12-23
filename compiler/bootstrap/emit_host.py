@@ -180,14 +180,24 @@ def with_calls(text, stage, mode):
 
     previous = records_module(text)[1]
     selected, code = call_module(
-        text, stage, require_all=views, readers=readers, stores=mode >= 9
+        text,
+        stage,
+        require_all=views,
+        readers=readers,
+        stores=mode >= 9,
+        procedures=mode >= 11,
+        input_limit=emit_check.PUSH_INPUT if mode >= 12 else 65536,
     )
     if not previous.keys() < selected.keys():
         raise ValueError("lost earlier definition or no new coverage")
     return code, assemble(text, code, records=True, calls=selected, views=views)
 
 
-def profile(calls=False, views=False, readers=False, forward=False, stores=False):
+def profile(
+    calls=False, views=False, readers=False, forward=False, stores=False, push=False
+):
+    if push:
+        return 12
     if stores:
         return 9
     return 8 if forward else 7 if readers else 6 if views else 5 if calls else 0
@@ -204,8 +214,9 @@ def build(
     readers=False,
     forward=False,
     stores=False,
+    push=False,
 ):
-    mode = profile(calls, views, readers, forward, stores)
+    mode = profile(calls, views, readers, forward, stores, push)
     records = records or bool(mode)
     if not __debug__:
         raise RuntimeError("use Python without -O")
@@ -246,6 +257,7 @@ if __name__ == "__main__":
     mode.add_argument("--readers", action="store_true")
     mode.add_argument("--forward", action="store_true")
     mode.add_argument("--stores", action="store_true")
+    mode.add_argument("--push", action="store_true")
     args = opt.parse_args()
     print(
         build(
@@ -257,5 +269,6 @@ if __name__ == "__main__":
             readers=args.readers,
             forward=args.forward,
             stores=args.stores,
+            push=args.push,
         )
     )
