@@ -119,7 +119,13 @@ def verify(text, d):
     else:
         if not d:
             return
-        assert d["code"] in ("B4_PROFILE", "B4_CHECK", "B4_CYCLE", "B4_EMIT"), (
+        assert d["code"] in (
+            "B4_PROFILE",
+            "B4_CHECK",
+            "B4_BORROW",
+            "B4_CYCLE",
+            "B4_EMIT",
+        ), (
             text[:160],
             d,
         )

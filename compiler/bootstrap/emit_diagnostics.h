@@ -28,7 +28,7 @@ static int explain(S_Step step, const Array_0_Token *tokens,
     static const char *const body[] = {
         NULL, NULL, "unknown_variable", "unknown_field", "type_mismatch", "body",
         "shadow", "unknown_type", "unreachable", "missing_return", "integer_literal",
-        "operands", "string_operator", "string_field", "record"
+        "operands", "string_operator", "string_field", "record", "overlap"
     };
     size_t status = step.f_status;
     if (status) {
@@ -55,6 +55,7 @@ static int explain(S_Step step, const Array_0_Token *tokens,
            the declaration, never at the sentinel zero in the projection. */
         size_t at = p.f_kind == 5 ? heads->data[i].f_name : p.f_at;
         if (at >= tokens->len) return refusal("B4_INTERNAL", "location", NULL);
+        if (p.f_kind == 15) return refusal("B4_BORROW", "overlap", &tokens->data[at]);
         return refusal(p.f_kind == 5 ? "B4_PROFILE" : "B4_CHECK",
                        body[p.f_kind], &tokens->data[at]);
     }

@@ -276,3 +276,13 @@ class Emitter(TestCase):
         )
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertIn("directed ok", p.stdout)
+
+    def test_driver_borrow_sites(self):
+        p = sp.run(
+            [sys.executable, "-S", LIB / "borrow_site.py"],
+            text=True,
+            capture_output=True,
+            timeout=180,
+        )
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn("sites 220 ", p.stdout)
