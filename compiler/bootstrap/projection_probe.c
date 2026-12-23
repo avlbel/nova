@@ -43,9 +43,15 @@ int main(void) {
         if (!s.f_status) {
             for (size_t j=0; j<local.len; j++) local.data[j]=SIZE_MAX;
 #ifdef LOCAL_PROBE
+#if LOCAL_PROBE == 2
+#define DECIDE fn_check_values(text,&tokens,&codes,&slots,&heads,&fields, \
+                               &stmts,&nodes,&targets,&types,&local,&answers,limit, \
+                               true,&info,space,true)
+#else
 #define DECIDE fn_check_locals(text,&tokens,&codes,&slots,&heads,&fields, \
                                &stmts,&nodes,&targets,&types,&local,&answers,limit, \
                                LOCAL_PROBE,&info,space)
+#endif
             if (space && limit>=heads.len) {
                 space--;
                 assert(DECIDE.f_status==9 && !answers.len && !info.len);

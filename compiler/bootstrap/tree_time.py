@@ -178,12 +178,31 @@ def run(root, save, rounds, keys=KEYS):
             writer.writerow((stage, order, r, name, k, *row))
 
 
+def historical_emitter(revision):
+    # The emitter contains the changing B4 type checker. Replay the exact
+    # concatenation used for the recorded build, independent of later passes.
+    if len(revision) != 40 or any(c not in "0123456789abcdef" for c in revision):
+        raise ValueError("invalid emitter revision")
+    parts = (
+        "lexer names fields headers literals expr program bind order "
+        "signature projection locals scalar emit"
+    )
+    return "".join(
+        sp.check_output(
+            ["git", "-C", v.HERE, "show", f"{revision}:compiler/bootstrap/{part}.nova"]
+        ).decode()
+        for part in parts.split()
+    )
+
+
 def verify(save, rounds, keys=KEYS):
     env = json.loads((save / "host.json").read_text())
     assert len(env["cpu"]) == 1 and env["rounds"] == rounds and env["seed"] == ht.SEED
     assert [row[0] for row in env["build"]] == list(keys)
     docs = env["docs"]
     samples = inputs(keys)
+    if keys == WITH_EMIT and sha256(samples["emit"].encode()).hexdigest() != docs["emit"]["source"]:
+        samples["emit"] = historical_emitter(env["revision"])
     assert list(docs) == list(samples)
     for name, doc in docs.items():
         data = samples[name].encode()
