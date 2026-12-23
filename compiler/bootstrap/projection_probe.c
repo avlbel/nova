@@ -37,8 +37,20 @@ int main(void) {
         ARRAY(answers, Projection, S_Projection, limit);
         if (!s.f_status) {
             for (size_t j=0; j<local.len; j++) local.data[j]=SIZE_MAX;
-            s=fn_check_returns(&tokens,&codes,&heads,&fields,&stmts,&nodes,&targets,
-                               &types,&local,&answers,limit);
+#ifdef LOCAL_PROBE
+#define DECIDE fn_check_locals(text,&tokens,&codes,&slots,&heads,&fields, \
+                               &stmts,&nodes,&targets,&types,&local,&answers,limit)
+            if (heads.len && limit>=heads.len) {
+                size_t len=local.len;
+                local.len=len-1;
+                assert(DECIDE.f_status==9 && !answers.len);
+                local.len=len;
+            }
+#else
+#define DECIDE fn_check_returns(&tokens,&codes,&heads,&fields,&stmts,&nodes, \
+                                &targets,&types,&local,&answers,limit)
+#endif
+            s=DECIDE;
         }
         assert(s.f_at<size && !s.f_split && !s.f_first && answers.len<=limit);
         size_t used=s.f_status?0:answers.len;
@@ -48,8 +60,7 @@ int main(void) {
             assert(used==heads.len && s.f_at+1==size);
             assert(fwrite(answers.data,sizeof(S_Projection),used,stdout)==used);
             if (used)
-                assert(fn_check_returns(&tokens,&codes,&heads,&fields,&stmts,&nodes,
-                                        &targets,&types,&local,&answers,limit).f_status==9);
+                assert(DECIDE.f_status==9);
         }
         RELEASE(answers);
         RELEASE(work);
