@@ -162,7 +162,7 @@ def inputs(count, change):
     yield from v.fuzz(count, 2633)
 
 
-def compare(exe, count, change, before):
+def compare(exe, count, change, before, *, accepted=None):
     counts, reasons = Counter(), Counter()
     digest = sha256()
     largest = 0
@@ -181,6 +181,8 @@ def compare(exe, count, change, before):
         else:
             assert output
             counts["ok"] += 1
+            if accepted is not None:
+                accepted(i, raw, output)
             d = None
         if len(raw) > 131072:
             assert d == dict(code="B4_INPUT", reason="size", pos=None, span=None)
@@ -191,7 +193,11 @@ def compare(exe, count, change, before):
         )
         if (i + 1) % 5000 == 0:
             print("checked", i + 1, flush=True)
-    assert largest <= 160 and counts["E_SYNTAX"] and counts["ok"]
+    assert largest <= 160 and counts["E_SYNTAX"]
+    if change is None:
+        assert counts["ok"]
+    else:
+        assert sum(counts.values()) == 33884
     print("counts", sum(counts.values()), dict(sorted(counts.items())))
     print("reasons", dict(sorted(reasons.items())))
     print("largest", largest, "sha256", digest.hexdigest())
