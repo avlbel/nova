@@ -1,4 +1,4 @@
-"""Replace only Compiler.visit in an isolated test compiler."""
+"""Replace the whole-module visit loop in an isolated test compiler."""
 
 from pathlib import Path
 
@@ -30,7 +30,12 @@ def install(folder):
     end = text.index("        # Visit actual calls only.", sig)
     build = text.index("        f = self.checked_function(k, params, ret, body)", end)
     text = (
-        text[:start]
+        # Keep the original DFS entry for partial01.recover. Its roots are
+        # filtered after E_UNKNOWN and the whole-program prefix may be truncated.
+        text[:sig]
+        + "        body = self.fns[k][3]\n        self.check_signature(k)\n\n"
+        + text[end:build]
+        + "        self.complete(k)\n\n"
         + "    def check_signature(self, k):\n"
         + text[sig:end]
         + "    def complete(self, k):\n        _, params, ret, body = self.fns[k]\n"
