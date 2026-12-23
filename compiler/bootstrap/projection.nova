@@ -1,0 +1,93 @@
+// Append to signature.nova. All indices must describe the same parsed file.
+// 0 record, 1 valid expression, 2 unknown variable, 3 unknown field,
+// 4 incompatible value, 5 outside this pass. For 3, detail names the field.
+// For 1 and 4, detail is the actual atom in the Declared representation.
+struct Projection {
+    kind: usize
+    at: usize
+    want: usize
+    detail: usize
+}
+
+fn projection(codes: &Array<usize>, heads: &Array<Header>, fields: &Array<Field>,
+              indices: &Array<usize>, targets: &Array<usize>, types: &Array<Declared>,
+              nodes: &Array<Expr>, begin: usize, end: usize, want: usize) -> Projection {
+    let other = Projection { kind: 5, at: 0, want: 0, detail: 0 }
+    if want == 0 || end <= begin || end - begin > 2 { return other }
+    let id = nodes[begin]
+    if id.kind != 4 { return other }
+    let last = nodes[end - 1]
+    if end > begin + 1 && last.kind != 9 { return other }
+    let target = targets[id.at]
+    if target == 0 { return Projection { kind: 2, at: id.at, want: want, detail: 0 } }
+    let arg = types[indices[target - 1] - 1]
+    if arg.form != 0 || arg.atom == 4 { return other }
+    var atom = arg.atom
+    if last.kind == 9 {
+        atom = 0
+        if arg.atom >= 5 {
+            let record = heads[indices[arg.atom - 5] - 1]
+            var j = record.first
+            while j < record.after {
+                if codes[fields[j].name] == codes[last.data] {
+                    atom = types[j].atom
+                    break
+                }
+                j = j + 1
+            }
+        }
+        if atom == 0 {
+            return Projection { kind: 3, at: last.at, want: want, detail: last.data }
+        }
+    }
+    var decision: usize = 1
+    if want != atom { decision = 4 }
+    return Projection { kind: decision, at: last.at, want: want, detail: atom }
+}
+
+// Reuse local after bind_names. Header names and field/argument names have
+// distinct token positions. Unused slots need not be initialized or read.
+fn check_returns(tokens: &Array<Token>, codes: &Array<usize>, heads: &Array<Header>,
+                 fields: &Array<Field>, stmts: &Array<Stmt>, nodes: &Array<Expr>,
+                 targets: &Array<usize>, types: &Array<Declared>, local: &mut Array<usize>,
+                 answers: &mut Array<Projection>, limit: usize) -> Step {
+    if answers.len != 0 || heads.len > limit { return state(9, 0) }
+    if heads.len > 0 && local.len < tokens.len { return state(9, 0) }
+    var h: usize = 0
+    while h < heads.len {
+        local[heads[h].name] = h + 1
+        h = h + 1
+    }
+    var i: usize = 0
+    while i < fields.len {
+        local[fields[i].name] = i + 1
+        i = i + 1
+    }
+    h = 0
+    var si: usize = 0
+    var ni: usize = 0
+    while h < heads.len {
+        let header = heads[h]
+        h = h + 1
+        if header.body == 0 {
+            answers.push(Projection { kind: 0, at: 0, want: 0, detail: 0 })
+            continue
+        }
+        let start = si
+        let first = ni
+        while si < stmts.len && stmts[si].at < header.end {
+            let s = stmts[si]
+            if s.one != 0 { ni = s.one }
+            if s.two != 0 { ni = s.two }
+            si = si + 1
+        }
+        if si != start + 1 || stmts[start].kind != 6 {
+            answers.push(Projection { kind: 5, at: 0, want: 0, detail: 0 })
+            continue
+        }
+        let result = types[fields.len + h - 1]
+        answers.push(projection(&codes, &heads, &fields, &local, &targets, &types,
+                                &nodes, first, ni, result.atom))
+    }
+    return state(0, tokens.len - 1)
+}
