@@ -1,5 +1,9 @@
 # Исследования Nova — передача в Codex
 
+## 23 декабря 2026 года по UTC. Байты и срезы UTF-8 в B4
+
+После [#229](https://github.com/avlbel/nova/pull/229) `ecc79dd`. [Проверены](compiler/bootstrap/VIEWS.md) границы срезов и порядок аргументов `50f9ded`, [данные](compiler/bootstrap/views-audit.txt) `5c9a21d`. По 7 116 исполнений на GCC и Clang в обоих режимах, 901 тест. Из compiler/bootstrap выполнить `python3 -S views_check.py --smoke`. Далее подставить в смешанную сборку 24 функции генератора и 23 функции модуля разбора.
+
 ## 23 декабря 2026 года по UTC. Повторный выпуск с прямыми вызовами
 
 После [#228](https://github.com/avlbel/nova/pull/228) `7eb3fcc`. [Смешанная сборка](compiler/bootstrap/CYCLE.md) `2cac0a3`, [CLI](compiler/bootstrap/cycle-cli.txt) `dcf1db8`, [инструментирование](compiler/bootstrap/cycle-san.txt) `9ca0881`. 14 собственных определений и 13 модуля разбора, по 4 716 совпадений CLI на GCC и Clang, 900 тестов. Из compiler/bootstrap выполнить `python3 -S cycle_check.py`. Далее проверить срезы и байты UTF-8. Цена запуска открыта до общей серии.

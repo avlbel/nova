@@ -91,6 +91,36 @@ fn invoke_c(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
     return append_c(&mut out, cap, ")")
 }
 
+// Receivers are immutable variables, so reading them after materializing
+// the arguments cannot observe a change. The result never owns the bytes.
+fn view_c(tokens: &Array<Token>, nodes: &Array<Expr>, targets: &Array<usize>,
+          info: &Array<Inference>, i: usize, out: &mut Array<usize>, cap: usize) -> bool {
+    let p = info[i]
+    let receiver = targets[nodes[p.start].at]
+    if receiver == 0 { return false }
+    if nodes[i].kind == 9 {
+        if p.rank == 2 {
+            if !append_c(&mut out, cap, "nv_length(") { return false }
+            return variable_c(&mut out, cap, receiver - 1) && append_c(&mut out, cap, ")")
+        }
+        if p.rank != 3 || !variable_c(&mut out, cap, receiver - 1) { return false }
+        return append_c(&mut out, cap, ".len")
+    }
+    if p.rank == 1 {
+        if !append_c(&mut out, cap, "nv_byte(") { return false }
+    } else {
+        if !append_c(&mut out, cap, "nv_view(") { return false }
+    }
+    if !variable_c(&mut out, cap, receiver - 1) { return false }
+    if p.rank == 2 {
+        if !append_c(&mut out, cap, ",") || !tmp_c(&mut out, cap, info[i - 1].start - 1) {
+            return false
+        }
+    }
+    if !append_c(&mut out, cap, ",") || !tmp_c(&mut out, cap, i - 1) { return false }
+    return location_c(tokens[nodes[i].at], &mut out, cap)
+}
+
 fn ordered_c(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
              targets: &Array<usize>, info: &Array<Inference>, end: usize,
              scratch: &mut Array<usize>, room: usize, out: &mut Array<usize>,
@@ -102,7 +132,7 @@ fn ordered_c(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
     while i < end {
         let x = nodes[i]
         let p = info[i]
-        if x.kind == 4 && p.rank == 1 {
+        if (x.kind == 4 || x.kind == 9) && p.rank == 1 {
             i = i + 1
             continue
         }
@@ -123,17 +153,21 @@ fn ordered_c(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
         } else {
             if !declared_c(text, &tokens, p.atom, &mut out, cap) { return false }
             if !tmp_c(&mut out, cap, i) || !append_c(&mut out, cap, "=") { return false }
-            if x.kind == 12 || x.kind == 5 {
-                if !calculate_c(text, &tokens, &nodes, &info, i, &mut out, cap) { return false }
+            if (x.kind == 9 || x.kind == 11) && p.rank != 0 {
+                if !view_c(&tokens, &nodes, &targets, &info, i, &mut out, cap) { return false }
             } else {
-                if x.kind == 11 {
-                    if !invoke_c(text, &tokens, &nodes, &info, i, &mut out, cap) { return false }
+                if x.kind == 12 || x.kind == 5 {
+                    if !calculate_c(text, &tokens, &nodes, &info, i, &mut out, cap) { return false }
                 } else {
-                    if x.kind == 8 {
-                        if !packed_c(text, &tokens, &nodes, start, i, &mut out, cap) { return false }
+                    if x.kind == 11 {
+                        if !invoke_c(text, &tokens, &nodes, &info, i, &mut out, cap) { return false }
                     } else {
-                        if !value_c(text, &tokens, &nodes, &targets, &info, i + 1,
-                                    &mut scratch, room, &mut out, cap) { return false }
+                        if x.kind == 8 {
+                            if !packed_c(text, &tokens, &nodes, start, i, &mut out, cap) { return false }
+                        } else {
+                            if !value_c(text, &tokens, &nodes, &targets, &info, i + 1,
+                                        &mut scratch, room, &mut out, cap) { return false }
+                        }
                     }
                 }
             }

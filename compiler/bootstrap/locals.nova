@@ -71,7 +71,7 @@ fn local_body(text: String, tokens: &Array<Token>, codes: &Array<usize>,
               stmts: &Array<Stmt>, nodes: &Array<Expr>, targets: &Array<usize>,
               types: &Array<Declared>, local: &mut Array<usize>,
               h: usize, start: usize, stop: usize, first: usize,
-              extended: bool, info: &mut Array<Inference>) -> Projection {
+              extended: bool, views: bool, info: &mut Array<Inference>) -> Projection {
     let head = heads[h]
     let result = types[fields.len + h].atom
     var i = start
@@ -156,11 +156,11 @@ fn local_body(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                 if nodes[end - 1].kind == 8 {
                     decision = record_expr(text, &tokens, &codes, &globals, &heads, &fields,
                                            &types, &targets, &mut local, &nodes, ni, end,
-                                           want, infer, &mut info)
+                                           want, infer, views, &mut info)
                 } else {
                     decision = scalar_expr(text, &tokens, &codes, &heads, &fields,
                                            &types, &targets, &local, &nodes, ni, end,
-                                           want, infer, &mut info)
+                                           want, infer, views, &mut info)
                 }
             } else {
                 decision = local_expr(text, &tokens, &codes, &heads, &fields,
@@ -283,7 +283,7 @@ fn check_profile(text: String, tokens: &Array<Token>, codes: &Array<usize>,
             if ok {
                 let row = local_body(text, &tokens, &codes, &globals, &heads, &fields,
                                      &stmts, &nodes, &targets, &types, &mut local,
-                                     h, start, si, first, extended, &mut info)
+                                     h, start, si, first, extended, mode >= 6, &mut info)
                 answers.push(row)
             } else {
                 answers.push(verdict(5, 0, 0, 0))

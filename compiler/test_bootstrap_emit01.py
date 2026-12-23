@@ -91,3 +91,14 @@ class Emitter(TestCase):
         )
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertIn("mixed calls ok", p.stdout)
+
+    def test_string_views(self):
+        p = sp.run(
+            [sys.executable, "-S", LIB / "views_check.py", "--smoke"],
+            text=True,
+            capture_output=True,
+            timeout=180,
+        )
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn("UTF-8 boundary", p.stdout)
+        self.assertIn("views ok", p.stdout)

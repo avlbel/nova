@@ -63,7 +63,7 @@ fn member_type(codes: &Array<usize>, heads: &Array<Header>, fields: &Array<Field
 fn prepare_scalar(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                   heads: &Array<Header>, fields: &Array<Field>, types: &Array<Declared>,
                   targets: &Array<usize>, local: &Array<usize>, nodes: &Array<Expr>,
-                  begin: usize, end: usize, info: &mut Array<Inference>) {
+                  begin: usize, end: usize, views: bool, info: &mut Array<Inference>) {
     var i = begin
     while i < end {
         let x = nodes[i]
@@ -81,7 +81,13 @@ fn prepare_scalar(text: String, tokens: &Array<Token>, codes: &Array<usize>,
             p.start = i - 1
             p.missing = obj.missing
             p.atom = member_type(&codes, &heads, &fields, &types, &local, obj.atom, x.data)
-            if obj.atom == 4 { p.atom = 2 }
+            if obj.atom == 4 {
+                p.atom = 2
+                if views {
+                    if spells(text, tokens[x.data], "len") { p.rank = 2 }
+                    if spells(text, tokens[x.data], "byte_len") { p.rank = 3 }
+                }
+            }
         }
         if x.kind == 5 {
             p.start = info[i - 1].start
@@ -99,6 +105,28 @@ fn prepare_scalar(text: String, tokens: &Array<Token>, codes: &Array<usize>,
             }
             head = head - 1
             p.start = info[head].start
+            // A method head is the field of a single bound String variable.
+            // Neither the receiver nor the field is a free function name.
+            if views && nodes[head].kind == 9 && info[head - 1].atom == 4 {
+                let name = tokens[nodes[head].data]
+                if x.count == 2 && spells(text, name, "byte") {
+                    p.rank = 1
+                    p.atom = 2
+                }
+                if x.count == 3 && spells(text, name, "slice_bytes") {
+                    p.rank = 2
+                    p.atom = 4
+                }
+                if p.rank != 0 {
+                    info[head].rank = 1
+                    var cursor = i
+                    while cursor > head + 1 {
+                        info[cursor - 1].need = 3
+                        info[cursor - 1].parent = i
+                        cursor = info[cursor - 1].start
+                    }
+                }
+            }
             if nodes[head].kind == 4 {
                 let target = targets[nodes[head].at]
                 if target != 0 {
@@ -149,10 +177,10 @@ fn prepare_scalar(text: String, tokens: &Array<Token>, codes: &Array<usize>,
 fn scalar_expr(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                heads: &Array<Header>, fields: &Array<Field>, types: &Array<Declared>,
                targets: &Array<usize>, local: &Array<usize>, nodes: &Array<Expr>,
-               begin: usize, end: usize, want: usize, infer: bool,
+               begin: usize, end: usize, want: usize, infer: bool, views: bool,
                info: &mut Array<Inference>) -> Projection {
     prepare_scalar(text, &tokens, &codes, &heads, &fields, &types, &targets,
-                   &local, &nodes, begin, end, &mut info)
+                   &local, &nodes, begin, end, views, &mut info)
     var i = end - 1
     if !infer { info[i].need = want + 1 }
     var from_child = end
@@ -163,6 +191,7 @@ fn scalar_expr(text: String, tokens: &Array<Token>, codes: &Array<usize>,
         if x.kind == 11 {
             if atom == 0 { return verdict(5, 0, 0, 0) }
             var begin_arg = p.start + 1
+            if p.rank != 0 { begin_arg = begin_arg + 1 }
             if from_child != end { begin_arg = from_child + 1 }
             if begin_arg < i {
                 // At most 64 siblings. Descend into the next argument in
@@ -263,7 +292,7 @@ fn scalar_expr(text: String, tokens: &Array<Token>, codes: &Array<usize>,
 fn record_expr(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                globals: &Array<usize>, heads: &Array<Header>, fields: &Array<Field>,
                types: &Array<Declared>, targets: &Array<usize>, local: &mut Array<usize>,
-               nodes: &Array<Expr>, begin: usize, end: usize, want: usize, infer: bool,
+               nodes: &Array<Expr>, begin: usize, end: usize, want: usize, infer: bool, views: bool,
                info: &mut Array<Inference>) -> Projection {
     let root = nodes[end - 1]
     let bad = verdict(14, root.at, 0, 0)
@@ -312,7 +341,7 @@ fn record_expr(text: String, tokens: &Array<Token>, codes: &Array<usize>,
         if nodes[i].label != 0 {
             let need = info[i].atom
             let row = scalar_expr(text, &tokens, &codes, &heads, &fields, &types,
-                                  &targets, &local, &nodes, start, i + 1, need, false, &mut info)
+                                  &targets, &local, &nodes, start, i + 1, need, false, views, &mut info)
             if row.kind != 1 { return row }
             start = i + 1
         }
