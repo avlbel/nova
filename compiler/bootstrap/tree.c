@@ -43,6 +43,39 @@ static int literal(PyObject *values, NString text, S_Token t, size_t at) {
     return ok;
 }
 
+// Keep the original token indices used by tree_adapter.reject. The range
+// diagnostic points to the type, and the duplicate quotes the previous name.
+static PyObject *error_items(const char *text, size_t n, const S_Token *buf,
+                             S_Step step) {
+    size_t at=step.f_at, other=at;
+    // Both at and first have already been checked against the token count.
+    if (step.f_status==2) {
+        if (!at) {
+            PyErr_SetString(PyExc_SystemError,"bad Nova duplicate position");
+            return NULL;
+        }
+        other=at-1;
+    } else if (step.f_status==10 || step.f_status==11) {
+        other=step.f_first;
+    }
+    PyObject *items=PyDict_New();
+    if (!items) return NULL;
+    size_t i=at;
+    for (;;) {
+        PyObject *key=PyLong_FromSize_t(i);
+        PyObject *value=key?pair(text,n,buf[i]):NULL;
+        int ok=value && PyDict_SetItem(items,key,value)==0;
+        Py_XDECREF(value);
+        Py_XDECREF(key);
+        if (!ok) {
+            Py_DECREF(items);
+            return NULL;
+        }
+        if (i==other) return items;
+        i=other;
+    }
+}
+
 // One token can start at most one node of each output array. Each suspended
 // expression consumes at least one token. All segments have word alignment.
 #define ARRAY(name, Tag, type)                                             \
@@ -109,7 +142,9 @@ static PyObject *parse(PyObject *self, PyObject *source) {
         (Py_ssize_t)step.f_at,(Py_ssize_t)step.f_first,(int)step.f_split);
     if (!status) goto failed;
     PyTuple_SET_ITEM(result,0,status);
-    PyObject *items=item_list(input,(size_t)length,buf,count);
+    PyObject *items=step.f_status
+        ?error_items(input,(size_t)length,buf,step)
+        :item_list(input,(size_t)length,buf,count);
     if (!items) goto failed;
     PyTuple_SET_ITEM(result,1,items);
     COPY(2,heads);
