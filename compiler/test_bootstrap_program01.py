@@ -1,0 +1,69 @@
+"""B3. A Nova-only client parses the actual source of its own library."""
+
+import json
+import subprocess as sp
+import sys
+from unittest import TestCase
+
+from syntax01 import Parser
+from test_bootstrap_expr01 import LIB, client_test
+
+PROGRAM = ("lexer", "names", "fields", "headers", "literals", "expr", "program")
+
+
+class Program(TestCase):
+    def test_reference(self):
+        p = sp.run(
+            [sys.executable, "-S", LIB / "program_check.py", "--smoke"],
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(p.returncode, 0, p.stderr)
+
+    def test_own_source(self):
+        source = "".join((LIB / (name + ".nova")).read_text() for name in PROGRAM)
+        p = Parser(source).parse()
+        client = r"""
+fn check_source(text: String, want: usize, count: usize) -> i32 {
+    var tokens = Array<Token>()
+    if !scan(text, &mut tokens, text.byte_len + 2) { return 1 }
+    let n = tokens.len
+    var codes = Array<usize>()
+    var slots = Array<usize>()
+    if !index_names(text, &tokens, &mut codes, &mut slots, n, n) { return 2 }
+    var local = Array<usize>()
+    var heads = Array<Header>()
+    var fields = Array<Field>()
+    var stmts = Array<Stmt>()
+    var nodes = Array<Expr>()
+    var stack = Array<Pending>()
+    let budget = Budget { headers: n, fields: n, space: n }
+    let cap = BodyBudget { statements: n, nodes: n, levels: n }
+    let s = parse_file(text, &tokens, &codes, &mut heads, &mut fields,
+                       &mut slots, &mut local, &mut stmts, &mut nodes,
+                       &mut stack, budget, cap)
+    if s.status != want { return 3 }
+    if want == 0 {
+        if s.at + 1 != n || heads.len != count { return 4 }
+        if stmts.len == 0 || nodes.len == 0 { return 5 }
+        if parse_file(text, &tokens, &codes, &mut heads, &mut fields,
+                      &mut slots, &mut local, &mut stmts, &mut nodes,
+                      &mut stack, budget, cap).status != 9 { return 6 }
+    }
+    return 0
+}
+
+fn main() -> i32 {
+    if check_source("fn f(){ a? }\nfn f(bad", 23, 0) != 0 { return 7 }
+    if check_source("fn f(){ return a? }\nfn f(bad", 6, 0) != 0 { return 8 }
+    if check_source("fn g(){ let x:Array<i32>=Array<i32>() }", 0, 1) != 0 { return 9 }
+    return check_source(SOURCE, 0, COUNT)
+}
+"""
+        client_test(
+            self,
+            PROGRAM,
+            client.replace("COUNT", str(len(p.functions) + len(p.records))).replace(
+                "SOURCE", json.dumps(source, ensure_ascii=False)
+            ),
+        )
