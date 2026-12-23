@@ -64,3 +64,5 @@ python3 -S scalar_check.py --smoke
 [Вызовы по значению](CALLS.md) включаются через arithmetic_host.py --calls. Для проверки выполнить `python3 -S calls_check.py --smoke`.
 
 [Повторный выпуск с вызовами](CYCLE.md) — emit_host.py --calls, проверка `python3 -S cycle_check.py`.
+
+[Строки](VIEWS.md) — arithmetic_host.py --views, проверка `python3 -S views_check.py --smoke`.
