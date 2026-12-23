@@ -12,8 +12,17 @@ import verify as v
 PREAMBLE = emit_check.PREAMBLE + (v.HERE / "arithmetic_runtime.h").read_text()
 
 
-def build(path, cc="gcc", sanitize=False, *, blocks=False, updates=False, loops=False):
-    mode = 4 if loops else 3 if updates else 2 if blocks else 1
+def build(
+    path,
+    cc="gcc",
+    sanitize=False,
+    *,
+    blocks=False,
+    updates=False,
+    loops=False,
+    calls=False,
+):
+    mode = 5 if calls else 4 if loops else 3 if updates else 2 if blocks else 1
     flags = v.FLAGS + ["-DEMIT_RECORDS=1", f"-DEMIT_MODE={mode}"]
     if sanitize:
         flags.extend([*v.SAN, "-no-pie"])
@@ -38,6 +47,7 @@ if __name__ == "__main__":
     profile.add_argument("--blocks", action="store_true")
     profile.add_argument("--updates", action="store_true")
     profile.add_argument("--loops", action="store_true")
+    profile.add_argument("--calls", action="store_true")
     args = opt.parse_args()
     build(
         args.output,
@@ -46,4 +56,5 @@ if __name__ == "__main__":
         blocks=args.blocks,
         updates=args.updates,
         loops=args.loops,
+        calls=args.calls,
     )

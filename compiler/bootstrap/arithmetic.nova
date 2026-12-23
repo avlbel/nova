@@ -71,6 +71,26 @@ fn packed_c(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
     return append_c(&mut out, cap, "}")
 }
 
+// Calls use only materialized values. No evaluation order is left to C.
+fn invoke_c(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
+            info: &Array<Inference>, i: usize, out: &mut Array<usize>, cap: usize) -> bool {
+    let head = info[i].start
+    if !append_c(&mut out, cap, "fn_") { return false }
+    if !name_c(text, tokens[nodes[head].at], &mut out, cap) { return false }
+    if !append_c(&mut out, cap, "(") { return false }
+    var j = head + 1
+    var first = true
+    while j < i {
+        if info[j].parent == i {
+            if !first && !append_c(&mut out, cap, ",") { return false }
+            first = false
+            if !tmp_c(&mut out, cap, j) { return false }
+        }
+        j = j + 1
+    }
+    return append_c(&mut out, cap, ")")
+}
+
 fn ordered_c(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
              targets: &Array<usize>, info: &Array<Inference>, end: usize,
              scratch: &mut Array<usize>, room: usize, out: &mut Array<usize>,
@@ -82,6 +102,10 @@ fn ordered_c(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
     while i < end {
         let x = nodes[i]
         let p = info[i]
+        if x.kind == 4 && p.rank == 1 {
+            i = i + 1
+            continue
+        }
         // A projection consumes the variable directly. The special literal
         // in -2147483648 has no positive i32 intermediate.
         if i + 1 < end {
@@ -102,11 +126,15 @@ fn ordered_c(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
             if x.kind == 12 || x.kind == 5 {
                 if !calculate_c(text, &tokens, &nodes, &info, i, &mut out, cap) { return false }
             } else {
-                if x.kind == 8 {
-                    if !packed_c(text, &tokens, &nodes, start, i, &mut out, cap) { return false }
+                if x.kind == 11 {
+                    if !invoke_c(text, &tokens, &nodes, &info, i, &mut out, cap) { return false }
                 } else {
-                    if !value_c(text, &tokens, &nodes, &targets, &info, i + 1,
-                                &mut scratch, room, &mut out, cap) { return false }
+                    if x.kind == 8 {
+                        if !packed_c(text, &tokens, &nodes, start, i, &mut out, cap) { return false }
+                    } else {
+                        if !value_c(text, &tokens, &nodes, &targets, &info, i + 1,
+                                    &mut scratch, room, &mut out, cap) { return false }
+                    }
                 }
             }
             if !append_c(&mut out, cap, ";\n") { return false }

@@ -199,7 +199,7 @@ fn check_values(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                 info: &mut Array<Inference>, space: usize, records: bool) -> Step {
     return check_profile(text, &tokens, &codes, &globals, &heads, &fields, &stmts,
                          &nodes, &targets, &types, &mut local, &mut answers, limit,
-                         extended, &mut info, space, records, false, false)
+                         extended, &mut info, space, records, 0)
 }
 
 fn check_profile(text: String, tokens: &Array<Token>, codes: &Array<usize>,
@@ -207,7 +207,10 @@ fn check_profile(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                 stmts: &Array<Stmt>, nodes: &Array<Expr>, targets: &Array<usize>,
                 types: &Array<Declared>, local: &mut Array<usize>,
                 answers: &mut Array<Projection>, limit: usize, extended: bool,
-                info: &mut Array<Inference>, space: usize, records: bool, updates: bool, loops: bool) -> Step {
+                info: &mut Array<Inference>, space: usize, records: bool, mode: usize) -> Step {
+    let updates = mode >= 3
+    let loops = mode >= 4
+    let calls = mode >= 5
     if answers.len != 0 || heads.len > limit { return state(9, 0) }
     if heads.len > 0 && local.len < tokens.len { return state(9, 0) }
     if extended {
@@ -263,12 +266,12 @@ fn check_profile(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                             var rhs = s
                             rhs.kind = 2
                             rhs.one = s.two
-                            if !scalar_shape(text, &tokens, rhs, &nodes, s.one, records) { ok = false }
+                            if !scalar_shape(text, &tokens, rhs, &nodes, s.one, records, calls) { ok = false }
                         }
                     } else {
                         var statement = s
                         if loops && s.kind == 3 { statement.kind = 5 }
-                        if !scalar_shape(text, &tokens, statement, &nodes, ni, records) { ok = false }
+                        if !scalar_shape(text, &tokens, statement, &nodes, ni, records, calls) { ok = false }
                     }
                 } else {
                     if !local_shape(s, &nodes, ni) { ok = false }
