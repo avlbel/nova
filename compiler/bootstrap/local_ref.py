@@ -150,6 +150,7 @@ class Expected(base.Expected):
                     11: "invalid operands",
                     12: "strings support == and !=",
                     13: "unknown string field " + other,
+                    14: "bad record fields " + word,
                 }[kind]
             expected = ["E_TYPE", pos, message, ()]
             break

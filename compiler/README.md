@@ -24,6 +24,8 @@
 
 [Первый выпуск C11 на Nova](bootstrap/EMIT.md) подключён к отдельной копии CLI. Из bootstrap выполнить `out=$(mktemp -d)` и `python3 -S emit_host.py "$out/compiler"`. В ней девять определений C для самого фронтенда выпущены генератором на Nova. Он также доступен отдельно как emit в каталоге установки.
 
+[Конструкторы записей](bootstrap/RECORD.md) довели покрытие проверки тел до 12 из 63 функций. Из bootstrap выполнить `python3 -S record_check.py --smoke`.
+
 ```sh
 python3 nova01.py --check examples/v01/compact.nova
 python3 nova01.py --inspect --library examples/v01/choose.nova

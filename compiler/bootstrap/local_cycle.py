@@ -11,14 +11,17 @@ import local_check
 import tree_host
 
 
-def cycle(root, source, probe, audit, cases):
+def cycle(root, source, probe, audit, cases, *, mixed=None):
     src = root / "library.nova"
     src.write_text(source)
     original = Path(__file__).parent.parent / "nova01.py"
     runners = {}
     for cc in ("gcc", "clang"):
         out = root / cc
-        tree_host.build(out, bindings=True, schedule=True, cc=cc)
+        if mixed:
+            mixed(out, cc)
+        else:
+            tree_host.build(out, bindings=True, schedule=True, cc=cc)
         for tag, flags in [("plain", []), ("ir", ["--opt-ir"])]:
 
             def emit(cli):

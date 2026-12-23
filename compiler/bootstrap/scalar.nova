@@ -12,12 +12,17 @@ struct Inference {
 }
 
 fn scalar_shape(text: String, tokens: &Array<Token>, s: Stmt, nodes: &Array<Expr>,
-                begin: usize) -> bool {
+                begin: usize, records: bool) -> bool {
     if s.kind > 2 && s.kind != 5 && s.kind != 6 { return false }
     if s.ty != 0 && s.ty != s.at + 4 { return false }
     var i = begin
     while i < s.one {
         let x = nodes[i]
+        if x.kind == 8 {
+            if !records || i + 1 != s.one { return false }
+            i = i + 1
+            continue
+        }
         if x.kind == 5 {
             if spells(text, tokens[x.at], "&") { return false }
         } else {
@@ -197,4 +202,71 @@ fn scalar_expr(text: String, tokens: &Array<Token>, codes: &Array<usize>,
         from_child = i
         i = p.parent
     }
+}
+
+// Root constructor. The schema must match before the first child is checked.
+// During the label pass only, local[code-1] maps field names to field slots.
+// Save displaced values and duplicate bits in yet unvisited inference rows.
+// There is at least one node per field. Restore even on a bad label.
+fn record_expr(text: String, tokens: &Array<Token>, codes: &Array<usize>,
+               globals: &Array<usize>, heads: &Array<Header>, fields: &Array<Field>,
+               types: &Array<Declared>, targets: &Array<usize>, local: &mut Array<usize>,
+               nodes: &Array<Expr>, begin: usize, end: usize, want: usize, infer: bool,
+               info: &mut Array<Inference>) -> Projection {
+    let root = nodes[end - 1]
+    let bad = verdict(14, root.at, 0, 0)
+    let atom = atom_of(text, &tokens, &codes, &globals, root.at)
+    if atom < 5 { return bad }
+    let schema = heads[local[atom - 5]]
+    if root.count != schema.after - schema.first { return bad }
+    var j = schema.first
+    while j < schema.after {
+        let slot = codes[fields[j].name] - 1
+        info[begin + (j - schema.first)].rank = local[slot]
+        local[slot] = j
+        j = j + 1
+    }
+    var i = begin
+    var ok = true
+    while i < end - 1 {
+        let label = nodes[i].label
+        if label != 0 {
+            let code = codes[label]
+            let index = local[code - 1]
+            if index < schema.first || index >= schema.after || codes[fields[index].name] != code {
+                ok = false
+                break
+            }
+            let seen = begin + (index - schema.first)
+            if info[seen].missing != 0 {
+                ok = false
+                break
+            }
+            info[seen].missing = 1
+            info[i].atom = types[index].atom
+        }
+        i = i + 1
+    }
+    j = schema.first
+    while j < schema.after {
+        local[codes[fields[j].name] - 1] = info[begin + (j - schema.first)].rank
+        j = j + 1
+    }
+    if !ok { return bad }
+
+    i = begin
+    var start = begin
+    while i < end - 1 {
+        if nodes[i].label != 0 {
+            let need = info[i].atom
+            let row = scalar_expr(text, &tokens, &codes, &heads, &fields, &types,
+                                  &targets, &local, &nodes, start, i + 1, need, false, &mut info)
+            if row.kind != 1 { return row }
+            start = i + 1
+        }
+        i = i + 1
+    }
+    if !infer && atom != want { return verdict(4, root.at, want, atom) }
+    info[end - 1] = Inference { start: begin, atom: atom, missing: 0, parent: end, need: 0, rank: 0 }
+    return verdict(1, root.at, want, atom)
 }
