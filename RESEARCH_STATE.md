@@ -1,5 +1,9 @@
 # Исследования Nova — передача в Codex
 
+## 23 декабря 2026 года по UTC. Выбор общей прибавки
+
+После [#215](https://github.com/avlbel/nova/pull/215) `4615ccd`. [Выбор в двух ветках](compiler/versus_c/decay/CHOICE.md) `dac6ef4`, измерения `d5fb823`, машинный код `30857a4`. Из compiler/versus_c/decay выполнить `python3 -S choose_check.py --match choice-results`. В прямом LLVM агентская A и digits укладываются в 1,10 к C. На dependent осталось 1,1133. В C11 после Clang время менялось даже при одинаковом машинном коде. Перед переносом измерить шум и перестановку адресов одинаковых функций. Для B4 остаётся первый выпуск C11 на Nova.
+
 ## 23 декабря 2026 года по UTC. Верхняя граница прибавок в цикле
 
 После [#214](https://github.com/avlbel/nova/pull/214) `94db20a`. [Изолированный опыт](compiler/versus_c/decay/README.md) `ea3602b`, пилот `6faf5ee` и измерения `d70fe7c`. Из compiler/versus_c/decay выполнить `python3 -S measure.py --match results`. Ручная A в пределах 1,10 к C. Осталось проверить переносимость на агентские формы, условный выбор значения в двух ветках и замедление LLVM на digits. CLI не изменён. Для B4 следующий шаг — первый выпуск C11 на Nova.
