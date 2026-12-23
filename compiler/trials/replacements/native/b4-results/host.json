@@ -1,0 +1,21 @@
+{
+  "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "core": 0,
+  "seeds": [
+    230801,
+    230802
+  ],
+  "llvm": "libLLVM-19.so",
+  "model": "AMD EPYC 9V74 80-Core Processor",
+  "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+  "g++": "g++ (Debian 14.2.0-19) 14.2.0",
+  "clang": "Debian clang version 19.1.7 (3+b1)",
+  "clang++": "Debian clang version 19.1.7 (3+b1)",
+  "goose": "goose v2026.6 (runtime 7dae532b125a)",
+  "rustc": "rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)",
+  "b4_build_ns": 2794719286,
+  "b4_size": 118480,
+  "b4_sha": "b84b22f240c148c95f24a622f62bb6aa3d7c8328120bf42502b39adbe513dd90",
+  "revision": "54d46b804affa7105dc8f3143f4da4ecca24bd17",
+  "preamble_sha": "59f023360e5c265f2749a47edb0dae82397fcbd3bda06657f02635765404a055"
+}
