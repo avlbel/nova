@@ -148,11 +148,53 @@ def arrays(root, exe, cc, san, forward=False):
     print("mixed forward ok" if forward else "mixed readers ok", flush=True)
 
 
+def stores(root, exe, cc, san):
+    import store_check as test
+
+    selected, definitions = call_module(test.SOURCE, exe, readers=True, stores=True)
+    assert list(selected) == ["run", "record", "toggle"]
+
+    def assemble(defs):
+        return emit_host.assemble(
+            test.SOURCE, defs, records=True, calls=selected, views=True
+        )
+
+    mixed = assemble(definitions)
+    for wrong in (
+        definitions.replace("S_Item *data", "int32_t *data"),
+        definitions.replace("bool *data", "size_t *data"),
+        definitions.replace("size_t len", "int32_t len"),
+        definitions.replace("NFrame frame;size_t len;", "size_t len;NFrame frame;"),
+    ):
+        try:
+            assemble(wrong)
+        except ValueError as exc:
+            assert str(exc) == "unexpected array ABI"
+        else:
+            raise AssertionError("ABI mismatch accepted")
+    cases = [
+        (4, 3, 0, 1, 1, 0),
+        (4, 3, 0, 0, 1, 1),
+        (0, 0, 0, 0, 0, 1),
+        (2, 1, 0, 0, 0, 1),
+        (4, 3, 5, 3, 1, 0),
+        (3, 1, 1, 0, 0, 1),
+    ]
+    for program in (v.check(test.SOURCE), mixed):
+        unit = probe.build(root, cc, program + test.DRIVER, san)
+        for case in cases:
+            assert test.observe(unit, root / "memory", case) == test.expected(*case), (
+                case
+            )
+    print("mixed stores ok", flush=True)
+
+
 if __name__ == "__main__":
     parser = ArgumentParser()
     parser.add_argument("--views", action="store_true")
     parser.add_argument("--readers", action="store_true")
     parser.add_argument("--forward", action="store_true")
+    parser.add_argument("--stores", action="store_true")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as work:
         root = Path(work)
@@ -163,9 +205,12 @@ if __name__ == "__main__":
             views=args.views,
             readers=args.readers,
             forward=args.forward,
+            stores=args.stores,
         )
         check(root, exe, "gcc", False)
         if args.readers or args.forward:
             arrays(root, exe, "gcc", False, args.forward)
+        if args.stores:
+            stores(root, exe, "gcc", False)
         if args.views:
             slices(root, exe, "gcc", False)

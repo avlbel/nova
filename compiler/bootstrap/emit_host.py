@@ -12,7 +12,7 @@ import scalar_check
 import scalar_scope
 import tree_host
 import verify as v
-from compiler01 import Compiler, ctype
+from compiler01 import Compiler, ctype, deref, inner
 
 
 def records_module(source):
@@ -46,9 +46,9 @@ def match_arrays(comp, selected, definitions, prefix):
     arrays = {}
     for name in selected:
         for t in comp.fns[name][1].values():
-            if t.startswith("&Array<"):
+            if t.startswith("&") and deref(t).startswith("Array<"):
                 typename = ctype(t).removesuffix(" *")
-                element = ctype(t[len("&Array<") : -1])
+                element = ctype(inner(deref(t)))
                 arrays[typename] = (
                     "typedef struct {NFrame frame;size_t len;"
                     + element
@@ -179,13 +179,17 @@ def with_calls(text, stage, mode):
     from call_parts import call_module
 
     previous = records_module(text)[1]
-    selected, code = call_module(text, stage, require_all=views, readers=readers)
+    selected, code = call_module(
+        text, stage, require_all=views, readers=readers, stores=mode >= 9
+    )
     if not previous.keys() < selected.keys():
         raise ValueError("lost earlier definition or no new coverage")
     return code, assemble(text, code, records=True, calls=selected, views=views)
 
 
-def profile(calls=False, views=False, readers=False, forward=False):
+def profile(calls=False, views=False, readers=False, forward=False, stores=False):
+    if stores:
+        return 9
     return 8 if forward else 7 if readers else 6 if views else 5 if calls else 0
 
 
@@ -199,8 +203,9 @@ def build(
     views=False,
     readers=False,
     forward=False,
+    stores=False,
 ):
-    mode = profile(calls, views, readers, forward)
+    mode = profile(calls, views, readers, forward, stores)
     records = records or bool(mode)
     if not __debug__:
         raise RuntimeError("use Python without -O")
@@ -240,6 +245,7 @@ if __name__ == "__main__":
     mode.add_argument("--views", action="store_true")
     mode.add_argument("--readers", action="store_true")
     mode.add_argument("--forward", action="store_true")
+    mode.add_argument("--stores", action="store_true")
     args = opt.parse_args()
     print(
         build(
@@ -250,5 +256,6 @@ if __name__ == "__main__":
             views=args.views,
             readers=args.readers,
             forward=args.forward,
+            stores=args.stores,
         )
     )
