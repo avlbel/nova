@@ -12,7 +12,7 @@ import tempfile
 
 import verify as v
 
-ORIGINAL = "ce3e28320e7b69ddb47c8b8acaa66fd1741b8039fab2b4bf371b644dbaeb3535"
+ORIGINAL = "92433f23c720fad85d419994743c6906cbeedae9ab17ee0b2dc7b4f26c1a9bc7"
 MODULE = "_nova_lex" + sysconfig.get_config_var("EXT_SUFFIX")
 
 

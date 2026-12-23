@@ -86,11 +86,15 @@ def install(root):
             path = folder / "syntax01.py"
             source = path.read_text()
             host.rewrite(source)  # also check fingerprint
-            assert source.count("for m in tokens.finditer(row):") == 1
+            guard = next(
+                line.strip()
+                for line in source.splitlines()
+                if "spans = _escaped_row(" in line
+            )
             path.write_text(
-                source.replace(
-                    "for m in tokens.finditer(row):", "for m in matches(row):"
-                ).replace("class Parser:", CONTROL + "class Parser:")
+                source.replace(guard, "spans = matches(row)").replace(
+                    "class Parser:", CONTROL + "class Parser:"
+                )
             )
         elapsed = perf_counter_ns() - start
         (folder / "hot.py").write_text(HOT)
