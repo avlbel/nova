@@ -1,5 +1,9 @@
 # Исследования Nova — передача в Codex
 
+## 23 декабря 2026 года по UTC. Нативное сравнение четырёх автоматов
+
+После [#211](https://github.com/avlbel/nova/pull/211) `52cb0a1`, [измерения](compiler/trials/replacements/native/README.md) `9bf6b5b`, сверены с [#212](https://github.com/avlbel/nova/pull/212) `ce17b2c`. Из compiler/trials/replacements/native выполнить `python3 -S series.py --match results`. В 96 сборках совпали ответы. На A ручная Nova в обоих путях остаётся за пределом 1,10 к C. Следом отдельно проверить число прибавок по убывающему слову, граничные ошибки и цену выбора ветвей. [Goose и Rattle](compiler/versus_c/goose/BUILD.md) сверены, в серии дистрибутив Goose v2026.6. Для B4 следующий шаг — бинарные выражения.
+
 ## 23 декабря 2026 года по UTC. Локальные типы и if на Nova
 
 После [#211](https://github.com/avlbel/nova/pull/211) `52cb0a1`, [локальные значения B4](compiler/bootstrap/LOCAL.md) `e40a7a5`, [сверка](compiler/bootstrap/local-audit.txt) `cc32217`. В обычной серии 180 315 модулей целиком в профиле, исходы совпали. Оба режима IR и оба C-компилятора проверены. 888 тестов прошли. Из compiler/bootstrap выполнить `python3 -S local_check.py --smoke` и `python3 -S local_scope.py`. Пока нет ни одной целиком проверенной функции среди 57. Следом проверить бинарные операции и вывод типов в пяти функциях, приоритет подсказки типа правого операнда, диагностику и применимость к CLI. Для агентов открыты длинные функции и явное завершение замены.
