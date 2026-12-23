@@ -14,6 +14,8 @@
 
 [Объявленные типы](bootstrap/SIGNATURE.md) проверяются в отдельной библиотеке через `python3 -S bootstrap/signature_check.py --smoke`. Это представление параметров, полей и результатов для следующего этапа проверки тел.
 
+[Первый проход по выражениям](bootstrap/PROJECTION.md) сверяет тип возвращаемого параметра или поля записи. Запуск из compiler через `python3 -S bootstrap/projection_check.py --smoke`. Обычная проверка программы остаётся обязательной.
+
 ```sh
 python3 nova01.py --check examples/v01/compact.nova
 python3 nova01.py --inspect --library examples/v01/choose.nova
