@@ -1,5 +1,9 @@
 # Исследования Nova — передача в Codex
 
+## 23 декабря 2026 года по UTC. Первая проверяемая арифметика в B4
+
+После [#221](https://github.com/avlbel/nova/pull/221) `c75287f`. [Отдельный генератор](compiler/bootstrap/ARITHMETIC.md) `789c271`. [Эталон](compiler/bootstrap/arithmetic-base.txt) `acb158a`, [данные](compiler/bootstrap/arithmetic-audit.txt) `dce255c` и `650f9c6`. Проверены 962 независимых исхода, в том числе две ошибки и пропуск правого операнда. Ещё 15 360 сравнений вложенных условий с Clang в чистом клоне. Только один return в функции, сборка через Python, арифметические проверки в ручном C. В --records новый путь не подключён. Из compiler/bootstrap выполнить `python3 -S arithmetic_nested.py --count 6 --rows 4`. Далее вынести общую выдачу заголовков и подключить проверяемые выражения к let, var и if в отдельной сборке. У основного пути при константном нулевом делителе остаётся предупреждение C после проверки. При его устранении сохранить приоритет ошибок и короткое замыкание.
+
 ## 23 декабря 2026 года по UTC. Проверка выдачи условий B4
 
 После [#220](https://github.com/avlbel/nova/pull/220) `921bc64`. [Выдача if](compiler/bootstrap/CONDITIONS.md) `d75d929`, [данные](compiler/bootstrap/condition-audit.txt) `93c8538` и [CLI](compiler/bootstrap/condition-cli.txt) `403a03e`. В отдельной установке --records 12 функций генератора и 11 функций расширения парсера выпущены самой Nova. Пройдены 892 теста и 4 716 команд на установку. Из compiler/bootstrap выполнить `python3 -S emit_mutate.py` и `python3 -S emit_check.py --smoke`. Далее проверить порядок остановок при арифметике в генераторе.
