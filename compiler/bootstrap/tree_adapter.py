@@ -73,6 +73,8 @@ class Parser:
 
     def parse(self):
         reply = _native.parse(self.text)
+        if len(reply) != (8 if BINDINGS else 7):
+            raise SystemExit("incompatible Nova parser extension")
         if BINDINGS:
             step, items, h, f, s, e, literals, links = reply
             if not step[0]:
