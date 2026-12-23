@@ -6,6 +6,10 @@
 #error Assertions required in the research driver
 #endif
 
+#ifndef EMIT_MODULE
+#define EMIT_MODULE fn_emit_module
+#endif
+
 #ifndef EMIT_RECORDS
 #define EMIT_RECORDS 0
 #endif
@@ -59,7 +63,7 @@ static int compile(NString text, size_t capacity) {
     if (!s.f_status) s=fn_check_values(text,&tokens,&codes,&slots,&heads,&fields,
                                        &stmts,&nodes,&targets,&types,&local,&answers,
                                        heads.len,true,&info,nodes.len,EMIT_RECORDS);
-    if (!s.f_status && fn_emit_module(text,&tokens,&heads,&fields,&stmts,&nodes,&targets,
+    if (!s.f_status && EMIT_MODULE(text,&tokens,&heads,&fields,&stmts,&nodes,&targets,
                                  &types,&local,&answers,&info,&scratch,n,&out,capacity,EMIT_RECORDS)) {
         code=0;
         for (size_t i=0; i<out.len; i++) {

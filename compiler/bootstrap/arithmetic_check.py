@@ -11,6 +11,7 @@ import signal
 import subprocess as sp
 import tempfile
 
+import arithmetic_host
 import emit_check
 import emit_host
 import verify as v
@@ -242,7 +243,7 @@ def main():
         root = Path(work)
         controls(root, source, driver, tests)
         if args.candidate:
-            code = emit_check.PREAMBLE + emit_check.compile_source(
+            code = arithmetic_host.PREAMBLE + emit_check.compile_source(
                 args.candidate.resolve(), source
             )
             mode = "candidate"

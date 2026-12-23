@@ -1,0 +1,188 @@
+// Separate B4 experiment. Consume only checked return expressions.
+// Temporary names share indices with the postorder node array.
+fn tmp_c(out: &mut Array<usize>, cap: usize, i: usize) -> bool {
+    return append_c(&mut out, cap, "t") && decimal_c(&mut out, cap, i)
+}
+
+fn location_c(site: Token, out: &mut Array<usize>, cap: usize) -> bool {
+    if !(append_c(&mut out, cap, ",\"") && decimal_c(&mut out, cap, site.line)) { return false }
+    if !(append_c(&mut out, cap, ":") && decimal_c(&mut out, cap, site.column)) { return false }
+    return append_c(&mut out, cap, "\")")
+}
+
+fn calculate_c(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
+               info: &Array<Inference>, i: usize, out: &mut Array<usize>, cap: usize) -> bool {
+    let x = nodes[i]
+    let p = info[i]
+    let site = tokens[x.at]
+    if x.kind == 5 {
+        if p.atom == 3 {
+            return append_c(&mut out, cap, "!") && tmp_c(&mut out, cap, i - 1)
+        }
+        if nodes[i - 1].kind == 2 && spells(text, tokens[nodes[i - 1].at], "2147483648") {
+            return append_c(&mut out, cap, "INT32_MIN")
+        }
+        if !append_c(&mut out, cap, "nv_signed(0,'-',") { return false }
+        return tmp_c(&mut out, cap, i - 1) && location_c(site, &mut out, cap)
+    }
+    let right = i - 1
+    let left = info[right].start - 1
+    let token = tokens[x.data]
+    let op = text.slice_bytes(token.start, token.end)
+    if p.rank > 4 {
+        if p.atom == 1 {
+            if !append_c(&mut out, cap, "nv_signed(") { return false }
+        } else {
+            if !append_c(&mut out, cap, "nv_unsigned(") { return false }
+        }
+        if !(tmp_c(&mut out, cap, left) && append_c(&mut out, cap, ",'")) { return false }
+        if !(append_c(&mut out, cap, op) && append_c(&mut out, cap, "',")) { return false }
+        return tmp_c(&mut out, cap, right) && location_c(site, &mut out, cap)
+    }
+    if info[left].atom == 4 {
+        if op == "!=" && !append_c(&mut out, cap, "!") { return false }
+        if !(append_c(&mut out, cap, "text_equal(") && tmp_c(&mut out, cap, left)) { return false }
+        if !(append_c(&mut out, cap, ",") && tmp_c(&mut out, cap, right)) { return false }
+        return append_c(&mut out, cap, ")")
+    }
+    if !(tmp_c(&mut out, cap, left) && append_c(&mut out, cap, op)) { return false }
+    return tmp_c(&mut out, cap, right)
+}
+
+fn packed_c(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
+            start: usize, root: usize, out: &mut Array<usize>, cap: usize) -> bool {
+    if !append_c(&mut out, cap, "(S_") { return false }
+    if !name_c(text, tokens[nodes[root].at], &mut out, cap) { return false }
+    if !append_c(&mut out, cap, "){") { return false }
+    var i = start
+    var first = true
+    while i < root {
+        let label = nodes[i].label
+        if label != 0 {
+            if !first && !append_c(&mut out, cap, ",") { return false }
+            first = false
+            if !append_c(&mut out, cap, ".f_") { return false }
+            if !name_c(text, tokens[label], &mut out, cap) { return false }
+            if !append_c(&mut out, cap, "=") || !tmp_c(&mut out, cap, i) { return false }
+        }
+        i = i + 1
+    }
+    if first && !append_c(&mut out, cap, "0") { return false }
+    return append_c(&mut out, cap, "}")
+}
+
+fn ordered_c(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
+             targets: &Array<usize>, info: &Array<Inference>, end: usize,
+             scratch: &mut Array<usize>, room: usize, out: &mut Array<usize>,
+             cap: usize) -> bool {
+    let start = info[end - 1].start
+    if end - start > 256 { return false }
+    var i = start
+    var depth: usize = 0
+    while i < end {
+        let x = nodes[i]
+        let p = info[i]
+        // A projection consumes the variable directly. The special literal
+        // in -2147483648 has no positive i32 intermediate.
+        if i + 1 < end {
+            let next = nodes[i + 1]
+            if next.kind == 9 || (next.kind == 5 && x.kind == 2 && spells(text, tokens[x.at], "2147483648")) {
+                i = i + 1
+                continue
+            }
+        }
+        if x.kind == 12 && p.rank <= 2 {
+            if depth == 0 { return false }
+            depth = depth - 1
+            if !tmp_c(&mut out, cap, i) || !append_c(&mut out, cap, "=") { return false }
+            if !tmp_c(&mut out, cap, i - 1) || !append_c(&mut out, cap, ";}\n") { return false }
+        } else {
+            if !declared_c(text, &tokens, p.atom, &mut out, cap) { return false }
+            if !tmp_c(&mut out, cap, i) || !append_c(&mut out, cap, "=") { return false }
+            if x.kind == 12 || x.kind == 5 {
+                if !calculate_c(text, &tokens, &nodes, &info, i, &mut out, cap) { return false }
+            } else {
+                if x.kind == 8 {
+                    if !packed_c(text, &tokens, &nodes, start, i, &mut out, cap) { return false }
+                } else {
+                    if !value_c(text, &tokens, &nodes, &targets, &info, i + 1,
+                                &mut scratch, room, &mut out, cap) { return false }
+                }
+            }
+            if !append_c(&mut out, cap, ";\n") { return false }
+        }
+        // Only a left operand has a non-adjacent binary parent. A field
+        // root has its own end sentinel and never opens a sibling's scope.
+        let parent = p.parent
+        if parent > i + 1 && parent < end && nodes[parent].kind == 12 && info[parent].rank <= 2 {
+            if depth == 64 { return false }
+            depth = depth + 1
+            if !append_c(&mut out, cap, "bool ") || !tmp_c(&mut out, cap, parent) { return false }
+            if !append_c(&mut out, cap, "=") || !tmp_c(&mut out, cap, i) { return false }
+            if !append_c(&mut out, cap, ";if(") { return false }
+            if info[parent].rank == 1 && !append_c(&mut out, cap, "!") { return false }
+            if !tmp_c(&mut out, cap, parent) || !append_c(&mut out, cap, "){\n") { return false }
+        }
+        i = i + 1
+    }
+    if !(depth == 0 && append_c(&mut out, cap, "return ")) { return false }
+    return tmp_c(&mut out, cap, end - 1) && append_c(&mut out, cap, ";\n")
+}
+
+
+// Standalone probe, one return per function. Same module ABI as emit_module.
+fn emit_arithmetic(text: String, tokens: &Array<Token>, heads: &Array<Header>,
+          fields: &Array<Field>, stmts: &Array<Stmt>, nodes: &Array<Expr>,
+          targets: &Array<usize>, types: &Array<Declared>, local: &mut Array<usize>,
+          answers: &Array<Projection>, info: &Array<Inference>,
+          scratch: &mut Array<usize>, room: usize, out: &mut Array<usize>,
+          cap: usize, records: bool) -> bool {
+    if out.len != 0 || scratch.len != 0 || heads.len == 0 { return false }
+    if answers.len != heads.len || info.len != nodes.len { return false }
+    var h: usize = 0
+    while h < heads.len {
+        if answers[h].kind == 0 {
+            if !records || !schema_c(text, &tokens, heads[h], &fields, &types, &mut out, cap) {
+                return false
+            }
+        } else {
+            if answers[h].kind != 1 { return false }
+        }
+        h = h + 1
+    }
+    h = 0
+    var j: usize = 0
+    while h < heads.len {
+        let header = heads[h]
+        if header.body == 0 {
+            h = h + 1
+            continue
+        }
+        let name = tokens[header.name]
+        if name.end - name.start > 48 || header.after - header.first > 64 { return false }
+        if !declared_c(text, &tokens, types[fields.len + h].atom, &mut out, cap) { return false }
+        if !append_c(&mut out, cap, "fn_") { return false }
+        if !append_c(&mut out, cap, text.slice_bytes(name.start, name.end)) { return false }
+        if !append_c(&mut out, cap, "(") { return false }
+        var k = header.first
+        if k == header.after && !append_c(&mut out, cap, "void") { return false }
+        while k < header.after {
+            if k != header.first && !append_c(&mut out, cap, ",") { return false }
+            if !declared_c(text, &tokens, types[k].atom, &mut out, cap) { return false }
+            if !variable_c(&mut out, cap, fields[k].name) { return false }
+            k = k + 1
+        }
+        if !append_c(&mut out, cap, ") {\n") { return false }
+        if j == stmts.len || stmts[j].at >= header.end { return false }
+        let s = stmts[j]
+        if s.kind != 6 || s.one == 0 { return false }
+        j = j + 1
+        if j < stmts.len && stmts[j].at < header.end { return false }
+        if !ordered_c(text, &tokens, &nodes, &targets, &info, s.one,
+                      &mut scratch, room, &mut out, cap) { return false }
+        if !append_c(&mut out, cap, "}\n") { return false }
+        h = h + 1
+    }
+    return j == stmts.len
+}
+
