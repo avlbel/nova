@@ -64,24 +64,24 @@ def symbol(exe, name):
     return int(row[0], 16), int(row[1], 16)
 
 
-def proof_time(src):
+def proof_time(src, analyze=emit.shrinking, count=2):
     ir = emit.ir01.checked_graphs(src, library=True)["apply"]
     samples = []
     for _ in range(21):
         t = now()
         for _ in range(100):
-            proof = emit.shrinking(ir)
+            proof = analyze(ir)
         samples.append((now() - t) // 100)
-    assert len(proof) == 2
+    assert len(proof) == count
     return median(samples)
 
 
-def prepare(root, writer):
+def prepare(root, writer, inputs, analyze, checker, count):
     apps = {}
-    for task, src, ref, expected in tasks():
-        timings = proof_time(src)
+    for task, src, ref, expected in inputs():
+        timings = proof_time(src, analyze, count)
         (root / "ref.c").write_text(ref)
-        for backend, versions in checks(src, 2).items():
+        for backend, versions in checker(src, count).items():
             for cc in matrix.TOOLS:
 
                 def build(src, obj):
@@ -160,15 +160,17 @@ def prepare(root, writer):
     return apps
 
 
-def run(folder):
+def run(
+    folder, inputs=tasks, seeds=SEEDS, analyze=emit.shrinking, checker=checks, count=2
+):
     assert os.sched_getaffinity(0) == {0} and "LLVM-19" in os.environ["NOVA_LLVM_LIB"]
     folder.mkdir()
     with tempfile.TemporaryDirectory() as work:
         with (folder / "build.csv").open("x") as f:
             w = csv.writer(f, lineterminator="\n")
             w.writerow(BUILD)
-            apps = prepare(Path(work), w)
-        for seed in SEEDS:
+            apps = prepare(Path(work), w, inputs, analyze, checker, count)
+        for seed in seeds:
             with (folder / f"{seed}.csv").open("x") as f:
                 w = csv.writer(f, lineterminator="\n")
                 w.writerow(PAIRS)
@@ -188,9 +190,9 @@ def run(folder):
                     print("timed", seed, i, sha[:10], flush=True)
 
 
-def audit(folder):
+def audit(folder, inputs=tasks, seeds=SEEDS):
     builds = series.read(folder / "build.csv", BUILD)
-    docs = {k: (sha256(s.encode()).hexdigest(), sum(v)) for k, s, _, v in tasks()}
+    docs = {k: (sha256(s.encode()).hexdigest(), sum(v)) for k, s, _, v in inputs()}
     step = int(builds[1]["pad"])
     assert step in (16, 64)
     shifts = []
@@ -219,7 +221,7 @@ def audit(folder):
         print("pilot: 3 unchanged positions, 67 +16, 2 +64")
     print("verified", len(keys), len(sums), len(sums) * 96)
     stats = {sha: [] for sha in sums}
-    for seed in SEEDS:
+    for seed in seeds:
         samples = series.read(folder / f"{seed}.csv", PAIRS)
         assert len(samples) == len(sums) * 48
         for i, sha in enumerate(series.order(sums, seed)):

@@ -1,0 +1,20 @@
+== main ==
+own 12 63 newline digit letter paired state generic basic utf8_width enter_expr precedence statement_kind verdict
+extracted 31 headers 217 atoms
+self {'sources': 2, 'status0': 2, 'kind0': 38, 'kind1': 24, 'kind5': 51, 'mixed': 1, 'status9': 4, 'ok': 1, 'atoms': 217} 0f207e6e304a28e91346f8f63095f0abc0d6e7935419c01dc53ab39aec3613c6 82e2f39a97dbd52804ffd4742e5490017da809d225008d21a4a246b212bd6761
+priority {'sources': 53, 'status0': 53, 'kind0': 110, 'kind1': 58, 'kind5': 53, 'mixed': 3, 'status9': 106, 'ok': 34, 'atoms': 8644, 'kind4': 3, 'error': 16, 'kind2': 3, 'kind6': 1, 'kind14': 8, 'kind10': 1} 58f23caf29efccc56d454738b19170d6e4e185e4902972b4218fb2df6e84e9d0 5a1ecf8bdfd467b6fabc13ba508629192bfa741225c9fc468136cd5ca7a12695
+all {'sources': 150053, 'status0': 150053, 'kind0': 150110, 'kind1': 38395, 'kind5': 53, 'mixed': 3, 'status9': 106, 'ok': 38371, 'atoms': 494877, 'kind4': 11681, 'error': 111679, 'kind2': 5709, 'kind6': 1, 'kind14': 82778, 'kind10': 5759, 'kind3': 5751} b869ecc134506d6174e5420b933d04260bf1748e0a89a034be7e66a3dca9a118 43502d24052e3db974708e13692b44a5d74963316ac326a2ebbb6ed3f960dd22
+== instrumented ==
+own 12 63 newline digit letter paired state generic basic utf8_width enter_expr precedence statement_kind verdict
+extracted 31 headers 217 atoms
+self {'sources': 2, 'status0': 2, 'kind0': 38, 'kind1': 24, 'kind5': 51, 'mixed': 1, 'status9': 4, 'ok': 1, 'atoms': 217} 0f207e6e304a28e91346f8f63095f0abc0d6e7935419c01dc53ab39aec3613c6 82e2f39a97dbd52804ffd4742e5490017da809d225008d21a4a246b212bd6761
+priority {'sources': 53, 'status0': 53, 'kind0': 110, 'kind1': 58, 'kind5': 53, 'mixed': 3, 'status9': 106, 'ok': 34, 'atoms': 8644, 'kind4': 3, 'error': 16, 'kind2': 3, 'kind6': 1, 'kind14': 8, 'kind10': 1} 58f23caf29efccc56d454738b19170d6e4e185e4902972b4218fb2df6e84e9d0 5a1ecf8bdfd467b6fabc13ba508629192bfa741225c9fc468136cd5ca7a12695
+all {'sources': 45053, 'status0': 45053, 'kind0': 45110, 'kind1': 11525, 'kind5': 53, 'mixed': 3, 'status9': 106, 'ok': 11501, 'atoms': 154256, 'kind4': 3481, 'error': 33549, 'kind2': 1730, 'kind6': 1, 'kind14': 24830, 'kind10': 1779, 'kind3': 1728} e6947f8d2ba475028e9362234569eb31b0f71e6f2c89e7e3776e3a41020c86de 1213d61c8f3549398a375cf14ddddfa523ff874209b88437a3c98091a83942ef
+== mixed ==
+own 12 63 newline digit letter paired state generic basic utf8_width enter_expr precedence statement_kind verdict
+extracted 31 headers 217 atoms
+gcc plain 298479 20d4317a2798101f92c43f180db7ac8430e1e3a113eb5d181cf2ea96dc65cd46
+gcc ir 295365 e1da612dfa3aa5b38c139840e310663cb99abf2114e77e0f03a767b166e57e40
+clang plain 298479 20d4317a2798101f92c43f180db7ac8430e1e3a113eb5d181cf2ea96dc65cd46
+clang ir 295365 e1da612dfa3aa5b38c139840e310663cb99abf2114e77e0f03a767b166e57e40
+scheduled {'sources': 20053, 'status0': 20053, 'kind0': 20110, 'kind1': 5149, 'kind5': 53, 'mixed': 3, 'status9': 40106, 'ok': 5125, 'atoms': 73420, 'kind4': 1583, 'error': 14925, 'kind2': 697, 'kind6': 1, 'kind14': 11059, 'kind10': 798, 'kind3': 787} 284281645895ef400b5298453cd78b382ae12a782c2fbda80df2ee20a45428f6 bbe98d86cefd2fe2d03d10c30da870eb2c5dd32168d2009af55813a571e9bb51
