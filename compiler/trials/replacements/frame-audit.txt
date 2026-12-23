@@ -1,0 +1,21 @@
+controls {'valid': 3, 'stale': 3, 'cuts': 47}
+generated {'valid': 100000, 'stale': 100000, 'cuts': 2666126}
+01 C numbered 919 919 913
+03 C edit 870 870 870
+04 D edit 826 826 826
+06 D numbered 908 908 908
+07 B edit 776 776 778
+09 B numbered 835 835 835
+10 A numbered 804 804 804
+11 A edit 733 733 733
+14 D edit 826 826 826
+15 D numbered 908 908 908
+16 A numbered 804 804 804
+17 A edit 735 735 735
+20 B edit 863 776 778
+21 B numbered 835 835 835
+22 C edit 1042 866 866
+23 C numbered 943 943 943
+observed messages {'valid': 16, 'stale': 16, 'cuts': 5114}
+edit {'n': 8, 'actual': 6671, 'perfect': 6408, 'candidate': 6412, 'card_delta': 16, 'send_delta': -12}
+numbered {'n': 8, 'actual': 6956, 'perfect': 6956, 'candidate': 6950, 'card_delta': 16, 'send_delta': -22}
