@@ -1,0 +1,24 @@
+01 {'c_changed': 0, 'trials': 31, 'changed': 0, 'four': 31} 7b08917407157c4f225dc13e9abbbd78157e4f701625979edb171cecdbb2c5fd
+02 {'c_changed': 1, 'trials': 62, 'changed': 31, 'four': 31, 'zero': 31} 7a6bcdcf630df1cfa04b32273475076723812db463581df3c7f67e95702acd90
+03 {'c_changed': 2, 'trials': 93, 'changed': 48, 'four': 31, 'zero': 31, 'one': 31} d6030452c1d3bfdeec346dbc75a21ac3c4315b4df0c3975a28da2f07b079ebcb
+04 {'c_changed': 3, 'trials': 119, 'changed': 74, 'four': 31, 'zero': 57, 'one': 31} 9cc0d9dff61c2dd5019f543973c5b6248475cfdd1395577a9d14876f42caa9f2
+05 {'c_changed': 4, 'trials': 145, 'changed': 100, 'four': 31, 'zero': 57, 'one': 57} 223dc580ad3f64b7d43d35bc8763ce8879737d15d77e30ad7eb905e98ba22286
+06 {'c_changed': 4, 'trials': 171, 'changed': 100, 'four': 57, 'zero': 57, 'one': 57} a0e72403b8047e381573ebd67bd64ba1e935f269416afa64196a94230636f527
+07 {'c_changed': 4, 'trials': 203, 'changed': 100, 'four': 89, 'zero': 57, 'one': 57} c5c7b039ca97cf3079595532426475630b47713db4c7b4dae5db7479af85d6c7
+08 {'c_changed': 5, 'trials': 235, 'changed': 107, 'four': 89, 'zero': 57, 'one': 89} 914c4e84649b35c18db2b8fa64dc86d088c04ad41f47c3e4f5a85652019b6d5a
+09 {'c_changed': 6, 'trials': 267, 'changed': 139, 'four': 89, 'zero': 89, 'one': 89} f4371098f8627c972845732cce3c5407b4455997b16277ab74c9e7c99749aaa0
+10 {'c_changed': 6, 'trials': 309, 'changed': 139, 'four': 131, 'zero': 89, 'one': 89} ebae64aba0acc12f0ce82d4293ac555e2700877a1d2b5afba74e12b7247aab86
+11 {'c_changed': 7, 'trials': 351, 'changed': 181, 'four': 131, 'zero': 89, 'one': 131} f2fb0714230dd4f4bb9ece455ac30cb0fd253d2984b864b403f99c5931217ab6
+12 {'c_changed': 8, 'trials': 392, 'changed': 222, 'four': 131, 'zero': 130, 'one': 131} d74656d02d36db568043db707a40b9e202991c0cfc5dcf9db1e896488969f322
+13 {'c_changed': 8, 'trials': 434, 'changed': 222, 'four': 173, 'zero': 130, 'one': 131} 979755879efb12686815a1554eb81c3209931cb451ec28b37b07d0abbec2e79d
+14 {'c_changed': 9, 'trials': 476, 'changed': 227, 'four': 173, 'zero': 130, 'one': 173} ee4ff41c9197e0bd658e89f74a3e823638375b2cde8e1c51cf2f7a4689673758
+15 {'c_changed': 10, 'trials': 518, 'changed': 269, 'four': 173, 'zero': 172, 'one': 173} 5d51bf27f86dbefa3c2b1b1f5984c070398b4d441142cc3fc054b57e7fde7fec
+16 {'c_changed': 11, 'trials': 550, 'changed': 301, 'four': 173, 'zero': 204, 'one': 173} 39fd6189559be9630e0a90694c9e70e262df902d2973b6dc03132c14180ed4fd
+17 {'c_changed': 12, 'trials': 582, 'changed': 333, 'four': 173, 'zero': 204, 'one': 205} a276b85113184d2748fae6d3d75d797e3fca3e18ea5167cf13bc3f24883806fb
+18 {'c_changed': 12, 'trials': 614, 'changed': 333, 'four': 205, 'zero': 204, 'one': 205} 63d9fdf67b431a6225a1e96571b04cbfa9f8b024880cb8d2a6c4a6e4800c86f1
+19 {'c_changed': 13, 'trials': 645, 'changed': 350, 'four': 205, 'zero': 204, 'one': 236} 70233ab2a56c23f4ea0d06d3958e326990e76cb623ff5299aeca886a3acf46a4
+20 {'c_changed': 13, 'trials': 676, 'changed': 350, 'four': 236, 'zero': 204, 'one': 236} a2c33ad7a93cf09f0e4553069b683c7b716fb03228f4c71e6a07a67c7ce8b24c
+21 {'c_changed': 14, 'trials': 707, 'changed': 381, 'four': 236, 'zero': 235, 'one': 236} 302724734d32f3259377d7b84e787ce336dad293fcd6b674e0c461560602f274
+22 {'c_changed': 15, 'trials': 733, 'changed': 394, 'four': 236, 'zero': 235, 'one': 262} ad59466c0d67f966bfede65c602fd6b49f137f0cc548bcfcf7f9cafe096a7ddd
+23 {'c_changed': 15, 'trials': 759, 'changed': 394, 'four': 262, 'zero': 235, 'one': 262} 9071c2d84be8cb1a14980e724918e36e0ea897c5759efce4c8ed5c9940a12494
+24 {'c_changed': 16, 'trials': 785, 'changed': 420, 'four': 262, 'zero': 261, 'one': 262} a3af0e97902b0cafd9d40444b14405605c881e3c5778a9f9c1df97350edc707a
