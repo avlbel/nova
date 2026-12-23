@@ -70,7 +70,8 @@ fn local_body(text: String, tokens: &Array<Token>, codes: &Array<usize>,
               globals: &Array<usize>, heads: &Array<Header>, fields: &Array<Field>,
               stmts: &Array<Stmt>, nodes: &Array<Expr>, targets: &Array<usize>,
               types: &Array<Declared>, local: &mut Array<usize>,
-              h: usize, start: usize, stop: usize, first: usize) -> Projection {
+              h: usize, start: usize, stop: usize, first: usize,
+              extended: bool, info: &mut Array<Inference>) -> Projection {
     let head = heads[h]
     let result = types[fields.len + h].atom
     var i = start
@@ -106,15 +107,22 @@ fn local_body(text: String, tokens: &Array<Token>, codes: &Array<usize>,
             } else {
                 want = atom_of(text, &tokens, &codes, &globals, s.at + 3)
                 if want == 0 { return verdict(7, s.at, 0, s.at + 3) }
-                if want == 4 { return verdict(5, 0, 0, 0) }
+                if !extended && want == 4 { return verdict(5, 0, 0, 0) }
             }
         }
         if s.kind == 5 { want = 3 }
         if s.one == 0 {
             if result != 0 { return verdict(4, s.at, result, 0) }
         } else {
-            let decision = local_expr(text, &tokens, &codes, &heads, &fields,
+            var decision = verdict(5, 0, 0, 0)
+            if extended {
+                decision = scalar_expr(text, &tokens, &codes, &heads, &fields,
+                                       &types, &targets, &local, &nodes, ni, s.one,
+                                       want, infer, &mut info)
+            } else {
+                decision = local_expr(text, &tokens, &codes, &heads, &fields,
                                       &types, &targets, &local, &nodes, ni, s.one, want, infer)
+            }
             if decision.kind != 1 { return decision }
             ni = s.one
             if s.kind <= 2 { local[s.at + 1] = decision.detail }
@@ -133,9 +141,16 @@ fn check_locals(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                 globals: &Array<usize>, heads: &Array<Header>, fields: &Array<Field>,
                 stmts: &Array<Stmt>, nodes: &Array<Expr>, targets: &Array<usize>,
                 types: &Array<Declared>, local: &mut Array<usize>,
-                answers: &mut Array<Projection>, limit: usize) -> Step {
+                answers: &mut Array<Projection>, limit: usize, extended: bool,
+                info: &mut Array<Inference>, space: usize) -> Step {
     if answers.len != 0 || heads.len > limit { return state(9, 0) }
     if heads.len > 0 && local.len < tokens.len { return state(9, 0) }
+    if extended {
+        if info.len != 0 || nodes.len > space { return state(9, 0) }
+        while info.len < nodes.len {
+            info.push(Inference { start: 0, atom: 0, missing: 0, parent: 0, need: 0, rank: 0 })
+        }
+    }
     var h: usize = 0
     while h < heads.len {
         local[heads[h].name] = h
@@ -145,7 +160,7 @@ fn check_locals(text: String, tokens: &Array<Token>, codes: &Array<usize>,
     while j < fields.len {
         let t = types[j]
         var atom = t.atom
-        if t.form != 0 || atom == 4 { atom = 0 }
+        if t.form != 0 || (!extended && atom == 4) { atom = 0 }
         local[fields[j].name] = atom
         j = j + 1
     }
@@ -160,9 +175,20 @@ fn check_locals(text: String, tokens: &Array<Token>, codes: &Array<usize>,
             let start = si
             let first = ni
             var ok = true
+            if extended {
+                j = head.first
+                while j < head.after {
+                    if types[j].form != 0 { ok = false }
+                    j = j + 1
+                }
+            }
             while si < stmts.len && stmts[si].at < head.end {
                 let s = stmts[si]
-                if !local_shape(s, &nodes, ni) { ok = false }
+                if extended {
+                    if !scalar_shape(text, &tokens, s, &nodes, ni) { ok = false }
+                } else {
+                    if !local_shape(s, &nodes, ni) { ok = false }
+                }
                 if s.one != 0 { ni = s.one }
                 if s.two != 0 { ni = s.two }
                 si = si + 1
@@ -170,7 +196,7 @@ fn check_locals(text: String, tokens: &Array<Token>, codes: &Array<usize>,
             if ok {
                 let row = local_body(text, &tokens, &codes, &globals, &heads, &fields,
                                      &stmts, &nodes, &targets, &types, &mut local,
-                                     h, start, si, first)
+                                     h, start, si, first, extended, &mut info)
                 answers.push(row)
             } else {
                 answers.push(verdict(5, 0, 0, 0))

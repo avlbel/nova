@@ -14,7 +14,11 @@ v = base.v
 
 
 def program():
-    return base.program() + (v.HERE / "locals.nova").read_text()
+    return (
+        base.program()
+        + (v.HERE / "locals.nova").read_text()
+        + (v.HERE / "scalar.nova").read_text()
+    )
 
 
 class Audit(base.Audit):

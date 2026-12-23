@@ -1,2 +1,2 @@
-#define LOCAL_PROBE
+#define LOCAL_PROBE 0
 #include "projection_probe.c"

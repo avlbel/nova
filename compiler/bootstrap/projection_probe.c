@@ -34,12 +34,23 @@ int main(void) {
         ARRAY(work, Active, S_Active, size);
         if (!s.f_status) s=fn_bind_names(text,&tokens,&codes,&heads,&fields,&slots,&local,
                                          &stmts,&nodes,&targets,&work,size,size);
+#ifdef LOCAL_PROBE
+        _Static_assert(sizeof(S_Inference)==6*sizeof(size_t), "B4 scalar row");
+        size_t space=LOCAL_PROBE ? nodes.len : 0;
+        ARRAY(info, Inference, S_Inference, space);
+#endif
         ARRAY(answers, Projection, S_Projection, limit);
         if (!s.f_status) {
             for (size_t j=0; j<local.len; j++) local.data[j]=SIZE_MAX;
 #ifdef LOCAL_PROBE
 #define DECIDE fn_check_locals(text,&tokens,&codes,&slots,&heads,&fields, \
-                               &stmts,&nodes,&targets,&types,&local,&answers,limit)
+                               &stmts,&nodes,&targets,&types,&local,&answers,limit, \
+                               LOCAL_PROBE,&info,space)
+            if (space && limit>=heads.len) {
+                space--;
+                assert(DECIDE.f_status==9 && !answers.len && !info.len);
+                space++;
+            }
             if (heads.len && limit>=heads.len) {
                 size_t len=local.len;
                 local.len=len-1;
@@ -59,9 +70,22 @@ int main(void) {
         if (!s.f_status) {
             assert(used==heads.len && s.f_at+1==size);
             assert(fwrite(answers.data,sizeof(S_Projection),used,stdout)==used);
+#if defined(LOCAL_PROBE) && LOCAL_PROBE
+            int ok=1;
+            for (size_t i=0; i<used; ++i) if (answers.data[i].f_kind>1) ok=0;
+            if (ok) {
+                assert(fwrite(&info.len,sizeof(size_t),1,stdout)==1);
+                for (size_t i=0; i<info.len; ++i)
+                    assert(fwrite(&info.data[i].f_atom,sizeof(size_t),1,stdout)==1);
+            }
+#endif
             if (used)
                 assert(DECIDE.f_status==9);
         }
+#ifdef LOCAL_PROBE
+        if (!s.f_status) assert(info.len==space);
+        RELEASE(info);
+#endif
         RELEASE(answers);
         RELEASE(work);
         RELEASE(targets);
