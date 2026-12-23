@@ -218,3 +218,14 @@ class Emitter(TestCase):
         )
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertIn("mixed push ok", p.stdout)
+
+    def test_places(self):
+        p = sp.run(
+            [sys.executable, "-S", LIB / "places_check.py", "--smoke"],
+            text=True,
+            capture_output=True,
+            timeout=180,
+        )
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn("index out of range", p.stdout)
+        self.assertIn("places ok", p.stdout)

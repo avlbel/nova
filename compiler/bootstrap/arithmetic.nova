@@ -105,6 +105,12 @@ fn view_c(tokens: &Array<Token>, nodes: &Array<Expr>, targets: &Array<usize>,
     let receiver = targets[nodes[p.start].at]
     if receiver == 0 { return false }
     if nodes[i].kind == 9 {
+        if nodes[i - 1].kind == 11 {
+            if p.rank == 2 {
+                return append_c(&mut out, cap, "nv_length(") && tmp_c(&mut out, cap, i - 1) && append_c(&mut out, cap, ")")
+            }
+            return p.rank == 3 && tmp_c(&mut out, cap, i - 1) && append_c(&mut out, cap, ".len")
+        }
         if p.rank == 2 {
             if !append_c(&mut out, cap, "nv_length(") { return false }
             return variable_c(&mut out, cap, receiver - 1) && append_c(&mut out, cap, ")")

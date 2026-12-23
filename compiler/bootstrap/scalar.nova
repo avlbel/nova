@@ -59,7 +59,8 @@ fn scalar_shape(text: String, tokens: &Array<Token>, s: Stmt, nodes: &Array<Expr
             }
         } else {
             if x.kind == 9 {
-                if nodes[i - 1].kind != 4 && !(readers && nodes[i - 1].kind == 10) { return false }
+                let base = nodes[i - 1].kind
+                if base != 4 && !(readers && base == 10) && !(mode >= 13 && base == 11) { return false }
             } else {
                 if x.kind != 2 && x.kind != 3 && x.kind != 4 && x.kind != 12 {
                     return false
@@ -297,11 +298,14 @@ fn scalar_expr(text: String, tokens: &Array<Token>, codes: &Array<usize>,
         let x = nodes[i]
         let p = info[i]
         var atom = p.atom
-        if x.kind == 10 || (x.kind == 9 && p.rank == 5) {
+        let temporary = x.kind == 9 && nodes[i - 1].kind == 11
+        if temporary && (mode < 13 || info[i - 1].atom != 4) { return verdict(5, 0, 0, 0) }
+        if temporary || x.kind == 10 || (x.kind == 9 && p.rank == 5) {
             if atom == 0 { return verdict(5, 0, 0, 0) }
             if from_child == end {
                 // Validate the index even when only a record field is used.
                 if x.kind == 10 { info[i - 1].need = 3 }
+                if temporary { info[i - 1].need = 5 }
                 info[i - 1].parent = i
                 i = i - 1
                 continue
