@@ -1,5 +1,9 @@
 # Исследования Nova — передача в Codex
 
+## 23 декабря 2026 года по UTC. Циклы B4 и исполнение автоматов
+
+После [#225](https://github.com/avlbel/nova/pull/225) `b634581`. [Проверены циклы](compiler/bootstrap/LOOPS.md) `3c5ba78`, [данные](compiler/bootstrap/loops-audit.txt) `8bf0c44`. Пройдены 898 тестов. Из compiler/bootstrap выполнить `python3 -S loops_check.py --smoke`. [Новые измерения](compiler/trials/replacements/native/B4.md) `54d46b8`, данные `c10aa0c`. Все 16 модулей выпущены через B4. На ручных вариантах порог до 1,10 к C пройден в 2/4 задач с каждым компилятором. Отдельно проверить сложение и размещение кода. Затем перейти к вызовам по значению.
+
 ## 23 декабря 2026 года по UTC. Присваивание var в B4
 
 После [#224](https://github.com/avlbel/nova/pull/224) `144ffce`. [Обновление локальных значений](compiler/bootstrap/UPDATES.md) `1aef7b5`, [данные](compiler/bootstrap/update-audit.txt) `c96a577`. В --updates на GCC и Clang совпали по 13 824 запуска и 3 456 под ASan и UBSan. Пройдены 897 тестов. Из compiler/bootstrap выполнить `python3 -S update_check.py --smoke`. Следующий шаг — while, loop и переходы по break и continue.
