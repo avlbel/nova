@@ -1,0 +1,24 @@
+block limits 7 refusals 10
+directed 633 {'6:13': 151, 'ok': 277, '8:18': 9, '7:17': 114, '13:17': 45, '11:16': 8, '17:12': 13, '14:40': 6, '10:17': 5, '14:56': 5} 03acbdea5b428e72a4b34aa95dd030cfd38ffd214c1c2e91895c6b07d3918308
+gcc ordinary 288 40 3511 {'zero divisor': 2024, 'overflow': 5046, '1': 2622, '0': 1828} 75f979177f34bbf6bcd101a563765d58b25b188c1cb3e4c667b1dec4feda35f7
+blocks ok
+block limits 7 refusals 10
+directed 633 {'6:13': 151, 'ok': 277, '8:18': 9, '7:17': 114, '13:17': 45, '11:16': 8, '17:12': 13, '14:40': 6, '10:17': 5, '14:56': 5} 03acbdea5b428e72a4b34aa95dd030cfd38ffd214c1c2e91895c6b07d3918308
+clang ordinary 288 40 3511 {'zero divisor': 2024, 'overflow': 5046, '1': 2622, '0': 1828} 75f979177f34bbf6bcd101a563765d58b25b188c1cb3e4c667b1dec4feda35f7
+blocks ok
+block limits 7 refusals 10
+directed 633 {'6:13': 151, 'ok': 277, '8:18': 9, '7:17': 114, '13:17': 45, '11:16': 8, '17:12': 13, '14:40': 6, '10:17': 5, '14:56': 5} 03acbdea5b428e72a4b34aa95dd030cfd38ffd214c1c2e91895c6b07d3918308
+gcc san 192 24 3527 {'0': 648, '1': 1086, 'overflow': 1946, 'zero divisor': 928} 2cf5ec46e60bbf0c19d483d9fc3456c9febe1d1aeec5110f725fc44df518e02e
+blocks ok
+block limits 7 refusals 10
+directed 633 {'6:13': 151, 'ok': 277, '8:18': 9, '7:17': 114, '13:17': 45, '11:16': 8, '17:12': 13, '14:40': 6, '10:17': 5, '14:56': 5} 03acbdea5b428e72a4b34aa95dd030cfd38ffd214c1c2e91895c6b07d3918308
+clang san 192 24 3527 {'0': 648, '1': 1086, 'overflow': 1946, 'zero divisor': 928} 2cf5ec46e60bbf0c19d483d9fc3456c9febe1d1aeec5110f725fc44df518e02e
+blocks ok
+unchanged False 2928
+unchanged True 5024
+candidate gcc ordinary 962 {'overflow': 186, 'ok': 732, 'zero divisor': 44} 24a53ad7f0307655de17a67ce586ec73c853c978e779bfec20b2c3bdd379360d
+candidate clang ordinary 962 {'overflow': 186, 'ok': 732, 'zero divisor': 44} 24a53ad7f0307655de17a67ce586ec73c853c978e779bfec20b2c3bdd379360d
+candidate gcc ordinary 962 {'overflow': 186, 'ok': 732, 'zero divisor': 44} 24a53ad7f0307655de17a67ce586ec73c853c978e779bfec20b2c3bdd379360d
+candidate clang ordinary 962 {'overflow': 186, 'ok': 732, 'zero divisor': 44} 24a53ad7f0307655de17a67ce586ec73c853c978e779bfec20b2c3bdd379360d
+clang ordinary 384 40 3469 {'zero divisor': 4522, '0': 2479, '1': 2294, 'overflow': 6065} 0991155ec303fce3ffe0124d0edc95b23ddb5364b33352f8cab787f6b93e10c5
+{'checked': 196, 'declined': 5351} 9c77fef5fa5ec65b402bafc94e8effa6bca9bdae449deba92ef336d53cc5d693
