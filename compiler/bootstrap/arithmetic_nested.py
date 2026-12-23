@@ -100,12 +100,12 @@ def sample(rng, index):
     return source, entry, t
 
 
-def run(root, exe, cc, san, n, rows, seed):
+def run(root, exe, cc, san, n, rows, seed, make=sample):
     rng = random.Random(seed)
     totals = Counter()
     digest = sha256()
     for start in range(0, n, 12):
-        batch = [sample(rng, i) for i in range(start, min(start + 12, n))]
+        batch = [make(rng, i) for i in range(start, min(start + 12, n))]
         source = "\n".join(s for s, _, _ in batch)
         digest.update(source.encode())
         driver = (

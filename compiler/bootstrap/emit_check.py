@@ -43,7 +43,11 @@ BOUND = [
 
 
 def program():
-    return scalar_check.program() + (v.HERE / "emit.nova").read_text()
+    return (
+        scalar_check.program()
+        + (v.HERE / "emit.nova").read_text()
+        + (v.HERE / "arithmetic.nova").read_text()
+    )
 
 
 def library():

@@ -38,3 +38,13 @@ class Emitter(TestCase):
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertIn("edges 7 refused 8", p.stdout)
         self.assertIn("cc ordinary 6 4", p.stdout)
+
+    def test_checked_blocks(self):
+        p = sp.run(
+            [sys.executable, "-S", LIB / "block_check.py", "--smoke"],
+            text=True,
+            capture_output=True,
+            timeout=180,
+        )
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn("blocks ok", p.stdout)
