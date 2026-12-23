@@ -1,7 +1,6 @@
 """Build the separate --schedule frontend with definitions from Nova itself."""
 
 from argparse import ArgumentParser
-from hashlib import sha256
 import os
 from pathlib import Path
 import re
@@ -16,18 +15,58 @@ import verify as v
 from compiler01 import Compiler, ctype
 
 
-def digest(data):
-    return sha256(data.encode()).hexdigest()
+def records_module(source):
+    # Use the same source-order fragments for extraction and replacement.
+    from record_check import Expected
+    from bind_ref import Reference
+
+    lines = source.splitlines(keepends=True)
+    ref = Reference(source)
+    parts = []
+    functions = {}
+    check = Expected(source)
+    if check.status:
+        raise ValueError("outside B4 profile")
+    for h, row in zip(ref.tree.heads, check.rows, strict=True):
+        if row[0] == 5:
+            continue
+        if row[0] > 1:
+            raise ValueError("invalid bootstrap body")
+        a, b = [int(ref.items[i - 1][1].split(":")[0]) for i in (h[0], h[-1])]
+        fragment = "".join(lines[a - 1 : b])
+        parts.append(fragment)
+        if row[0] == 1:
+            functions[ref.items[h[0]][0]] = fragment
+    return "\n".join(parts), functions
 
 
-def assemble(source, definitions):
+def assemble(source, definitions, *, records=False):
     """The Python compiler still checks the entire module, including these bodies."""
-    selected = dict(scalar_scope.extract(scalar_check.program()))
+    selected = (
+        records_module(source)[1]
+        if records
+        else dict(scalar_scope.extract(scalar_check.program()))
+    )
     comp = Compiler(source)
     raw = comp.build(library=True)
     bodies = "".join(comp.done.values())
     if not raw.endswith(bodies) or not bodies:
         raise ValueError("review changed library layout")
+    prefix = raw[: -len(bodies)]
+    if records:
+        lines = definitions.splitlines(keepends=True)
+        schemas = "".join(lines[: len(comp.records)])
+        if (
+            not schemas
+            or prefix.count(schemas) != 1
+            or not all(
+                row.startswith("typedef struct {") for row in schemas.splitlines()
+            )
+        ):
+            raise ValueError("unexpected record ABI")
+        definitions = definitions[len(schemas) :]
+        before, after = prefix.split(schemas)
+        prefix = before + schemas + after
     decls = []
     names = re.findall(r"^\w+ fn_(\w+)\(", definitions, flags=re.MULTILINE)
     if names != list(selected):
@@ -40,14 +79,16 @@ def assemble(source, definitions):
         decls.append(f"{ctype(result)} fn_{name}({arguments});\n")
     # Prototypes enforce the expected ABI in the same translation unit.
     remaining = "".join(c for k, c in comp.done.items() if k not in selected)
-    return raw[: -len(bodies)] + "".join(decls) + definitions + remaining
+    return prefix + "".join(decls) + definitions + remaining
 
 
-def native(root, cc, sanitize, code):
+def native(root, cc, sanitize, code, records=False):
     scratch = root / "lexer.c"
     scratch.write_text(code)
     exe = root / "emit"
     flags = v.FLAGS.copy()
+    if records:
+        flags.append("-DEMIT_RECORDS=1")
     if sanitize:
         flags.extend([*v.SAN, "-no-pie"])
         if cc == "clang" and os.getenv("CLANG_SAN_RESOURCE"):
@@ -68,35 +109,42 @@ def native(root, cc, sanitize, code):
     return exe
 
 
-def cycle(root, cc, sanitize=False):
+def cycle(root, cc, sanitize=False, records=False):
     """Compile the selected module twice. Stage two runs the first-stage definitions."""
     text = emit_check.program()
-    sample = emit_check.library()
+    sample = records_module(text)[0] if records else emit_check.library()
     raw = v.check(text)
-    stage0 = native(root, cc, sanitize, raw)
+    stage0 = native(root, cc, sanitize, raw, records)
     first = emit_check.compile_source(stage0, sample)
-    rebuilt = assemble(text, first)
+    rebuilt = assemble(text, first, records=records)
     if rebuilt == raw:
         raise ValueError("no substitution")
-    stage1 = native(root, cc, sanitize, rebuilt)
+    stage1 = native(root, cc, sanitize, rebuilt, records)
     second = emit_check.compile_source(stage1, sample)
-    if second != first or assemble(text, second) != rebuilt:
+    if second != first or assemble(text, second, records=records) != rebuilt:
         raise ValueError("unstable definitions")
     return second
 
 
-def build(folder, cc="gcc", sanitize=False):
+def build(folder, cc="gcc", sanitize=False, *, records=False):
     if not __debug__:
         raise RuntimeError("use Python without -O")
     with tempfile.TemporaryDirectory() as work:
         root = Path(work)
-        definitions = cycle(root, cc, sanitize)
+        definitions = cycle(root, cc, sanitize, records)
+
+        def generate(src):
+            if not records:
+                return assemble(src, definitions)
+            parser = emit_check.compile_source(root / "emit", records_module(src)[0])
+            return assemble(src, parser, records=True)
+
         cli = tree_host.build(
             folder,
             cc,
             sanitize,
             schedule=True,
-            generate=lambda src: assemble(src, definitions),
+            generate=generate,
         )
         (folder / "definitions.c").write_text(definitions)
         (folder / "bootstrap.c").write_text((root / "lexer.c").read_text())
@@ -109,5 +157,6 @@ if __name__ == "__main__":
     opt = ArgumentParser()
     opt.add_argument("folder", type=Path)
     opt.add_argument("--cc", choices=("gcc", "clang"), default="gcc")
+    opt.add_argument("--records", action="store_true")
     args = opt.parse_args()
-    print(build(args.folder, args.cc))
+    print(build(args.folder, args.cc, records=args.records))

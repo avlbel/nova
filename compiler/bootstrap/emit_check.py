@@ -133,11 +133,20 @@ def edge_cases():
         yield valid.encode() + b"//" + raw, False
 
 
-def reject(runners):
+def reject(runners, records=False):
     cases = list(edge_cases())
     for exe in runners.values():
         for src, ok in cases:
-            compile_source(exe, src, ok)
+            compile_source(
+                exe,
+                src,
+                ok
+                or (
+                    records
+                    and src
+                    in ("struct T{x:i32}", "fn yes()->usize{return 1}\nstruct T{x:i32}")
+                ),
+            )
         src = library()
         expected = compile_source(exe, src)
         assert compile_source(exe, src, cap=len(expected)) == expected
