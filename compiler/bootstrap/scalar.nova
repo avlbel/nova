@@ -12,12 +12,16 @@ struct Inference {
 }
 
 fn scalar_shape(text: String, tokens: &Array<Token>, s: Stmt, nodes: &Array<Expr>,
-                begin: usize, records: bool, calls: bool) -> bool {
+                begin: usize, records: bool, calls: bool, readers: bool) -> bool {
     if s.kind > 2 && s.kind != 5 && s.kind != 6 { return false }
     if s.ty != 0 && s.ty != s.at + 4 { return false }
     var i = begin
     while i < s.one {
         let x = nodes[i]
+        if readers && x.kind == 10 {
+            i = i + 1
+            continue
+        }
         if calls && x.kind == 11 {
             if x.count == 0 || x.count > 65 { return false }
             i = i + 1
@@ -32,7 +36,7 @@ fn scalar_shape(text: String, tokens: &Array<Token>, s: Stmt, nodes: &Array<Expr
             if spells(text, tokens[x.at], "&") { return false }
         } else {
             if x.kind == 9 {
-                if nodes[i - 1].kind != 4 { return false }
+                if nodes[i - 1].kind != 4 && !(readers && nodes[i - 1].kind == 10) { return false }
             } else {
                 if x.kind != 2 && x.kind != 3 && x.kind != 4 && x.kind != 12 {
                     return false
@@ -75,12 +79,30 @@ fn prepare_scalar(text: String, tokens: &Array<Token>, codes: &Array<usize>,
         if x.kind == 4 {
             let link = targets[x.at]
             if link == 0 { p.missing = x.at + 1 } else { p.atom = local[link - 1] }
+            if p.atom > tokens.len + 5 {
+                // On an id, rank 1 means callee, higher ranks mean
+                // element type + 1. Neither can be read as a value.
+                p.rank = p.atom - tokens.len - 4
+                p.atom = 0
+            }
+        }
+        if x.kind == 10 {
+            let base = info[i - 1].start - 1
+            p.start = info[base].start
+            if nodes[base].kind == 4 && info[base].rank > 1 {
+                p.atom = info[base].rank - 1
+            }
         }
         if x.kind == 9 {
             let obj = info[i - 1]
-            p.start = i - 1
+            p.start = obj.start
             p.missing = obj.missing
             p.atom = member_type(&codes, &heads, &fields, &types, &local, obj.atom, x.data)
+            if nodes[i - 1].kind == 10 { p.rank = 5 }
+            if nodes[i - 1].kind == 4 && obj.rank > 1 && spells(text, tokens[x.data], "len") {
+                p.atom = 2
+                p.rank = 4
+            }
             if obj.atom == 4 {
                 p.atom = 2
                 if views {
@@ -141,6 +163,8 @@ fn prepare_scalar(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                         while slot > f.first {
                             slot = slot - 1
                             let arg = end_arg - 1
+                            // Passing an array is outside the reader profile.
+                            if types[slot].form != 0 { p.atom = 0 }
                             info[arg].need = types[slot].atom + 1
                             info[arg].parent = i
                             end_arg = info[arg].start
@@ -188,6 +212,16 @@ fn scalar_expr(text: String, tokens: &Array<Token>, codes: &Array<usize>,
         let x = nodes[i]
         let p = info[i]
         var atom = p.atom
+        if x.kind == 10 || (x.kind == 9 && p.rank == 5) {
+            if atom == 0 { return verdict(5, 0, 0, 0) }
+            if from_child == end {
+                // Validate the index even when only a record field is used.
+                if x.kind == 10 { info[i - 1].need = 3 }
+                info[i - 1].parent = i
+                i = i - 1
+                continue
+            }
+        }
         if x.kind == 11 {
             if atom == 0 { return verdict(5, 0, 0, 0) }
             var begin_arg = p.start + 1
@@ -267,7 +301,7 @@ fn scalar_expr(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                 if atom == 0 { return verdict(5, 0, 0, 0) }
             } else {
                 let obj = info[i - 1].atom
-                if obj == 0 { return verdict(5, 0, 0, 0) }
+                if obj == 0 && p.rank != 4 { return verdict(5, 0, 0, 0) }
                 if obj == 4 {
                     let name = tokens[x.data]
                     if !spells(text, name, "len") && !spells(text, name, "byte_len") {

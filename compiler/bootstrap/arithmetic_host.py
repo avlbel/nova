@@ -15,6 +15,9 @@ PREAMBLE = emit_check.PREAMBLE + (v.HERE / "arithmetic_runtime.h").read_text()
 VIEW_PREAMBLE = PREAMBLE + (v.HERE / "views_runtime.h").read_text()
 
 
+READER_PREAMBLE = (v.HERE.parent / "runtime01.h").read_text() + VIEW_PREAMBLE
+
+
 def build(
     path,
     cc="gcc",
@@ -25,6 +28,7 @@ def build(
     loops=False,
     calls=False,
     views=False,
+    readers=False,
 ):
     mode = (
         6
@@ -39,6 +43,8 @@ def build(
         if blocks
         else 1
     )
+    if readers:
+        mode = 7
     flags = v.FLAGS + ["-DEMIT_RECORDS=1", f"-DEMIT_MODE={mode}"]
     if sanitize:
         flags.extend([*v.SAN, "-no-pie"])
@@ -65,6 +71,7 @@ if __name__ == "__main__":
     profile.add_argument("--loops", action="store_true")
     profile.add_argument("--calls", action="store_true")
     profile.add_argument("--views", action="store_true")
+    profile.add_argument("--readers", action="store_true")
     args = opt.parse_args()
     build(
         args.output,
@@ -75,4 +82,5 @@ if __name__ == "__main__":
         loops=args.loops,
         calls=args.calls,
         views=args.views,
+        readers=args.readers,
     )
