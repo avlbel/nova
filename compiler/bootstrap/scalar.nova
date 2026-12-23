@@ -11,6 +11,24 @@ struct Inference {
     rank: usize
 }
 
+// Recognize the complete postorder tree a.push(argument), including
+// the exact start of its sole argument. Never treat a call on the
+// result of a method as an append.
+fn push_shape(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
+              begin: usize, end: usize) -> bool {
+    if end < begin + 4 || nodes[begin].kind != 4 || nodes[begin + 1].kind != 9 { return false }
+    if nodes[end - 1].kind != 11 || nodes[end - 1].count != 2 { return false }
+    if !spells(text, tokens[nodes[begin + 1].data], "push") { return false }
+    var remaining: usize = 1
+    var i = end - 1
+    while i > begin + 2 {
+        if remaining == 0 { return false }
+        i = i - 1
+        remaining = remaining - 1 + nodes[i].count
+    }
+    return remaining == 0
+}
+
 fn scalar_shape(text: String, tokens: &Array<Token>, s: Stmt, nodes: &Array<Expr>,
                 begin: usize, records: bool, mode: usize) -> bool {
     let readers = mode >= 7

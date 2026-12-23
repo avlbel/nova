@@ -162,7 +162,19 @@ fn local_body(text: String, tokens: &Array<Token>, codes: &Array<usize>,
             end = s.two
         }
         if s.kind == 3 || s.kind == 5 { want = 3 }
-        if s.kind == 10 { want = tokens.len + 5 }
+        if s.kind == 10 {
+            want = tokens.len + 5
+            if mode >= 12 && push_shape(text, &tokens, &nodes, ni, end) {
+                let link = targets[nodes[ni].at]
+                let marker = 2 * (tokens.len + 5)
+                if link == 0 || local[link - 1] <= marker { return verdict(5, 0, 0, 0) }
+                if overlaps(&nodes, &targets, link, ni + 2, end - 1, false) { return verdict(5, 0, 0, 0) }
+                want = local[link - 1] - marker
+                end = end - 1
+                info[end] = Inference { start: ni, atom: 0, missing: 0, parent: s.one, need: 0, rank: 6 }
+                ni = ni + 2
+            }
+        }
         if end == 0 {
             if result != 0 { return verdict(4, s.at, result, 0) }
         } else {
@@ -183,6 +195,7 @@ fn local_body(text: String, tokens: &Array<Token>, codes: &Array<usize>,
             }
             if decision.kind != 1 { return decision }
             ni = end
+            if s.kind == 10 { ni = s.one }
             if s.kind <= 2 { local[s.at + 1] = decision.detail }
         }
         if s.kind == 5 {
@@ -297,7 +310,13 @@ fn check_profile(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                     } else {
                         var statement = s
                         if loops && s.kind == 3 { statement.kind = 5 }
-                        if !scalar_shape(text, &tokens, statement, &nodes, ni, records, mode) { ok = false }
+                        var begin = ni
+                        if mode >= 12 && s.kind == 10 && push_shape(text, &tokens, &nodes, ni, s.one) {
+                            statement.kind = 2
+                            statement.one = s.one - 1
+                            begin = begin + 2
+                        }
+                        if !scalar_shape(text, &tokens, statement, &nodes, begin, records, mode) { ok = false }
                     }
                 } else {
                     if !local_shape(s, &nodes, ni) { ok = false }

@@ -8,7 +8,14 @@ import emit_check
 
 
 def call_module(
-    source, exe, *, require_all=False, readers=False, stores=False, procedures=False
+    source,
+    exe,
+    *,
+    require_all=False,
+    readers=False,
+    stores=False,
+    procedures=False,
+    input_limit=65536,
 ):
     # Python still validates the full module. Try callees before callers but
     # preserve declaration order in each request to the standalone emitter.
@@ -51,7 +58,7 @@ def call_module(
         ):
             continue
         sample, _ = extract(accepted | {name})
-        if len(sample.encode()) > 65536:
+        if len(sample.encode()) > input_limit:
             raise ValueError("split bootstrap library before adding functions")
         run = sp.run([exe], input=sample.encode(), capture_output=True, timeout=30)
         if run.returncode == 2 and not run.stderr and not run.stdout:

@@ -33,6 +33,7 @@ def build(
     stores=False,
     reborrow=False,
     procedures=False,
+    push=False,
 ):
     mode = (
         6
@@ -55,6 +56,8 @@ def build(
         mode = 10
     if procedures:
         mode = 11
+    if push:
+        mode = 12
     flags = v.FLAGS + ["-DEMIT_RECORDS=1", f"-DEMIT_MODE={mode}"]
     if sanitize:
         flags.extend([*v.SAN, "-no-pie"])
@@ -86,6 +89,7 @@ if __name__ == "__main__":
     profile.add_argument("--stores", action="store_true")
     profile.add_argument("--reborrow", action="store_true")
     profile.add_argument("--procedures", action="store_true")
+    profile.add_argument("--push", action="store_true")
     args = opt.parse_args()
     build(
         args.output,
@@ -101,4 +105,5 @@ if __name__ == "__main__":
         stores=args.stores,
         reborrow=args.reborrow,
         procedures=args.procedures,
+        push=args.push,
     )

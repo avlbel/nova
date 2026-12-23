@@ -68,7 +68,10 @@ def compile_source(exe, src, ok=True, cap=None):
     return r.stdout.decode("ascii")
 
 
-def edge_cases(calls=False, views=False, readers=False):
+PUSH_INPUT = 131072
+
+
+def edge_cases(calls=False, views=False, readers=False, push=False):
     def nested(n):
         return (
             "fn n(x:bool)->usize{" + "if x{" * n + "return 0" + "}" * n + "\nreturn 1}"
@@ -98,8 +101,9 @@ def edge_cases(calls=False, views=False, readers=False):
         yield func(n), True
         yield func(n + 1), False
     valid = "fn yes()->usize{return 1}"
-    yield valid.ljust(65536), True
-    yield valid.ljust(65537), False
+    limit = PUSH_INPUT if push else 65536
+    yield valid.ljust(limit), True
+    yield valid.ljust(limit + 1), False
     for s in (
         "",
         "fn",
@@ -128,6 +132,8 @@ def edge_cases(calls=False, views=False, readers=False):
             "fn f()->bool{var b=true\nb=false\nreturn b}",
             "fn f()->bool{while true {return true}\nreturn false}",
         )
+        if push and s == "fn f(){}":
+            ok = True
         if views and s == "fn f(x:String)->usize{return x.len}":
             ok = True
         if readers and s == "fn f(x:&Array<usize>)->usize{return 0}":
@@ -147,8 +153,8 @@ def edge_cases(calls=False, views=False, readers=False):
         yield valid.encode() + b"//" + raw, False
 
 
-def reject(runners, records=False, calls=False, views=False, readers=False):
-    cases = list(edge_cases(calls, views, readers))
+def reject(runners, records=False, calls=False, views=False, readers=False, push=False):
+    cases = list(edge_cases(calls, views, readers, push))
     for exe in runners.values():
         for src, ok in cases:
             compile_source(

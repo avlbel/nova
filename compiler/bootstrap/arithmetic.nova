@@ -144,6 +144,18 @@ fn read_c(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
     return append_c(&mut out, cap, "]")
 }
 
+// The argument has been materialized before touching the frame.
+// resize_frame checks both stack depth and remaining capacity.
+fn push_c(site: Token, receiver: usize, arg: usize, out: &mut Array<usize>, cap: usize) -> bool {
+    if !append_c(&mut out, cap, "resize_frame(") || !variable_c(&mut out, cap, receiver) { return false }
+    if !append_c(&mut out, cap, "->frame,") || !variable_c(&mut out, cap, receiver) { return false }
+    if !append_c(&mut out, cap, "->len+1") || !location_c(site, &mut out, cap) { return false }
+    if !append_c(&mut out, cap, ";\n") || !variable_c(&mut out, cap, receiver) { return false }
+    if !append_c(&mut out, cap, "->data[") || !variable_c(&mut out, cap, receiver) { return false }
+    if !append_c(&mut out, cap, "->len++]=") || !tmp_c(&mut out, cap, arg) { return false }
+    return append_c(&mut out, cap, ";\n")
+}
+
 fn ordered_c(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
              targets: &Array<usize>, info: &Array<Inference>, end: usize,
              scratch: &mut Array<usize>, room: usize, out: &mut Array<usize>,
