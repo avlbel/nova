@@ -3,7 +3,6 @@
 from argparse import ArgumentParser
 from collections import Counter
 import gc
-from importlib.util import module_from_spec, spec_from_file_location
 from itertools import chain
 from pathlib import Path
 import subprocess as sp
@@ -21,9 +20,7 @@ import verify as v
 
 
 def compare(folder, count, schedule):
-    spec = spec_from_file_location("tree_adapter", folder / "tree_adapter.py")
-    mod = module_from_spec(spec)
-    spec.loader.exec_module(mod)
+    mod = tree_compare.installed_adapter(folder)
     assert mod.BINDINGS and mod.SCHEDULE == schedule
     extra = ()
     if schedule:

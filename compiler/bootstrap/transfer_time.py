@@ -158,7 +158,7 @@ def digest(result):
     return sha256(repr(result).encode()).hexdigest()
 
 
-def schedule(texts):
+def schedule(texts, keys=("base", "direct")):
     rng = Random(SEED)
     for cc in ("gcc", "clang"):
         jobs = []
@@ -166,7 +166,7 @@ def schedule(texts):
             names = list(texts)
             rng.shuffle(names)
             for name in names:
-                pair = ["base", "direct"]
+                pair = list(keys)
                 rng.shuffle(pair)
                 jobs.append((r, name, pair))
         for order in ("ab", "ba"):
@@ -176,7 +176,7 @@ def schedule(texts):
                     yield cc, order, r, name, key, n
 
 
-def measure(save):
+def measure(save, experiment=None):
     cpu = sorted(os.sched_getaffinity(0))
     assert len(cpu) == 1
     texts, docs = sources()
@@ -199,12 +199,18 @@ def measure(save):
     ):
         root = Path(work)
         mods = variants(root)
+        if experiment:
+            mods.update(experiment.variants(root))
+            env["adapter"] = experiment.ADAPTER
         writer = csv.writer(out, lineterminator="\n")
         writer.writerow(FIELDS)
         for cc in ("gcc", "clang"):
             folder = root / cc
             whole_host.build(folder, cc)
             mod = load(folder / "tree_adapter.py")
+            adapters = dict.fromkeys(mods, mod)
+            if experiment:
+                adapters.update(experiment.adapters(folder))
             parse = mod._native.parse
             saved = {k: parse(text) for k, text in texts.items()}
             rows = {}
@@ -213,11 +219,12 @@ def measure(save):
                 docs=rows,
             )
             for name, text in texts.items():
-                mod._native.parse = lambda _, value=saved[name]: value
                 expected = run(v.Parser, text)
                 assert digest(expected) == docs[name]["hot"]
                 peaks = {}
                 for key, impl in mods.items():
+                    mod = adapters[key]
+                    mod._native.parse = lambda _, value=saved[name]: value
                     mod.restore = impl.restore
                     actual = run(mod.Parser, text)
                     assert actual == expected and digest(actual) == docs[name]["hot"]
@@ -229,10 +236,11 @@ def measure(save):
                 rows[name] = dict(
                     answer=docs[name]["hot"], source=docs[name]["source"], peak=peaks
                 )
-            for compiler, order, r, name, key, n in schedule(texts):
+            for compiler, order, r, name, key, n in schedule(texts, mods):
                 if compiler != cc:
                     continue
                 text = texts[name]
+                mod = adapters[key]
                 mod.restore = mods[key].restore
                 mod._native.parse = lambda _, value=saved[name]: value
                 gc.collect()
@@ -242,7 +250,8 @@ def measure(save):
                     run(mod.Parser, text)
                 ns = perf_counter_ns() - start
                 writer.writerow((cc, order, r, name, key, n, ns))
-            mod._native.parse = parse
+            for adapter in adapters.values():
+                adapter._native.parse = parse
             out.flush()
             print(cc, "complete", flush=True)
     (save / "host.json").write_text(json.dumps(env, indent=2) + "\n")
