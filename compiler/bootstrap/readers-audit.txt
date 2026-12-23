@@ -1,0 +1,20 @@
+coverage 23 26 36302 name_less range_type skip_body
+coverage 24 33 55924 atom_of local_expr local_shape member_type name_less projection range_type scalar_shape skip_body
+reader shapes {False: 320, True: 32} 8630e0a06d30a6a002e746262b6b7e5d5c6ec0b2c141fc52fd5c9549e70a8be4
+readers gcc False 4480 {'5:17: Nova trap: index out of range': 1400, 'ok': 1651, '5:11: Nova trap: index out of range': 464, '4:34: Nova trap: index out of range': 464, '6:11: Nova trap: index out of range': 110, '6:17: Nova trap: index out of range': 319, '7:12: Nova trap: overflow': 72} 13e88ae2a79346669c90b98e3697311d2fe785d48df62823d8b275cfec653a03
+readers ok
+coverage 23 26 36302 name_less range_type skip_body
+coverage 24 33 55924 atom_of local_expr local_shape member_type name_less projection range_type scalar_shape skip_body
+reader shapes {False: 320, True: 32} 8630e0a06d30a6a002e746262b6b7e5d5c6ec0b2c141fc52fd5c9549e70a8be4
+readers gcc True 4480 {'5:17: Nova trap: index out of range': 1400, 'ok': 1651, '5:11: Nova trap: index out of range': 464, '4:34: Nova trap: index out of range': 464, '6:11: Nova trap: index out of range': 110, '6:17: Nova trap: index out of range': 319, '7:12: Nova trap: overflow': 72} 13e88ae2a79346669c90b98e3697311d2fe785d48df62823d8b275cfec653a03
+readers ok
+coverage 23 26 36302 name_less range_type skip_body
+coverage 24 33 55924 atom_of local_expr local_shape member_type name_less projection range_type scalar_shape skip_body
+reader shapes {False: 320, True: 32} 8630e0a06d30a6a002e746262b6b7e5d5c6ec0b2c141fc52fd5c9549e70a8be4
+readers clang False 4480 {'5:17: Nova trap: index out of range': 1400, 'ok': 1651, '5:11: Nova trap: index out of range': 464, '4:34: Nova trap: index out of range': 464, '6:11: Nova trap: index out of range': 110, '6:17: Nova trap: index out of range': 319, '7:12: Nova trap: overflow': 72} 13e88ae2a79346669c90b98e3697311d2fe785d48df62823d8b275cfec653a03
+readers ok
+coverage 23 26 36302 name_less range_type skip_body
+coverage 24 33 55924 atom_of local_expr local_shape member_type name_less projection range_type scalar_shape skip_body
+reader shapes {False: 320, True: 32} 8630e0a06d30a6a002e746262b6b7e5d5c6ec0b2c141fc52fd5c9549e70a8be4
+readers clang True 4480 {'5:17: Nova trap: index out of range': 1400, 'ok': 1651, '5:11: Nova trap: index out of range': 464, '4:34: Nova trap: index out of range': 464, '6:11: Nova trap: index out of range': 110, '6:17: Nova trap: index out of range': 319, '7:12: Nova trap: overflow': 72} 13e88ae2a79346669c90b98e3697311d2fe785d48df62823d8b275cfec653a03
+readers ok
