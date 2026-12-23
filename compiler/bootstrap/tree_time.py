@@ -23,13 +23,18 @@ import verify as v
 
 KEYS = ("python", "lexer", "tree", "clang")
 FIELDS = "stage order round case key reps ns rss_kib digest raw_ns transfer_ns".split()
+WITH_OLD = ("python", "old", "tree", "prior", "clang")
+WITH_SCHEDULE = ("python", "bound", "plan", "bound-clang", "plan-clang")
+WITH_BINDINGS = ("python", "tree", "bound", "clang", "bound-clang")
+OLD = "19e01ed9148bc0c98162064466a2161e2ea70af8"
+DIGEST = "7d37cba96e37ac61bd1db163b2c60cd3c0bc02eb6045cd87af3591c4b5134030"
 ROUNDS = 32
 
 
-def inputs():
+def inputs(keys=KEYS):
     cases = dict(linear.sources())
     cases["program"] = program_check.program()
-    return {
+    docs = {
         k: cases[k]
         for k in (
             "small",
@@ -42,16 +47,42 @@ def inputs():
             "escaped",
         )
     }
+    if keys in (WITH_BINDINGS, WITH_SCHEDULE):
+        import bind_check
+
+        docs["binder"] = bind_check.program()
+    if keys == WITH_SCHEDULE:
+        import order_check
+        import order_ref
+
+        docs["order"] = order_check.program()
+        docs["chain"] = order_ref.long_chain(256, False)
+    return docs
 
 
-def install(root):
-    for k in KEYS:
+def install(root, keys):
+    if keys == WITH_OLD:
+        baseline = root / "tree.c"
+        data = sp.check_output(
+            ["git", "-C", v.HERE, "show", OLD + ":compiler/bootstrap/tree.c"]
+        )
+        assert sha256(data).hexdigest() == DIGEST
+        baseline.write_bytes(data)
+    for k in keys:
         folder = root / k
         start = perf_counter_ns()
         if k in ("python", "lexer"):
             cli = host.build(folder, "gcc" if k == "lexer" else None)
         else:
-            cli = tree_host.build(folder, "gcc" if k == "tree" else "clang")
+            cc = "gcc" if k in ("tree", "old", "bound", "plan") else "clang"
+            adapter = baseline if k in ("old", "prior") else None
+            cli = tree_host.build(
+                folder,
+                cc,
+                c_source=adapter,
+                bindings=k in ("bound", "bound-clang"),
+                schedule=k in ("plan", "plan-clang"),
+            )
         elapsed = perf_counter_ns() - start
         size = sum(p.stat().st_size for p in folder.glob("*.so"))
         ht.instrument(cli)
@@ -96,9 +127,9 @@ def measure(folder, stage, name, length):
     return 1, wall, int(rss), sha256(output).hexdigest(), 0, 0
 
 
-def run(root, save, rounds):
+def run(root, save, rounds, keys=KEYS):
     assert len(os.sched_getaffinity(0)) == 1
-    docs = {k: s.encode() for k, s in inputs().items()}
+    docs = {k: s.encode() for k, s in inputs(keys).items()}
     env = dict(
         platform=platform.platform(),
         cpu=sorted(os.sched_getaffinity(0)),
@@ -106,14 +137,14 @@ def run(root, save, rounds):
         revision=sp.check_output(
             ["git", "-C", v.HERE, "rev-parse", "HEAD"], text=True
         ).strip(),
-        build=list(install(root)),
+        build=list(install(root, keys)),
         seed=ht.SEED,
         rounds=rounds,
         docs={},
     )
     for name, data in docs.items():
         doc = env["docs"][name] = dict(size=len(data), source=sha256(data).hexdigest())
-        for key in KEYS:
+        for key in keys:
             folder = root / key
             (folder / "sample.nova").write_bytes(data)
             for stage in ("hot", "cli"):
@@ -125,7 +156,7 @@ def run(root, save, rounds):
         writer = csv.writer(out, lineterminator="\n")
         writer.writerow(FIELDS)
         last = None
-        for stage, order, r, name, k in ht.schedule(docs, rounds, KEYS):
+        for stage, order, r, name, k in ht.schedule(docs, rounds, keys):
             if last != (stage, order, r):
                 last = stage, order, r
                 out.flush()
@@ -138,11 +169,12 @@ def run(root, save, rounds):
             writer.writerow((stage, order, r, name, k, *row))
 
 
-def verify(save, rounds):
+def verify(save, rounds, keys=KEYS):
     env = json.loads((save / "host.json").read_text())
     assert len(env["cpu"]) == 1 and env["rounds"] == rounds and env["seed"] == ht.SEED
+    assert [row[0] for row in env["build"]] == list(keys)
     docs = env["docs"]
-    samples = inputs()
+    samples = inputs(keys)
     assert list(docs) == list(samples)
     for name, doc in docs.items():
         data = samples[name].encode()
@@ -151,14 +183,14 @@ def verify(save, rounds):
     with (save / "run.csv").open() as src:
         reader = csv.reader(src)
         assert next(reader) == FIELDS
-        for key, row in zip(ht.schedule(docs, rounds, KEYS), reader, strict=True):
+        for key, row in zip(ht.schedule(docs, rounds, keys), reader, strict=True):
             stage, order, r, name, k = key
             assert list(map(str, key)) == row[:5] and len(row) == len(FIELDS)
             n, ns, rss = map(int, row[5:8])
             raw, transfer = map(int, row[9:])
             assert n == reps(stage, docs[name]["size"]) and ns > 0 and rss > 0
             assert row[8] == docs[name][stage]
-            if stage == "hot" and k in ("tree", "clang"):
+            if stage == "hot" and k not in ("python", "lexer"):
                 assert raw > 0 and transfer > 0
             else:
                 assert not raw and not transfer
@@ -171,33 +203,43 @@ def verify(save, rounds):
                 def series(key):
                     return [points[stage, order, r, name, key] for r in range(rounds)]
 
-                for k in KEYS:
+                for k in keys:
                     data = series(k)
                     ms, rss, raw, transfer = map(median, zip(*data))
-                    times, memory = zip(
-                        *(
-                            (a[0] / b[0], a[1] / b[1])
-                            for a, b in zip(data, series("python"))
+                    targets = [("python", k)]
+                    if keys == WITH_OLD and k in ("tree", "clang"):
+                        targets.append(("old" if k == "tree" else "prior", k + "-prev"))
+                    if keys == WITH_BINDINGS and k in ("bound", "bound-clang"):
+                        targets.append(("tree" if k == "bound" else "clang", k + "-b3"))
+                    if keys == WITH_SCHEDULE and k in ("plan", "plan-clang"):
+                        targets.append(
+                            ("bound" if k == "plan" else "bound-clang", k + "-bind")
                         )
-                    )
-                    q = (
-                        quantiles(times, n=4, method="inclusive")
-                        if rounds > 1
-                        else times * 3
-                    )
-                    print(
-                        stage,
-                        order,
-                        name,
-                        k,
-                        round(ms, 5),
-                        rss,
-                        *(round(x, 4) for x in q),
-                        sum(t < 1 for t in times),
-                        round(median(memory), 4),
-                        round(raw, 5),
-                        round(transfer, 5),
-                    )
+                    for baseline, label in targets:
+                        times, memory = zip(
+                            *(
+                                (a[0] / b[0], a[1] / b[1])
+                                for a, b in zip(data, series(baseline))
+                            )
+                        )
+                        q = (
+                            quantiles(times, n=4, method="inclusive")
+                            if rounds > 1
+                            else times * 3
+                        )
+                        print(
+                            stage,
+                            order,
+                            name,
+                            label,
+                            round(ms, 5),
+                            rss,
+                            *(round(x, 4) for x in q),
+                            sum(t < 1 for t in times),
+                            round(median(memory), 4),
+                            round(raw, 5),
+                            round(transfer, 5),
+                        )
 
 
 if __name__ == "__main__":
@@ -208,9 +250,18 @@ if __name__ == "__main__":
     group.add_argument("--new", type=Path)
     group.add_argument("--match", type=Path)
     p.add_argument("--small", action="store_true")
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--bindings", action="store_true", help="compare B3 and B4")
+    mode.add_argument(
+        "--sparse", action="store_true", help="compare old and new error transfer"
+    )
+    mode.add_argument("--schedule", action="store_true", help="compare B4 visit order")
     args = p.parse_args()
+    keys = WITH_OLD if args.sparse else WITH_BINDINGS if args.bindings else KEYS
+    if args.schedule:
+        keys = WITH_SCHEDULE
     rounds = 1 if args.small else ROUNDS
     if args.new:
         with tempfile.TemporaryDirectory() as work:
-            run(Path(work), args.new, rounds)
-    verify(args.match or args.new, rounds)
+            run(Path(work), args.new, rounds, keys)
+    verify(args.match or args.new, rounds, keys)

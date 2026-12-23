@@ -1,5 +1,6 @@
 """Rebuild only the parser extension from each preceding compiler's output."""
 
+from argparse import ArgumentParser
 from hashlib import sha256
 from pathlib import Path
 import shutil
@@ -37,7 +38,7 @@ def emit(cli, src, output, flags):
     return output.read_bytes()
 
 
-def cycle(root, original, template, src, expected, cc, opt):
+def cycle(root, original, template, src, expected, cc, opt, bindings, schedule):
     flags = ["--opt-ir"] if opt else []
     previous = original
     baseline = None
@@ -55,6 +56,8 @@ def cycle(root, original, template, src, expected, cc, opt):
             [
                 cc,
                 *v.FLAGS,
+                *(["-DNOVA_B4"] if bindings else []),
+                *(["-DNOVA_ORDER"] if schedule else []),
                 "-shared",
                 "-I",
                 sysconfig.get_path("include"),
@@ -89,17 +92,29 @@ def cycle(root, original, template, src, expected, cc, opt):
 def main():
     if not __debug__:
         raise SystemExit("use Python without -O")
+    parser = ArgumentParser()
+    parser.add_argument("--bindings", action="store_true")
+    parser.add_argument("--schedule", action="store_true")
+    args = parser.parse_args()
+    schedule = args.schedule
+    bindings = args.bindings or schedule
+    if schedule:
+        from order_check import program
+    elif bindings:
+        from bind_check import program
+    else:
+        program = program_check.program
     with tempfile.TemporaryDirectory() as work:
         root = Path(work)
         (root / "run").mkdir()
         src = root / "parser.nova"
-        src.write_text(program_check.program())
+        src.write_text(program())
         original = host.build(root / "original", None)
         expected = list(replies(original, root))
         assert {x[0] for x in expected} == {0, 1}
         # Only the Python wrapper is copied from this template.
         template = root / "template"
-        tree_host.build(template)
+        tree_host.build(template, bindings=bindings, schedule=schedule)
         syntax = template / "syntax01.py"
         code = syntax.read_text()
         anchor = "    def __init__(self, text):\n"
@@ -111,7 +126,9 @@ def main():
         )
         for cc in ("gcc", "clang"):
             for opt in (False, True):
-                cycle(root, original, template, src, expected, cc, opt)
+                cycle(
+                    root, original, template, src, expected, cc, opt, bindings, schedule
+                )
 
 
 if __name__ == "__main__":
