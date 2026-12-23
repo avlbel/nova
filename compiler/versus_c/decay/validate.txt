@@ -1,0 +1,18 @@
+== ordinary ==
+accepted 6 rejected 31
+trap 10:26: Nova trap: overflow
+trap 14:14: Nova trap: zero divisor
+trap 8:13: Nova trap: overflow
+trap 8:11: Nova trap: zero divisor
+trap 12:13: Nova trap: overflow
+A 4 74898 96ffdb03daff0dbbf630205f5ba0f5a64c88f4c8b0c56e9b21a05b2429050eb8
+extra 100 4438 7ac7cac4fc2cb9eba4aaa61760043b3533bab27606f496d828581bce4b0e4122
+== instrumented ==
+accepted 6 rejected 31
+trap 10:26: Nova trap: overflow
+trap 14:14: Nova trap: zero divisor
+trap 8:13: Nova trap: overflow
+trap 8:11: Nova trap: zero divisor
+trap 12:13: Nova trap: overflow
+A 4 74898 96ffdb03daff0dbbf630205f5ba0f5a64c88f4c8b0c56e9b21a05b2429050eb8
+extra 50 4438 48cbcf1ffe31e321c4ffa219d45a0304d3dc363b1fb3790243db856c1ac0e8bc
