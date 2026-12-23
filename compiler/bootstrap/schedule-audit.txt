@@ -1,0 +1,35 @@
+== sSan ==
+81328 {'ok': 46334, 'E_SYNTAX': 33728, 'outside': 1164, 'E_RANGE_TYPE': 102} retained 102
+gcc ok
+81328 {'ok': 46334, 'E_SYNTAX': 33728, 'outside': 1164, 'E_RANGE_TYPE': 102} retained 102
+clang ok
+== sCycle2 ==
+gcc False 1 195516 3a57e84802c2476a9c40ff986018d4ffe9a4a85fd78ff00b8fce4b08e082ba27 72704 e4a37c834355876ff363a6b833297d74c61865277b76b08d8047a8031718f51b
+gcc False 2 195516 3a57e84802c2476a9c40ff986018d4ffe9a4a85fd78ff00b8fce4b08e082ba27 72704 e4a37c834355876ff363a6b833297d74c61865277b76b08d8047a8031718f51b
+gcc False 3 195516 3a57e84802c2476a9c40ff986018d4ffe9a4a85fd78ff00b8fce4b08e082ba27 72704 e4a37c834355876ff363a6b833297d74c61865277b76b08d8047a8031718f51b
+gcc True 1 193951 e9bf8da0855d4e67ba2e558456bdd978ffceda1443b20a54299dfb6b09eafb63 72704 94c387e80a2e66d5f574fe3e44b56a9390087d594ead287df1d27b42cff02795
+gcc True 2 193951 e9bf8da0855d4e67ba2e558456bdd978ffceda1443b20a54299dfb6b09eafb63 72704 94c387e80a2e66d5f574fe3e44b56a9390087d594ead287df1d27b42cff02795
+gcc True 3 193951 e9bf8da0855d4e67ba2e558456bdd978ffceda1443b20a54299dfb6b09eafb63 72704 94c387e80a2e66d5f574fe3e44b56a9390087d594ead287df1d27b42cff02795
+clang False 1 195516 3a57e84802c2476a9c40ff986018d4ffe9a4a85fd78ff00b8fce4b08e082ba27 72488 61fb4c807b33259242c74ca04026e42fef47edd3ec78a63f8c15a15037820c45
+clang False 2 195516 3a57e84802c2476a9c40ff986018d4ffe9a4a85fd78ff00b8fce4b08e082ba27 72488 61fb4c807b33259242c74ca04026e42fef47edd3ec78a63f8c15a15037820c45
+clang False 3 195516 3a57e84802c2476a9c40ff986018d4ffe9a4a85fd78ff00b8fce4b08e082ba27 72488 61fb4c807b33259242c74ca04026e42fef47edd3ec78a63f8c15a15037820c45
+clang True 1 193951 e9bf8da0855d4e67ba2e558456bdd978ffceda1443b20a54299dfb6b09eafb63 72488 61068fc5d2a534c2cb1a13832ef76c97fedf7b50f7d45cb7b7e51986000b16ca
+clang True 2 193951 e9bf8da0855d4e67ba2e558456bdd978ffceda1443b20a54299dfb6b09eafb63 72488 61068fc5d2a534c2cb1a13832ef76c97fedf7b50f7d45cb7b7e51986000b16ca
+clang True 3 193951 e9bf8da0855d4e67ba2e558456bdd978ffceda1443b20a54299dfb6b09eafb63 72488 61068fc5d2a534c2cb1a13832ef76c97fedf7b50f7d45cb7b7e51986000b16ca
+== sCheck2 ==
+depth 256 False False ['0f04bf011e0bb8d73d4bb24db78bfdf7b2addc44fd07c385c98fe30af0a7d842', '0f04bf011e0bb8d73d4bb24db78bfdf7b2addc44fd07c385c98fe30af0a7d842', '0f04bf011e0bb8d73d4bb24db78bfdf7b2addc44fd07c385c98fe30af0a7d842']
+depth 256 False True ['0f04bf011e0bb8d73d4bb24db78bfdf7b2addc44fd07c385c98fe30af0a7d842', '0f04bf011e0bb8d73d4bb24db78bfdf7b2addc44fd07c385c98fe30af0a7d842', '0f04bf011e0bb8d73d4bb24db78bfdf7b2addc44fd07c385c98fe30af0a7d842']
+depth 256 True False ['job128', 'job128', 'job128']
+depth 256 True True ['job128', 'job128', 'job128']
+depth 2048 False False ['RecursionError', '53402a619e32c8ab60b7969305e2c511ac7991ebcd43df8cbb162f60f192a811', '53402a619e32c8ab60b7969305e2c511ac7991ebcd43df8cbb162f60f192a811']
+depth 2048 False True ['RecursionError', '53402a619e32c8ab60b7969305e2c511ac7991ebcd43df8cbb162f60f192a811', '53402a619e32c8ab60b7969305e2c511ac7991ebcd43df8cbb162f60f192a811']
+depth 2048 True False ['RecursionError', 'job1024', 'job1024']
+depth 2048 True True ['RecursionError', 'job1024', 'job1024']
+compare {'checked': 20671, 'ok': 3132, 'ir_ok': 3132, 'outside': 9, 'E_SYNTAX': 2, 'ir_E_SYNTAX': 2, 'E_UNKNOWN': 1106, 'ir_E_UNKNOWN': 1106, 'E_TYPE': 11944, 'ir_E_TYPE': 11944, 'E_CYCLE': 4487, 'ir_E_CYCLE': 4487} 7dd2460767c638efc669ecc1bd748166c3df1fea70a60819500813647f64f4a4
+== sPartial ==
+python 4164 {'partial': 493, 'all_unknown': 2466, 'withheld': 1205} efa87885fe87cccf87c206705a54d8c3a0cfe47b6c327338c45f35dce50e85cb
+gcc 4164 {'partial': 493, 'all_unknown': 2466, 'withheld': 1205} efa87885fe87cccf87c206705a54d8c3a0cfe47b6c327338c45f35dce50e85cb
+clang 4164 {'partial': 493, 'all_unknown': 2466, 'withheld': 1205} efa87885fe87cccf87c206705a54d8c3a0cfe47b6c327338c45f35dce50e85cb
+== sCLI2 ==
+outside 162
+{"answers": "e33f1f3675e110a9fbfb7e82a88fdfef7a4a3651ad86c43b1a0a8fd3c45d7b4d", "cases": 4680, "counts": {"--backend llvm --emit-llvm": 520, "--backend llvm --object -o check.o": 520, "--check": 520, "--check --opt-ranges": 520, "--emit-c": 520, "--emit-c --opt-ir": 520, "--inspect": 520, "--inspect --opt-ir --ir-digits": 520, "--inspect --partial": 520}, "inputs": "cf9f19a8d33f36f9556b9c13861e008dc6c1c09fd5a3fcd164cb307ce2e6d40c", "status": {"E_CYCLE": 72, "E_LLVM_SCOPE": 176, "E_RANGE_TYPE": 9, "E_SYNTAX": 774, "E_TYPE": 243, "E_UNKNOWN": 135, "decode": 72, "ok": 1790, "text": 1409}}
