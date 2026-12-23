@@ -1,0 +1,10 @@
+before 735b299
+clang slice_bytes 1 [b'<stdin>:116:29: runtime error: applying zero offset to null pointer']
+clang slice 1 [b'<stdin>:128:29: runtime error: applying zero offset to null pointer']
+gcc slice_bytes 0 []
+gcc slice 0 []
+after 9589437
+clang slice_bytes 0 []
+clang slice 0 []
+gcc slice_bytes 0 []
+gcc slice 0 []
