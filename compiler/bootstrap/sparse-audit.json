@@ -1,0 +1,120 @@
+[
+  {
+    "answers": "854bea5ad97f0392b54bf057a5c9c7eff0f2d73048dde6f726f127145e6f607c",
+    "cases": 3744,
+    "counts": {
+      "--backend llvm --emit-llvm": 416,
+      "--backend llvm --object -o check.o": 416,
+      "--check": 416,
+      "--check --opt-ranges": 416,
+      "--emit-c": 416,
+      "--emit-c --opt-ir": 416,
+      "--inspect": 416,
+      "--inspect --opt-ir --ir-digits": 416,
+      "--inspect --partial": 416
+    },
+    "inputs": "c448a912b1808706618db57ba25e7a587f7a97c42a0bf29ebd33cc1f43983849",
+    "status": {
+      "E_LLVM_SCOPE": 176,
+      "E_RANGE_TYPE": 9,
+      "E_SYNTAX": 774,
+      "E_TYPE": 45,
+      "E_UNKNOWN": 90,
+      "decode": 72,
+      "ok": 1484,
+      "text": 1094
+    }
+  },
+  {
+    "answers": "6ae6d017c43e54b742bb78a29f32fa1a2409905d911eee5e63ae1bac041174de",
+    "cases": 8471,
+    "counts": {
+      "--check": 1211,
+      "--check --opt-ranges": 1210,
+      "--emit-c": 1210,
+      "--emit-c --opt-ir": 1210,
+      "--inspect": 1210,
+      "--inspect --opt-ir --ir-digits": 1210,
+      "--inspect --partial": 1210
+    },
+    "inputs": "c9ab4974009e43775017afcb0c69196d1f675c3668c38781ee7cae0d11256391",
+    "status": {
+      "E_ENTITY": 1,
+      "E_MUT": 1,
+      "E_SYNTAX": 3138,
+      "E_TYPE": 58,
+      "E_UNKNOWN": 31,
+      "ok": 943,
+      "text": 4299
+    }
+  },
+  {
+    "answers": "eb3ec931a77ce4f1b4222d185793f347f5efd2b512bccb46cf54e504ef67ae84",
+    "cases": 8471,
+    "counts": {
+      "--check": 1210,
+      "--check --opt-ranges": 1210,
+      "--emit-c": 1210,
+      "--emit-c --opt-ir": 1210,
+      "--inspect": 1211,
+      "--inspect --opt-ir --ir-digits": 1210,
+      "--inspect --partial": 1210
+    },
+    "inputs": "53b34cb4b50a31eb31e4022f64c2f2c20d74a5ae304e01d3461b6c2376e7b0ee",
+    "status": {
+      "E_MUT": 2,
+      "E_SYNTAX": 4189,
+      "E_TYPE": 66,
+      "E_UNKNOWN": 51,
+      "ok": 975,
+      "text": 3188
+    }
+  },
+  {
+    "answers": "d370b8834f7ccb731c6db23822c7c5d4b340c283c4b52317449e2bbae2a13f07",
+    "cases": 8471,
+    "counts": {
+      "--check": 1210,
+      "--check --opt-ranges": 1210,
+      "--emit-c": 1210,
+      "--emit-c --opt-ir": 1210,
+      "--inspect": 1210,
+      "--inspect --opt-ir --ir-digits": 1210,
+      "--inspect --partial": 1211
+    },
+    "inputs": "66bfd867d913c67ad7b26507e32072babb8db98a4a74cfb4cd68a7b96ef7cb9a",
+    "status": {
+      "E_ENTITY": 3,
+      "E_MUT": 4,
+      "E_RANGE_TYPE": 1,
+      "E_SYNTAX": 3140,
+      "E_TYPE": 63,
+      "E_UNKNOWN": 29,
+      "ok": 935,
+      "text": 4296
+    }
+  },
+  {
+    "answers": "4d2cccf62b03c268fc7ad1274027b95f9cbd7577109b26885fd90af278af44b5",
+    "cases": 8471,
+    "counts": {
+      "--check": 1210,
+      "--check --opt-ranges": 1210,
+      "--emit-c": 1211,
+      "--emit-c --opt-ir": 1210,
+      "--inspect": 1210,
+      "--inspect --opt-ir --ir-digits": 1210,
+      "--inspect --partial": 1210
+    },
+    "inputs": "4c101e1bbf3bcda933ca483c43c5325d02446a2ef3a5160831f7005196997687",
+    "status": {
+      "E_MUT": 1,
+      "E_RANGE_TYPE": 1,
+      "E_SYNTAX": 4182,
+      "E_TYPE": 76,
+      "E_UNKNOWN": 46,
+      "ok": 928,
+      "text": 3237
+    }
+  }
+]
