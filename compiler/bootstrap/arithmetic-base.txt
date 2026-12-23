@@ -1,0 +1,12 @@
+control pair 39:13: Nova trap: zero divisor
+control neg 36:13: Nova trap: overflow
+control both 42:12: Nova trap: zero divisor
+emit refusals 16
+reference gcc ordinary 962 {'overflow': 186, 'ok': 732, 'zero divisor': 44} 24a53ad7f0307655de17a67ce586ec73c853c978e779bfec20b2c3bdd379360d
+reference clang ordinary 962 {'overflow': 186, 'ok': 732, 'zero divisor': 44} 24a53ad7f0307655de17a67ce586ec73c853c978e779bfec20b2c3bdd379360d
+control pair 39:13: Nova trap: zero divisor
+control neg 36:13: Nova trap: overflow
+control both 42:12: Nova trap: zero divisor
+emit refusals 16
+reference gcc san 962 {'overflow': 186, 'ok': 732, 'zero divisor': 44} 24a53ad7f0307655de17a67ce586ec73c853c978e779bfec20b2c3bdd379360d
+reference clang san 962 {'overflow': 186, 'ok': 732, 'zero divisor': 44} 24a53ad7f0307655de17a67ce586ec73c853c978e779bfec20b2c3bdd379360d
