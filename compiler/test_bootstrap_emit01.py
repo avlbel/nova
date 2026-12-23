@@ -16,5 +16,6 @@ class Emitter(TestCase):
         )
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertIn("own ", p.stdout)
+        self.assertIn("conditions ok", p.stdout)
         self.assertIn("edges", p.stdout)
         self.assertIn("batch 1", p.stdout)
