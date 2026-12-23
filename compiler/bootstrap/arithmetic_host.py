@@ -30,6 +30,7 @@ def build(
     views=False,
     readers=False,
     forward=False,
+    stores=False,
 ):
     mode = (
         6
@@ -46,6 +47,8 @@ def build(
     )
     if readers or forward:
         mode = 8 if forward else 7
+    if stores:
+        mode = 9
     flags = v.FLAGS + ["-DEMIT_RECORDS=1", f"-DEMIT_MODE={mode}"]
     if sanitize:
         flags.extend([*v.SAN, "-no-pie"])
@@ -74,6 +77,7 @@ if __name__ == "__main__":
     profile.add_argument("--views", action="store_true")
     profile.add_argument("--readers", action="store_true")
     profile.add_argument("--forward", action="store_true")
+    profile.add_argument("--stores", action="store_true")
     args = opt.parse_args()
     build(
         args.output,
@@ -86,4 +90,5 @@ if __name__ == "__main__":
         views=args.views,
         readers=args.readers,
         forward=args.forward,
+        stores=args.stores,
     )

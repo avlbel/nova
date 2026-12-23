@@ -134,15 +134,29 @@ fn local_body(text: String, tokens: &Array<Token>, codes: &Array<usize>,
         }
         var end = s.one
         if s.kind == 9 {
-            let at = nodes[s.one - 1].at
-            let link = targets[at]
-            if link == 0 { return verdict(2, at, 0, 0) }
-            want = local[link - 1]
-            if want == 0 || want == 4 { return verdict(5, 0, 0, 0) }
-            // Parameters precede the body. The keyword immediately before
-            // a bound local distinguishes mutable declarations from let.
-            if link < 2 || link - 1 < head.body || !spells(text, tokens[link - 2], "var") {
-                return verdict(5, 0, 0, 0)
+            if nodes[s.one - 1].kind == 10 {
+                // Check an indexed place just like a read, then require an
+                // exclusive parameter. Code generation must not read the slot.
+                let lhs = scalar_expr(text, &tokens, &codes, &heads, &fields,
+                                      &types, &targets, &local, &nodes, ni, s.one,
+                                      0, true, mode, &mut info)
+                if lhs.kind != 1 { return lhs }
+                let link = targets[nodes[ni].at]
+                if mode < 9 || link == 0 || local[link - 1] <= 2 * (tokens.len + 5) {
+                    return verdict(5, 0, 0, 0)
+                }
+                want = lhs.detail
+            } else {
+                let at = nodes[s.one - 1].at
+                let link = targets[at]
+                if link == 0 { return verdict(2, at, 0, 0) }
+                want = local[link - 1]
+                if want == 0 || want == 4 { return verdict(5, 0, 0, 0) }
+                // Parameters precede the body. The keyword immediately before
+                // a bound local distinguishes mutable declarations from let.
+                if link < 2 || link - 1 < head.body || !spells(text, tokens[link - 2], "var") {
+                    return verdict(5, 0, 0, 0)
+                }
             }
             ni = s.one
             end = s.two
@@ -232,6 +246,7 @@ fn check_profile(text: String, tokens: &Array<Token>, codes: &Array<usize>,
         // An array parameter is never a value. Tag its element type
         // above the largest possible record token in this module.
         if readers && t.form == 1 { atom = tokens.len + 5 + t.atom }
+        if mode >= 9 && t.form == 2 { atom = 2 * (tokens.len + 5) + t.atom }
         local[fields[j].name] = atom
         j = j + 1
     }
@@ -249,7 +264,8 @@ fn check_profile(text: String, tokens: &Array<Token>, codes: &Array<usize>,
             if extended {
                 j = head.first
                 while j < head.after {
-                    if types[j].form != 0 && !(readers && types[j].form == 1) { ok = false }
+                    let form = types[j].form
+                    if form != 0 && !(readers && form == 1) && !(mode >= 9 && form == 2) { ok = false }
                     j = j + 1
                 }
             }
@@ -261,7 +277,13 @@ fn check_profile(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                         continue
                     }
                     if updates && s.kind == 9 {
-                        if s.one != ni + 1 || nodes[ni].kind != 4 || s.two <= s.one {
+                        var place = s.one == ni + 1 && nodes[ni].kind == 4
+                        if mode >= 9 && s.one >= ni + 3 && nodes[ni].kind == 4 && nodes[s.one - 1].kind == 10 {
+                            var lhs = s
+                            lhs.kind = 2
+                            place = scalar_shape(text, &tokens, lhs, &nodes, ni, records, mode)
+                        }
+                        if !place || s.two <= s.one {
                             ok = false
                         } else {
                             // Check the right subtree with the same shape restrictions

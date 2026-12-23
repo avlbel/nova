@@ -154,3 +154,14 @@ class Emitter(TestCase):
         )
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertIn("mixed forward ok", p.stdout)
+
+    def test_array_stores(self):
+        p = sp.run(
+            [sys.executable, "-S", LIB / "store_check.py", "--smoke"],
+            text=True,
+            capture_output=True,
+            timeout=180,
+        )
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn("index out of range", p.stdout)
+        self.assertIn("stores ok", p.stdout)
