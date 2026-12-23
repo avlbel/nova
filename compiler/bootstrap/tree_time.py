@@ -1,0 +1,216 @@
+"""Time the complete B3 private parser and complete fresh-process --check."""
+
+from argparse import ArgumentParser
+import csv
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import platform
+import shutil
+from statistics import median, quantiles
+import subprocess as sp
+import sys
+import tempfile
+from time import perf_counter_ns
+
+import host
+import host_time as ht
+import linear
+import program_check
+import tree_host
+import verify as v
+
+KEYS = ("python", "lexer", "tree", "clang")
+FIELDS = "stage order round case key reps ns rss_kib digest raw_ns transfer_ns".split()
+ROUNDS = 32
+
+
+def inputs():
+    cases = dict(linear.sources())
+    cases["program"] = program_check.program()
+    return {
+        k: cases[k]
+        for k in (
+            "small",
+            "self",
+            "program",
+            "lib64",
+            "lib1024",
+            "early",
+            "bad4096",
+            "escaped",
+        )
+    }
+
+
+def install(root):
+    for k in KEYS:
+        folder = root / k
+        start = perf_counter_ns()
+        if k in ("python", "lexer"):
+            cli = host.build(folder, "gcc" if k == "lexer" else None)
+        else:
+            cli = tree_host.build(folder, "gcc" if k == "tree" else "clang")
+        elapsed = perf_counter_ns() - start
+        size = sum(p.stat().st_size for p in folder.glob("*.so"))
+        ht.instrument(cli)
+        shutil.copyfile(v.HERE / "tree_hot.py", folder / "hot.py")
+        yield k, elapsed, size
+
+
+def reps(stage, length):
+    return 1 if stage == "cli" else 1 + 16383 // length
+
+
+def measure(folder, stage, name, length):
+    n = reps(stage, length)
+    hot = stage == "hot"
+    args = (
+        ["hot.py", str(n)]
+        if hot
+        else ["nova01.py", "--library", "--check", "sample.nova"]
+    )
+    env = dict(os.environ, PYTHONHASHSEED="0")
+    start = perf_counter_ns()
+    p = sp.run(
+        [sys.executable, "-S", *args],
+        cwd=folder,
+        env=env,
+        capture_output=True,
+        timeout=60,
+    )
+    wall = perf_counter_ns() - start
+    if hot:
+        assert not p.returncode and not p.stderr, (folder, p.stderr[:500])
+        ns, rss, digest, raw, transfer = p.stdout.decode().split()
+        assert 0 < int(ns) <= wall
+        return n, int(ns), int(rss), digest, int(raw), int(transfer)
+    status = int(name in ("bad4096", "early"))
+    assert p.returncode == status and not p.stdout and b"Traceback" not in p.stderr, (
+        name,
+        p.stderr[:500],
+    )
+    output, _, rss = p.stderr.rstrip(b"\n").rpartition(b"\n")
+    assert bool(output) == bool(status)
+    return 1, wall, int(rss), sha256(output).hexdigest(), 0, 0
+
+
+def run(root, save, rounds):
+    assert len(os.sched_getaffinity(0)) == 1
+    docs = {k: s.encode() for k, s in inputs().items()}
+    env = dict(
+        platform=platform.platform(),
+        cpu=sorted(os.sched_getaffinity(0)),
+        python=sys.version.split()[0],
+        revision=sp.check_output(
+            ["git", "-C", v.HERE, "rev-parse", "HEAD"], text=True
+        ).strip(),
+        build=list(install(root)),
+        seed=ht.SEED,
+        rounds=rounds,
+        docs={},
+    )
+    for name, data in docs.items():
+        doc = env["docs"][name] = dict(size=len(data), source=sha256(data).hexdigest())
+        for key in KEYS:
+            folder = root / key
+            (folder / "sample.nova").write_bytes(data)
+            for stage in ("hot", "cli"):
+                row = measure(folder, stage, name, len(data))
+                assert doc.setdefault(stage, row[3]) == row[3], (name, stage, key)
+    save.mkdir()
+    (save / "host.json").write_text(json.dumps(env, indent=2) + "\n")
+    with (save / "run.csv").open("x", newline="") as out:
+        writer = csv.writer(out, lineterminator="\n")
+        writer.writerow(FIELDS)
+        last = None
+        for stage, order, r, name, k in ht.schedule(docs, rounds, KEYS):
+            if last != (stage, order, r):
+                last = stage, order, r
+                out.flush()
+                print(*last, flush=True)
+            data = docs[name]
+            folder = root / k
+            (folder / "sample.nova").write_bytes(data)
+            row = measure(folder, stage, name, len(data))
+            assert row[3] == env["docs"][name][stage]
+            writer.writerow((stage, order, r, name, k, *row))
+
+
+def verify(save, rounds):
+    env = json.loads((save / "host.json").read_text())
+    assert len(env["cpu"]) == 1 and env["rounds"] == rounds and env["seed"] == ht.SEED
+    docs = env["docs"]
+    samples = inputs()
+    assert list(docs) == list(samples)
+    for name, doc in docs.items():
+        data = samples[name].encode()
+        assert doc["source"] == sha256(data).hexdigest() and doc["size"] == len(data)
+    points = {}
+    with (save / "run.csv").open() as src:
+        reader = csv.reader(src)
+        assert next(reader) == FIELDS
+        for key, row in zip(ht.schedule(docs, rounds, KEYS), reader, strict=True):
+            stage, order, r, name, k = key
+            assert list(map(str, key)) == row[:5] and len(row) == len(FIELDS)
+            n, ns, rss = map(int, row[5:8])
+            raw, transfer = map(int, row[9:])
+            assert n == reps(stage, docs[name]["size"]) and ns > 0 and rss > 0
+            assert row[8] == docs[name][stage]
+            if stage == "hot" and k in ("tree", "clang"):
+                assert raw > 0 and transfer > 0
+            else:
+                assert not raw and not transfer
+            points[key] = ns / n / 1e6, rss, raw / n / 1e6, transfer / n / 1e6
+    print("stage order name key ms KiB q1 ratio q3 wins rss_ratio raw_ms transfer_ms")
+    for stage in ("hot", "cli"):
+        for order in ("ab", "ba"):
+            for name in docs:
+
+                def series(key):
+                    return [points[stage, order, r, name, key] for r in range(rounds)]
+
+                for k in KEYS:
+                    data = series(k)
+                    ms, rss, raw, transfer = map(median, zip(*data))
+                    times, memory = zip(
+                        *(
+                            (a[0] / b[0], a[1] / b[1])
+                            for a, b in zip(data, series("python"))
+                        )
+                    )
+                    q = (
+                        quantiles(times, n=4, method="inclusive")
+                        if rounds > 1
+                        else times * 3
+                    )
+                    print(
+                        stage,
+                        order,
+                        name,
+                        k,
+                        round(ms, 5),
+                        rss,
+                        *(round(x, 4) for x in q),
+                        sum(t < 1 for t in times),
+                        round(median(memory), 4),
+                        round(raw, 5),
+                        round(transfer, 5),
+                    )
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("use Python without -O")
+    p = ArgumentParser()
+    group = p.add_mutually_exclusive_group(required=True)
+    group.add_argument("--new", type=Path)
+    group.add_argument("--match", type=Path)
+    p.add_argument("--small", action="store_true")
+    args = p.parse_args()
+    rounds = 1 if args.small else ROUNDS
+    if args.new:
+        with tempfile.TemporaryDirectory() as work:
+            run(Path(work), args.new, rounds)
+    verify(args.match or args.new, rounds)
