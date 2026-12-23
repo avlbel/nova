@@ -106,14 +106,51 @@ int main(int argc, char **argv){
     print("mixed views ok", flush=True)
 
 
+def arrays(root, exe, cc, san):
+    from readers_check import SOURCE, DRIVER
+
+    source = SOURCE.replace("@", "")
+    selected, definitions = call_module(source, exe, readers=True)
+    assert list(selected) == ["read", "checked"]
+
+    def assemble(defs):
+        return emit_host.assemble(
+            source, defs, records=True, calls=selected, views=True
+        )
+
+    mixed = assemble(definitions)
+    for wrong in (
+        definitions.replace("S_Item *data", "size_t *data"),
+        definitions.replace("size_t len", "int32_t len"),
+        definitions.replace("NFrame frame;size_t len;", "size_t len;NFrame frame;"),
+    ):
+        try:
+            assemble(wrong)
+        except ValueError as exc:
+            assert str(exc) == "unexpected array ABI"
+        else:
+            raise AssertionError("ABI mismatch accepted")
+    cases = [[4, 6, 0, 1, 1], [0, 0, 0, 1, 0], [4, 6, 2, 2, 0], [0, 0, 0, 0, 1]]
+    outcomes = []
+    for program in (v.check(source), mixed):
+        unit = probe.build(root, cc, program + DRIVER, san)
+        outcomes.append([probe.observe(unit, list(map(str, case))) for case in cases])
+    assert outcomes[0] == outcomes[1], outcomes
+    assert [r[0] for r in outcomes[0]] == [0, -signal.SIGABRT, -signal.SIGABRT, 0]
+    print("mixed readers ok", flush=True)
+
+
 if __name__ == "__main__":
     parser = ArgumentParser()
     parser.add_argument("--views", action="store_true")
+    parser.add_argument("--readers", action="store_true")
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as work:
         root = Path(work)
         exe = root / "emit"
-        arithmetic_host.build(exe, calls=True, views=args.views)
+        arithmetic_host.build(exe, calls=True, views=args.views, readers=args.readers)
         check(root, exe, "gcc", False)
+        if args.readers:
+            arrays(root, exe, "gcc", False)
         if args.views:
             slices(root, exe, "gcc", False)

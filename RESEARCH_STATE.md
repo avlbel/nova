@@ -1,5 +1,9 @@
 # Исследования Nova — передача в Codex
 
+## 23 декабря 2026 года по UTC. Подстановка читателей в B4
+
+После [#232](https://github.com/avlbel/nova/pull/232) `1888900`. [Смешанная установка](compiler/bootstrap/READER_CYCLE.md) `29e05dc`, [CLI](compiler/bootstrap/reader-cycle-cli.txt) `2cb353a`, [инструментирование](compiler/bootstrap/reader-cycle-san.txt) `74ebf80`. 33 из 87 определений генератора и 26 из 47 модуля разбора, по 4 716 совпадений CLI на GCC и Clang, 904 теста. Из compiler/bootstrap выполнить `python3 -S cycle_check.py --readers`. Далее [сопоставить затраты четырёх вариантов](compiler/bootstrap/READER_CYCLE_PLAN.md) и проверить передачу общей ссылки.
+
 ## 23 декабря 2026 года по UTC. Чтение параметров &Array в B4
 
 После [#231](https://github.com/avlbel/nova/pull/231) `10f16e8`. [Проверены](compiler/bootstrap/READERS.md) длина, элемент и поле записи по общей ссылке `ac3f9a4`, [данные](compiler/bootstrap/readers-audit.txt) `4e2ea52`. 4 480 наборов на каждую связку, 903 теста. Из compiler/bootstrap выполнить `python3 -S readers_check.py --smoke`. Далее подставить в смешанную сборку 33 функции генератора и 26 функций модуля разбора с проверкой ABI.

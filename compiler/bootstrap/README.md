@@ -15,6 +15,9 @@
 | `python3 -S tree_host.py "$out/plan" --schedule` | Всё перечисленное для B4 и [порядок семантической проверки функций](SCHEDULE.md) |
 | `python3 -S emit_host.py "$out/mixed"` | Те же проходы --schedule, [C11 девяти функций произведён самой Nova](EMIT.md). В каталоге также есть самостоятельный генератор emit |
 | `python3 -S emit_host.py "$out/records" --records` | [Записи по значению](EMIT_RECORD.md), 12 функций при повторном выпуске генератора и 11 в расширении парсера |
+| `python3 -S emit_host.py "$out/calls" --calls` | [Вызовы и отбор по зависимостям](CYCLE.md), 14 функций при повторном выпуске генератора и 13 в расширении |
+| `python3 -S emit_host.py "$out/views" --views` | [Строки](VIEW_CYCLE.md), 24 и 23 функции с результатами по значению |
+| `python3 -S emit_host.py "$out/readers" --readers` | [Читатели массивов](READER_CYCLE.md), 33 и 26 функций, проверка ABI дескрипторов |
 
 У установок B4 условное связывание `if let` и `while let` после разбора приводит к E_B4. Восстановление --inspect --partial обходит на Python только независимые от неизвестного вызова функции. В основной команде этих установок ввод файла, проверка типов, заимствований, эффектов, построение IR и генерация по-прежнему используют Python. Для сборки расширения нужен C-компилятор. Бэкенд пользовательской программы выбирается отдельно.
 
@@ -70,3 +73,5 @@ python3 -S scalar_check.py --smoke
 [Сборка со строками](VIEW_CYCLE.md) — emit_host.py --views, проверка `python3 -S cycle_check.py --views`.
 
 [Чтение массива](READERS.md) — arithmetic_host.py --readers, проверка `python3 -S readers_check.py --smoke`.
+
+[Установка с читателями](READER_CYCLE.md) — emit_host.py --readers, проверка `python3 -S cycle_check.py --readers`.

@@ -51,7 +51,7 @@ def call_module(source, exe, *, require_all=False, readers=False):
             raise ValueError("split bootstrap library before adding functions")
         run = sp.run([exe], input=sample.encode(), capture_output=True, timeout=30)
         if run.returncode == 2 and not run.stderr and not run.stdout:
-            if require_all:
+            if require_all and not any("&" in t for t in params.values()):
                 raise ValueError("unsupported value function: " + name)
             continue
         if run.returncode or run.stderr or not run.stdout:
