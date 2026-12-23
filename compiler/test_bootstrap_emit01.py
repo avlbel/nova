@@ -175,3 +175,14 @@ class Emitter(TestCase):
         )
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertIn("mixed stores ok", p.stdout)
+
+    def test_array_reborrows(self):
+        p = sp.run(
+            [sys.executable, "-S", LIB / "reborrow_check.py", "--smoke"],
+            text=True,
+            capture_output=True,
+            timeout=180,
+        )
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn("index out of range", p.stdout)
+        self.assertIn("reborrow ok", p.stdout)

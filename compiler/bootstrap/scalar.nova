@@ -35,8 +35,9 @@ fn scalar_shape(text: String, tokens: &Array<Token>, s: Stmt, nodes: &Array<Expr
         }
         if x.kind == 5 {
             if spells(text, tokens[x.at], "&") {
-                // A borrow must be explicit, shared and based on a single name.
-                if mode < 8 || x.data != x.at + 1 || nodes[i - 1].kind != 4 { return false }
+                // Only an explicit borrow of a single parameter.
+                if mode < 8 || nodes[i - 1].kind != 4 { return false }
+                if mode < 10 && x.data != x.at + 1 { return false }
             }
         } else {
             if x.kind == 9 {
@@ -63,6 +64,28 @@ fn member_type(codes: &Array<usize>, heads: &Array<Header>, fields: &Array<Field
         j = j + 1
     }
     return 0
+}
+
+// A pending exclusive argument conflicts with every later use of
+// the same binding. A shared argument or indexed base conflicts only
+// with an explicit exclusive reborrow. The profile forbids local
+// aliases, moves and escaping references. The range ends at the call
+// or index node, so a completed nested call releases its borrows.
+fn overlaps(nodes: &Array<Expr>, targets: &Array<usize>, link: usize,
+            begin: usize, end: usize, exclusive: bool) -> bool {
+    var k = begin
+    while k < end {
+        let x = nodes[k]
+        if x.kind == 4 && targets[x.at] == link {
+            if exclusive { return true }
+            if k + 1 < end {
+                let next = nodes[k + 1]
+                if next.kind == 5 && next.data == next.at + 2 { return true }
+            }
+        }
+        k = k + 1
+    }
+    return false
 }
 
 // Compute potential hints. An unresolved id is deferred until the check
@@ -97,6 +120,9 @@ fn prepare_scalar(text: String, tokens: &Array<Token>, codes: &Array<usize>,
             p.start = info[base].start
             if nodes[base].kind == 4 && info[base].rank > 1 {
                 p.atom = info[base].rank - 1
+                if mode >= 10 && overlaps(&nodes, &targets, targets[nodes[base].at], base + 1, i, false) {
+                    p.atom = 0
+                }
             }
         }
         if x.kind == 9 {
@@ -177,17 +203,27 @@ fn prepare_scalar(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                             if param.form == 0 {
                                 info[arg].need = param.atom + 1
                             } else {
-                                // Only an existing shared parameter of the exact
-                                // element type. A zero need on a direct argument
-                                // means pass the descriptor pointer unchanged.
+                                // A zero need means pass the existing pointer.
+                                // An exclusive input requires an explicit borrow,
+                                // since a bare name would move the reference.
                                 var id = arg
                                 if nodes[arg].kind == 5 && info[arg].rank == 1 { id = arg - 1 }
-                                if mode < 8 || param.form != 1 || nodes[id].kind != 4 {
+                                let write = id != arg && nodes[arg].data == nodes[arg].at + 2
+                                if mode < 8 || (param.form == 2) != write || nodes[id].kind != 4 {
                                     p.atom = 0
                                 } else {
                                     let link = targets[nodes[id].at]
-                                    if info[id].rank != param.atom + 1 || link == 0 || local[link - 1] > 2 * (tokens.len + 5) {
+                                    if info[id].rank != param.atom + 1 || link == 0 {
                                         p.atom = 0
+                                    } else {
+                                        let exclusive = local[link - 1] > 2 * (tokens.len + 5)
+                                        if exclusive {
+                                            if mode < 10 || id == arg || overlaps(&nodes, &targets, link, end_arg, i, write) {
+                                                p.atom = 0
+                                            }
+                                        } else {
+                                            if write { p.atom = 0 }
+                                        }
                                     }
                                 }
                             }
@@ -228,6 +264,8 @@ fn scalar_expr(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                targets: &Array<usize>, local: &Array<usize>, nodes: &Array<Expr>,
                begin: usize, end: usize, want: usize, infer: bool, mode: usize,
                info: &mut Array<Inference>) -> Projection {
+    // Bound the quadratic overlap scan before doing any work.
+    if mode >= 10 && end - begin > 256 { return verdict(5, 0, 0, 0) }
     prepare_scalar(text, &tokens, &codes, &heads, &fields, &types, &targets,
                    &local, &nodes, begin, end, mode, &mut info)
     var i = end - 1
