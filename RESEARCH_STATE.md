@@ -4,6 +4,10 @@
 
 После [#216](https://github.com/avlbel/nova/pull/216) `7f7809e`. [Повторная сборка девяти функций](compiler/bootstrap/EMIT.md) `4b39e96`, измерения `fdfba95`, проверка `0497eaa`. 4 716 команд совпали с Python. 890 тестов прошли. Из compiler/bootstrap выполнить `python3 -S emit_check.py --smoke` или `python3 -S tree_time.py --emit --match emit-results`. Время полной команды близко к --schedule, дороже установка. Далее проверить на Nova состав и типы полей записи, затем ABI до расширения генератора. Обычная команда пока не использует этот путь.
 
+## 23 декабря 2026 года по UTC. Контроль расположения двух копий
+
+После [#216](https://github.com/avlbel/nova/pull/216) `7f7809e`. [Проверены роли и позиции](compiler/versus_c/decay/PLACE.md) `f7f2833`, данные `696ef95`. Из compiler/versus_c/decay выполнить `python3 -S place.py --match placement`. На агентской A подтверждён выигрыш LLVM от выбора. Для GCC в C11 по-прежнему отставание от C минимум 27% по исходным медианам. До интеграции разобрать 23 перехода GCC, сохранив контроль разброса. Для B4 остаётся первый выпуск C11 на Nova.
+
 ## 23 декабря 2026 года по UTC. Выбор общей прибавки
 
 После [#215](https://github.com/avlbel/nova/pull/215) `4615ccd`. [Выбор в двух ветках](compiler/versus_c/decay/CHOICE.md) `dac6ef4`, измерения `d5fb823`, машинный код `30857a4`. Из compiler/versus_c/decay выполнить `python3 -S choose_check.py --match choice-results`. В прямом LLVM агентская A и digits укладываются в 1,10 к C. На dependent осталось 1,1133. В C11 после Clang время менялось даже при одинаковом машинном коде. Перед переносом измерить шум и перестановку адресов одинаковых функций. Для B4 остаётся первый выпуск C11 на Nova.
