@@ -1,5 +1,9 @@
 # Исследования Nova — передача в Codex
 
+## 23 декабря 2026 года по UTC. Скалярные операции на Nova
+
+После [#213](https://github.com/avlbel/nova/pull/213) `45ad253`. [B4](compiler/bootstrap/SCALAR.md) `f13ad8b`, [данные](compiler/bootstrap/scalar-audit.txt) `ce8e1ce`. Полностью покрыты 258 168 модулей основной серии и девять собственных функций. 889 тестов прошли. Из compiler/bootstrap выполнить `python3 -S scalar_check.py --smoke` и `python3 -S scalar_scope.py`. Следом генерация C11 на Nova для этого подмножества с проверкой на реальной сборке, затем конструкторы записей. Обычная и опытные команды проверяют типы на Python. Для автоматов остаётся оценка суммы по убывающему слову.
+
 ## 23 декабря 2026 года по UTC. Нативное сравнение четырёх автоматов
 
 После [#211](https://github.com/avlbel/nova/pull/211) `52cb0a1`, [измерения](compiler/trials/replacements/native/README.md) `9bf6b5b`, сверены с [#212](https://github.com/avlbel/nova/pull/212) `ce17b2c`. Из compiler/trials/replacements/native выполнить `python3 -S series.py --match results`. В 96 сборках совпали ответы. На A ручная Nova в обоих путях остаётся за пределом 1,10 к C. Следом отдельно проверить число прибавок по убывающему слову, граничные ошибки и цену выбора ветвей. [Goose и Rattle](compiler/versus_c/goose/BUILD.md) сверены, в серии дистрибутив Goose v2026.6. Для B4 следующий шаг — бинарные выражения.
