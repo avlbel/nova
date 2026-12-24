@@ -1,0 +1,40 @@
+cases 8600 {'previous': 1326, 'matrix': 2000, 'nest': 3125, 'extra': 13, 'aliases': 4, 'sources': 4, 'outside': 28, 'manual': 32, 'move-matrix': 768, 'nested': 1280, 'special': 20}
+answers {'ok': 1230, 'E_ESCAPE': 2101, 'E_TYPE': 3829, 'E_MUT': 267, 'outside': 28, 'E_MOVE': 1145} sites {1: 773, 2: 307, 3: 60, 4: 5}
+sanitize False gcc-plain clang-plain gcc-ir clang-ir
+requests 18386 {0: 28, 1: 1236, 2: 649, 3: 267, 4: 2063, 5: 2101, 6: 502, 7: 551, 8: 70, 9: 9766, 12: 1153}
+sha256 d329dbf2c9af22c34a4c025d903436f09bcfb8fbb74f43f5c5a256a0a67eaa40
+sanitize False gcc-plain clang-plain gcc-ir clang-ir
+seed 2531 draws 100000 unique 91682 predicted 29479
+status {0: 32310, 1: 6409, 2: 1276, 3: 189, 4: 513, 5: 1215, 6: 249, 7: 5007, 8: 2, 10: 29893, 12: 14619} sites {1: 10179, 2: 3650, 3: 736, 4: 54}
+sha256 8b27d96c0a8df7e2ab17138860ca35ee0b3b113371cd9b5816e79d3c5f6e0772
+cases 8600 {'previous': 1326, 'matrix': 2000, 'nest': 3125, 'extra': 13, 'aliases': 4, 'sources': 4, 'outside': 28, 'manual': 32, 'move-matrix': 768, 'nested': 1280, 'special': 20}
+answers {'ok': 1230, 'E_ESCAPE': 2101, 'E_TYPE': 3829, 'E_MUT': 267, 'outside': 28, 'E_MOVE': 1145} sites {1: 773, 2: 307, 3: 60, 4: 5}
+sanitize True gcc-plain clang-plain gcc-ir clang-ir
+requests 18386 {0: 28, 1: 1236, 2: 649, 3: 267, 4: 2063, 5: 2101, 6: 502, 7: 551, 8: 70, 9: 9766, 12: 1153}
+sha256 d329dbf2c9af22c34a4c025d903436f09bcfb8fbb74f43f5c5a256a0a67eaa40
+sanitize True gcc-plain clang-plain gcc-ir clang-ir
+seed 2531 draws 100000 unique 91682 predicted 29479
+status {0: 32310, 1: 6409, 2: 1276, 3: 189, 4: 513, 5: 1215, 6: 249, 7: 5007, 8: 2, 10: 29893, 12: 14619} sites {1: 10179, 2: 3650, 3: 736, 4: 54}
+sha256 8b27d96c0a8df7e2ab17138860ca35ee0b3b113371cd9b5816e79d3c5f6e0772
+cases 8600 {'previous': 1326, 'matrix': 2000, 'nest': 3125, 'extra': 13, 'aliases': 4, 'sources': 4, 'outside': 28, 'manual': 32, 'move-matrix': 768, 'nested': 1280, 'special': 20}
+answers {'ok': 1230, 'E_ESCAPE': 2101, 'E_TYPE': 3829, 'E_MUT': 267, 'outside': 28, 'E_MOVE': 1145} sites {1: 773, 2: 307, 3: 60, 4: 5}
+c 188830 4d1f8c66d72abad33257af6b69faade3c545454ec66f1d5632d8a15a160d9136
+sanitize False gcc clang
+requests 18386 {0: 28, 1: 1236, 2: 649, 3: 267, 4: 2063, 5: 2101, 6: 502, 7: 551, 8: 70, 9: 9766, 12: 1153}
+sha256 d329dbf2c9af22c34a4c025d903436f09bcfb8fbb74f43f5c5a256a0a67eaa40
+c 188830 4d1f8c66d72abad33257af6b69faade3c545454ec66f1d5632d8a15a160d9136
+sanitize False gcc clang
+seed 2531 draws 100000 unique 91682 predicted 29479
+status {0: 32310, 1: 6409, 2: 1276, 3: 189, 4: 513, 5: 1215, 6: 249, 7: 5007, 8: 2, 10: 29893, 12: 14619} sites {1: 10179, 2: 3650, 3: 736, 4: 54}
+sha256 8b27d96c0a8df7e2ab17138860ca35ee0b3b113371cd9b5816e79d3c5f6e0772
+cases 8600 {'previous': 1326, 'matrix': 2000, 'nest': 3125, 'extra': 13, 'aliases': 4, 'sources': 4, 'outside': 28, 'manual': 32, 'move-matrix': 768, 'nested': 1280, 'special': 20}
+answers {'ok': 1230, 'E_ESCAPE': 2101, 'E_TYPE': 3829, 'E_MUT': 267, 'outside': 28, 'E_MOVE': 1145} sites {1: 773, 2: 307, 3: 60, 4: 5}
+c 188830 4d1f8c66d72abad33257af6b69faade3c545454ec66f1d5632d8a15a160d9136
+sanitize True gcc clang
+requests 18386 {0: 28, 1: 1236, 2: 649, 3: 267, 4: 2063, 5: 2101, 6: 502, 7: 551, 8: 70, 9: 9766, 12: 1153}
+sha256 d329dbf2c9af22c34a4c025d903436f09bcfb8fbb74f43f5c5a256a0a67eaa40
+c 188830 4d1f8c66d72abad33257af6b69faade3c545454ec66f1d5632d8a15a160d9136
+sanitize True gcc clang
+seed 2531 draws 100000 unique 91682 predicted 29479
+status {0: 32310, 1: 6409, 2: 1276, 3: 189, 4: 513, 5: 1215, 6: 249, 7: 5007, 8: 2, 10: 29893, 12: 14619} sites {1: 10179, 2: 3650, 3: 736, 4: 54}
+sha256 8b27d96c0a8df7e2ab17138860ca35ee0b3b113371cd9b5816e79d3c5f6e0772

@@ -23,11 +23,11 @@ def program():
     return prior.program() + (HERE / "flow.nova").read_text()
 
 
-def execute(runners, batch):
+def execute(runners, batch, request=HEADER):
     data = bytearray()
-    for text, limit, space, levels, room in batch:
+    for text, *limits in batch:
         raw = text.encode()
-        data.extend(HEADER.pack(len(raw), limit, space, levels, room))
+        data.extend(request.pack(len(raw), *limits))
         data.extend(raw)
     result = None
     for name, tool in runners.items():
@@ -40,7 +40,7 @@ def execute(runners, batch):
     return data, result
 
 
-def decode(raw):
+def decode(raw, *, moves=False):
     offset = 0
     while offset < len(raw):
         kind, at, want, got, n = HEADER.unpack_from(raw, offset)
@@ -48,7 +48,7 @@ def decode(raw):
         assert n <= (len(raw) - offset) // 8
         sources = struct.unpack_from(f"<{n}Q", raw, offset)
         offset += n * 8
-        assert bool(sources) == (kind == 1)
+        assert bool(sources) == (kind == 1 or moves and kind == 12)
         if kind in (0, 1, 9, 10, 11):
             assert (at, want, got) == (0, 0, 0)
         yield (kind, at, want, got), sources
