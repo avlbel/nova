@@ -18,6 +18,8 @@
 
 В [обновлённой сборке с --paths](REFS_SPAN.md) устранён прежний отказ на 168 передачах в цепочке. Проверка сохранённой серии — `python3 -S refs_span_time.py --match refs-span-results`.
 
+[Функции без результата в той же сборке](REFS_UNIT.md). Проверка задержки по сохранённой серии — `python3 -S refs_span_time.py --unit --match refs-unit-results`.
+
 В [опыте с двумя порядками обхода](RANK.md) проверяется совместная достижимость операторов. Быстрый тест — `python3 -S rank_check.py --smoke`.
 
 [Списки обращений](INDEX_PATHS.md) проверяются по каждому владельцу и его ссылкам. Быстро — `python3 -S index_check.py --smoke`.

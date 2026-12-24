@@ -51,4 +51,4 @@ for cc in gcc clang; do bash build_b4.sh --cc "$cc" "$out/$cc"; done
 cmp "$out/check" diagnostic-results/unit-moves.txt
 ```
 
-Следующий шаг — проверить эту стадию после отказа по профилю в отдельной сборке с --paths, включая время повторной команды.
+Позже [эту стадию подключили в сборке с --paths](REFS_UNIT.md).

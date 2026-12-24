@@ -38,6 +38,8 @@
 
 Для передачи массива внутри if используйте [сборку с --paths](bootstrap/REFS_PATHS.md). В bootstrap выполните `bash build_refs.sh --paths "$out/b4" "$out/path-refs"`. Включает вариант с --loans. При неизвестном ответе требуется полная проверка.
 
+Та же [сборка с --paths](bootstrap/REFS_UNIT.md) различает передачу исключительной ссылки на массив и копирование общей ссылки в функции без результата. Пустой returns_ref_from не доказывает отсутствия эффектов.
+
 Для [отдельной копии CLI с адаптером B3](bootstrap/STREAM_CYCLE.md) из bootstrap выполните `python3 -S stream_time.py --install "$out/combined"`. В новом каталоге запускайте nova01.py через Python. Обычная установка --places сохраняет прежний адаптер.
 
 ```sh

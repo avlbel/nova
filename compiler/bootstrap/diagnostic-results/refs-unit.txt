@@ -1,0 +1,41 @@
+gcc cross-kit, existing target and relocation ok
+clang cross-kit, existing target and relocation ok
+bad tool, missing kit, dangling link and invalid source refused
+commands 56 {'E_ESCAPE': 12, 'ok': 12, 'unknown': 32} 7d8321b09e307782141bc0b84abc8c9fdb25475a8a29eadcb5ec2593b6f0fffe
+sources 5190 {'frozen': 32, 'fork': 2548, 'nested': 1296, 'successive': 1296, 'extra': 18}
+answers {'E_BORROW': 3427, 'E_ESCAPE': 314, 'E_MOVE': 90, 'E_MUT': 1, 'E_TYPE': 808, 'ok': 543, 'outside': 7}
+commands 5190 {'E_BORROW': 3427, 'E_ESCAPE': 314, 'E_MOVE': 90, 'E_MUT': 1, 'E_TYPE': 808, 'ok': 543, 'unknown': 7} 0bddc8d83c3c4ce04c9f0d907b71395d41c39e5ec8ffd7bcb83425f73a76e3a3
+commands 11 {'E_BORROW': 4, 'E_MOVE': 4, 'ok': 3} e32504c41cb325e764c46305021409aba1d38d8e451299615c045741f1c87d77
+commands 8 {'E_MOVE': 4, 'ok': 3, 'unknown': 1} ed61a643a67f12378072fa8f81a983b299c1603b690aaab07668c0ca35399d36
+commands 56 {'E_ESCAPE': 12, 'E_MOVE': 16, 'ok': 28} f62bc632e78eeba2d1fc4fa2fdf2b9f50017d5e6fcfd387cd76f94558fc6af36
+commands 5033 {'E_MOVE': 2784, 'E_TYPE': 1028, 'ok': 1207, 'unknown': 14} 57fa6e5df8ba50bc18beb1d08d9d3804a03185fa333a1553040012beb0906599
+commands 96 {'E_BORROW': 48, 'E_MOVE': 16, 'ok': 32} 574e3409bebea7ab1ea6548bcfe62eb9b114b4b768864ec49cc93dfc3602dc44
+cases 8600 {'previous': 1326, 'matrix': 2000, 'nest': 3125, 'extra': 13, 'aliases': 4, 'sources': 4, 'outside': 28, 'manual': 32, 'move-matrix': 768, 'nested': 1280, 'special': 20}
+answers {'ok': 1230, 'E_ESCAPE': 2101, 'E_TYPE': 3829, 'E_MUT': 267, 'outside': 28, 'E_MOVE': 1145} sites {1: 773, 2: 307, 3: 60, 4: 5}
+loans 2536 {'E_BORROW': 1961, 'E_ESCAPE': 256, 'E_MOVE': 2, 'E_MUT': 1, 'E_TYPE': 155, 'ok': 157, 'outside': 4}
+commands 11136 {'E_BORROW': 1963, 'E_ESCAPE': 2357, 'E_MOVE': 1149, 'E_MUT': 268, 'E_TYPE': 3984, 'ok': 1388, 'unknown': 27} 3896aad8dacf1c5be83fa8b7907f1649b0dd842d7e68fceea1619c7e40f967c0
+commands 41 {'E_MOVE': 8, 'E_TYPE': 6, 'ok': 15, 'unknown': 12} 9c7969b3be6b125b3f178ffa1e0da4ce91154cbcfba31e90617e6d22eee840c9
+commands 7 {'E_BORROW': 5, 'unknown': 2} fc5c5c2fdbcdd2d3866c062322d89072c45391d9cd2559ec94fac91601d21548
+arguments and write errors ok
+C 303738 7053a08d4426620bada03749e5b3ee535bd5718fb1867d3d3681813c4e872580
+output limits 0 179 180
+sources 5190 {'frozen': 32, 'fork': 2548, 'nested': 1296, 'successive': 1296, 'extra': 18}
+answers {'E_BORROW': 3427, 'E_ESCAPE': 314, 'E_MOVE': 90, 'E_MUT': 1, 'E_TYPE': 808, 'ok': 543, 'outside': 7}
+commands 5190 {'E_BORROW': 3427, 'E_ESCAPE': 314, 'E_MOVE': 90, 'E_MUT': 1, 'E_TYPE': 808, 'ok': 543, 'unknown': 7} 0bddc8d83c3c4ce04c9f0d907b71395d41c39e5ec8ffd7bcb83425f73a76e3a3
+commands 11 {'E_BORROW': 4, 'E_MOVE': 4, 'ok': 3} e32504c41cb325e764c46305021409aba1d38d8e451299615c045741f1c87d77
+commands 8 {'E_MOVE': 4, 'ok': 3, 'unknown': 1} ed61a643a67f12378072fa8f81a983b299c1603b690aaab07668c0ca35399d36
+commands 56 {'E_ESCAPE': 12, 'E_MOVE': 16, 'ok': 28} f62bc632e78eeba2d1fc4fa2fdf2b9f50017d5e6fcfd387cd76f94558fc6af36
+commands 5033 {'E_MOVE': 2784, 'E_TYPE': 1028, 'ok': 1207, 'unknown': 14} 57fa6e5df8ba50bc18beb1d08d9d3804a03185fa333a1553040012beb0906599
+commands 96 {'E_BORROW': 48, 'E_MOVE': 16, 'ok': 32} 574e3409bebea7ab1ea6548bcfe62eb9b114b4b768864ec49cc93dfc3602dc44
+cases 8600 {'previous': 1326, 'matrix': 2000, 'nest': 3125, 'extra': 13, 'aliases': 4, 'sources': 4, 'outside': 28, 'manual': 32, 'move-matrix': 768, 'nested': 1280, 'special': 20}
+answers {'ok': 1230, 'E_ESCAPE': 2101, 'E_TYPE': 3829, 'E_MUT': 267, 'outside': 28, 'E_MOVE': 1145} sites {1: 773, 2: 307, 3: 60, 4: 5}
+loans 2536 {'E_BORROW': 1961, 'E_ESCAPE': 256, 'E_MOVE': 2, 'E_MUT': 1, 'E_TYPE': 155, 'ok': 157, 'outside': 4}
+commands 11136 {'E_BORROW': 1963, 'E_ESCAPE': 2357, 'E_MOVE': 1149, 'E_MUT': 268, 'E_TYPE': 3984, 'ok': 1388, 'unknown': 27} 3896aad8dacf1c5be83fa8b7907f1649b0dd842d7e68fceea1619c7e40f967c0
+commands 41 {'E_MOVE': 8, 'E_TYPE': 6, 'ok': 15, 'unknown': 12} 9c7969b3be6b125b3f178ffa1e0da4ce91154cbcfba31e90617e6d22eee840c9
+commands 7 {'E_BORROW': 5, 'unknown': 2} fc5c5c2fdbcdd2d3866c062322d89072c45391d9cd2559ec94fac91601d21548
+arguments and write errors ok
+seed 2581 draws 12000 unique 11975 {'parse': 3204, 'preserved': 3707, 'profile': 5064}
+sha256 0a06ff2b9acce764e6eeaf6607b77f83c73589aed4976578ddfbd211c9b92c30
+edits 11974 seed 2642
+seed 2642 draws 12000 unique 11974 {'extra': 4560, 'parse': 5491, 'preserved': 15, 'profile': 1908}
+sha256 b5ba97a2bbd840e9fa3a949c1d31949b86548e98926eb770b75cc3a8b848ed48
