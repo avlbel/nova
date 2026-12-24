@@ -24,6 +24,8 @@ import whole_host
 
 HERE = v.HERE
 DIGEST = "f7ba0574eaffad459510a232a9f6a6b232e839a320c5a0fbd955246f21cd230b"
+ADAPTER = "26a5980458ab324efce360099d6ccd5afee89b3730b158ce322e5042f5e6013f"
+REFERENCE = "29e7b8c531284ca20da72a9a8ccb193598b844b4"
 ROUNDS = 32
 SEED = 2753
 FIELDS = "cc order round name variant reps ns".split()
@@ -59,10 +61,28 @@ DIRECT = """        if op in ("literal", "id", "string", "none"):
 """
 
 
+def reference(name):
+    """Keep the original comparison independent of the installed decoder."""
+    expected = {"materialize.py": DIGEST, "tree_adapter.py": ADAPTER}[name]
+    raw = sp.check_output(
+        ["git", "-C", HERE, "show", f"{REFERENCE}:compiler/bootstrap/{name}"]
+    )
+    if sha256(raw).hexdigest() != expected:
+        raise ValueError(f"unexpected historical {name}")
+    return raw.decode()
+
+
+def classic(folder, *, scheduled=True):
+    # For archived experiments only. A normal --places build never calls Git.
+    source = reference("tree_adapter.py")
+    mode = "yes" if scheduled else "no"
+    source = source.replace("@BINDINGS@", mode).replace("@SCHEDULE@", mode)
+    (folder / "tree_adapter.py").write_text(source.replace("@MODULE@", tree_host.MODULE))
+    (folder / "materialize.py").write_text(reference("materialize.py"))
+
+
 def candidate():
-    source = (HERE / "materialize.py").read_text()
-    if sha256(source.encode()).hexdigest() != DIGEST:
-        raise ValueError("review the changed baseline before applying the experiment")
+    source = reference("materialize.py")
     start = source.index("        children = stack[")
     end = source.index('        elif op == "unary":\n') + len(
         '        elif op == "unary":\n'
@@ -80,7 +100,9 @@ def load(path):
 def variants(root):
     path = root / "direct.py"
     path.write_text(candidate())
-    return {"base": load(HERE / "materialize.py"), "direct": load(path)}
+    base = root / "base.py"
+    base.write_text(reference("materialize.py"))
+    return {"base": load(base), "direct": load(path)}
 
 
 def corrupt(module):
@@ -207,6 +229,7 @@ def measure(save, experiment=None):
         for cc in ("gcc", "clang"):
             folder = root / cc
             whole_host.build(folder, cc)
+            classic(folder)
             mod = load(folder / "tree_adapter.py")
             adapters = dict.fromkeys(mods, mod)
             if experiment:

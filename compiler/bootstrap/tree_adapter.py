@@ -21,6 +21,7 @@ except (ImportError, OSError) as exc:
 
 BINDINGS = "@BINDINGS@" == "yes"
 SCHEDULE = "@SCHEDULE@" == "yes"
+PACKED = "@PACKED@" == "yes"
 if BINDINGS:
     from bind_values import Targets
 
@@ -92,7 +93,7 @@ class Parser:
         heads = list(struct.iter_unpack("=6Q", h))
         fields = list(struct.iter_unpack("=3Q", f))
         statements = list(struct.iter_unpack("=8Q", s))
-        nodes = list(struct.iter_unpack("=5Q", e))
+        nodes = e if PACKED else list(struct.iter_unpack("=5Q", e))
         bodies, _ = restore(items, heads, statements, nodes, literals.__getitem__)
         self.records = {}
         self.entities = set()

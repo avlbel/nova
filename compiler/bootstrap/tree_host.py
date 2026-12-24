@@ -25,6 +25,7 @@ def build(
     c_source=None,
     bindings=False,
     schedule=False,
+    packed=False,
     generate=None,
 ):
     bindings = bindings or schedule
@@ -80,6 +81,7 @@ def build(
             )
         shutil.copyfile(v.HERE / "materialize.py", dst / "materialize.py")
         adapter = (v.HERE / "tree_adapter.py").read_text()
+        adapter = adapter.replace("@PACKED@", "yes" if packed else "no")
         adapter = adapter.replace("@SCHEDULE@", "yes" if schedule else "no")
         adapter = adapter.replace("@BINDINGS@", "yes" if bindings else "no")
         (dst / "tree_adapter.py").write_text(adapter.replace("@MODULE@", MODULE))

@@ -37,6 +37,33 @@ with tempfile.TemporaryDirectory() as work:
 """
         sp.run([sys.executable, "-S", "-c", code], cwd=LIB, check=True, timeout=30)
 
+    def test_installation_gate(self):
+        code = """
+from whole_summary import installation_gate
+
+docs = ("early", "bad4096", "program", "emit", "small")
+data = {}
+for stage in ("hot", "cli"):
+    for order in ("ab", "ba"):
+        for doc in docs:
+            for suffix in ("", "-clang"):
+                for key in ("places", "classic"):
+                    t = 0.95 if key == "places" else 1.0
+                    data[stage, order, doc, key + suffix] = [(t, 0, 0, 100)] * 32
+assert installation_gate(data, docs)
+k = ("hot", "ba", "emit", "places-clang")
+for t, peak in ((0.95000001, 100), (0.95, 101)):
+    data[k] = [(t, 0, 0, peak)] * 32
+    assert not installation_gate(data, docs)
+data[k] = [(0.95, 0, 0, 100)] * 32
+for doc in ("early", "bad4096", "small"):
+    for order in ("ab", "ba"):
+        data["cli", order, doc, "places"] = [(1.1000001, 0, 0, 100)] * 32
+        assert installation_gate(data, docs) == (doc != "small" or order == "ab")
+"""
+        sp.run([sys.executable, "-S", "-c", code], cwd=LIB, check=True,
+               stdout=sp.DEVNULL, timeout=30)
+
     def test_reference(self):
         p = sp.run(
             [sys.executable, "-S", LIB / "program_check.py", "--smoke"],

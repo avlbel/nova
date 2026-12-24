@@ -1,6 +1,11 @@
 """Transfer the Nova index arrays to the existing Python semantic checker."""
 
+import struct
+from itertools import islice
+
 from syntax01 import Node, prec
+
+NODE = struct.Struct("=5Q")
 
 OPS = "invalid none literal string id unary bind init record field index call binary".split()
 KINDS = "invalid var let while loop if return break continue assign do".split()
@@ -13,18 +18,33 @@ def canonical(items, lo, hi):
     )
 
 
-def decode(items, begin, end, words, literal):
+def decode(items, begin, end, words, literal, *, direct=False):
     """Use only the indices and arities, without a second grammar."""
     stack = []
     for kind, at, data, count, label in words:
         assert 1 <= kind < len(OPS) and begin <= at < end and count <= len(stack)
         op = OPS[kind]
         word, pos = items[at]
-        children = stack[len(stack) - count :]
-        del stack[len(stack) - count :]
-        args = [x for _, x in children]
-        if op != "record":
-            assert not any(key for key, _ in children)
+        # Records consume child labels. Other short expressions need
+        # neither a slice of the stack nor a temporary list of pairs.
+        if direct and op != "record" and count <= 2:
+            if count == 0:
+                args = []
+            elif count == 1:
+                key, child = stack.pop()
+                assert not key
+                args = [child]
+            else:
+                right_key, right = stack.pop()
+                left_key, left = stack.pop()
+                assert not left_key and not right_key
+                args = [left, right]
+        else:
+            children = stack[len(stack) - count :]
+            del stack[len(stack) - count :]
+            args = [x for _, x in children]
+            if op != "record":
+                assert not any(key for key, _ in children)
         if op not in ("unary", "init", "field", "binary"):
             assert data == 0
         if op == "none":
@@ -69,6 +89,14 @@ def decode(items, begin, end, words, literal):
 
 def restore(items, heads, stmts, nodes, literal):
     """Recover function bodies from the output alone. Keep end sites for checking."""
+    # The complete generator supplies contiguous native rows. Earlier
+    # profiles and the Python reference checks still pass a list of tuples.
+    packed = isinstance(nodes, bytes)
+    if packed:
+        words = NODE.iter_unpack(nodes)  # Reject a partial final row up front.
+        total = len(nodes) // NODE.size
+    else:
+        total = len(nodes)
     si = ni = 0
     ends = []
     bodies = {}
@@ -97,8 +125,9 @@ def restore(items, heads, stmts, nodes, literal):
             args = []
             for last in (x, y):
                 if last:
-                    assert ni < last <= len(nodes)
-                    args.append(decode(items, at, end, nodes[ni:last], literal))
+                    assert ni < last <= total
+                    rows = islice(words, last - ni) if packed else nodes[ni:last]
+                    args.append(decode(items, at, end, rows, literal, direct=packed))
                     ni = last
             if op in ("var", "let"):
                 typ = None
@@ -129,5 +158,7 @@ def restore(items, heads, stmts, nodes, literal):
                 assert stmts[stop][1] > body
                 stop += 1
             bodies[items[name][0]] = block(stop)
-    assert si == len(stmts) and ni == len(nodes)
+    assert si == len(stmts) and ni == total
+    if packed:
+        assert next(words, None) is None
     return bodies, ends
