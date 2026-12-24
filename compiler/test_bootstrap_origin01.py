@@ -59,3 +59,16 @@ class ReferenceDiagnostics(TestCase):
         self.assertIn("commands 32 {'E_ESCAPE': 4, 'E_MOVE': 6, 'E_TYPE': 10, 'ok': 12}", run.stdout)
         self.assertIn("commands 41 {'E_MOVE': 8, 'E_TYPE': 6, 'ok': 15, 'unknown': 12}", run.stdout)
         self.assertIn("arguments and write errors ok", run.stdout)
+
+    def test_reference_cost_evidence(self):
+        run = sp.run(
+            [sys.executable, "-S", LIB / "refs_time.py", "--match", LIB / "refs-results"],
+            text=True,
+            capture_output=True,
+            timeout=30,
+        )
+        self.assertEqual(run.returncode, 0, run.stderr)
+        for group in ("ok", "error", "retry"):
+            for order in ("ab", "ba"):
+                for key in ("gcc", "clang"):
+                    self.assertIn(f"\n{group} {order} {key} ", run.stdout)
