@@ -47,3 +47,15 @@ class ReferenceDiagnostics(TestCase):
         self.assertIn("sites {1: 773, 2: 307, 3: 60, 4: 5}", run.stdout)
         self.assertIn("requests 18386 {0: 28,", run.stdout)
         self.assertIn("9: 9766, 12: 1153}", run.stdout)
+
+    def test_reference_command(self):
+        run = sp.run(
+            [sys.executable, "-S", LIB / "refs_check.py", "--smoke"],
+            text=True,
+            capture_output=True,
+            timeout=120,
+        )
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn("commands 32 {'E_ESCAPE': 4, 'E_MOVE': 6, 'E_TYPE': 10, 'ok': 12}", run.stdout)
+        self.assertIn("commands 41 {'E_MOVE': 8, 'E_TYPE': 6, 'ok': 15, 'unknown': 12}", run.stdout)
+        self.assertIn("arguments and write errors ok", run.stdout)
