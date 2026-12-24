@@ -16,7 +16,8 @@ import verify as v
 
 
 def program():
-    names = ("paths.nova", "rank.nova", "indexed.nova", "span.nova", "unit_moves.nova")
+    names = ("paths.nova", "rank.nova", "indexed.nova", "span.nova", "unit_moves.nova",
+             "substitute.nova", "report_paths.nova")
     return loans.program() + "".join((v.HERE / name).read_text() for name in names)
 
 
@@ -136,6 +137,11 @@ def capacity(root, code):
     _, text, answer = next(
         row for row in path.cases.frozen() if row[2] and row[2][0] == "E_BORROW"
     )
+    check_capacity(root, text.encode(), answer)
+    check_capacity(root, *next(calls.frozen()))
+
+
+def check_capacity(root, raw, answer):
     size = len(refs.wire(answer)[1])
     target = root / "capacity"
     for room in (0, size - 1, size):
@@ -152,7 +158,7 @@ def capacity(root, code):
             ],
             check=True,
         )
-        refs.verify(target, text.encode(), answer if room == size else "output")
+        refs.verify(target, raw, answer if room == size else "output")
     print("output limits", 0, size - 1, size, flush=True)
 
 
@@ -203,8 +209,11 @@ def main():
         refs.replay(tools, extended())
         refs.replay(tools, pairs())
         refs.replay(tools, calls.frozen())
+        refs.replay(tools, calls.boundaries())
         refs.replay(tools, transfers(args.smoke))
         if not args.smoke:
+            refs.replay(tools, calls.matrix())
+            calls.io_checks(tools)
             refs.replay(tools, mixed())
             refs.replay(tools, previous())
             refs.replay(tools, refs.special())

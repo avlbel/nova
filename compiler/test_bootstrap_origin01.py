@@ -112,6 +112,7 @@ class ReferenceDiagnostics(TestCase):
         self.assertIn("commands 8 {'E_MOVE': 4, 'ok': 3, 'unknown': 1}", run.stdout)
         self.assertIn("commands 56 {'E_ESCAPE': 12, 'E_MOVE': 16, 'ok': 28}", run.stdout)
         self.assertIn("commands 48 {'E_ESCAPE': 16, 'E_TYPE': 8, 'ok': 24}", run.stdout)
+        self.assertIn("commands 41 {'E_TYPE': 2, 'ok': 13, 'unknown': 26}", run.stdout)
 
     def test_reference_continuation_rank(self):
         run = sp.run(

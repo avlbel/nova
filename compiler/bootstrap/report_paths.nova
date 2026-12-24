@@ -1,0 +1,29 @@
+// Append to loan.nova and substitute.nova. Only the two-function observer
+// returns a nonempty list of parameters from the caller on this path.
+fn report_paths(text: String, tokens: &Array<Token>, heads: &Array<Header>,
+                result: RefDecision, payload: &mut Array<usize>, atoms: &mut Array<usize>,
+                out: &mut Array<usize>, cap: usize) -> bool {
+    if heads.len != 2 || result.kind != 1 {
+        return report_loan(text, &tokens, result, &mut payload, &mut atoms, &mut out, cap)
+    }
+    if out.len != 0 || payload.len == 0 || atoms.len < payload.len { return false }
+    // A parameter token lies strictly between its function name and body.
+    // Use its declaration, not a spelling or the order of the two functions.
+    var caller = heads[0]
+    if payload[0] >= caller.body { caller = heads[1] }
+    report_sort(text, &tokens, &mut payload, &mut atoms)
+    if !report_text(&mut out, cap, "{\"prediction\":{\"function\":\"") { return false }
+    if !report_id(&mut out, cap, text, tokens[caller.name]) { return false }
+    if !report_text(&mut out, cap, "\",\"returns_ref_from\":[") { return false }
+    var i: usize = 0
+    while i < payload.len {
+        let p = payload[i]
+        if p <= caller.name || p >= caller.body { return false }
+        if i != 0 && !report_text(&mut out, cap, ",") { return false }
+        if !report_text(&mut out, cap, "\"") { return false }
+        if !report_id(&mut out, cap, text, tokens[p]) { return false }
+        if !report_text(&mut out, cap, "\"") { return false }
+        i = i + 1
+    }
+    return report_text(&mut out, cap, "]}}\n")
+}
