@@ -1,0 +1,21 @@
+loans 2536 {'E_BORROW': 1961, 'E_ESCAPE': 256, 'E_MOVE': 2, 'E_MUT': 1, 'E_TYPE': 155, 'ok': 157, 'outside': 4}
+commands 2536 {'unknown': 2536} 490bf2aada9bbc49df4b7843ca54febaf30101de512eb3002ddadf7011383d52
+loans 2536 {'E_BORROW': 1961, 'E_ESCAPE': 256, 'E_MOVE': 2, 'E_MUT': 1, 'E_TYPE': 155, 'ok': 157, 'outside': 4}
+commands 2536 {'E_BORROW': 1961, 'E_ESCAPE': 256, 'E_MOVE': 2, 'E_MUT': 1, 'E_TYPE': 155, 'ok': 157, 'unknown': 4} 411130cff6efe22ea59a6ae71c30c8e8f30672153cb6d16f3b862f40df18dc7f
+commands 7 {'E_BORROW': 5, 'unknown': 2} fc5c5c2fdbcdd2d3866c062322d89072c45391d9cd2559ec94fac91601d21548
+cases 8600 {'previous': 1326, 'matrix': 2000, 'nest': 3125, 'extra': 13, 'aliases': 4, 'sources': 4, 'outside': 28, 'manual': 32, 'move-matrix': 768, 'nested': 1280, 'special': 20}
+answers {'ok': 1230, 'E_ESCAPE': 2101, 'E_TYPE': 3829, 'E_MUT': 267, 'outside': 28, 'E_MOVE': 1145} sites {1: 773, 2: 307, 3: 60, 4: 5}
+commands 8600 {'E_BORROW': 1, 'E_ESCAPE': 2101, 'E_MOVE': 1146, 'E_MUT': 267, 'E_TYPE': 3829, 'ok': 1231, 'unknown': 25} 38170665e8d1547b5834fe7a6c4059da16f4cf5d6075e7be5ffa21a205adbf94
+commands 41 {'E_MOVE': 8, 'E_TYPE': 6, 'ok': 15, 'unknown': 12} 9c7969b3be6b125b3f178ffa1e0da4ce91154cbcfba31e90617e6d22eee840c9
+arguments and write errors ok
+C 223555 5bbfa2089d334b9a87638ea7bc0762881605d0a5c66ca01a0f84da89cb58e564
+output limits 0 178 179
+loans 2536 {'E_BORROW': 1961, 'E_ESCAPE': 256, 'E_MOVE': 2, 'E_MUT': 1, 'E_TYPE': 155, 'ok': 157, 'outside': 4}
+commands 2536 {'E_BORROW': 1961, 'E_ESCAPE': 256, 'E_MOVE': 2, 'E_MUT': 1, 'E_TYPE': 155, 'ok': 157, 'unknown': 4} 411130cff6efe22ea59a6ae71c30c8e8f30672153cb6d16f3b862f40df18dc7f
+commands 7 {'E_BORROW': 5, 'unknown': 2} fc5c5c2fdbcdd2d3866c062322d89072c45391d9cd2559ec94fac91601d21548
+cases 8600 {'previous': 1326, 'matrix': 2000, 'nest': 3125, 'extra': 13, 'aliases': 4, 'sources': 4, 'outside': 28, 'manual': 32, 'move-matrix': 768, 'nested': 1280, 'special': 20}
+answers {'ok': 1230, 'E_ESCAPE': 2101, 'E_TYPE': 3829, 'E_MUT': 267, 'outside': 28, 'E_MOVE': 1145} sites {1: 773, 2: 307, 3: 60, 4: 5}
+commands 8600 {'E_BORROW': 1, 'E_ESCAPE': 2101, 'E_MOVE': 1146, 'E_MUT': 267, 'E_TYPE': 3829, 'ok': 1231, 'unknown': 25} 38170665e8d1547b5834fe7a6c4059da16f4cf5d6075e7be5ffa21a205adbf94
+commands 41 {'E_MOVE': 8, 'E_TYPE': 6, 'ok': 15, 'unknown': 12} 9c7969b3be6b125b3f178ffa1e0da4ce91154cbcfba31e90617e6d22eee840c9
+arguments and write errors ok
+edits 2571 8000 7954 {'E_BORROW': 3084, 'E_ESCAPE': 440, 'E_MOVE': 96, 'E_MUT': 14, 'E_TYPE': 275, 'ok': 269, 'parse': 770, 'profile': 3006} e1c66f934ed26b42381b9cdb9aa06dbe66002ca60e9751f0553804a57e26a7e9

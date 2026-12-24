@@ -2,9 +2,16 @@
 # Build the optional reference observer with a trusted, existing B4 kit.
 set -euo pipefail
 usage() {
-    echo 'usage: bash build_refs.sh [--cc gcc|clang] KIT DEST' >&2
+    echo 'usage: bash build_refs.sh [--loans] [--cc gcc|clang] KIT DEST' >&2
     exit 2
 }
+extra=()
+driver=refs_driver.c
+if [[ ${1-} == --loans ]]; then
+    extra=(loan.nova)
+    driver=loan_driver.c
+    shift
+fi
 cc=gcc
 if [[ $# == 4 && $1 == --cc ]]; then
     cc=$2
@@ -22,8 +29,9 @@ cd "$(dirname -- "$0")"
 work=$(mktemp -d -- "$parent/.nova-refs.XXXXXXXXXX")
 trap 'rm -rf -- "$work"' EXIT
 cat lexer.nova names.nova fields.nova headers.nova literals.nova expr.nova \
-    program.nova bind.nova origin.nova precedence.nova flow.nova moves.nova report_ref.nova |
+    program.nova bind.nova origin.nova precedence.nova flow.nova moves.nova report_ref.nova "${extra[@]}" |
     bash "$kit/c11.sh" --diagnostics=json > "$work/lexer.c"
 cp refs_driver.c bridge.c probe_arrays.h "$work/"
-(cd "$work" && "$cc" -std=c11 -O2 -pedantic-errors refs_driver.c -o refs)
+if [[ $driver != refs_driver.c ]]; then cp "$driver" "$work/"; fi
+(cd "$work" && "$cc" -std=c11 -O2 -pedantic-errors "$driver" -o refs)
 ln -T -- "$work/refs" "$dest"

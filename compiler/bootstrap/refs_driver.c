@@ -1,11 +1,11 @@
-/* Optional, single-module forecast. The generated library owns the
-   decisions, source ordering, positions, messages and successful JSON. */
 #include "probe_arrays.h"
-
+#ifndef REF_ANALYZE
+#define REF_ANALYZE fn_transfer_flow
+#define REF_REPORT fn_report_ref
+#endif
 #ifdef NDEBUG
 #error Assertions required in the research driver
 #endif
-
 enum { INPUT = 131072 };
 #ifndef REF_OUTPUT
 #define REF_OUTPUT (16 * INPUT + 512)
@@ -55,7 +55,7 @@ static int forecast(NString text, size_t capacity) {
         ARRAY(events, Transfer, S_Transfer, stmts.len);
         ARRAY(payload, usize, size_t, size);
         S_TransferBudget limits={size,stmts.len,stmts.len,16*size,size};
-        S_RefDecision d=fn_transfer_flow(text,&tokens,&heads,&fields,&stmts,&nodes,
+        S_RefDecision d=REF_ANALYZE(text,&tokens,&heads,&fields,&stmts,&nodes,
             &targets,&roots,&atoms,&frames,&events,&payload,limits);
         RELEASE(events);
         RELEASE(frames);
@@ -63,7 +63,7 @@ static int forecast(NString text, size_t capacity) {
         reason=d.f_kind==0?"profile":"limit";
         if (d.f_kind && d.f_kind!=9) {
             ARRAY(out, usize, size_t, capacity);
-            if (fn_report_ref(text,&tokens,d,&payload,&atoms,&out,capacity)) {
+            if (REF_REPORT(text,&tokens,d,&payload,&atoms,&out,capacity)) {
                 status=0;
                 for (size_t i=0;i<out.len;i++) {
                     assert(out.data[i]<128);
