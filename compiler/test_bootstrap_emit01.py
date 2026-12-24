@@ -242,6 +242,25 @@ class Emitter(TestCase):
                 timeout=240,
             )
             self.assertEqual(p.returncode, 0, p.stderr)
+            # The normal --places installer must use its own decoder, without
+            # importing the benchmark scripts or patching the decoder source.
+            self.assertEqual((folder / "materialize.py").read_bytes(),
+                             (LIB / "materialize.py").read_bytes())
+            code = """
+import tree_adapter as adapter
+assert adapter.PACKED
+restore = adapter.restore
+sizes = []
+def observe(items, heads, stmts, nodes, literal):
+    assert isinstance(nodes, bytes)
+    sizes.append(len(nodes))
+    return restore(items, heads, stmts, nodes, literal)
+adapter.restore = observe
+adapter.Parser("fn f(){return}").parse()
+adapter.Parser("fn f(){a[0]=g(2-x)}").parse()
+assert sizes[0] == 0 and sizes[1] > 0 and sizes[1] % 40 == 0
+"""
+            sp.run([sys.executable, "-S", "-c", code], cwd=folder, check=True, timeout=30)
             # Check both complete units with a fresh invocation of stage one.
             prefix = b"".join(
                 (LIB / file).read_bytes()

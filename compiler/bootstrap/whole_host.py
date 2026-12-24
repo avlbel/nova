@@ -61,7 +61,9 @@ def build(folder, cc="gcc", sanitize=False):
                 raise ValueError("unexpected parser source")
             return generated
 
-        cli = tree_host.build(folder, cc, sanitize, schedule=True, generate=generate)
+        cli = tree_host.build(
+            folder, cc, sanitize, schedule=True, packed=True, generate=generate
+        )
         (folder / "definitions.c").write_text(code)
         (folder / "bootstrap.c").write_bytes((root / "lexer.c").read_bytes())
         (folder / "parser.c").write_text(generated)

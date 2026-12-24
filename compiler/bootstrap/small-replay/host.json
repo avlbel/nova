@@ -1,0 +1,79 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": [
+    0
+  ],
+  "python": "3.12.14",
+  "versions": [
+    "gcc (Debian 14.2.0-19) 14.2.0",
+    "Debian clang version 19.1.7 (3+b1)"
+  ],
+  "revision": "b1246dbeac3ed087c5b53d989479a97c21c043f8",
+  "build": [
+    [
+      "python",
+      33620899,
+      0
+    ],
+    [
+      "classic",
+      8740308089,
+      76832
+    ],
+    [
+      "places",
+      9037829834,
+      76832
+    ],
+    [
+      "classic-clang",
+      7499929292,
+      72488
+    ],
+    [
+      "places-clang",
+      7677740986,
+      72488
+    ]
+  ],
+  "seed": 2241,
+  "rounds": 32,
+  "docs": {
+    "small": {
+      "size": 41,
+      "source": "aee796e2573affecc85951c88720fa4275ffc66304dbadf2cbc43d7f51b48d04",
+      "hot": "553bc671582874be48371426836a4f8642c75272e58aabb9e6f398bac16d57cd",
+      "cli": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "units": {
+    "python": {
+      "python": "608f332ed5c25524a07f44c31551cd6bcdcd51b0c0e9bb0e4fe86eb54a152531",
+      "extension": null
+    },
+    "classic": {
+      "python": "242ee3460b562b54b8d58c96a13567fa60cc7d016b0e9c7472aaa4c0e3416691",
+      "extension": "1ab9749b4a0a8c161c34b4e764c1fd71a4838ca2e338f0ec96256e704619fdb7"
+    },
+    "places": {
+      "python": "70dff0f53e3ba3a83d4af1a924b985404b9c163082a99d10314ebbd0b96f668c",
+      "extension": "1ab9749b4a0a8c161c34b4e764c1fd71a4838ca2e338f0ec96256e704619fdb7"
+    },
+    "classic-clang": {
+      "python": "242ee3460b562b54b8d58c96a13567fa60cc7d016b0e9c7472aaa4c0e3416691",
+      "extension": "4f35a4987d2d8ceb2d69f5ef415aa73b591fbf6d33b2fb101e2fea3a274d3f34"
+    },
+    "places-clang": {
+      "python": "70dff0f53e3ba3a83d4af1a924b985404b9c163082a99d10314ebbd0b96f668c",
+      "extension": "4f35a4987d2d8ceb2d69f5ef415aa73b591fbf6d33b2fb101e2fea3a274d3f34"
+    },
+    "oldcopy": {
+      "python": "242ee3460b562b54b8d58c96a13567fa60cc7d016b0e9c7472aaa4c0e3416691",
+      "extension": "1ab9749b4a0a8c161c34b4e764c1fd71a4838ca2e338f0ec96256e704619fdb7"
+    },
+    "newcpy": {
+      "python": "70dff0f53e3ba3a83d4af1a924b985404b9c163082a99d10314ebbd0b96f668c",
+      "extension": "1ab9749b4a0a8c161c34b4e764c1fd71a4838ca2e338f0ec96256e704619fdb7"
+    }
+  }
+}

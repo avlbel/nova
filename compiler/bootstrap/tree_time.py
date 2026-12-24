@@ -43,6 +43,7 @@ WITH_PUSH = (
     "readers-clang", "forward-clang", "stores-clang", "push-clang",
 )
 WITH_PLACES = ("python", "push", "places", "push-clang", "places-clang")
+WITH_INSTALLED = ("python", "classic", "places", "classic-clang", "places-clang")
 WITH_STREAM = (
     "python", "places", "direct", "both", "places-clang", "direct-clang", "both-clang",
 )
@@ -50,7 +51,7 @@ WITH_ARRAYS = (
     "python", "readers", "forward", "stores", "push", "places",
     "readers-clang", "forward-clang", "stores-clang", "push-clang", "places-clang",
 )
-MIXED = (WITH_EMIT, WITH_RECORDS, WITH_CALLS, WITH_VIEWS, WITH_READERS, WITH_FORWARD, WITH_STORES, WITH_PUSH, WITH_PLACES, WITH_ARRAYS, WITH_STREAM)
+MIXED = (WITH_EMIT, WITH_RECORDS, WITH_CALLS, WITH_VIEWS, WITH_READERS, WITH_FORWARD, WITH_STORES, WITH_PUSH, WITH_PLACES, WITH_ARRAYS, WITH_STREAM, WITH_INSTALLED)
 WITH_BINDINGS = ("python", "tree", "bound", "clang", "bound-clang")
 OLD = "19e01ed9148bc0c98162064466a2161e2ea70af8"
 DIGEST = "7d37cba96e37ac61bd1db163b2c60cd3c0bc02eb6045cd87af3591c4b5134030"
@@ -103,6 +104,12 @@ def install(root, keys):
         start = perf_counter_ns()
         if k in ("python", "lexer"):
             cli = host.build(folder, "gcc" if k == "lexer" else None)
+        elif k.removesuffix("-clang") == "classic":
+            import transfer_time
+            import whole_host
+
+            cli = whole_host.build(folder, "clang" if k.endswith("-clang") else "gcc")
+            transfer_time.classic(folder)
         elif k.removesuffix("-clang") in ("direct", "both"):
             import stream_time
 
@@ -125,6 +132,10 @@ def install(root, keys):
                 push=k.startswith("push"),
                 places=k.startswith("places"),
             )
+            if k.startswith("places") and keys != WITH_INSTALLED:
+                import transfer_time
+
+                transfer_time.classic(folder)
         else:
             cc = "gcc" if k in ("tree", "old", "bound", "plan") else "clang"
             adapter = baseline if k in ("old", "prior") else None
@@ -179,6 +190,34 @@ def measure(folder, stage, name, length):
     return 1, wall, int(rss), sha256(output).hexdigest(), 0, 0
 
 
+def installed_hashes(root):
+    # Compare independently built installations, before the first warm-up.
+    # A single change outside the Python node decoder invalidates the pair.
+    result = {}
+    changed = {"materialize.py", "tree_adapter.py"}
+    for suffix in ("", "-clang"):
+        pair = []
+        for variant in ("classic", "places"):
+            folder = root / (variant + suffix)
+            files = {
+                str(p.relative_to(folder)): sha256(p.read_bytes()).hexdigest()
+                for p in sorted(folder.rglob("*"))
+                if p.is_file() and "__pycache__" not in p.parts
+            }
+            assert {"parser.c", "bootstrap.c", "definitions.c", "emit"} <= files.keys()
+            assert tree_host.MODULE in files
+            pair.append(files)
+            result[folder.name] = {k: files[k] for k in sorted(changed)}
+        old, new = pair
+        assert old.keys() == new.keys()
+        diff = {k for k in old if old[k] != new[k]}
+        assert diff == changed, diff
+        result["shared" + suffix] = sha256(
+            json.dumps({k: old[k] for k in old if k not in changed}, sort_keys=True).encode()
+        ).hexdigest()
+    return result
+
+
 def run(root, save, rounds, keys=KEYS):
     assert len(os.sched_getaffinity(0)) == 1
     docs = {k: s.encode() for k, s in inputs(keys).items()}
@@ -194,6 +233,15 @@ def run(root, save, rounds, keys=KEYS):
         rounds=rounds,
         docs={},
     )
+    if keys == WITH_INSTALLED:
+        import transfer_time
+
+        env["reference"] = transfer_time.REFERENCE
+        env["versions"] = [
+            sp.check_output([cc, "--version"], text=True).splitlines()[0]
+            for cc in ("gcc", "clang")
+        ]
+        env["installed"] = installed_hashes(root)
     for name, data in docs.items():
         doc = env["docs"][name] = dict(size=len(data), source=sha256(data).hexdigest())
         for key in keys:
@@ -247,6 +295,16 @@ def verify(save, rounds, keys=KEYS):
     env = json.loads((save / "host.json").read_text())
     assert len(env["cpu"]) == 1 and env["rounds"] == rounds and env["seed"] == ht.SEED
     assert [row[0] for row in env["build"]] == list(keys)
+    if keys == WITH_INSTALLED:
+        import transfer_time
+
+        assert env["reference"] == transfer_time.REFERENCE
+        files = env["installed"]
+        for key in ("classic", "places"):
+            assert files[key] == files[key + "-clang"]
+        assert files["classic"]["materialize.py"] == transfer_time.DIGEST
+        assert files["classic"].keys() == files["places"].keys() == {"tree_adapter.py", "materialize.py"}
+        assert all(files["classic"][k] != files["places"][k] for k in files["classic"])
     docs = env["docs"]
     samples = inputs(keys)
     if keys in MIXED and sha256(samples["emit"].encode()).hexdigest() != docs["emit"]["source"]:
@@ -323,6 +381,8 @@ def verify(save, rounds, keys=KEYS):
                         targets.append(
                             (k.replace("push", "stores"), k + "-stores")
                         )
+                    if keys == WITH_INSTALLED and k.startswith("places"):
+                        targets.append((k.replace("places", "classic"), k + "-classic"))
                     if keys == WITH_STREAM and k.startswith(("both", "direct")):
                         name_part = k.removesuffix("-clang")
                         targets.append((k.replace(name_part, "places"), k + "-places"))
@@ -383,6 +443,7 @@ if __name__ == "__main__":
     mode.add_argument("--push", action="store_true", help="compare bounded array append")
     mode.add_argument("--places", action="store_true", help="compare complete and partial generation")
     mode.add_argument("--arrays", action="store_true", help="compare all B4 array stages")
+    mode.add_argument("--installed", action="store_true", help="compare installed --places with the original decoder")
     mode.add_argument("--stream", action="store_true", help="compare B3 decoder variants on --places")
     args = p.parse_args()
     keys = WITH_OLD if args.sparse else WITH_BINDINGS if args.bindings else KEYS
@@ -410,6 +471,8 @@ if __name__ == "__main__":
         keys = WITH_ARRAYS
     if args.stream:
         keys = WITH_STREAM
+    if args.installed:
+        keys = WITH_INSTALLED
     rounds = 1 if args.small else ROUNDS
     if args.new:
         with tempfile.TemporaryDirectory() as work:
