@@ -1,0 +1,63 @@
+commands 11 {'unknown': 11} c91ee53af9973010960e6c74f2e790f17cbc83b87482a3a55e4a22d81fb57737
+gcc cross-kit, existing target and relocation ok
+clang cross-kit, existing target and relocation ok
+bad tool, missing kit, dangling link and invalid source refused
+sources 5190 {'frozen': 32, 'fork': 2548, 'nested': 1296, 'successive': 1296, 'extra': 18}
+answers {'E_BORROW': 3427, 'E_ESCAPE': 314, 'E_MOVE': 90, 'E_MUT': 1, 'E_TYPE': 808, 'ok': 543, 'outside': 7}
+commands 5190 {'E_BORROW': 3427, 'E_ESCAPE': 314, 'E_MOVE': 90, 'E_MUT': 1, 'E_TYPE': 808, 'ok': 543, 'unknown': 7} 0bddc8d83c3c4ce04c9f0d907b71395d41c39e5ec8ffd7bcb83425f73a76e3a3
+commands 11 {'E_BORROW': 4, 'E_MOVE': 4, 'ok': 3} e32504c41cb325e764c46305021409aba1d38d8e451299615c045741f1c87d77
+commands 8 {'E_MOVE': 4, 'ok': 3, 'unknown': 1} ed61a643a67f12378072fa8f81a983b299c1603b690aaab07668c0ca35399d36
+commands 56 {'E_ESCAPE': 12, 'E_MOVE': 16, 'ok': 28} f62bc632e78eeba2d1fc4fa2fdf2b9f50017d5e6fcfd387cd76f94558fc6af36
+commands 48 {'E_ESCAPE': 16, 'E_TYPE': 8, 'ok': 24} cbf04483bc64b32c9f62f4d8cdff0a7d32c91ebb87ffae07dfd084926c7f6a79
+commands 41 {'E_TYPE': 2, 'ok': 13, 'unknown': 26} 6ff62ac5082f3c39663ca37a80bc9ccad42492f45985b8c8f37af992eaf27440
+commands 11 {'E_TYPE': 4, 'ok': 7} 00d43ec90ed9928f32aa3678198b1b7c629b1c01dd5118920a1fa64938e0d0c7
+commands 5033 {'E_MOVE': 2784, 'E_TYPE': 1028, 'ok': 1207, 'unknown': 14} 57fa6e5df8ba50bc18beb1d08d9d3804a03185fa333a1553040012beb0906599
+commands 4680 {'E_ESCAPE': 672, 'E_TYPE': 2880, 'ok': 1128} bca9fb562ef3d28169b8cc4239873b97b205baf0e68ae42d1c1b21f8b0939ef4
+named write and input errors ok
+commands 4608 {'E_TYPE': 2070, 'ok': 2538} dc0f03e19bf33683f7ff865c24aac98d50b7791d1e09a0bde2257cd6d8c7ccca
+commands 45 {'E_TYPE': 1, 'ok': 10, 'unknown': 34} bfee047605ff2097d3de796e3d84127d1b14e0c386744a1ddbb22b626641cf91
+record write and input errors ok
+commands 96 {'E_BORROW': 48, 'E_MOVE': 16, 'ok': 32} 574e3409bebea7ab1ea6548bcfe62eb9b114b4b768864ec49cc93dfc3602dc44
+cases 8600 {'previous': 1326, 'matrix': 2000, 'nest': 3125, 'extra': 13, 'aliases': 4, 'sources': 4, 'outside': 28, 'manual': 32, 'move-matrix': 768, 'nested': 1280, 'special': 20}
+answers {'ok': 1230, 'E_ESCAPE': 2101, 'E_TYPE': 3829, 'E_MUT': 267, 'outside': 28, 'E_MOVE': 1145} sites {1: 773, 2: 307, 3: 60, 4: 5}
+loans 2536 {'E_BORROW': 1961, 'E_ESCAPE': 256, 'E_MOVE': 2, 'E_MUT': 1, 'E_TYPE': 155, 'ok': 157, 'outside': 4}
+commands 11136 {'E_BORROW': 1963, 'E_ESCAPE': 2357, 'E_MOVE': 1149, 'E_MUT': 268, 'E_TYPE': 3984, 'ok': 1388, 'unknown': 27} 3896aad8dacf1c5be83fa8b7907f1649b0dd842d7e68fceea1619c7e40f967c0
+commands 41 {'E_MOVE': 8, 'E_TYPE': 6, 'ok': 15, 'unknown': 12} 9c7969b3be6b125b3f178ffa1e0da4ce91154cbcfba31e90617e6d22eee840c9
+commands 7 {'E_BORROW': 5, 'unknown': 2} fc5c5c2fdbcdd2d3866c062322d89072c45391d9cd2559ec94fac91601d21548
+arguments and write errors ok
+C 351050 086d212c1c93f522957eb1fe198677a3bd03cfaa16bb67d863fe1deefb7e4a69
+output limits 0 179 180
+output limits 0 56 57
+output limits 0 45 46
+sources 5190 {'frozen': 32, 'fork': 2548, 'nested': 1296, 'successive': 1296, 'extra': 18}
+answers {'E_BORROW': 3427, 'E_ESCAPE': 314, 'E_MOVE': 90, 'E_MUT': 1, 'E_TYPE': 808, 'ok': 543, 'outside': 7}
+commands 5190 {'E_BORROW': 3427, 'E_ESCAPE': 314, 'E_MOVE': 90, 'E_MUT': 1, 'E_TYPE': 808, 'ok': 543, 'unknown': 7} 0bddc8d83c3c4ce04c9f0d907b71395d41c39e5ec8ffd7bcb83425f73a76e3a3
+commands 11 {'E_BORROW': 4, 'E_MOVE': 4, 'ok': 3} e32504c41cb325e764c46305021409aba1d38d8e451299615c045741f1c87d77
+commands 8 {'E_MOVE': 4, 'ok': 3, 'unknown': 1} ed61a643a67f12378072fa8f81a983b299c1603b690aaab07668c0ca35399d36
+commands 56 {'E_ESCAPE': 12, 'E_MOVE': 16, 'ok': 28} f62bc632e78eeba2d1fc4fa2fdf2b9f50017d5e6fcfd387cd76f94558fc6af36
+commands 48 {'E_ESCAPE': 16, 'E_TYPE': 8, 'ok': 24} cbf04483bc64b32c9f62f4d8cdff0a7d32c91ebb87ffae07dfd084926c7f6a79
+commands 41 {'E_TYPE': 2, 'ok': 13, 'unknown': 26} 6ff62ac5082f3c39663ca37a80bc9ccad42492f45985b8c8f37af992eaf27440
+commands 11 {'E_TYPE': 4, 'ok': 7} 00d43ec90ed9928f32aa3678198b1b7c629b1c01dd5118920a1fa64938e0d0c7
+commands 5033 {'E_MOVE': 2784, 'E_TYPE': 1028, 'ok': 1207, 'unknown': 14} 57fa6e5df8ba50bc18beb1d08d9d3804a03185fa333a1553040012beb0906599
+commands 4680 {'E_ESCAPE': 672, 'E_TYPE': 2880, 'ok': 1128} bca9fb562ef3d28169b8cc4239873b97b205baf0e68ae42d1c1b21f8b0939ef4
+named write and input errors ok
+commands 4608 {'E_TYPE': 2070, 'ok': 2538} dc0f03e19bf33683f7ff865c24aac98d50b7791d1e09a0bde2257cd6d8c7ccca
+commands 45 {'E_TYPE': 1, 'ok': 10, 'unknown': 34} bfee047605ff2097d3de796e3d84127d1b14e0c386744a1ddbb22b626641cf91
+record write and input errors ok
+commands 96 {'E_BORROW': 48, 'E_MOVE': 16, 'ok': 32} 574e3409bebea7ab1ea6548bcfe62eb9b114b4b768864ec49cc93dfc3602dc44
+cases 8600 {'previous': 1326, 'matrix': 2000, 'nest': 3125, 'extra': 13, 'aliases': 4, 'sources': 4, 'outside': 28, 'manual': 32, 'move-matrix': 768, 'nested': 1280, 'special': 20}
+answers {'ok': 1230, 'E_ESCAPE': 2101, 'E_TYPE': 3829, 'E_MUT': 267, 'outside': 28, 'E_MOVE': 1145} sites {1: 773, 2: 307, 3: 60, 4: 5}
+loans 2536 {'E_BORROW': 1961, 'E_ESCAPE': 256, 'E_MOVE': 2, 'E_MUT': 1, 'E_TYPE': 155, 'ok': 157, 'outside': 4}
+commands 11136 {'E_BORROW': 1963, 'E_ESCAPE': 2357, 'E_MOVE': 1149, 'E_MUT': 268, 'E_TYPE': 3984, 'ok': 1388, 'unknown': 27} 3896aad8dacf1c5be83fa8b7907f1649b0dd842d7e68fceea1619c7e40f967c0
+commands 41 {'E_MOVE': 8, 'E_TYPE': 6, 'ok': 15, 'unknown': 12} 9c7969b3be6b125b3f178ffa1e0da4ce91154cbcfba31e90617e6d22eee840c9
+commands 7 {'E_BORROW': 5, 'unknown': 2} fc5c5c2fdbcdd2d3866c062322d89072c45391d9cd2559ec94fac91601d21548
+arguments and write errors ok
+seed 2581 draws 12000 unique 11975 {'parse': 3204, 'preserved': 3707, 'profile': 5064}
+sha256 0a06ff2b9acce764e6eeaf6607b77f83c73589aed4976578ddfbd211c9b92c30
+edits 11974 seed 2642
+seed 2642 draws 12000 unique 11974 {'parse': 5491, 'preserved': 4575, 'profile': 1908}
+sha256 3f99c473d93208fb0873f4a2b27e3f370394490d78320f97d48b65130fb5ce66
+seed 2671 draws 30000 unique 29875 {'parse': 16108, 'preserved': 10473, 'profile': 3294}
+sha256 ded4913f529e6e89d71dcfbe957e53cbb4c3ff22441261c56f72f2c2766a404a
+files 120 {'bind': 6, 'ok': 1, 'parse': 2, 'profile': 111} 8cadb4933c31347478114a637b4b11132c2039296d09a45b0544fc988a045eb5
+edits 29919 {'E_TYPE': 4712, 'ok': 5793, 'parse': 16313, 'profile': 3101} 167804b48131b48d871e9ad4fb0149ce7b42fdbf8103a9d3df87eeb6df04c6c7

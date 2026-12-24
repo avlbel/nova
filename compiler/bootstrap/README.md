@@ -26,7 +26,7 @@
 
 [Именованный ответ в --paths](REFS_CALLS.md) для двух функций. Проверка сохранённой серии c повторами и ценой фильтрации — `python3 -S refs_calls_time.py --match refs-calls-results`.
 
-[Проверка всех файлов проекта](REFS_CORPUS.md) не нашла подходящих пар. [Одна функция и структуры](RECORD_ROOTS.md) — отдельная проверка на Nova. Быстрый запуск `python3 -S record_roots_check.py --smoke`. К команде refs она пока не подключена.
+[Проверка всех файлов проекта](REFS_CORPUS.md) не нашла подходящих пар. [Одна функция и структуры](RECORD_ROOTS.md) — проход на Nova. [Перенесён в --paths](REFS_RECORDS.md). Получен один новый ответ на неизменённых файлах. Проверка серии — `python3 -S refs_calls_time.py --records --match refs-records-results`.
 
 В [опыте с двумя порядками обхода](RANK.md) проверяется совместная достижимость операторов. Быстрый тест — `python3 -S rank_check.py --smoke`.
 
