@@ -17,4 +17,7 @@ class ReferenceDiagnostics(TestCase):
         )
         self.assertEqual(run.returncode, 0, run.stderr)
         self.assertIn("mutability first would change 256 of 1152", run.stdout)
-        self.assertIn("requests 2684", run.stdout)
+        # 1357 cases include 28 structural exclusions and 3 out-of-range literals.
+        # Only the remaining 1326 are repeated with one missing slot.
+        self.assertIn("requests 2683 {0: 31,", run.stdout)
+        self.assertIn("9: 1326}", run.stdout)

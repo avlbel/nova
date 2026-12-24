@@ -25,17 +25,29 @@ int main(void) {
         S_BodyBudget cap={size,size,size};
         S_Step parsed=fn_parse_file(text,&tokens,&codes,&heads,&fields,&slots,&local,
                                     &stmts,&nodes,&stack,budget,cap);
-        assert(parsed.f_status==0);
         RELEASE(stack);
         ARRAY(targets, usize, size_t, size);
         ARRAY(work, Active, S_Active, space);
-        S_Step b=fn_bind_names(text,&tokens,&codes,&heads,&fields,&slots,&local,
-                                &stmts,&nodes,&targets,&work,size,space);
-        assert(b.f_status==0);
+        S_Step b=parsed;
+        if (!parsed.f_status)
+            b=fn_bind_names(text,&tokens,&codes,&heads,&fields,&slots,&local,
+                            &stmts,&nodes,&targets,&work,size,space);
         ARRAY(roots, Origin, S_Origin, lim);
+#ifdef CHECK_PRECEDENCE
+        ARRAY(atoms, usize, size_t, lim);
+        /* Codes 10 and 11 belong only to the probe, before ref_first. */
+        S_RefDecision out={0};
+        if (b.f_status) out.f_kind=parsed.f_status?10:11;
+        else out=fn_ref_first(text,&tokens,&heads,&fields,&stmts,&nodes,
+                              &targets,&roots,&atoms,lim);
+        size_t row[]={out.f_kind,out.f_at,out.f_want,out.f_got};
+        RELEASE(atoms);
+#else
+        assert(b.f_status==0);
         S_Origin out=fn_return_origin(text,&tokens,&heads,&fields,&stmts,&nodes,
                                       &targets,&roots,lim);
         size_t row[]={out.f_kind,out.f_name,out.f_at};
+#endif
         assert(fwrite(row,sizeof(row),1,stdout)==1);
         RELEASE(roots);
         RELEASE(work);
