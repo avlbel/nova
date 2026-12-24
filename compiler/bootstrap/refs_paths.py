@@ -12,6 +12,7 @@ import names_check
 import path_check as path
 import refs_check as refs
 import refs_calls as calls
+import refs_records as records
 import verify as v
 
 
@@ -139,6 +140,7 @@ def capacity(root, code):
     )
     check_capacity(root, text.encode(), answer)
     check_capacity(root, *next(calls.frozen()))
+    check_capacity(root, *next(records.prepared(records.cases.directed())))
 
 
 def check_capacity(root, raw, answer):
@@ -210,10 +212,14 @@ def main():
         refs.replay(tools, pairs())
         refs.replay(tools, calls.frozen())
         refs.replay(tools, calls.boundaries())
+        refs.replay(tools, records.prepared(records.cases.directed()))
         refs.replay(tools, transfers(args.smoke))
         if not args.smoke:
             refs.replay(tools, calls.matrix())
             calls.io_checks(tools)
+            refs.replay(tools, records.prepared(records.cases.matrix()))
+            refs.replay(tools, records.boundaries())
+            records.io_checks(tools)
             refs.replay(tools, mixed())
             refs.replay(tools, previous())
             refs.replay(tools, refs.special())
