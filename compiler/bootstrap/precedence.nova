@@ -1,0 +1,129 @@
+// Append to origin.nova after a successful B3 parse and bind_names.
+// A prediction about the full checker, never permission to generate code.
+// 0 unsupported, 1 parameter, 2 push argument type, 3 immutable receiver,
+// 4 return type, 5 local escape, 9 scratch capacity. At is a token index.
+struct RefDecision {
+    kind: usize
+    at: usize
+    want: usize
+    got: usize
+}
+
+fn ref_decision(kind: usize, at: usize, want: usize, got: usize) -> RefDecision {
+    return RefDecision { kind: kind, at: at, want: want, got: got }
+}
+
+fn ref_atom(text: String, t: Token) -> usize {
+    if origin_atom(text, t, false) { return 1 }
+    if origin_atom(text, t, true) { return 2 }
+    return 0
+}
+
+fn ref_literal(text: String, t: Token) -> usize {
+    if origin_literal(text, t, false) { return 1 }
+    if origin_literal(text, t, true) { return 2 }
+    return 0
+}
+
+// Validate even after a pending error. A later unsupported statement
+// invalidates the profile assumption behind the entire prediction.
+fn ref_push(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
+            targets: &Array<usize>, roots: &Array<Origin>, atoms: &Array<usize>,
+            start: usize, s: Stmt) -> RefDecision {
+    let bad = ref_decision(0, 0, 0, 0)
+    let id = nodes[start]
+    if s.one != start + 4 || id.kind != 4 || targets[id.at] == 0 { return bad }
+    let field = nodes[start + 1]
+    let arg = nodes[start + 2]
+    let call = nodes[start + 3]
+    if field.kind != 9 || !spells(text, tokens[field.data], "push") { return bad }
+    if arg.kind != 2 || call.kind != 11 || call.count != 2 { return bad }
+    let source = targets[id.at] - 1
+    if roots[source].kind != 4 { return bad }
+    let got = ref_literal(text, tokens[arg.at])
+    if got == 0 { return bad }
+    let want = atoms[source]
+    if got != want { return ref_decision(2, arg.at, want, got) }
+    if spells(text, tokens[source - 1], "let") { return ref_decision(3, call.at, 0, 0) }
+    return ref_decision(1, 0, 0, 0)
+}
+
+fn ref_first(text: String, tokens: &Array<Token>, heads: &Array<Header>,
+             fields: &Array<Field>, stmts: &Array<Stmt>, nodes: &Array<Expr>,
+             targets: &Array<usize>, roots: &mut Array<Origin>, atoms: &mut Array<usize>,
+             limit: usize) -> RefDecision {
+    if roots.len != 0 || atoms.len != 0 || limit < tokens.len { return ref_decision(9, 0, 0, 0) }
+    let bad = ref_decision(0, 0, 0, 0)
+    if heads.len != 1 || stmts.len == 0 { return bad }
+    let h = heads[0]
+    if h.result == 0 || h.body != h.result + 2 || !spells(text, tokens[h.result], "&") { return bad }
+    let result = ref_atom(text, tokens[h.result + 1])
+    if result == 0 { return bad }
+    while roots.len < tokens.len {
+        roots.push(origin(0, 0, 0))
+        atoms.push(0)
+    }
+    var i: usize = 0
+    while i < fields.len {
+        let p = fields[i]
+        if !spells(text, tokens[p.begin], "&") { return bad }
+        if p.end == p.begin + 2 {
+            roots[p.name] = origin(1, p.name, 0)
+            atoms[p.name] = ref_atom(text, tokens[p.begin + 1])
+        } else {
+            if p.end != p.begin + 5 || !spells(text, tokens[p.begin + 1], "Array") { return bad }
+            roots[p.name] = origin(5, p.name, 0)
+            atoms[p.name] = ref_atom(text, tokens[p.begin + 3])
+        }
+        if atoms[p.name] == 0 { return bad }
+        i = i + 1
+    }
+    var pending = bad
+    var j: usize = 0
+    var first: usize = 0
+    while j < stmts.len {
+        let s = stmts[j]
+        if s.one == 0 || s.two != 0 || s.ty != 0 { return bad }
+        let base = nodes[first]
+        if s.kind == 6 {
+            if j + 1 != stmts.len { return bad }
+            let ref = origin_ref(text, &tokens, &nodes, &targets, &roots, first, s.one)
+            if ref.kind == 0 { return bad }
+            if pending.kind != 0 { return pending }
+            let got = atoms[ref.name]
+            if result != got { return ref_decision(4, nodes[s.one - 1].at, result, got) }
+            if ref.kind == 2 { return ref_decision(5, s.at, 0, 0) }
+            return ref_decision(1, ref.name, 0, 0)
+        }
+        if s.kind == 10 {
+            let check = ref_push(text, &tokens, &nodes, &targets, &roots, &atoms, first, s)
+            if check.kind == 0 { return bad }
+            if pending.kind == 0 && check.kind != 1 { pending = check }
+        } else {
+            if s.kind != 1 && s.kind != 2 { return bad }
+            let name = s.at + 1
+            if targets[name] != name + 1 { return bad }
+            if s.one == first + 1 && base.kind == 2 {
+                roots[name] = origin(3, name, 0)
+                atoms[name] = ref_literal(text, tokens[base.at])
+                if atoms[name] == 0 { return bad }
+            } else {
+                if s.one == first + 1 && base.kind == 7 {
+                    if base.data != base.at + 4 || !spells(text, tokens[base.at], "Array") { return bad }
+                    roots[name] = origin(4, name, 0)
+                    atoms[name] = ref_atom(text, tokens[base.at + 2])
+                    if atoms[name] == 0 { return bad }
+                } else {
+                    if s.kind != 2 { return bad }
+                    let ref = origin_ref(text, &tokens, &nodes, &targets, &roots, first, s.one)
+                    if ref.kind == 0 { return bad }
+                    // Types are read at the root, never at the alias slot.
+                    roots[name] = ref
+                }
+            }
+        }
+        first = s.one
+        j = j + 1
+    }
+    return bad
+}

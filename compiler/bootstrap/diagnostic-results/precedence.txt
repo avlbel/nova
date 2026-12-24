@@ -1,0 +1,22 @@
+cases 1357 {'matrix': 1152, 'order': 16, 'pair': 24, 'chain': 120, 'outside': 28, 'mismatch': 1, 'priority': 8, 'bounds': 8}
+mutability first would change 256 of 1152
+sanitize False gcc-plain clang-plain gcc-ir clang-ir
+root alone {'matched': 80, 'outside': 1024, 'wrong': 48} 5b207ea5d078a687e03315c2ef0414f97e3bf4858e5e4c818b25bc3cda439aab
+cases 1357 {'matrix': 1152, 'order': 16, 'pair': 24, 'chain': 120, 'outside': 28, 'mismatch': 1, 'priority': 8, 'bounds': 8}
+mutability first would change 256 of 1152
+sanitize False gcc-plain clang-plain gcc-ir clang-ir
+requests 2683 {0: 31, 1: 176, 2: 588, 3: 264, 4: 161, 5: 137, 9: 1326}
+sha256 95097b55ec88ac0f89cd01d92915128c40c90cd912ee8d1f712df6cf73177510
+cases 1357 {'matrix': 1152, 'order': 16, 'pair': 24, 'chain': 120, 'outside': 28, 'mismatch': 1, 'priority': 8, 'bounds': 8}
+mutability first would change 256 of 1152
+sanitize True gcc-plain clang-plain gcc-ir clang-ir
+requests 2683 {0: 31, 1: 176, 2: 588, 3: 264, 4: 161, 5: 137, 9: 1326}
+sha256 95097b55ec88ac0f89cd01d92915128c40c90cd912ee8d1f712df6cf73177510
+sanitize False gcc-plain clang-plain gcc-ir clang-ir
+seed 2491 draws 50000 unique 40506 predicted 12397
+status {0: 10804, 1: 809, 2: 6264, 3: 2762, 4: 1689, 5: 873, 10: 17305}
+sha256 68bfc41ce46fff45509260f3498672843155e03cc111df2d1779f31e9756fd26
+sanitize True gcc-plain clang-plain gcc-ir clang-ir
+seed 2491 draws 50000 unique 40506 predicted 12397
+status {0: 10804, 1: 809, 2: 6264, 3: 2762, 4: 1689, 5: 873, 10: 17305}
+sha256 68bfc41ce46fff45509260f3498672843155e03cc111df2d1779f31e9756fd26
