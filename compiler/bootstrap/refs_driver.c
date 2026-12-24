@@ -1,6 +1,7 @@
 #ifndef REF_ANALYZE
 #include "probe_arrays.h"
-#define REF_ANALYZE fn_transfer_flow
+#define REF_ANALYZE(codes,...) fn_transfer_flow(__VA_ARGS__)
+#define REF_KEEP_CODES 0
 #define REF_REPORT(text,tokens,heads,...) fn_report_ref(text,tokens,__VA_ARGS__)
 #endif
 #ifdef NDEBUG
@@ -10,7 +11,6 @@ enum { INPUT = 131072 };
 #ifndef REF_OUTPUT
 #define REF_OUTPUT (16 * INPUT + 512)
 #endif
-
 static int unknown(const char *reason) {
     if (printf("{\"unknown\":\"%s\"}\n",reason)<0 || fflush(stdout)) return 1;
     return 2;
@@ -45,7 +45,7 @@ static int forecast(NString text, size_t capacity) {
     RELEASE(work);
     RELEASE(local);
     RELEASE(slots);
-    RELEASE(codes);
+    if (!REF_KEEP_CODES) RELEASE(codes);
     const char *reason=parsed.f_status?"parse":"bind";
     int status=2;
     if (!bound.f_status) {
@@ -55,7 +55,7 @@ static int forecast(NString text, size_t capacity) {
         ARRAY(events, Transfer, S_Transfer, stmts.len);
         ARRAY(payload, usize, size_t, size);
         S_TransferBudget limits={size,stmts.len,stmts.len,16*size,size};
-        S_RefDecision d=REF_ANALYZE(text,&tokens,&heads,&fields,&stmts,&nodes,
+        S_RefDecision d=REF_ANALYZE(&codes,text,&tokens,&heads,&fields,&stmts,&nodes,
             &targets,&roots,&atoms,&frames,&events,&payload,limits);
         RELEASE(events);
         RELEASE(frames);
@@ -84,6 +84,7 @@ static int forecast(NString text, size_t capacity) {
     RELEASE(fields);
     RELEASE(heads);
     RELEASE(tokens);
+    if (REF_KEEP_CODES) RELEASE(codes);
     return status==2 ? unknown(reason) : status;
 }
 

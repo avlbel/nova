@@ -18,7 +18,7 @@ import verify as v
 
 def program():
     names = ("paths.nova", "rank.nova", "indexed.nova", "span.nova", "unit_moves.nova",
-             "substitute.nova", "report_paths.nova")
+             "substitute.nova", "record_roots.nova", "report_paths.nova")
     return loans.program() + "".join((v.HERE / name).read_text() for name in names)
 
 
