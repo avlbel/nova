@@ -84,3 +84,16 @@ class ReferenceDiagnostics(TestCase):
         self.assertIn("commands 16 {'E_BORROW': 5, 'E_MOVE': 2,", run.stdout)
         self.assertIn("'E_MUT': 1, 'E_TYPE': 1, 'ok': 3, 'unknown': 4}", run.stdout)
         self.assertIn("commands 7 {'E_BORROW': 5, 'unknown': 2}", run.stdout)
+
+    def test_reference_branch_loans(self):
+        run = sp.run(
+            [sys.executable, "-S", LIB / "path_check.py", "--smoke"],
+            text=True,
+            capture_output=True,
+            timeout=120,
+        )
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn("sources 5190 {'frozen': 32, 'fork': 2548,", run.stdout)
+        self.assertIn("answers {'E_BORROW': 3427,", run.stdout)
+        self.assertIn("requests 10413 {0: 7, 1: 543,", run.stdout)
+        self.assertIn("9: 5215, 12: 94, 13: 3431}", run.stdout)
