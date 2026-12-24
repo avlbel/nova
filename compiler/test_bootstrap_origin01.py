@@ -21,3 +21,16 @@ class ReferenceDiagnostics(TestCase):
         # Only the remaining 1326 are repeated with one missing slot.
         self.assertIn("requests 2683 {0: 31,", run.stdout)
         self.assertIn("9: 1326}", run.stdout)
+
+    def test_return_flow(self):
+        run = sp.run(
+            [sys.executable, "-S", LIB / "flow_check.py", "--smoke"],
+            text=True,
+            capture_output=True,
+            timeout=120,
+        )
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn("'frozen': 23, 'moves': 9, 'previous': 1326", run.stdout)
+        self.assertIn("'matrix': 2000, 'nest': 3125", run.stdout)
+        self.assertIn("requests 13052 {0: 29, 1: 700,", run.stdout)
+        self.assertIn("6: 502, 7: 277, 8: 70, 9: 6516}", run.stdout)
