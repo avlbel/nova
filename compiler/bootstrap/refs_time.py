@@ -59,11 +59,11 @@ def schedule(names, rounds, seed=SEED, variants=KEYS):
             yield from jobs if order == "ab" else reversed(jobs)
 
 
-def compact(raw, status, *, named=False):
+def compact(raw, status, *, named=False, target="f"):
     doc = json.loads(raw)
     if status == 0:
-        item = {"function": "f"} if named else {}
-        item["returns_ref_from"] = doc["f"]["returns_ref_from"]
+        item = {"function": target} if named else {}
+        item["returns_ref_from"] = doc[target]["returns_ref_from"]
     else:
         assert status == 1 and doc["source"] == "q.nova"
         item = {key: doc[key] for key in ("code", "message", "pos", "related")}

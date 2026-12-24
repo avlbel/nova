@@ -82,11 +82,11 @@ def compare(tools, raw, expected, digest):
 
 def files(tools):
     counts, digest = Counter(), sha256()
-    with (refs.HERE / "diagnostic-results/refs-corpus.csv").open() as f:
+    with (flow.HERE / "diagnostic-results/refs-corpus.csv").open() as f:
         rows = list(csv.DictReader(f))
     assert len(rows) == len({row["blob"] for row in rows}) == 120
     for row in rows:
-        raw = sp.check_output(["git", "cat-file", "blob", row["blob"]], cwd=refs.HERE)
+        raw = sp.check_output(["git", "cat-file", "blob", row["blob"]], cwd=flow.HERE)
         assert len(raw) == int(row["bytes"])
         expected = row["new"]
         if row["path"] == "compiler/examples/v01/choose.nova":
