@@ -18,7 +18,7 @@ cp lexer.nova names.nova fields.nova headers.nova literals.nova expr.nova \
     program.nova bind.nova origin.nova precedence.nova flow.nova moves.nova report_ref.nova \
     refs_driver.c bridge.c probe_arrays.h build_refs.sh "$base/src/"
 if [[ ${#mode[@]} != 0 ]]; then
-    cp loan.nova paths.nova rank.nova indexed.nova span.nova unit_moves.nova path_driver.c "$base/src/"
+    cp loan.nova paths.nova rank.nova indexed.nova span.nova unit_moves.nova substitute.nova report_paths.nova path_driver.c "$base/src/"
 fi
 for tool in bash basename cat clang cp dirname gcc ld as ln mktemp realpath rm; do
     ln -s "$(command -v "$tool")" "$base/bin/$tool"
@@ -48,6 +48,9 @@ for cc in gcc clang; do
         answer=$(printf 'fn f(x:&i32)->&i32{let v=Array<i32>()\nlet r=&v[0]\nif true{let q=v}\nreturn x}\n' |
                  PATH="$base/bin" "$dst moved")
         [[ $answer == '{"prediction":{"returns_ref_from":["x"]}}' ]]
+        answer=$(printf 'fn outer(v:&bool)->&bool{return pick(v)}\nfn pick(p:&bool)->&bool{return p}\n' |
+                 PATH="$base/bin" "$dst moved")
+        [[ $answer == '{"prediction":{"function":"outer","returns_ref_from":["v"]}}' ]]
     fi
     echo "$cc cross-kit, existing target and relocation ok"
 done

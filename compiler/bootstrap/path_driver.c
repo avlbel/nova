@@ -1,5 +1,5 @@
-/* Only a profile refusal may enter the second pass. Keep the two
-   visit budgets independent and release the extra workspace here. */
+/* Two declarations use a separate profile. On one function only a
+   profile refusal may enter the second pass, with a fresh visit budget. */
 #include "probe_arrays.h"
 
 static S_RefDecision path_analyze(
@@ -9,6 +9,9 @@ static S_RefDecision path_analyze(
     Array_0_TransferBranch *frames, Array_0_Transfer *events,
     Array_0_usize *payload, S_TransferBudget limits
 ) {
+    if (heads->len==2)
+        return fn_substitute_call(text,tokens,heads,fields,stmts,nodes,
+                                  targets,roots,atoms,payload,limits.f_tables,limits.f_output);
     S_RefDecision d=fn_loan_flow(text,tokens,heads,fields,stmts,nodes,
                               targets,roots,atoms,frames,events,payload,limits);
     if (d.f_kind) return d;
@@ -36,5 +39,5 @@ static S_RefDecision path_analyze(
 }
 
 #define REF_ANALYZE path_analyze
-#define REF_REPORT fn_report_loan
+#define REF_REPORT fn_report_paths
 #include "refs_driver.c"

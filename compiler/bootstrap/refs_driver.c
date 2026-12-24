@@ -1,7 +1,7 @@
 #ifndef REF_ANALYZE
 #include "probe_arrays.h"
 #define REF_ANALYZE fn_transfer_flow
-#define REF_REPORT fn_report_ref
+#define REF_REPORT(text,tokens,heads,...) fn_report_ref(text,tokens,__VA_ARGS__)
 #endif
 #ifdef NDEBUG
 #error Assertions required in the research driver
@@ -63,7 +63,7 @@ static int forecast(NString text, size_t capacity) {
         reason=d.f_kind==0?"profile":"limit";
         if (d.f_kind && d.f_kind!=9) {
             ARRAY(out, usize, size_t, capacity);
-            if (REF_REPORT(text,&tokens,d,&payload,&atoms,&out,capacity)) {
+            if (REF_REPORT(text,&tokens,&heads,d,&payload,&atoms,&out,capacity)) {
                 status=0;
                 for (size_t i=0;i<out.len;i++) {
                     assert(out.data[i]<128);

@@ -12,7 +12,7 @@ if [[ ${1-} == --loans ]]; then
     driver=loan_driver.c
     shift
 elif [[ ${1-} == --paths ]]; then
-    extra=(loan.nova paths.nova rank.nova indexed.nova span.nova unit_moves.nova)
+    extra=(loan.nova paths.nova rank.nova indexed.nova span.nova unit_moves.nova substitute.nova report_paths.nova)
     driver=path_driver.c
     shift
 fi
