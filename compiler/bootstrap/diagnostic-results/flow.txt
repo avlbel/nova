@@ -1,0 +1,38 @@
+cases 6524 {'frozen': 23, 'moves': 9, 'previous': 1326, 'matrix': 2000, 'nest': 3125, 'extra': 13, 'aliases': 4, 'sources': 4, 'outside': 20}
+answers {'ok': 694, 'E_TYPE': 3495, 'E_ESCAPE': 2041, 'outside': 29, 'E_MUT': 265}
+sanitize False gcc-plain clang-plain gcc-ir clang-ir
+requests 13052 {0: 29, 1: 700, 2: 589, 3: 265, 4: 2063, 5: 2041, 6: 502, 7: 277, 8: 70, 9: 6516}
+sha256 3905dcd0782267df592a1e6f82c912ee90767e58d6e79841d6a4713220bce819
+sanitize False gcc-plain clang-plain gcc-ir clang-ir
+seed 2521 draws 100000 unique 92524 predicted 34643
+status {0: 15167, 1: 3213, 2: 1443, 3: 721, 4: 11183, 5: 10524, 6: 4904, 7: 1992, 8: 663, 10: 42714}
+sha256 c5ca5103a73db3543c617e4603a02100f5a76238343775ec0f7f7e2feab1aa4f
+cases 6524 {'frozen': 23, 'moves': 9, 'previous': 1326, 'matrix': 2000, 'nest': 3125, 'extra': 13, 'aliases': 4, 'sources': 4, 'outside': 20}
+answers {'ok': 694, 'E_TYPE': 3495, 'E_ESCAPE': 2041, 'outside': 29, 'E_MUT': 265}
+sanitize True gcc-plain clang-plain gcc-ir clang-ir
+requests 13052 {0: 29, 1: 700, 2: 589, 3: 265, 4: 2063, 5: 2041, 6: 502, 7: 277, 8: 70, 9: 6516}
+sha256 3905dcd0782267df592a1e6f82c912ee90767e58d6e79841d6a4713220bce819
+sanitize True gcc-plain clang-plain gcc-ir clang-ir
+seed 2521 draws 100000 unique 92524 predicted 34643
+status {0: 15167, 1: 3213, 2: 1443, 3: 721, 4: 11183, 5: 10524, 6: 4904, 7: 1992, 8: 663, 10: 42714}
+sha256 c5ca5103a73db3543c617e4603a02100f5a76238343775ec0f7f7e2feab1aa4f
+nova 58710 4f302cc0a4d80a66893bf211ae76fe215f73d19cfda7b59a01de23fec32fbc52
+c 171132 7059b2b3fb586a1f6c165a97be9a7d593ad65b92021a0bfd7ad4eaf865a0e703
+sanitize False gcc clang
+cases 6524 {'frozen': 23, 'moves': 9, 'previous': 1326, 'matrix': 2000, 'nest': 3125, 'extra': 13, 'aliases': 4, 'sources': 4, 'outside': 20}
+answers {'ok': 694, 'E_TYPE': 3495, 'E_ESCAPE': 2041, 'outside': 29, 'E_MUT': 265}
+requests 13052 {0: 29, 1: 700, 2: 589, 3: 265, 4: 2063, 5: 2041, 6: 502, 7: 277, 8: 70, 9: 6516}
+sha256 3905dcd0782267df592a1e6f82c912ee90767e58d6e79841d6a4713220bce819
+seed 2521 draws 100000 unique 92524 predicted 34643
+status {0: 15167, 1: 3213, 2: 1443, 3: 721, 4: 11183, 5: 10524, 6: 4904, 7: 1992, 8: 663, 10: 42714}
+sha256 c5ca5103a73db3543c617e4603a02100f5a76238343775ec0f7f7e2feab1aa4f
+nova 58710 4f302cc0a4d80a66893bf211ae76fe215f73d19cfda7b59a01de23fec32fbc52
+c 171132 7059b2b3fb586a1f6c165a97be9a7d593ad65b92021a0bfd7ad4eaf865a0e703
+sanitize True gcc clang
+cases 6524 {'frozen': 23, 'moves': 9, 'previous': 1326, 'matrix': 2000, 'nest': 3125, 'extra': 13, 'aliases': 4, 'sources': 4, 'outside': 20}
+answers {'ok': 694, 'E_TYPE': 3495, 'E_ESCAPE': 2041, 'outside': 29, 'E_MUT': 265}
+requests 13052 {0: 29, 1: 700, 2: 589, 3: 265, 4: 2063, 5: 2041, 6: 502, 7: 277, 8: 70, 9: 6516}
+sha256 3905dcd0782267df592a1e6f82c912ee90767e58d6e79841d6a4713220bce819
+seed 2521 draws 100000 unique 92524 predicted 34643
+status {0: 15167, 1: 3213, 2: 1443, 3: 721, 4: 11183, 5: 10524, 6: 4904, 7: 1992, 8: 663, 10: 42714}
+sha256 c5ca5103a73db3543c617e4603a02100f5a76238343775ec0f7f7e2feab1aa4f
