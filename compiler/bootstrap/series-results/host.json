@@ -1,0 +1,1180 @@
+{
+  "cpu": [
+    0
+  ],
+  "seed": 2751,
+  "rounds": 32,
+  "versions": [
+    "gcc (Debian 14.2.0-19) 14.2.0",
+    "Debian clang version 19.1.7 (3+b1)"
+  ],
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "revision": "f5da2e7f78fcf14e1748dad09c67d186dc3d22ac",
+  "builds": {
+    "python": {
+      "arraymath01.py": "5acb9be7e2d91add578e8d15d755eb00a64ee8740a6f48ae9fb07ee5443a1037",
+      "arrays01.py": "7212d83365f78e7a9c898bb33e2208a45cb806a9553964fa5d37b2fe01179c1f",
+      "batches01.py": "f2bec65d31535467ca192e99ec7bd40527f060d5cfe3a1fbae933f63e5e53a3c",
+      "collect.py": "b590290b7529eec8d4739238cdc5af8676c77f6e6012cc3870fa54040a73ef98",
+      "compact01.py": "153a47c44f60e526048614dd6f56920cd8afb798b6ac56051ae578f4a2ecbad4",
+      "compiler01.py": "f0af03d8ce5db646fe1fc246195823095f89c030d1d670f811f81d7c50d8e2ae",
+      "demand01.py": "576fb70b3825227fbb6b1c3f854de92f8948efcd85f0fb28d3c6d5c9c01f2339",
+      "diagnostics01.py": "9618954a506a2b97a67f70907c370b4a7fb97ddfbe241b73925e32cece04299a",
+      "digits01.py": "cba658a0277bcdc3607d90c03c3631b995e72c16c1b4dde6e7f6701898c49dba",
+      "effects01.py": "46bb08cdb5ec53de347b34bef90bba7b4d165e77b9a2a88eb3c12be581aacd85",
+      "flow01.py": "46fd85bfbab1c803ac49c679e2493e181afaac827f2a0a8bdf4f5f6f8b313e93",
+      "frame01.py": "bc498df97299d485ed582adb1cab5ecfb6464d3f143b208c5dc72f62ec97c2bd",
+      "fusion01.py": "300244608001deb8434a1024f9017658419a29148884ea72ddb9de9c7525a861",
+      "intervals01.py": "3aad01e0b1fcc0416cb2a7b72391e7b5a7b67d344f49daedad8b6297f8704d30",
+      "ir01.py": "798af2f0a5b87785d12e6bcbe3822c5f6845972e5ecd218d198fe58600a1b044",
+      "lanes01.py": "e0708d4272da84dc94718c8ff6f64b986fdc003b86854b9e4329197493a9d0c5",
+      "llvm_backend01/__init__.py": "e7392b347c05be01cb578168c675da39d0c7c0a2fc5a51e5a5cf8d22810cac28",
+      "llvm_backend01/adjacent.py": "ddea2ccf2762988a19bd003933251cd7f6c817a76dd324d28f3e8cf0fc5cd98a",
+      "llvm_backend01/backend.py": "5e41bf720ce782b4eb61b2e5915899b9e8418aadb6e36632fd25fb99401049d2",
+      "llvm_backend01/borrow.py": "d2c19373cc183e0aee4825338a5b42e1e0b82479d4c7cff5e411444e8277bf78",
+      "llvm_backend01/driver.py": "4a290463a41c9e7fd464404fc4904b295625cc8f715180d64e7bf1eeff512e99",
+      "llvm_backend01/external.py": "2c3255951943a51e2ed20e30a99f3721854ac46694c9d888218beec2ba2ce7a7",
+      "llvm_backend01/loops.py": "5540916d7c8c68ebfe2cc2cf8e0c39c7d5333725b2325fecbe9a186f1043a77b",
+      "llvm_backend01/owner.py": "4071ed7b3bf62e315f0483d828dd139a9efe605dd8d11f67d94f6fd5ea2b1b35",
+      "llvm_backend01/records.py": "ee304b2e68e900ee40787a9a70565dab337f7c22cfeaea2ffbfaa2e0f3f5f77a",
+      "llvm_backend01/scalar.py": "a68492ccaae91ec3c6ce1ebb4e1e761eb6dd8c5cc9e3740f3c3d09a0834a97de",
+      "llvm_backend01/write.py": "b6193ee4d55c17bea2c4f12827bccf35d8b94865990a51c62d7e3f3b2509d9f2",
+      "llvm_native.py": "fb339e71d019143147436235d9b3d04f333b64ef26b994238022d881f4f75177",
+      "lookup01.py": "dd33a4b11177b8a474766e6768338587a35af9d83fbede7a1ee510ea37d369ab",
+      "loopcode01.py": "dd068adeda7b3425cf1f73088359e875fbfaf23bd9c9dcc4f701a59f4356e313",
+      "loopir01.py": "2f795ad2a1145f5c27296665509445743a99b44a899b9abeed94f536bc588052",
+      "memory01.py": "03d2a84de1463a167e998572dfdcd46a6c7cea4371f3d44cf206b93002db54a3",
+      "native01.py": "3bec79e7d27eb3f162ef810c7ea68cc82112c2cce7c435b3f83b816b0a2b4373",
+      "nova01.py": "e424fd82f23255d2a44bd873403b0f8a41e99a058af722857051328c6966a7a2",
+      "partial01.py": "005a286e19d4832b3721fa2cae83fc0eff606858fb1d80481392cece6c32620d",
+      "projection01.py": "7d83ef0550114d60d0c1cce9ded97b910b6f9e48eff7df8f52e9019e38a22aad",
+      "propagate01.py": "bdc6a888b54403421390f71b49dbe395f3e717a41b2e751bafad2b8d547df96f",
+      "ranges01.py": "0b6cf183451cb3a77673e4816f57f7550c108d770ac58e26771ec5f541d40144",
+      "recordfusion01.py": "58bcbbe8c621f64e131cdd8ecdf091f59ffba785384e0e6d58de31aa750e0050",
+      "reduction01.py": "487b2a2c5dcf7d1fef3bca3138497ee26ec84adc1c0e2c06e282fbf41dc67321",
+      "runtime01.h": "e6a143073e593b25fad8a12e103bafa5d31b30f3facd8ba2956e149fa5bb5ef4",
+      "scan01.h": "77287804c4b64faf673c16a507b7037bc7355f652df99eb8db218f1a07c29715",
+      "scan01.py": "e968c0e187b4efe2cd447ed8b6a1c1c1d054c28b2353f69b3e6812f399452d30",
+      "selection01.py": "f81e887095b787d2388f9460fac09460c82c36bcad22f5fd955023761b48ad6e",
+      "series.py": "b8508e78eea439a46d9b26c260e5a019571ec93bb7f8ad85db7c6d0dff767720",
+      "store_layout01.py": "7dacb25dee5f4544098a250fbcaf696a2e44bbd2032523141cdd95dff01e9074",
+      "strings01.h": "1331331e127c419bb0b3d449f5e599673b49cbad4a10fccae52ceddddbbec600",
+      "syntax01.py": "7c82bd71844788d75af94a89e014182474fb96b31a04c71ab8a4a56bda9123ad",
+      "writer01.h": "12b4dc99df93c6911012db2f5b7268a34a94439f8f940142f33746da2c2ec38f",
+      "writer01.py": "ccc26174a08682d748cae71e89b5c02ae4336141fd2b784be620722ecf96b683"
+    },
+    "new-gcc": {
+      "_nova_parse.cpython-312-x86_64-linux-gnu.so": "8ea7c2690acaad1805bda203b0e42852fa226f7f41f5ddaae00548e076b6ee0c",
+      "arraymath01.py": "5acb9be7e2d91add578e8d15d755eb00a64ee8740a6f48ae9fb07ee5443a1037",
+      "arrays01.py": "7212d83365f78e7a9c898bb33e2208a45cb806a9553964fa5d37b2fe01179c1f",
+      "batches01.py": "f2bec65d31535467ca192e99ec7bd40527f060d5cfe3a1fbae933f63e5e53a3c",
+      "bind_values.py": "bc1542a49338094d13f5d47f25a51df398f2c2f2572f9cab475317dba7178344",
+      "bootstrap.c": "4d943ded17f8a41fed488af6da67512c12527dc0746a2c39cc17da6db0f7077f",
+      "collect.py": "b590290b7529eec8d4739238cdc5af8676c77f6e6012cc3870fa54040a73ef98",
+      "compact01.py": "153a47c44f60e526048614dd6f56920cd8afb798b6ac56051ae578f4a2ecbad4",
+      "compiler01.py": "b4b8a58e66a7cdd2523835cd0ffd7524b78e401d83184698c616d95e3503710b",
+      "definitions.c": "cd4d1fb0125e422ca5848363efb0e53d986f69f0ca575eb2243c532e93e1bdf6",
+      "demand01.py": "576fb70b3825227fbb6b1c3f854de92f8948efcd85f0fb28d3c6d5c9c01f2339",
+      "diagnostics01.py": "9618954a506a2b97a67f70907c370b4a7fb97ddfbe241b73925e32cece04299a",
+      "digits01.py": "cba658a0277bcdc3607d90c03c3631b995e72c16c1b4dde6e7f6701898c49dba",
+      "effects01.py": "46bb08cdb5ec53de347b34bef90bba7b4d165e77b9a2a88eb3c12be581aacd85",
+      "emit": "2e7c16f929b47434593ee4860848c78f3d3999322cd7d744e860ca712b239cb4",
+      "flow01.py": "46fd85bfbab1c803ac49c679e2493e181afaac827f2a0a8bdf4f5f6f8b313e93",
+      "frame01.py": "bc498df97299d485ed582adb1cab5ecfb6464d3f143b208c5dc72f62ec97c2bd",
+      "fusion01.py": "300244608001deb8434a1024f9017658419a29148884ea72ddb9de9c7525a861",
+      "intervals01.py": "3aad01e0b1fcc0416cb2a7b72391e7b5a7b67d344f49daedad8b6297f8704d30",
+      "ir01.py": "798af2f0a5b87785d12e6bcbe3822c5f6845972e5ecd218d198fe58600a1b044",
+      "lanes01.py": "e0708d4272da84dc94718c8ff6f64b986fdc003b86854b9e4329197493a9d0c5",
+      "llvm_backend01/__init__.py": "e7392b347c05be01cb578168c675da39d0c7c0a2fc5a51e5a5cf8d22810cac28",
+      "llvm_backend01/adjacent.py": "ddea2ccf2762988a19bd003933251cd7f6c817a76dd324d28f3e8cf0fc5cd98a",
+      "llvm_backend01/backend.py": "5e41bf720ce782b4eb61b2e5915899b9e8418aadb6e36632fd25fb99401049d2",
+      "llvm_backend01/borrow.py": "d2c19373cc183e0aee4825338a5b42e1e0b82479d4c7cff5e411444e8277bf78",
+      "llvm_backend01/driver.py": "4a290463a41c9e7fd464404fc4904b295625cc8f715180d64e7bf1eeff512e99",
+      "llvm_backend01/external.py": "2c3255951943a51e2ed20e30a99f3721854ac46694c9d888218beec2ba2ce7a7",
+      "llvm_backend01/loops.py": "5540916d7c8c68ebfe2cc2cf8e0c39c7d5333725b2325fecbe9a186f1043a77b",
+      "llvm_backend01/owner.py": "4071ed7b3bf62e315f0483d828dd139a9efe605dd8d11f67d94f6fd5ea2b1b35",
+      "llvm_backend01/records.py": "ee304b2e68e900ee40787a9a70565dab337f7c22cfeaea2ffbfaa2e0f3f5f77a",
+      "llvm_backend01/scalar.py": "a68492ccaae91ec3c6ce1ebb4e1e761eb6dd8c5cc9e3740f3c3d09a0834a97de",
+      "llvm_backend01/write.py": "b6193ee4d55c17bea2c4f12827bccf35d8b94865990a51c62d7e3f3b2509d9f2",
+      "llvm_native.py": "fb339e71d019143147436235d9b3d04f333b64ef26b994238022d881f4f75177",
+      "lookup01.py": "dd33a4b11177b8a474766e6768338587a35af9d83fbede7a1ee510ea37d369ab",
+      "loopcode01.py": "dd068adeda7b3425cf1f73088359e875fbfaf23bd9c9dcc4f701a59f4356e313",
+      "loopir01.py": "2f795ad2a1145f5c27296665509445743a99b44a899b9abeed94f536bc588052",
+      "materialize.py": "bbe00d18476b70e7dc3b496bc9ac1a167e3922609e7c156f49a4b7cd87f1e237",
+      "memory01.py": "03d2a84de1463a167e998572dfdcd46a6c7cea4371f3d44cf206b93002db54a3",
+      "native01.py": "3bec79e7d27eb3f162ef810c7ea68cc82112c2cce7c435b3f83b816b0a2b4373",
+      "nova01.py": "e424fd82f23255d2a44bd873403b0f8a41e99a058af722857051328c6966a7a2",
+      "parser.c": "867204b380dddc0087cfe7d41b2263b3c37623482445e79f2e0d508e44c13ac9",
+      "partial01.py": "005a286e19d4832b3721fa2cae83fc0eff606858fb1d80481392cece6c32620d",
+      "projection01.py": "7d83ef0550114d60d0c1cce9ded97b910b6f9e48eff7df8f52e9019e38a22aad",
+      "propagate01.py": "bdc6a888b54403421390f71b49dbe395f3e717a41b2e751bafad2b8d547df96f",
+      "ranges01.py": "0b6cf183451cb3a77673e4816f57f7550c108d770ac58e26771ec5f541d40144",
+      "recordfusion01.py": "58bcbbe8c621f64e131cdd8ecdf091f59ffba785384e0e6d58de31aa750e0050",
+      "reduction01.py": "487b2a2c5dcf7d1fef3bca3138497ee26ec84adc1c0e2c06e282fbf41dc67321",
+      "runtime01.h": "e6a143073e593b25fad8a12e103bafa5d31b30f3facd8ba2956e149fa5bb5ef4",
+      "scan01.h": "77287804c4b64faf673c16a507b7037bc7355f652df99eb8db218f1a07c29715",
+      "scan01.py": "e968c0e187b4efe2cd447ed8b6a1c1c1d054c28b2353f69b3e6812f399452d30",
+      "selection01.py": "f81e887095b787d2388f9460fac09460c82c36bcad22f5fd955023761b48ad6e",
+      "series.py": "b8508e78eea439a46d9b26c260e5a019571ec93bb7f8ad85db7c6d0dff767720",
+      "store_layout01.py": "7dacb25dee5f4544098a250fbcaf696a2e44bbd2032523141cdd95dff01e9074",
+      "strings01.h": "1331331e127c419bb0b3d449f5e599673b49cbad4a10fccae52ceddddbbec600",
+      "syntax01.py": "7c82bd71844788d75af94a89e014182474fb96b31a04c71ab8a4a56bda9123ad",
+      "tree_adapter.py": "d03bdf825f7794581eaff22b29f4ee04e4a5a8fc5e280f40fb67c520a987799b",
+      "writer01.h": "12b4dc99df93c6911012db2f5b7268a34a94439f8f940142f33746da2c2ec38f",
+      "writer01.py": "ccc26174a08682d748cae71e89b5c02ae4336141fd2b784be620722ecf96b683"
+    },
+    "new-clang": {
+      "_nova_parse.cpython-312-x86_64-linux-gnu.so": "2687009b070b470a23d44f825186adc0f9c53da17857bac37edd7c78ebcff7f8",
+      "arraymath01.py": "5acb9be7e2d91add578e8d15d755eb00a64ee8740a6f48ae9fb07ee5443a1037",
+      "arrays01.py": "7212d83365f78e7a9c898bb33e2208a45cb806a9553964fa5d37b2fe01179c1f",
+      "batches01.py": "f2bec65d31535467ca192e99ec7bd40527f060d5cfe3a1fbae933f63e5e53a3c",
+      "bind_values.py": "bc1542a49338094d13f5d47f25a51df398f2c2f2572f9cab475317dba7178344",
+      "bootstrap.c": "4d943ded17f8a41fed488af6da67512c12527dc0746a2c39cc17da6db0f7077f",
+      "collect.py": "b590290b7529eec8d4739238cdc5af8676c77f6e6012cc3870fa54040a73ef98",
+      "compact01.py": "153a47c44f60e526048614dd6f56920cd8afb798b6ac56051ae578f4a2ecbad4",
+      "compiler01.py": "b4b8a58e66a7cdd2523835cd0ffd7524b78e401d83184698c616d95e3503710b",
+      "definitions.c": "cd4d1fb0125e422ca5848363efb0e53d986f69f0ca575eb2243c532e93e1bdf6",
+      "demand01.py": "576fb70b3825227fbb6b1c3f854de92f8948efcd85f0fb28d3c6d5c9c01f2339",
+      "diagnostics01.py": "9618954a506a2b97a67f70907c370b4a7fb97ddfbe241b73925e32cece04299a",
+      "digits01.py": "cba658a0277bcdc3607d90c03c3631b995e72c16c1b4dde6e7f6701898c49dba",
+      "effects01.py": "46bb08cdb5ec53de347b34bef90bba7b4d165e77b9a2a88eb3c12be581aacd85",
+      "emit": "180b4c2dc8b1595b28ab8d31ad18652a9aff32f38ff7f2282fdcb0c33aa8122f",
+      "flow01.py": "46fd85bfbab1c803ac49c679e2493e181afaac827f2a0a8bdf4f5f6f8b313e93",
+      "frame01.py": "bc498df97299d485ed582adb1cab5ecfb6464d3f143b208c5dc72f62ec97c2bd",
+      "fusion01.py": "300244608001deb8434a1024f9017658419a29148884ea72ddb9de9c7525a861",
+      "intervals01.py": "3aad01e0b1fcc0416cb2a7b72391e7b5a7b67d344f49daedad8b6297f8704d30",
+      "ir01.py": "798af2f0a5b87785d12e6bcbe3822c5f6845972e5ecd218d198fe58600a1b044",
+      "lanes01.py": "e0708d4272da84dc94718c8ff6f64b986fdc003b86854b9e4329197493a9d0c5",
+      "llvm_backend01/__init__.py": "e7392b347c05be01cb578168c675da39d0c7c0a2fc5a51e5a5cf8d22810cac28",
+      "llvm_backend01/adjacent.py": "ddea2ccf2762988a19bd003933251cd7f6c817a76dd324d28f3e8cf0fc5cd98a",
+      "llvm_backend01/backend.py": "5e41bf720ce782b4eb61b2e5915899b9e8418aadb6e36632fd25fb99401049d2",
+      "llvm_backend01/borrow.py": "d2c19373cc183e0aee4825338a5b42e1e0b82479d4c7cff5e411444e8277bf78",
+      "llvm_backend01/driver.py": "4a290463a41c9e7fd464404fc4904b295625cc8f715180d64e7bf1eeff512e99",
+      "llvm_backend01/external.py": "2c3255951943a51e2ed20e30a99f3721854ac46694c9d888218beec2ba2ce7a7",
+      "llvm_backend01/loops.py": "5540916d7c8c68ebfe2cc2cf8e0c39c7d5333725b2325fecbe9a186f1043a77b",
+      "llvm_backend01/owner.py": "4071ed7b3bf62e315f0483d828dd139a9efe605dd8d11f67d94f6fd5ea2b1b35",
+      "llvm_backend01/records.py": "ee304b2e68e900ee40787a9a70565dab337f7c22cfeaea2ffbfaa2e0f3f5f77a",
+      "llvm_backend01/scalar.py": "a68492ccaae91ec3c6ce1ebb4e1e761eb6dd8c5cc9e3740f3c3d09a0834a97de",
+      "llvm_backend01/write.py": "b6193ee4d55c17bea2c4f12827bccf35d8b94865990a51c62d7e3f3b2509d9f2",
+      "llvm_native.py": "fb339e71d019143147436235d9b3d04f333b64ef26b994238022d881f4f75177",
+      "lookup01.py": "dd33a4b11177b8a474766e6768338587a35af9d83fbede7a1ee510ea37d369ab",
+      "loopcode01.py": "dd068adeda7b3425cf1f73088359e875fbfaf23bd9c9dcc4f701a59f4356e313",
+      "loopir01.py": "2f795ad2a1145f5c27296665509445743a99b44a899b9abeed94f536bc588052",
+      "materialize.py": "bbe00d18476b70e7dc3b496bc9ac1a167e3922609e7c156f49a4b7cd87f1e237",
+      "memory01.py": "03d2a84de1463a167e998572dfdcd46a6c7cea4371f3d44cf206b93002db54a3",
+      "native01.py": "3bec79e7d27eb3f162ef810c7ea68cc82112c2cce7c435b3f83b816b0a2b4373",
+      "nova01.py": "e424fd82f23255d2a44bd873403b0f8a41e99a058af722857051328c6966a7a2",
+      "parser.c": "867204b380dddc0087cfe7d41b2263b3c37623482445e79f2e0d508e44c13ac9",
+      "partial01.py": "005a286e19d4832b3721fa2cae83fc0eff606858fb1d80481392cece6c32620d",
+      "projection01.py": "7d83ef0550114d60d0c1cce9ded97b910b6f9e48eff7df8f52e9019e38a22aad",
+      "propagate01.py": "bdc6a888b54403421390f71b49dbe395f3e717a41b2e751bafad2b8d547df96f",
+      "ranges01.py": "0b6cf183451cb3a77673e4816f57f7550c108d770ac58e26771ec5f541d40144",
+      "recordfusion01.py": "58bcbbe8c621f64e131cdd8ecdf091f59ffba785384e0e6d58de31aa750e0050",
+      "reduction01.py": "487b2a2c5dcf7d1fef3bca3138497ee26ec84adc1c0e2c06e282fbf41dc67321",
+      "runtime01.h": "e6a143073e593b25fad8a12e103bafa5d31b30f3facd8ba2956e149fa5bb5ef4",
+      "scan01.h": "77287804c4b64faf673c16a507b7037bc7355f652df99eb8db218f1a07c29715",
+      "scan01.py": "e968c0e187b4efe2cd447ed8b6a1c1c1d054c28b2353f69b3e6812f399452d30",
+      "selection01.py": "f81e887095b787d2388f9460fac09460c82c36bcad22f5fd955023761b48ad6e",
+      "series.py": "b8508e78eea439a46d9b26c260e5a019571ec93bb7f8ad85db7c6d0dff767720",
+      "store_layout01.py": "7dacb25dee5f4544098a250fbcaf696a2e44bbd2032523141cdd95dff01e9074",
+      "strings01.h": "1331331e127c419bb0b3d449f5e599673b49cbad4a10fccae52ceddddbbec600",
+      "syntax01.py": "7c82bd71844788d75af94a89e014182474fb96b31a04c71ab8a4a56bda9123ad",
+      "tree_adapter.py": "d03bdf825f7794581eaff22b29f4ee04e4a5a8fc5e280f40fb67c520a987799b",
+      "writer01.h": "12b4dc99df93c6911012db2f5b7268a34a94439f8f940142f33746da2c2ec38f",
+      "writer01.py": "ccc26174a08682d748cae71e89b5c02ae4336141fd2b784be620722ecf96b683"
+    }
+  },
+  "memory": {
+    "inputs": {
+      "bind1": "11105399ad57e4d2ce9df53ff2749701f005dec6bcb212e1996e67bb7e73a630",
+      "bind2": "e6ff95901d235d13fd75ce08e451b1aebf1098c593dad2fb24dcab44cce3cb1c",
+      "cache": "d1589151a7d8c3fa25433486010a1cefa32fd0cf2980f12cdc02ea70f9ee0ad4",
+      "early": "3b4f877ac98009504091d83e7f8fd9d3c89b5ae3a7b42bfafd2ac63214738af5",
+      "emit": "db70b0a56c8de2f8ce4fedfd26b176e324007ed1f65d166c8db5ff0220a3a98b",
+      "entity": "53b1e27ee613c8aa5a491781d5815cba447339eabc98640a2f268f5f2a55946d",
+      "small": "aee796e2573affecc85951c88720fa4275ffc66304dbadf2cbc43d7f51b48d04",
+      "tree": "4e64264f0ca1f660ac4f11611a8b455343c5cef9cc6e2ee45d76dd7051df021f",
+      "world": "3cb396ff96be34f1b170b0242eb4fc6d362042e105ca535940f5326618818045"
+    },
+    "builds": {
+      "python": {
+        "arraymath01.py": "5acb9be7e2d91add578e8d15d755eb00a64ee8740a6f48ae9fb07ee5443a1037",
+        "arrays01.py": "7212d83365f78e7a9c898bb33e2208a45cb806a9553964fa5d37b2fe01179c1f",
+        "batches01.py": "f2bec65d31535467ca192e99ec7bd40527f060d5cfe3a1fbae933f63e5e53a3c",
+        "collect.py": "b7ce9df852ace86ee8d5a479c0a2fc7f7005bdc21863db626411867246336c7c",
+        "compact01.py": "153a47c44f60e526048614dd6f56920cd8afb798b6ac56051ae578f4a2ecbad4",
+        "compiler01.py": "f0af03d8ce5db646fe1fc246195823095f89c030d1d670f811f81d7c50d8e2ae",
+        "demand01.py": "576fb70b3825227fbb6b1c3f854de92f8948efcd85f0fb28d3c6d5c9c01f2339",
+        "diagnostics01.py": "9618954a506a2b97a67f70907c370b4a7fb97ddfbe241b73925e32cece04299a",
+        "digits01.py": "cba658a0277bcdc3607d90c03c3631b995e72c16c1b4dde6e7f6701898c49dba",
+        "effects01.py": "46bb08cdb5ec53de347b34bef90bba7b4d165e77b9a2a88eb3c12be581aacd85",
+        "flow01.py": "46fd85bfbab1c803ac49c679e2493e181afaac827f2a0a8bdf4f5f6f8b313e93",
+        "frame01.py": "bc498df97299d485ed582adb1cab5ecfb6464d3f143b208c5dc72f62ec97c2bd",
+        "fusion01.py": "300244608001deb8434a1024f9017658419a29148884ea72ddb9de9c7525a861",
+        "intervals01.py": "3aad01e0b1fcc0416cb2a7b72391e7b5a7b67d344f49daedad8b6297f8704d30",
+        "ir01.py": "798af2f0a5b87785d12e6bcbe3822c5f6845972e5ecd218d198fe58600a1b044",
+        "lanes01.py": "e0708d4272da84dc94718c8ff6f64b986fdc003b86854b9e4329197493a9d0c5",
+        "llvm_backend01/__init__.py": "e7392b347c05be01cb578168c675da39d0c7c0a2fc5a51e5a5cf8d22810cac28",
+        "llvm_backend01/adjacent.py": "ddea2ccf2762988a19bd003933251cd7f6c817a76dd324d28f3e8cf0fc5cd98a",
+        "llvm_backend01/backend.py": "5e41bf720ce782b4eb61b2e5915899b9e8418aadb6e36632fd25fb99401049d2",
+        "llvm_backend01/borrow.py": "d2c19373cc183e0aee4825338a5b42e1e0b82479d4c7cff5e411444e8277bf78",
+        "llvm_backend01/driver.py": "4a290463a41c9e7fd464404fc4904b295625cc8f715180d64e7bf1eeff512e99",
+        "llvm_backend01/external.py": "2c3255951943a51e2ed20e30a99f3721854ac46694c9d888218beec2ba2ce7a7",
+        "llvm_backend01/loops.py": "5540916d7c8c68ebfe2cc2cf8e0c39c7d5333725b2325fecbe9a186f1043a77b",
+        "llvm_backend01/owner.py": "4071ed7b3bf62e315f0483d828dd139a9efe605dd8d11f67d94f6fd5ea2b1b35",
+        "llvm_backend01/records.py": "ee304b2e68e900ee40787a9a70565dab337f7c22cfeaea2ffbfaa2e0f3f5f77a",
+        "llvm_backend01/scalar.py": "a68492ccaae91ec3c6ce1ebb4e1e761eb6dd8c5cc9e3740f3c3d09a0834a97de",
+        "llvm_backend01/write.py": "b6193ee4d55c17bea2c4f12827bccf35d8b94865990a51c62d7e3f3b2509d9f2",
+        "llvm_native.py": "fb339e71d019143147436235d9b3d04f333b64ef26b994238022d881f4f75177",
+        "lookup01.py": "dd33a4b11177b8a474766e6768338587a35af9d83fbede7a1ee510ea37d369ab",
+        "loopcode01.py": "dd068adeda7b3425cf1f73088359e875fbfaf23bd9c9dcc4f701a59f4356e313",
+        "loopir01.py": "2f795ad2a1145f5c27296665509445743a99b44a899b9abeed94f536bc588052",
+        "memory01.py": "03d2a84de1463a167e998572dfdcd46a6c7cea4371f3d44cf206b93002db54a3",
+        "native01.py": "3bec79e7d27eb3f162ef810c7ea68cc82112c2cce7c435b3f83b816b0a2b4373",
+        "nova01.py": "3576d469a92f8dd82de4b187e7f3a5343b370461bfb455c092a9523c1915a025",
+        "partial01.py": "005a286e19d4832b3721fa2cae83fc0eff606858fb1d80481392cece6c32620d",
+        "projection01.py": "7d83ef0550114d60d0c1cce9ded97b910b6f9e48eff7df8f52e9019e38a22aad",
+        "propagate01.py": "bdc6a888b54403421390f71b49dbe395f3e717a41b2e751bafad2b8d547df96f",
+        "ranges01.py": "0b6cf183451cb3a77673e4816f57f7550c108d770ac58e26771ec5f541d40144",
+        "recordfusion01.py": "58bcbbe8c621f64e131cdd8ecdf091f59ffba785384e0e6d58de31aa750e0050",
+        "reduction01.py": "487b2a2c5dcf7d1fef3bca3138497ee26ec84adc1c0e2c06e282fbf41dc67321",
+        "runtime01.h": "e6a143073e593b25fad8a12e103bafa5d31b30f3facd8ba2956e149fa5bb5ef4",
+        "scan01.h": "77287804c4b64faf673c16a507b7037bc7355f652df99eb8db218f1a07c29715",
+        "scan01.py": "e968c0e187b4efe2cd447ed8b6a1c1c1d054c28b2353f69b3e6812f399452d30",
+        "selection01.py": "f81e887095b787d2388f9460fac09460c82c36bcad22f5fd955023761b48ad6e",
+        "series.py": "1bf924c90b39481438e26fdae605e6c5f17e9d6bb544bd77eb3b8f2756fe21ba",
+        "store_layout01.py": "7dacb25dee5f4544098a250fbcaf696a2e44bbd2032523141cdd95dff01e9074",
+        "strings01.h": "1331331e127c419bb0b3d449f5e599673b49cbad4a10fccae52ceddddbbec600",
+        "syntax01.py": "7c82bd71844788d75af94a89e014182474fb96b31a04c71ab8a4a56bda9123ad",
+        "writer01.h": "12b4dc99df93c6911012db2f5b7268a34a94439f8f940142f33746da2c2ec38f",
+        "writer01.py": "ccc26174a08682d748cae71e89b5c02ae4336141fd2b784be620722ecf96b683"
+      },
+      "new-gcc": {
+        "_nova_parse.cpython-312-x86_64-linux-gnu.so": "8ea7c2690acaad1805bda203b0e42852fa226f7f41f5ddaae00548e076b6ee0c",
+        "arraymath01.py": "5acb9be7e2d91add578e8d15d755eb00a64ee8740a6f48ae9fb07ee5443a1037",
+        "arrays01.py": "7212d83365f78e7a9c898bb33e2208a45cb806a9553964fa5d37b2fe01179c1f",
+        "batches01.py": "f2bec65d31535467ca192e99ec7bd40527f060d5cfe3a1fbae933f63e5e53a3c",
+        "bind_values.py": "bc1542a49338094d13f5d47f25a51df398f2c2f2572f9cab475317dba7178344",
+        "bootstrap.c": "4d943ded17f8a41fed488af6da67512c12527dc0746a2c39cc17da6db0f7077f",
+        "collect.py": "b7ce9df852ace86ee8d5a479c0a2fc7f7005bdc21863db626411867246336c7c",
+        "compact01.py": "153a47c44f60e526048614dd6f56920cd8afb798b6ac56051ae578f4a2ecbad4",
+        "compiler01.py": "b4b8a58e66a7cdd2523835cd0ffd7524b78e401d83184698c616d95e3503710b",
+        "definitions.c": "cd4d1fb0125e422ca5848363efb0e53d986f69f0ca575eb2243c532e93e1bdf6",
+        "demand01.py": "576fb70b3825227fbb6b1c3f854de92f8948efcd85f0fb28d3c6d5c9c01f2339",
+        "diagnostics01.py": "9618954a506a2b97a67f70907c370b4a7fb97ddfbe241b73925e32cece04299a",
+        "digits01.py": "cba658a0277bcdc3607d90c03c3631b995e72c16c1b4dde6e7f6701898c49dba",
+        "effects01.py": "46bb08cdb5ec53de347b34bef90bba7b4d165e77b9a2a88eb3c12be581aacd85",
+        "emit": "2e7c16f929b47434593ee4860848c78f3d3999322cd7d744e860ca712b239cb4",
+        "flow01.py": "46fd85bfbab1c803ac49c679e2493e181afaac827f2a0a8bdf4f5f6f8b313e93",
+        "frame01.py": "bc498df97299d485ed582adb1cab5ecfb6464d3f143b208c5dc72f62ec97c2bd",
+        "fusion01.py": "300244608001deb8434a1024f9017658419a29148884ea72ddb9de9c7525a861",
+        "intervals01.py": "3aad01e0b1fcc0416cb2a7b72391e7b5a7b67d344f49daedad8b6297f8704d30",
+        "ir01.py": "798af2f0a5b87785d12e6bcbe3822c5f6845972e5ecd218d198fe58600a1b044",
+        "lanes01.py": "e0708d4272da84dc94718c8ff6f64b986fdc003b86854b9e4329197493a9d0c5",
+        "llvm_backend01/__init__.py": "e7392b347c05be01cb578168c675da39d0c7c0a2fc5a51e5a5cf8d22810cac28",
+        "llvm_backend01/adjacent.py": "ddea2ccf2762988a19bd003933251cd7f6c817a76dd324d28f3e8cf0fc5cd98a",
+        "llvm_backend01/backend.py": "5e41bf720ce782b4eb61b2e5915899b9e8418aadb6e36632fd25fb99401049d2",
+        "llvm_backend01/borrow.py": "d2c19373cc183e0aee4825338a5b42e1e0b82479d4c7cff5e411444e8277bf78",
+        "llvm_backend01/driver.py": "4a290463a41c9e7fd464404fc4904b295625cc8f715180d64e7bf1eeff512e99",
+        "llvm_backend01/external.py": "2c3255951943a51e2ed20e30a99f3721854ac46694c9d888218beec2ba2ce7a7",
+        "llvm_backend01/loops.py": "5540916d7c8c68ebfe2cc2cf8e0c39c7d5333725b2325fecbe9a186f1043a77b",
+        "llvm_backend01/owner.py": "4071ed7b3bf62e315f0483d828dd139a9efe605dd8d11f67d94f6fd5ea2b1b35",
+        "llvm_backend01/records.py": "ee304b2e68e900ee40787a9a70565dab337f7c22cfeaea2ffbfaa2e0f3f5f77a",
+        "llvm_backend01/scalar.py": "a68492ccaae91ec3c6ce1ebb4e1e761eb6dd8c5cc9e3740f3c3d09a0834a97de",
+        "llvm_backend01/write.py": "b6193ee4d55c17bea2c4f12827bccf35d8b94865990a51c62d7e3f3b2509d9f2",
+        "llvm_native.py": "fb339e71d019143147436235d9b3d04f333b64ef26b994238022d881f4f75177",
+        "lookup01.py": "dd33a4b11177b8a474766e6768338587a35af9d83fbede7a1ee510ea37d369ab",
+        "loopcode01.py": "dd068adeda7b3425cf1f73088359e875fbfaf23bd9c9dcc4f701a59f4356e313",
+        "loopir01.py": "2f795ad2a1145f5c27296665509445743a99b44a899b9abeed94f536bc588052",
+        "materialize.py": "bbe00d18476b70e7dc3b496bc9ac1a167e3922609e7c156f49a4b7cd87f1e237",
+        "memory01.py": "03d2a84de1463a167e998572dfdcd46a6c7cea4371f3d44cf206b93002db54a3",
+        "native01.py": "3bec79e7d27eb3f162ef810c7ea68cc82112c2cce7c435b3f83b816b0a2b4373",
+        "nova01.py": "3576d469a92f8dd82de4b187e7f3a5343b370461bfb455c092a9523c1915a025",
+        "parser.c": "867204b380dddc0087cfe7d41b2263b3c37623482445e79f2e0d508e44c13ac9",
+        "partial01.py": "005a286e19d4832b3721fa2cae83fc0eff606858fb1d80481392cece6c32620d",
+        "projection01.py": "7d83ef0550114d60d0c1cce9ded97b910b6f9e48eff7df8f52e9019e38a22aad",
+        "propagate01.py": "bdc6a888b54403421390f71b49dbe395f3e717a41b2e751bafad2b8d547df96f",
+        "ranges01.py": "0b6cf183451cb3a77673e4816f57f7550c108d770ac58e26771ec5f541d40144",
+        "recordfusion01.py": "58bcbbe8c621f64e131cdd8ecdf091f59ffba785384e0e6d58de31aa750e0050",
+        "reduction01.py": "487b2a2c5dcf7d1fef3bca3138497ee26ec84adc1c0e2c06e282fbf41dc67321",
+        "runtime01.h": "e6a143073e593b25fad8a12e103bafa5d31b30f3facd8ba2956e149fa5bb5ef4",
+        "scan01.h": "77287804c4b64faf673c16a507b7037bc7355f652df99eb8db218f1a07c29715",
+        "scan01.py": "e968c0e187b4efe2cd447ed8b6a1c1c1d054c28b2353f69b3e6812f399452d30",
+        "selection01.py": "f81e887095b787d2388f9460fac09460c82c36bcad22f5fd955023761b48ad6e",
+        "series.py": "1bf924c90b39481438e26fdae605e6c5f17e9d6bb544bd77eb3b8f2756fe21ba",
+        "store_layout01.py": "7dacb25dee5f4544098a250fbcaf696a2e44bbd2032523141cdd95dff01e9074",
+        "strings01.h": "1331331e127c419bb0b3d449f5e599673b49cbad4a10fccae52ceddddbbec600",
+        "syntax01.py": "7c82bd71844788d75af94a89e014182474fb96b31a04c71ab8a4a56bda9123ad",
+        "tree_adapter.py": "d03bdf825f7794581eaff22b29f4ee04e4a5a8fc5e280f40fb67c520a987799b",
+        "writer01.h": "12b4dc99df93c6911012db2f5b7268a34a94439f8f940142f33746da2c2ec38f",
+        "writer01.py": "ccc26174a08682d748cae71e89b5c02ae4336141fd2b784be620722ecf96b683"
+      },
+      "new-clang": {
+        "_nova_parse.cpython-312-x86_64-linux-gnu.so": "2687009b070b470a23d44f825186adc0f9c53da17857bac37edd7c78ebcff7f8",
+        "arraymath01.py": "5acb9be7e2d91add578e8d15d755eb00a64ee8740a6f48ae9fb07ee5443a1037",
+        "arrays01.py": "7212d83365f78e7a9c898bb33e2208a45cb806a9553964fa5d37b2fe01179c1f",
+        "batches01.py": "f2bec65d31535467ca192e99ec7bd40527f060d5cfe3a1fbae933f63e5e53a3c",
+        "bind_values.py": "bc1542a49338094d13f5d47f25a51df398f2c2f2572f9cab475317dba7178344",
+        "bootstrap.c": "4d943ded17f8a41fed488af6da67512c12527dc0746a2c39cc17da6db0f7077f",
+        "collect.py": "b7ce9df852ace86ee8d5a479c0a2fc7f7005bdc21863db626411867246336c7c",
+        "compact01.py": "153a47c44f60e526048614dd6f56920cd8afb798b6ac56051ae578f4a2ecbad4",
+        "compiler01.py": "b4b8a58e66a7cdd2523835cd0ffd7524b78e401d83184698c616d95e3503710b",
+        "definitions.c": "cd4d1fb0125e422ca5848363efb0e53d986f69f0ca575eb2243c532e93e1bdf6",
+        "demand01.py": "576fb70b3825227fbb6b1c3f854de92f8948efcd85f0fb28d3c6d5c9c01f2339",
+        "diagnostics01.py": "9618954a506a2b97a67f70907c370b4a7fb97ddfbe241b73925e32cece04299a",
+        "digits01.py": "cba658a0277bcdc3607d90c03c3631b995e72c16c1b4dde6e7f6701898c49dba",
+        "effects01.py": "46bb08cdb5ec53de347b34bef90bba7b4d165e77b9a2a88eb3c12be581aacd85",
+        "emit": "180b4c2dc8b1595b28ab8d31ad18652a9aff32f38ff7f2282fdcb0c33aa8122f",
+        "flow01.py": "46fd85bfbab1c803ac49c679e2493e181afaac827f2a0a8bdf4f5f6f8b313e93",
+        "frame01.py": "bc498df97299d485ed582adb1cab5ecfb6464d3f143b208c5dc72f62ec97c2bd",
+        "fusion01.py": "300244608001deb8434a1024f9017658419a29148884ea72ddb9de9c7525a861",
+        "intervals01.py": "3aad01e0b1fcc0416cb2a7b72391e7b5a7b67d344f49daedad8b6297f8704d30",
+        "ir01.py": "798af2f0a5b87785d12e6bcbe3822c5f6845972e5ecd218d198fe58600a1b044",
+        "lanes01.py": "e0708d4272da84dc94718c8ff6f64b986fdc003b86854b9e4329197493a9d0c5",
+        "llvm_backend01/__init__.py": "e7392b347c05be01cb578168c675da39d0c7c0a2fc5a51e5a5cf8d22810cac28",
+        "llvm_backend01/adjacent.py": "ddea2ccf2762988a19bd003933251cd7f6c817a76dd324d28f3e8cf0fc5cd98a",
+        "llvm_backend01/backend.py": "5e41bf720ce782b4eb61b2e5915899b9e8418aadb6e36632fd25fb99401049d2",
+        "llvm_backend01/borrow.py": "d2c19373cc183e0aee4825338a5b42e1e0b82479d4c7cff5e411444e8277bf78",
+        "llvm_backend01/driver.py": "4a290463a41c9e7fd464404fc4904b295625cc8f715180d64e7bf1eeff512e99",
+        "llvm_backend01/external.py": "2c3255951943a51e2ed20e30a99f3721854ac46694c9d888218beec2ba2ce7a7",
+        "llvm_backend01/loops.py": "5540916d7c8c68ebfe2cc2cf8e0c39c7d5333725b2325fecbe9a186f1043a77b",
+        "llvm_backend01/owner.py": "4071ed7b3bf62e315f0483d828dd139a9efe605dd8d11f67d94f6fd5ea2b1b35",
+        "llvm_backend01/records.py": "ee304b2e68e900ee40787a9a70565dab337f7c22cfeaea2ffbfaa2e0f3f5f77a",
+        "llvm_backend01/scalar.py": "a68492ccaae91ec3c6ce1ebb4e1e761eb6dd8c5cc9e3740f3c3d09a0834a97de",
+        "llvm_backend01/write.py": "b6193ee4d55c17bea2c4f12827bccf35d8b94865990a51c62d7e3f3b2509d9f2",
+        "llvm_native.py": "fb339e71d019143147436235d9b3d04f333b64ef26b994238022d881f4f75177",
+        "lookup01.py": "dd33a4b11177b8a474766e6768338587a35af9d83fbede7a1ee510ea37d369ab",
+        "loopcode01.py": "dd068adeda7b3425cf1f73088359e875fbfaf23bd9c9dcc4f701a59f4356e313",
+        "loopir01.py": "2f795ad2a1145f5c27296665509445743a99b44a899b9abeed94f536bc588052",
+        "materialize.py": "bbe00d18476b70e7dc3b496bc9ac1a167e3922609e7c156f49a4b7cd87f1e237",
+        "memory01.py": "03d2a84de1463a167e998572dfdcd46a6c7cea4371f3d44cf206b93002db54a3",
+        "native01.py": "3bec79e7d27eb3f162ef810c7ea68cc82112c2cce7c435b3f83b816b0a2b4373",
+        "nova01.py": "3576d469a92f8dd82de4b187e7f3a5343b370461bfb455c092a9523c1915a025",
+        "parser.c": "867204b380dddc0087cfe7d41b2263b3c37623482445e79f2e0d508e44c13ac9",
+        "partial01.py": "005a286e19d4832b3721fa2cae83fc0eff606858fb1d80481392cece6c32620d",
+        "projection01.py": "7d83ef0550114d60d0c1cce9ded97b910b6f9e48eff7df8f52e9019e38a22aad",
+        "propagate01.py": "bdc6a888b54403421390f71b49dbe395f3e717a41b2e751bafad2b8d547df96f",
+        "ranges01.py": "0b6cf183451cb3a77673e4816f57f7550c108d770ac58e26771ec5f541d40144",
+        "recordfusion01.py": "58bcbbe8c621f64e131cdd8ecdf091f59ffba785384e0e6d58de31aa750e0050",
+        "reduction01.py": "487b2a2c5dcf7d1fef3bca3138497ee26ec84adc1c0e2c06e282fbf41dc67321",
+        "runtime01.h": "e6a143073e593b25fad8a12e103bafa5d31b30f3facd8ba2956e149fa5bb5ef4",
+        "scan01.h": "77287804c4b64faf673c16a507b7037bc7355f652df99eb8db218f1a07c29715",
+        "scan01.py": "e968c0e187b4efe2cd447ed8b6a1c1c1d054c28b2353f69b3e6812f399452d30",
+        "selection01.py": "f81e887095b787d2388f9460fac09460c82c36bcad22f5fd955023761b48ad6e",
+        "series.py": "1bf924c90b39481438e26fdae605e6c5f17e9d6bb544bd77eb3b8f2756fe21ba",
+        "store_layout01.py": "7dacb25dee5f4544098a250fbcaf696a2e44bbd2032523141cdd95dff01e9074",
+        "strings01.h": "1331331e127c419bb0b3d449f5e599673b49cbad4a10fccae52ceddddbbec600",
+        "syntax01.py": "7c82bd71844788d75af94a89e014182474fb96b31a04c71ab8a4a56bda9123ad",
+        "tree_adapter.py": "d03bdf825f7794581eaff22b29f4ee04e4a5a8fc5e280f40fb67c520a987799b",
+        "writer01.h": "12b4dc99df93c6911012db2f5b7268a34a94439f8f940142f33746da2c2ec38f",
+        "writer01.py": "ccc26174a08682d748cae71e89b5c02ae4336141fd2b784be620722ecf96b683"
+      }
+    },
+    "peaks": {
+      "one": {
+        "python": {
+          "single": [
+            [
+              11792
+            ],
+            [
+              11792
+            ],
+            [
+              11796
+            ]
+          ],
+          "batch": [
+            [
+              11508
+            ],
+            [
+              11512
+            ],
+            [
+              11508
+            ]
+          ],
+          "collect": [
+            [
+              11512
+            ],
+            [
+              11512
+            ],
+            [
+              11512
+            ]
+          ]
+        },
+        "new-gcc": {
+          "single": [
+            [
+              12072
+            ],
+            [
+              12072
+            ],
+            [
+              12076
+            ]
+          ],
+          "batch": [
+            [
+              11796
+            ],
+            [
+              11788
+            ],
+            [
+              11788
+            ]
+          ],
+          "collect": [
+            [
+              11788
+            ],
+            [
+              11784
+            ],
+            [
+              11784
+            ]
+          ]
+        },
+        "new-clang": {
+          "single": [
+            [
+              12068
+            ],
+            [
+              12068
+            ],
+            [
+              12068
+            ]
+          ],
+          "batch": [
+            [
+              11792
+            ],
+            [
+              11784
+            ],
+            [
+              11788
+            ]
+          ],
+          "collect": [
+            [
+              11792
+            ],
+            [
+              11796
+            ],
+            [
+              11788
+            ]
+          ]
+        }
+      },
+      "two": {
+        "python": {
+          "single": [
+            [
+              11792,
+              19840
+            ],
+            [
+              11792,
+              19840
+            ],
+            [
+              11796,
+              19840
+            ]
+          ],
+          "batch": [
+            [
+              19328
+            ],
+            [
+              19328
+            ],
+            [
+              19328
+            ]
+          ],
+          "collect": [
+            [
+              19328
+            ],
+            [
+              19328
+            ],
+            [
+              19328
+            ]
+          ]
+        },
+        "new-gcc": {
+          "single": [
+            [
+              12068,
+              15636
+            ],
+            [
+              12072,
+              15636
+            ],
+            [
+              12076,
+              15544
+            ]
+          ],
+          "batch": [
+            [
+              15424
+            ],
+            [
+              15428
+            ],
+            [
+              15420
+            ]
+          ],
+          "collect": [
+            [
+              15412
+            ],
+            [
+              15408
+            ],
+            [
+              15400
+            ]
+          ]
+        },
+        "new-clang": {
+          "single": [
+            [
+              12072,
+              15640
+            ],
+            [
+              12064,
+              15640
+            ],
+            [
+              12072,
+              15636
+            ]
+          ],
+          "batch": [
+            [
+              15428
+            ],
+            [
+              15420
+            ],
+            [
+              15428
+            ]
+          ],
+          "collect": [
+            [
+              15408
+            ],
+            [
+              15408
+            ],
+            [
+              15416
+            ]
+          ]
+        }
+      },
+      "six": {
+        "python": {
+          "single": [
+            [
+              11856,
+              12028,
+              11928,
+              11980,
+              12184,
+              12204
+            ],
+            [
+              11860,
+              12020,
+              11932,
+              11976,
+              12192,
+              12208
+            ],
+            [
+              11864,
+              12024,
+              11928,
+              11976,
+              12188,
+              12204
+            ]
+          ],
+          "batch": [
+            [
+              12084
+            ],
+            [
+              12084
+            ],
+            [
+              12080
+            ]
+          ],
+          "collect": [
+            [
+              11968
+            ],
+            [
+              11980
+            ],
+            [
+              11980
+            ]
+          ]
+        },
+        "new-gcc": {
+          "single": [
+            [
+              12156,
+              12356,
+              12252,
+              12300,
+              12480,
+              12496
+            ],
+            [
+              12152,
+              12360,
+              12248,
+              12300,
+              12480,
+              12496
+            ],
+            [
+              12160,
+              12360,
+              12248,
+              12300,
+              12476,
+              12496
+            ]
+          ],
+          "batch": [
+            [
+              12464
+            ],
+            [
+              12464
+            ],
+            [
+              12464
+            ]
+          ],
+          "collect": [
+            [
+              12320
+            ],
+            [
+              12320
+            ],
+            [
+              12316
+            ]
+          ]
+        },
+        "new-clang": {
+          "single": [
+            [
+              12144,
+              12368,
+              12248,
+              12300,
+              12484,
+              12492
+            ],
+            [
+              12148,
+              12360,
+              12252,
+              12304,
+              12488,
+              12496
+            ],
+            [
+              12148,
+              12364,
+              12256,
+              12308,
+              12484,
+              12488
+            ]
+          ],
+          "batch": [
+            [
+              12464
+            ],
+            [
+              12464
+            ],
+            [
+              12464
+            ]
+          ],
+          "collect": [
+            [
+              12276
+            ],
+            [
+              12276
+            ],
+            [
+              12276
+            ]
+          ]
+        }
+      },
+      "info": {
+        "python": {
+          "single": [
+            [
+              11928,
+              19840,
+              11928,
+              11980,
+              12248,
+              12252
+            ],
+            [
+              11924,
+              19840,
+              11924,
+              11976,
+              12248,
+              12256
+            ],
+            [
+              11924,
+              19840,
+              11932,
+              11976,
+              12248,
+              12252
+            ]
+          ],
+          "batch": [
+            [
+              19328
+            ],
+            [
+              19328
+            ],
+            [
+              19328
+            ]
+          ],
+          "collect": [
+            [
+              19328
+            ],
+            [
+              19328
+            ],
+            [
+              19328
+            ]
+          ]
+        },
+        "new-gcc": {
+          "single": [
+            [
+              12200,
+              15636,
+              12208,
+              12272,
+              12560,
+              12572
+            ],
+            [
+              12204,
+              15636,
+              12196,
+              12272,
+              12556,
+              12568
+            ],
+            [
+              12208,
+              15632,
+              12208,
+              12268,
+              12560,
+              12568
+            ]
+          ],
+          "batch": [
+            [
+              15424
+            ],
+            [
+              15428
+            ],
+            [
+              15432
+            ]
+          ],
+          "collect": [
+            [
+              15416
+            ],
+            [
+              15308
+            ],
+            [
+              15420
+            ]
+          ]
+        },
+        "new-clang": {
+          "single": [
+            [
+              12208,
+              15640,
+              12200,
+              12272,
+              12564,
+              12568
+            ],
+            [
+              12200,
+              15644,
+              12204,
+              12268,
+              12556,
+              12564
+            ],
+            [
+              12204,
+              15636,
+              12204,
+              12272,
+              12560,
+              12568
+            ]
+          ],
+          "batch": [
+            [
+              15432
+            ],
+            [
+              15428
+            ],
+            [
+              15428
+            ]
+          ],
+          "collect": [
+            [
+              15412
+            ],
+            [
+              15408
+            ],
+            [
+              15416
+            ]
+          ]
+        }
+      },
+      "stress": {
+        "python": {
+          "single": [
+            [
+              20880,
+              20880,
+              20872,
+              20876,
+              20880,
+              20872,
+              20872,
+              20880,
+              20876,
+              20880,
+              20880,
+              20876,
+              20876,
+              20880,
+              20876,
+              20880
+            ],
+            [
+              20880,
+              20876,
+              20880,
+              20872,
+              20880,
+              20876,
+              20880,
+              20876,
+              20872,
+              20876,
+              20872,
+              20884,
+              20876,
+              20880,
+              20876,
+              20876
+            ],
+            [
+              20876,
+              20876,
+              20876,
+              20872,
+              20876,
+              20876,
+              20880,
+              20876,
+              20872,
+              20880,
+              20876,
+              20880,
+              20876,
+              20872,
+              20876,
+              20872
+            ]
+          ],
+          "batch": [
+            [
+              22072
+            ],
+            [
+              22072
+            ],
+            [
+              22064
+            ]
+          ],
+          "collect": [
+            [
+              21700
+            ],
+            [
+              21704
+            ],
+            [
+              21688
+            ]
+          ]
+        },
+        "new-gcc": {
+          "single": [
+            [
+              24296,
+              24288,
+              24288,
+              24292,
+              24292,
+              24296,
+              24288,
+              24288,
+              24292,
+              24292,
+              24292,
+              24292,
+              24288,
+              24288,
+              24292,
+              24292
+            ],
+            [
+              24292,
+              24284,
+              24292,
+              24292,
+              24284,
+              24292,
+              24284,
+              24292,
+              24292,
+              24288,
+              24292,
+              24292,
+              24292,
+              24296,
+              24288,
+              24288
+            ],
+            [
+              24292,
+              24288,
+              24292,
+              24296,
+              24292,
+              24288,
+              24292,
+              24288,
+              24288,
+              24292,
+              24296,
+              24284,
+              24292,
+              24292,
+              24292,
+              24292
+            ]
+          ],
+          "batch": [
+            [
+              35036
+            ],
+            [
+              34836
+            ],
+            [
+              34832
+            ]
+          ],
+          "collect": [
+            [
+              27348
+            ],
+            [
+              27340
+            ],
+            [
+              27340
+            ]
+          ]
+        },
+        "new-clang": {
+          "single": [
+            [
+              24284,
+              24284,
+              24284,
+              24288,
+              24284,
+              24288,
+              24284,
+              24292,
+              24284,
+              24284,
+              24284,
+              24280,
+              24292,
+              24284,
+              24288,
+              24292
+            ],
+            [
+              24288,
+              24288,
+              24284,
+              24284,
+              24284,
+              24288,
+              24288,
+              24292,
+              24288,
+              24284,
+              24284,
+              24280,
+              24288,
+              24288,
+              24288,
+              24284
+            ],
+            [
+              24292,
+              24284,
+              24288,
+              24288,
+              24292,
+              24288,
+              24284,
+              24284,
+              24288,
+              24292,
+              24288,
+              24284,
+              24288,
+              24284,
+              24288,
+              24288
+            ]
+          ],
+          "batch": [
+            [
+              35168
+            ],
+            [
+              35352
+            ],
+            [
+              35168
+            ]
+          ],
+          "collect": [
+            [
+              27344
+            ],
+            [
+              27332
+            ],
+            [
+              27336
+            ]
+          ]
+        }
+      }
+    },
+    "sizes": {
+      "one": {
+        "single": 0,
+        "batch": 54,
+        "collect": 54
+      },
+      "two": {
+        "single": 88,
+        "batch": 215,
+        "collect": 215
+      },
+      "six": {
+        "single": 0,
+        "batch": 324,
+        "collect": 324
+      },
+      "info": {
+        "single": 2208,
+        "batch": 2887,
+        "collect": 2887
+      },
+      "stress": {
+        "single": 0,
+        "batch": 848,
+        "collect": 848
+      }
+    },
+    "responses": {
+      "one": "8bfd211f4a05f4866f3f0aa72b5204800769e88170a4bdfa0b77b453a140f2bd",
+      "two": "0564b1334ea1b4f39b125132b21c4e1d3f5b31e85a44bf5dd1373960f88f2647",
+      "six": "ab2f6557fabe57148994cfd6cf50a0bbf61bcdf24554091708fae1f2198b8b2b",
+      "info": "e853545ce85a3958bbb5d414a51d4d13a9532146b60fbe3427f3a3d8bb8be8d1",
+      "stress": "1a059ee580ed05c6ce9b1a4f04496520e3f81d94ce1ea9736d58cab154a1d7bf"
+    }
+  }
+}
