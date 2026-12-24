@@ -37,6 +37,17 @@ class Binding(TestCase):
         self.assertIn("outside 12", run.stdout)
         self.assertIn("consumer controls 3", run.stdout)
 
+    def test_conditional_install(self):
+        run = sp.run(
+            [sys.executable, "-S", LIB / "guard_cli.py", "--smoke"],
+            text=True,
+            capture_output=True,
+            timeout=180,
+        )
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn("accepted 6", run.stdout)
+        self.assertIn("rejected 12", run.stdout)
+
     def test_own_source(self):
         source = "".join((LIB / (name + ".nova")).read_text() for name in BIND)
         client = r"""

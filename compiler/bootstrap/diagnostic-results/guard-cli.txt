@@ -1,0 +1,19 @@
+parser old-gcc 138513 d9e054e0c32b4529c1f440f4b2533bf62ab7ff6c4d1caf165566c71aaed740cf
+parser old-clang 138513 d9e054e0c32b4529c1f440f4b2533bf62ab7ff6c4d1caf165566c71aaed740cf
+parser new-gcc 147685 867204b380dddc0087cfe7d41b2263b3c37623482445e79f2e0d508e44c13ac9
+parser new-clang 147685 867204b380dddc0087cfe7d41b2263b3c37623482445e79f2e0d508e44c13ac9
+corpus {'E_SYNTAX': 2, 'E_TYPE': 28, 'E_UNKNOWN': 11, 'ok': 79}
+accepted 6
+modes 6 C IR inspect focus, LLVM outside
+directed 24
+rejected 12
+reference {'E_ENTITY': 5, 'E_LLVM_SCOPE': 6, 'E_SYNTAX': 2, 'E_TYPE': 49, 'E_UNKNOWN': 11, 'ok': 114} 408f4c3c3ae081b6bc7c73c289f002cdc8029c841b18c94e28fc80ca40e46ca8
+parser old-gcc 138513 d9e054e0c32b4529c1f440f4b2533bf62ab7ff6c4d1caf165566c71aaed740cf
+parser old-clang 138513 d9e054e0c32b4529c1f440f4b2533bf62ab7ff6c4d1caf165566c71aaed740cf
+parser new-gcc 147685 867204b380dddc0087cfe7d41b2263b3c37623482445e79f2e0d508e44c13ac9
+parser new-clang 147685 867204b380dddc0087cfe7d41b2263b3c37623482445e79f2e0d508e44c13ac9
+accepted 6
+modes 6 C IR inspect focus, LLVM outside
+directed 24
+rejected 12
+reference {'E_ENTITY': 5, 'E_LLVM_SCOPE': 6, 'E_TYPE': 21, 'ok': 41} 910f8e9a1319ef1b339d8a32fa1cabf40ee45c22b2418e3d886ca3031aaaed28
