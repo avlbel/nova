@@ -1,0 +1,15 @@
+gcc cross-kit, existing target and relocation ok
+clang cross-kit, existing target and relocation ok
+bad tool, missing kit, dangling link and invalid source refused
+cases 8600 {'previous': 1326, 'matrix': 2000, 'nest': 3125, 'extra': 13, 'aliases': 4, 'sources': 4, 'outside': 28, 'manual': 32, 'move-matrix': 768, 'nested': 1280, 'special': 20}
+answers {'ok': 1230, 'E_ESCAPE': 2101, 'E_TYPE': 3829, 'E_MUT': 267, 'outside': 28, 'E_MOVE': 1145} sites {1: 773, 2: 307, 3: 60, 4: 5}
+commands 8600 {'E_ESCAPE': 2101, 'E_MOVE': 1145, 'E_MUT': 267, 'E_TYPE': 3829, 'ok': 1230, 'unknown': 28} 9d5fdb607df2cb322e2a713c4f8bff4ecea3203aaa098e6bd33fe981c4894e0d
+commands 41 {'E_MOVE': 8, 'E_TYPE': 6, 'ok': 15, 'unknown': 12} 9c7969b3be6b125b3f178ffa1e0da4ce91154cbcfba31e90617e6d22eee840c9
+arguments and write errors ok
+C 204842 702a9638ebb1aea1f382487aa5a370609c5050ef35fa86a5192ad4244d68f425
+output limits 0 45 46
+cases 8600 {'previous': 1326, 'matrix': 2000, 'nest': 3125, 'extra': 13, 'aliases': 4, 'sources': 4, 'outside': 28, 'manual': 32, 'move-matrix': 768, 'nested': 1280, 'special': 20}
+answers {'ok': 1230, 'E_ESCAPE': 2101, 'E_TYPE': 3829, 'E_MUT': 267, 'outside': 28, 'E_MOVE': 1145} sites {1: 773, 2: 307, 3: 60, 4: 5}
+commands 8600 {'E_ESCAPE': 2101, 'E_MOVE': 1145, 'E_MUT': 267, 'E_TYPE': 3829, 'ok': 1230, 'unknown': 28} 9d5fdb607df2cb322e2a713c4f8bff4ecea3203aaa098e6bd33fe981c4894e0d
+commands 41 {'E_MOVE': 8, 'E_TYPE': 6, 'ok': 15, 'unknown': 12} 9c7969b3be6b125b3f178ffa1e0da4ce91154cbcfba31e90617e6d22eee840c9
+arguments and write errors ok
