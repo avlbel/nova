@@ -1,0 +1,24 @@
+var pushes 1 return r E_ESCAPE 5:1
+var pushes 1 return p ok -
+var pushes 2 return r E_ESCAPE 6:1
+var pushes 2 return p ok -
+let pushes 1 return r E_MUT 3:1
+let pushes 1 return p E_MUT 3:1
+let pushes 2 return r E_MUT 3:1
+let pushes 2 return p E_MUT 3:1
+python 169 cases
+sanitize False gcc-plain clang-plain gcc-ir clang-ir
+kind {0: 17, 1: 96, 2: 56, 9: 144}
+sha256 31ac7a4822200aac066bc9f8b3b8e9c1317f0310ae9a0f89825bffb8b64f9186
+var pushes 1 return r E_ESCAPE 5:1
+var pushes 1 return p ok -
+var pushes 2 return r E_ESCAPE 6:1
+var pushes 2 return p ok -
+let pushes 1 return r E_MUT 3:1
+let pushes 1 return p E_MUT 3:1
+let pushes 2 return r E_MUT 3:1
+let pushes 2 return p E_MUT 3:1
+python 169 cases
+sanitize True gcc-plain clang-plain gcc-ir clang-ir
+kind {0: 17, 1: 96, 2: 56, 9: 144}
+sha256 31ac7a4822200aac066bc9f8b3b8e9c1317f0310ae9a0f89825bffb8b64f9186

@@ -65,6 +65,44 @@ def outside():
     yield "fn f(p:&Array<i32>,i:usize)->&i32{return &p[i]}"
 
 
+def priority():
+    for decl, extra, result in product(("var", "let"), (False, True), ("r", "p")):
+        lines = [
+            "fn f(p:&i32)->&i32{",
+            decl + " a=Array<i32>()",
+            "a.push(1)",
+            "let r=&a[0]",
+        ]
+        if extra:
+            lines.append("a.push(2)")
+        lines.append("return " + result + "}")
+        yield decl, extra, result, "\n".join(lines)
+
+
+def check_priority():
+    for decl, extra, result, text in priority():
+        items = bind.v.Parser(text).items
+        tokens = [token for token, _ in items]
+        at = tokens.index("return")
+        local = result == "r"
+        compiler = Compiler(text)
+        try:
+            compiler.build(library=True)
+        except Error as err:
+            if decl == "let":
+                assert (err.code, err.pos) == ("E_MUT", "3:1"), text
+            else:
+                assert local and (err.code, err.pos) == ("E_ESCAPE", items[at][1]), text
+            answer = (err.code, err.pos)
+        else:
+            assert not local and decl == "var"
+            assert compiler.info["f"]["returns_ref_from"] == ["p"]
+            answer = ("ok", "-")
+        print(decl, "pushes", 1 + extra, "return", result, *answer)
+        root = "a" if local else "p"
+        yield "priority", text, (2 if local else 1, tokens.index(root), at)
+
+
 def expected():
     for group, text, name, kind in labeled():
         items = bind.v.Parser(text).items
@@ -88,11 +126,12 @@ def expected():
 
 
 def run(oracle, sanitize):
-    wanted = list(expected())
+    wanted = list(expected()) + list(check_priority())
     assert Counter(group for group, _, _ in wanted) == {
         "pair": 24,
         "chain": 120,
         "outside": 17,
+        "priority": 8,
     }
     print("python", len(wanted), "cases", flush=True)
     if oracle:
@@ -107,7 +146,7 @@ def run(oracle, sanitize):
             size = len(bind.v.Parser(text).items)
             batch.append((text, size, size))
             answers.append(result)
-            if group != "outside":
+            if group in ("pair", "chain"):
                 batch.append((text, size - 1, size))
                 answers.append((9, 0, 0))
         data, raw = bind.execute(runners, batch)
