@@ -1,0 +1,1597 @@
+{
+  "cpu": [
+    0
+  ],
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "versions": [
+    "gcc (Debian 14.2.0-19) 14.2.0",
+    "Debian clang version 19.1.7 (3+b1)"
+  ],
+  "builds": {
+    "python": {
+      "arraymath01.py": "5acb9be7e2d91add578e8d15d755eb00a64ee8740a6f48ae9fb07ee5443a1037",
+      "arrays01.py": "7212d83365f78e7a9c898bb33e2208a45cb806a9553964fa5d37b2fe01179c1f",
+      "batches01.py": "f2bec65d31535467ca192e99ec7bd40527f060d5cfe3a1fbae933f63e5e53a3c",
+      "compact01.py": "153a47c44f60e526048614dd6f56920cd8afb798b6ac56051ae578f4a2ecbad4",
+      "compiler01.py": "f0af03d8ce5db646fe1fc246195823095f89c030d1d670f811f81d7c50d8e2ae",
+      "demand01.py": "576fb70b3825227fbb6b1c3f854de92f8948efcd85f0fb28d3c6d5c9c01f2339",
+      "diagnostics01.py": "9618954a506a2b97a67f70907c370b4a7fb97ddfbe241b73925e32cece04299a",
+      "digits01.py": "cba658a0277bcdc3607d90c03c3631b995e72c16c1b4dde6e7f6701898c49dba",
+      "effects01.py": "46bb08cdb5ec53de347b34bef90bba7b4d165e77b9a2a88eb3c12be581aacd85",
+      "flow01.py": "46fd85bfbab1c803ac49c679e2493e181afaac827f2a0a8bdf4f5f6f8b313e93",
+      "frame01.py": "bc498df97299d485ed582adb1cab5ecfb6464d3f143b208c5dc72f62ec97c2bd",
+      "fusion01.py": "300244608001deb8434a1024f9017658419a29148884ea72ddb9de9c7525a861",
+      "intervals01.py": "3aad01e0b1fcc0416cb2a7b72391e7b5a7b67d344f49daedad8b6297f8704d30",
+      "ir01.py": "798af2f0a5b87785d12e6bcbe3822c5f6845972e5ecd218d198fe58600a1b044",
+      "lanes01.py": "e0708d4272da84dc94718c8ff6f64b986fdc003b86854b9e4329197493a9d0c5",
+      "llvm_backend01/__init__.py": "e7392b347c05be01cb578168c675da39d0c7c0a2fc5a51e5a5cf8d22810cac28",
+      "llvm_backend01/adjacent.py": "ddea2ccf2762988a19bd003933251cd7f6c817a76dd324d28f3e8cf0fc5cd98a",
+      "llvm_backend01/backend.py": "5e41bf720ce782b4eb61b2e5915899b9e8418aadb6e36632fd25fb99401049d2",
+      "llvm_backend01/borrow.py": "d2c19373cc183e0aee4825338a5b42e1e0b82479d4c7cff5e411444e8277bf78",
+      "llvm_backend01/driver.py": "4a290463a41c9e7fd464404fc4904b295625cc8f715180d64e7bf1eeff512e99",
+      "llvm_backend01/external.py": "2c3255951943a51e2ed20e30a99f3721854ac46694c9d888218beec2ba2ce7a7",
+      "llvm_backend01/loops.py": "5540916d7c8c68ebfe2cc2cf8e0c39c7d5333725b2325fecbe9a186f1043a77b",
+      "llvm_backend01/owner.py": "4071ed7b3bf62e315f0483d828dd139a9efe605dd8d11f67d94f6fd5ea2b1b35",
+      "llvm_backend01/records.py": "ee304b2e68e900ee40787a9a70565dab337f7c22cfeaea2ffbfaa2e0f3f5f77a",
+      "llvm_backend01/scalar.py": "a68492ccaae91ec3c6ce1ebb4e1e761eb6dd8c5cc9e3740f3c3d09a0834a97de",
+      "llvm_backend01/write.py": "b6193ee4d55c17bea2c4f12827bccf35d8b94865990a51c62d7e3f3b2509d9f2",
+      "llvm_native.py": "fb339e71d019143147436235d9b3d04f333b64ef26b994238022d881f4f75177",
+      "lookup01.py": "dd33a4b11177b8a474766e6768338587a35af9d83fbede7a1ee510ea37d369ab",
+      "loopcode01.py": "dd068adeda7b3425cf1f73088359e875fbfaf23bd9c9dcc4f701a59f4356e313",
+      "loopir01.py": "2f795ad2a1145f5c27296665509445743a99b44a899b9abeed94f536bc588052",
+      "memory01.py": "03d2a84de1463a167e998572dfdcd46a6c7cea4371f3d44cf206b93002db54a3",
+      "native01.py": "3bec79e7d27eb3f162ef810c7ea68cc82112c2cce7c435b3f83b816b0a2b4373",
+      "nova01.py": "e424fd82f23255d2a44bd873403b0f8a41e99a058af722857051328c6966a7a2",
+      "partial01.py": "005a286e19d4832b3721fa2cae83fc0eff606858fb1d80481392cece6c32620d",
+      "projection01.py": "7d83ef0550114d60d0c1cce9ded97b910b6f9e48eff7df8f52e9019e38a22aad",
+      "propagate01.py": "bdc6a888b54403421390f71b49dbe395f3e717a41b2e751bafad2b8d547df96f",
+      "ranges01.py": "0b6cf183451cb3a77673e4816f57f7550c108d770ac58e26771ec5f541d40144",
+      "recordfusion01.py": "58bcbbe8c621f64e131cdd8ecdf091f59ffba785384e0e6d58de31aa750e0050",
+      "reduction01.py": "487b2a2c5dcf7d1fef3bca3138497ee26ec84adc1c0e2c06e282fbf41dc67321",
+      "runtime01.h": "e6a143073e593b25fad8a12e103bafa5d31b30f3facd8ba2956e149fa5bb5ef4",
+      "scan01.h": "77287804c4b64faf673c16a507b7037bc7355f652df99eb8db218f1a07c29715",
+      "scan01.py": "e968c0e187b4efe2cd447ed8b6a1c1c1d054c28b2353f69b3e6812f399452d30",
+      "selection01.py": "f81e887095b787d2388f9460fac09460c82c36bcad22f5fd955023761b48ad6e",
+      "store_layout01.py": "7dacb25dee5f4544098a250fbcaf696a2e44bbd2032523141cdd95dff01e9074",
+      "strings01.h": "1331331e127c419bb0b3d449f5e599673b49cbad4a10fccae52ceddddbbec600",
+      "syntax01.py": "7c82bd71844788d75af94a89e014182474fb96b31a04c71ab8a4a56bda9123ad",
+      "writer01.h": "12b4dc99df93c6911012db2f5b7268a34a94439f8f940142f33746da2c2ec38f",
+      "writer01.py": "ccc26174a08682d748cae71e89b5c02ae4336141fd2b784be620722ecf96b683"
+    },
+    "old-gcc": {
+      "_nova_parse.cpython-312-x86_64-linux-gnu.so": "8ea7c2690acaad1805bda203b0e42852fa226f7f41f5ddaae00548e076b6ee0c",
+      "arraymath01.py": "5acb9be7e2d91add578e8d15d755eb00a64ee8740a6f48ae9fb07ee5443a1037",
+      "arrays01.py": "7212d83365f78e7a9c898bb33e2208a45cb806a9553964fa5d37b2fe01179c1f",
+      "batches01.py": "f2bec65d31535467ca192e99ec7bd40527f060d5cfe3a1fbae933f63e5e53a3c",
+      "bind_values.py": "bc1542a49338094d13f5d47f25a51df398f2c2f2572f9cab475317dba7178344",
+      "bootstrap.c": "4d943ded17f8a41fed488af6da67512c12527dc0746a2c39cc17da6db0f7077f",
+      "compact01.py": "153a47c44f60e526048614dd6f56920cd8afb798b6ac56051ae578f4a2ecbad4",
+      "compiler01.py": "b4b8a58e66a7cdd2523835cd0ffd7524b78e401d83184698c616d95e3503710b",
+      "definitions.c": "cd4d1fb0125e422ca5848363efb0e53d986f69f0ca575eb2243c532e93e1bdf6",
+      "demand01.py": "576fb70b3825227fbb6b1c3f854de92f8948efcd85f0fb28d3c6d5c9c01f2339",
+      "diagnostics01.py": "9618954a506a2b97a67f70907c370b4a7fb97ddfbe241b73925e32cece04299a",
+      "digits01.py": "cba658a0277bcdc3607d90c03c3631b995e72c16c1b4dde6e7f6701898c49dba",
+      "effects01.py": "46bb08cdb5ec53de347b34bef90bba7b4d165e77b9a2a88eb3c12be581aacd85",
+      "emit": "f5ed7d9ac10ea3e3e69306a2d20e03b5145a2ace75cbb736307d9239c1cd85df",
+      "flow01.py": "46fd85bfbab1c803ac49c679e2493e181afaac827f2a0a8bdf4f5f6f8b313e93",
+      "frame01.py": "bc498df97299d485ed582adb1cab5ecfb6464d3f143b208c5dc72f62ec97c2bd",
+      "fusion01.py": "300244608001deb8434a1024f9017658419a29148884ea72ddb9de9c7525a861",
+      "intervals01.py": "3aad01e0b1fcc0416cb2a7b72391e7b5a7b67d344f49daedad8b6297f8704d30",
+      "ir01.py": "798af2f0a5b87785d12e6bcbe3822c5f6845972e5ecd218d198fe58600a1b044",
+      "lanes01.py": "e0708d4272da84dc94718c8ff6f64b986fdc003b86854b9e4329197493a9d0c5",
+      "llvm_backend01/__init__.py": "e7392b347c05be01cb578168c675da39d0c7c0a2fc5a51e5a5cf8d22810cac28",
+      "llvm_backend01/adjacent.py": "ddea2ccf2762988a19bd003933251cd7f6c817a76dd324d28f3e8cf0fc5cd98a",
+      "llvm_backend01/backend.py": "5e41bf720ce782b4eb61b2e5915899b9e8418aadb6e36632fd25fb99401049d2",
+      "llvm_backend01/borrow.py": "d2c19373cc183e0aee4825338a5b42e1e0b82479d4c7cff5e411444e8277bf78",
+      "llvm_backend01/driver.py": "4a290463a41c9e7fd464404fc4904b295625cc8f715180d64e7bf1eeff512e99",
+      "llvm_backend01/external.py": "2c3255951943a51e2ed20e30a99f3721854ac46694c9d888218beec2ba2ce7a7",
+      "llvm_backend01/loops.py": "5540916d7c8c68ebfe2cc2cf8e0c39c7d5333725b2325fecbe9a186f1043a77b",
+      "llvm_backend01/owner.py": "4071ed7b3bf62e315f0483d828dd139a9efe605dd8d11f67d94f6fd5ea2b1b35",
+      "llvm_backend01/records.py": "ee304b2e68e900ee40787a9a70565dab337f7c22cfeaea2ffbfaa2e0f3f5f77a",
+      "llvm_backend01/scalar.py": "a68492ccaae91ec3c6ce1ebb4e1e761eb6dd8c5cc9e3740f3c3d09a0834a97de",
+      "llvm_backend01/write.py": "b6193ee4d55c17bea2c4f12827bccf35d8b94865990a51c62d7e3f3b2509d9f2",
+      "llvm_native.py": "fb339e71d019143147436235d9b3d04f333b64ef26b994238022d881f4f75177",
+      "lookup01.py": "dd33a4b11177b8a474766e6768338587a35af9d83fbede7a1ee510ea37d369ab",
+      "loopcode01.py": "dd068adeda7b3425cf1f73088359e875fbfaf23bd9c9dcc4f701a59f4356e313",
+      "loopir01.py": "2f795ad2a1145f5c27296665509445743a99b44a899b9abeed94f536bc588052",
+      "materialize.py": "bbe00d18476b70e7dc3b496bc9ac1a167e3922609e7c156f49a4b7cd87f1e237",
+      "memory01.py": "03d2a84de1463a167e998572dfdcd46a6c7cea4371f3d44cf206b93002db54a3",
+      "native01.py": "3bec79e7d27eb3f162ef810c7ea68cc82112c2cce7c435b3f83b816b0a2b4373",
+      "nova01.py": "e424fd82f23255d2a44bd873403b0f8a41e99a058af722857051328c6966a7a2",
+      "parser.c": "867204b380dddc0087cfe7d41b2263b3c37623482445e79f2e0d508e44c13ac9",
+      "partial01.py": "005a286e19d4832b3721fa2cae83fc0eff606858fb1d80481392cece6c32620d",
+      "projection01.py": "7d83ef0550114d60d0c1cce9ded97b910b6f9e48eff7df8f52e9019e38a22aad",
+      "propagate01.py": "bdc6a888b54403421390f71b49dbe395f3e717a41b2e751bafad2b8d547df96f",
+      "ranges01.py": "0b6cf183451cb3a77673e4816f57f7550c108d770ac58e26771ec5f541d40144",
+      "recordfusion01.py": "58bcbbe8c621f64e131cdd8ecdf091f59ffba785384e0e6d58de31aa750e0050",
+      "reduction01.py": "487b2a2c5dcf7d1fef3bca3138497ee26ec84adc1c0e2c06e282fbf41dc67321",
+      "runtime01.h": "e6a143073e593b25fad8a12e103bafa5d31b30f3facd8ba2956e149fa5bb5ef4",
+      "scan01.h": "77287804c4b64faf673c16a507b7037bc7355f652df99eb8db218f1a07c29715",
+      "scan01.py": "e968c0e187b4efe2cd447ed8b6a1c1c1d054c28b2353f69b3e6812f399452d30",
+      "selection01.py": "f81e887095b787d2388f9460fac09460c82c36bcad22f5fd955023761b48ad6e",
+      "store_layout01.py": "7dacb25dee5f4544098a250fbcaf696a2e44bbd2032523141cdd95dff01e9074",
+      "strings01.h": "1331331e127c419bb0b3d449f5e599673b49cbad4a10fccae52ceddddbbec600",
+      "syntax01.py": "7c82bd71844788d75af94a89e014182474fb96b31a04c71ab8a4a56bda9123ad",
+      "tree_adapter.py": "d03bdf825f7794581eaff22b29f4ee04e4a5a8fc5e280f40fb67c520a987799b",
+      "writer01.h": "12b4dc99df93c6911012db2f5b7268a34a94439f8f940142f33746da2c2ec38f",
+      "writer01.py": "ccc26174a08682d748cae71e89b5c02ae4336141fd2b784be620722ecf96b683"
+    },
+    "old-clang": {
+      "_nova_parse.cpython-312-x86_64-linux-gnu.so": "2687009b070b470a23d44f825186adc0f9c53da17857bac37edd7c78ebcff7f8",
+      "arraymath01.py": "5acb9be7e2d91add578e8d15d755eb00a64ee8740a6f48ae9fb07ee5443a1037",
+      "arrays01.py": "7212d83365f78e7a9c898bb33e2208a45cb806a9553964fa5d37b2fe01179c1f",
+      "batches01.py": "f2bec65d31535467ca192e99ec7bd40527f060d5cfe3a1fbae933f63e5e53a3c",
+      "bind_values.py": "bc1542a49338094d13f5d47f25a51df398f2c2f2572f9cab475317dba7178344",
+      "bootstrap.c": "4d943ded17f8a41fed488af6da67512c12527dc0746a2c39cc17da6db0f7077f",
+      "compact01.py": "153a47c44f60e526048614dd6f56920cd8afb798b6ac56051ae578f4a2ecbad4",
+      "compiler01.py": "b4b8a58e66a7cdd2523835cd0ffd7524b78e401d83184698c616d95e3503710b",
+      "definitions.c": "cd4d1fb0125e422ca5848363efb0e53d986f69f0ca575eb2243c532e93e1bdf6",
+      "demand01.py": "576fb70b3825227fbb6b1c3f854de92f8948efcd85f0fb28d3c6d5c9c01f2339",
+      "diagnostics01.py": "9618954a506a2b97a67f70907c370b4a7fb97ddfbe241b73925e32cece04299a",
+      "digits01.py": "cba658a0277bcdc3607d90c03c3631b995e72c16c1b4dde6e7f6701898c49dba",
+      "effects01.py": "46bb08cdb5ec53de347b34bef90bba7b4d165e77b9a2a88eb3c12be581aacd85",
+      "emit": "f605ea658d4cbb130869b623ea94c3da74ec319cb2b884901e5f6846d678e935",
+      "flow01.py": "46fd85bfbab1c803ac49c679e2493e181afaac827f2a0a8bdf4f5f6f8b313e93",
+      "frame01.py": "bc498df97299d485ed582adb1cab5ecfb6464d3f143b208c5dc72f62ec97c2bd",
+      "fusion01.py": "300244608001deb8434a1024f9017658419a29148884ea72ddb9de9c7525a861",
+      "intervals01.py": "3aad01e0b1fcc0416cb2a7b72391e7b5a7b67d344f49daedad8b6297f8704d30",
+      "ir01.py": "798af2f0a5b87785d12e6bcbe3822c5f6845972e5ecd218d198fe58600a1b044",
+      "lanes01.py": "e0708d4272da84dc94718c8ff6f64b986fdc003b86854b9e4329197493a9d0c5",
+      "llvm_backend01/__init__.py": "e7392b347c05be01cb578168c675da39d0c7c0a2fc5a51e5a5cf8d22810cac28",
+      "llvm_backend01/adjacent.py": "ddea2ccf2762988a19bd003933251cd7f6c817a76dd324d28f3e8cf0fc5cd98a",
+      "llvm_backend01/backend.py": "5e41bf720ce782b4eb61b2e5915899b9e8418aadb6e36632fd25fb99401049d2",
+      "llvm_backend01/borrow.py": "d2c19373cc183e0aee4825338a5b42e1e0b82479d4c7cff5e411444e8277bf78",
+      "llvm_backend01/driver.py": "4a290463a41c9e7fd464404fc4904b295625cc8f715180d64e7bf1eeff512e99",
+      "llvm_backend01/external.py": "2c3255951943a51e2ed20e30a99f3721854ac46694c9d888218beec2ba2ce7a7",
+      "llvm_backend01/loops.py": "5540916d7c8c68ebfe2cc2cf8e0c39c7d5333725b2325fecbe9a186f1043a77b",
+      "llvm_backend01/owner.py": "4071ed7b3bf62e315f0483d828dd139a9efe605dd8d11f67d94f6fd5ea2b1b35",
+      "llvm_backend01/records.py": "ee304b2e68e900ee40787a9a70565dab337f7c22cfeaea2ffbfaa2e0f3f5f77a",
+      "llvm_backend01/scalar.py": "a68492ccaae91ec3c6ce1ebb4e1e761eb6dd8c5cc9e3740f3c3d09a0834a97de",
+      "llvm_backend01/write.py": "b6193ee4d55c17bea2c4f12827bccf35d8b94865990a51c62d7e3f3b2509d9f2",
+      "llvm_native.py": "fb339e71d019143147436235d9b3d04f333b64ef26b994238022d881f4f75177",
+      "lookup01.py": "dd33a4b11177b8a474766e6768338587a35af9d83fbede7a1ee510ea37d369ab",
+      "loopcode01.py": "dd068adeda7b3425cf1f73088359e875fbfaf23bd9c9dcc4f701a59f4356e313",
+      "loopir01.py": "2f795ad2a1145f5c27296665509445743a99b44a899b9abeed94f536bc588052",
+      "materialize.py": "bbe00d18476b70e7dc3b496bc9ac1a167e3922609e7c156f49a4b7cd87f1e237",
+      "memory01.py": "03d2a84de1463a167e998572dfdcd46a6c7cea4371f3d44cf206b93002db54a3",
+      "native01.py": "3bec79e7d27eb3f162ef810c7ea68cc82112c2cce7c435b3f83b816b0a2b4373",
+      "nova01.py": "e424fd82f23255d2a44bd873403b0f8a41e99a058af722857051328c6966a7a2",
+      "parser.c": "867204b380dddc0087cfe7d41b2263b3c37623482445e79f2e0d508e44c13ac9",
+      "partial01.py": "005a286e19d4832b3721fa2cae83fc0eff606858fb1d80481392cece6c32620d",
+      "projection01.py": "7d83ef0550114d60d0c1cce9ded97b910b6f9e48eff7df8f52e9019e38a22aad",
+      "propagate01.py": "bdc6a888b54403421390f71b49dbe395f3e717a41b2e751bafad2b8d547df96f",
+      "ranges01.py": "0b6cf183451cb3a77673e4816f57f7550c108d770ac58e26771ec5f541d40144",
+      "recordfusion01.py": "58bcbbe8c621f64e131cdd8ecdf091f59ffba785384e0e6d58de31aa750e0050",
+      "reduction01.py": "487b2a2c5dcf7d1fef3bca3138497ee26ec84adc1c0e2c06e282fbf41dc67321",
+      "runtime01.h": "e6a143073e593b25fad8a12e103bafa5d31b30f3facd8ba2956e149fa5bb5ef4",
+      "scan01.h": "77287804c4b64faf673c16a507b7037bc7355f652df99eb8db218f1a07c29715",
+      "scan01.py": "e968c0e187b4efe2cd447ed8b6a1c1c1d054c28b2353f69b3e6812f399452d30",
+      "selection01.py": "f81e887095b787d2388f9460fac09460c82c36bcad22f5fd955023761b48ad6e",
+      "store_layout01.py": "7dacb25dee5f4544098a250fbcaf696a2e44bbd2032523141cdd95dff01e9074",
+      "strings01.h": "1331331e127c419bb0b3d449f5e599673b49cbad4a10fccae52ceddddbbec600",
+      "syntax01.py": "7c82bd71844788d75af94a89e014182474fb96b31a04c71ab8a4a56bda9123ad",
+      "tree_adapter.py": "d03bdf825f7794581eaff22b29f4ee04e4a5a8fc5e280f40fb67c520a987799b",
+      "writer01.h": "12b4dc99df93c6911012db2f5b7268a34a94439f8f940142f33746da2c2ec38f",
+      "writer01.py": "ccc26174a08682d748cae71e89b5c02ae4336141fd2b784be620722ecf96b683"
+    },
+    "new-gcc": {
+      "_nova_parse.cpython-312-x86_64-linux-gnu.so": "7b17cf454ce3dd542e5d87d781311ad81282df533b1747833ac1e6884e63da4b",
+      "arraymath01.py": "5acb9be7e2d91add578e8d15d755eb00a64ee8740a6f48ae9fb07ee5443a1037",
+      "arrays01.py": "7212d83365f78e7a9c898bb33e2208a45cb806a9553964fa5d37b2fe01179c1f",
+      "batches01.py": "f2bec65d31535467ca192e99ec7bd40527f060d5cfe3a1fbae933f63e5e53a3c",
+      "bind_values.py": "bc1542a49338094d13f5d47f25a51df398f2c2f2572f9cab475317dba7178344",
+      "bootstrap.c": "4d943ded17f8a41fed488af6da67512c12527dc0746a2c39cc17da6db0f7077f",
+      "compact01.py": "153a47c44f60e526048614dd6f56920cd8afb798b6ac56051ae578f4a2ecbad4",
+      "compiler01.py": "2ea284217a1dd3f06e8a2902deed2a4054d0da5525dc26dfdfa81582c8e168c1",
+      "definitions.c": "cd4d1fb0125e422ca5848363efb0e53d986f69f0ca575eb2243c532e93e1bdf6",
+      "demand01.py": "576fb70b3825227fbb6b1c3f854de92f8948efcd85f0fb28d3c6d5c9c01f2339",
+      "diagnostics01.py": "9618954a506a2b97a67f70907c370b4a7fb97ddfbe241b73925e32cece04299a",
+      "digits01.py": "cba658a0277bcdc3607d90c03c3631b995e72c16c1b4dde6e7f6701898c49dba",
+      "effects01.py": "46bb08cdb5ec53de347b34bef90bba7b4d165e77b9a2a88eb3c12be581aacd85",
+      "emit": "f5ed7d9ac10ea3e3e69306a2d20e03b5145a2ace75cbb736307d9239c1cd85df",
+      "flow01.py": "46fd85bfbab1c803ac49c679e2493e181afaac827f2a0a8bdf4f5f6f8b313e93",
+      "frame01.py": "bc498df97299d485ed582adb1cab5ecfb6464d3f143b208c5dc72f62ec97c2bd",
+      "fusion01.py": "300244608001deb8434a1024f9017658419a29148884ea72ddb9de9c7525a861",
+      "intervals01.py": "3aad01e0b1fcc0416cb2a7b72391e7b5a7b67d344f49daedad8b6297f8704d30",
+      "ir01.py": "798af2f0a5b87785d12e6bcbe3822c5f6845972e5ecd218d198fe58600a1b044",
+      "lanes01.py": "e0708d4272da84dc94718c8ff6f64b986fdc003b86854b9e4329197493a9d0c5",
+      "llvm_backend01/__init__.py": "e7392b347c05be01cb578168c675da39d0c7c0a2fc5a51e5a5cf8d22810cac28",
+      "llvm_backend01/adjacent.py": "ddea2ccf2762988a19bd003933251cd7f6c817a76dd324d28f3e8cf0fc5cd98a",
+      "llvm_backend01/backend.py": "5e41bf720ce782b4eb61b2e5915899b9e8418aadb6e36632fd25fb99401049d2",
+      "llvm_backend01/borrow.py": "d2c19373cc183e0aee4825338a5b42e1e0b82479d4c7cff5e411444e8277bf78",
+      "llvm_backend01/driver.py": "4a290463a41c9e7fd464404fc4904b295625cc8f715180d64e7bf1eeff512e99",
+      "llvm_backend01/external.py": "2c3255951943a51e2ed20e30a99f3721854ac46694c9d888218beec2ba2ce7a7",
+      "llvm_backend01/loops.py": "5540916d7c8c68ebfe2cc2cf8e0c39c7d5333725b2325fecbe9a186f1043a77b",
+      "llvm_backend01/owner.py": "4071ed7b3bf62e315f0483d828dd139a9efe605dd8d11f67d94f6fd5ea2b1b35",
+      "llvm_backend01/records.py": "ee304b2e68e900ee40787a9a70565dab337f7c22cfeaea2ffbfaa2e0f3f5f77a",
+      "llvm_backend01/scalar.py": "a68492ccaae91ec3c6ce1ebb4e1e761eb6dd8c5cc9e3740f3c3d09a0834a97de",
+      "llvm_backend01/write.py": "b6193ee4d55c17bea2c4f12827bccf35d8b94865990a51c62d7e3f3b2509d9f2",
+      "llvm_native.py": "fb339e71d019143147436235d9b3d04f333b64ef26b994238022d881f4f75177",
+      "lookup01.py": "dd33a4b11177b8a474766e6768338587a35af9d83fbede7a1ee510ea37d369ab",
+      "loopcode01.py": "dd068adeda7b3425cf1f73088359e875fbfaf23bd9c9dcc4f701a59f4356e313",
+      "loopir01.py": "2f795ad2a1145f5c27296665509445743a99b44a899b9abeed94f536bc588052",
+      "materialize.py": "bbe00d18476b70e7dc3b496bc9ac1a167e3922609e7c156f49a4b7cd87f1e237",
+      "memory01.py": "03d2a84de1463a167e998572dfdcd46a6c7cea4371f3d44cf206b93002db54a3",
+      "native01.py": "3bec79e7d27eb3f162ef810c7ea68cc82112c2cce7c435b3f83b816b0a2b4373",
+      "nova01.py": "e424fd82f23255d2a44bd873403b0f8a41e99a058af722857051328c6966a7a2",
+      "parser.c": "7bb3d0166fb488cc682c6a4eba451a31c1a625ea3cb462d14c13b61407adb619",
+      "partial01.py": "005a286e19d4832b3721fa2cae83fc0eff606858fb1d80481392cece6c32620d",
+      "projection01.py": "7d83ef0550114d60d0c1cce9ded97b910b6f9e48eff7df8f52e9019e38a22aad",
+      "propagate01.py": "bdc6a888b54403421390f71b49dbe395f3e717a41b2e751bafad2b8d547df96f",
+      "ranges01.py": "0b6cf183451cb3a77673e4816f57f7550c108d770ac58e26771ec5f541d40144",
+      "recordfusion01.py": "58bcbbe8c621f64e131cdd8ecdf091f59ffba785384e0e6d58de31aa750e0050",
+      "reduction01.py": "487b2a2c5dcf7d1fef3bca3138497ee26ec84adc1c0e2c06e282fbf41dc67321",
+      "runtime01.h": "e6a143073e593b25fad8a12e103bafa5d31b30f3facd8ba2956e149fa5bb5ef4",
+      "scan01.h": "77287804c4b64faf673c16a507b7037bc7355f652df99eb8db218f1a07c29715",
+      "scan01.py": "e968c0e187b4efe2cd447ed8b6a1c1c1d054c28b2353f69b3e6812f399452d30",
+      "selection01.py": "f81e887095b787d2388f9460fac09460c82c36bcad22f5fd955023761b48ad6e",
+      "store_layout01.py": "7dacb25dee5f4544098a250fbcaf696a2e44bbd2032523141cdd95dff01e9074",
+      "strings01.h": "1331331e127c419bb0b3d449f5e599673b49cbad4a10fccae52ceddddbbec600",
+      "syntax01.py": "7c82bd71844788d75af94a89e014182474fb96b31a04c71ab8a4a56bda9123ad",
+      "tree_adapter.py": "d03bdf825f7794581eaff22b29f4ee04e4a5a8fc5e280f40fb67c520a987799b",
+      "writer01.h": "12b4dc99df93c6911012db2f5b7268a34a94439f8f940142f33746da2c2ec38f",
+      "writer01.py": "ccc26174a08682d748cae71e89b5c02ae4336141fd2b784be620722ecf96b683"
+    },
+    "new-clang": {
+      "_nova_parse.cpython-312-x86_64-linux-gnu.so": "35253e0f43652f08e8379ea6850bf3ea475e6f54bfa147e27229b76e2991f3e3",
+      "arraymath01.py": "5acb9be7e2d91add578e8d15d755eb00a64ee8740a6f48ae9fb07ee5443a1037",
+      "arrays01.py": "7212d83365f78e7a9c898bb33e2208a45cb806a9553964fa5d37b2fe01179c1f",
+      "batches01.py": "f2bec65d31535467ca192e99ec7bd40527f060d5cfe3a1fbae933f63e5e53a3c",
+      "bind_values.py": "bc1542a49338094d13f5d47f25a51df398f2c2f2572f9cab475317dba7178344",
+      "bootstrap.c": "4d943ded17f8a41fed488af6da67512c12527dc0746a2c39cc17da6db0f7077f",
+      "compact01.py": "153a47c44f60e526048614dd6f56920cd8afb798b6ac56051ae578f4a2ecbad4",
+      "compiler01.py": "2ea284217a1dd3f06e8a2902deed2a4054d0da5525dc26dfdfa81582c8e168c1",
+      "definitions.c": "cd4d1fb0125e422ca5848363efb0e53d986f69f0ca575eb2243c532e93e1bdf6",
+      "demand01.py": "576fb70b3825227fbb6b1c3f854de92f8948efcd85f0fb28d3c6d5c9c01f2339",
+      "diagnostics01.py": "9618954a506a2b97a67f70907c370b4a7fb97ddfbe241b73925e32cece04299a",
+      "digits01.py": "cba658a0277bcdc3607d90c03c3631b995e72c16c1b4dde6e7f6701898c49dba",
+      "effects01.py": "46bb08cdb5ec53de347b34bef90bba7b4d165e77b9a2a88eb3c12be581aacd85",
+      "emit": "f605ea658d4cbb130869b623ea94c3da74ec319cb2b884901e5f6846d678e935",
+      "flow01.py": "46fd85bfbab1c803ac49c679e2493e181afaac827f2a0a8bdf4f5f6f8b313e93",
+      "frame01.py": "bc498df97299d485ed582adb1cab5ecfb6464d3f143b208c5dc72f62ec97c2bd",
+      "fusion01.py": "300244608001deb8434a1024f9017658419a29148884ea72ddb9de9c7525a861",
+      "intervals01.py": "3aad01e0b1fcc0416cb2a7b72391e7b5a7b67d344f49daedad8b6297f8704d30",
+      "ir01.py": "798af2f0a5b87785d12e6bcbe3822c5f6845972e5ecd218d198fe58600a1b044",
+      "lanes01.py": "e0708d4272da84dc94718c8ff6f64b986fdc003b86854b9e4329197493a9d0c5",
+      "llvm_backend01/__init__.py": "e7392b347c05be01cb578168c675da39d0c7c0a2fc5a51e5a5cf8d22810cac28",
+      "llvm_backend01/adjacent.py": "ddea2ccf2762988a19bd003933251cd7f6c817a76dd324d28f3e8cf0fc5cd98a",
+      "llvm_backend01/backend.py": "5e41bf720ce782b4eb61b2e5915899b9e8418aadb6e36632fd25fb99401049d2",
+      "llvm_backend01/borrow.py": "d2c19373cc183e0aee4825338a5b42e1e0b82479d4c7cff5e411444e8277bf78",
+      "llvm_backend01/driver.py": "4a290463a41c9e7fd464404fc4904b295625cc8f715180d64e7bf1eeff512e99",
+      "llvm_backend01/external.py": "2c3255951943a51e2ed20e30a99f3721854ac46694c9d888218beec2ba2ce7a7",
+      "llvm_backend01/loops.py": "5540916d7c8c68ebfe2cc2cf8e0c39c7d5333725b2325fecbe9a186f1043a77b",
+      "llvm_backend01/owner.py": "4071ed7b3bf62e315f0483d828dd139a9efe605dd8d11f67d94f6fd5ea2b1b35",
+      "llvm_backend01/records.py": "ee304b2e68e900ee40787a9a70565dab337f7c22cfeaea2ffbfaa2e0f3f5f77a",
+      "llvm_backend01/scalar.py": "a68492ccaae91ec3c6ce1ebb4e1e761eb6dd8c5cc9e3740f3c3d09a0834a97de",
+      "llvm_backend01/write.py": "b6193ee4d55c17bea2c4f12827bccf35d8b94865990a51c62d7e3f3b2509d9f2",
+      "llvm_native.py": "fb339e71d019143147436235d9b3d04f333b64ef26b994238022d881f4f75177",
+      "lookup01.py": "dd33a4b11177b8a474766e6768338587a35af9d83fbede7a1ee510ea37d369ab",
+      "loopcode01.py": "dd068adeda7b3425cf1f73088359e875fbfaf23bd9c9dcc4f701a59f4356e313",
+      "loopir01.py": "2f795ad2a1145f5c27296665509445743a99b44a899b9abeed94f536bc588052",
+      "materialize.py": "bbe00d18476b70e7dc3b496bc9ac1a167e3922609e7c156f49a4b7cd87f1e237",
+      "memory01.py": "03d2a84de1463a167e998572dfdcd46a6c7cea4371f3d44cf206b93002db54a3",
+      "native01.py": "3bec79e7d27eb3f162ef810c7ea68cc82112c2cce7c435b3f83b816b0a2b4373",
+      "nova01.py": "e424fd82f23255d2a44bd873403b0f8a41e99a058af722857051328c6966a7a2",
+      "parser.c": "7bb3d0166fb488cc682c6a4eba451a31c1a625ea3cb462d14c13b61407adb619",
+      "partial01.py": "005a286e19d4832b3721fa2cae83fc0eff606858fb1d80481392cece6c32620d",
+      "projection01.py": "7d83ef0550114d60d0c1cce9ded97b910b6f9e48eff7df8f52e9019e38a22aad",
+      "propagate01.py": "bdc6a888b54403421390f71b49dbe395f3e717a41b2e751bafad2b8d547df96f",
+      "ranges01.py": "0b6cf183451cb3a77673e4816f57f7550c108d770ac58e26771ec5f541d40144",
+      "recordfusion01.py": "58bcbbe8c621f64e131cdd8ecdf091f59ffba785384e0e6d58de31aa750e0050",
+      "reduction01.py": "487b2a2c5dcf7d1fef3bca3138497ee26ec84adc1c0e2c06e282fbf41dc67321",
+      "runtime01.h": "e6a143073e593b25fad8a12e103bafa5d31b30f3facd8ba2956e149fa5bb5ef4",
+      "scan01.h": "77287804c4b64faf673c16a507b7037bc7355f652df99eb8db218f1a07c29715",
+      "scan01.py": "e968c0e187b4efe2cd447ed8b6a1c1c1d054c28b2353f69b3e6812f399452d30",
+      "selection01.py": "f81e887095b787d2388f9460fac09460c82c36bcad22f5fd955023761b48ad6e",
+      "store_layout01.py": "7dacb25dee5f4544098a250fbcaf696a2e44bbd2032523141cdd95dff01e9074",
+      "strings01.h": "1331331e127c419bb0b3d449f5e599673b49cbad4a10fccae52ceddddbbec600",
+      "syntax01.py": "7c82bd71844788d75af94a89e014182474fb96b31a04c71ab8a4a56bda9123ad",
+      "tree_adapter.py": "d03bdf825f7794581eaff22b29f4ee04e4a5a8fc5e280f40fb67c520a987799b",
+      "writer01.h": "12b4dc99df93c6911012db2f5b7268a34a94439f8f940142f33746da2c2ec38f",
+      "writer01.py": "ccc26174a08682d748cae71e89b5c02ae4336141fd2b784be620722ecf96b683"
+    }
+  },
+  "revision": "ddcea6fb02d75bdab6674553306e55641803ad3b",
+  "meter": "96fdbcc106d0ada6a3df6cada91922b6bd41e7a216c550fd073e28e9bfbe0843",
+  "seed": 2781,
+  "rounds": 128,
+  "docs": {
+    "small": {
+      "size": 41,
+      "sha256": "aee796e2573affecc85951c88720fa4275ffc66304dbadf2cbc43d7f51b48d04",
+      "answers": {
+        "python": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ]
+      }
+    },
+    "self": {
+      "size": 4432,
+      "sha256": "f4da880a714bc896c8c17005909a5c2c59cc9f8d25881defa5cf911c672862bf",
+      "answers": {
+        "python": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ]
+      }
+    },
+    "program": {
+      "size": 37370,
+      "sha256": "6ab29336f6c853e0c0223427af594ca4d46e217d5fef8db15934cfcee700169d",
+      "answers": {
+        "python": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ]
+      }
+    },
+    "lib64": {
+      "size": 2732,
+      "sha256": "a8bbd07bf6115bdda2a36e1dfa3bcebf9461a99567b716ffd76827e86f5b6684",
+      "answers": {
+        "python": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ]
+      }
+    },
+    "lib1024": {
+      "size": 45908,
+      "sha256": "8c0a774a7a103507b687e24919ed8c30b82620ba891fb38b589eccf0e2255eda",
+      "answers": {
+        "python": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ]
+      }
+    },
+    "early": {
+      "size": 65537,
+      "sha256": "3b4f877ac98009504091d83e7f8fd9d3c89b5ae3a7b42bfafd2ac63214738af5",
+      "answers": {
+        "python": [
+          "E_SYNTAX",
+          1,
+          "",
+          "{\"source\":\"sample.nova\",\"pos\":\"1:2\",\"code\":\"E_SYNTAX\",\"message\":\"expected name\",\"related\":[]}\n"
+        ],
+        "old-gcc": [
+          "E_SYNTAX",
+          1,
+          "",
+          "{\"source\":\"sample.nova\",\"pos\":\"1:2\",\"code\":\"E_SYNTAX\",\"message\":\"expected name\",\"related\":[]}\n"
+        ],
+        "old-clang": [
+          "E_SYNTAX",
+          1,
+          "",
+          "{\"source\":\"sample.nova\",\"pos\":\"1:2\",\"code\":\"E_SYNTAX\",\"message\":\"expected name\",\"related\":[]}\n"
+        ],
+        "new-gcc": [
+          "E_SYNTAX",
+          1,
+          "",
+          "{\"source\":\"sample.nova\",\"pos\":\"1:2\",\"code\":\"E_SYNTAX\",\"message\":\"expected name\",\"related\":[]}\n"
+        ],
+        "new-clang": [
+          "E_SYNTAX",
+          1,
+          "",
+          "{\"source\":\"sample.nova\",\"pos\":\"1:2\",\"code\":\"E_SYNTAX\",\"message\":\"expected name\",\"related\":[]}\n"
+        ]
+      }
+    },
+    "bad4096": {
+      "size": 4097,
+      "sha256": "c5ee762ab2ea714ec320b6891a42a60673b1e53333a57700527a501ed8eb9e79",
+      "answers": {
+        "python": [
+          "E_SYNTAX",
+          1,
+          "",
+          "{\"source\":\"sample.nova\",\"pos\":\"1:2\",\"code\":\"E_SYNTAX\",\"message\":\"expected name\",\"related\":[]}\n"
+        ],
+        "old-gcc": [
+          "E_SYNTAX",
+          1,
+          "",
+          "{\"source\":\"sample.nova\",\"pos\":\"1:2\",\"code\":\"E_SYNTAX\",\"message\":\"expected name\",\"related\":[]}\n"
+        ],
+        "old-clang": [
+          "E_SYNTAX",
+          1,
+          "",
+          "{\"source\":\"sample.nova\",\"pos\":\"1:2\",\"code\":\"E_SYNTAX\",\"message\":\"expected name\",\"related\":[]}\n"
+        ],
+        "new-gcc": [
+          "E_SYNTAX",
+          1,
+          "",
+          "{\"source\":\"sample.nova\",\"pos\":\"1:2\",\"code\":\"E_SYNTAX\",\"message\":\"expected name\",\"related\":[]}\n"
+        ],
+        "new-clang": [
+          "E_SYNTAX",
+          1,
+          "",
+          "{\"source\":\"sample.nova\",\"pos\":\"1:2\",\"code\":\"E_SYNTAX\",\"message\":\"expected name\",\"related\":[]}\n"
+        ]
+      }
+    },
+    "escaped": {
+      "size": 35754,
+      "sha256": "9b27f3e2d9ce55feb098685d4b7dd4958a2f8984a9818c98a076c27317461cdc",
+      "answers": {
+        "python": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ]
+      }
+    },
+    "binder": {
+      "size": 43031,
+      "sha256": "92cb3dc3ad3a7b855206016cff643512978415f53ece1d88cf691ddb670b1db9",
+      "answers": {
+        "python": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ]
+      }
+    },
+    "order": {
+      "size": 48709,
+      "sha256": "2e6a896f520cbd95f3af419a850ce5b9038d686ee22bf2bca50cfca0b6a37e81",
+      "answers": {
+        "python": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ]
+      }
+    },
+    "chain": {
+      "size": 5916,
+      "sha256": "2f32b4b17f89e1f444fec2696937111f71987b36b89fad94c6096f3801096074",
+      "answers": {
+        "python": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ]
+      }
+    },
+    "emit": {
+      "size": 125798,
+      "sha256": "db70b0a56c8de2f8ce4fedfd26b176e324007ed1f65d166c8db5ff0220a3a98b",
+      "answers": {
+        "python": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ]
+      }
+    },
+    "entity": {
+      "size": 737,
+      "sha256": "53b1e27ee613c8aa5a491781d5815cba447339eabc98640a2f268f5f2a55946d",
+      "answers": {
+        "python": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ]
+      }
+    },
+    "cache": {
+      "size": 1691,
+      "sha256": "d1589151a7d8c3fa25433486010a1cefa32fd0cf2980f12cdc02ea70f9ee0ad4",
+      "answers": {
+        "python": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ]
+      }
+    },
+    "tree": {
+      "size": 967,
+      "sha256": "4e64264f0ca1f660ac4f11611a8b455343c5cef9cc6e2ee45d76dd7051df021f",
+      "answers": {
+        "python": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ]
+      }
+    },
+    "world": {
+      "size": 1219,
+      "sha256": "3cb396ff96be34f1b170b0242eb4fc6d362042e105ca535940f5326618818045",
+      "answers": {
+        "python": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ]
+      }
+    },
+    "bind1": {
+      "size": 2612,
+      "sha256": "11105399ad57e4d2ce9df53ff2749701f005dec6bcb212e1996e67bb7e73a630",
+      "answers": {
+        "python": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ]
+      }
+    },
+    "bind2": {
+      "size": 2514,
+      "sha256": "e6ff95901d235d13fd75ce08e451b1aebf1098c593dad2fb24dcab44cce3cb1c",
+      "answers": {
+        "python": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ]
+      }
+    },
+    "outside-if": {
+      "size": 176,
+      "sha256": "a975304cbeae901f77e7b03bb16f6f210ceda447aa33d5e84591e3d5bddbcf79",
+      "answers": {
+        "python": [
+          "E_TYPE",
+          1,
+          "",
+          "{\"source\":\"sample.nova\",\"pos\":\"8:4\",\"code\":\"E_TYPE\",\"message\":\"expected place\",\"related\":[]}\n"
+        ],
+        "old-gcc": [
+          "E_B4",
+          1,
+          "",
+          "{\"source\":\"sample.nova\",\"pos\":\"8:4\",\"code\":\"E_B4\",\"message\":\"conditional binding outside B4 profile\",\"related\":[]}\n"
+        ],
+        "old-clang": [
+          "E_B4",
+          1,
+          "",
+          "{\"source\":\"sample.nova\",\"pos\":\"8:4\",\"code\":\"E_B4\",\"message\":\"conditional binding outside B4 profile\",\"related\":[]}\n"
+        ],
+        "new-gcc": [
+          "E_B4",
+          1,
+          "",
+          "{\"source\":\"sample.nova\",\"pos\":\"8:4\",\"code\":\"E_B4\",\"message\":\"conditional binding outside B4 profile\",\"related\":[]}\n"
+        ],
+        "new-clang": [
+          "E_B4",
+          1,
+          "",
+          "{\"source\":\"sample.nova\",\"pos\":\"8:4\",\"code\":\"E_B4\",\"message\":\"conditional binding outside B4 profile\",\"related\":[]}\n"
+        ]
+      }
+    },
+    "outside-while": {
+      "size": 189,
+      "sha256": "902a9b7c138fe1aa9e3f20d81e1180b9b98893b89a79cf79592887df226bdb0f",
+      "answers": {
+        "python": [
+          "E_TYPE",
+          1,
+          "",
+          "{\"source\":\"sample.nova\",\"pos\":\"8:25\",\"code\":\"E_TYPE\",\"message\":\"expected place\",\"related\":[]}\n"
+        ],
+        "old-gcc": [
+          "E_B4",
+          1,
+          "",
+          "{\"source\":\"sample.nova\",\"pos\":\"8:25\",\"code\":\"E_B4\",\"message\":\"conditional binding outside B4 profile\",\"related\":[]}\n"
+        ],
+        "old-clang": [
+          "E_B4",
+          1,
+          "",
+          "{\"source\":\"sample.nova\",\"pos\":\"8:25\",\"code\":\"E_B4\",\"message\":\"conditional binding outside B4 profile\",\"related\":[]}\n"
+        ],
+        "new-gcc": [
+          "E_B4",
+          1,
+          "",
+          "{\"source\":\"sample.nova\",\"pos\":\"8:25\",\"code\":\"E_B4\",\"message\":\"conditional binding outside B4 profile\",\"related\":[]}\n"
+        ],
+        "new-clang": [
+          "E_B4",
+          1,
+          "",
+          "{\"source\":\"sample.nova\",\"pos\":\"8:25\",\"code\":\"E_B4\",\"message\":\"conditional binding outside B4 profile\",\"related\":[]}\n"
+        ]
+      }
+    },
+    "empty16": {
+      "size": 525,
+      "sha256": "017a6a0485db6ac5da025598eebd700e335ed7a77504ee4f0f1e610ad3ce9f40",
+      "answers": {
+        "python": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ]
+      }
+    },
+    "lookup16": {
+      "size": 701,
+      "sha256": "9abc3c6910e9f0d0495bfa02440456625edb7d695728e7315405a87d01b82aab",
+      "answers": {
+        "python": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ]
+      }
+    },
+    "borrow16": {
+      "size": 728,
+      "sha256": "cf00266a0b35df1331d0dd4b71352f790eb2490fcc9564472ac1aa66ee4496fd",
+      "answers": {
+        "python": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ]
+      }
+    },
+    "calls16": {
+      "size": 707,
+      "sha256": "2e7d7029332d1013a6323a5ce1f52163a0e20caf553b3b97f68f2c95477d06cf",
+      "answers": {
+        "python": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ]
+      }
+    },
+    "wrong16": {
+      "size": 733,
+      "sha256": "cd2a1a282c28c6c3d7af8b5c071a07491647d571bc1cb6a018abdea4e16063ef",
+      "answers": {
+        "python": [
+          "E_TYPE",
+          1,
+          "",
+          "{\"source\":\"sample.nova\",\"pos\":\"27:14\",\"code\":\"E_TYPE\",\"message\":\"expected Job?, got Task?\",\"related\":[]}\n"
+        ],
+        "old-gcc": [
+          "E_TYPE",
+          1,
+          "",
+          "{\"source\":\"sample.nova\",\"pos\":\"27:14\",\"code\":\"E_TYPE\",\"message\":\"expected Job?, got Task?\",\"related\":[]}\n"
+        ],
+        "old-clang": [
+          "E_TYPE",
+          1,
+          "",
+          "{\"source\":\"sample.nova\",\"pos\":\"27:14\",\"code\":\"E_TYPE\",\"message\":\"expected Job?, got Task?\",\"related\":[]}\n"
+        ],
+        "new-gcc": [
+          "E_TYPE",
+          1,
+          "",
+          "{\"source\":\"sample.nova\",\"pos\":\"27:14\",\"code\":\"E_TYPE\",\"message\":\"expected Job?, got Task?\",\"related\":[]}\n"
+        ],
+        "new-clang": [
+          "E_TYPE",
+          1,
+          "",
+          "{\"source\":\"sample.nova\",\"pos\":\"27:14\",\"code\":\"E_TYPE\",\"message\":\"expected Job?, got Task?\",\"related\":[]}\n"
+        ]
+      }
+    },
+    "wide16": {
+      "size": 490,
+      "sha256": "7fbaeb01456f00bbba79d6ef803246f3b58a3a7cc94cb19985318a4b423c0011",
+      "answers": {
+        "python": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ]
+      }
+    },
+    "alias16": {
+      "size": 429,
+      "sha256": "15ff740c2e9efab1b9baf6403dbe5f3d4d097d02c5c77e3fe3ed83785aaa39be",
+      "answers": {
+        "python": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ]
+      }
+    },
+    "late16": {
+      "size": 551,
+      "sha256": "1002a4c3438d2ce321173d75af1bd17143bc06301aa034207e7c1f012ad9a5b9",
+      "answers": {
+        "python": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ]
+      }
+    },
+    "empty512": {
+      "size": 9453,
+      "sha256": "cb44421c5ca0bb3fb3b6483e265d79d25f5a30b6a4b3e12565e98a6a617bde01",
+      "answers": {
+        "python": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ]
+      }
+    },
+    "lookup512": {
+      "size": 15085,
+      "sha256": "972f04b8e0c1c3bd0cd22d4488d5ce058645c118d07b96babee3f6180fe9f918",
+      "answers": {
+        "python": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ]
+      }
+    },
+    "borrow512": {
+      "size": 15112,
+      "sha256": "7fd601ddc278583e94249b573c9d026996039e6f6b98bdf7a1d19d736dd6c648",
+      "answers": {
+        "python": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ]
+      }
+    },
+    "calls512": {
+      "size": 15091,
+      "sha256": "8801abeaddf90ca19adfc5174e64d46035787815f48e551b7aa7570ab63fe088",
+      "answers": {
+        "python": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ]
+      }
+    },
+    "wrong512": {
+      "size": 15117,
+      "sha256": "a722b1474625a3d48886b170b916fd051435875bafac96c6e07e01d52836d6a9",
+      "answers": {
+        "python": [
+          "E_TYPE",
+          1,
+          "",
+          "{\"source\":\"sample.nova\",\"pos\":\"523:14\",\"code\":\"E_TYPE\",\"message\":\"expected Job?, got Task?\",\"related\":[]}\n"
+        ],
+        "old-gcc": [
+          "E_TYPE",
+          1,
+          "",
+          "{\"source\":\"sample.nova\",\"pos\":\"523:14\",\"code\":\"E_TYPE\",\"message\":\"expected Job?, got Task?\",\"related\":[]}\n"
+        ],
+        "old-clang": [
+          "E_TYPE",
+          1,
+          "",
+          "{\"source\":\"sample.nova\",\"pos\":\"523:14\",\"code\":\"E_TYPE\",\"message\":\"expected Job?, got Task?\",\"related\":[]}\n"
+        ],
+        "new-gcc": [
+          "E_TYPE",
+          1,
+          "",
+          "{\"source\":\"sample.nova\",\"pos\":\"523:14\",\"code\":\"E_TYPE\",\"message\":\"expected Job?, got Task?\",\"related\":[]}\n"
+        ],
+        "new-clang": [
+          "E_TYPE",
+          1,
+          "",
+          "{\"source\":\"sample.nova\",\"pos\":\"523:14\",\"code\":\"E_TYPE\",\"message\":\"expected Job?, got Task?\",\"related\":[]}\n"
+        ]
+      }
+    },
+    "wide128": {
+      "size": 2310,
+      "sha256": "85747c3bdf1feaf4395160f770e4931223125799bd0bdc57ccbb84d1414e5287",
+      "answers": {
+        "python": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ]
+      }
+    },
+    "alias512": {
+      "size": 7205,
+      "sha256": "388850bb9989f2a0ff0a0419c538ea323f9f5498f238239175faa55ad5e13416",
+      "answers": {
+        "python": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ]
+      }
+    },
+    "late512": {
+      "size": 9479,
+      "sha256": "ccb76fa659bd486d13545b3de1187079c58efe6d96666b4a02d75ba9acc7a26e",
+      "answers": {
+        "python": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "old-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-gcc": [
+          "ok",
+          0,
+          "",
+          ""
+        ],
+        "new-clang": [
+          "ok",
+          0,
+          "",
+          ""
+        ]
+      }
+    }
+  }
+}

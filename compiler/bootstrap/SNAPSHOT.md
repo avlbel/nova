@@ -1,5 +1,7 @@
 # B4. Как определить тип снимка из Store
 
+Продолжение — [собранный CLI, выполнение и измерения](SNAPSHOT_HOST.md).
+
 24 декабря 2026 года по UTC. После [#276](https://github.com/avlbel/nova/pull/276) `3275f58`. [План](SNAPSHOT_PLAN.md) `e1f1763`, регрессия `4bcf3ed`, [эталон](snapshot_ref.py) `546a2bf`, [проход](snapshot.nova) и [проверка](snapshot_check.py) `dc574cb`. Отдельный опыт. Доступен через `python3 -S snapshot_check.py --smoke`. Установка --guards и автономный комплект не изменились.
 
 ## Откуда берётся тип

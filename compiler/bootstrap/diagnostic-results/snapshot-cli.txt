@@ -1,0 +1,38 @@
+parser old-gcc 147685 867204b380dddc0087cfe7d41b2263b3c37623482445e79f2e0d508e44c13ac9
+parser old-clang 147685 867204b380dddc0087cfe7d41b2263b3c37623482445e79f2e0d508e44c13ac9
+parser new-gcc 158411 7bb3d0166fb488cc682c6a4eba451a31c1a625ea3cb462d14c13b61407adb619
+parser new-clang 158411 7bb3d0166fb488cc682c6a4eba451a31c1a625ea3cb462d14c13b61407adb619
+facts Job Task controls 2
+order 6209 ff2a0b1d9de41aaa9524c7336e2a339f32723bb82d198f8cc311d1b27f30f488
+corpus {'E_SYNTAX': 2, 'E_TYPE': 32, 'E_UNKNOWN': 11, 'ok': 79} accepted 6
+outside 12
+reference {'E_CYCLE': 2, 'E_ENTITY': 9, 'E_LLVM_SCOPE': 6, 'E_MOVE': 1, 'E_SYNTAX': 2, 'E_TYPE': 66, 'E_UNKNOWN': 14, 'ok': 133} aec7b5b1e49a35182fbf1fed7ec137b2cae8d957e2bdf9b1d186cd29e1d82a29
+parser old-gcc 147685 867204b380dddc0087cfe7d41b2263b3c37623482445e79f2e0d508e44c13ac9
+parser old-clang 147685 867204b380dddc0087cfe7d41b2263b3c37623482445e79f2e0d508e44c13ac9
+parser new-gcc 158411 7bb3d0166fb488cc682c6a4eba451a31c1a625ea3cb462d14c13b61407adb619
+parser new-clang 158411 7bb3d0166fb488cc682c6a4eba451a31c1a625ea3cb462d14c13b61407adb619
+facts Job Task controls 2
+order 6209 ff2a0b1d9de41aaa9524c7336e2a339f32723bb82d198f8cc311d1b27f30f488
+corpus {'ok': 6} accepted 6
+outside 12
+reference {'E_CYCLE': 2, 'E_ENTITY': 9, 'E_LLVM_SCOPE': 6, 'E_MOVE': 1, 'E_TYPE': 34, 'E_UNKNOWN': 3, 'ok': 60} e8a5b56cec37a3566a4facff34f3379398699e750757d53ef17ed3b2c66b9bd5
+parser old-gcc 147685 867204b380dddc0087cfe7d41b2263b3c37623482445e79f2e0d508e44c13ac9
+parser old-clang 147685 867204b380dddc0087cfe7d41b2263b3c37623482445e79f2e0d508e44c13ac9
+parser new-gcc 158411 7bb3d0166fb488cc682c6a4eba451a31c1a625ea3cb462d14c13b61407adb619
+parser new-clang 158411 7bb3d0166fb488cc682c6a4eba451a31c1a625ea3cb462d14c13b61407adb619
+store0 ok
+store1 ok
+store2 ok
+store3 12:5: Nova trap: invalid entity handle
+store4 12:5: Nova trap: invalid entity handle
+store5 11:18: Nova trap: invalid entity handle
+store6 11:5: Nova trap: invalid entity handle
+reuse ok
+owner ok
+zero ok
+exact ok
+space 10:9: Nova trap: stack capacity
+key 10:1: Nova trap: store key out of range
+stale 11:1: Nova trap: invalid entity handle
+occupied 10:1: Nova trap: occupied store key
+{'emitted': 150, 'ok': 112, 'trap': 128} 007c4e02f6487aeff05648070123479bf32960a7057f2fd20b5fdabf649e74d9
