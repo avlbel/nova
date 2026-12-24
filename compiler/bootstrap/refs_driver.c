@@ -1,5 +1,5 @@
-#include "probe_arrays.h"
 #ifndef REF_ANALYZE
+#include "probe_arrays.h"
 #define REF_ANALYZE fn_transfer_flow
 #define REF_REPORT fn_report_ref
 #endif

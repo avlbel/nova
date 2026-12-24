@@ -2,7 +2,7 @@
 # Build the optional reference observer with a trusted, existing B4 kit.
 set -euo pipefail
 usage() {
-    echo 'usage: bash build_refs.sh [--loans] [--cc gcc|clang] KIT DEST' >&2
+    echo 'usage: bash build_refs.sh [--loans|--paths] [--cc gcc|clang] KIT DEST' >&2
     exit 2
 }
 extra=()
@@ -10,6 +10,10 @@ driver=refs_driver.c
 if [[ ${1-} == --loans ]]; then
     extra=(loan.nova)
     driver=loan_driver.c
+    shift
+elif [[ ${1-} == --paths ]]; then
+    extra=(loan.nova paths.nova)
+    driver=path_driver.c
     shift
 fi
 cc=gcc
