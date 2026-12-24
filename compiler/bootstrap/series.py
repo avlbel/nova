@@ -35,3 +35,6 @@ if __name__ == "__main__":
             sys.argv = original
         print(json.dumps(dict(source=name, status=status, stdout=stdout.getvalue(),
                               stderr=stderr.getvalue()), separators=(",", ":")), flush=True)
+
+        import gc
+        gc.collect()

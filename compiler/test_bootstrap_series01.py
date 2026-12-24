@@ -11,6 +11,26 @@ LIB = Path(__file__).parent / "bootstrap"
 
 
 class Series(TestCase):
+    def test_collect_each(self):
+        # Observe actual full collections without depending on the in-file spelling.
+        source = LIB.parent / "examples/v01/choose.nova"
+        probe = """
+import gc, runpy, sys
+gc.disable()
+seen = []
+def record(phase, info):
+    if phase == "stop" and info["generation"] == 2:
+        seen.append(1)
+gc.callbacks.append(record)
+sys.argv = sys.argv[1:]
+runpy.run_path(sys.argv[0], run_name="__main__")
+assert len(seen) == 3, seen
+"""
+        p = sp.run([sys.executable, "-S", "-c", probe, LIB / "series.py",
+                    "check", source, source, source], capture_output=True, timeout=30)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertEqual([json.loads(r)["status"] for r in p.stdout.splitlines()], [0] * 3)
+
     def test_isolation(self):
         with tempfile.TemporaryDirectory() as work:
             folder = Path(work)
