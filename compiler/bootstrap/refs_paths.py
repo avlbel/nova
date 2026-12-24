@@ -15,7 +15,8 @@ import verify as v
 
 
 def program():
-    return loans.program() + (v.HERE / "paths.nova").read_text()
+    names = ("paths.nova", "rank.nova", "indexed.nova", "span.nova")
+    return loans.program() + "".join((v.HERE / name).read_text() for name in names)
 
 
 def previous():
@@ -49,7 +50,7 @@ def chain(n):
     return "\n".join(body)
 
 
-def limits():
+def limits(legacy=False):
     # The suffix after transfer i has n-i statements, including return.
     # No read of an earlier owner or of r lets the pass stop early.
     last = None
@@ -64,7 +65,7 @@ def limits():
             src = chain(count)
             answer = path.cases.full(src)
             assert answer == ("ok", ("z",))
-            yield src.encode(), answer if count == last else "limit"
+            yield src.encode(), answer if not legacy or count == last else "limit"
         break
     else:
         raise AssertionError("no crossing")
@@ -73,6 +74,31 @@ def limits():
             raw = args[0].encode()
             assert len(raw) <= refs.LIMIT
             yield raw, answer
+
+
+def extended(legacy=False):
+    import index_cases as index
+    # Label by construction. The old suffix pass reaches its visit cap on
+    # the long chains and two largest joins, not on the smaller controls.
+    for count in index.lengths()[-2:]:
+        raw = chain(count).encode()
+        assert len(raw) <= refs.LIMIT
+        yield raw, "limit" if legacy else ("ok", ("z",))
+    raw = raw.ljust(refs.LIMIT)
+    yield raw, "limit" if legacy else ("ok", ("z",))
+    yield raw + b" ", "size"
+    for text, n, rows, out, cost, answer in index.pressure():
+        assert len(text.encode()) <= refs.LIMIT
+        # The first use after each leaf precedes 'copies' reads and return.
+        # All k leaves reach that first use, then inspect the same suffix.
+        assert cost == out * (rows - 2 * out - 2)
+        yield text.encode(), "limit" if legacy and cost + out > 16 * n else answer
+
+
+def mixed():
+    import span_cases
+    for _, text, answer in span_cases.mixed():
+        yield text.encode(), answer
 
 
 def capacity(root, code):
@@ -108,6 +134,7 @@ def main():
     mode.add_argument("--smoke", action="store_true")
     mode.add_argument("--baseline", nargs=2, type=Path)
     mode.add_argument("--tools", nargs=2, type=Path)
+    mode.add_argument("--legacy", nargs=2, type=Path)
     mode.add_argument("--kits", nargs=2, type=Path)
     args = opt.parse_args()
     with tempfile.TemporaryDirectory() as work:
@@ -117,6 +144,11 @@ def main():
             refs.replay(
                 tools, ((s.encode(), None) for _, s, _ in path.cases.expected())
             )
+            return
+        if args.legacy:
+            tools = [p.resolve(strict=True) for p in args.legacy]
+            refs.replay(tools, limits(True))
+            refs.replay(tools, extended(True))
             return
         if args.smoke:
             tools = list(
@@ -134,7 +166,9 @@ def main():
             rows = path.cases.expected()
         refs.replay(tools, ((s.encode(), answer) for _, s, answer in rows))
         refs.replay(tools, limits())
+        refs.replay(tools, extended())
         if not args.smoke:
+            refs.replay(tools, mixed())
             refs.replay(tools, previous())
             refs.replay(tools, refs.special())
             refs.replay(tools, loans.boundary())

@@ -18,7 +18,7 @@ cp lexer.nova names.nova fields.nova headers.nova literals.nova expr.nova \
     program.nova bind.nova origin.nova precedence.nova flow.nova moves.nova report_ref.nova \
     refs_driver.c bridge.c probe_arrays.h build_refs.sh "$base/src/"
 if [[ ${#mode[@]} != 0 ]]; then
-    cp loan.nova paths.nova path_driver.c "$base/src/"
+    cp loan.nova paths.nova rank.nova indexed.nova span.nova path_driver.c "$base/src/"
 fi
 for tool in bash basename cat clang cp dirname gcc ld as ln mktemp realpath rm; do
     ln -s "$(command -v "$tool")" "$base/bin/$tool"
