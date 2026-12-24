@@ -49,9 +49,11 @@ def cycle(root, cc, sanitize):
     return fresh, first, generated
 
 
-def build(folder, cc="gcc", sanitize=False, *, guards=False):
+def build(folder, cc="gcc", sanitize=False, *, guards=False, snapshots=False):
     if not __debug__:
         raise RuntimeError("use Python without -O")
+    if snapshots and not guards:
+        raise ValueError("snapshots require conditional bindings")
     if guards and folder.exists():
         raise FileExistsError(folder)
     with tempfile.TemporaryDirectory() as work:
@@ -61,7 +63,12 @@ def build(folder, cc="gcc", sanitize=False, *, guards=False):
         if guards:
             import guard_patch
 
-            parser = guard_patch.extend(base)
+            if snapshots:
+                import snapshot_patch
+
+                parser = snapshot_patch.ordered(base)
+            else:
+                parser = guard_patch.extend(base)
             definitions = emit_check.compile_source(exe, parser)
             generated = unit(parser, definitions)
             reject(parser, definitions)
@@ -78,6 +85,8 @@ def build(folder, cc="gcc", sanitize=False, *, guards=False):
         )
         if guards:
             guard_patch.consumer(folder)
+            if snapshots:
+                snapshot_patch.consumer(folder)
         (folder / "definitions.c").write_text(code)
         (folder / "bootstrap.c").write_bytes((root / "lexer.c").read_bytes())
         (folder / "parser.c").write_text(generated)
