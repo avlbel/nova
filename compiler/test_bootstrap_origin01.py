@@ -120,3 +120,15 @@ class ReferenceDiagnostics(TestCase):
         self.assertEqual(run.returncode, 0, run.stderr)
         self.assertIn("cases 7879 pairs 187668 reached 47040", run.stdout)
         self.assertIn("extra without order 540 bound 2676 entry 6426", run.stdout)
+
+    def test_reference_owner_index(self):
+        run = sp.run(
+            [sys.executable, "-S", LIB / "index_check.py", "--smoke"],
+            text=True,
+            capture_output=True,
+            timeout=120,
+        )
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn("labeled 270 seed 2611", run.stdout)
+        self.assertIn("requests 613 {0: 11, 1: 49,", run.stdout)
+        self.assertIn("sha256 04bacc8a6d8b29ac90ee583407dadb1d5415328832e856def3bd3b5e7adc99b4", run.stdout)

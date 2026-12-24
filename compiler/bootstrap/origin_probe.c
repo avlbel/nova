@@ -1,5 +1,8 @@
 /* Private B4 probe. Send only the source and capacity bounds. */
 #include "probe_arrays.h"
+#ifdef CHECK_INDEX
+#include "index_audit.h"
+#endif
 
 int main(void) {
 #ifdef CHECK_PATHS
@@ -53,9 +56,33 @@ int main(void) {
 #ifdef CHECK_PATHS
         ARRAY(frames, Path, S_Path, levels);
         S_PathBudget limits={lim,levels,input[5],room};
+#ifdef CHECK_INDEX
+        ARRAY(ranks, RankEntry, S_RankEntry, levels);
+        ARRAY(links, UseLink, S_UseLink, levels);
+        if (!b.f_status) {
+            out=fn_indexed_flow(text,&tokens,&heads,&fields,&stmts,&nodes,
+                                &targets,&roots,&atoms,&frames,&ranks,&links,&sources,limits);
+            audit_links(stmts,nodes,targets,frames,ranks,links);
+            ARRAY(control, Path, S_Path, levels);
+            ARRAY(expected, usize, size_t, room);
+            S_RefDecision prior=fn_path_flow(text,&tokens,&heads,&fields,&stmts,&nodes,
+                                            &targets,&roots,&atoms,&control,&expected,limits);
+            if (prior.f_kind!=9) {
+                assert(out.f_kind==prior.f_kind && out.f_at==prior.f_at);
+                assert(out.f_want==prior.f_want && out.f_got==prior.f_got);
+                assert(expected.len==sources.len);
+                for (size_t i=0;i<sources.len;++i) assert(sources.data[i]==expected.data[i]);
+            }
+            RELEASE(expected);
+            RELEASE(control);
+        }
+        RELEASE(links);
+        RELEASE(ranks);
+#else
         if (!b.f_status)
             out=fn_path_flow(text,&tokens,&heads,&fields,&stmts,&nodes,
                              &targets,&roots,&atoms,&frames,&sources,limits);
+#endif
         assert((out.f_kind==1 || out.f_kind==12 || out.f_kind==13)==(sources.len!=0));
 #elif defined(CHECK_MOVES)
         const size_t entries=input[5],visits=input[6];
