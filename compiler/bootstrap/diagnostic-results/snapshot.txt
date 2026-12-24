@@ -1,0 +1,52 @@
+six {'facts': 10, 'ir_ok': 6, 'ok': 6, 'sites': 10, 'sources': 6} b2aad23a69bc46f0bc34c03288164a23b87a0f3a0689044e53e73c10b9aaeb67 0d733d5ac976bcdcf32ec46c0323a0b571ddd677cebeeb0d14785d7e1d4846c9
+prior 0/10 facts 10/10
+controls 3
+depth 8 tokens 151 peak 19
+width 8 tokens 121 peak 12
+depth 4096 tokens 49207 peak 8195
+width 4096 tokens 32825 peak 4100
+limits outside 12 {'status0': 132, 'status9': 261, 'status24': 12} b6ec2b66322759866d90c698d27e5551a1dd38d3ea37c7480ccdc9f6ce26aa4d a2a7fb1f0a6225d301231b78a172fe58c7fada5ac0eb8904fbc2ce21932f0d84
+directed {'E_ENTITY': 7, 'E_MOVE': 1, 'E_TYPE': 24, 'E_UNKNOWN': 1, 'facts': 46, 'ir_E_ENTITY': 7, 'ir_E_MOVE': 1, 'ir_E_TYPE': 24, 'ir_E_UNKNOWN': 1, 'ir_ok': 27, 'ok': 27, 'sites': 69, 'sources': 60} 8f2b38920a02094d41a88fe56b9a63d8e3112622aa236d9cd44b3c2a669b495b f6ed210301233db807ac5d345586ef848edcfa2d2c72e800356c402127f49b47
+files {'E_TYPE': 31, 'E_UNKNOWN': 11, 'facts': 10, 'ir_E_TYPE': 31, 'ir_E_UNKNOWN': 11, 'ir_ok': 79, 'ok': 79, 'sites': 10, 'sources': 121} b6acc7dea3a0fd3fc863b5e64d61ab3916a79d03f9b519d21aee71c998666804 a7cc3c3b514b064c2d5b26eba16da2f4f3fcd172e7217ce23c6a509acad0aef1
+matrix {'E_ENTITY': 1344, 'E_MOVE': 124, 'E_TYPE': 4296, 'facts': 4224, 'ir_E_ENTITY': 1344, 'ir_E_MOVE': 124, 'ir_E_TYPE': 4296, 'ir_ok': 380, 'ok': 380, 'sites': 9216, 'sources': 6144} cd81676697e7d8b833a8e237d27d980edc7a3b495dc23f226bd915762e87c946 80597cb45c901d97e48f5137a57903f169e2bed2960d469989ada6b97d2d675d
+earlier {'E_ENTITY': 360, 'E_TYPE': 2577, 'facts': 3500, 'ir_E_ENTITY': 360, 'ir_E_TYPE': 2577, 'ir_ok': 63, 'ok': 63, 'sites': 4600, 'sources': 3000} b06eb2e3596caa1638fd5378c14c4b94f5254b10daa8a75aecbb94ab28432539 407709029cfa139d19696e3e3d406878b19c757a06ee274b86aa5a14bc03e472
+six {'facts': 10, 'ir_ok': 6, 'ok': 6, 'sites': 10, 'sources': 6} b2aad23a69bc46f0bc34c03288164a23b87a0f3a0689044e53e73c10b9aaeb67 0d733d5ac976bcdcf32ec46c0323a0b571ddd677cebeeb0d14785d7e1d4846c9
+prior 0/10 facts 10/10
+controls 3
+depth 8 tokens 151 peak 19
+width 8 tokens 121 peak 12
+depth 4096 tokens 49207 peak 8195
+width 4096 tokens 32825 peak 4100
+limits outside 12 {'status0': 132, 'status9': 261, 'status24': 12} b6ec2b66322759866d90c698d27e5551a1dd38d3ea37c7480ccdc9f6ce26aa4d a2a7fb1f0a6225d301231b78a172fe58c7fada5ac0eb8904fbc2ce21932f0d84
+directed {'E_ENTITY': 7, 'E_MOVE': 1, 'E_TYPE': 24, 'E_UNKNOWN': 1, 'facts': 46, 'ir_E_ENTITY': 7, 'ir_E_MOVE': 1, 'ir_E_TYPE': 24, 'ir_E_UNKNOWN': 1, 'ir_ok': 27, 'ok': 27, 'sites': 69, 'sources': 60} 8f2b38920a02094d41a88fe56b9a63d8e3112622aa236d9cd44b3c2a669b495b f6ed210301233db807ac5d345586ef848edcfa2d2c72e800356c402127f49b47
+files {'E_TYPE': 31, 'E_UNKNOWN': 11, 'facts': 10, 'ir_E_TYPE': 31, 'ir_E_UNKNOWN': 11, 'ir_ok': 79, 'ok': 79, 'sites': 10, 'sources': 121} b6acc7dea3a0fd3fc863b5e64d61ab3916a79d03f9b519d21aee71c998666804 a7cc3c3b514b064c2d5b26eba16da2f4f3fcd172e7217ce23c6a509acad0aef1
+matrix {'E_ENTITY': 1344, 'E_MOVE': 124, 'E_TYPE': 4296, 'facts': 4224, 'ir_E_ENTITY': 1344, 'ir_E_MOVE': 124, 'ir_E_TYPE': 4296, 'ir_ok': 380, 'ok': 380, 'sites': 9216, 'sources': 6144} cd81676697e7d8b833a8e237d27d980edc7a3b495dc23f226bd915762e87c946 80597cb45c901d97e48f5137a57903f169e2bed2960d469989ada6b97d2d675d
+earlier {'E_ENTITY': 360, 'E_TYPE': 2577, 'facts': 3500, 'ir_E_ENTITY': 360, 'ir_E_TYPE': 2577, 'ir_ok': 63, 'ok': 63, 'sites': 4600, 'sources': 3000} b06eb2e3596caa1638fd5378c14c4b94f5254b10daa8a75aecbb94ab28432539 407709029cfa139d19696e3e3d406878b19c757a06ee274b86aa5a14bc03e472
+C guard_patch 132470 64cb82765b325f0b24588c28677a9d3d206c1aba079797e070d770a11dd94faf
+C snapshot_patch 143196 732440121f27ab2be127d67fbd0534f4a17856d4468c3de111e22e64894750d0
+six {'facts': 10, 'ir_ok': 6, 'ok': 6, 'sites': 10, 'sources': 6} b2aad23a69bc46f0bc34c03288164a23b87a0f3a0689044e53e73c10b9aaeb67 0d733d5ac976bcdcf32ec46c0323a0b571ddd677cebeeb0d14785d7e1d4846c9
+prior 0/10 facts 10/10
+controls 3
+depth 8 tokens 151 peak 19
+width 8 tokens 121 peak 12
+depth 4096 tokens 49207 peak 8195
+width 4096 tokens 32825 peak 4100
+limits outside 12 {'status0': 132, 'status9': 261, 'status24': 12} b6ec2b66322759866d90c698d27e5551a1dd38d3ea37c7480ccdc9f6ce26aa4d a2a7fb1f0a6225d301231b78a172fe58c7fada5ac0eb8904fbc2ce21932f0d84
+directed {'E_ENTITY': 7, 'E_MOVE': 1, 'E_TYPE': 24, 'E_UNKNOWN': 1, 'facts': 46, 'ir_E_ENTITY': 7, 'ir_E_MOVE': 1, 'ir_E_TYPE': 24, 'ir_E_UNKNOWN': 1, 'ir_ok': 27, 'ok': 27, 'sites': 69, 'sources': 60} 8f2b38920a02094d41a88fe56b9a63d8e3112622aa236d9cd44b3c2a669b495b f6ed210301233db807ac5d345586ef848edcfa2d2c72e800356c402127f49b47
+files {'E_TYPE': 31, 'E_UNKNOWN': 11, 'facts': 10, 'ir_E_TYPE': 31, 'ir_E_UNKNOWN': 11, 'ir_ok': 79, 'ok': 79, 'sites': 10, 'sources': 121} b6acc7dea3a0fd3fc863b5e64d61ab3916a79d03f9b519d21aee71c998666804 a7cc3c3b514b064c2d5b26eba16da2f4f3fcd172e7217ce23c6a509acad0aef1
+matrix {'E_ENTITY': 1344, 'E_MOVE': 124, 'E_TYPE': 4296, 'facts': 4224, 'ir_E_ENTITY': 1344, 'ir_E_MOVE': 124, 'ir_E_TYPE': 4296, 'ir_ok': 380, 'ok': 380, 'sites': 9216, 'sources': 6144} cd81676697e7d8b833a8e237d27d980edc7a3b495dc23f226bd915762e87c946 80597cb45c901d97e48f5137a57903f169e2bed2960d469989ada6b97d2d675d
+earlier {'E_ENTITY': 360, 'E_TYPE': 2577, 'facts': 3500, 'ir_E_ENTITY': 360, 'ir_E_TYPE': 2577, 'ir_ok': 63, 'ok': 63, 'sites': 4600, 'sources': 3000} b06eb2e3596caa1638fd5378c14c4b94f5254b10daa8a75aecbb94ab28432539 407709029cfa139d19696e3e3d406878b19c757a06ee274b86aa5a14bc03e472
+C guard_patch 132470 64cb82765b325f0b24588c28677a9d3d206c1aba079797e070d770a11dd94faf
+C snapshot_patch 143196 732440121f27ab2be127d67fbd0534f4a17856d4468c3de111e22e64894750d0
+six {'facts': 10, 'ir_ok': 6, 'ok': 6, 'sites': 10, 'sources': 6} b2aad23a69bc46f0bc34c03288164a23b87a0f3a0689044e53e73c10b9aaeb67 0d733d5ac976bcdcf32ec46c0323a0b571ddd677cebeeb0d14785d7e1d4846c9
+prior 0/10 facts 10/10
+controls 3
+depth 8 tokens 151 peak 19
+width 8 tokens 121 peak 12
+depth 4096 tokens 49207 peak 8195
+width 4096 tokens 32825 peak 4100
+limits outside 12 {'status0': 132, 'status9': 261, 'status24': 12} b6ec2b66322759866d90c698d27e5551a1dd38d3ea37c7480ccdc9f6ce26aa4d a2a7fb1f0a6225d301231b78a172fe58c7fada5ac0eb8904fbc2ce21932f0d84
+directed {'E_ENTITY': 7, 'E_MOVE': 1, 'E_TYPE': 24, 'E_UNKNOWN': 1, 'facts': 46, 'ir_E_ENTITY': 7, 'ir_E_MOVE': 1, 'ir_E_TYPE': 24, 'ir_E_UNKNOWN': 1, 'ir_ok': 27, 'ok': 27, 'sites': 69, 'sources': 60} 8f2b38920a02094d41a88fe56b9a63d8e3112622aa236d9cd44b3c2a669b495b f6ed210301233db807ac5d345586ef848edcfa2d2c72e800356c402127f49b47
+files {'E_TYPE': 31, 'E_UNKNOWN': 11, 'facts': 10, 'ir_E_TYPE': 31, 'ir_E_UNKNOWN': 11, 'ir_ok': 79, 'ok': 79, 'sites': 10, 'sources': 121} b6acc7dea3a0fd3fc863b5e64d61ab3916a79d03f9b519d21aee71c998666804 a7cc3c3b514b064c2d5b26eba16da2f4f3fcd172e7217ce23c6a509acad0aef1
+matrix {'E_ENTITY': 1344, 'E_MOVE': 124, 'E_TYPE': 4296, 'facts': 4224, 'ir_E_ENTITY': 1344, 'ir_E_MOVE': 124, 'ir_E_TYPE': 4296, 'ir_ok': 380, 'ok': 380, 'sites': 9216, 'sources': 6144} cd81676697e7d8b833a8e237d27d980edc7a3b495dc23f226bd915762e87c946 80597cb45c901d97e48f5137a57903f169e2bed2960d469989ada6b97d2d675d
+earlier {'E_ENTITY': 360, 'E_TYPE': 2577, 'facts': 3500, 'ir_E_ENTITY': 360, 'ir_E_TYPE': 2577, 'ir_ok': 63, 'ok': 63, 'sites': 4600, 'sources': 3000} b06eb2e3596caa1638fd5378c14c4b94f5254b10daa8a75aecbb94ab28432539 407709029cfa139d19696e3e3d406878b19c757a06ee274b86aa5a14bc03e472
