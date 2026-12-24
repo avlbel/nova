@@ -2,7 +2,11 @@
 #include "probe_arrays.h"
 
 int main(void) {
+#ifdef CHECK_FLOW
+    size_t input[5];
+#else
     size_t input[3];
+#endif
     while (fread(input,1,sizeof(input),stdin)==sizeof(input)) {
         const size_t n=input[0],lim=input[1],space=input[2];
         assert(n<1u<<24 && lim<=n+2 && space<=n+2);
@@ -33,14 +37,27 @@ int main(void) {
             b=fn_bind_names(text,&tokens,&codes,&heads,&fields,&slots,&local,
                             &stmts,&nodes,&targets,&work,size,space);
         ARRAY(roots, Origin, S_Origin, lim);
-#ifdef CHECK_PRECEDENCE
+#if defined(CHECK_PRECEDENCE) || defined(CHECK_FLOW)
         ARRAY(atoms, usize, size_t, lim);
-        /* Codes 10 and 11 belong only to the probe, before ref_first. */
+        /* Codes 10 and 11 belong only to the probe, before the observer. */
         S_RefDecision out={0};
         if (b.f_status) out.f_kind=parsed.f_status?10:11;
+#ifdef CHECK_FLOW
+        const size_t levels=input[3],room=input[4];
+        assert(levels<=n+2 && room<=n+2);
+        ARRAY(frames, RefBranch, S_RefBranch, levels);
+        ARRAY(sources, usize, size_t, room);
+        if (!b.f_status)
+            out=fn_ref_flow(text,&tokens,&heads,&fields,&stmts,&nodes,
+                            &targets,&roots,&atoms,&frames,&sources,lim,levels,room);
+        assert((out.f_kind==1)==(sources.len!=0));
+        size_t row[]={out.f_kind,out.f_at,out.f_want,out.f_got,sources.len};
+        RELEASE(frames);
+#else
         else out=fn_ref_first(text,&tokens,&heads,&fields,&stmts,&nodes,
                               &targets,&roots,&atoms,lim);
         size_t row[]={out.f_kind,out.f_at,out.f_want,out.f_got};
+#endif
         RELEASE(atoms);
 #else
         assert(b.f_status==0);
@@ -49,6 +66,10 @@ int main(void) {
         size_t row[]={out.f_kind,out.f_name,out.f_at};
 #endif
         assert(fwrite(row,sizeof(row),1,stdout)==1);
+#ifdef CHECK_FLOW
+        assert(fwrite(sources.data,sizeof(size_t),sources.len,stdout)==sources.len);
+        RELEASE(sources);
+#endif
         RELEASE(roots);
         RELEASE(work);
         RELEASE(targets);
