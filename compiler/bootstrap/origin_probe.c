@@ -127,6 +127,12 @@ int main(void) {
 #endif
         assert((out.f_kind==1 || out.f_kind==12 || out.f_kind==13)==(sources.len!=0));
 #endif
+#elif defined(CHECK_SUBSTITUTE)
+        assert(levels==0);
+        if (!b.f_status)
+            out=fn_substitute_call(text,&tokens,&heads,&fields,&stmts,&nodes,
+                                   &targets,&roots,&atoms,&sources,lim,room);
+        assert((out.f_kind==1)==(sources.len!=0));
 #elif defined(CHECK_MOVES)
         const size_t entries=input[5],visits=input[6];
         assert(entries<=n+2);
@@ -146,7 +152,9 @@ int main(void) {
         assert((out.f_kind==1)==(sources.len!=0));
 #endif
         size_t row[]={out.f_kind,out.f_at,out.f_want,out.f_got,sources.len};
+#ifndef CHECK_SUBSTITUTE
         RELEASE(frames);
+#endif
 #else
         else out=fn_ref_first(text,&tokens,&heads,&fields,&stmts,&nodes,
                               &targets,&roots,&atoms,lim);
