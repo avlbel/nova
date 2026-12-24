@@ -1,0 +1,11 @@
+parser new-gcc 147685 867204b380dddc0087cfe7d41b2263b3c37623482445e79f2e0d508e44c13ac9
+parser new-clang 147685 867204b380dddc0087cfe7d41b2263b3c37623482445e79f2e0d508e44c13ac9
+controls python ok
+controls new-gcc ok
+controls new-clang ok
+check python {'E_SYNTAX': 2, 'E_TYPE': 28, 'E_UNKNOWN': 11, 'ok': 79} b0d8ba20eb92e15787376f0f1e73605a45715507680bef9b20cfcdab0d289454
+check new-gcc {'E_SYNTAX': 2, 'E_TYPE': 28, 'E_UNKNOWN': 11, 'ok': 79} b0d8ba20eb92e15787376f0f1e73605a45715507680bef9b20cfcdab0d289454
+check new-clang {'E_SYNTAX': 2, 'E_TYPE': 28, 'E_UNKNOWN': 11, 'ok': 79} b0d8ba20eb92e15787376f0f1e73605a45715507680bef9b20cfcdab0d289454
+inspect python {'E_SYNTAX': 2, 'E_TYPE': 28, 'E_UNKNOWN': 11, 'ok': 79} 82adaab57fb9ce1ba824cc42cd4b20f87c1a6909216d1de406aa55f48b12830d
+inspect new-gcc {'E_SYNTAX': 2, 'E_TYPE': 28, 'E_UNKNOWN': 11, 'ok': 79} 82adaab57fb9ce1ba824cc42cd4b20f87c1a6909216d1de406aa55f48b12830d
+inspect new-clang {'E_SYNTAX': 2, 'E_TYPE': 28, 'E_UNKNOWN': 11, 'ok': 79} 82adaab57fb9ce1ba824cc42cd4b20f87c1a6909216d1de406aa55f48b12830d

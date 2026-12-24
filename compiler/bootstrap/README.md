@@ -93,6 +93,8 @@ python3 -S scalar_check.py --smoke
 
 [Проверка представления Node и старта](NODE_COST.md) — `python3 -S node_report.py node-results`. Слоты не перенесены.
 
+[Независимые запросы за один запуск](SERIES.md) — `python3 -S series_time.py --match series-results`. Для переноса прошёл вариант с явной сборкой циклов.
+
 [Условные привязки в if и while](GUARD_BIND.md) проверяются отдельно через `python3 -S guard_check.py --smoke`. Проверка отдельной установки — `python3 -S guard_cli.py`. Установка --places по-прежнему отвергает эти условия.
 
 Для [проверки границ декодера](STREAM_CYCLE.md#границы-декодера) выполнить `python3 -S stream_review.py`. [Контроль одинаковых установок](EARLY.md) повторяется без сборки через `python3 -S early_time.py --match early-results`.
