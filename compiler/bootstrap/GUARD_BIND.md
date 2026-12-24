@@ -1,5 +1,7 @@
 # B4. Номера объявлений из if let и while let
 
+Продолжение — [собранный CLI и время до ответа](GUARD_HOST.md).
+
 24 декабря 2026 года по UTC. После [#272](https://github.com/avlbel/nova/pull/272) `bcc3f16`. [План](GUARD_BIND_PLAN.md) `da2d8b0`, [независимая разметка](guard_cases.py) `e2cd925`, регрессия `4f95491`, [проход](guard_bind.nova) и [проверка](guard_check.py) `06ad3e1`. Изолированный опыт. Штатный Python, --bindings, --schedule, --places и [допуск комплекта B4](ADMISSION.md) оставлены прежними.
 
 ## Что удалось перенести на Nova
