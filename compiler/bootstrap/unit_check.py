@@ -80,12 +80,12 @@ def directed(smoke):
     yield from bounds()
 
 
-def edits():
+def edits(draws=50000):
     rng = random.Random(2642)
     choose = rng.choice
     bases = [s for _, s, _ in chain(cases.matrix(), cases.extra(), cases.paired())]
     seen = set()
-    for i in range(50000):
+    for i in range(draws):
         text = choose(bases)
         words = re.findall(r"\b\w+\b", text)
         names = ("a", "b", "c", "flag", "n", "copy", choose(words))

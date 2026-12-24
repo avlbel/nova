@@ -14,14 +14,22 @@ static S_RefDecision path_analyze(
     if (d.f_kind) return d;
     ARRAY(paths, Path, S_Path, stmts->len);
     S_PathBudget budget={limits.f_tables,stmts->len,limits.f_visits,limits.f_output};
-    /* At most one event per statement, two slots per event. */
     ARRAY(ranks, RankEntry, S_RankEntry, stmts->len);
-    ARRAY(order, SpanRow, S_SpanRow, stmts->len);
-    ARRAY(tree, SpanMin, S_SpanMin, 2*stmts->len);
-    d=fn_span_flow(text,tokens,heads,fields,stmts,nodes,targets,roots,atoms,
-                   &paths,&ranks,&order,&tree,payload,budget,2*stmts->len);
-    RELEASE(tree);
-    RELEASE(order);
+    if (heads->len==1 && !heads->data[0].f_result) {
+        /* Neither earlier profile populates the tables without a result type. */
+        ARRAY(links, UseLink, S_UseLink, stmts->len);
+        d=fn_unit_flow(text,tokens,heads,fields,stmts,nodes,targets,roots,atoms,
+                       &paths,&ranks,&links,payload,budget);
+        RELEASE(links);
+    } else {
+        /* At most one event per statement, two slots per event. */
+        ARRAY(order, SpanRow, S_SpanRow, stmts->len);
+        ARRAY(tree, SpanMin, S_SpanMin, 2*stmts->len);
+        d=fn_span_flow(text,tokens,heads,fields,stmts,nodes,targets,roots,atoms,
+                       &paths,&ranks,&order,&tree,payload,budget,2*stmts->len);
+        RELEASE(tree);
+        RELEASE(order);
+    }
     RELEASE(ranks);
     RELEASE(paths);
     return d;
