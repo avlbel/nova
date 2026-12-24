@@ -221,6 +221,26 @@ class Emitter(TestCase):
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertIn("mixed push ok", p.stdout)
 
+    def test_guard_installation(self):
+        with tempfile.TemporaryDirectory() as work:
+            folder = Path(work) / "guards"
+            cmd = [sys.executable, "-S", LIB / "emit_host.py", folder, "--guards"]
+            refused = sp.run([*cmd, "--places"], capture_output=True, timeout=30)
+            self.assertEqual(refused.returncode, 2)
+            self.assertFalse(folder.exists())
+            built = sp.run(cmd, capture_output=True, text=True, timeout=180)
+            self.assertEqual(built.returncode, 0, built.stderr)
+            entry = folder / "nova01.py"
+            self.assertEqual(Path(built.stdout.strip()), entry)
+            sample = LIB.parent / "generalization/tree.nova"
+            actual = []
+            for script in (LIB.parent / "nova01.py", entry):
+                p = sp.run([sys.executable, "-S", script, "--library", "--inspect", sample],
+                           capture_output=True, timeout=30)
+                self.assertEqual(p.returncode, 0, p.stderr)
+                actual.append((p.stdout, p.stderr))
+            self.assertEqual(*actual)
+
     def test_places(self):
         p = sp.run(
             [sys.executable, "-S", LIB / "places_check.py", "--smoke"],
