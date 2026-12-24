@@ -22,3 +22,17 @@ static void *storage(size_t count, size_t width) {
         assert(!name##_stack.depth && !name##_stack.top);                  \
         free(name##_stack.data);                                           \
     } while (0)
+
+static inline bool valid_utf8(const uint8_t *p, size_t n) {
+    for (size_t i = 0; i < n;) {
+        unsigned b = p[i++];
+        if (b < 128) continue;
+        if (b < 194 || b > 244) return false;
+        size_t k = b < 224 ? 1 : b < 240 ? 2 : 3;
+        if (k > n-i) return false;
+        if ((b == 224 && p[i] < 160) || (b == 237 && p[i] >= 160) ||
+            (b == 240 && p[i] < 144) || (b == 244 && p[i] >= 144)) return false;
+        while (k--) if ((p[i++] & 192) != 128) return false;
+    }
+    return true;
+}
