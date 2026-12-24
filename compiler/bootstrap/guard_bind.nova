@@ -1,0 +1,95 @@
+// Append to bind.nova. This path is only for a parsed if/while containing
+// a conditional binding. Unchanged bind_expr still rejects nested binds.
+fn has_guard(nodes: &Array<Expr>, begin: usize, end: usize) -> bool {
+    var i = begin
+    while i < end {
+        if nodes[i].kind == 6 { return true }
+        i = i + 1
+    }
+    return false
+}
+
+// Split the outer conjunction in reverse postorder. The temporary Active
+// entries hold [begin, end) intervals, last term first. A non-&& subtree
+// is one term regardless of its internal calls, operators or indices.
+fn guard_terms(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
+               begin: usize, end: usize, work: &mut Array<Active>,
+               space: usize, start: usize) -> Step {
+    var top = start
+    var i = end
+    while i > begin {
+        let root = nodes[i - 1]
+        if root.kind == 12 && spells(text, tokens[root.data], "&&") {
+            i = i - 1
+            continue
+        }
+        let after = i
+        var need: usize = 1
+        while need != 0 {
+            i = i - 1
+            need = need - 1 + nodes[i].count
+        }
+        if !save_active(&mut work, space, top, i, after) { return state(9, root.at) }
+        top = top + 1
+    }
+    return state(0, top)
+}
+
+// Return the new scope depth in at on success. A failed result, including
+// a capacity error, invalidates the partial tables exactly as in bind_names.
+fn bind_guard(text: String, tokens: &Array<Token>, codes: &Array<usize>,
+              globals: &Array<usize>, local: &mut Array<usize>, nodes: &Array<Expr>,
+              begin: usize, s: Stmt, si: usize, targets: &mut Array<usize>,
+              work: &mut Array<Active>, space: usize, start: usize) -> Step {
+    var depth = start
+    if s.finish > s.other {
+        if !save_active(&mut work, space, depth, s.finish, 0) { return state(9, s.at) }
+        depth = depth + 1
+    }
+    if s.other > si + 1 {
+        if !save_active(&mut work, space, depth, s.other, 0) { return state(9, s.at) }
+        depth = depth + 1
+    }
+    let parts = guard_terms(text, &tokens, &nodes, begin, s.one, &mut work, space, depth)
+    if parts.status != 0 { return parts }
+    var top = parts.at
+    while top > depth {
+        top = top - 1
+        let term = work[top]
+        let last = nodes[term.code - 1]
+        var end = term.code
+        if last.kind == 6 { end = end - 1 }
+        // The popped interval and everything above it are scratch again.
+        let step = bind_expr(text, &tokens, &codes, &globals, &local, &nodes,
+                             term.stop, end, &mut targets, &mut work, space, top)
+        if step.status != 0 { return step }
+        if last.kind == 6 {
+            let name = last.at + 1
+            let code = codes[name]
+            let prior = local[code - 1]
+            if prior == 0 {
+                local[code - 1] = name + 1
+                targets[name] = name + 1
+            } else {
+                targets[name] = prior
+            }
+        }
+    }
+    // A shadow did not introduce a new local. Expire exactly the names
+    // introduced here before the else branch, even for an empty body.
+    var j = begin
+    while j < s.one {
+        let x = nodes[j]
+        if x.kind == 6 {
+            let name = x.at + 1
+            if targets[name] == name + 1 {
+                if !save_active(&mut work, space, depth, s.other, codes[name]) {
+                    return state(9, name)
+                }
+                depth = depth + 1
+            }
+        }
+        j = j + 1
+    }
+    return state(0, depth)
+}
