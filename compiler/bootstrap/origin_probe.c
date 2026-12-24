@@ -2,13 +2,15 @@
 #include "probe_arrays.h"
 #ifdef CHECK_INDEX
 #include "index_audit.h"
+#elif defined(CHECK_SPAN)
+#include "span_audit.h"
 #endif
 
 int main(void) {
-#ifdef CHECK_PATHS
-    size_t input[6];
-#elif defined(CHECK_MOVES)
+#if defined(CHECK_SPAN) || defined(CHECK_MOVES)
     size_t input[7];
+#elif defined(CHECK_PATHS)
+    size_t input[6];
 #elif defined(CHECK_FLOW)
     size_t input[5];
 #else
@@ -56,18 +58,39 @@ int main(void) {
 #ifdef CHECK_PATHS
         ARRAY(frames, Path, S_Path, levels);
         S_PathBudget limits={lim,levels,input[5],room};
-#ifdef CHECK_INDEX
+#if defined(CHECK_INDEX) || defined(CHECK_SPAN)
         ARRAY(ranks, RankEntry, S_RankEntry, levels);
+#ifdef CHECK_SPAN
+        const size_t span_space=input[6];
+        assert(span_space<=2*(n+2));
+        ARRAY(order, SpanRow, S_SpanRow, levels);
+        ARRAY(tree, SpanMin, S_SpanMin, span_space);
+        if (!b.f_status) {
+            out=fn_span_flow(text,&tokens,&heads,&fields,&stmts,&nodes,
+                             &targets,&roots,&atoms,&frames,&ranks,&order,&tree,
+                             &sources,limits,span_space);
+            if (out.f_kind && out.f_kind!=9)
+                audit_span(&stmts,&targets,&roots,&frames,&order);
+#else
         ARRAY(links, UseLink, S_UseLink, levels);
         if (!b.f_status) {
             out=fn_indexed_flow(text,&tokens,&heads,&fields,&stmts,&nodes,
                                 &targets,&roots,&atoms,&frames,&ranks,&links,&sources,limits);
             audit_links(stmts,nodes,targets,frames,ranks,links);
+#endif
             ARRAY(control, Path, S_Path, levels);
             ARRAY(expected, usize, size_t, room);
             S_RefDecision prior=fn_path_flow(text,&tokens,&heads,&fields,&stmts,&nodes,
                                             &targets,&roots,&atoms,&control,&expected,limits);
+#ifdef CHECK_SPAN
+            /* The new reserve is per group, not per suffix. On shortened
+               requests the two methods can exhaust space independently. */
+            if (limits.f_visits>=16*size && span_space>=2*stmts.len && prior.f_kind!=9)
+                assert(out.f_kind!=9);
+            if (prior.f_kind!=9 && out.f_kind!=9) {
+#else
             if (prior.f_kind!=9) {
+#endif
                 assert(out.f_kind==prior.f_kind && out.f_at==prior.f_at);
                 assert(out.f_want==prior.f_want && out.f_got==prior.f_got);
                 assert(expected.len==sources.len);
@@ -76,7 +99,12 @@ int main(void) {
             RELEASE(expected);
             RELEASE(control);
         }
+#ifdef CHECK_SPAN
+        RELEASE(tree);
+        RELEASE(order);
+#else
         RELEASE(links);
+#endif
         RELEASE(ranks);
 #else
         if (!b.f_status)

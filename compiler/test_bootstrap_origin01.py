@@ -132,3 +132,15 @@ class ReferenceDiagnostics(TestCase):
         self.assertIn("labeled 270 seed 2611", run.stdout)
         self.assertIn("requests 613 {0: 11, 1: 49,", run.stdout)
         self.assertIn("sha256 04bacc8a6d8b29ac90ee583407dadb1d5415328832e856def3bd3b5e7adc99b4", run.stdout)
+
+    def test_reference_interval_queries(self):
+        run = sp.run(
+            [sys.executable, "-S", LIB / "span_check.py", "--smoke"],
+            text=True,
+            capture_output=True,
+            timeout=120,
+        )
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn("mixed 12", run.stdout)
+        self.assertIn("requests 769 {0: 11, 1: 65,", run.stdout)
+        self.assertIn("sha256 6c222bfb424178c3d463ff17c12667d211cfc1d97c3376e2b0f7f50d4df0a34a", run.stdout)

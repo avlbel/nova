@@ -55,13 +55,12 @@ def directed(smoke):
     print("outcomes", dict(sorted(counts.items())))
 
 
-def check(runners, smoke):
-    todo = chain(directed(smoke), cases.bounds())
+def replay(runners, todo, execute):
     digest = sha256()
     counts = Counter()
     while rows := list(islice(todo, flow.BATCH)):
         batch, answers = zip(*rows, strict=True)
-        data, raw = path.execute(runners, batch)
+        data, raw = execute(runners, batch)
         digest.update(data)
         digest.update(raw)
         for args, row, answer in zip(batch, path.decode(raw), answers, strict=True):
@@ -95,6 +94,6 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as work:
         runners = build(Path(work), args)
         print("sanitize", args.sanitize, *runners, flush=True)
-        check(runners, args.smoke)
+        replay(runners, chain(directed(args.smoke), cases.bounds()), path.execute)
         if not args.smoke:
             path_edits.audit(runners, 100000)
