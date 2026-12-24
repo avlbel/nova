@@ -1,6 +1,6 @@
 # B4 и B5. Причина отказа и координата без Python
 
-См. также [проверку команд](CLI_REPLAY.md), [проверку допуска на 200 575 входах](ADMITTED.md), [время запуска и RSS](DRIVER_COST.md) и [план различения причин отказа](PROFILE_PLAN.md).
+См. также [независимую проверку всех 129 координат конфликтов](LOAN_ORACLE.md), [проверку команд](CLI_REPLAY.md), [проверку допуска на 200 575 входах](ADMITTED.md), [время запуска и RSS](DRIVER_COST.md) и [план различения причин отказа](PROFILE_PLAN.md).
 
 23 декабря 2026 года по UTC. База [#247](https://github.com/avlbel/nova/pull/247) `3e6e4f9`. [План канала](DIAGNOSTICS_PLAN.md) `b53d2db`, [драйвер](emit_driver.c) `cc72e6d`, [план координат](BORROW_SITE_PLAN.md) `8f8ef85`, [проверка заёмов](scalar.nova) `798cd7f`, [план повторной сборки](DIAGNOSTIC_CYCLE_PLAN.md) `bfbceff`, [проверка поколений](fixed_diagnostics.sh) `4dab007`.
 
