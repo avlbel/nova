@@ -12,6 +12,31 @@ PROGRAM = ("lexer", "names", "fields", "headers", "literals", "expr", "program")
 
 
 class Program(TestCase):
+    def test_comparison_uses_installed_decoder(self):
+        code = """
+import sys, tempfile
+from pathlib import Path
+import tree_compare
+import materialize
+with tempfile.TemporaryDirectory() as work:
+    folder = Path(work)
+    installed = folder / 'materialize.py'
+    installed.write_text('def restore(): return 42\\ncanonical = None\\n')
+    adapter = folder / 'tree_adapter.py'
+    adapter.write_text('from materialize import restore, canonical\\n')
+    assert tree_compare.installed_adapter(folder).restore() == 42
+    assert sys.modules['materialize'] is materialize
+    adapter.write_text("raise ValueError('broken adapter')")
+    try:
+        tree_compare.installed_adapter(folder)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError('missing failure')
+    assert sys.modules['materialize'] is materialize
+"""
+        sp.run([sys.executable, "-S", "-c", code], cwd=LIB, check=True, timeout=30)
+
     def test_reference(self):
         p = sp.run(
             [sys.executable, "-S", LIB / "program_check.py", "--smoke"],

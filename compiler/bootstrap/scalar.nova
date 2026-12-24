@@ -90,21 +90,25 @@ fn member_type(codes: &Array<usize>, heads: &Array<Header>, fields: &Array<Field
 // with an explicit exclusive reborrow. The profile forbids local
 // aliases, moves and escaping references. The range ends at the call
 // or index node, so a completed nested call releases its borrows.
-fn overlaps(nodes: &Array<Expr>, targets: &Array<usize>, link: usize,
-            begin: usize, end: usize, exclusive: bool) -> bool {
+// Return the conflicting token plus one, or zero. The expression is
+// postorder, so the borrow operator follows its id in the node array.
+fn overlap_site(nodes: &Array<Expr>, targets: &Array<usize>, link: usize,
+            begin: usize, end: usize, exclusive: bool) -> usize {
     var k = begin
     while k < end {
         let x = nodes[k]
         if x.kind == 4 && targets[x.at] == link {
-            if exclusive { return true }
             if k + 1 < end {
                 let next = nodes[k + 1]
-                if next.kind == 5 && next.data == next.at + 2 { return true }
+                if next.kind == 5 && (exclusive || next.data == next.at + 2) {
+                    return next.at + 1
+                }
             }
+            if exclusive { return x.at + 1 }
         }
         k = k + 1
     }
-    return false
+    return 0
 }
 
 // Compute potential hints. An unresolved id is deferred until the check
@@ -139,8 +143,12 @@ fn prepare_scalar(text: String, tokens: &Array<Token>, codes: &Array<usize>,
             p.start = info[base].start
             if nodes[base].kind == 4 && info[base].rank > 1 {
                 p.atom = info[base].rank - 1
-                if mode >= 10 && overlaps(&nodes, &targets, targets[nodes[base].at], base + 1, i, false) {
-                    p.atom = 0
+                if mode >= 10 {
+                    let site = overlap_site(&nodes, &targets, targets[nodes[base].at], base + 1, i, false)
+                    if site != 0 {
+                        p.atom = 0
+                        p.rank = 8 + site
+                    }
                 }
             }
         }
@@ -240,8 +248,15 @@ fn prepare_scalar(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                                     } else {
                                         let exclusive = local[link - 1] > 2 * (tokens.len + 5)
                                         if exclusive {
-                                            if mode < 10 || id == arg || overlaps(&nodes, &targets, link, end_arg, i, write) {
+                                            if mode < 10 || id == arg {
                                                 p.atom = 0
+                                            } else {
+                                                let site = overlap_site(&nodes, &targets, link, end_arg, i, write)
+                                                if site != 0 {
+                                                    p.atom = 0
+                                                    // Arguments are visited right to left.
+                                                    if p.rank == 0 || p.rank > 8 + site { p.rank = 8 + site }
+                                                }
                                             }
                                         } else {
                                             if write { p.atom = 0 }
@@ -298,6 +313,16 @@ fn scalar_expr(text: String, tokens: &Array<Token>, codes: &Array<usize>,
         let x = nodes[i]
         let p = info[i]
         var atom = p.atom
+        // On failed indices and calls only, rank above 8 records the
+        // conflicting use. Never reinterpret the element tag of an id.
+        if mode >= 13 && atom == 0 {
+            if (x.kind == 10 || x.kind == 11) && p.rank > 8 {
+                return verdict(15, p.rank - 9, 0, 0)
+            }
+            if x.kind == 9 && nodes[i - 1].kind == 10 && info[i - 1].rank > 8 {
+                return verdict(15, info[i - 1].rank - 9, 0, 0)
+            }
+        }
         let temporary = x.kind == 9 && nodes[i - 1].kind == 11
         if temporary && (mode < 13 || info[i - 1].atom != 4) { return verdict(5, 0, 0, 0) }
         if temporary || x.kind == 10 || (x.kind == 9 && p.rank == 5) {

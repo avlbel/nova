@@ -1,0 +1,67 @@
+directed ok
+group 0
+checked 5000
+checked 10000
+checked 15000
+checked 20000
+checked 25000
+checked 30000
+counts 31155 {'B4_BORROW': 114, 'B4_CHECK': 318, 'B4_CYCLE': 142, 'B4_EMIT': 104, 'B4_INPUT': 1, 'B4_PROFILE': 2318, 'E_RANGE_TYPE': 75, 'E_SYNTAX': 27238, 'ok': 845}
+reasons {'assign': 197, 'assignment_or_call': 823, 'body': 286, 'bound': 65, 'chained_comparison': 140, 'colon': 298, 'comma': 377, 'conditional_binding': 172, 'declaration': 1122, 'dot': 23, 'duplicate': 381, 'empty': 10, 'greater': 78, 'integer_literal': 2, 'left_brace': 1201, 'left_paren': 197, 'less': 31, 'missing_return': 34, 'name': 11852, 'newline': 2040, 'no_declarations': 104, 'overlap': 114, 'record': 4, 'recursive_call': 142, 'right_bracket': 76, 'right_paren': 86, 'shadow': 6, 'signature': 1860, 'size': 1, 'string_literal': 8312, 'type_mismatch': 100, 'unexpected_end': 4, 'unknown_variable': 163, 'unreachable': 9}
+largest 81 sha256 3085cb31ccedcd515a0adfe09e9c0b8522aaa8877ed7a4d28ac525d050e1bdee
+cumulative accepted unique sha256 845 455 16b1354d8f66877627ae11ac1d8ed4b3b6118cd90e8cef2d3d7113f6f576a392
+group 1
+checked 5000
+checked 10000
+checked 15000
+checked 20000
+checked 25000
+checked 30000
+counts 33884 {'B4_CHECK': 939, 'B4_PROFILE': 2995, 'E_RANGE_TYPE': 8, 'E_SYNTAX': 28478, 'ok': 1464}
+reasons {'assign': 1054, 'assignment_or_call': 2307, 'body': 1103, 'bound': 8, 'chained_comparison': 6, 'colon': 1081, 'comma': 2046, 'declaration': 17, 'dot': 8, 'greater': 288, 'integer_literal': 1, 'left_brace': 2808, 'left_paren': 399, 'name': 13152, 'newline': 4363, 'right_bracket': 423, 'right_paren': 526, 'signature': 1892, 'type_mismatch': 372, 'unknown_field': 4, 'unknown_variable': 560, 'unreachable': 2}
+largest 84 sha256 c57af5e2fabb6a12f1e4627876a4dd4de61f4de4b729bb719d6c4d3ffae14347
+cumulative accepted unique sha256 2309 1760 7baa7d9336f5746e3b8e931a416ad00321cbb724748c3f2e3479701772f28529
+group 2
+checked 5000
+checked 10000
+checked 15000
+checked 20000
+checked 25000
+checked 30000
+counts 33884 {'B4_PROFILE': 3, 'E_RANGE_TYPE': 8, 'E_SYNTAX': 33867, 'ok': 6}
+reasons {'assign': 1073, 'assignment_or_call': 1275, 'bound': 8, 'colon': 1005, 'comma': 2037, 'declaration': 380, 'dot': 8, 'greater': 294, 'left_brace': 3153, 'left_paren': 395, 'less': 288, 'name': 5571, 'newline': 5955, 'right_bracket': 465, 'right_paren': 385, 'signature': 3, 'string_literal': 11583}
+largest 84 sha256 6dbf661d3673f4ef958879dc7f33d9312c0c3e12c7d940b2ccd1cea56da852c9
+cumulative accepted unique sha256 2315 1766 9bf9f116bf8a032728f4ff13f60a46b189bec6fad64bfe0549fe5d594fd0a313
+group 3
+checked 5000
+checked 10000
+checked 15000
+checked 20000
+checked 25000
+checked 30000
+counts 33884 {'B4_PROFILE': 79, 'E_RANGE_TYPE': 8, 'E_SYNTAX': 33791, 'ok': 6}
+reasons {'assign': 1054, 'assignment_or_call': 1257, 'bound': 8, 'colon': 1005, 'comma': 2028, 'declaration': 378, 'dot': 8, 'greater': 288, 'left_brace': 3134, 'left_paren': 395, 'less': 288, 'name': 17212, 'newline': 5900, 'right_bracket': 459, 'right_paren': 385, 'signature': 79}
+largest 84 sha256 560dbeb85444018d95e7f3cb4b14e8ca1fc50fcaf9016177edde5f2e0c9ffcdb
+cumulative accepted unique sha256 2321 1772 3b6eb67480aa5fb03b5aafe52703cb2530fdd324a2b4e6f763b983b1d0a4a355
+group 4
+checked 5000
+checked 10000
+checked 15000
+checked 20000
+checked 25000
+checked 30000
+counts 33884 {'B4_CHECK': 447, 'B4_PROFILE': 3548, 'E_RANGE_TYPE': 8, 'E_SYNTAX': 27640, 'ok': 2241}
+reasons {'assign': 1073, 'assignment_or_call': 4173, 'body': 1394, 'bound': 8, 'colon': 1081, 'comma': 1962, 'dot': 8, 'greater': 294, 'integer_literal': 1, 'left_brace': 3134, 'left_paren': 395, 'less': 288, 'name': 13397, 'newline': 897, 'right_bracket': 440, 'right_paren': 498, 'signature': 2154, 'type_mismatch': 324, 'unknown_variable': 120, 'unreachable': 2}
+largest 84 sha256 9e4f26c31acef0b441bc8c2c826cb3399570fe517a6d9862793127fcb9ebf978
+cumulative accepted unique sha256 4562 1797 8ab1d4bbb649fea81ae452c5996b17ae604181c2204b6a8dee907a817396de58
+group 5
+checked 5000
+checked 10000
+checked 15000
+checked 20000
+checked 25000
+checked 30000
+counts 33884 {'B4_CHECK': 8, 'B4_PROFILE': 1101, 'E_RANGE_TYPE': 8, 'E_SYNTAX': 32242, 'ok': 525}
+reasons {'assign': 2, 'body': 459, 'bound': 8, 'colon': 1005, 'comma': 2028, 'declaration': 378, 'dot': 8, 'greater': 294, 'left_brace': 3134, 'left_paren': 395, 'less': 576, 'name': 17338, 'newline': 6240, 'right_bracket': 459, 'right_paren': 385, 'signature': 642, 'type_mismatch': 8}
+largest 79 sha256 bab87c7fe8f35f974e097db5fd5a6397e06d05c226d96c25f2ba2b0ce4419745
+cumulative accepted unique sha256 5087 1803 e4d0a3be6dd12114cc16d47056a4a5c4e156512c97ddf59d372f6fda943ce150

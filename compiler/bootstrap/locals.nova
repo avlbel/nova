@@ -175,7 +175,11 @@ fn local_body(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                 let link = targets[nodes[ni].at]
                 let marker = 2 * (tokens.len + 5)
                 if link == 0 || local[link - 1] <= marker { return verdict(5, 0, 0, 0) }
-                if overlaps(&nodes, &targets, link, ni + 2, end - 1, false) { return verdict(5, 0, 0, 0) }
+                let site = overlap_site(&nodes, &targets, link, ni + 2, end - 1, false)
+                if site != 0 {
+                    if mode >= 13 { return verdict(15, site - 1, 0, 0) }
+                    return verdict(5, 0, 0, 0)
+                }
                 want = local[link - 1] - marker
                 end = end - 1
                 info[end] = Inference { start: ni, atom: 0, missing: 0, parent: s.one, need: 0, rank: 6 }

@@ -30,6 +30,10 @@
 
 В [сборке --places](bootstrap/WHOLE.md) на Nova выпущены тела 90 из 90 функций собственного генератора и 47 из 47 функций для расширения разбора. Из bootstrap выполнить `out=$(mktemp -d)` и `python3 -S emit_host.py "$out/compiler" --places`. Компилятор Python остаётся необходимым. Все варианты сравниваются в [руководстве по самохостингу](bootstrap/README.md).
 
+Для библиотеки в [профиле B4](bootstrap/KIT.md) из bootstrap выполните `bash build_b4.sh "$out/b4"`, затем `bash "$out/b4/c11.sh" --diagnostics=json < module.nova > library.c`. Полученный комплект можно повторно собрать из исходников через `bash build_b4.sh --seed "$out/b4/emit" "$out/again"`. Вторая команда сборки использует доверенный генератор и системный компилятор C11 без запуска Python.
+
+Для [отдельной копии CLI с адаптером B3](bootstrap/STREAM_CYCLE.md) из bootstrap выполните `python3 -S stream_time.py --install "$out/combined"`. В новом каталоге запускайте nova01.py через Python. Обычная установка --places сохраняет прежний адаптер.
+
 ```sh
 python3 nova01.py --check examples/v01/compact.nova
 python3 nova01.py --inspect --library examples/v01/choose.nova

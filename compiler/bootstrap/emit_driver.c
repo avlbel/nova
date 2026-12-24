@@ -2,6 +2,7 @@
    Publish nothing on refusal. Host input contract is UTF-8, LP64. */
 #include "probe_arrays.h"
 #include <errno.h>
+#include "emit_diagnostics.h"
 #ifdef NDEBUG
 #error Assertions required in the research driver
 #endif
@@ -30,10 +31,11 @@ static bool valid_utf8(const uint8_t *p, size_t n) {
     return true;
 }
 
-static int compile(NString text, size_t capacity) {
+static int compile(NString text, size_t capacity, bool diagnostics) {
     int code = 2;
     const size_t n = text.len;
-    if (!valid_utf8(text.data,n)) return code;
+    if (!valid_utf8(text.data,n))
+        return diagnostics ? refusal("B4_INPUT", "utf8", NULL) : code;
     ARRAY(tokens, Token, S_Token, n+2);
     assert(fn_scan(text,&tokens,n+2));
     const size_t size=tokens.len;
@@ -67,7 +69,7 @@ static int compile(NString text, size_t capacity) {
         S_CallBudget plan={heads.len,size,2 * heads.len};
         s=fn_call_ranges(text,&tokens,&heads,&targets,&local,&ranges,&calls,plan);
         if (!s.f_status) s=fn_visit_plan(&heads,&ranges,&calls,&events,plan.f_events);
-        if (s.f_at) s.f_status=1; /* cycle, including calls in a skipped arm */
+        if (!s.f_status && s.f_at) s.f_status=26; /* cycle, including calls in a skipped arm */
         RELEASE(events);
         RELEASE(calls);
         RELEASE(ranges);
@@ -84,6 +86,7 @@ static int compile(NString text, size_t capacity) {
         }
         if (fflush(stdout)) code=1;
     }
+    if (diagnostics && code==2) code=explain(s,&tokens,&heads,&answers);
     RELEASE(out);
     RELEASE(scratch);
     RELEASE(answers);
@@ -107,13 +110,17 @@ int main(int argc, char **argv) {
     static uint8_t input[INPUT+1];
     size_t n=fread(input,1,sizeof input,stdin);
     if (ferror(stdin)) return 1;
-    if (n>INPUT || argc>2) return 2;
+    bool diagnostics=EMIT_MODE==13 && argc>=2 && !strcmp(argv[1],"--diagnostics=json");
+    if (n>INPUT) return diagnostics ? refusal("B4_INPUT","size",NULL) : 2;
+    if (diagnostics) { --argc; ++argv; }
+    if (argc>2) return diagnostics ? refusal("B4_INPUT","arguments",NULL) : 2;
     size_t limit=32*n+256;
     if (argc==2) {
         char *end;
         errno=0;
         limit=strtoul(argv[1],&end,10);
-        if (errno || *end || end==argv[1] || limit>OUTPUT) return 2;
+        if (errno || *end || end==argv[1] || limit>OUTPUT)
+            return diagnostics ? refusal("B4_INPUT","arguments",NULL) : 2;
     }
-    return compile((NString){input,n},limit);
+    return compile((NString){input,n},limit,diagnostics);
 }

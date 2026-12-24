@@ -31,10 +31,31 @@ def quoted(count):
         yield "fn f() { let x = " + s + " }"
 
 
+def installed_adapter(folder):
+    # The reference helpers import the repository's materialize.py at startup.
+    # Bind the adapter to its own sibling even when that name is already cached.
+    def load(name):
+        spec = spec_from_file_location(name, folder / (name + ".py"))
+        mod = module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+    previous = sys.modules.get("materialize")
+    decoder = load("materialize")
+    try:
+        sys.modules["materialize"] = decoder
+        mod = load("tree_adapter")
+        assert mod.restore is decoder.restore and mod.canonical is decoder.canonical
+        return mod
+    finally:
+        if previous is None:
+            del sys.modules["materialize"]
+        else:
+            sys.modules["materialize"] = previous
+
+
 def compare(folder, count):
-    spec = spec_from_file_location("tree_adapter", folder / "tree_adapter.py")
-    mod = module_from_spec(spec)
-    spec.loader.exec_module(mod)
+    mod = installed_adapter(folder)
     sparse_check.check(mod, v.Parser, result)
     for source, error in (
         (None, TypeError),

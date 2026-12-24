@@ -2,8 +2,8 @@
 # Independent B5 probe for the bounded stdin compiler on Linux LP64.
 set -euo pipefail
 ulimit -c 0
-if (( $# > 1 )) || { (( $# )) && [[ $1 != --corpus && $1 != --admission ]]; }; then
-    echo 'usage: bash fixed_point.sh [--corpus|--admission]' >&2
+if (( $# > 1 )) || { (( $# )) && [[ $1 != --corpus && $1 != --admission && $1 != --diagnostics ]]; }; then
+    echo 'usage: bash fixed_point.sh [--corpus|--admission|--diagnostics]' >&2
     exit 2
 fi
 cd "$(dirname "$0")"
@@ -11,12 +11,11 @@ work=$(mktemp -d)
 trap 'rm -rf -- "$work"' EXIT
 if [[ ${1:-} == --admission ]]; then
     python3 -S fixed_admission.py "$work/admission"
+elif [[ ${1:-} == --diagnostics ]]; then
+    python3 -S fixed_diagnostics.py "$work/diagnostics"
 fi
-cat lexer.nova names.nova fields.nova headers.nova literals.nova expr.nova \
-    program.nova bind.nova order.nova > "$work/parser.nova"
-cat "$work/parser.nova" signature.nova projection.nova locals.nova scalar.nova \
-    emit.nova arithmetic.nova > "$work/generator.nova"
-cat ../runtime01.h emit_runtime.h arithmetic_runtime.h views_runtime.h > "$work/prefix.h"
+source ./b4_sources.sh
+b4_collect_inputs "$work"
 
 cat > "$work/counter.nova" <<'NOVA'
 struct Row { n:usize
@@ -82,6 +81,8 @@ for cc in gcc clang; do
             bash fixed_corpus.sh "$work" "$cc" "$step"
         elif [[ ${1:-} == --admission ]]; then
             bash fixed_admission.sh "$work" "$cc" "$step"
+        elif [[ ${1:-} == --diagnostics ]]; then
+            bash fixed_diagnostics.sh "$work" "$cc" "$step"
         fi
         for bad in 'fn f(){missing()}' 'fn f(x:&Array<usize>){x[0]=1}' \
             'fn f()->usize{return false}' 'fn g(){g()}' 'fn f('; do

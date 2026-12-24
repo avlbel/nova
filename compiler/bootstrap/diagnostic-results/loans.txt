@@ -1,0 +1,44 @@
+modules 10 inputs 3240
+both controls detected
+modules 20 inputs 6480
+modules 30 inputs 9720
+modules 40 inputs 12960
+modules 50 inputs 16200
+modules 60 inputs 19440
+modules 70 inputs 22680
+loans gcc ordinary 78 inputs 25272 runs 50544 stores before trap 3912
+{'11:1: Nova trap: index out of range': 72, '2:38: Nova trap: index out of range': 5184, '4:12: Nova trap: index out of range': 3240, '4:12: Nova trap: overflow': 1080, '8:12: Nova trap: index out of range': 3960, '8:12: Nova trap: overflow': 6408, '8:21: Nova trap: index out of range': 576, 'ok': 4752}
+sha256 fefa307b5cc90a70f8c64334d241d38ae81546a67176a58865a7c92e0216b67b
+modules 10 inputs 3240
+both controls detected
+modules 20 inputs 6480
+modules 30 inputs 9720
+modules 40 inputs 12960
+modules 50 inputs 16200
+modules 60 inputs 19440
+modules 70 inputs 22680
+loans gcc san 78 inputs 25272 runs 50544 stores before trap 3912
+{'11:1: Nova trap: index out of range': 72, '2:38: Nova trap: index out of range': 5184, '4:12: Nova trap: index out of range': 3240, '4:12: Nova trap: overflow': 1080, '8:12: Nova trap: index out of range': 3960, '8:12: Nova trap: overflow': 6408, '8:21: Nova trap: index out of range': 576, 'ok': 4752}
+sha256 fefa307b5cc90a70f8c64334d241d38ae81546a67176a58865a7c92e0216b67b
+modules 10 inputs 3240
+both controls detected
+modules 20 inputs 6480
+modules 30 inputs 9720
+modules 40 inputs 12960
+modules 50 inputs 16200
+modules 60 inputs 19440
+modules 70 inputs 22680
+loans clang ordinary 78 inputs 25272 runs 50544 stores before trap 3912
+{'11:1: Nova trap: index out of range': 72, '2:38: Nova trap: index out of range': 5184, '4:12: Nova trap: index out of range': 3240, '4:12: Nova trap: overflow': 1080, '8:12: Nova trap: index out of range': 3960, '8:12: Nova trap: overflow': 6408, '8:21: Nova trap: index out of range': 576, 'ok': 4752}
+sha256 fefa307b5cc90a70f8c64334d241d38ae81546a67176a58865a7c92e0216b67b
+modules 10 inputs 3240
+both controls detected
+modules 20 inputs 6480
+modules 30 inputs 9720
+modules 40 inputs 12960
+modules 50 inputs 16200
+modules 60 inputs 19440
+modules 70 inputs 22680
+loans clang san 78 inputs 25272 runs 50544 stores before trap 3912
+{'11:1: Nova trap: index out of range': 72, '2:38: Nova trap: index out of range': 5184, '4:12: Nova trap: index out of range': 3240, '4:12: Nova trap: overflow': 1080, '8:12: Nova trap: index out of range': 3960, '8:12: Nova trap: overflow': 6408, '8:21: Nova trap: index out of range': 576, 'ok': 4752}
+sha256 fefa307b5cc90a70f8c64334d241d38ae81546a67176a58865a7c92e0216b67b

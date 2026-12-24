@@ -1,0 +1,157 @@
+[
+  {
+    "matrix_id": 8,
+    "source_sha256": "cfdfc62e875b543a3a29444c5b53fbbf49b6e1e22c4147a2e80e6e1069326bdc",
+    "length": [
+      1,
+      0
+    ],
+    "first": [
+      "18446744073709551614",
+      "0"
+    ],
+    "expected": {
+      "status": -6,
+      "stdout": "",
+      "stderr": "8:12: Nova trap: overflow\n",
+      "first": [
+        "18446744073709551614",
+        "0"
+      ]
+    },
+    "differences": {
+      "early_lhs": {
+        "status": -6,
+        "stdout": "",
+        "stderr": "11:1: Nova trap: index out of range\n",
+        "first": [
+          "18446744073709551614",
+          "0"
+        ]
+      },
+      "early_read": {
+        "status": -6,
+        "stdout": "",
+        "stderr": "8:21: Nova trap: index out of range\n",
+        "first": [
+          "18446744073709551614",
+          "0"
+        ]
+      },
+      "wrap": {
+        "status": -6,
+        "stdout": "",
+        "stderr": "8:21: Nova trap: index out of range\n",
+        "first": [
+          "18446744073709551614",
+          "0"
+        ]
+      }
+    }
+  },
+  {
+    "matrix_id": 42,
+    "source_sha256": "22edb85007ea2b64219640f342c5419bb34940ba3dee20deccc4e10a28773ad5",
+    "length": [
+      1,
+      1
+    ],
+    "first": [
+      "0",
+      "9223372036854775807"
+    ],
+    "expected": {
+      "status": -6,
+      "stdout": "",
+      "stderr": "8:12: Nova trap: overflow\n",
+      "first": [
+        "0",
+        "9223372036854775808"
+      ]
+    },
+    "differences": {
+      "rollback": {
+        "status": -6,
+        "stdout": "",
+        "stderr": "8:12: Nova trap: overflow\n",
+        "first": [
+          "0",
+          "9223372036854775807"
+        ]
+      },
+      "stale": {
+        "status": 0,
+        "stdout": "18446744073709551615\n",
+        "stderr": "",
+        "first": [
+          "0",
+          "9223372036854775808"
+        ]
+      }
+    }
+  },
+  {
+    "matrix_id": 8,
+    "source_sha256": "cfdfc62e875b543a3a29444c5b53fbbf49b6e1e22c4147a2e80e6e1069326bdc",
+    "length": [
+      1,
+      1
+    ],
+    "first": [
+      "18446744073709551614",
+      "0"
+    ],
+    "expected": {
+      "status": -6,
+      "stdout": "",
+      "stderr": "8:12: Nova trap: overflow\n",
+      "first": [
+        "18446744073709551614",
+        "0"
+      ]
+    },
+    "differences": {
+      "wrap": {
+        "status": 0,
+        "stdout": "18446744073709551612\n",
+        "stderr": "",
+        "first": [
+          "18446744073709551614",
+          "18446744073709551612"
+        ]
+      }
+    }
+  },
+  {
+    "matrix_id": 42,
+    "source_sha256": "22edb85007ea2b64219640f342c5419bb34940ba3dee20deccc4e10a28773ad5",
+    "length": [
+      1,
+      1
+    ],
+    "first": [
+      "0",
+      "0"
+    ],
+    "expected": {
+      "status": 0,
+      "stdout": "2\n",
+      "stderr": "",
+      "first": [
+        "0",
+        "1"
+      ]
+    },
+    "differences": {
+      "stale": {
+        "status": 0,
+        "stdout": "1\n",
+        "stderr": "",
+        "first": [
+          "0",
+          "1"
+        ]
+      }
+    }
+  }
+]

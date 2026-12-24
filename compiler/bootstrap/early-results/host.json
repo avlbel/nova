@@ -1,0 +1,91 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": [
+    0
+  ],
+  "python": "3.12.14",
+  "versions": [
+    "gcc (Debian 14.2.0-19) 14.2.0",
+    "Debian clang version 19.1.7 (3+b1)"
+  ],
+  "revision": "c15e7ad0469314367757afa9690a7172771bd14e",
+  "build": [
+    [
+      "python",
+      6324131,
+      0
+    ],
+    [
+      "readers",
+      14349738400,
+      72736
+    ],
+    [
+      "forward",
+      13272048488,
+      72736
+    ],
+    [
+      "push-clang",
+      12195789707,
+      72488
+    ],
+    [
+      "places-clang",
+      8559653283,
+      72488
+    ]
+  ],
+  "seed": 2241,
+  "rounds": 64,
+  "docs": {
+    "early": {
+      "size": 65537,
+      "source": "3b4f877ac98009504091d83e7f8fd9d3c89b5ae3a7b42bfafd2ac63214738af5",
+      "hot": "a1265bdcf425aa8c31c4281a0c112387f365971d4ce713f3cf5fd13bf76cf06f",
+      "cli": "aa209a854bb2cae9daebeb57a58d3cfab66dd66b3689eea24ed042f33beb9e02"
+    },
+    "bad4096": {
+      "size": 4097,
+      "source": "c5ee762ab2ea714ec320b6891a42a60673b1e53333a57700527a501ed8eb9e79",
+      "hot": "a1265bdcf425aa8c31c4281a0c112387f365971d4ce713f3cf5fd13bf76cf06f",
+      "cli": "aa209a854bb2cae9daebeb57a58d3cfab66dd66b3689eea24ed042f33beb9e02"
+    },
+    "self": {
+      "size": 4432,
+      "source": "f4da880a714bc896c8c17005909a5c2c59cc9f8d25881defa5cf911c672862bf",
+      "hot": "21c8b7174a1645b75b00ecb12006403b0faa70cd0f3c9aceb2daed8b3f6933cf",
+      "cli": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "units": {
+    "python": {
+      "python": "608f332ed5c25524a07f44c31551cd6bcdcd51b0c0e9bb0e4fe86eb54a152531",
+      "extension": null
+    },
+    "readers": {
+      "python": "242ee3460b562b54b8d58c96a13567fa60cc7d016b0e9c7472aaa4c0e3416691",
+      "extension": "d6b63f96751a7181ce69de8216932f55c2a9597f5212ed11112271edc9d11aeb"
+    },
+    "forward": {
+      "python": "242ee3460b562b54b8d58c96a13567fa60cc7d016b0e9c7472aaa4c0e3416691",
+      "extension": "9311458e4010b20fbd5f472490a4c7d8e3b22d0f8b354f1f7b91dfec391339f4"
+    },
+    "push-clang": {
+      "python": "242ee3460b562b54b8d58c96a13567fa60cc7d016b0e9c7472aaa4c0e3416691",
+      "extension": "42eb847d9f0c5fb0d74ce06dca9cb02a2c320d211862adba751b3bb81809fa41"
+    },
+    "places-clang": {
+      "python": "242ee3460b562b54b8d58c96a13567fa60cc7d016b0e9c7472aaa4c0e3416691",
+      "extension": "4f35a4987d2d8ceb2d69f5ef415aa73b591fbf6d33b2fb101e2fea3a274d3f34"
+    },
+    "repeat1": {
+      "python": "242ee3460b562b54b8d58c96a13567fa60cc7d016b0e9c7472aaa4c0e3416691",
+      "extension": "d6b63f96751a7181ce69de8216932f55c2a9597f5212ed11112271edc9d11aeb"
+    },
+    "same-clang": {
+      "python": "242ee3460b562b54b8d58c96a13567fa60cc7d016b0e9c7472aaa4c0e3416691",
+      "extension": "42eb847d9f0c5fb0d74ce06dca9cb02a2c320d211862adba751b3bb81809fa41"
+    }
+  }
+}

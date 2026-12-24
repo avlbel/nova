@@ -1,0 +1,14 @@
+edge outside B4_PROFILE/signature
+edge outside B4_PROFILE/body
+edge outside B4_PROFILE/body
+edge E_ESCAPE B4_PROFILE/signature
+edge E_ESCAPE B4_PROFILE/signature
+edge E_MOVE B4_PROFILE/body
+alias B4_PROFILE/signature B4_PROFILE/signature True 4
+element B4_PROFILE/signature B4_PROFILE/signature True 4
+exclusive B4_PROFILE/body B4_PROFILE/body True 4
+exit B4_PROFILE/body B4_PROFILE/body True 4
+owner B4_PROFILE/body B4_PROFILE/body True 4
+scalar B4_PROFILE/signature B4_PROFILE/signature True 4
+shared B4_PROFILE/body B4_PROFILE/body True 4
+pairs 28 identical 28 sha256 ffec5180198b42cb8ed7037fdca9d659c48e317038cd89ecbfd101a1f2d3a714

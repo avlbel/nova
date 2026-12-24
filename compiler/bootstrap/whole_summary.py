@@ -1,4 +1,4 @@
-"""Reproduce the B4 --places tables from a complete, verified run."""
+"""Reproduce the B4 --places or --arrays tables from a complete, verified run."""
 
 from argparse import ArgumentParser
 from collections import defaultdict
@@ -12,10 +12,10 @@ from statistics import median
 import tree_time
 
 
-def read(folder):
+def read(folder, keys=tree_time.WITH_PLACES):
     # Check source hashes, schedule, status digests, iterations and row count.
     with redirect_stdout(StringIO()):
-        tree_time.verify(folder, tree_time.ROUNDS, tree_time.WITH_PLACES)
+        tree_time.verify(folder, tree_time.ROUNDS, keys)
     env = json.loads((folder / "host.json").read_text())
     data = defaultdict(list)
     with (folder / "run.csv").open() as src:
@@ -50,24 +50,33 @@ def comparison(data, cases, stage, variant, base):
     )
 
 
-def table(folder):
-    env, data = read(folder)
+def table(folder, arrays=False, stream=False):
+    keys = tree_time.WITH_ARRAYS if arrays else tree_time.WITH_PLACES
+    if stream:
+        keys = tree_time.WITH_STREAM
+    env, data = read(folder, keys)
+    pairs = [("places", "push"), ("push", "python"), ("places", "python")]
+    if arrays:
+        stages = ["readers", "forward", "stores", "push", "places"]
+        pairs = list(zip(stages[1:], stages[:-1], strict=True))
+        pairs.extend((stage, "python") for stage in stages)
+    if stream:
+        pairs = [
+            ("both", "places"), ("direct", "places"), ("both", "direct"),
+            ("places", "python"), ("both", "python"),
+        ]
     print("BUILD")
     for variant, ns, size in env["build"]:
         print(f"| {variant} | {ns / 1e9:.2f} | {size} |")
     print("RATIOS")
     for stage in ("hot", "cli"):
-        for work, base in (
-            ("places", "push"),
-            ("push", "python"),
-            ("places", "python"),
-        ):
+        for work, base in pairs:
             for suffix in ("", "-clang"):
                 ref = base if base == "python" else base + suffix
                 comparison(data, env["docs"], stage, work + suffix, ref)
     print("EMIT")
     for case in ("emit", "small"):
-        for variant in tree_time.WITH_PLACES:
+        for variant in keys:
             cells = []
             for stage in ("hot", "cli"):
                 for order in ("ab", "ba"):
@@ -91,4 +100,8 @@ if __name__ == "__main__":
         raise SystemExit("use Python without -O")
     opt = ArgumentParser()
     opt.add_argument("folder", type=Path)
-    table(opt.parse_args().folder)
+    mode = opt.add_mutually_exclusive_group()
+    mode.add_argument("--arrays", action="store_true")
+    mode.add_argument("--stream", action="store_true")
+    args = opt.parse_args()
+    table(args.folder, args.arrays, args.stream)
