@@ -49,21 +49,35 @@ def cycle(root, cc, sanitize):
     return fresh, first, generated
 
 
-def build(folder, cc="gcc", sanitize=False):
+def build(folder, cc="gcc", sanitize=False, *, guards=False):
     if not __debug__:
         raise RuntimeError("use Python without -O")
+    if guards and folder.exists():
+        raise FileExistsError(folder)
     with tempfile.TemporaryDirectory() as work:
         root = Path(work)
         exe, code, generated = cycle(root, cc, sanitize)
+        base = order_check.program()
+        if guards:
+            import guard_patch
+
+            parser = guard_patch.extend(base)
+            definitions = emit_check.compile_source(exe, parser)
+            generated = unit(parser, definitions)
+            reject(parser, definitions)
+            if emit_check.compile_source(exe, parser) != definitions:
+                raise ValueError("unstable guard parser")
 
         def generate(src):
-            if src != order_check.program():
+            if src != base:
                 raise ValueError("unexpected parser source")
             return generated
 
         cli = tree_host.build(
             folder, cc, sanitize, schedule=True, packed=True, generate=generate
         )
+        if guards:
+            guard_patch.consumer(folder)
         (folder / "definitions.c").write_text(code)
         (folder / "bootstrap.c").write_bytes((root / "lexer.c").read_bytes())
         (folder / "parser.c").write_text(generated)

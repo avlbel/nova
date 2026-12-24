@@ -235,7 +235,14 @@ def build(
     stores=False,
     push=False,
     places=False,
+    guards=False,
 ):
+    if guards:
+        if any((records, calls, views, readers, forward, stores, push, places)):
+            raise ValueError("guards is a separate build")
+        import whole_host
+
+        return whole_host.build(folder, cc, sanitize, guards=True)
     if places:
         import whole_host
 
@@ -283,6 +290,8 @@ if __name__ == "__main__":
     mode.add_argument("--stores", action="store_true")
     mode.add_argument("--push", action="store_true")
     mode.add_argument("--places", action="store_true")
+    mode.add_argument("--guards", action="store_true",
+                      help="private CLI with if/while let bindings")
     args = opt.parse_args()
     print(
         build(
@@ -296,5 +305,6 @@ if __name__ == "__main__":
             stores=args.stores,
             push=args.push,
             places=args.places,
+            guards=args.guards,
         )
     )

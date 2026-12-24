@@ -52,8 +52,12 @@ def scripts(folder, peak):
         (folder / name).write_text(text)
 
     # These are private copies. Preserve the command's stack depth.
-    source = (folder / check.SCRIPT).read_text()
-    update("collect.py", source + COLLECT)
+    current = (folder / check.SCRIPT).read_text()
+    if not current.endswith(COLLECT):
+        raise ValueError("review changed collection policy")
+    source = current.removesuffix(COLLECT)
+    update(check.SCRIPT, source)
+    update("collect.py", current)
     if peak:
         cli = folder / "nova01.py"
         update(cli.name, change(cli.read_text(), "    sys.exit(main())",
