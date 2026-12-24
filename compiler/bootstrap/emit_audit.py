@@ -43,6 +43,7 @@ def check(
     stores,
     push,
     places,
+    stream=False,
 ):
     push = push or places
     stores = stores or push
@@ -64,6 +65,10 @@ def check(
         push=push,
         places=places,
     )
+    if stream:
+        import stream_time
+
+        stream_time.install(folder)
     code = (folder / "definitions.c").read_bytes()
     print(
         cc,
@@ -170,7 +175,10 @@ def main():
     mode.add_argument("--stores", action="store_true")
     mode.add_argument("--push", action="store_true")
     mode.add_argument("--places", action="store_true")
+    mode.add_argument("--stream", action="store_true", help="check the combined B3 adapter on --places")
     args = opt.parse_args()
+    if args.stream:
+        args.places = True
     if args.samples and args.sanitize:
         opt.error("--samples is only used for the non-instrumented CLI comparison")
     with tempfile.TemporaryDirectory() as work:
@@ -191,6 +199,7 @@ def main():
                     args.stores,
                     args.push,
                     args.places,
+                    args.stream,
                 )
             )
         assert (root / "gcc/definitions.c").read_bytes() == (

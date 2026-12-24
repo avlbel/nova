@@ -292,6 +292,37 @@ class Emitter(TestCase):
             self.assertEqual((bad.returncode, bad.stdout), (2, b""))
             self.assertIn(b'"code":"E_SYNTAX"', bad.stderr)
 
+    def test_stream_installation(self):
+        with tempfile.TemporaryDirectory() as work:
+            folder = Path(work) / "combined"
+            p = sp.run(
+                [sys.executable, "-S", LIB / "stream_time.py", "--install", folder],
+                capture_output=True,
+                text=True,
+                timeout=240,
+            )
+            self.assertEqual(p.returncode, 0, p.stderr)
+            entry = folder / "nova01.py"
+            self.assertEqual(Path(p.stdout.strip()), entry)
+            self.assertIn("islice(words,", (folder / "materialize.py").read_text())
+            source = Path(work) / "check.nova"
+            for text, expected in (
+                ("fn f(a:usize)->usize{return a+1}", 0),
+                ("fn f(", 1),
+            ):
+                source.write_text(text)
+                replies = []
+                for script in (LIB.parent / "nova01.py", entry):
+                    p = sp.run(
+                        [sys.executable, "-S", script, "--library", "--inspect",
+                         "--diagnostics", "json", source],
+                        capture_output=True,
+                        timeout=30,
+                    )
+                    self.assertEqual(p.returncode, expected, p.stderr)
+                    replies.append((p.stdout, p.stderr))
+                self.assertEqual(*replies)
+
     def test_driver_diagnostics(self):
         p = sp.run(
             [sys.executable, "-S", LIB / "driver_check.py", "--smoke"],

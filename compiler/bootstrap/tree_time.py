@@ -43,11 +43,14 @@ WITH_PUSH = (
     "readers-clang", "forward-clang", "stores-clang", "push-clang",
 )
 WITH_PLACES = ("python", "push", "places", "push-clang", "places-clang")
+WITH_STREAM = (
+    "python", "places", "direct", "both", "places-clang", "direct-clang", "both-clang",
+)
 WITH_ARRAYS = (
     "python", "readers", "forward", "stores", "push", "places",
     "readers-clang", "forward-clang", "stores-clang", "push-clang", "places-clang",
 )
-MIXED = (WITH_EMIT, WITH_RECORDS, WITH_CALLS, WITH_VIEWS, WITH_READERS, WITH_FORWARD, WITH_STORES, WITH_PUSH, WITH_PLACES, WITH_ARRAYS)
+MIXED = (WITH_EMIT, WITH_RECORDS, WITH_CALLS, WITH_VIEWS, WITH_READERS, WITH_FORWARD, WITH_STORES, WITH_PUSH, WITH_PLACES, WITH_ARRAYS, WITH_STREAM)
 WITH_BINDINGS = ("python", "tree", "bound", "clang", "bound-clang")
 OLD = "19e01ed9148bc0c98162064466a2161e2ea70af8"
 DIGEST = "7d37cba96e37ac61bd1db163b2c60cd3c0bc02eb6045cd87af3591c4b5134030"
@@ -100,6 +103,13 @@ def install(root, keys):
         start = perf_counter_ns()
         if k in ("python", "lexer"):
             cli = host.build(folder, "gcc" if k == "lexer" else None)
+        elif k.removesuffix("-clang") in ("direct", "both"):
+            import stream_time
+
+            cli = stream_time.build(
+                folder, "clang" if k.endswith("-clang") else "gcc",
+                direct_only=k.startswith("direct"),
+            )
         elif k.removesuffix("-clang") in ("emit", "records", "calls", "views", "readers", "forward", "stores", "push", "places"):
             import emit_host
 
@@ -313,7 +323,12 @@ def verify(save, rounds, keys=KEYS):
                         targets.append(
                             (k.replace("push", "stores"), k + "-stores")
                         )
-                    if "places" in keys and k in ("places", "places-clang"):
+                    if keys == WITH_STREAM and k.startswith(("both", "direct")):
+                        name_part = k.removesuffix("-clang")
+                        targets.append((k.replace(name_part, "places"), k + "-places"))
+                        if name_part == "both":
+                            targets.append((k.replace("both", "direct"), k + "-direct"))
+                    if "push" in keys and k in ("places", "places-clang"):
                         targets.append(
                             (k.replace("places", "push"), k + "-push")
                         )
@@ -368,6 +383,7 @@ if __name__ == "__main__":
     mode.add_argument("--push", action="store_true", help="compare bounded array append")
     mode.add_argument("--places", action="store_true", help="compare complete and partial generation")
     mode.add_argument("--arrays", action="store_true", help="compare all B4 array stages")
+    mode.add_argument("--stream", action="store_true", help="compare B3 decoder variants on --places")
     args = p.parse_args()
     keys = WITH_OLD if args.sparse else WITH_BINDINGS if args.bindings else KEYS
     if args.schedule:
@@ -392,6 +408,8 @@ if __name__ == "__main__":
         keys = WITH_PLACES
     if args.arrays:
         keys = WITH_ARRAYS
+    if args.stream:
+        keys = WITH_STREAM
     rounds = 1 if args.small else ROUNDS
     if args.new:
         with tempfile.TemporaryDirectory() as work:

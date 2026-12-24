@@ -80,6 +80,17 @@ def install(folder, direct=True):
     path.write_text(source)
 
 
+def build(folder, cc, *, direct_only=False):
+    import whole_host
+
+    cli = whole_host.build(folder, cc)
+    if direct_only:
+        (folder / "materialize.py").write_text(t.candidate())
+    else:
+        install(folder)
+    return cli
+
+
 def malformed(mod):
     t.corrupt(mod)
     items = [
@@ -194,8 +205,14 @@ if __name__ == "__main__":
     mode.add_argument("--new", type=Path)
     mode.add_argument("--match", type=Path)
     mode.add_argument("--check", action="store_true")
+    mode.add_argument("--install", type=Path, help="new directory for the combined --places experiment")
+    opt.add_argument("--cc", choices=("gcc", "clang"))
     args = opt.parse_args()
-    if args.check:
+    if args.cc and not args.install:
+        opt.error("--cc requires --install")
+    if args.install:
+        print(build(args.install, args.cc or "gcc"))
+    elif args.check:
         check()
     else:
         if args.new:

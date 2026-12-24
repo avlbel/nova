@@ -50,14 +50,21 @@ def comparison(data, cases, stage, variant, base):
     )
 
 
-def table(folder, arrays=False):
+def table(folder, arrays=False, stream=False):
     keys = tree_time.WITH_ARRAYS if arrays else tree_time.WITH_PLACES
+    if stream:
+        keys = tree_time.WITH_STREAM
     env, data = read(folder, keys)
     pairs = [("places", "push"), ("push", "python"), ("places", "python")]
     if arrays:
         stages = ["readers", "forward", "stores", "push", "places"]
         pairs = list(zip(stages[1:], stages[:-1], strict=True))
         pairs.extend((stage, "python") for stage in stages)
+    if stream:
+        pairs = [
+            ("both", "places"), ("direct", "places"), ("both", "direct"),
+            ("places", "python"), ("both", "python"),
+        ]
     print("BUILD")
     for variant, ns, size in env["build"]:
         print(f"| {variant} | {ns / 1e9:.2f} | {size} |")
@@ -93,6 +100,8 @@ if __name__ == "__main__":
         raise SystemExit("use Python without -O")
     opt = ArgumentParser()
     opt.add_argument("folder", type=Path)
-    opt.add_argument("--arrays", action="store_true")
+    mode = opt.add_mutually_exclusive_group()
+    mode.add_argument("--arrays", action="store_true")
+    mode.add_argument("--stream", action="store_true")
     args = opt.parse_args()
-    table(args.folder, args.arrays)
+    table(args.folder, args.arrays, args.stream)
