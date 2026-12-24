@@ -1,0 +1,145 @@
+// Append to flow.nova. Input must come from the same successful parse and
+// binding. One selector among flat records. Nominal identity uses name codes.
+fn selector_header(text: String, tokens: &Array<Token>, codes: &Array<usize>,
+                   heads: &Array<Header>, fields: &Array<Field>) -> usize {
+    var selected = heads.len
+    var i: usize = 0
+    while i < heads.len {
+        let h = heads[i]
+        if h.body != 0 {
+            if selected != heads.len { return heads.len }
+            if h.result == 0 || h.body != h.result + 2 { return heads.len }
+            if !spells(text, tokens[h.result], "&") { return heads.len }
+            selected = i
+        } else {
+            if !spells(text, tokens[h.name - 1], "struct") { return heads.len }
+            var p = h.first
+            while p < h.after {
+                let f = fields[p]
+                if f.end != f.begin + 1 { return heads.len }
+                let t = tokens[f.begin]
+                if ref_atom(text, t) == 0 && !spells(text, t, "usize") { return heads.len }
+                p = p + 1
+            }
+        }
+        i = i + 1
+    }
+    if selected == heads.len { return heads.len }
+    let code = codes[heads[selected].result + 1]
+    i = 0
+    while i < heads.len {
+        if i != selected && codes[heads[i].name] == code { return selected }
+        i = i + 1
+    }
+    return heads.len
+}
+
+// For one block, skip entire nested statements. Each statement is a
+// direct child of exactly one block. Return the first unreachable index
+// in this block (or the global sentinel) as well as the exit flag.
+struct SelectorExit {
+    closes: bool
+    dead: usize
+}
+
+fn selector_block(stmts: &Array<Stmt>, closed: &Array<usize>,
+                  begin: usize, end: usize) -> SelectorExit {
+    var i = begin
+    while i < end {
+        let next = stmts[i].finish
+        if closed[i] != 0 {
+            if next < end { return SelectorExit { closes: true, dead: next } }
+            return SelectorExit { closes: true, dead: stmts.len }
+        }
+        i = next
+    }
+    return SelectorExit { closes: false, dead: stmts.len }
+}
+
+fn selector_exits(stmts: &Array<Stmt>, closed: &mut Array<usize>) -> SelectorExit {
+    var i = stmts.len
+    var first = stmts.len
+    while i != 0 {
+        i = i - 1
+        let s = stmts[i]
+        closed[i] = 0
+        if s.kind == 6 { closed[i] = 1 }
+        if s.kind == 5 {
+            let yes = selector_block(&stmts, &closed, i + 1, s.other)
+            let no = selector_block(&stmts, &closed, s.other, s.finish)
+            if yes.closes && no.closes { closed[i] = 1 }
+            if yes.dead < first { first = yes.dead }
+            if no.dead < first { first = no.dead }
+        }
+    }
+    let body = selector_block(&stmts, &closed, 0, stmts.len)
+    if body.dead < first { return body }
+    return SelectorExit { closes: body.closes, dead: first }
+}
+
+fn record_roots(text: String, tokens: &Array<Token>, codes: &Array<usize>,
+                heads: &Array<Header>, fields: &Array<Field>, stmts: &Array<Stmt>,
+                nodes: &Array<Expr>, targets: &Array<usize>, roots: &mut Array<Origin>,
+                atoms: &mut Array<usize>, sources: &mut Array<usize>,
+                limit: usize, room: usize) -> RefDecision {
+    let bad = ref_decision(0, 0, 0, 0)
+    let full = ref_decision(9, 0, 0, 0)
+    if roots.len != 0 || atoms.len != 0 || sources.len != 0 || limit < tokens.len { return full }
+    let selected = selector_header(text, &tokens, &codes, &heads, &fields)
+    if selected == heads.len { return bad }
+    let h = heads[selected]
+    if room < h.after - h.first { return full }
+    while roots.len < tokens.len {
+        roots.push(origin(0, 0, 0))
+        atoms.push(0)
+    }
+    var p = h.first
+    while p < h.after {
+        let f = fields[p]
+        if f.end == f.begin + 1 && spells(text, tokens[f.begin], "bool") {
+            roots[f.name] = origin(3, f.name, 0)
+            atoms[f.name] = 2
+        } else {
+            if f.end != f.begin + 2 || !spells(text, tokens[f.begin], "&") { return bad }
+            if codes[f.begin + 1] != codes[h.result + 1] { return bad }
+            roots[f.name] = origin(1, f.name, 0)
+        }
+        p = p + 1
+    }
+    var i: usize = 0
+    while i < stmts.len {
+        let s = stmts[i]
+        // Exactly one expression atom per supported statement.
+        if s.one != i + 1 || s.two != 0 || s.ty != 0 { return bad }
+        if s.kind == 5 {
+            let c = ref_condition(text, &tokens, &nodes, &targets, &roots, &atoms, i, s)
+            if c.kind != 1 { return bad }
+        } else {
+            let id = nodes[i]
+            if id.kind != 4 || targets[id.at] == 0 { return bad }
+            let target = targets[id.at] - 1
+            let src = roots[target]
+            if s.kind == 2 {
+                let name = s.at + 1
+                if targets[name] != name + 1 || src.kind == 0 { return bad }
+                roots[name] = src
+                atoms[name] = atoms[target]
+            } else {
+                if s.kind != 6 || src.kind != 1 { return bad }
+                roots[src.name].at = s.at
+            }
+        }
+        i = i + 1
+    }
+    // Types are dead. There is at least one token per statement.
+    let exits = selector_exits(&stmts, &mut atoms)
+    if exits.dead != stmts.len { return ref_decision(7, stmts[exits.dead].at, 0, 0) }
+    if !exits.closes { return ref_decision(8, h.name - 1, 0, 0) }
+    p = h.first
+    while p < h.after {
+        let name = fields[p].name
+        if roots[name].at != 0 { sources.push(name) }
+        p = p + 1
+    }
+    return ref_decision(1, 0, 0, 0)
+}

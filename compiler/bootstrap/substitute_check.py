@@ -97,7 +97,7 @@ def edits(draws=30000):
             yield request(text), None
 
 
-def check(runners, label, rows):
+def check(runners, label, rows, decode_row=decode):
     counts = Counter()
     digest = sha256()
     while block := list(islice(rows, flow.BATCH)):
@@ -107,7 +107,7 @@ def check(runners, label, rows):
         digest.update(raw)
         for args, want, row in zip(batch, expected, flow.decode(raw), strict=True):
             text = args[0]
-            actual = decode(text, row)
+            actual = decode_row(text, row)
             if label != "edits":
                 assert want == actual, (label, text[:400], want, actual, row)
             if actual is not None and actual != flow.LIMIT:
