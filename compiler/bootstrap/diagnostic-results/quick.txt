@@ -1,0 +1,32 @@
+kit gcc
+loans gcc ordinary 2 inputs 4 runs 8 stores before trap 1
+{'8:12: Nova trap: overflow': 3, 'ok': 1}
+sha256 9cf28821bad1556a40e6689997f86bd85d9fd977a66cd4f380b63c23643427b6
+kit gcc
+loans gcc san 2 inputs 4 runs 8 stores before trap 1
+{'8:12: Nova trap: overflow': 3, 'ok': 1}
+sha256 9cf28821bad1556a40e6689997f86bd85d9fd977a66cd4f380b63c23643427b6
+kit clang
+loans gcc ordinary 2 inputs 4 runs 8 stores before trap 1
+{'8:12: Nova trap: overflow': 3, 'ok': 1}
+sha256 9cf28821bad1556a40e6689997f86bd85d9fd977a66cd4f380b63c23643427b6
+kit clang
+loans gcc san 2 inputs 4 runs 8 stores before trap 1
+{'8:12: Nova trap: overflow': 3, 'ok': 1}
+sha256 9cf28821bad1556a40e6689997f86bd85d9fd977a66cd4f380b63c23643427b6
+kit gcc
+loans clang ordinary 2 inputs 4 runs 8 stores before trap 1
+{'8:12: Nova trap: overflow': 3, 'ok': 1}
+sha256 9cf28821bad1556a40e6689997f86bd85d9fd977a66cd4f380b63c23643427b6
+kit gcc
+loans clang san 2 inputs 4 runs 8 stores before trap 1
+{'8:12: Nova trap: overflow': 3, 'ok': 1}
+sha256 9cf28821bad1556a40e6689997f86bd85d9fd977a66cd4f380b63c23643427b6
+kit clang
+loans clang ordinary 2 inputs 4 runs 8 stores before trap 1
+{'8:12: Nova trap: overflow': 3, 'ok': 1}
+sha256 9cf28821bad1556a40e6689997f86bd85d9fd977a66cd4f380b63c23643427b6
+kit clang
+loans clang san 2 inputs 4 runs 8 stores before trap 1
+{'8:12: Nova trap: overflow': 3, 'ok': 1}
+sha256 9cf28821bad1556a40e6689997f86bd85d9fd977a66cd4f380b63c23643427b6

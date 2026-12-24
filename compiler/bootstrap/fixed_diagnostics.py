@@ -2,6 +2,7 @@
 
 from argparse import ArgumentParser
 from collections import Counter
+import csv
 import json
 from hashlib import sha256
 from itertools import chain
@@ -60,12 +61,20 @@ def examples():
             raise AssertionError(src)
 
 
-def prepare(folder):
+ORACLE = Path(__file__).parent / "diagnostic-results/loan-oracle.csv"
+
+
+def prepare(folder, oracle=ORACLE):
+    with oracle.open(newline="") as src:
+        rows = list(csv.DictReader(src))
+    if len(rows) != 242:
+        raise ValueError("expected 242 oracle entries")
     folder.mkdir()
     stats = Counter()
     digest = sha256()
     with (folder / "cases").open("x") as cases:
-        for i, (raw, code, reason, pos, span) in enumerate(examples()):
+        for i, (example, row) in enumerate(zip(examples(), rows, strict=True)):
+            raw, code, reason, pos, span = example
             error = b""
             if code != "ok":
                 error = (
@@ -75,9 +84,25 @@ def prepare(folder):
                     )
                     + "\n"
                 ).encode()
+            start, end = map(str, span) if span is not None else ("", "")
+            source_hash = sha256(raw)
+            reply_hash = sha256(error)
+            expected = dict(
+                id=str(i),
+                source_sha256=source_hash.hexdigest(),
+                reply_sha256=reply_hash.hexdigest(),
+                code=code,
+                reason=reason or "",
+                pos=pos or "",
+                start=start,
+                end=end,
+            )
+            # Group is an explanatory label, not a field of the B4 reply.
+            if any(row.get(k) != val for k, val in expected.items()):
+                raise ValueError(f"oracle mismatch at case {i}")
             (folder / f"{i}.nova").write_bytes(raw)
             (folder / f"{i}.json").write_bytes(error)
-            digest.update(sha256(raw).digest() + sha256(error).digest())
+            digest.update(source_hash.digest() + reply_hash.digest())
             stats[code] += 1
             print(i, 0 if code == "ok" else 2, file=cases)
     print("diagnostics", sum(stats.values()), dict(stats), digest.hexdigest())
@@ -88,4 +113,6 @@ if __name__ == "__main__":
         raise SystemExit("use Python without -O")
     opt = ArgumentParser()
     opt.add_argument("folder", type=Path)
-    prepare(opt.parse_args().folder)
+    opt.add_argument("--oracle", type=Path, default=ORACLE)
+    args = opt.parse_args()
+    prepare(args.folder, args.oracle)

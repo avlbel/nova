@@ -4,6 +4,7 @@ from argparse import ArgumentParser
 from collections import Counter
 from hashlib import sha256
 from itertools import product
+import json
 import os
 from pathlib import Path
 import resource
@@ -106,6 +107,36 @@ def controls(root, flags, source, form, state):
     print("both controls detected", flush=True)
 
 
+def quick_samples():
+    # The four cases were selected from a separate model. Check the fixture
+    # against both the actual source and the original oracle before executing C.
+    modules = list(matrix())
+    cases = json.loads((HERE / "diagnostic-results/loan-controls.json").read_text())
+    selected = {}
+    for case in cases:
+        index = case["matrix_id"]
+        label, src = modules[index]
+        assert (
+            label == "ok" and sha256(src.encode()).hexdigest() == case["source_sha256"]
+        )
+        sample = (*case["length"], *map(int, case["first"]))
+        assert all(n in range(3) for n in sample[:2])
+        assert all(n in VALUES for n in sample[2:])
+        expected = case["expected"]
+        result = (
+            expected["status"],
+            expected["stdout"].encode(),
+            expected["stderr"].encode(),
+            cells(*map(int, expected["first"])),
+        )
+        assert oracle(shape(index, src), *sample) == result, (index, sample)
+        samples = selected.setdefault(index, [])
+        assert sample not in samples
+        samples.append(sample)
+    assert len(cases) == 4 and len(selected) == 2
+    return selected
+
+
 def audit(work, args, state):
     flags = [args.cc, "-std=c11", "-O2", "-pedantic-errors"]
     if args.sanitize:
@@ -124,8 +155,9 @@ def audit(work, args, state):
     digest = sha256()
     modules = changed = tested = 0
     control = False
+    selection = quick_samples() if args.quick else None
     for index, (label, src) in enumerate(matrix()):
-        if label != "ok":
+        if label != "ok" or (selection is not None and index not in selection):
             continue
         form = shape(index, src)
         target = form == (0, 1, 0, True, 1) and "join(&x,next(&mut y),&x)" in src
@@ -151,7 +183,12 @@ def audit(work, args, state):
             exes.append(compile_one(work / folder, flags, source))
         modules += 1
         digest.update(sha256(raw).digest())
-        for sample in product(range(3), range(3), VALUES, VALUES):
+        inputs = (
+            selection[index]
+            if selection is not None
+            else product(range(3), range(3), VALUES, VALUES)
+        )
+        for sample in inputs:
             expected = oracle(form, *sample)
             for exe in exes:
                 actual = invoke(exe, state, *sample)
@@ -170,8 +207,11 @@ def audit(work, args, state):
             tested += 1
         if modules % 10 == 0:
             print("modules", modules, "inputs", tested, flush=True)
-    assert control and modules == (1 if args.smoke else 78)
-    assert tested == modules * 324 and changed > 0
+    if selection is not None:
+        assert (modules, tested, changed, counts["ok"]) == (2, 4, 1, 1)
+    else:
+        assert control and modules == (1 if args.smoke else 78)
+        assert tested == modules * 324 and changed > 0
     print(
         "loans",
         args.cc,
@@ -195,7 +235,11 @@ if __name__ == "__main__":
     opt.add_argument("kit", type=Path)
     opt.add_argument("--cc", choices=("gcc", "clang"), default="gcc")
     opt.add_argument("--sanitize", action="store_true")
-    opt.add_argument("--smoke", action="store_true")
+    mode = opt.add_mutually_exclusive_group()
+    mode.add_argument("--smoke", action="store_true")
+    mode.add_argument(
+        "--quick", action="store_true", help="four pinned inputs from two modules"
+    )
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     with (
         tempfile.TemporaryDirectory() as work,

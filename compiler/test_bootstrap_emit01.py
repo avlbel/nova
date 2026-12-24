@@ -292,6 +292,38 @@ class Emitter(TestCase):
             self.assertEqual((bad.returncode, bad.stdout), (2, b""))
             self.assertIn(b'"code":"E_SYNTAX"', bad.stderr)
 
+            for cmd, expected in (
+                (["loan_exec.py", kit, "--quick"], b"2 inputs 4 runs 8 stores before trap 1"),
+                (["profile_check.py", kit / "emit"], b"pairs 28"),
+            ):
+                p = sp.run(
+                    [sys.executable, "-S", LIB / cmd[0], *cmd[1:]],
+                    capture_output=True, timeout=90,
+                )
+                self.assertEqual(p.returncode, 0, p.stderr)
+                self.assertIn(expected, p.stdout)
+
+    def test_pinned_diagnostics(self):
+        manifest = LIB / "diagnostic-results/loan-oracle.csv"
+        with tempfile.TemporaryDirectory() as work:
+            folder = Path(work)
+            cmd = [sys.executable, "-S", LIB / "fixed_diagnostics.py"]
+            run = sp.run([*cmd, folder / "base"], capture_output=True, timeout=30)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertIn(b"diagnostics 242 ", run.stdout)
+            # Even with two conflicting arguments, only the first site is correct.
+            table = manifest.read_text()
+            changed = table.replace("11:21,305,306,both", "11:29,313,314,both", 1)
+            self.assertNotEqual(changed, table)
+            alternative = folder / "changed.csv"
+            alternative.write_text(changed)
+            run = sp.run(
+                [*cmd, folder / "bad", "--oracle", alternative],
+                capture_output=True, timeout=30,
+            )
+            self.assertNotEqual(run.returncode, 0)
+            self.assertIn(b"oracle mismatch at case 25", run.stderr)
+
     def test_stream_installation(self):
         with tempfile.TemporaryDirectory() as work:
             folder = Path(work) / "combined"
