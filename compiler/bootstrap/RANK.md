@@ -29,6 +29,8 @@
 
 ## Повторение
 
+После [разделения прохода](INDEX_PATHS.md) в `ee3786e` при сравнении подставляется новый ожидаемый размер и SHA сгенерированного C. Исторический протокол без подстановки воспроизводится в `9ab7d90`.
+
 Из `compiler/bootstrap` в Bash. Быстрая проверка `python3 -S rank_check.py --smoke` охватывает до пяти операторов. В полной серии для временного входа нужно 262 104 880 байт. Без `--through 8` обычный запуск использует префикс до семи операторов.
 
 ```bash
@@ -46,7 +48,8 @@ cmp "$out/inputs" diagnostic-results/rank-input.txt
     done
   done
 } > "$out/check"
-cmp "$out/check" diagnostic-results/rank.txt
+line=$(grep "^rank " diagnostic-results/shared-paths.txt | cut -d" " -f2-)
+sed -E "s/^[Cc] [0-9]+ [0-9a-f]{64}$/$line/" diagnostic-results/rank.txt | cmp - "$out/check"
 ```
 
 Следующий шаг — применить проверку пары к списку обращений одного владельца на реальных таблицах имён. Замеров времени и проверки алиасов этот эксперимент не содержит.
