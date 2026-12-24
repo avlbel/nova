@@ -1,0 +1,61 @@
+{
+  "cpu": [
+    0
+  ],
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "versions": [
+    "gcc (Debian 14.2.0-19) 14.2.0",
+    "Debian clang version 19.1.7 (3+b1)"
+  ],
+  "seed": 2632,
+  "rounds": 512,
+  "revision": "9fd8009bbb1a5ff40a8d7b34008ba3546b83d145",
+  "binaries": {
+    "old-gcc": "12b887bd19e1911b6cbdda5e2bf270d787ee65353287d2bf2a8132d647b19950",
+    "old-clang": "feb0e6ce1708f01dda87fa57a358616931c0a637fc570ae5a0e9d5d0a26c5206",
+    "new-gcc": "3001f099e73ccc1cf865286f48726af721ca08f8f4b8719d5f52adff60e85743",
+    "new-clang": "df2fb60ed9475d8ea8a2aff6d57f1daad980df17407c7a620e08fdfa584e2b54"
+  },
+  "bytes": {
+    "old-gcc": 106480,
+    "old-clang": 110040,
+    "new-gcc": 119296,
+    "new-clang": 118728
+  },
+  "docs": {
+    "chain-167": {
+      "sha256": "9c3112c76e9768dcebfff1f9cde7c0516feb0acbb4442376a0f451287d80c741",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&i32) -> &i32\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [\n      \"z\"\n    ],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"2:1\",\n        \"type\": \"Array<i32>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ]
+    }
+  }
+}

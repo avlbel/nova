@@ -52,4 +52,4 @@ for cc in gcc clang; do bash build_b4.sh --cc "$cc" "$out/$cc"; done
 cmp "$out/check" diagnostic-results/span.txt
 ```
 
-Следующий шаг — проверить замену поиска в сборке refs с --paths. До переноса измерить цену запуска отдельного процесса с учётом обязательной повторной команды.
+Позже [проверена цена команды и выполнен перенос в сборку с --paths](REFS_SPAN.md).
