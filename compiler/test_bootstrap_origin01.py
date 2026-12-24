@@ -109,3 +109,14 @@ class ReferenceDiagnostics(TestCase):
         self.assertIn("commands 32 {'E_BORROW': 12,", run.stdout)
         self.assertIn("'E_TYPE': 3, 'ok': 13, 'unknown': 1}", run.stdout)
         self.assertIn("commands 11 {'E_BORROW': 4, 'E_MOVE': 4, 'ok': 1, 'unknown': 2}", run.stdout)
+
+    def test_reference_continuation_rank(self):
+        run = sp.run(
+            [sys.executable, "-S", LIB / "rank_check.py", "--smoke"],
+            text=True,
+            capture_output=True,
+            timeout=120,
+        )
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn("cases 7879 pairs 187668 reached 47040", run.stdout)
+        self.assertIn("extra without order 540 bound 2676 entry 6426", run.stdout)

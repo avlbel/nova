@@ -1,0 +1,53 @@
+// Append to paths.nova. Each if is visited before its two arms, but their
+// order is reversed for mirror. last is inclusive in the original order.
+struct RankEntry {
+    mirror: usize
+    last: usize
+}
+
+fn rank_table(stmts: &Array<Stmt>, paths: &Array<Path>,
+              index: &mut Array<RankEntry>, limit: usize) -> bool {
+    if index.len != 0 || paths.len != stmts.len || limit < stmts.len { return false }
+    var i: usize = 0
+    while i < stmts.len {
+        var mirror = i
+        let outer = paths[i].parent
+        if outer != 0 {
+            let parent = outer - 1
+            let branch = stmts[parent]
+            mirror = index[parent].mirror + 1
+            if i < branch.other {
+                mirror = mirror + (branch.finish - branch.other) + (i - outer)
+            } else {
+                mirror = mirror + (i - branch.other)
+            }
+        }
+        index.push(RankEntry { mirror: mirror, last: i })
+        i = i + 1
+    }
+    // Successors are strictly later. Complete the bound even in dead code,
+    // where it describes only hypothetical entry at that statement.
+    while i != 0 {
+        i = i - 1
+        let s = stmts[i]
+        if s.kind == 6 { continue }
+        var a = paths[i].next
+        var b = a
+        if s.kind == 5 {
+            if i + 1 < s.other { a = i + 1 }
+            if s.other < s.finish { b = s.other }
+        }
+        var last = i
+        if a < index.len { last = index[a].last }
+        if b < index.len && index[b].last > last { last = index[b].last }
+        index[i].last = last
+    }
+    return true
+}
+
+// 'seen' must still contain the entry pass, not per-transfer stamps.
+fn rank_after(paths: &Array<Path>, index: &Array<RankEntry>,
+              i: usize, j: usize) -> bool {
+    return (i < j && paths[i].seen == 1 && paths[j].seen == 1 &&
+            index[i].mirror < index[j].mirror && j <= index[i].last)
+}
