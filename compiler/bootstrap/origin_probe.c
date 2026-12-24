@@ -2,7 +2,9 @@
 #include "probe_arrays.h"
 
 int main(void) {
-#ifdef CHECK_MOVES
+#ifdef CHECK_PATHS
+    size_t input[6];
+#elif defined(CHECK_MOVES)
     size_t input[7];
 #elif defined(CHECK_FLOW)
     size_t input[5];
@@ -48,7 +50,14 @@ int main(void) {
         const size_t levels=input[3],room=input[4];
         assert(levels<=n+2 && room<=n+2);
         ARRAY(sources, usize, size_t, room);
-#ifdef CHECK_MOVES
+#ifdef CHECK_PATHS
+        ARRAY(frames, Path, S_Path, levels);
+        S_PathBudget limits={lim,levels,input[5],room};
+        if (!b.f_status)
+            out=fn_path_flow(text,&tokens,&heads,&fields,&stmts,&nodes,
+                             &targets,&roots,&atoms,&frames,&sources,limits);
+        assert((out.f_kind==1 || out.f_kind==12 || out.f_kind==13)==(sources.len!=0));
+#elif defined(CHECK_MOVES)
         const size_t entries=input[5],visits=input[6];
         assert(entries<=n+2);
         ARRAY(events, Transfer, S_Transfer, entries);

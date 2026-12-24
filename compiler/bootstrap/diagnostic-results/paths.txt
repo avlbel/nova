@@ -1,0 +1,40 @@
+sources 5190 {'frozen': 32, 'fork': 2548, 'nested': 1296, 'successive': 1296, 'extra': 18}
+answers {'E_BORROW': 3427, 'E_ESCAPE': 314, 'E_MOVE': 90, 'E_MUT': 1, 'E_TYPE': 808, 'ok': 543, 'outside': 7}
+sanitize False gcc-plain clang-plain gcc-ir clang-ir
+requests 10413 {0: 7, 1: 543, 3: 1, 5: 314, 6: 1, 7: 687, 8: 120, 9: 5215, 12: 94, 13: 3431}
+sha256 f36b545eb3153a4001ff98202a7d029245a1bb3d7a7751d9216218ee77575916
+sanitize False gcc-plain clang-plain gcc-ir clang-ir
+seed 2581 draws 100000 unique 98900 predicted 28364
+status {0: 43792, 1: 2169, 2: 704, 3: 409, 5: 2586, 6: 238, 7: 5185, 8: 565, 10: 26744, 12: 1088, 13: 15420} origins {'binding': 2328, 'borrow': 13092}
+sha256 20d2695a1b7dce1619f5801a2c6ccf43d9afcb82b117ac69a18bfff1948136c3
+sources 5190 {'frozen': 32, 'fork': 2548, 'nested': 1296, 'successive': 1296, 'extra': 18}
+answers {'E_BORROW': 3427, 'E_ESCAPE': 314, 'E_MOVE': 90, 'E_MUT': 1, 'E_TYPE': 808, 'ok': 543, 'outside': 7}
+sanitize True gcc-plain clang-plain gcc-ir clang-ir
+requests 10413 {0: 7, 1: 543, 3: 1, 5: 314, 6: 1, 7: 687, 8: 120, 9: 5215, 12: 94, 13: 3431}
+sha256 f36b545eb3153a4001ff98202a7d029245a1bb3d7a7751d9216218ee77575916
+sanitize True gcc-plain clang-plain gcc-ir clang-ir
+seed 2581 draws 100000 unique 98900 predicted 28364
+status {0: 43792, 1: 2169, 2: 704, 3: 409, 5: 2586, 6: 238, 7: 5185, 8: 565, 10: 26744, 12: 1088, 13: 15420} origins {'binding': 2328, 'borrow': 13092}
+sha256 20d2695a1b7dce1619f5801a2c6ccf43d9afcb82b117ac69a18bfff1948136c3
+sources 5190 {'frozen': 32, 'fork': 2548, 'nested': 1296, 'successive': 1296, 'extra': 18}
+answers {'E_BORROW': 3427, 'E_ESCAPE': 314, 'E_MOVE': 90, 'E_MUT': 1, 'E_TYPE': 808, 'ok': 543, 'outside': 7}
+c 213555 1bd08b36804bc22f70ae0e4effd77963bbe0a4f9570bb9167775fba9a8bf1b88
+sanitize False gcc clang
+requests 10413 {0: 7, 1: 543, 3: 1, 5: 314, 6: 1, 7: 687, 8: 120, 9: 5215, 12: 94, 13: 3431}
+sha256 f36b545eb3153a4001ff98202a7d029245a1bb3d7a7751d9216218ee77575916
+c 213555 1bd08b36804bc22f70ae0e4effd77963bbe0a4f9570bb9167775fba9a8bf1b88
+sanitize False gcc clang
+seed 2581 draws 100000 unique 98900 predicted 28364
+status {0: 43792, 1: 2169, 2: 704, 3: 409, 5: 2586, 6: 238, 7: 5185, 8: 565, 10: 26744, 12: 1088, 13: 15420} origins {'binding': 2328, 'borrow': 13092}
+sha256 20d2695a1b7dce1619f5801a2c6ccf43d9afcb82b117ac69a18bfff1948136c3
+sources 5190 {'frozen': 32, 'fork': 2548, 'nested': 1296, 'successive': 1296, 'extra': 18}
+answers {'E_BORROW': 3427, 'E_ESCAPE': 314, 'E_MOVE': 90, 'E_MUT': 1, 'E_TYPE': 808, 'ok': 543, 'outside': 7}
+c 213555 1bd08b36804bc22f70ae0e4effd77963bbe0a4f9570bb9167775fba9a8bf1b88
+sanitize True gcc clang
+requests 10413 {0: 7, 1: 543, 3: 1, 5: 314, 6: 1, 7: 687, 8: 120, 9: 5215, 12: 94, 13: 3431}
+sha256 f36b545eb3153a4001ff98202a7d029245a1bb3d7a7751d9216218ee77575916
+c 213555 1bd08b36804bc22f70ae0e4effd77963bbe0a4f9570bb9167775fba9a8bf1b88
+sanitize True gcc clang
+seed 2581 draws 100000 unique 98900 predicted 28364
+status {0: 43792, 1: 2169, 2: 704, 3: 409, 5: 2586, 6: 238, 7: 5185, 8: 565, 10: 26744, 12: 1088, 13: 15420} origins {'binding': 2328, 'borrow': 13092}
+sha256 20d2695a1b7dce1619f5801a2c6ccf43d9afcb82b117ac69a18bfff1948136c3

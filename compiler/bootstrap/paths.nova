@@ -1,0 +1,244 @@
+// Append to moves.nova. Parsed and bound B3 tables, one function.
+// Indices in the continuation graph are statement indices. len is the exit.
+// parent is one-based, use is a token, hit is the first reached owner use.
+struct Path {
+    parent: usize
+    stop: usize
+    tail: usize
+    next: usize
+    use: usize
+    take: bool
+    seen: usize
+    hit: usize
+}
+
+struct PathBudget {
+    tables: usize
+    rows: usize
+    visits: usize
+    output: usize
+}
+
+// 'stop' ends this lexical arm. 'tail' jumps over its sibling, including
+// when several enclosing arms end together. No recursive descent.
+fn path_layout(stmts: &Array<Stmt>, paths: &mut Array<Path>) -> bool {
+    var parent: usize = 0
+    var i: usize = 0
+    while i < stmts.len {
+        let s = stmts[i]
+        if s.kind != 1 && s.kind != 2 && s.kind != 5 && s.kind != 6 && s.kind != 10 { return false }
+        if s.one == 0 || s.two != 0 || s.ty != 0 { return false }
+        while parent != 0 && stmts[parent - 1].finish == i {
+            parent = paths[parent - 1].parent
+        }
+        var stop = stmts.len
+        var tail = stop
+        if parent != 0 {
+            let outer = stmts[parent - 1]
+            stop = outer.finish
+            if i < outer.other { stop = outer.other }
+            tail = paths[parent - 1].next
+        }
+        var next = s.finish
+        if next == stop { next = tail }
+        paths.push(Path { parent: parent, stop: stop, tail: tail, next: next,
+                          use: 0, take: false, seen: 0, hit: stmts.len })
+        if s.kind == 5 { parent = i + 1 }
+        i = i + 1
+    }
+    return true
+}
+
+fn path_edge(paths: &mut Array<Path>, i: usize, mark: usize) {
+    if i < paths.len { paths[i].seen = mark }
+}
+
+fn path_step(paths: &mut Array<Path>, i: usize, s: Stmt, mark: usize) {
+    if s.kind == 6 { return }
+    let next = paths[i].next
+    if s.kind == 5 {
+        var yes = next
+        var no = next
+        if i + 1 < s.other { yes = i + 1 }
+        if s.other < s.finish { no = s.other }
+        path_edge(&mut paths, yes, mark)
+        path_edge(&mut paths, no, mark)
+    } else {
+        path_edge(&mut paths, next, mark)
+    }
+}
+
+// Use only after proving that a read is live. The explanation scans each
+// lexical suffix, even past a return inside a nested branch in that suffix.
+fn path_witness(paths: &Array<Path>, targets: &Array<usize>, move: usize,
+                name: usize) -> usize {
+    var j = move + 1
+    var stop = paths[move].stop
+    var tail = paths[move].tail
+    loop {
+        while j < stop {
+            let use = paths[j].use
+            if use != 0 && targets[use] == name + 1 { return use }
+            j = j + 1
+        }
+        if tail == paths.len { return 0 }
+        j = tail
+        stop = paths[j].stop
+        tail = paths[j].tail
+    }
+}
+
+// One distinct stamp per transfer. A later owner read and a later read
+// of an earlier element reference have different error positions.
+fn path_conflict(stmts: &Array<Stmt>, targets: &Array<usize>, roots: &Array<Origin>,
+                 paths: &mut Array<Path>, i: usize) -> usize {
+    let owner = targets[paths[i].use] - 1
+    let mark = i + 2
+    var best: usize = 0
+    var j = paths[i].next
+    path_edge(&mut paths, j, mark)
+    while j < paths.len {
+        if paths[j].seen == mark {
+            let use = paths[j].use
+            if use != 0 {
+                let name = targets[use] - 1
+                let ref = roots[name]
+                if name == owner && paths[i].hit == paths.len { paths[i].hit = j }
+                if ref.kind == 2 && ref.name == owner && name < stmts[i].at {
+                    if best == 0 || name < best { best = name }
+                }
+            }
+            path_step(&mut paths, j, stmts[j], mark)
+        }
+        j = j + 1
+    }
+    return best
+}
+
+fn path_flow(text: String, tokens: &Array<Token>, heads: &Array<Header>,
+             fields: &Array<Field>, stmts: &Array<Stmt>, nodes: &Array<Expr>,
+             targets: &Array<usize>, roots: &mut Array<Origin>, atoms: &mut Array<usize>,
+             paths: &mut Array<Path>, output: &mut Array<usize>, cap: PathBudget) -> RefDecision {
+    let full = ref_decision(9, 0, 0, 0)
+    if cap.tables < tokens.len || cap.rows < stmts.len || paths.len != 0 { return full }
+    if output.len != 0 || roots.len != atoms.len { return full }
+    if cap.output < fields.len { return full }
+    let bad = ref_decision(0, 0, 0, 0)
+    if !path_layout(&stmts, &mut paths) { return bad }
+    var i: usize = 0
+    while i < roots.len {
+        roots[i] = origin(0, 0, 0)
+        atoms[i] = 0
+        i = i + 1
+    }
+    let result = ref_signature(text, &tokens, &heads, &fields, &mut roots, &mut atoms, true)
+    if result == 0 { return bad }
+    var pending = bad
+    var winner = stmts.len
+    var first: usize = 0
+    var branched = false
+    var moved = false
+    var borrowed = false
+    var fall = false
+    path_edge(&mut paths, 0, 1)
+    i = 0
+    while i < stmts.len {
+        let s = stmts[i]
+        var check = bad
+        if paths[i].seen != 1 {
+            if pending.kind == 0 {
+                pending = ref_decision(7, s.at, 0, 0)
+                winner = i
+            }
+        } else {
+            path_step(&mut paths, i, s, 1)
+            if paths[i].next == stmts.len && s.kind != 6 {
+                if s.kind != 5 || i + 1 == s.other || s.other == s.finish { fall = true }
+            }
+        }
+        if s.kind == 5 {
+            branched = true
+            check = ref_condition(text, &tokens, &nodes, &targets, &roots, &atoms, first, s)
+        } else {
+            let base = nodes[first]
+            var owner: usize = 0
+            if base.kind == 4 && targets[base.at] != 0 {
+                paths[i].use = base.at
+                let name = targets[base.at] - 1
+                if roots[name].kind == 4 { owner = name }
+            }
+            let binding = s.kind == 1 || s.kind == 2
+            if binding && owner != 0 && s.one == first + 1 {
+                let dest = s.at + 1
+                if targets[dest] != dest + 1 { return bad }
+                roots[dest] = origin(4, dest, 0)
+                atoms[dest] = atoms[owner]
+                paths[i].take = true
+                moved = true
+                check = ref_decision(1, 0, 0, 0)
+            } else {
+                check = ref_action(text, &tokens, &nodes, &targets, &mut roots, &mut atoms,
+                                   first, s, result)
+                if binding && roots[s.at + 1].kind == 2 {
+                    roots[s.at + 1].at = nodes[s.one - 1].at
+                    if owner != 0 { borrowed = true }
+                }
+                if s.kind == 6 && check.kind == 1 { roots[check.at].at = s.at }
+            }
+        }
+        if check.kind == 0 { return bad }
+        if pending.kind == 0 && check.kind != 1 {
+            pending = check
+            winner = i
+        }
+        first = s.one
+        i = i + 1
+    }
+    if !branched || !borrowed || !moved { return bad }
+    var visits = cap.visits
+    i = 0
+    while i < winner {
+        if paths[i].take {
+            let cost = paths.len - paths[i].next
+            if cost > visits { return full }
+            visits = visits - cost
+            let name = path_conflict(&stmts, &targets, &roots, &mut paths, i)
+            if name != 0 {
+                let use = path_witness(&paths, &targets, i, name)
+                if use == 0 { return bad }
+                if cap.output == 0 { return full }
+                output.push(roots[name].at)
+                return ref_decision(13, paths[i].use, name, use)
+            }
+            let hit = paths[i].hit
+            if hit < paths.len && hit <= winner {
+                winner = hit
+                pending = ref_decision(12, paths[hit].use, 0, 0)
+            }
+        }
+        i = i + 1
+    }
+    if pending.kind == 12 {
+        var count: usize = 0
+        i = 0
+        while i < winner {
+            if paths[i].hit == winner { count = count + 1 }
+            i = i + 1
+        }
+        if count > cap.output { return full }
+        i = 0
+        while i < winner {
+            if paths[i].hit == winner { output.push(paths[i].use) }
+            i = i + 1
+        }
+    }
+    if pending.kind != 0 { return pending }
+    if fall { return ref_decision(8, heads[0].name - 1, 0, 0) }
+    var p: usize = 0
+    while p < fields.len {
+        let name = fields[p].name
+        if roots[name].kind != 3 && roots[name].at != 0 { output.push(name) }
+        p = p + 1
+    }
+    return ref_decision(1, 0, 0, 0)
+}
