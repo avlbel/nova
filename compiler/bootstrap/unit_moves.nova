@@ -1,0 +1,150 @@
+// Append to indexed.nova. A separate observer for unit-return functions
+// with bare return and no aliases into the elements of an array.
+// 4 is exclusive (a local array or an exclusive reference), 5 is shared.
+fn unit_parameters(text: String, tokens: &Array<Token>, fields: &Array<Field>,
+                   roots: &mut Array<Origin>, atoms: &mut Array<usize>) -> bool {
+    while roots.len < tokens.len {
+        roots.push(origin(0, 0, 0))
+        atoms.push(0)
+    }
+    var i: usize = 0
+    while i < fields.len {
+        let p = fields[i]
+        let t = tokens[p.begin]
+        if p.end == p.begin + 1 {
+            if !spells(text, t, "bool") { return false }
+            roots[p.name] = origin(3, p.name, 0)
+            atoms[p.name] = 2
+        } else {
+            if !spells(text, t, "&") { return false }
+            var j = p.begin + 1
+            var kind: usize = 5
+            if spells(text, tokens[j], "mut") {
+                kind = 4
+                j = j + 1
+            }
+            if p.end != j + 4 || !spells(text, tokens[j], "Array") { return false }
+            if ref_atom(text, tokens[j + 2]) == 0 { return false }
+            roots[p.name] = origin(kind, p.name, 0)
+        }
+        i = i + 1
+    }
+    return true
+}
+
+// Point each direct child at its parent. A child ends at a sibling arm
+// or the end of the if exactly when it inherits the parent's continuation.
+// Each child occurs in at most one inner loop, even for nested returns.
+fn unit_layout(stmts: &Array<Stmt>, paths: &mut Array<Path>) -> bool {
+    let n = stmts.len
+    var i: usize = 0
+    while i < n {
+        let s = stmts[i]
+        if s.kind != 1 && s.kind != 2 && s.kind != 5 && s.kind != 6 { return false }
+        if s.ty != 0 || s.two != 0 || (s.one == 0) != (s.kind == 6) { return false }
+        paths.push(Path { parent: 0, stop: n, tail: n, next: s.finish,
+                          use: 0, take: false, seen: 0, hit: n })
+        i = i + 1
+    }
+    i = 0
+    while i < n {
+        let s = stmts[i]
+        if s.kind == 5 {
+            var j = i + 1
+            while j < s.finish {
+                var stop = s.finish
+                if j < s.other { stop = s.other }
+                paths[j].parent = i + 1
+                paths[j].stop = stop
+                paths[j].tail = paths[i].next
+                if stmts[j].finish == stop { paths[j].next = paths[i].next }
+                j = stmts[j].finish
+            }
+        }
+        i = i + 1
+    }
+    return true
+}
+
+fn unit_binding(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
+                targets: &Array<usize>, roots: &mut Array<Origin>,
+                paths: &mut Array<Path>, first: usize, s: Stmt, i: usize) -> bool {
+    let dest = s.at + 1
+    if targets[dest] != dest + 1 || s.one != first + 1 { return false }
+    let base = nodes[first]
+    if base.kind == 7 {
+        if base.data != base.at + 4 || !spells(text, tokens[base.at], "Array") { return false }
+        if ref_atom(text, tokens[base.at + 2]) == 0 { return false }
+        roots[dest] = origin(4, dest, 0)
+        return true
+    }
+    if base.kind != 4 || targets[base.at] == 0 { return false }
+    let src = targets[base.at] - 1
+    let kind = roots[src].kind
+    if kind != 4 && kind != 5 { return false }
+    roots[dest] = origin(kind, dest, 0)
+    paths[i].use = base.at
+    paths[i].take = kind == 4
+    return true
+}
+
+fn unit_flow(text: String, tokens: &Array<Token>, heads: &Array<Header>,
+             fields: &Array<Field>, stmts: &Array<Stmt>, nodes: &Array<Expr>,
+             targets: &Array<usize>, roots: &mut Array<Origin>, atoms: &mut Array<usize>,
+             paths: &mut Array<Path>, ranks: &mut Array<RankEntry>, links: &mut Array<UseLink>,
+             output: &mut Array<usize>, cap: PathBudget) -> RefDecision {
+    let bad = ref_decision(0, 0, 0, 0)
+    let full = ref_decision(9, 0, 0, 0)
+    if cap.tables < tokens.len || cap.rows < stmts.len { return full }
+    if paths.len != 0 || output.len != 0 || roots.len != 0 || atoms.len != 0 { return full }
+    if heads.len != 1 || heads[0].body == 0 || heads[0].result != 0 { return bad }
+    if !unit_parameters(text, &tokens, &fields, &mut roots, &mut atoms) { return bad }
+    if !unit_layout(&stmts, &mut paths) { return bad }
+    var pending = ref_decision(1, 0, 0, 0)
+    var first: usize = 0
+    var copied = false
+    var i: usize = 0
+    path_edge(&mut paths, 0, 1)
+    while i < stmts.len {
+        let s = stmts[i]
+        if paths[i].seen == 1 {
+            path_step(&mut paths, i, s, 1)
+        } else {
+            if pending.kind == 1 { pending = ref_decision(7, s.at, 0, 0) }
+        }
+        if s.kind == 5 {
+            let test = ref_condition(text, &tokens, &nodes, &targets, &roots, &atoms, first, s)
+            if test.kind != 1 { return bad }
+        } else {
+            if s.kind != 6 {
+                if !unit_binding(text, &tokens, &nodes, &targets, &mut roots,
+                                 &mut paths, first, s, i) { return bad }
+                if paths[i].use != 0 { copied = true }
+            }
+        }
+        if s.one != 0 { first = s.one }
+        i = i + 1
+    }
+    if !copied { return bad }
+    if !rank_table(&stmts, &paths, &mut ranks, cap.rows) { return full }
+    if !index_uses(&paths, &targets, &roots, &ranks, &mut atoms, &mut links, cap.rows) {
+        return full
+    }
+    var winner = path_prefix(&stmts, pending)
+    var remaining = cap.visits
+    i = 0
+    while i < winner {
+        if paths[i].take {
+            if remaining == 0 { return full }
+            remaining = remaining - 1
+            let hit = links[i].greater
+            if hit < paths.len && hit <= winner && rank_after(&paths, &ranks, i, hit) {
+                paths[i].hit = hit
+                winner = hit
+                pending = ref_decision(12, paths[hit].use, 0, 0)
+            }
+        }
+        i = i + 1
+    }
+    return path_finish(&fields, &roots, &paths, &mut output, cap, winner, pending)
+}
