@@ -1,0 +1,115 @@
+// Append to bind.nova. Observe origins only after parse_file and bind_names
+// succeed. No admission decision, and no reconstruction of diagnostic order.
+// Output: 0 outside, 1 parameter, 2 local, 9 capacity. Internal slots also
+// distinguish local value (3), local array (4), input array reference (5).
+struct Origin {
+    kind: usize
+    name: usize
+    at: usize
+}
+
+fn origin(kind: usize, name: usize, at: usize) -> Origin {
+    return Origin { kind: kind, name: name, at: at }
+}
+
+fn origin_atom(text: String, t: Token, boolean: bool) -> bool {
+    if boolean { return spells(text, t, "bool") }
+    return spells(text, t, "i32")
+}
+
+fn origin_literal(text: String, t: Token, boolean: bool) -> bool {
+    if boolean { return spells(text, t, "true") || spells(text, t, "false") }
+    let b = range_bound(text, t)
+    return b.valid && b.value <= 2147483647
+}
+
+fn origin_ref(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
+              targets: &Array<usize>, roots: &Array<Origin>, start: usize,
+              end: usize) -> Origin {
+    let bad = origin(0, 0, 0)
+    let id = nodes[start]
+    if id.kind != 4 || targets[id.at] == 0 { return bad }
+    let src = roots[targets[id.at] - 1]
+    if end == start + 1 {
+        if src.kind == 1 || src.kind == 2 { return src }
+        return bad
+    }
+    let op = nodes[end - 1]
+    if op.kind != 5 || op.data != op.at + 1 || !spells(text, tokens[op.at], "&") { return bad }
+    if end == start + 2 && src.kind == 3 { return origin(2, src.name, 0) }
+    if end == start + 4 && nodes[start + 1].kind == 2 && nodes[start + 2].kind == 10 {
+        let index = range_bound(text, tokens[nodes[start + 1].at])
+        if !index.valid { return bad }
+        if src.kind == 4 { return origin(2, src.name, 0) }
+        if src.kind == 5 { return origin(1, src.name, 0) }
+    }
+    return bad
+}
+
+fn return_origin(text: String, tokens: &Array<Token>, heads: &Array<Header>,
+                 fields: &Array<Field>, stmts: &Array<Stmt>, nodes: &Array<Expr>,
+                 targets: &Array<usize>, roots: &mut Array<Origin>, limit: usize) -> Origin {
+    if roots.len != 0 || limit < tokens.len { return origin(9, 0, 0) }
+    let bad = origin(0, 0, 0)
+    if heads.len != 1 || stmts.len == 0 { return bad }
+    let h = heads[0]
+    if h.result == 0 || h.body != h.result + 2 || !spells(text, tokens[h.result], "&") { return bad }
+    let atom = tokens[h.result + 1]
+    let boolean = spells(text, atom, "bool")
+    if !origin_atom(text, atom, boolean) { return bad }
+    while roots.len < tokens.len { roots.push(bad) }
+    var i: usize = 0
+    while i < fields.len {
+        let p = fields[i]
+        if !spells(text, tokens[p.begin], "&") { return bad }
+        if p.end == p.begin + 2 && origin_atom(text, tokens[p.begin + 1], boolean) {
+            roots[p.name] = origin(1, p.name, 0)
+        } else {
+            if p.end != p.begin + 5 || !spells(text, tokens[p.begin + 1], "Array") { return bad }
+            if !origin_atom(text, tokens[p.begin + 3], boolean) { return bad }
+            roots[p.name] = origin(5, p.name, 0)
+        }
+        i = i + 1
+    }
+    var j: usize = 0
+    var first: usize = 0
+    while j < stmts.len {
+        let s = stmts[j]
+        if s.one == 0 || s.two != 0 || s.ty != 0 { return bad }
+        let base = nodes[first]
+        if s.kind == 6 {
+            if j + 1 != stmts.len { return bad }
+            let ref = origin_ref(text, &tokens, &nodes, &targets, &roots, first, s.one)
+            if ref.kind == 0 { return bad }
+            return origin(ref.kind, ref.name, s.at)
+        }
+        if s.kind == 10 {
+            if s.one != first + 4 || base.kind != 4 || targets[base.at] == 0 { return bad }
+            if roots[targets[base.at] - 1].kind != 4 || nodes[first + 1].kind != 9 { return bad }
+            if !spells(text, tokens[nodes[first + 1].data], "push") { return bad }
+            if nodes[first + 2].kind != 2 || !origin_literal(text, tokens[nodes[first + 2].at], boolean) { return bad }
+            if nodes[first + 3].kind != 11 { return bad }
+        } else {
+            if s.kind != 1 && s.kind != 2 { return bad }
+            let name = s.at + 1
+            if targets[name] != name + 1 { return bad }
+            if s.one == first + 1 && base.kind == 2 && origin_literal(text, tokens[base.at], boolean) {
+                roots[name] = origin(3, name, 0)
+            } else {
+                if s.one == first + 1 && base.kind == 7 {
+                    if base.data != base.at + 4 || !spells(text, tokens[base.at], "Array") { return bad }
+                    if !origin_atom(text, tokens[base.at + 2], boolean) { return bad }
+                    roots[name] = origin(4, name, 0)
+                } else {
+                    if s.kind != 2 { return bad }
+                    let ref = origin_ref(text, &tokens, &nodes, &targets, &roots, first, s.one)
+                    if ref.kind == 0 { return bad }
+                    roots[name] = ref
+                }
+            }
+        }
+        first = s.one
+        j = j + 1
+    }
+    return bad
+}
