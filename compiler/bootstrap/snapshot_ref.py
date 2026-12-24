@@ -64,12 +64,12 @@ class Reference(guard_cases.Reference):
                 self.walk(env.copy(), no)
 
 
-def files():
-    paths = sp.check_output(["git", "ls-tree", "--full-tree", "-r", "--name-only", BASE], cwd=HERE, text=True)
+def files(base=BASE, count=123):
+    paths = sp.check_output(["git", "ls-tree", "--full-tree", "-r", "--name-only", base], cwd=HERE, text=True)
     names = [name for name in paths.splitlines() if name.endswith(".nova")]
-    assert len(names) == 123
+    assert len(names) == count
     for name in names:
-        yield name, sp.check_output(["git", "show", f"{BASE}:{name}"], cwd=HERE).decode()
+        yield name, sp.check_output(["git", "show", f"{base}:{name}"], cwd=HERE).decode()
 
 
 DECLS = """entity Job {

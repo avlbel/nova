@@ -50,3 +50,11 @@ def consumer(folder):
                 t = inner(store.t)
             snapshot = self.temp("""
     file.write_text(change(before, old, new))
+
+
+def ordered(source):
+    # Schedule has loops with identical spelling. Patch only the binder.
+    original = bind_check.program()
+    if not source.startswith(original):
+        raise ValueError("review ordered parser")
+    return program() + source[len(original):]
