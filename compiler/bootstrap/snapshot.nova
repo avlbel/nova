@@ -1,0 +1,105 @@
+
+// Private extension of the conditional binder. Successful B3 tables only.
+// A nonzero fact identifies an entity declaration. It does not validate
+// the Store, permission to read it, its handle, or the execution path.
+fn declared_store(text: String, tokens: &Array<Token>, codes: &Array<usize>,
+                  globals: &Array<usize>, begin: usize, end: usize) -> usize {
+    var i = begin
+    if spells(text, tokens[i], "&") {
+        i = i + 1
+        if spells(text, tokens[i], "mut") { i = i + 1 }
+    }
+    if i + 4 != end || !spells(text, tokens[i], "Store") { return 0 }
+    let code = codes[i + 2]
+    if code == 0 { return 0 }
+    let decl = globals[code - 1]
+    if decl == 0 || !spells(text, tokens[decl - 2], "entity") { return 0 }
+    return decl
+}
+
+// Skip the later children of a postorder node. Only inspected on disjoint
+// call/borrow roots in initializers and index roots of top-level bindings.
+fn first_child(nodes: &Array<Expr>, root: usize) -> usize {
+    var need = nodes[root].count - 1
+    var i = root
+    while need != 0 {
+        i = i - 1
+        need = need - 1 + nodes[i].count
+    }
+    return i - 1
+}
+
+fn linked_store(nodes: &Array<Expr>, root: usize,
+                targets: &Array<usize>, types: &Array<usize>) -> usize {
+    let x = nodes[root]
+    if x.kind != 4 { return 0 }
+    let decl = targets[x.at]
+    if decl == 0 { return 0 }
+    return types[decl - 1]
+}
+
+fn local_store(text: String, tokens: &Array<Token>, codes: &Array<usize>,
+               globals: &Array<usize>, nodes: &Array<Expr>,
+               targets: &Array<usize>, types: &Array<usize>, s: Stmt) -> usize {
+    if s.ty != 0 {
+        return declared_store(text, &tokens, &codes, &globals, s.at + 3, s.ty)
+    }
+    let root = s.one - 1
+    let x = nodes[root]
+    if x.kind == 7 {
+        return declared_store(text, &tokens, &codes, &globals, x.at, x.data)
+    }
+    if x.kind == 11 || (x.kind == 5 && spells(text, tokens[x.at], "&")) {
+        return linked_store(&nodes, first_child(&nodes, root), &targets, &types)
+    }
+    return linked_store(&nodes, root, &targets, &types)
+}
+
+// Reuse the cleared local table, now indexed by declaration token rather
+// than spelling. Later calls may reference earlier or later definitions.
+fn snapshot_types(text: String, tokens: &Array<Token>, codes: &Array<usize>,
+                  globals: &Array<usize>, heads: &Array<Header>, fields: &Array<Field>,
+                  stmts: &Array<Stmt>, nodes: &Array<Expr>, targets: &mut Array<usize>,
+                  types: &mut Array<usize>) {
+    var h: usize = 0
+    while h < heads.len {
+        let f = heads[h]
+        h = h + 1
+        if f.body == 0 { continue }
+        if f.result != 0 {
+            types[f.name] = declared_store(text, &tokens, &codes, &globals, f.result, f.body)
+        }
+        var p = f.first
+        while p < f.after {
+            let param = fields[p]
+            types[param.name] = declared_store(text, &tokens, &codes, &globals,
+                                               param.begin, param.end)
+            p = p + 1
+        }
+    }
+    var i: usize = 0
+    while i < stmts.len {
+        let s = stmts[i]
+        if s.kind == 1 || s.kind == 2 {
+            let fact = local_store(text, &tokens, &codes, &globals, &nodes, &targets, &types, s)
+            types[s.at + 1] = fact
+        }
+        i = i + 1
+    }
+    // Only the let keyword gets a fact. Existing name links stay intact.
+    var j: usize = 0
+    while j < nodes.len {
+        let x = nodes[j]
+        if x.kind == 6 && targets[x.at + 1] == x.at + 2 && nodes[j - 1].kind == 10 {
+            let head = first_child(&nodes, j - 1)
+            let fact = linked_store(&nodes, head, &targets, &types)
+            targets[x.at] = fact
+        }
+        j = j + 1
+    }
+    var k: usize = 0
+    while k < types.len {
+        types[k] = 0
+        k = k + 1
+    }
+}

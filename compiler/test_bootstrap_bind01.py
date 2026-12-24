@@ -37,6 +37,19 @@ class Binding(TestCase):
         self.assertIn("outside 12", run.stdout)
         self.assertIn("consumer controls 3", run.stdout)
 
+    def test_snapshot_types(self):
+        result = sp.run(
+            [sys.executable, "-S", LIB / "snapshot_check.py", "--smoke"],
+            text=True,
+            capture_output=True,
+            timeout=180,
+        )
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("prior 0/10", result.stdout)
+        self.assertIn("facts 10/10", result.stdout)
+        self.assertIn("outside 12", result.stdout)
+        self.assertIn("controls 3", result.stdout)
+
     def test_conditional_install(self):
         run = sp.run(
             [sys.executable, "-S", LIB / "guard_cli.py", "--smoke"],
