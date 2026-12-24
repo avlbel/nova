@@ -1,0 +1,98 @@
+// Append to rank.nova. Only visits to live events of the same owner count
+// against the query budget. Building the two tables takes linear work.
+struct UseLink {
+    next: usize
+    greater: usize
+}
+
+fn index_owner(use: usize, targets: &Array<usize>, roots: &Array<Origin>) -> usize {
+    if use == 0 { return 0 }
+    let name = targets[use] - 1
+    let ref = roots[name]
+    if ref.kind == 4 { return name }
+    if ref.kind == 2 && roots[ref.name].kind == 4 { return ref.name }
+    return 0
+}
+
+// Per owner, head points at the nearest later event. Following greater
+// from that event is a monotone stack. A popped event never returns to it.
+// Type atoms have no consumers after classification and serve as heads.
+fn index_uses(paths: &Array<Path>, targets: &Array<usize>, roots: &Array<Origin>,
+              ranks: &Array<RankEntry>, heads: &mut Array<usize>,
+              links: &mut Array<UseLink>, limit: usize) -> bool {
+    let n = paths.len
+    if links.len != 0 || ranks.len != n || heads.len != roots.len || limit < n { return false }
+    var i: usize = 0
+    while i < heads.len {
+        heads[i] = n
+        i = i + 1
+    }
+    while links.len < n { links.push(UseLink { next: n, greater: n }) }
+    i = n
+    while i != 0 {
+        i = i - 1
+        if paths[i].seen != 1 { continue }
+        let owner = index_owner(paths[i].use, &targets, &roots)
+        if owner == 0 { continue }
+        let next = heads[owner]
+        var j = next
+        while j < n && ranks[j].mirror < ranks[i].mirror {
+            j = links[j].greater
+        }
+        links[i] = UseLink { next: next, greater: j }
+        heads[owner] = i
+    }
+    return true
+}
+
+fn indexed_flow(text: String, tokens: &Array<Token>, heads: &Array<Header>,
+                fields: &Array<Field>, stmts: &Array<Stmt>, nodes: &Array<Expr>,
+                targets: &Array<usize>, roots: &mut Array<Origin>, atoms: &mut Array<usize>,
+                paths: &mut Array<Path>, ranks: &mut Array<RankEntry>, links: &mut Array<UseLink>,
+                output: &mut Array<usize>, cap: PathBudget) -> RefDecision {
+    var pending = path_classify(text, &tokens, &heads, &fields, &stmts, &nodes, &targets,
+                                &mut roots, &mut atoms, &mut paths, &mut output, cap)
+    if pending.kind == 0 || pending.kind == 9 { return pending }
+    let full = ref_decision(9, 0, 0, 0)
+    if !rank_table(&stmts, &paths, &mut ranks, cap.rows) { return full }
+    if !index_uses(&paths, &targets, &roots, &ranks, &mut atoms, &mut links, cap.rows) {
+        return full
+    }
+    var winner = path_prefix(&stmts, pending)
+    var visits = cap.visits
+    var i: usize = 0
+    while i < winner {
+        if paths[i].take {
+            var j = links[i].greater
+            var best: usize = 0
+            let owner = targets[paths[i].use] - 1
+            while j <= ranks[i].last {
+                if visits == 0 { return full }
+                visits = visits - 1
+                if rank_after(&paths, &ranks, i, j) {
+                    let name = targets[paths[j].use] - 1
+                    if name == owner {
+                        if paths[i].hit == paths.len { paths[i].hit = j }
+                    } else {
+                        if name < stmts[i].at && (best == 0 || name < best) { best = name }
+                    }
+                    // Both arms of a later fork can follow i. Even if one
+                    // cannot follow the other, inspect both in lexical order.
+                    j = links[j].next
+                } else {
+                    j = links[j].greater
+                }
+            }
+            if best != 0 {
+                return path_borrow(&paths, &targets, &roots, &mut output, cap, i, best)
+            }
+            let hit = paths[i].hit
+            if hit < paths.len && hit <= winner {
+                winner = hit
+                pending = ref_decision(12, paths[hit].use, 0, 0)
+            }
+        }
+        i = i + 1
+    }
+    return path_finish(&fields, &roots, &paths, &mut output, cap, winner, pending)
+}

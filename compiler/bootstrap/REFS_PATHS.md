@@ -40,6 +40,8 @@ printf 'fn f(z:&i32,flag:bool)->&i32{\nlet v=Array<i32>()\nlet r=&v[0]\nif flag{
 
 ## Повторение
 
+После [разделения прохода](INDEX_PATHS.md) в `ee3786e` при сравнении подставляется новый ожидаемый размер и SHA сгенерированного C. Исторический протокол без подстановки воспроизводится в `9ab7d90`.
+
 Быстро из compiler/bootstrap — `python3 -S refs_paths.py --smoke`. Для всей серии из [окружения проекта](../../CLOUD.md)
 
 ```bash
@@ -58,5 +60,6 @@ done
     python3 -S refs_paths.py --kits "$out/gcc" "$out/clang"
     python3 -S refs_paths_edits.py "$out/loan-gcc" "$out/path-gcc" "$out/path-clang"
 } > "$out/answers"
-cmp "$out/answers" diagnostic-results/refs-paths.txt
+line=$(grep "^refs-paths " diagnostic-results/shared-paths.txt | cut -d" " -f2-)
+sed -E "s/^[Cc] [0-9]+ [0-9a-f]{64}$/$line/" diagnostic-results/refs-paths.txt | cmp - "$out/answers"
 ```

@@ -115,7 +115,7 @@ fn path_conflict(stmts: &Array<Stmt>, targets: &Array<usize>, roots: &Array<Orig
     return best
 }
 
-fn path_flow(text: String, tokens: &Array<Token>, heads: &Array<Header>,
+fn path_classify(text: String, tokens: &Array<Token>, heads: &Array<Header>,
              fields: &Array<Field>, stmts: &Array<Stmt>, nodes: &Array<Expr>,
              targets: &Array<usize>, roots: &mut Array<Origin>, atoms: &mut Array<usize>,
              paths: &mut Array<Path>, output: &mut Array<usize>, cap: PathBudget) -> RefDecision {
@@ -134,7 +134,6 @@ fn path_flow(text: String, tokens: &Array<Token>, heads: &Array<Header>,
     let result = ref_signature(text, &tokens, &heads, &fields, &mut roots, &mut atoms, true)
     if result == 0 { return bad }
     var pending = bad
-    var winner = stmts.len
     var first: usize = 0
     var branched = false
     var moved = false
@@ -148,7 +147,6 @@ fn path_flow(text: String, tokens: &Array<Token>, heads: &Array<Header>,
         if paths[i].seen != 1 {
             if pending.kind == 0 {
                 pending = ref_decision(7, s.at, 0, 0)
-                winner = i
             }
         } else {
             path_step(&mut paths, i, s, 1)
@@ -189,14 +187,76 @@ fn path_flow(text: String, tokens: &Array<Token>, heads: &Array<Header>,
         if check.kind == 0 { return bad }
         if pending.kind == 0 && check.kind != 1 {
             pending = check
-            winner = i
         }
         first = s.one
         i = i + 1
     }
     if !branched || !borrowed || !moved { return bad }
+    if pending.kind != 0 { return pending }
+    if fall { return ref_decision(8, heads[0].name - 1, 0, 0) }
+    return ref_decision(1, 0, 0, 0)
+}
+
+// Classification gives a token in the failing statement, or a terminal
+// outcome. The transfer pass can improve only this prefix, including ties.
+fn path_prefix(stmts: &Array<Stmt>, pending: RefDecision) -> usize {
+    var i = stmts.len
+    if pending.kind == 1 || pending.kind == 8 { return i }
+    while i != 0 {
+        i = i - 1
+        if stmts[i].at <= pending.at { return i }
+    }
+    return 0
+}
+
+fn path_borrow(paths: &Array<Path>, targets: &Array<usize>, roots: &Array<Origin>,
+               output: &mut Array<usize>, cap: PathBudget, i: usize, name: usize) -> RefDecision {
+    let use = path_witness(&paths, &targets, i, name)
+    if use == 0 { return ref_decision(0, 0, 0, 0) }
+    if cap.output == 0 { return ref_decision(9, 0, 0, 0) }
+    output.push(roots[name].at)
+    return ref_decision(13, paths[i].use, name, use)
+}
+
+fn path_finish(fields: &Array<Field>, roots: &Array<Origin>, paths: &Array<Path>,
+               output: &mut Array<usize>, cap: PathBudget, winner: usize,
+               pending: RefDecision) -> RefDecision {
+    let full = ref_decision(9, 0, 0, 0)
+    var i: usize = 0
+    if pending.kind == 12 {
+        var count: usize = 0
+        while i < winner {
+            if paths[i].take && paths[i].hit == winner { count = count + 1 }
+            i = i + 1
+        }
+        if count > cap.output { return full }
+        i = 0
+        while i < winner {
+            if paths[i].take && paths[i].hit == winner { output.push(paths[i].use) }
+            i = i + 1
+        }
+    }
+    if pending.kind != 1 { return pending }
+    var p: usize = 0
+    while p < fields.len {
+        let name = fields[p].name
+        if roots[name].kind != 3 && roots[name].at != 0 { output.push(name) }
+        p = p + 1
+    }
+    return ref_decision(1, 0, 0, 0)
+}
+
+fn path_flow(text: String, tokens: &Array<Token>, heads: &Array<Header>,
+             fields: &Array<Field>, stmts: &Array<Stmt>, nodes: &Array<Expr>,
+             targets: &Array<usize>, roots: &mut Array<Origin>, atoms: &mut Array<usize>,
+             paths: &mut Array<Path>, output: &mut Array<usize>, cap: PathBudget) -> RefDecision {
+    var pending = path_classify(text, &tokens, &heads, &fields, &stmts, &nodes, &targets,
+                                &mut roots, &mut atoms, &mut paths, &mut output, cap)
+    if pending.kind == 0 || pending.kind == 9 { return pending }
+    var winner = path_prefix(&stmts, pending)
+    let full = ref_decision(9, 0, 0, 0)
     var visits = cap.visits
-    i = 0
+    var i: usize = 0
     while i < winner {
         if paths[i].take {
             let cost = paths.len - paths[i].next
@@ -204,11 +264,7 @@ fn path_flow(text: String, tokens: &Array<Token>, heads: &Array<Header>,
             visits = visits - cost
             let name = path_conflict(&stmts, &targets, &roots, &mut paths, i)
             if name != 0 {
-                let use = path_witness(&paths, &targets, i, name)
-                if use == 0 { return bad }
-                if cap.output == 0 { return full }
-                output.push(roots[name].at)
-                return ref_decision(13, paths[i].use, name, use)
+                return path_borrow(&paths, &targets, &roots, &mut output, cap, i, name)
             }
             let hit = paths[i].hit
             if hit < paths.len && hit <= winner {
@@ -218,27 +274,5 @@ fn path_flow(text: String, tokens: &Array<Token>, heads: &Array<Header>,
         }
         i = i + 1
     }
-    if pending.kind == 12 {
-        var count: usize = 0
-        i = 0
-        while i < winner {
-            if paths[i].hit == winner { count = count + 1 }
-            i = i + 1
-        }
-        if count > cap.output { return full }
-        i = 0
-        while i < winner {
-            if paths[i].hit == winner { output.push(paths[i].use) }
-            i = i + 1
-        }
-    }
-    if pending.kind != 0 { return pending }
-    if fall { return ref_decision(8, heads[0].name - 1, 0, 0) }
-    var p: usize = 0
-    while p < fields.len {
-        let name = fields[p].name
-        if roots[name].kind != 3 && roots[name].at != 0 { output.push(name) }
-        p = p + 1
-    }
-    return ref_decision(1, 0, 0, 0)
+    return path_finish(&fields, &roots, &paths, &mut output, cap, winner, pending)
 }

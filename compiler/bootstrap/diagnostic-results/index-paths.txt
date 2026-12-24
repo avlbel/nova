@@ -1,0 +1,42 @@
+sanitize False gcc-plain clang-plain gcc-ir clang-ir
+sources 5190 {'frozen': 32, 'fork': 2548, 'nested': 1296, 'successive': 1296, 'extra': 18}
+answers {'E_BORROW': 3427, 'E_ESCAPE': 314, 'E_MOVE': 90, 'E_MUT': 1, 'E_TYPE': 808, 'ok': 543, 'outside': 7}
+labeled 36275 seed 2611 a4351940cd0ec2d0016fff9e8c4fbdfc1d79e801d261ab8001914e1b0475e6a0
+outcomes {('extra', 'E_BORROW'): 3, ('extra', 'E_MOVE'): 3, ('extra', 'E_MUT'): 1, ('extra', 'E_TYPE'): 1, ('extra', 'ok'): 4, ('extra', 'outside'): 6, ('fork', 'E_BORROW'): 1108, ('fork', 'E_ESCAPE'): 312, ('fork', 'E_MOVE'): 38, ('fork', 'E_TYPE'): 564, ('fork', 'ok'): 526, ('frozen', 'E_BORROW'): 12, ('frozen', 'E_ESCAPE'): 2, ('frozen', 'E_MOVE'): 1, ('frozen', 'E_TYPE'): 3, ('frozen', 'ok'): 13, ('frozen', 'outside'): 1, ('nested', 'E_BORROW'): 1280, ('nested', 'E_MOVE'): 15, ('nested', 'E_TYPE'): 1, ('owners', 'E_BORROW'): 653, ('owners', 'E_ESCAPE'): 42, ('owners', 'E_MOVE'): 208, ('owners', 'E_TYPE'): 78, ('owners', 'ok'): 108, ('successive', 'E_BORROW'): 1024, ('successive', 'E_MOVE'): 33, ('successive', 'E_TYPE'): 239, ('traces', 'E_BORROW'): 9411, ('traces', 'E_ESCAPE'): 8635, ('traces', 'E_MOVE'): 854, ('traces', 'E_TYPE'): 10365, ('traces', 'ok'): 51, ('traces', 'outside'): 680}
+requests 71947 {0: 687, 1: 708, 2: 21, 3: 1, 5: 8991, 6: 1, 7: 10987, 8: 242, 9: 35652, 12: 1162, 13: 13495}
+sha256 ffc163afd6e1f4ca38e161dddd5aacd23054ecac5d39201babeea9b4d11bf3ba
+seed 2581 draws 100000 unique 98900 predicted 28364
+status {0: 43792, 1: 2169, 2: 704, 3: 409, 5: 2586, 6: 238, 7: 5185, 8: 565, 10: 26744, 12: 1088, 13: 15420} origins {'binding': 2328, 'borrow': 13092}
+sha256 20d2695a1b7dce1619f5801a2c6ccf43d9afcb82b117ac69a18bfff1948136c3
+sanitize True gcc-plain clang-plain gcc-ir clang-ir
+sources 5190 {'frozen': 32, 'fork': 2548, 'nested': 1296, 'successive': 1296, 'extra': 18}
+answers {'E_BORROW': 3427, 'E_ESCAPE': 314, 'E_MOVE': 90, 'E_MUT': 1, 'E_TYPE': 808, 'ok': 543, 'outside': 7}
+labeled 36275 seed 2611 a4351940cd0ec2d0016fff9e8c4fbdfc1d79e801d261ab8001914e1b0475e6a0
+outcomes {('extra', 'E_BORROW'): 3, ('extra', 'E_MOVE'): 3, ('extra', 'E_MUT'): 1, ('extra', 'E_TYPE'): 1, ('extra', 'ok'): 4, ('extra', 'outside'): 6, ('fork', 'E_BORROW'): 1108, ('fork', 'E_ESCAPE'): 312, ('fork', 'E_MOVE'): 38, ('fork', 'E_TYPE'): 564, ('fork', 'ok'): 526, ('frozen', 'E_BORROW'): 12, ('frozen', 'E_ESCAPE'): 2, ('frozen', 'E_MOVE'): 1, ('frozen', 'E_TYPE'): 3, ('frozen', 'ok'): 13, ('frozen', 'outside'): 1, ('nested', 'E_BORROW'): 1280, ('nested', 'E_MOVE'): 15, ('nested', 'E_TYPE'): 1, ('owners', 'E_BORROW'): 653, ('owners', 'E_ESCAPE'): 42, ('owners', 'E_MOVE'): 208, ('owners', 'E_TYPE'): 78, ('owners', 'ok'): 108, ('successive', 'E_BORROW'): 1024, ('successive', 'E_MOVE'): 33, ('successive', 'E_TYPE'): 239, ('traces', 'E_BORROW'): 9411, ('traces', 'E_ESCAPE'): 8635, ('traces', 'E_MOVE'): 854, ('traces', 'E_TYPE'): 10365, ('traces', 'ok'): 51, ('traces', 'outside'): 680}
+requests 71947 {0: 687, 1: 708, 2: 21, 3: 1, 5: 8991, 6: 1, 7: 10987, 8: 242, 9: 35652, 12: 1162, 13: 13495}
+sha256 ffc163afd6e1f4ca38e161dddd5aacd23054ecac5d39201babeea9b4d11bf3ba
+seed 2581 draws 100000 unique 98900 predicted 28364
+status {0: 43792, 1: 2169, 2: 704, 3: 409, 5: 2586, 6: 238, 7: 5185, 8: 565, 10: 26744, 12: 1088, 13: 15420} origins {'binding': 2328, 'borrow': 13092}
+sha256 20d2695a1b7dce1619f5801a2c6ccf43d9afcb82b117ac69a18bfff1948136c3
+C 232963 bc218d2a2e4609ba14fab36abd87278b0099c4bde9007f937f7e40947a933636
+sanitize False gcc clang
+sources 5190 {'frozen': 32, 'fork': 2548, 'nested': 1296, 'successive': 1296, 'extra': 18}
+answers {'E_BORROW': 3427, 'E_ESCAPE': 314, 'E_MOVE': 90, 'E_MUT': 1, 'E_TYPE': 808, 'ok': 543, 'outside': 7}
+labeled 36275 seed 2611 a4351940cd0ec2d0016fff9e8c4fbdfc1d79e801d261ab8001914e1b0475e6a0
+outcomes {('extra', 'E_BORROW'): 3, ('extra', 'E_MOVE'): 3, ('extra', 'E_MUT'): 1, ('extra', 'E_TYPE'): 1, ('extra', 'ok'): 4, ('extra', 'outside'): 6, ('fork', 'E_BORROW'): 1108, ('fork', 'E_ESCAPE'): 312, ('fork', 'E_MOVE'): 38, ('fork', 'E_TYPE'): 564, ('fork', 'ok'): 526, ('frozen', 'E_BORROW'): 12, ('frozen', 'E_ESCAPE'): 2, ('frozen', 'E_MOVE'): 1, ('frozen', 'E_TYPE'): 3, ('frozen', 'ok'): 13, ('frozen', 'outside'): 1, ('nested', 'E_BORROW'): 1280, ('nested', 'E_MOVE'): 15, ('nested', 'E_TYPE'): 1, ('owners', 'E_BORROW'): 653, ('owners', 'E_ESCAPE'): 42, ('owners', 'E_MOVE'): 208, ('owners', 'E_TYPE'): 78, ('owners', 'ok'): 108, ('successive', 'E_BORROW'): 1024, ('successive', 'E_MOVE'): 33, ('successive', 'E_TYPE'): 239, ('traces', 'E_BORROW'): 9411, ('traces', 'E_ESCAPE'): 8635, ('traces', 'E_MOVE'): 854, ('traces', 'E_TYPE'): 10365, ('traces', 'ok'): 51, ('traces', 'outside'): 680}
+requests 71947 {0: 687, 1: 708, 2: 21, 3: 1, 5: 8991, 6: 1, 7: 10987, 8: 242, 9: 35652, 12: 1162, 13: 13495}
+sha256 ffc163afd6e1f4ca38e161dddd5aacd23054ecac5d39201babeea9b4d11bf3ba
+seed 2581 draws 100000 unique 98900 predicted 28364
+status {0: 43792, 1: 2169, 2: 704, 3: 409, 5: 2586, 6: 238, 7: 5185, 8: 565, 10: 26744, 12: 1088, 13: 15420} origins {'binding': 2328, 'borrow': 13092}
+sha256 20d2695a1b7dce1619f5801a2c6ccf43d9afcb82b117ac69a18bfff1948136c3
+C 232963 bc218d2a2e4609ba14fab36abd87278b0099c4bde9007f937f7e40947a933636
+sanitize True gcc clang
+sources 5190 {'frozen': 32, 'fork': 2548, 'nested': 1296, 'successive': 1296, 'extra': 18}
+answers {'E_BORROW': 3427, 'E_ESCAPE': 314, 'E_MOVE': 90, 'E_MUT': 1, 'E_TYPE': 808, 'ok': 543, 'outside': 7}
+labeled 36275 seed 2611 a4351940cd0ec2d0016fff9e8c4fbdfc1d79e801d261ab8001914e1b0475e6a0
+outcomes {('extra', 'E_BORROW'): 3, ('extra', 'E_MOVE'): 3, ('extra', 'E_MUT'): 1, ('extra', 'E_TYPE'): 1, ('extra', 'ok'): 4, ('extra', 'outside'): 6, ('fork', 'E_BORROW'): 1108, ('fork', 'E_ESCAPE'): 312, ('fork', 'E_MOVE'): 38, ('fork', 'E_TYPE'): 564, ('fork', 'ok'): 526, ('frozen', 'E_BORROW'): 12, ('frozen', 'E_ESCAPE'): 2, ('frozen', 'E_MOVE'): 1, ('frozen', 'E_TYPE'): 3, ('frozen', 'ok'): 13, ('frozen', 'outside'): 1, ('nested', 'E_BORROW'): 1280, ('nested', 'E_MOVE'): 15, ('nested', 'E_TYPE'): 1, ('owners', 'E_BORROW'): 653, ('owners', 'E_ESCAPE'): 42, ('owners', 'E_MOVE'): 208, ('owners', 'E_TYPE'): 78, ('owners', 'ok'): 108, ('successive', 'E_BORROW'): 1024, ('successive', 'E_MOVE'): 33, ('successive', 'E_TYPE'): 239, ('traces', 'E_BORROW'): 9411, ('traces', 'E_ESCAPE'): 8635, ('traces', 'E_MOVE'): 854, ('traces', 'E_TYPE'): 10365, ('traces', 'ok'): 51, ('traces', 'outside'): 680}
+requests 71947 {0: 687, 1: 708, 2: 21, 3: 1, 5: 8991, 6: 1, 7: 10987, 8: 242, 9: 35652, 12: 1162, 13: 13495}
+sha256 ffc163afd6e1f4ca38e161dddd5aacd23054ecac5d39201babeea9b4d11bf3ba
+seed 2581 draws 100000 unique 98900 predicted 28364
+status {0: 43792, 1: 2169, 2: 704, 3: 409, 5: 2586, 6: 238, 7: 5185, 8: 565, 10: 26744, 12: 1088, 13: 15420} origins {'binding': 2328, 'borrow': 13092}
+sha256 20d2695a1b7dce1619f5801a2c6ccf43d9afcb82b117ac69a18bfff1948136c3

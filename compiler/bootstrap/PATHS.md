@@ -42,6 +42,8 @@ return z
 
 ## Повторение
 
+После [разделения прохода](INDEX_PATHS.md) в `ee3786e` при сравнении подставляется новый ожидаемый размер и SHA сгенерированного C. Исторический протокол без подстановки воспроизводится в `9ab7d90`.
+
 Из compiler/bootstrap в [окружении проекта](../../CLOUD.md). Быстрая проверка `python3 -S path_check.py --smoke`. Для полной серии
 
 ```bash
@@ -59,7 +61,8 @@ bash build_b4.sh --cc clang "$out/clang"
         done
     done
 } > "$out/answers"
-cmp "$out/answers" diagnostic-results/paths.txt
+line=$(grep "^paths " diagnostic-results/shared-paths.txt | cut -d" " -f2-)
+sed -E "s/^[Cc] [0-9]+ [0-9a-f]{64}$/$line/" diagnostic-results/paths.txt | cmp - "$out/answers"
 ```
 
 Позже [подключено к refs с --paths](REFS_PATHS.md). Повторный просмотр суффиксов остался ограничен отдельным бюджетом.
