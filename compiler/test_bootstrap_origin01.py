@@ -72,3 +72,15 @@ class ReferenceDiagnostics(TestCase):
             for order in ("ab", "ba"):
                 for key in ("gcc", "clang"):
                     self.assertIn(f"\n{group} {order} {key} ", run.stdout)
+
+    def test_reference_element_loans(self):
+        run = sp.run(
+            [sys.executable, "-S", LIB / "loan_check.py", "--smoke"],
+            text=True,
+            capture_output=True,
+            timeout=120,
+        )
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn("commands 16 {'E_BORROW': 5, 'E_MOVE': 2,", run.stdout)
+        self.assertIn("'E_MUT': 1, 'E_TYPE': 1, 'ok': 3, 'unknown': 4}", run.stdout)
+        self.assertIn("commands 7 {'E_BORROW': 5, 'unknown': 2}", run.stdout)

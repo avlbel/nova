@@ -1,0 +1,149 @@
+// Append to report_ref.nova. Only after a profile refusal from transfer_flow.
+// With no branches, no shadowing and no early return, a read later in source
+// order is in the continuation. Check every statement before assuming this.
+fn loan_conflict(nodes: &Array<Expr>, targets: &Array<usize>,
+                 roots: &Array<Origin>) -> RefDecision {
+    var best = ref_decision(0, 0, 0, 0)
+    var i: usize = 0
+    while i < nodes.len {
+        let use = nodes[i]
+        i = i + 1
+        if use.kind != 4 || targets[use.at] == 0 { continue }
+        let name = targets[use.at] - 1
+        let ref = roots[name]
+        if ref.kind != 2 { continue }
+        let owner = roots[ref.name]
+        if owner.kind != 4 || owner.at == 0 { continue }
+        if name >= owner.at || use.at <= owner.at { continue }
+        // Earlier transfer wins. Within one transfer Python checks its
+        // environment in declaration order, then cites the first read.
+        if best.kind == 0 || owner.at < best.at || (owner.at == best.at && name < best.want) {
+            best = ref_decision(13, owner.at, name, use.at)
+        }
+    }
+    return best
+}
+
+// Reuse the two scratch arrays, discarding the failed pass's partial state.
+// 'at' holds the first transfer on owners, and the initializer on aliases.
+fn loan_line(text: String, tokens: &Array<Token>, heads: &Array<Header>,
+             fields: &Array<Field>, stmts: &Array<Stmt>, nodes: &Array<Expr>,
+             targets: &Array<usize>, roots: &mut Array<Origin>, atoms: &mut Array<usize>,
+             output: &mut Array<usize>, limit: usize) -> RefDecision {
+    let bad = ref_decision(0, 0, 0, 0)
+    let full = ref_decision(9, 0, 0, 0)
+    if limit < tokens.len || output.len != 0 || roots.len != atoms.len { return full }
+    var i: usize = 0
+    while i < roots.len {
+        roots[i] = origin(0, 0, 0)
+        atoms[i] = 0
+        i = i + 1
+    }
+    let ty = ref_signature(text, &tokens, &heads, &fields, &mut roots, &mut atoms, true)
+    if ty == 0 { return bad }
+    var pending = bad
+    var first: usize = 0
+    var j: usize = 0
+    var moved = false
+    var borrowed = false
+    while j < stmts.len {
+        let s = stmts[j]
+        j = j + 1
+        if s.one == 0 || s.two != 0 || s.ty != 0 || s.kind == 5 { return bad }
+        if s.kind == 6 && j != stmts.len { return bad }
+        let base = nodes[first]
+        var owner: usize = 0
+        if base.kind == 4 && targets[base.at] != 0 {
+            let name = targets[base.at] - 1
+            if roots[name].kind == 4 { owner = name }
+        }
+        let binding = s.kind == 1 || s.kind == 2
+        let take = binding && owner != 0 && s.one == first + 1
+        var check = bad
+        if take {
+            let dest = s.at + 1
+            if targets[dest] != dest + 1 { return bad }
+            roots[dest] = origin(4, dest, 0)
+            atoms[dest] = atoms[owner]
+            moved = true
+            check = ref_decision(1, 0, 0, 0)
+        } else {
+            check = ref_action(text, &tokens, &nodes, &targets, &mut roots, &mut atoms,
+                               first, s, ty)
+            if check.kind == 0 { return bad }
+            if binding && roots[s.at + 1].kind == 2 {
+                roots[s.at + 1].at = nodes[s.one - 1].at
+                if owner != 0 { borrowed = true }
+            }
+        }
+        if pending.kind == 0 && owner != 0 {
+            if roots[owner].at != 0 {
+                pending = ref_decision(12, base.at, 0, 0)
+            } else {
+                if take { roots[owner].at = base.at }
+            }
+        }
+        if pending.kind == 0 && (check.kind != 1 || s.kind == 6) { pending = check }
+        first = s.one
+    }
+    if !borrowed || !moved { return bad }
+    let overlap = loan_conflict(&nodes, &targets, &roots)
+    if overlap.kind != 0 {
+        output.push(roots[overlap.want].at)
+        return overlap
+    }
+    if pending.kind == 0 { return ref_decision(8, heads[0].name - 1, 0, 0) }
+    if pending.kind == 1 { output.push(pending.at) }
+    if pending.kind == 12 { output.push(roots[targets[pending.at] - 1].at) }
+    return pending
+}
+
+fn loan_site(out: &mut Array<usize>, cap: usize, text: String, role: String,
+             site: Token, name: Token) -> bool {
+    return (report_text(&mut out, cap, "{\"role\":\"") &&
+           report_text(&mut out, cap, role) &&
+           report_text(&mut out, cap, "\",\"pos\":\"") &&
+           report_pos(&mut out, cap, site) &&
+           report_text(&mut out, cap, "\",\"name\":\"") &&
+           report_id(&mut out, cap, text, name) &&
+           report_text(&mut out, cap, "\"}"))
+}
+
+fn loan_start(out: &mut Array<usize>, cap: usize, text: String,
+              init: Token, name: Token) -> bool {
+    if spells(text, init, "&") { return loan_site(&mut out, cap, text, "borrow", init, name) }
+    return loan_site(&mut out, cap, text, "binding", init, name)
+}
+
+fn report_loan(text: String, tokens: &Array<Token>, result: RefDecision,
+               payload: &mut Array<usize>, atoms: &mut Array<usize>,
+               out: &mut Array<usize>, cap: usize) -> bool {
+    if result.kind != 13 {
+        return report_ref(text, &tokens, result, &mut payload, &mut atoms, &mut out, cap)
+    }
+    if out.len != 0 || payload.len != 1 { return false }
+    let init = tokens[payload[0]]
+    let name = tokens[result.want]
+    return (report_text(&mut out, cap, "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through ") &&
+           report_id(&mut out, cap, text, name) &&
+           report_text(&mut out, cap, "\",\"pos\":\"") &&
+           report_pos(&mut out, cap, tokens[result.at]) &&
+           report_text(&mut out, cap, "\",\"related\":[") &&
+           loan_start(&mut out, cap, text, init, name) &&
+           report_text(&mut out, cap, ",") &&
+           loan_site(&mut out, cap, text, "use", tokens[result.got], name) &&
+           report_text(&mut out, cap, "]}}\n"))
+}
+
+fn loan_flow(text: String, tokens: &Array<Token>, heads: &Array<Header>,
+             fields: &Array<Field>, stmts: &Array<Stmt>, nodes: &Array<Expr>,
+             targets: &Array<usize>, roots: &mut Array<Origin>, atoms: &mut Array<usize>,
+             frames: &mut Array<TransferBranch>, events: &mut Array<Transfer>,
+             output: &mut Array<usize>, cap: TransferBudget) -> RefDecision {
+    let prior = transfer_flow(text, &tokens, &heads, &fields, &stmts, &nodes, &targets,
+                              &mut roots, &mut atoms, &mut frames, &mut events, &mut output, cap)
+    if prior.kind != 0 { return prior }
+    if cap.output == 0 { return ref_decision(9, 0, 0, 0) }
+    return loan_line(text, &tokens, &heads, &fields, &stmts, &nodes, &targets, &mut roots,
+                     &mut atoms, &mut output, cap.tables)
+}
