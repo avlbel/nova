@@ -1,0 +1,10 @@
+False compiler/examples/v01/choose.nova ('ok', ('a', 'b'))
+False {0: 111, 1: 1, 10: 2, 11: 6}
+True compiler/examples/v01/choose.nova ('ok', ('a', 'b'))
+True {0: 111, 1: 1, 10: 2, 11: 6}
+1 0 0 3
+2 3 2664 0
+3 2 0 0
+4 2 4608 0
+5 0 0 2
+6 1 4096 0
