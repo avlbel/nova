@@ -114,7 +114,7 @@ def edits(count):
             )
 
 
-def audit(runners, count):
+def audit(runners, count, execute=check.execute):
     seen = set()
     counts = Counter()
     sites = Counter()
@@ -122,7 +122,7 @@ def audit(runners, count):
     batch = []
 
     def flush():
-        data, raw = check.execute(runners, batch)
+        data, raw = execute(runners, batch)
         digest.update(data)
         digest.update(raw)
         for args, row in zip(batch, check.decode(raw), strict=True):

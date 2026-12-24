@@ -80,7 +80,8 @@ def mixed():
                         body.append(f"if flag{{return z\nlet c{i}=r{i}}}")
                     else:
                         body.append(f"let c{i}=q{i}")
-                body.append(f"let last=r{width-1}")
+                if mode != 1:
+                    body.append(f"let last=r{width-1}")
             body.append("return z}")
             text = "\n".join(body)
             yield "mixed", text, cases.full(text)

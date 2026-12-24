@@ -1,0 +1,188 @@
+// Append to indexed.nova. All indices into the tree are event positions.
+// The four columns are independent and indexed in three different orders.
+struct SpanRow {
+    reverse: usize
+    position: usize
+    event: usize
+    best: usize
+}
+
+struct SpanMin {
+    hit: usize
+    name: usize
+}
+
+fn span_merge(a: SpanMin, b: SpanMin) -> SpanMin {
+    var c = a
+    if b.hit < c.hit { c.hit = b.hit }
+    if b.name < c.name { c.name = b.name }
+    return c
+}
+
+// All values are bounded by the number of input bytes plus two. In the
+// driver the input ceiling is 131072 bytes and usize is 64 bits.
+fn span_reserve(events: usize, takes: usize) -> usize {
+    var m = events
+    var h: usize = 0
+    while m > 1 {
+        m = (m + 1) / 2
+        h = h + 1
+    }
+    return events * (h + 1) + takes * (3 * h)
+}
+
+// Stable counting sort by owner. Reuse the atom scratch after typing.
+// ends is first a histogram, then the cursor, finally the exclusive end.
+fn span_group(paths: &Array<Path>, targets: &Array<usize>, roots: &Array<Origin>,
+              ranks: &Array<RankEntry>, ends: &mut Array<usize>,
+              rows: &mut Array<SpanRow>, cap: PathBudget) -> usize {
+    let n = paths.len
+    if rows.len != 0 || ranks.len != n || ends.len != roots.len || cap.rows < n { return n + 1 }
+    var i: usize = 0
+    while i < ends.len {
+        ends[i] = 0
+        i = i + 1
+    }
+    var takes: usize = 0
+    i = 0
+    while i < n {
+        rows.push(SpanRow { reverse: n, position: n, event: n, best: 0 })
+        if paths[i].seen == 1 {
+            let owner = index_owner(paths[i].use, &targets, &roots)
+            if owner != 0 {
+                ends[owner] = ends[owner] + 1
+                if paths[i].take { takes = takes + 1 }
+            }
+        }
+        i = i + 1
+    }
+    var count: usize = 0
+    i = 0
+    while i < ends.len {
+        let start = count
+        count = count + ends[i]
+        ends[i] = start
+        i = i + 1
+    }
+    if span_reserve(count, takes) > cap.visits { return n + 1 }
+    i = 0
+    while i < n {
+        rows[ranks[i].mirror].reverse = i
+        if paths[i].seen == 1 {
+            let owner = index_owner(paths[i].use, &targets, &roots)
+            if owner != 0 {
+                let pos = ends[owner]
+                rows[i].position = pos
+                rows[pos].event = i
+                ends[owner] = pos + 1
+            }
+        }
+        i = i + 1
+    }
+    return count
+}
+
+fn span_end(rows: &Array<SpanRow>, start: usize, stop: usize, last: usize) -> usize {
+    var low = start
+    var high = stop
+    while low < high {
+        let mid = low + (high - low) / 2
+        if rows[mid].event <= last { low = mid + 1 } else { high = mid }
+    }
+    return low
+}
+
+// The leaves need no padding. Every update is a componentwise decrease.
+fn span_insert(tree: &mut Array<SpanMin>, leaf: usize, value: SpanMin) {
+    var i = leaf
+    while i != 0 {
+        tree[i] = span_merge(tree[i], value)
+        i = i / 2
+    }
+}
+
+fn span_query(tree: &Array<SpanMin>, left: usize, right: usize, empty: SpanMin) -> SpanMin {
+    var low = left
+    var high = right
+    var result = empty
+    while low < high {
+        if low % 2 == 1 {
+            result = span_merge(result, tree[low])
+            low = low + 1
+        }
+        if high % 2 == 1 {
+            high = high - 1
+            result = span_merge(result, tree[high])
+        }
+        low = low / 2
+        high = high / 2
+    }
+    return result
+}
+
+// Sweep in decreasing mirror order. The tree contains exactly live events
+// with larger mirror number. The interval imposes the other two inequalities.
+fn span_sweep(stmts: &Array<Stmt>, paths: &mut Array<Path>, targets: &Array<usize>,
+              roots: &Array<Origin>, ranks: &Array<RankEntry>, ends: &Array<usize>,
+              rows: &mut Array<SpanRow>,
+              tree: &mut Array<SpanMin>, count: usize, space: usize) -> bool {
+    let n = paths.len
+    if count > n || tree.len != 0 || space < 2 * count { return false }
+    let empty = SpanMin { hit: n, name: targets.len }
+    while tree.len < 2 * count { tree.push(empty) }
+    var cursor = n
+    while cursor != 0 {
+        cursor = cursor - 1
+        let i = rows[cursor].reverse
+        let pos = rows[i].position
+        if pos == n { continue }
+        let name = targets[paths[i].use] - 1
+        if paths[i].take {
+            let stop = span_end(&rows, pos + 1, ends[name], ranks[i].last)
+            let found = span_query(&tree, count + pos + 1, count + stop, empty)
+            paths[i].hit = found.hit
+            if found.name < stmts[i].at { rows[i].best = found.name }
+        }
+        var value = empty
+        if roots[name].kind == 4 {
+            value.hit = i
+        } else {
+            value.name = name
+        }
+        span_insert(&mut tree, count + pos, value)
+    }
+    return true
+}
+
+fn span_flow(text: String, tokens: &Array<Token>, heads: &Array<Header>,
+             fields: &Array<Field>, stmts: &Array<Stmt>, nodes: &Array<Expr>,
+             targets: &Array<usize>, roots: &mut Array<Origin>, atoms: &mut Array<usize>,
+             paths: &mut Array<Path>, ranks: &mut Array<RankEntry>, rows: &mut Array<SpanRow>,
+             tree: &mut Array<SpanMin>, output: &mut Array<usize>, cap: PathBudget,
+             space: usize) -> RefDecision {
+    var pending = path_classify(text, &tokens, &heads, &fields, &stmts, &nodes, &targets,
+                                &mut roots, &mut atoms, &mut paths, &mut output, cap)
+    if pending.kind == 0 || pending.kind == 9 { return pending }
+    let full = ref_decision(9, 0, 0, 0)
+    if !rank_table(&stmts, &paths, &mut ranks, cap.rows) { return full }
+    let count = span_group(&paths, &targets, &roots, &ranks, &mut atoms, &mut rows, cap)
+    if !span_sweep(&stmts, &mut paths, &targets, &roots, &ranks, &atoms, &mut rows,
+                   &mut tree, count, space) { return full }
+    var winner = path_prefix(&stmts, pending)
+    var i: usize = 0
+    while i < winner {
+        if paths[i].take {
+            let best = rows[i].best
+            if best != 0 {
+                return path_borrow(&paths, &targets, &roots, &mut output, cap, i, best)
+            }
+            let hit = paths[i].hit
+            if hit < paths.len && hit <= winner {
+                winner = hit
+                pending = ref_decision(12, paths[hit].use, 0, 0)
+            }
+        }
+        i = i + 1
+    }
+    return path_finish(&fields, &roots, &paths, &mut output, cap, winner, pending)
+}
