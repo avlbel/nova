@@ -60,6 +60,8 @@ python3 -S scalar_check.py --smoke
 
 [Общая серия измерений](MIXED_COST.md) сопоставляет четыре варианта с Python. [Вторая серия](WHOLE_COST.md) проверяет --push и --places на новых исходниках. Для проверки измерений выполнить `python3 -S whole_summary.py whole-results`. [Восстановление узлов](TRANSFER.md) проверено отдельно через `python3 -S transfer_time.py --match transfer-results`. [Пять ступеней](ARRAY_COST.md) и [сравнение одинаковых текстов](PERSISTENCE.md) разделяют повторный разбор и цену команды. Для [совмещённой установки](STREAM_CYCLE.md) с прямым восстановлением коротких выражений и чтением узлов по одному используйте `python3 -S stream_time.py --install "$out/combined"` в новый каталог. Это отдельный эксперимент.
 
+Для [проверки границ декодера](STREAM_CYCLE.md#границы-декодера) выполнить `python3 -S stream_review.py`. [Контроль одинаковых установок](EARLY.md) повторяется без сборки через `python3 -S early_time.py --match early-results`.
+
 [Проверка условий и повреждённого текста](CONDITIONS.md) описана для первых двух вариантов emit. Для короткой проверки из compiler/bootstrap выполнить `python3 -S emit_check.py --smoke`. Для проверки границы принятия через Clang выполнить `python3 -S emit_mutate.py`.
 
 [Арифметика для одного return](ARITHMETIC.md) собирается через arithmetic_host.py отдельно от установок emit_host.py. Для быстрой проверки выполнить `python3 -S arithmetic_nested.py --count 6 --rows 4`.
