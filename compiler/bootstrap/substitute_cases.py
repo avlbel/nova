@@ -71,3 +71,16 @@ def excluded():
     yield ""
     yield leaf
     yield leaf + "\nfn h(){}\nfn caller(a:&i32,b:&i32)->&i32{return get(a,b)}"
+
+
+def widths():
+    # The function identifier is also a parameter in the caller's local scope.
+    # A direct call and an argument with the same spelling bind differently.
+    for width in (1, 2, 5, 64):
+        fields = ",".join(f"v{i}:&i32" for i in range(width))
+        for index in range(width):
+            leaf = f"fn pick({fields})->&i32" + "{return v" + str(index) + "}"
+            args = ["a"] * width
+            args[index] = "pick"
+            main = "fn outer(a:&i32,pick:&i32)->&i32{return pick(" + ",".join(args) + ")}"
+            yield leaf + "\n" + main, ("ok", ("pick",))

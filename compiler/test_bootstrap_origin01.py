@@ -169,4 +169,5 @@ class ReferenceDiagnostics(TestCase):
         self.assertEqual(run.returncode, 0, run.stderr)
         self.assertIn("frozen 48 {'E_ESCAPE': 16, 'E_TYPE': 8, 'ok': 24}", run.stdout)
         self.assertIn("matrix 4608", run.stdout)
+        self.assertIn("widths 72 {'ok': 72}", run.stdout)
         self.assertIn("outside 26", run.stdout)
