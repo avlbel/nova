@@ -1,0 +1,188 @@
+// Append to flow.nova. One call on bound B3 tables. A root's at field is
+// used as a mark in its own function, never as an argument index.
+fn call_result(text: String, tokens: &Array<Token>, h: Header) -> usize {
+    if h.result == 0 || h.body != h.result + 2 { return 0 }
+    if !spells(text, tokens[h.result], "&") { return 0 }
+    return ref_atom(text, tokens[h.result + 1])
+}
+
+fn call_parameters(text: String, tokens: &Array<Token>, fields: &Array<Field>,
+                   roots: &mut Array<Origin>, atoms: &mut Array<usize>) -> bool {
+    while roots.len < tokens.len {
+        roots.push(origin(0, 0, 0))
+        atoms.push(0)
+    }
+    var i: usize = 0
+    while i < fields.len {
+        let p = fields[i]
+        var kind: usize = 3
+        if p.end != p.begin + 1 {
+            if p.end != p.begin + 2 || !spells(text, tokens[p.begin], "&") { return false }
+            kind = 1
+        }
+        let atom = ref_atom(text, tokens[p.end - 1])
+        if atom == 0 { return false }
+        roots[p.name] = origin(kind, p.name, 0)
+        atoms[p.name] = atom
+        i = i + 1
+    }
+    return true
+}
+
+fn call_start(stmts: &Array<Stmt>, index: usize) -> usize {
+    if index == 0 { return 0 }
+    return stmts[index - 1].one
+}
+
+// Either one return, or if with exactly one return in each arm.
+// Require a fully supported callee before interpreting the caller.
+fn call_summary(text: String, tokens: &Array<Token>, stmts: &Array<Stmt>,
+                nodes: &Array<Expr>, targets: &Array<usize>, roots: &mut Array<Origin>,
+                atoms: &Array<usize>, begin: usize, end: usize, result: usize) -> bool {
+    var i = begin
+    if end == begin + 3 {
+        let s = stmts[i]
+        if s.kind != 5 || s.other != i + 2 || s.finish != end { return false }
+        let c = ref_condition(text, &tokens, &nodes, &targets, &roots, &atoms,
+                              call_start(&stmts, i), s)
+        if c.kind != 1 { return false }
+        i = i + 1
+    } else {
+        if end != begin + 1 { return false }
+    }
+    while i < end {
+        let ret = stmts[i]
+        if ret.kind != 6 || ret.one != call_start(&stmts, i) + 1 { return false }
+        let x = nodes[ret.one - 1]
+        if x.kind != 4 || targets[x.at] == 0 { return false }
+        let name = targets[x.at] - 1
+        if roots[name].kind != 1 || atoms[name] != result { return false }
+        roots[name].at = ret.at
+        i = i + 1
+    }
+    return true
+}
+
+// Only scalar or shared-reference arguments of the same shape. Check all
+// positions, even unused ones, before looking at the callee's return marks.
+fn call_types(text: String, tokens: &Array<Token>, fields: &Array<Field>,
+              nodes: &Array<Expr>, targets: &Array<usize>, roots: &Array<Origin>,
+              atoms: &Array<usize>, h: Header, start: usize) -> RefDecision {
+    let bad = ref_decision(0, 0, 0, 0)
+    var answer = ref_decision(1, 0, 0, 0)
+    var i = h.first
+    while i < h.after {
+        let arg = nodes[start + (i - h.first)]
+        let name = fields[i].name
+        let want = atoms[name]
+        var got: usize = 0
+        var error: usize = 2
+        if roots[name].kind == 1 {
+            if arg.kind != 4 || targets[arg.at] == 0 { return bad }
+            let source = roots[targets[arg.at] - 1]
+            if source.kind != 1 && source.kind != 2 { return bad }
+            got = atoms[source.name]
+            error = 4
+        } else {
+            if arg.kind == 2 { got = ref_literal(text, tokens[arg.at]) }
+            if arg.kind == 4 && targets[arg.at] != 0 {
+                let item = targets[arg.at] - 1
+                if roots[item].kind == 3 { got = atoms[item] }
+            }
+        }
+        if got == 0 { return bad }
+        if got != want && answer.kind == 1 { answer = ref_decision(error, arg.at, want, got) }
+        i = i + 1
+    }
+    return answer
+}
+
+fn substitute_call(text: String, tokens: &Array<Token>, heads: &Array<Header>,
+                   fields: &Array<Field>, stmts: &Array<Stmt>, nodes: &Array<Expr>,
+                   targets: &Array<usize>, roots: &mut Array<Origin>, atoms: &mut Array<usize>,
+                   sources: &mut Array<usize>, limit: usize, room: usize) -> RefDecision {
+    let full = ref_decision(9, 0, 0, 0)
+    let bad = ref_decision(0, 0, 0, 0)
+    if roots.len != 0 || atoms.len != 0 || sources.len != 0 || limit < tokens.len { return full }
+    if heads.len != 2 { return bad }
+    let result = call_result(text, &tokens, heads[0])
+    if result == 0 || call_result(text, &tokens, heads[1]) != result { return bad }
+    if !call_parameters(text, &tokens, &fields, &mut roots, &mut atoms) { return bad }
+
+    var split: usize = 0
+    var site = stmts.len
+    var i: usize = 0
+    while i < stmts.len {
+        let s = stmts[i]
+        if s.one == 0 || s.two != 0 || s.ty != 0 { return bad }
+        if s.at < heads[0].end { split = i + 1 }
+        if nodes[s.one - 1].kind == 11 {
+            if site != stmts.len { return bad }
+            site = i
+        }
+        i = i + 1
+    }
+    if site == stmts.len { return bad }
+    var caller = heads[0]
+    var callee = heads[1]
+    var begin: usize = 0
+    var end = split
+    var low = split
+    var high = stmts.len
+    if site >= split {
+        caller = heads[1]
+        callee = heads[0]
+        begin = split
+        end = stmts.len
+        low = 0
+        high = split
+    }
+    if room < caller.after - caller.first { return full }
+    if !call_summary(text, &tokens, &stmts, &nodes, &targets, &mut roots, &atoms,
+                     low, high, result) { return bad }
+    i = begin
+    while i < site {
+        let s = stmts[i]
+        if s.kind != 2 || nodes[s.one - 1].kind == 7 { return bad }
+        let step = ref_action(text, &tokens, &nodes, &targets, &mut roots, &mut atoms,
+                              call_start(&stmts, i), s, result)
+        if step.kind != 1 { return bad }
+        i = i + 1
+    }
+
+    let call = stmts[site]
+    let ret = stmts[end - 1]
+    if ret.kind != 6 { return bad }
+    if site + 1 != end {
+        if site + 2 != end || call.kind != 2 || ret.one != call.one + 1 { return bad }
+        let alias = call.at + 1
+        let value = nodes[call.one]
+        if targets[alias] != alias + 1 || value.kind != 4 || targets[value.at] != alias + 1 { return bad }
+    }
+    let first = call_start(&stmts, site)
+    let count = nodes[call.one - 1].count
+    if count != callee.after - callee.first + 1 || call.one != first + count + 1 { return bad }
+    let head = nodes[first]
+    if head.kind != 4 || targets[head.at] != callee.name + 1 { return bad }
+    let check = call_types(text, &tokens, &fields, &nodes, &targets, &roots, &atoms,
+                           callee, first + 1)
+    if check.kind != 1 { return check }
+
+    i = callee.first
+    while i < callee.after {
+        if roots[fields[i].name].at != 0 {
+            let arg = nodes[first + 1 + (i - callee.first)]
+            let source = roots[targets[arg.at] - 1]
+            if source.kind == 2 { return ref_decision(5, ret.at, 0, 0) }
+            roots[source.name].at = ret.at
+        }
+        i = i + 1
+    }
+    i = caller.first
+    while i < caller.after {
+        let p = fields[i].name
+        if roots[p].at != 0 { sources.push(p) }
+        i = i + 1
+    }
+    return ref_decision(1, 0, 0, 0)
+}

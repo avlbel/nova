@@ -158,3 +158,16 @@ class ReferenceDiagnostics(TestCase):
         self.assertIn("('pairs', 'E_MOVE'): 16, ('pairs', 'ok'): 16", run.stdout)
         self.assertIn("requests 359 {0: 49, 1: 103, 7: 72, 9: 40, 12: 95}", run.stdout)
         self.assertIn("sha256 fccec1d007f9336d1f896ed7479b6c11639b6c66934b90107570dc192f7d05fe", run.stdout)
+
+    def test_bound_call_substitution(self):
+        run = sp.run(
+            [sys.executable, "-S", LIB / "substitute_check.py", "--smoke"],
+            text=True,
+            capture_output=True,
+            timeout=120,
+        )
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn("frozen 48 {'E_ESCAPE': 16, 'E_TYPE': 8, 'ok': 24}", run.stdout)
+        self.assertIn("matrix 4608", run.stdout)
+        self.assertIn("widths 72 {'ok': 72}", run.stdout)
+        self.assertIn("outside 26", run.stdout)
