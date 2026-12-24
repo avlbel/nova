@@ -32,6 +32,16 @@ def inputs():
         yield f"join-{k}-{copies}", text, answer, group
 
 
+def unit_inputs():
+    import unit_cases
+    for i, (kind, text, answer) in enumerate(unit_cases.paired()):
+        group = "transfer" if kind == "pairs" else "short"
+        yield f"pair-{i // 2 + 1}-{'bad' if i % 2 else 'good'}", text, answer or unit_cases.full(text), group
+    for name, text, answer, group in inputs():
+        if group in ("short", "outside"):
+            yield name, text, answer, group
+
+
 def validate(name, item, source, answer, group):
     assert set(item) == {"sha256", *VARIANTS}
     assert item["sha256"] == sha256(source.encode()).hexdigest()
@@ -41,7 +51,7 @@ def validate(name, item, source, answer, group):
     assert base.compact(data, status) == base.refs.wire(answer)[1].decode(), name
     for key in VARIANTS[1:]:
         expected = answer
-        if group == "outside":
+        if group == "outside" or (group == "transfer" and key.startswith("old-")):
             expected = "profile"
         elif group == "new" and key.startswith("old-"):
             expected = "limit"
@@ -50,10 +60,10 @@ def validate(name, item, source, answer, group):
         assert item[key] == result, (name, key, item[key][0][1][:200])
 
 
-def pilot(root, path):
+def pilot(root, path, corpus):
     assert sorted(os.sched_getaffinity(0)) == [0]
     samples = {}
-    for name, text, answer, group in inputs():
+    for name, text, answer, group in corpus():
         raw = text.encode()
         (root / "q.nova").write_bytes(raw)
         ns, status, data = base.invoke(root, None)
@@ -66,24 +76,24 @@ def pilot(root, path):
         out.write("\n")
 
 
-def eligible(path):
+def eligible(path, unit):
     samples = json.loads(path.read_text())
-    rows = list(inputs())
+    rows = list(unit_inputs() if unit else inputs())
     assert list(samples) == [name for name, *_ in rows]
     for row in rows:
         name, text, *_ = row
         digest, ns = samples[name]
         assert digest == sha256(text.encode()).hexdigest()
         assert type(ns) is int and ns > 0
-        if ns <= 2_000_000_000:
+        if unit or ns <= 2_000_000_000:
             yield row
         else:
             print("excluded", name, ns)
 
 
-def report(save, rounds):
-    cases = list(eligible(save / "pilot.json"))
-    timings, meta = base.read_run(save, rounds, VARIANTS, SEED, cases, validate)
+def report(save, rounds, unit=False):
+    cases = list(eligible(save / "pilot.json", unit))
+    timings, meta = base.read_run(save, rounds, VARIANTS, 2651 if unit else SEED, cases, validate)
     assert meta["cpu"] == [0]
     assert set(meta["binaries"]) == set(meta["bytes"]) == set(VARIANTS[1:])
     for key in VARIANTS[1:]:
@@ -91,7 +101,10 @@ def report(save, rounds):
     groups = defaultdict(list)
     for name, _, _, group in cases:
         groups[group].append(name)
-    assert set(groups) == {"short", "new", "old", "outside"}
+    if unit:
+        assert {k: len(v) for k, v in groups.items()} == {"short": 55, "transfer": 32, "outside": 1}
+    else:
+        assert set(groups) == {"short", "new", "old", "outside"}
     print("counts", {g: len(v) for g, v in groups.items()})
     print("bytes", meta["bytes"])
     print("calls", sum(map(len, timings.values())))
@@ -111,7 +124,7 @@ def report(save, rounds):
                     observations.append((*stats, vs_old, vs_full))
                     if vs_old > 1.10:
                         higher.append((name, round(vs_old, 4)))
-                    if group == "new":
+                    if group in ("new", "transfer"):
                         print(name, order, cc, *(round(x, 5) for x in observations[-1]))
                         if max(vs_old, vs_full) > 0.90:
                             failed.append((name, order, cc))
@@ -136,6 +149,7 @@ def main():
     opt.add_argument("--pilot", type=Path)
     opt.add_argument("--tools", nargs=4, type=Path)
     opt.add_argument("--small", action="store_true")
+    opt.add_argument("--unit", action="store_true")
     args = opt.parse_args()
     if bool(args.tools) != bool(args.new) or bool(args.pilot) != bool(args.new):
         opt.error("supply --tools OLD_GCC OLD_CLANG NEW_GCC NEW_CLANG and --pilot only with --new")
@@ -144,14 +158,14 @@ def main():
         with tempfile.TemporaryDirectory() as work:
             root = Path(work)
             if args.screen:
-                pilot(root, args.screen)
+                pilot(root, args.screen, unit_inputs if args.unit else inputs)
                 return
             assert sorted(os.sched_getaffinity(0)) == [0]
-            rows = list(eligible(args.pilot))
+            rows = list(eligible(args.pilot, args.unit))
             base.run(root, args.new, args.tools, rounds, variants=VARIANTS,
-                     seed=SEED, corpus=lambda: rows, check=validate)
+                     seed=2651 if args.unit else SEED, corpus=lambda: rows, check=validate)
             (args.new / "pilot.json").write_bytes(args.pilot.read_bytes())
-    report(args.new or args.match, rounds)
+    report(args.new or args.match, rounds, args.unit)
 
 
 if __name__ == "__main__":

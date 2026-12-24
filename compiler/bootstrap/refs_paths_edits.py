@@ -17,13 +17,18 @@ def invoke(tool, raw):
     return p.returncode, p.stdout
 
 
-def replay(old, tools, draws):
+def replay(old, tools, draws, unit=False):
     digest = sha256()
     counts = Counter()
     seen = set()
     profile = refs.wire("profile")
     unknown = {refs.wire(k): k for k in ("profile", "bind", "parse", "limit")}
-    for text in path_edits.edits(draws):
+    if unit:
+        import unit_check
+        sources = (call[0] for call, _ in unit_check.edits(draws))
+    else:
+        sources = path_edits.edits(draws)
+    for text in sources:
         if text in seen:
             continue
         seen.add(text)
@@ -45,7 +50,7 @@ def replay(old, tools, draws):
         digest.update(left[1])
     print(
         "seed",
-        path_edits.SEED,
+        2642 if unit else path_edits.SEED,
         "draws",
         draws,
         "unique",
@@ -62,6 +67,7 @@ if __name__ == "__main__":
     opt.add_argument("baseline", type=Path)
     opt.add_argument("tools", type=Path, nargs=2)
     opt.add_argument("--count", type=int, default=12000)
+    opt.add_argument("--unit", action="store_true")
     args = opt.parse_args()
     if args.count < 1:
         opt.error("positive count required")
@@ -69,4 +75,5 @@ if __name__ == "__main__":
         args.baseline.resolve(strict=True),
         [t.resolve(strict=True) for t in args.tools],
         args.count,
+        args.unit,
     )

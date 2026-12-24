@@ -1,0 +1,3204 @@
+{
+  "cpu": [
+    0
+  ],
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "versions": [
+    "gcc (Debian 14.2.0-19) 14.2.0",
+    "Debian clang version 19.1.7 (3+b1)"
+  ],
+  "seed": 2651,
+  "rounds": 32,
+  "revision": "94e8266543ea382599af1227f0bfe96a5cb9c283",
+  "binaries": {
+    "old-gcc": "3001f099e73ccc1cf865286f48726af721ca08f8f4b8719d5f52adff60e85743",
+    "old-clang": "df2fb60ed9475d8ea8a2aff6d57f1daad980df17407c7a620e08fdfa584e2b54",
+    "new-gcc": "25451947dc9d2a68ba645006e33a2db48889911f40df8e27169da3f3b558a9c4",
+    "new-clang": "e1679da5cd2e9df25531383f057a5462b6f8a8f4e5c941568b06b7154fd997ad"
+  },
+  "bytes": {
+    "old-gcc": 119296,
+    "old-clang": 118728,
+    "new-gcc": 127616,
+    "new-clang": 127080
+  },
+  "docs": {
+    "pair-1-good": {
+      "sha256": "e5aca99e8fb5cc986337b3e83d9f9a4ada9995b04e8b80d2a13d74fe1f72ccad",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&i32) -> &i32\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [\n      \"p\"\n    ],\n    \"may_trap\": false,\n    \"unknown_effects\": false,\n    \"placement\": []\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ]
+    },
+    "pair-1-bad": {
+      "sha256": "dd2fdb952bd17158618c21ca29c0c44d79b88bae3a4c1b9aeb2493750c145534",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"2:1\",\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"related\":[]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"2:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"2:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"2:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"2:1\",\"related\":[]}}\n"
+        ]
+      ]
+    },
+    "pair-2-good": {
+      "sha256": "0644c47db614193b7149ce0df88086d320214e0188ed3567c180767794454ec9",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&i32) -> &i32\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [\n      \"p\"\n    ],\n    \"may_trap\": false,\n    \"unknown_effects\": false,\n    \"placement\": []\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ]
+    },
+    "pair-2-bad": {
+      "sha256": "ee84341762c8d3acf58b388e29f5eaa499c4475303275afe7db095c86d83ba8f",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"3:1\",\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"related\":[]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"3:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"3:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"3:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"3:1\",\"related\":[]}}\n"
+        ]
+      ]
+    },
+    "pair-3-good": {
+      "sha256": "e18abaab5ec0f07f9659870015aa51e31dd29ad9283036946496f4a5386bb7a3",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&Array<i32>) -> &i32\",\n    \"reads\": [\n      \"p\"\n    ],\n    \"writes\": [],\n    \"returns_ref_from\": [\n      \"p\"\n    ],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"1:27\",\n        \"type\": \"Array<i32>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ]
+    },
+    "pair-3-bad": {
+      "sha256": "085602bc2801168d370571fafc57f0e6c92ca77b2c3fb95a5ab5b0dc35c665d0",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"3:1\",\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"related\":[]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"3:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"3:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"3:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"3:1\",\"related\":[]}}\n"
+        ]
+      ]
+    },
+    "pair-4-good": {
+      "sha256": "7214148fbfb2255f2bc8922d249d82d3f519d820b8322f28f2ae21b8fe6bcfdc",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"() -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"1:8\",\n        \"type\": \"Array<i32>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"() -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"1:8\",\n        \"type\": \"Array<i32>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"() -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"1:8\",\n        \"type\": \"Array<i32>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[]}}\n"
+        ]
+      ]
+    },
+    "pair-4-bad": {
+      "sha256": "aadf562bd62903dabad84d5403cfc4460899f0a3ee8ca9c78106ee9bd166e2e8",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"3:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"2:7\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"3:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"2:7\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"3:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"2:7\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"pos\":\"3:7\",\"related\":[{\"role\":\"move\",\"pos\":\"2:7\",\"name\":\"a\"}]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"pos\":\"3:7\",\"related\":[{\"role\":\"move\",\"pos\":\"2:7\",\"name\":\"a\"}]}}\n"
+        ]
+      ]
+    },
+    "pair-5-good": {
+      "sha256": "9f244dd0784a6483dca5f3536dcf5a2cffeddf9a9bdd0c214a82764975711d57",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&mut Array<i32>) -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": false,\n    \"unknown_effects\": false,\n    \"placement\": []\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&mut Array<i32>) -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": false,\n    \"unknown_effects\": false,\n    \"placement\": []\n  }\n}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&mut Array<i32>) -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": false,\n    \"unknown_effects\": false,\n    \"placement\": []\n  }\n}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[]}}\n"
+        ]
+      ]
+    },
+    "pair-5-bad": {
+      "sha256": "8300e7cd388846e8f14174a5e5a7c7ec538c1f25e52c91ac2326b32e378d3ab5",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"2:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"1:31\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"2:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"1:31\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"2:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"1:31\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"pos\":\"2:7\",\"related\":[{\"role\":\"move\",\"pos\":\"1:31\",\"name\":\"a\"}]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"pos\":\"2:7\",\"related\":[{\"role\":\"move\",\"pos\":\"1:31\",\"name\":\"a\"}]}}\n"
+        ]
+      ]
+    },
+    "pair-6-good": {
+      "sha256": "18f1af2584bc96e723d9cab36d1fdf3c69b904367344f6790b36c391874a15f0",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&Array<i32>) -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": false,\n    \"unknown_effects\": false,\n    \"placement\": []\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&Array<i32>) -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": false,\n    \"unknown_effects\": false,\n    \"placement\": []\n  }\n}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&Array<i32>) -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": false,\n    \"unknown_effects\": false,\n    \"placement\": []\n  }\n}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[]}}\n"
+        ]
+      ]
+    },
+    "pair-6-bad": {
+      "sha256": "8300e7cd388846e8f14174a5e5a7c7ec538c1f25e52c91ac2326b32e378d3ab5",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"2:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"1:31\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"2:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"1:31\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"2:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"1:31\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"pos\":\"2:7\",\"related\":[{\"role\":\"move\",\"pos\":\"1:31\",\"name\":\"a\"}]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"pos\":\"2:7\",\"related\":[{\"role\":\"move\",\"pos\":\"1:31\",\"name\":\"a\"}]}}\n"
+        ]
+      ]
+    },
+    "pair-7-good": {
+      "sha256": "54f723220a47a54b129ad05a732d39996381947ab3096bf373ec0e6ffd0a3a56",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(bool) -> void\",\n    \"reads\": [\n      \"left\"\n    ],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"1:17\",\n        \"type\": \"Array<i32>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(bool) -> void\",\n    \"reads\": [\n      \"left\"\n    ],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"1:17\",\n        \"type\": \"Array<i32>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(bool) -> void\",\n    \"reads\": [\n      \"left\"\n    ],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"1:17\",\n        \"type\": \"Array<i32>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[]}}\n"
+        ]
+      ]
+    },
+    "pair-7-bad": {
+      "sha256": "b08359e35176dab0d320144cc170e8c9bc06513438d55333d6b28eaf21b61ddd",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"5:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"2:15\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"5:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"2:15\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"5:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"2:15\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"pos\":\"5:7\",\"related\":[{\"role\":\"move\",\"pos\":\"2:15\",\"name\":\"a\"}]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"pos\":\"5:7\",\"related\":[{\"role\":\"move\",\"pos\":\"2:15\",\"name\":\"a\"}]}}\n"
+        ]
+      ]
+    },
+    "pair-8-good": {
+      "sha256": "9b85aae1a6288ac3970016a3fa6c60402dedc3405864495561bae9242f279530",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&bool) -> &bool\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [\n      \"p\"\n    ],\n    \"may_trap\": false,\n    \"unknown_effects\": false,\n    \"placement\": []\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ]
+    },
+    "pair-8-bad": {
+      "sha256": "eb097281ca3237bbaa6359b859df346ccbaf9323057a42cbdb7ad3df47786262",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"2:1\",\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"related\":[]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"2:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"2:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"2:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"2:1\",\"related\":[]}}\n"
+        ]
+      ]
+    },
+    "pair-9-good": {
+      "sha256": "121a09ccc3201328b2f3bd385c4048772a34dab04625ce29c8208cc8e80f8ba4",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&bool) -> &bool\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [\n      \"p\"\n    ],\n    \"may_trap\": false,\n    \"unknown_effects\": false,\n    \"placement\": []\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ]
+    },
+    "pair-9-bad": {
+      "sha256": "0115a4dc23929a98c3b126829d1805aa61e46e0bc11c7cb99ecbba0442f30fc0",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"3:1\",\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"related\":[]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"3:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"3:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"3:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"3:1\",\"related\":[]}}\n"
+        ]
+      ]
+    },
+    "pair-10-good": {
+      "sha256": "31c61929bffcccc4b1262cacc04add63cb640291797362e140bda4ea19b6328b",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&Array<bool>) -> &bool\",\n    \"reads\": [\n      \"p\"\n    ],\n    \"writes\": [],\n    \"returns_ref_from\": [\n      \"p\"\n    ],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"1:29\",\n        \"type\": \"Array<bool>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ]
+    },
+    "pair-10-bad": {
+      "sha256": "b344ce67967581da8c3c10b4fb29808d0db2b7d292606b69d7653b23701c0b6b",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"3:1\",\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"related\":[]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"3:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"3:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"3:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"3:1\",\"related\":[]}}\n"
+        ]
+      ]
+    },
+    "pair-11-good": {
+      "sha256": "da1601e3087cde7ae4723bf50e2d8b267e602234d9cbe785195d725b361e83eb",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"() -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"1:8\",\n        \"type\": \"Array<bool>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"() -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"1:8\",\n        \"type\": \"Array<bool>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"() -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"1:8\",\n        \"type\": \"Array<bool>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[]}}\n"
+        ]
+      ]
+    },
+    "pair-11-bad": {
+      "sha256": "6a621a798654a8a861e1986dde828cbf7dc9a540fd26582721de888ba250517d",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"3:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"2:7\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"3:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"2:7\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"3:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"2:7\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"pos\":\"3:7\",\"related\":[{\"role\":\"move\",\"pos\":\"2:7\",\"name\":\"a\"}]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"pos\":\"3:7\",\"related\":[{\"role\":\"move\",\"pos\":\"2:7\",\"name\":\"a\"}]}}\n"
+        ]
+      ]
+    },
+    "pair-12-good": {
+      "sha256": "090e627bb513ca50022bda84aef877260f226c6e9a529dea06b9d0baf4fc90ba",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&mut Array<bool>) -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": false,\n    \"unknown_effects\": false,\n    \"placement\": []\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&mut Array<bool>) -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": false,\n    \"unknown_effects\": false,\n    \"placement\": []\n  }\n}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&mut Array<bool>) -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": false,\n    \"unknown_effects\": false,\n    \"placement\": []\n  }\n}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[]}}\n"
+        ]
+      ]
+    },
+    "pair-12-bad": {
+      "sha256": "a265ccff7a878cfe23a09d91d7986a6c9b8b2c81f8fbfc613fb2ad04d505d302",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"2:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"1:32\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"2:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"1:32\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"2:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"1:32\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"pos\":\"2:7\",\"related\":[{\"role\":\"move\",\"pos\":\"1:32\",\"name\":\"a\"}]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"pos\":\"2:7\",\"related\":[{\"role\":\"move\",\"pos\":\"1:32\",\"name\":\"a\"}]}}\n"
+        ]
+      ]
+    },
+    "pair-13-good": {
+      "sha256": "b9c87b528c70fdeeeb24a38f380b0cb389b0afdb583cdfe1fc532a9c5912377b",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&Array<bool>) -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": false,\n    \"unknown_effects\": false,\n    \"placement\": []\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&Array<bool>) -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": false,\n    \"unknown_effects\": false,\n    \"placement\": []\n  }\n}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&Array<bool>) -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": false,\n    \"unknown_effects\": false,\n    \"placement\": []\n  }\n}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[]}}\n"
+        ]
+      ]
+    },
+    "pair-13-bad": {
+      "sha256": "a265ccff7a878cfe23a09d91d7986a6c9b8b2c81f8fbfc613fb2ad04d505d302",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"2:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"1:32\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"2:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"1:32\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"2:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"1:32\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"pos\":\"2:7\",\"related\":[{\"role\":\"move\",\"pos\":\"1:32\",\"name\":\"a\"}]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"pos\":\"2:7\",\"related\":[{\"role\":\"move\",\"pos\":\"1:32\",\"name\":\"a\"}]}}\n"
+        ]
+      ]
+    },
+    "pair-14-good": {
+      "sha256": "db495367c02856c399746cd83262ebffc1e7c4214af68406a59de42e626b4bae",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(bool) -> void\",\n    \"reads\": [\n      \"left\"\n    ],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"1:17\",\n        \"type\": \"Array<bool>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(bool) -> void\",\n    \"reads\": [\n      \"left\"\n    ],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"1:17\",\n        \"type\": \"Array<bool>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(bool) -> void\",\n    \"reads\": [\n      \"left\"\n    ],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"1:17\",\n        \"type\": \"Array<bool>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[]}}\n"
+        ]
+      ]
+    },
+    "pair-14-bad": {
+      "sha256": "0abcecb78ca01491e3b03a5b79ebe8cb81851b272a04036bcc9e84bf6d2f9dc4",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"5:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"2:15\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"5:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"2:15\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"5:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"2:15\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"pos\":\"5:7\",\"related\":[{\"role\":\"move\",\"pos\":\"2:15\",\"name\":\"a\"}]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"pos\":\"5:7\",\"related\":[{\"role\":\"move\",\"pos\":\"2:15\",\"name\":\"a\"}]}}\n"
+        ]
+      ]
+    },
+    "pair-15-good": {
+      "sha256": "388174e366b7f4cc5f70a0ea2720fb59318d9f347849be0ef5e8bf50a5a7a50d",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&i32) -> &i32\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [\n      \"p\"\n    ],\n    \"may_trap\": false,\n    \"unknown_effects\": false,\n    \"placement\": []\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ]
+    },
+    "pair-15-bad": {
+      "sha256": "03c6f55ca8824c20ff1e22c1c698e33d6adcff6d371cfcc2d5c0d23b44c46293",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"3:1\",\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"related\":[]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"3:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"3:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"3:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"3:1\",\"related\":[]}}\n"
+        ]
+      ]
+    },
+    "pair-16-good": {
+      "sha256": "90754f83d49adf097e53d3b3ac6d44f3283c277e6513069958c09707df08aff4",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&i32) -> &i32\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [\n      \"p\"\n    ],\n    \"may_trap\": false,\n    \"unknown_effects\": false,\n    \"placement\": []\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ]
+    },
+    "pair-16-bad": {
+      "sha256": "7a45e0877531f6771afb6826ac79039c047f35d89fed7ea1c773a201164b4769",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"4:1\",\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"related\":[]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"4:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"4:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"4:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"4:1\",\"related\":[]}}\n"
+        ]
+      ]
+    },
+    "pair-17-good": {
+      "sha256": "f694a0f316ecc44fccfd33689075e7c44cc0096726ffb1edbb2d9b9e26837470",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&Array<i32>) -> &i32\",\n    \"reads\": [\n      \"p\"\n    ],\n    \"writes\": [],\n    \"returns_ref_from\": [\n      \"p\"\n    ],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"2:27\",\n        \"type\": \"Array<i32>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ]
+    },
+    "pair-17-bad": {
+      "sha256": "3e6b5f1a306b08d8b6ee6934d34d1b75b7d93167b9a6ad528e98d5cb58f4beee",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"4:1\",\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"related\":[]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"4:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"4:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"4:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"4:1\",\"related\":[]}}\n"
+        ]
+      ]
+    },
+    "pair-18-good": {
+      "sha256": "481f40e099b0e837615520c258f6db105025c301b242959da0dacb8fba89d0ab",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"() -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"2:8\",\n        \"type\": \"Array<i32>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"() -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"2:8\",\n        \"type\": \"Array<i32>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"() -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"2:8\",\n        \"type\": \"Array<i32>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[]}}\n"
+        ]
+      ]
+    },
+    "pair-18-bad": {
+      "sha256": "b02262bbea0cb2b1253240220b280fa4116b96341e7e9be15f507671efabc0a1",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"4:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"3:7\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"4:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"3:7\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"4:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"3:7\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"pos\":\"4:7\",\"related\":[{\"role\":\"move\",\"pos\":\"3:7\",\"name\":\"a\"}]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"pos\":\"4:7\",\"related\":[{\"role\":\"move\",\"pos\":\"3:7\",\"name\":\"a\"}]}}\n"
+        ]
+      ]
+    },
+    "pair-19-good": {
+      "sha256": "45bf87f7ac5a4c95a735bf920d3500b1388eafdaa53752afb94ec301fbaf1130",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&mut Array<i32>) -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": false,\n    \"unknown_effects\": false,\n    \"placement\": []\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&mut Array<i32>) -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": false,\n    \"unknown_effects\": false,\n    \"placement\": []\n  }\n}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&mut Array<i32>) -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": false,\n    \"unknown_effects\": false,\n    \"placement\": []\n  }\n}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[]}}\n"
+        ]
+      ]
+    },
+    "pair-19-bad": {
+      "sha256": "387e84abc5f0fce9de137e164451fe9d6984ea88e90ed1762d6abfd6389950d4",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"3:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"2:31\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"3:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"2:31\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"3:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"2:31\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"pos\":\"3:7\",\"related\":[{\"role\":\"move\",\"pos\":\"2:31\",\"name\":\"a\"}]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"pos\":\"3:7\",\"related\":[{\"role\":\"move\",\"pos\":\"2:31\",\"name\":\"a\"}]}}\n"
+        ]
+      ]
+    },
+    "pair-20-good": {
+      "sha256": "97a5b566b1ad919a9edb7abd809617417039ed8950e94670523f85f039ae7414",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&Array<i32>) -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": false,\n    \"unknown_effects\": false,\n    \"placement\": []\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&Array<i32>) -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": false,\n    \"unknown_effects\": false,\n    \"placement\": []\n  }\n}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&Array<i32>) -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": false,\n    \"unknown_effects\": false,\n    \"placement\": []\n  }\n}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[]}}\n"
+        ]
+      ]
+    },
+    "pair-20-bad": {
+      "sha256": "387e84abc5f0fce9de137e164451fe9d6984ea88e90ed1762d6abfd6389950d4",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"3:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"2:31\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"3:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"2:31\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"3:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"2:31\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"pos\":\"3:7\",\"related\":[{\"role\":\"move\",\"pos\":\"2:31\",\"name\":\"a\"}]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"pos\":\"3:7\",\"related\":[{\"role\":\"move\",\"pos\":\"2:31\",\"name\":\"a\"}]}}\n"
+        ]
+      ]
+    },
+    "pair-21-good": {
+      "sha256": "cf45674f6d26dc882893ea596362c9a4382de5207982728398a11408547e7ceb",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(bool) -> void\",\n    \"reads\": [\n      \"left\"\n    ],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"2:17\",\n        \"type\": \"Array<i32>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(bool) -> void\",\n    \"reads\": [\n      \"left\"\n    ],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"2:17\",\n        \"type\": \"Array<i32>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(bool) -> void\",\n    \"reads\": [\n      \"left\"\n    ],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"2:17\",\n        \"type\": \"Array<i32>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[]}}\n"
+        ]
+      ]
+    },
+    "pair-21-bad": {
+      "sha256": "0c2875105cd0366d247719a29d08c0d91dcd87b00570c1ffccda0f6a0e2c1281",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"6:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"3:15\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"6:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"3:15\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"6:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"3:15\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"pos\":\"6:7\",\"related\":[{\"role\":\"move\",\"pos\":\"3:15\",\"name\":\"a\"}]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"pos\":\"6:7\",\"related\":[{\"role\":\"move\",\"pos\":\"3:15\",\"name\":\"a\"}]}}\n"
+        ]
+      ]
+    },
+    "pair-22-good": {
+      "sha256": "65b01bb64d226b245a7b1d0f825e4cbbfa04c1cac8e4e60c29f8fbc55c1e58ff",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&bool) -> &bool\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [\n      \"p\"\n    ],\n    \"may_trap\": false,\n    \"unknown_effects\": false,\n    \"placement\": []\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ]
+    },
+    "pair-22-bad": {
+      "sha256": "54b87b05a36301dffb950ca3be9314547b6c23614ebd29cca92af8a934582b47",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"3:1\",\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"related\":[]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"3:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"3:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"3:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"3:1\",\"related\":[]}}\n"
+        ]
+      ]
+    },
+    "pair-23-good": {
+      "sha256": "03e31e46fc7052eae027f8d08f8cb7aafbd543a81e9a41eaf948dc3ab179fc9e",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&bool) -> &bool\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [\n      \"p\"\n    ],\n    \"may_trap\": false,\n    \"unknown_effects\": false,\n    \"placement\": []\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ]
+    },
+    "pair-23-bad": {
+      "sha256": "cb06ec3d31ca750ae6b066cc67d2f26dc6f1eddcf37e251a157fba400d7b3860",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"4:1\",\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"related\":[]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"4:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"4:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"4:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"4:1\",\"related\":[]}}\n"
+        ]
+      ]
+    },
+    "pair-24-good": {
+      "sha256": "67ae6949e39df53121b7e35632bd3cb29273b8cfe0fa9b4e923753d2d49fac29",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&Array<bool>) -> &bool\",\n    \"reads\": [\n      \"p\"\n    ],\n    \"writes\": [],\n    \"returns_ref_from\": [\n      \"p\"\n    ],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"2:29\",\n        \"type\": \"Array<bool>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"p\"]}}\n"
+        ]
+      ]
+    },
+    "pair-24-bad": {
+      "sha256": "1ffd82162876066d4c15a60ab16807d5108fa9e378195ef6a1a7e3b5de272115",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"4:1\",\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"related\":[]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"4:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"4:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"4:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"4:1\",\"related\":[]}}\n"
+        ]
+      ]
+    },
+    "pair-25-good": {
+      "sha256": "3b72192b56644942e8c3be4077bc2405aff97a3a0d67f847e308a510b125e9ab",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"() -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"2:8\",\n        \"type\": \"Array<bool>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"() -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"2:8\",\n        \"type\": \"Array<bool>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"() -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"2:8\",\n        \"type\": \"Array<bool>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[]}}\n"
+        ]
+      ]
+    },
+    "pair-25-bad": {
+      "sha256": "666c26b6bc2f9cf7a33b032b1b61aae2de66c471ac09b0cad551cad6626796a8",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"4:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"3:7\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"4:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"3:7\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"4:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"3:7\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"pos\":\"4:7\",\"related\":[{\"role\":\"move\",\"pos\":\"3:7\",\"name\":\"a\"}]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"pos\":\"4:7\",\"related\":[{\"role\":\"move\",\"pos\":\"3:7\",\"name\":\"a\"}]}}\n"
+        ]
+      ]
+    },
+    "pair-26-good": {
+      "sha256": "d3a6a0474da2238739af8956b0dbdf6534bcd00f47d29d3eddefd73699cc9369",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&mut Array<bool>) -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": false,\n    \"unknown_effects\": false,\n    \"placement\": []\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&mut Array<bool>) -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": false,\n    \"unknown_effects\": false,\n    \"placement\": []\n  }\n}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&mut Array<bool>) -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": false,\n    \"unknown_effects\": false,\n    \"placement\": []\n  }\n}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[]}}\n"
+        ]
+      ]
+    },
+    "pair-26-bad": {
+      "sha256": "be9354ec8700f70d000dace79345cfb3a487b5e868f8581b2b504de2e5cf62df",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"3:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"2:32\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"3:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"2:32\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"3:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"2:32\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"pos\":\"3:7\",\"related\":[{\"role\":\"move\",\"pos\":\"2:32\",\"name\":\"a\"}]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"pos\":\"3:7\",\"related\":[{\"role\":\"move\",\"pos\":\"2:32\",\"name\":\"a\"}]}}\n"
+        ]
+      ]
+    },
+    "pair-27-good": {
+      "sha256": "a7e9d5dda19b38ffc6be132edf73f6f4a629213b62bd681e61c017b47691e66b",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&Array<bool>) -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": false,\n    \"unknown_effects\": false,\n    \"placement\": []\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&Array<bool>) -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": false,\n    \"unknown_effects\": false,\n    \"placement\": []\n  }\n}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&Array<bool>) -> void\",\n    \"reads\": [],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": false,\n    \"unknown_effects\": false,\n    \"placement\": []\n  }\n}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[]}}\n"
+        ]
+      ]
+    },
+    "pair-27-bad": {
+      "sha256": "be9354ec8700f70d000dace79345cfb3a487b5e868f8581b2b504de2e5cf62df",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"3:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"2:32\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"3:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"2:32\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"3:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"2:32\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"pos\":\"3:7\",\"related\":[{\"role\":\"move\",\"pos\":\"2:32\",\"name\":\"a\"}]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"pos\":\"3:7\",\"related\":[{\"role\":\"move\",\"pos\":\"2:32\",\"name\":\"a\"}]}}\n"
+        ]
+      ]
+    },
+    "pair-28-good": {
+      "sha256": "614e3ca781e44d5b0dd7c459d7533aac9980baa48bd2b252ad42c5aef8bf1a6e",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(bool) -> void\",\n    \"reads\": [\n      \"left\"\n    ],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"2:17\",\n        \"type\": \"Array<bool>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(bool) -> void\",\n    \"reads\": [\n      \"left\"\n    ],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"2:17\",\n        \"type\": \"Array<bool>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(bool) -> void\",\n    \"reads\": [\n      \"left\"\n    ],\n    \"writes\": [],\n    \"returns_ref_from\": [],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"2:17\",\n        \"type\": \"Array<bool>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[]}}\n"
+        ]
+      ]
+    },
+    "pair-28-bad": {
+      "sha256": "759310a1eeded16be835c31f91d523c76f6c4f1ce5b3a8c56cd073f6459bf792",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"6:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"3:15\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"6:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"3:15\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"6:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"related\":[{\"role\":\"move\",\"pos\":\"3:15\",\"name\":\"a\"}]}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"pos\":\"6:7\",\"related\":[{\"role\":\"move\",\"pos\":\"3:15\",\"name\":\"a\"}]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: a\",\"pos\":\"6:7\",\"related\":[{\"role\":\"move\",\"pos\":\"3:15\",\"name\":\"a\"}]}}\n"
+        ]
+      ]
+    },
+    "sibling-only": {
+      "sha256": "4cdcfb5356505dc7759f6366eeb9c259c22f71ba72e4c5fdf22bab26b018efb0",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&i32, bool, bool) -> &i32\",\n    \"reads\": [\n      \"flag\"\n    ],\n    \"writes\": [],\n    \"returns_ref_from\": [\n      \"z\"\n    ],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"2:1\",\n        \"type\": \"Array<i32>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ]
+    },
+    "same-arm": {
+      "sha256": "b896dc05b57360b0dfb5ae65e170aa9a5bd3ba30e6e2c339716e92af4695731c",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"4:15\",\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"5:7\",\"name\":\"r\"}]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:15\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"5:7\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:15\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"5:7\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:15\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"5:7\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:15\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"5:7\",\"name\":\"r\"}]}}\n"
+        ]
+      ]
+    },
+    "before-in-sibling": {
+      "sha256": "d4b12cddc4073ddf2c6639e77901962614e12cfcc9dd7d34d724a57365f8e411",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&i32, bool, bool) -> &i32\",\n    \"reads\": [\n      \"flag\"\n    ],\n    \"writes\": [],\n    \"returns_ref_from\": [\n      \"z\"\n    ],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"2:1\",\n        \"type\": \"Array<i32>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ]
+    },
+    "after-join": {
+      "sha256": "f8f0ea3a76e9630b7c2cb36377a0dad87fa63db5a9cdb96670d897ab2a74f5ea",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"4:15\",\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"5:7\",\"name\":\"r\"}]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:15\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"5:7\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:15\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"5:7\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:15\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"5:7\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:15\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"5:7\",\"name\":\"r\"}]}}\n"
+        ]
+      ]
+    },
+    "then-return": {
+      "sha256": "ab4ece2f684352dadd9c628afc3d7b838e2686c7a360824be1780ce18a2a3f22",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&i32, bool, bool) -> &i32\",\n    \"reads\": [\n      \"flag\"\n    ],\n    \"writes\": [],\n    \"returns_ref_from\": [\n      \"z\"\n    ],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"2:1\",\n        \"type\": \"Array<i32>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ]
+    },
+    "else-return": {
+      "sha256": "e1d2832b3279c50213f49626e9bea2cb77f6a2e896f7f2e72f5ddc542d588b75",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&i32, bool, bool) -> &i32\",\n    \"reads\": [\n      \"flag\"\n    ],\n    \"writes\": [],\n    \"returns_ref_from\": [\n      \"z\"\n    ],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"2:1\",\n        \"type\": \"Array<i32>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ]
+    },
+    "then-escape": {
+      "sha256": "3e199758a1036cbdd20286bdcab47cb87adf5380465dcfab5209cab933a43fe5",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"6:1\",\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"related\":[]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"6:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"6:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"6:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"6:1\",\"related\":[]}}\n"
+        ]
+      ]
+    },
+    "else-escape": {
+      "sha256": "0bfa4880fa5e6e1ef045cd13a03af9c586dcb8827edf0d4603cb68be275799f9",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"4:9\",\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"related\":[]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"4:9\",\"related\":[]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"4:9\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"4:9\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_ESCAPE\",\"message\":\"reference escapes local storage\",\"pos\":\"4:9\",\"related\":[]}}\n"
+        ]
+      ]
+    },
+    "dead-read": {
+      "sha256": "3b6bd0ba19408f07f333ed767436d20a60f8bafb7ea04cd2b74d207d03b43305",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"6:1\",\"code\":\"E_TYPE\",\"message\":\"unreachable statement\",\"related\":[]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_TYPE\",\"message\":\"unreachable statement\",\"pos\":\"6:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_TYPE\",\"message\":\"unreachable statement\",\"pos\":\"6:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_TYPE\",\"message\":\"unreachable statement\",\"pos\":\"6:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_TYPE\",\"message\":\"unreachable statement\",\"pos\":\"6:1\",\"related\":[]}}\n"
+        ]
+      ]
+    },
+    "one-nested-exit": {
+      "sha256": "e20acffaeaa0d96ca3a036a64bf479193542f415db96be2502a0b27c5e9befa1",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"4:15\",\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"6:7\",\"name\":\"r\"}]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:15\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"6:7\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:15\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"6:7\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:15\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"6:7\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:15\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"6:7\",\"name\":\"r\"}]}}\n"
+        ]
+      ]
+    },
+    "all-nested-exit": {
+      "sha256": "3455fda8e9a5336cb53907b3f1395e5247ddf88f3c471460c91c2234a1b65cf2",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&i32, bool, bool) -> &i32\",\n    \"reads\": [\n      \"flag\",\n      \"side\"\n    ],\n    \"writes\": [],\n    \"returns_ref_from\": [\n      \"z\"\n    ],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"2:1\",\n        \"type\": \"Array<i32>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ]
+    },
+    "two-arms": {
+      "sha256": "2abda99c2a44204b92808a3a4bf5fc3b47724f356d296ec5229bc46ab4beaec6",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"4:15\",\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"5:8\",\"name\":\"r\"}]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:15\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"5:8\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:15\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"5:8\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:15\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"5:8\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:15\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"5:8\",\"name\":\"r\"}]}}\n"
+        ]
+      ]
+    },
+    "two-arms-first-exit": {
+      "sha256": "52af4a842031b37f940e96552007512ccac4be1970501da04301733a61cd3c6f",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"5:21\",\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"6:8\",\"name\":\"r\"}]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"5:21\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"6:8\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"5:21\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"6:8\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"5:21\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"6:8\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"5:21\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"6:8\",\"name\":\"r\"}]}}\n"
+        ]
+      ]
+    },
+    "two-arms-both-dead": {
+      "sha256": "51fd89e2e9d3bdb8464026b6c403e6bd6e7fe6328ed0fad4edaf869a8547f935",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"7:1\",\"code\":\"E_TYPE\",\"message\":\"unreachable statement\",\"related\":[]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_TYPE\",\"message\":\"unreachable statement\",\"pos\":\"7:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_TYPE\",\"message\":\"unreachable statement\",\"pos\":\"7:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_TYPE\",\"message\":\"unreachable statement\",\"pos\":\"7:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_TYPE\",\"message\":\"unreachable statement\",\"pos\":\"7:1\",\"related\":[]}}\n"
+        ]
+      ]
+    },
+    "two-arms-move": {
+      "sha256": "7808cfabd7bd8956303bc55e9b50b90b0a9cfa55b2dca84f687e9f16c62967fb",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"5:7\",\"code\":\"E_MOVE\",\"message\":\"use after move: v\",\"related\":[{\"role\":\"move\",\"pos\":\"4:15\",\"name\":\"v\"},{\"role\":\"move\",\"pos\":\"4:28\",\"name\":\"v\"}]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: v\",\"pos\":\"5:7\",\"related\":[{\"role\":\"move\",\"pos\":\"4:15\",\"name\":\"v\"},{\"role\":\"move\",\"pos\":\"4:28\",\"name\":\"v\"}]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: v\",\"pos\":\"5:7\",\"related\":[{\"role\":\"move\",\"pos\":\"4:15\",\"name\":\"v\"},{\"role\":\"move\",\"pos\":\"4:28\",\"name\":\"v\"}]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: v\",\"pos\":\"5:7\",\"related\":[{\"role\":\"move\",\"pos\":\"4:15\",\"name\":\"v\"},{\"role\":\"move\",\"pos\":\"4:28\",\"name\":\"v\"}]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_MOVE\",\"message\":\"use after move: v\",\"pos\":\"5:7\",\"related\":[{\"role\":\"move\",\"pos\":\"4:15\",\"name\":\"v\"},{\"role\":\"move\",\"pos\":\"4:28\",\"name\":\"v\"}]}}\n"
+        ]
+      ]
+    },
+    "repeated-condition": {
+      "sha256": "4cc761167ae9672a36c6e5b726f8c7e9e3a761a282166b8250ceb29ac74dba1b",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"4:15\",\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"5:21\",\"name\":\"r\"}]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:15\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"5:21\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:15\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"5:21\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:15\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"5:21\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:15\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"5:21\",\"name\":\"r\"}]}}\n"
+        ]
+      ]
+    },
+    "literal-false": {
+      "sha256": "e7df9c50a5c42f9a5ddba009513e91ef77306cd78c72d4de104d30f8b92192a3",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"4:16\",\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"5:8\",\"name\":\"r\"}]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:16\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"5:8\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:16\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"5:8\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:16\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"5:8\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:16\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"5:8\",\"name\":\"r\"}]}}\n"
+        ]
+      ]
+    },
+    "copy-continuation": {
+      "sha256": "3a9f8e425dbd5b365d3e22104b4938e541621e22220013ac73d5036dc4daca4c",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"5:15\",\"code\":\"E_BORROW\",\"message\":\"overlapping access through q\",\"related\":[{\"role\":\"binding\",\"pos\":\"4:7\",\"name\":\"q\"},{\"role\":\"use\",\"pos\":\"6:7\",\"name\":\"q\"}]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through q\",\"pos\":\"5:15\",\"related\":[{\"role\":\"binding\",\"pos\":\"4:7\",\"name\":\"q\"},{\"role\":\"use\",\"pos\":\"6:7\",\"name\":\"q\"}]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through q\",\"pos\":\"5:15\",\"related\":[{\"role\":\"binding\",\"pos\":\"4:7\",\"name\":\"q\"},{\"role\":\"use\",\"pos\":\"6:7\",\"name\":\"q\"}]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through q\",\"pos\":\"5:15\",\"related\":[{\"role\":\"binding\",\"pos\":\"4:7\",\"name\":\"q\"},{\"role\":\"use\",\"pos\":\"6:7\",\"name\":\"q\"}]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through q\",\"pos\":\"5:15\",\"related\":[{\"role\":\"binding\",\"pos\":\"4:7\",\"name\":\"q\"},{\"role\":\"use\",\"pos\":\"6:7\",\"name\":\"q\"}]}}\n"
+        ]
+      ]
+    },
+    "declaration-order": {
+      "sha256": "c66dce225886c4188481f9612db0895feaa1768e5b761b1977f5473d3f8a7b1b",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"5:15\",\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"7:8\",\"name\":\"r\"}]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"5:15\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"7:8\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"5:15\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"7:8\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"5:15\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"7:8\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"5:15\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"7:8\",\"name\":\"r\"}]}}\n"
+        ]
+      ]
+    },
+    "copy-sibling": {
+      "sha256": "57f102e2ba69eafd417e8f91554fdcaead75fee8088db455d5664fee63f1004d",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&i32, bool, bool) -> &i32\",\n    \"reads\": [\n      \"flag\"\n    ],\n    \"writes\": [],\n    \"returns_ref_from\": [\n      \"z\"\n    ],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"2:1\",\n        \"type\": \"Array<i32>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ]
+    },
+    "later-same-name": {
+      "sha256": "610e1d6ebbef917b9fbd9bb0b0019064ad260c28a440a391fbf7fde762b9b43e",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&i32, bool, bool) -> &i32\",\n    \"reads\": [\n      \"flag\"\n    ],\n    \"writes\": [],\n    \"returns_ref_from\": [\n      \"z\"\n    ],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"2:1\",\n        \"type\": \"Array<i32>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ]
+    },
+    "later-different-name": {
+      "sha256": "0b1de0281e38e904443618129b291da60a8efc936daa21ac90a5717ed4fb5100",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&i32, bool, bool) -> &i32\",\n    \"reads\": [\n      \"flag\"\n    ],\n    \"writes\": [],\n    \"returns_ref_from\": [\n      \"z\"\n    ],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"2:1\",\n        \"type\": \"Array<i32>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ]
+    },
+    "later-same-name-return": {
+      "sha256": "fca3424c4d047915dbd8577a8d513f7ff5c728bdaedd49008f9809642a205389",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&i32, bool, bool) -> &i32\",\n    \"reads\": [\n      \"flag\"\n    ],\n    \"writes\": [],\n    \"returns_ref_from\": [\n      \"z\"\n    ],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"2:1\",\n        \"type\": \"Array<i32>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ]
+    },
+    "later-sibling-same-name": {
+      "sha256": "2cdbc609a1cbd01fdb01c28d2ff3966449eb35905776c2ec48355750c17ccb06",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&i32, bool, bool) -> &i32\",\n    \"reads\": [\n      \"flag\"\n    ],\n    \"writes\": [],\n    \"returns_ref_from\": [\n      \"z\"\n    ],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"2:1\",\n        \"type\": \"Array<i32>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ]
+    },
+    "later-nested-same-name": {
+      "sha256": "c84349df89d35e51ca3355719a94bc4e5a3e2e4ece7ac388a36c683c3d9848cc",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&i32, bool, bool) -> &i32\",\n    \"reads\": [\n      \"flag\",\n      \"side\"\n    ],\n    \"writes\": [],\n    \"returns_ref_from\": [\n      \"z\"\n    ],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"2:1\",\n        \"type\": \"Array<i32>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ]
+    },
+    "later-nested-different-name": {
+      "sha256": "56d595138399d8324b928b084a7ebd8a06d2d73f1f1f90a04519ceea1ce9a3cd",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&i32, bool, bool) -> &i32\",\n    \"reads\": [\n      \"flag\",\n      \"side\"\n    ],\n    \"writes\": [],\n    \"returns_ref_from\": [\n      \"z\"\n    ],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"2:1\",\n        \"type\": \"Array<i32>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ]
+    },
+    "first-use-in-tail": {
+      "sha256": "a3a32fe88f7da544869b791da2892ec0824fc2ca951ea2a80bb8effe4cce6273",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"4:15\",\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"5:15\",\"name\":\"r\"}]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:15\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"5:15\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:15\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"5:15\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:15\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"5:15\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:15\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"5:15\",\"name\":\"r\"}]}}\n"
+        ]
+      ]
+    },
+    "same-name-used-earlier": {
+      "sha256": "cf3197ffcab95b34b4aedddbd73ae1042f5cdd622e25d546f4dc68a411d0c66e",
+      "python": [
+        [
+          0,
+          "{\n  \"f\": {\n    \"signature\": \"(&i32, bool, bool) -> &i32\",\n    \"reads\": [\n      \"flag\"\n    ],\n    \"writes\": [],\n    \"returns_ref_from\": [\n      \"z\"\n    ],\n    \"may_trap\": true,\n    \"unknown_effects\": false,\n    \"placement\": [\n      {\n        \"site\": \"2:1\",\n        \"type\": \"Array<i32>\",\n        \"above\": null\n      }\n    ]\n  }\n}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"returns_ref_from\":[\"z\"]}}\n"
+        ]
+      ]
+    },
+    "dead-first-live-else": {
+      "sha256": "8c9c1ab5e4cd1317988c03b34664c4bdb4b8e92bde6ed6310bfc15e01e0ed68b",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"4:7\",\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"6:7\",\"name\":\"r\"}]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:7\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"6:7\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:7\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"6:7\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:7\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"6:7\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:7\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"6:7\",\"name\":\"r\"}]}}\n"
+        ]
+      ]
+    },
+    "dead-only": {
+      "sha256": "63f96f2ac758afb5bbfb27d0bec46b61cfa869c0e8a5cd89bc2f09fa2fe48d97",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"6:1\",\"code\":\"E_TYPE\",\"message\":\"unreachable statement\",\"related\":[]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_TYPE\",\"message\":\"unreachable statement\",\"pos\":\"6:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_TYPE\",\"message\":\"unreachable statement\",\"pos\":\"6:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_TYPE\",\"message\":\"unreachable statement\",\"pos\":\"6:1\",\"related\":[]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_TYPE\",\"message\":\"unreachable statement\",\"pos\":\"6:1\",\"related\":[]}}\n"
+        ]
+      ]
+    },
+    "dead-first-live-tail": {
+      "sha256": "e233b3b824070283a17333ab1473ebf740439c371c9fcfebcc5545e7afc137e2",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"4:7\",\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"6:7\",\"name\":\"r\"}]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:7\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"6:7\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:7\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"6:7\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:7\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"6:7\",\"name\":\"r\"}]}}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          0,
+          "{\"prediction\":{\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"pos\":\"4:7\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"},{\"role\":\"use\",\"pos\":\"6:7\",\"name\":\"r\"}]}}\n"
+        ]
+      ]
+    },
+    "invalid-shadow": {
+      "sha256": "04f38b3182364f18d1a1d793ba3c97fd0d0328ec61d09c7723f5b6fde2549135",
+      "python": [
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"4:7\",\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"}]}\n"
+        ]
+      ],
+      "old-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"4:7\",\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"}]}\n"
+        ]
+      ],
+      "old-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"4:7\",\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"}]}\n"
+        ]
+      ],
+      "new-gcc": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"4:7\",\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"}]}\n"
+        ]
+      ],
+      "new-clang": [
+        [
+          2,
+          "{\"unknown\":\"profile\"}\n"
+        ],
+        [
+          1,
+          "{\"source\":\"q.nova\",\"pos\":\"4:7\",\"code\":\"E_BORROW\",\"message\":\"overlapping access through r\",\"related\":[{\"role\":\"borrow\",\"pos\":\"3:7\",\"name\":\"r\"}]}\n"
+        ]
+      ]
+    }
+  }
+}

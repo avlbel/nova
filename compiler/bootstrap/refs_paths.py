@@ -15,7 +15,7 @@ import verify as v
 
 
 def program():
-    names = ("paths.nova", "rank.nova", "indexed.nova", "span.nova")
+    names = ("paths.nova", "rank.nova", "indexed.nova", "span.nova", "unit_moves.nova")
     return loans.program() + "".join((v.HERE / name).read_text() for name in names)
 
 
@@ -101,6 +101,35 @@ def mixed():
         yield text.encode(), answer
 
 
+def pairs(before=False):
+    import unit_cases
+    for group, text, answer in unit_cases.paired():
+        if group == "references":
+            answer = unit_cases.full(text)
+        elif before:
+            answer = None
+        else:
+            assert answer == unit_cases.full(text)
+        yield text.encode(), answer
+
+
+def transfers(smoke):
+    import unit_check
+    for text, _, _, _, answer in unit_check.shapes():
+        assert len(text.encode()) <= refs.LIMIT
+        yield text.encode(), answer
+    for group, text, answer in unit_check.cases.extra():
+        if group == "extra":
+            yield text.encode(), answer
+    yield b"fn nothing(){return}", "profile"
+    yield b"fn f(a:&mut Array<bool>){let b=a\nreturn b}", "profile"
+    if not smoke:
+        for _, text, answer in unit_check.cases.matrix():
+            if answer is not None:
+                assert unit_check.cases.full(text) == answer
+            yield text.encode(), answer
+
+
 def capacity(root, code):
     (root / "lexer.c").write_bytes(code)
     _, text, answer = next(
@@ -135,6 +164,7 @@ def main():
     mode.add_argument("--baseline", nargs=2, type=Path)
     mode.add_argument("--tools", nargs=2, type=Path)
     mode.add_argument("--legacy", nargs=2, type=Path)
+    mode.add_argument("--before-unit", nargs=2, type=Path)
     mode.add_argument("--kits", nargs=2, type=Path)
     args = opt.parse_args()
     with tempfile.TemporaryDirectory() as work:
@@ -144,6 +174,9 @@ def main():
             refs.replay(
                 tools, ((s.encode(), None) for _, s, _ in path.cases.expected())
             )
+            return
+        if args.before_unit:
+            refs.replay([p.resolve(strict=True) for p in args.before_unit], pairs(True))
             return
         if args.legacy:
             tools = [p.resolve(strict=True) for p in args.legacy]
@@ -167,6 +200,8 @@ def main():
         refs.replay(tools, ((s.encode(), answer) for _, s, answer in rows))
         refs.replay(tools, limits())
         refs.replay(tools, extended())
+        refs.replay(tools, pairs())
+        refs.replay(tools, transfers(args.smoke))
         if not args.smoke:
             refs.replay(tools, mixed())
             refs.replay(tools, previous())
