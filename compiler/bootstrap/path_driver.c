@@ -1,17 +1,20 @@
-/* Two declarations use a separate profile. On one function only a
-   profile refusal may enter the second pass, with a fresh visit budget. */
+/* Keep nominal type codes alive for the record pass. The binder and
+   both observers see the same headers and declaration numbers. */
 #include "probe_arrays.h"
 
 static S_RefDecision path_analyze(
-    NString text, Array_0_Token *tokens, Array_0_Header *heads,
+    Array_0_usize *codes, NString text, Array_0_Token *tokens, Array_0_Header *heads,
     Array_0_Field *fields, Array_0_Stmt *stmts, Array_0_Expr *nodes,
     Array_0_usize *targets, Array_0_Origin *roots, Array_0_usize *atoms,
     Array_0_TransferBranch *frames, Array_0_Transfer *events,
     Array_0_usize *payload, S_TransferBudget limits
 ) {
-    if (heads->len==2)
+    if (fn_call_headers(heads))
         return fn_substitute_call(text,tokens,heads,fields,stmts,nodes,
                                   targets,roots,atoms,payload,limits.f_tables,limits.f_output);
+    if (heads->len>1)
+        return fn_record_roots(text,tokens,codes,heads,fields,stmts,nodes,
+                               targets,roots,atoms,payload,limits.f_tables,limits.f_output);
     S_RefDecision d=fn_loan_flow(text,tokens,heads,fields,stmts,nodes,
                               targets,roots,atoms,frames,events,payload,limits);
     if (d.f_kind) return d;
@@ -38,6 +41,7 @@ static S_RefDecision path_analyze(
     return d;
 }
 
+#define REF_KEEP_CODES 1
 #define REF_ANALYZE path_analyze
 #define REF_REPORT fn_report_paths
 #include "refs_driver.c"

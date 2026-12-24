@@ -134,7 +134,7 @@ def summarize(timings, groups, meta):
                             failed.append((name, order, cc))
                 values = list(map(median, zip(*observations, strict=True)))
                 print(group, order, cc, *(round(x, 5) for x in values))
-                if group == "short" and values[3] > 1.10:
+                if group in ("short", "calls") and values[3] > 1.10:
                     failed.append((group, order, cc))
                 if higher:
                     print("over 1.10", order, cc, higher)

@@ -1,9 +1,13 @@
-// Append to loan.nova and substitute.nova. Only the two-function observer
-// returns a nonempty list of parameters from the caller on this path.
+// Use the same predicate when selecting an observer and formatting its answer.
+// In particular, one structure plus one function is an anonymous request.
+fn call_headers(heads: &Array<Header>) -> bool {
+    return heads.len == 2 && heads[0].body != 0 && heads[1].body != 0
+}
+
 fn report_paths(text: String, tokens: &Array<Token>, heads: &Array<Header>,
                 result: RefDecision, payload: &mut Array<usize>, atoms: &mut Array<usize>,
                 out: &mut Array<usize>, cap: usize) -> bool {
-    if heads.len != 2 || result.kind != 1 {
+    if !call_headers(&heads) || result.kind != 1 {
         return report_loan(text, &tokens, result, &mut payload, &mut atoms, &mut out, cap)
     }
     if out.len != 0 || payload.len == 0 || atoms.len < payload.len { return false }
