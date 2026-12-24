@@ -1,0 +1,10 @@
+directed ok
+checked 5000
+checked 10000
+checked 15000
+checked 20000
+checked 25000
+checked 30000
+counts 31155 {'B4_BORROW': 114, 'B4_CHECK': 318, 'B4_CYCLE': 142, 'B4_EMIT': 104, 'B4_INPUT': 1, 'B4_PROFILE': 2318, 'E_RANGE_TYPE': 75, 'E_SYNTAX': 27238, 'ok': 845}
+reasons {'assign': 197, 'assignment_or_call': 823, 'body': 286, 'bound': 65, 'chained_comparison': 140, 'colon': 298, 'comma': 377, 'conditional_binding': 172, 'declaration': 1122, 'dot': 23, 'duplicate': 381, 'empty': 10, 'greater': 78, 'integer_literal': 2, 'left_brace': 1201, 'left_paren': 197, 'less': 31, 'missing_return': 34, 'name': 11852, 'newline': 2040, 'no_declarations': 104, 'overlap': 114, 'record': 4, 'recursive_call': 142, 'right_bracket': 76, 'right_paren': 86, 'shadow': 6, 'signature': 1860, 'size': 1, 'string_literal': 8312, 'type_mismatch': 100, 'unexpected_end': 4, 'unknown_variable': 163, 'unreachable': 9}
+largest 81 sha256 3085cb31ccedcd515a0adfe09e9c0b8522aaa8877ed7a4d28ac525d050e1bdee

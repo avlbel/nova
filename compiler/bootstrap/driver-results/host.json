@@ -1,0 +1,151 @@
+{
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu": [
+    0
+  ],
+  "python": "3.12.14",
+  "cc": [
+    "gcc (Debian 14.2.0-19) 14.2.0",
+    "Debian clang version 19.1.7 (3+b1)"
+  ],
+  "base": "3e6e4f99bde1d46342da8646d0407dc965d335f3",
+  "revision": "6e8d42bd0d7f85a29a928e12fe454591f7ccceb4",
+  "seed": 2241,
+  "rounds": 32,
+  "build": [
+    [
+      "gcc-base",
+      3741144334,
+      135192
+    ],
+    [
+      "gcc-quiet",
+      3193863353,
+      143664
+    ],
+    [
+      "clang-base",
+      2561836156,
+      138992
+    ],
+    [
+      "clang-quiet",
+      3273130429,
+      139288
+    ]
+  ],
+  "docs": {
+    "small": {
+      "size": 32,
+      "source": "b9b5f0d8e7e1cd6fb644d866263b1f6acde37065f772237864aee5f8d703264f",
+      "code": "ok",
+      "c_bytes": 133,
+      "c_hash": "72be179f94ae6be485cbaedfdf1b8af2dfd9426fd3fe6323d91551550097bb63",
+      "error": ""
+    },
+    "parser": {
+      "size": 48709,
+      "source": "2e6a896f520cbd95f3af419a850ce5b9038d686ee22bf2bca50cfca0b6a37e81",
+      "code": "ok",
+      "c_bytes": 133281,
+      "c_hash": "2c5c3a7dd5f7ce2ccc17c7f3a32b6035388f1da938bfc9ded3eb38da1f1b3d4c",
+      "error": ""
+    },
+    "generator": {
+      "size": 125798,
+      "source": "db70b0a56c8de2f8ce4fedfd26b176e324007ed1f65d166c8db5ff0220a3a98b",
+      "code": "ok",
+      "c_bytes": 343538,
+      "c_hash": "cd4d1fb0125e422ca5848363efb0e53d986f69f0ca575eb2243c532e93e1bdf6",
+      "error": ""
+    },
+    "early": {
+      "size": 125799,
+      "source": "e6846888ba74a174cb18692f11bbdb62568fcbc56c4e89ad2dd2b241ef83f67a",
+      "code": "E_SYNTAX",
+      "c_bytes": 0,
+      "c_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "error": "{\"code\":\"E_SYNTAX\",\"reason\":\"name\",\"pos\":\"1:80\",\"span\":[79,80]}\n"
+    },
+    "late": {
+      "size": 125804,
+      "source": "ee77ef7d8c43a0029e660250f6185a684c78661fab2a9c9e841e2e56cc92f875",
+      "code": "E_SYNTAX",
+      "c_bytes": 0,
+      "c_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "error": "{\"code\":\"E_SYNTAX\",\"reason\":\"name\",\"pos\":\"EOF\",\"span\":[125804,125804]}\n"
+    },
+    "range": {
+      "size": 19,
+      "source": "ea24ada0b9a39501fc581ff98439176b6ef1e6b68664bff67e0b9a43999cce5f",
+      "code": "E_RANGE_TYPE",
+      "c_bytes": 0,
+      "c_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "error": "{\"code\":\"E_RANGE_TYPE\",\"reason\":\"empty\",\"pos\":\"1:8\",\"span\":[7,10]}\n"
+    },
+    "loan": {
+      "size": 100,
+      "source": "a5635b35eb548db64eb8d0fd8bfaa1ca18fe15a08b9a00272f7dfdaf8b0faee7",
+      "code": "B4_BORROW",
+      "c_bytes": 0,
+      "c_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "error": "{\"code\":\"B4_BORROW\",\"reason\":\"overlap\",\"pos\":\"2:42\",\"span\":[91,92]}\n"
+    },
+    "loan_end": {
+      "size": 125899,
+      "source": "e89fcb74149a9e8952b4da00d6a8bc99cf2792b150c87e2bf1bf3887e8564037",
+      "code": "B4_BORROW",
+      "c_bytes": 0,
+      "c_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "error": "{\"code\":\"B4_BORROW\",\"reason\":\"overlap\",\"pos\":\"3103:42\",\"span\":[125890,125891]}\n"
+    },
+    "cycle": {
+      "size": 11,
+      "source": "2f2ebb830dc8d7e535760f8b6c4f3d9dd25f42c865b24bdf181b8e5f9623367e",
+      "code": "B4_CYCLE",
+      "c_bytes": 0,
+      "c_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "error": "{\"code\":\"B4_CYCLE\",\"reason\":\"recursive_call\",\"pos\":\"1:4\",\"span\":[3,4]}\n"
+    },
+    "profile": {
+      "size": 31,
+      "source": "f612421bd012f09aba6904b6e7b7234421fa4501f71211295f92b19cfbedf2c7",
+      "code": "B4_PROFILE",
+      "c_bytes": 0,
+      "c_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "error": "{\"code\":\"B4_PROFILE\",\"reason\":\"signature\",\"pos\":\"1:4\",\"span\":[3,7]}\n"
+    },
+    "check": {
+      "size": 23,
+      "source": "0bb6a7ab56b47049a58215b85a1a0715116c387507e68d5814937a6bf67e9c48",
+      "code": "B4_CHECK",
+      "c_bytes": 0,
+      "c_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "error": "{\"code\":\"B4_CHECK\",\"reason\":\"unknown_variable\",\"pos\":\"1:22\",\"span\":[21,22]}\n"
+    },
+    "empty": {
+      "size": 0,
+      "source": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "code": "B4_EMIT",
+      "c_bytes": 0,
+      "c_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "error": "{\"code\":\"B4_EMIT\",\"reason\":\"no_declarations\",\"pos\":null,\"span\":null}\n"
+    },
+    "utf8": {
+      "size": 2,
+      "source": "3c1c36c746e9b9106e77cfc2ede3374d38a883e23fbcd3b20023e326008c5434",
+      "code": "B4_INPUT",
+      "c_bytes": 0,
+      "c_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "error": "{\"code\":\"B4_INPUT\",\"reason\":\"utf8\",\"pos\":null,\"span\":null}\n"
+    },
+    "oversize": {
+      "size": 131073,
+      "source": "8c3f1a6fae47b52bf2eadc82ab4a991bd37ef2281270850ad1b22d06b839ad83",
+      "code": "B4_INPUT",
+      "c_bytes": 0,
+      "c_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "error": "{\"code\":\"B4_INPUT\",\"reason\":\"size\",\"pos\":null,\"span\":null}\n"
+    }
+  }
+}

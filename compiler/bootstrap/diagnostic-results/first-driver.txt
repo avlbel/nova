@@ -1,0 +1,60 @@
+directed ok
+checked 5000
+checked 10000
+checked 15000
+checked 20000
+checked 25000
+checked 30000
+counts 31155 {'B4_CHECK': 318, 'B4_CYCLE': 142, 'B4_EMIT': 104, 'B4_INPUT': 1, 'B4_PROFILE': 2432, 'E_RANGE_TYPE': 75, 'E_SYNTAX': 27238, 'ok': 845}
+reasons {'assign': 197, 'assignment_or_call': 823, 'body': 400, 'bound': 65, 'chained_comparison': 140, 'colon': 298, 'comma': 377, 'conditional_binding': 172, 'declaration': 1122, 'dot': 23, 'duplicate': 381, 'empty': 10, 'greater': 78, 'integer_literal': 2, 'left_brace': 1201, 'left_paren': 197, 'less': 31, 'missing_return': 34, 'name': 11852, 'newline': 2040, 'no_declarations': 104, 'record': 4, 'recursive_call': 142, 'right_bracket': 76, 'right_paren': 86, 'shadow': 6, 'signature': 1860, 'size': 1, 'string_literal': 8312, 'type_mismatch': 100, 'unexpected_end': 4, 'unknown_variable': 163, 'unreachable': 9}
+largest 81 sha256 43ec66ef5ded5a9f09e83a0310576e7e1dfd9c93b1d9de0b683bf1ec5f9f0e4d
+directed ok
+checked 5000
+checked 10000
+checked 15000
+checked 20000
+checked 25000
+checked 30000
+counts 33884 {'B4_CHECK': 939, 'B4_PROFILE': 2995, 'E_RANGE_TYPE': 8, 'E_SYNTAX': 28478, 'ok': 1464}
+reasons {'assign': 1054, 'assignment_or_call': 2307, 'body': 1103, 'bound': 8, 'chained_comparison': 6, 'colon': 1081, 'comma': 2046, 'declaration': 17, 'dot': 8, 'greater': 288, 'integer_literal': 1, 'left_brace': 2808, 'left_paren': 399, 'name': 13152, 'newline': 4363, 'right_bracket': 423, 'right_paren': 526, 'signature': 1892, 'type_mismatch': 372, 'unknown_field': 4, 'unknown_variable': 560, 'unreachable': 2}
+largest 84 sha256 c57af5e2fabb6a12f1e4627876a4dd4de61f4de4b729bb719d6c4d3ffae14347
+directed ok
+checked 5000
+checked 10000
+checked 15000
+checked 20000
+checked 25000
+checked 30000
+counts 33884 {'B4_PROFILE': 3, 'E_RANGE_TYPE': 8, 'E_SYNTAX': 33867, 'ok': 6}
+reasons {'assign': 1073, 'assignment_or_call': 1275, 'bound': 8, 'colon': 1005, 'comma': 2037, 'declaration': 380, 'dot': 8, 'greater': 294, 'left_brace': 3153, 'left_paren': 395, 'less': 288, 'name': 5571, 'newline': 5955, 'right_bracket': 465, 'right_paren': 385, 'signature': 3, 'string_literal': 11583}
+largest 84 sha256 6dbf661d3673f4ef958879dc7f33d9312c0c3e12c7d940b2ccd1cea56da852c9
+directed ok
+checked 5000
+checked 10000
+checked 15000
+checked 20000
+checked 25000
+checked 30000
+counts 33884 {'B4_PROFILE': 79, 'E_RANGE_TYPE': 8, 'E_SYNTAX': 33791, 'ok': 6}
+reasons {'assign': 1054, 'assignment_or_call': 1257, 'bound': 8, 'colon': 1005, 'comma': 2028, 'declaration': 378, 'dot': 8, 'greater': 288, 'left_brace': 3134, 'left_paren': 395, 'less': 288, 'name': 17212, 'newline': 5900, 'right_bracket': 459, 'right_paren': 385, 'signature': 79}
+largest 84 sha256 560dbeb85444018d95e7f3cb4b14e8ca1fc50fcaf9016177edde5f2e0c9ffcdb
+directed ok
+checked 5000
+checked 10000
+checked 15000
+checked 20000
+checked 25000
+checked 30000
+counts 33884 {'B4_CHECK': 447, 'B4_PROFILE': 3548, 'E_RANGE_TYPE': 8, 'E_SYNTAX': 27640, 'ok': 2241}
+reasons {'assign': 1073, 'assignment_or_call': 4173, 'body': 1394, 'bound': 8, 'colon': 1081, 'comma': 1962, 'dot': 8, 'greater': 294, 'integer_literal': 1, 'left_brace': 3134, 'left_paren': 395, 'less': 288, 'name': 13397, 'newline': 897, 'right_bracket': 440, 'right_paren': 498, 'signature': 2154, 'type_mismatch': 324, 'unknown_variable': 120, 'unreachable': 2}
+largest 84 sha256 9e4f26c31acef0b441bc8c2c826cb3399570fe517a6d9862793127fcb9ebf978
+directed ok
+checked 5000
+checked 10000
+checked 15000
+checked 20000
+checked 25000
+checked 30000
+counts 33884 {'B4_CHECK': 8, 'B4_PROFILE': 1101, 'E_RANGE_TYPE': 8, 'E_SYNTAX': 32242, 'ok': 525}
+reasons {'assign': 2, 'body': 459, 'bound': 8, 'colon': 1005, 'comma': 2028, 'declaration': 378, 'dot': 8, 'greater': 294, 'left_brace': 3134, 'left_paren': 395, 'less': 576, 'name': 17338, 'newline': 6240, 'right_bracket': 459, 'right_paren': 385, 'signature': 642, 'type_mismatch': 8}
+largest 79 sha256 bab87c7fe8f35f974e097db5fd5a6397e06d05c226d96c25f2ba2b0ce4419745
