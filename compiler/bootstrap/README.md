@@ -90,6 +90,8 @@ python3 -S scalar_check.py --smoke
 
 [Общая серия измерений](MIXED_COST.md) сопоставляет четыре варианта с Python. [Вторая серия](WHOLE_COST.md) проверяет --push и --places на новых исходниках. Для проверки измерений выполнить `python3 -S whole_summary.py whole-results`. [Восстановление узлов](TRANSFER.md) проверено отдельно через `python3 -S transfer_time.py --match transfer-results`. [Пять ступеней](ARRAY_COST.md) и [сравнение одинаковых текстов](PERSISTENCE.md) разделяют повторный разбор и цену команды. [Совмещённое восстановление](PACKED.md) включено в установку --places. Новая сверка — `python3 -S whole_summary.py --installed installed-results`. Для повторения прежних вариантов со старым декодером нужна история Git с `29e7b8c`.
 
+[Проверка представления Node и старта](NODE_COST.md) — `python3 -S node_report.py node-results`. Слоты не перенесены.
+
 Для [проверки границ декодера](STREAM_CYCLE.md#границы-декодера) выполнить `python3 -S stream_review.py`. [Контроль одинаковых установок](EARLY.md) повторяется без сборки через `python3 -S early_time.py --match early-results`.
 
 [Проверка условий и повреждённого текста](CONDITIONS.md) описана для первых двух вариантов emit. Для короткой проверки из compiler/bootstrap выполнить `python3 -S emit_check.py --smoke`. Для проверки границы принятия через Clang выполнить `python3 -S emit_mutate.py`.
