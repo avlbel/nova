@@ -59,10 +59,11 @@ def schedule(names, rounds, seed=SEED, variants=KEYS):
             yield from jobs if order == "ab" else reversed(jobs)
 
 
-def compact(raw, status):
+def compact(raw, status, *, named=False):
     doc = json.loads(raw)
     if status == 0:
-        item = {"returns_ref_from": doc["f"]["returns_ref_from"]}
+        item = {"function": "f"} if named else {}
+        item["returns_ref_from"] = doc["f"]["returns_ref_from"]
     else:
         assert status == 1 and doc["source"] == "q.nova"
         item = {key: doc[key] for key in ("code", "message", "pos", "related")}
@@ -126,7 +127,8 @@ def fingerprint(response):
     return sha256(json.dumps(response, separators=(",", ":")).encode()).hexdigest()
 
 
-def run(root, save, tools, rounds, *, variants=KEYS, seed=SEED, corpus=inputs, check=validate):
+def run(root, save, tools, rounds, *, variants=KEYS, seed=SEED, corpus=inputs, check=validate,
+        sample=None):
     cpu = sorted(os.sched_getaffinity(0))
     assert len(cpu) == 1 and os.environ.get("PYTHONHASHSEED") == "0"
     bins = {key: p.resolve(strict=True) for key, p in zip(variants[1:], tools, strict=True)}
@@ -146,6 +148,11 @@ def run(root, save, tools, rounds, *, variants=KEYS, seed=SEED, corpus=inputs, c
         bytes={k: p.stat().st_size for k, p in bins.items()},
         docs={},
     )
+    def collect(name, key):
+        if sample is not None:
+            return sample(root, bins.get(key), name)
+        return measure(root, bins.get(key))
+
     docs = meta["docs"]
     texts = {}
     path = root / "q.nova"
@@ -155,7 +162,7 @@ def run(root, save, tools, rounds, *, variants=KEYS, seed=SEED, corpus=inputs, c
         texts[name] = raw
         item = docs[name] = dict(sha256=sha256(raw).hexdigest())
         for key in variants:
-            item[key] = measure(root, bins.get(key))[2]
+            item[key] = collect(name, key)[2]
         check(name, item, text, answer, reason)
     save.mkdir()
     (save / "host.json").write_text(json.dumps(meta, indent=2) + "\n")
@@ -169,7 +176,7 @@ def run(root, save, tools, rounds, *, variants=KEYS, seed=SEED, corpus=inputs, c
                 out.flush()
                 print(*last, flush=True)
             path.write_bytes(texts[name])
-            ns, retry, response = measure(root, bins.get(key))
+            ns, retry, response = collect(name, key)
             assert response == docs[name][key], (name, key, response)
             assert path.read_bytes() == texts[name]
             writer.writerow(

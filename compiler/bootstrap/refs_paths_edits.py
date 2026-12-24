@@ -9,6 +9,7 @@ import subprocess as sp
 import path_cases
 import path_edits
 import refs_check as refs
+import refs_calls
 
 
 def invoke(tool, raw):
@@ -17,13 +18,16 @@ def invoke(tool, raw):
     return p.returncode, p.stdout
 
 
-def replay(old, tools, draws, unit=False):
+def replay(old, tools, draws, unit=False, calls=False):
     digest = sha256()
     counts = Counter()
     seen = set()
     profile = refs.wire("profile")
     unknown = {refs.wire(k): k for k in ("profile", "bind", "parse", "limit")}
-    if unit:
+    if calls:
+        import substitute_check
+        sources = (call[0] for call, _ in substitute_check.edits(draws))
+    elif unit:
         import unit_check
         sources = (call[0] for call, _ in unit_check.edits(draws))
     else:
@@ -41,7 +45,7 @@ def replay(old, tools, draws, unit=False):
         if left[0] == 2:
             counts[unknown[left]] += 1
         else:
-            answer = path_cases.full(text)
+            answer = refs_calls.oracle(text) if calls else path_cases.full(text)
             assert left == refs.wire(answer), (text, left, answer)
             counts["extra" if before == profile else "preserved"] += 1
         digest.update(len(raw).to_bytes(8, "little"))
@@ -50,7 +54,7 @@ def replay(old, tools, draws, unit=False):
         digest.update(left[1])
     print(
         "seed",
-        2642 if unit else path_edits.SEED,
+        2671 if calls else 2642 if unit else path_edits.SEED,
         "draws",
         draws,
         "unique",
@@ -67,7 +71,9 @@ if __name__ == "__main__":
     opt.add_argument("baseline", type=Path)
     opt.add_argument("tools", type=Path, nargs=2)
     opt.add_argument("--count", type=int, default=12000)
-    opt.add_argument("--unit", action="store_true")
+    mode = opt.add_mutually_exclusive_group()
+    mode.add_argument("--unit", action="store_true")
+    mode.add_argument("--calls", action="store_true")
     args = opt.parse_args()
     if args.count < 1:
         opt.error("positive count required")
@@ -76,4 +82,5 @@ if __name__ == "__main__":
         [t.resolve(strict=True) for t in args.tools],
         args.count,
         args.unit,
+        args.calls,
     )

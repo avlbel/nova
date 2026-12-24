@@ -72,12 +72,12 @@ def bounds(smoke):
         yield (text, n, n, 0, 1), flow.LIMIT
 
 
-def edits():
+def edits(draws=30000):
     rng = random.Random(2671)
     choose = rng.choice
     bases = [s for s, _ in chain(cases.frozen(), cases.matrix())]
     seen = set()
-    for i in range(30000):
+    for i in range(draws):
         text = choose(bases)
         if i % 3 == 0:
             at = rng.randrange(len(text))

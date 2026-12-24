@@ -105,6 +105,10 @@ def report(save, rounds, unit=False):
         assert {k: len(v) for k, v in groups.items()} == {"short": 55, "transfer": 32, "outside": 1}
     else:
         assert set(groups) == {"short", "new", "old", "outside"}
+    return summarize(timings, groups, meta)
+
+
+def summarize(timings, groups, meta):
     print("counts", {g: len(v) for g, v in groups.items()})
     print("bytes", meta["bytes"])
     print("calls", sum(map(len, timings.values())))
