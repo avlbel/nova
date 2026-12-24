@@ -2,7 +2,6 @@
 
 from argparse import ArgumentParser
 import csv
-from hashlib import sha256
 import json
 from pathlib import Path
 from statistics import median, quantiles
@@ -16,7 +15,7 @@ import emit_check
 import tree_host
 import tree_compare
 
-ADAPTER = "26a5980458ab324efce360099d6ccd5afee89b3730b158ce322e5042f5e6013f"
+ADAPTER = t.ADAPTER
 KEYS = ("base", "direct", "stream", "both")
 PAIRS = (("both", "base"), ("stream", "base"), ("both", "direct"), ("direct", "base"))
 
@@ -30,7 +29,7 @@ def replace(text, old, new):
 def sequential(direct):
     source = t.candidate()  # Also validates materialize.py before patching it.
     if not direct:
-        source = (t.HERE / "materialize.py").read_text()
+        source = t.reference("materialize.py")
     source = replace(
         source,
         "from syntax01",
@@ -52,8 +51,6 @@ def sequential(direct):
 
 
 def adapter(folder):
-    if sha256((t.HERE / "tree_adapter.py").read_bytes()).hexdigest() != ADAPTER:
-        raise ValueError("review changed tree_adapter.py")
     source = (folder / "tree_adapter.py").read_text()
     return replace(source, 'nodes = list(struct.iter_unpack("=5Q", e))', "nodes = e")
 
@@ -73,7 +70,8 @@ def adapters(folder):
     return dict.fromkeys(("stream", "both"), t.load(path))
 
 
-def install(folder, direct=True):
+def install(folder, direct=True, *, scheduled=True):
+    t.classic(folder, scheduled=scheduled)
     path = folder / "tree_adapter.py"
     source = adapter(folder)
     (folder / "materialize.py").write_text(sequential(direct))
@@ -85,6 +83,7 @@ def build(folder, cc, *, direct_only=False):
 
     cli = whole_host.build(folder, cc)
     if direct_only:
+        t.classic(folder)
         (folder / "materialize.py").write_text(t.candidate())
     else:
         install(folder)
@@ -135,7 +134,7 @@ def check():
             for key in ("stream", "both"):
                 folder = root / (cc + "-" + key)
                 tree_host.build(folder, cc)
-                install(folder, key == "both")
+                install(folder, key == "both", scheduled=False)
                 mod = tree_compare.installed_adapter(folder)
                 text = emit_check.program()
                 assert t.run(mod.Parser, text) == t.run(t.v.Parser, text)

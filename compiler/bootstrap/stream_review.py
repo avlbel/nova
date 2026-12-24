@@ -70,7 +70,7 @@ def audit(mods, reply, empty):
     def observe(key, statements, packed):
         try:
             nodes = (
-                packed if key in ("stream", "both") else list(NODE.iter_unpack(packed))
+                packed if key in ("stream", "both", "installed") else list(NODE.iter_unpack(packed))
             )
             result = mods[key].restore(
                 items, heads, statements, nodes, literals.__getitem__
@@ -98,7 +98,7 @@ def audit(mods, reply, empty):
     totals = Counter()
     for group, where, statements, packed in mutations(stmts, data):
         expected = observe("base", statements, packed)
-        for key in ("direct", "stream", "both"):
+        for key in ("direct", "stream", "both", "installed"):
             assert observe(key, statements, packed) == expected, (group, where, key)
         if expected[0] == "error":
             outcome = "rejected"
@@ -116,6 +116,7 @@ def audit(mods, reply, empty):
 
 def check(root):
     mods = {**stream.t.variants(root), **stream.variants(root)}
+    mods["installed"] = stream.t.load(stream.t.HERE / "materialize.py")
     first = {}
     for cc in ("gcc", "clang"):
         folder = root / cc

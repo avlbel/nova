@@ -50,10 +50,36 @@ def comparison(data, cases, stage, variant, base):
     )
 
 
-def table(folder, arrays=False, stream=False):
+def installation_gate(data, docs):
+    """Report each decision using unrounded paired ratios."""
+    print("GATE hot time RSS")
+    failures = []
+    for suffix in ("", "-clang"):
+        for stage in ("hot", "cli"):
+            for name in docs:
+                times = []
+                for order in ("ab", "ba"):
+                    new = data[stage, order, name, "places" + suffix]
+                    old = data[stage, order, name, "classic" + suffix]
+                    t = paired(new, old, 0)
+                    times.append(t)
+                    if stage == "hot" and name in ("program", "emit"):
+                        rss = paired(new, old, 3)
+                        print("places" + suffix, name, order, f"{t:.5f}", f"{rss:.5f}")
+                        if t > 0.95 or rss > 1:
+                            failures.append((name, suffix, order))
+                if name not in ("early", "bad4096") and min(times) > 1.10:
+                    failures.append((name, suffix, stage))
+    print("failed groups", failures)
+    return not failures
+
+
+def table(folder, arrays=False, stream=False, installed=False):
     keys = tree_time.WITH_ARRAYS if arrays else tree_time.WITH_PLACES
     if stream:
         keys = tree_time.WITH_STREAM
+    if installed:
+        keys = tree_time.WITH_INSTALLED
     env, data = read(folder, keys)
     pairs = [("places", "push"), ("push", "python"), ("places", "python")]
     if arrays:
@@ -65,6 +91,8 @@ def table(folder, arrays=False, stream=False):
             ("both", "places"), ("direct", "places"), ("both", "direct"),
             ("places", "python"), ("both", "python"),
         ]
+    if installed:
+        pairs = [("places", "classic"), ("places", "python"), ("classic", "python")]
     print("BUILD")
     for variant, ns, size in env["build"]:
         print(f"| {variant} | {ns / 1e9:.2f} | {size} |")
@@ -93,6 +121,8 @@ def table(folder, arrays=False, stream=False):
                     cells.append(f"{median(r[field] for r in rows):.5f}")
             print(f"| {case} | {variant} | {' | '.join(cells)} |")
     print("PEAK", max(r[3] for group in data.values() for r in group))
+    if installed:
+        installation_gate(data, env["docs"])
 
 
 if __name__ == "__main__":
@@ -103,5 +133,6 @@ if __name__ == "__main__":
     mode = opt.add_mutually_exclusive_group()
     mode.add_argument("--arrays", action="store_true")
     mode.add_argument("--stream", action="store_true")
+    mode.add_argument("--installed", action="store_true")
     args = opt.parse_args()
-    table(args.folder, args.arrays, args.stream)
+    table(args.folder, args.arrays, args.stream, args.installed)
