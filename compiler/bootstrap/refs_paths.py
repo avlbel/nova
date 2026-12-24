@@ -11,6 +11,7 @@ import loan_check as loans
 import names_check
 import path_check as path
 import refs_check as refs
+import refs_calls as calls
 import verify as v
 
 
@@ -201,6 +202,7 @@ def main():
         refs.replay(tools, limits())
         refs.replay(tools, extended())
         refs.replay(tools, pairs())
+        refs.replay(tools, calls.frozen())
         refs.replay(tools, transfers(args.smoke))
         if not args.smoke:
             refs.replay(tools, mixed())

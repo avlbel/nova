@@ -27,7 +27,10 @@ def expected(answer):
     if answer is None:
         return 2, {"unknown": "profile"}
     if answer[0] == "ok":
-        result = dict(returns_ref_from=list(answer[1]))
+        result = {}
+        if len(answer) == 3:
+            result["function"] = answer[2]
+        result["returns_ref_from"] = list(answer[1])
     else:
         code, pos, message, related = answer
         result = dict(code=code, message=message, pos=pos, related=list(related))
