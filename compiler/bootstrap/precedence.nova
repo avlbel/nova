@@ -48,17 +48,14 @@ fn ref_push(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
     return ref_decision(1, 0, 0, 0)
 }
 
-fn ref_first(text: String, tokens: &Array<Token>, heads: &Array<Header>,
-             fields: &Array<Field>, stmts: &Array<Stmt>, nodes: &Array<Expr>,
-             targets: &Array<usize>, roots: &mut Array<Origin>, atoms: &mut Array<usize>,
-             limit: usize) -> RefDecision {
-    if roots.len != 0 || atoms.len != 0 || limit < tokens.len { return ref_decision(9, 0, 0, 0) }
-    let bad = ref_decision(0, 0, 0, 0)
-    if heads.len != 1 || stmts.len == 0 { return bad }
+fn ref_signature(text: String, tokens: &Array<Token>, heads: &Array<Header>,
+                 fields: &Array<Field>, roots: &mut Array<Origin>, atoms: &mut Array<usize>,
+                 values: bool) -> usize {
+    if heads.len != 1 { return 0 }
     let h = heads[0]
-    if h.result == 0 || h.body != h.result + 2 || !spells(text, tokens[h.result], "&") { return bad }
+    if h.result == 0 || h.body != h.result + 2 || !spells(text, tokens[h.result], "&") { return 0 }
     let result = ref_atom(text, tokens[h.result + 1])
-    if result == 0 { return bad }
+    if result == 0 { return 0 }
     while roots.len < tokens.len {
         roots.push(origin(0, 0, 0))
         atoms.push(0)
@@ -66,62 +63,93 @@ fn ref_first(text: String, tokens: &Array<Token>, heads: &Array<Header>,
     var i: usize = 0
     while i < fields.len {
         let p = fields[i]
-        if !spells(text, tokens[p.begin], "&") { return bad }
-        if p.end == p.begin + 2 {
-            roots[p.name] = origin(1, p.name, 0)
-            atoms[p.name] = ref_atom(text, tokens[p.begin + 1])
+        if values && p.end == p.begin + 1 {
+            // A scalar passed by value is local storage, not a borrowed root.
+            roots[p.name] = origin(3, p.name, 0)
+            atoms[p.name] = ref_atom(text, tokens[p.begin])
         } else {
-            if p.end != p.begin + 5 || !spells(text, tokens[p.begin + 1], "Array") { return bad }
-            roots[p.name] = origin(5, p.name, 0)
-            atoms[p.name] = ref_atom(text, tokens[p.begin + 3])
+            if !spells(text, tokens[p.begin], "&") { return 0 }
+            if p.end == p.begin + 2 {
+                roots[p.name] = origin(1, p.name, 0)
+                atoms[p.name] = ref_atom(text, tokens[p.begin + 1])
+            } else {
+                if p.end != p.begin + 5 || !spells(text, tokens[p.begin + 1], "Array") { return 0 }
+                roots[p.name] = origin(5, p.name, 0)
+                atoms[p.name] = ref_atom(text, tokens[p.begin + 3])
+            }
         }
-        if atoms[p.name] == 0 { return bad }
+        if atoms[p.name] == 0 { return 0 }
         i = i + 1
     }
+    return result
+}
+
+// Check one non-branch instruction. On a successful return, at identifies
+// the parameter declaration. Control flow and error priority belong to the caller.
+fn ref_action(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
+              targets: &Array<usize>, roots: &mut Array<Origin>, atoms: &mut Array<usize>,
+              first: usize, s: Stmt, result: usize) -> RefDecision {
+    let bad = ref_decision(0, 0, 0, 0)
+    if s.one == 0 || s.two != 0 || s.ty != 0 { return bad }
+    if s.kind == 6 {
+        let ref = origin_ref(text, &tokens, &nodes, &targets, &roots, first, s.one)
+        if ref.kind == 0 { return bad }
+        let got = atoms[ref.name]
+        if result != got { return ref_decision(4, nodes[s.one - 1].at, result, got) }
+        if ref.kind == 2 { return ref_decision(5, s.at, 0, 0) }
+        return ref_decision(1, ref.name, 0, 0)
+    }
+    if s.kind == 10 {
+        return ref_push(text, &tokens, &nodes, &targets, &roots, &atoms, first, s)
+    }
+    if s.kind != 1 && s.kind != 2 { return bad }
+    let name = s.at + 1
+    if targets[name] != name + 1 { return bad }
+    let base = nodes[first]
+    if s.one == first + 1 && base.kind == 2 {
+        roots[name] = origin(3, name, 0)
+        atoms[name] = ref_literal(text, tokens[base.at])
+        if atoms[name] == 0 { return bad }
+    } else {
+        if s.one == first + 1 && base.kind == 7 {
+            if base.data != base.at + 4 || !spells(text, tokens[base.at], "Array") { return bad }
+            roots[name] = origin(4, name, 0)
+            atoms[name] = ref_atom(text, tokens[base.at + 2])
+            if atoms[name] == 0 { return bad }
+        } else {
+            if s.kind != 2 { return bad }
+            let ref = origin_ref(text, &tokens, &nodes, &targets, &roots, first, s.one)
+            if ref.kind == 0 { return bad }
+            // Types are read at the root, never at the alias slot.
+            roots[name] = ref
+        }
+    }
+    return ref_decision(1, 0, 0, 0)
+}
+
+fn ref_first(text: String, tokens: &Array<Token>, heads: &Array<Header>,
+             fields: &Array<Field>, stmts: &Array<Stmt>, nodes: &Array<Expr>,
+             targets: &Array<usize>, roots: &mut Array<Origin>, atoms: &mut Array<usize>,
+             limit: usize) -> RefDecision {
+    if roots.len != 0 || atoms.len != 0 || limit < tokens.len { return ref_decision(9, 0, 0, 0) }
+    let bad = ref_decision(0, 0, 0, 0)
+    if stmts.len == 0 { return bad }
+    let result = ref_signature(text, &tokens, &heads, &fields, &mut roots, &mut atoms, false)
+    if result == 0 { return bad }
     var pending = bad
     var j: usize = 0
     var first: usize = 0
     while j < stmts.len {
         let s = stmts[j]
-        if s.one == 0 || s.two != 0 || s.ty != 0 { return bad }
-        let base = nodes[first]
+        let check = ref_action(text, &tokens, &nodes, &targets, &mut roots, &mut atoms,
+                               first, s, result)
+        if check.kind == 0 { return bad }
         if s.kind == 6 {
             if j + 1 != stmts.len { return bad }
-            let ref = origin_ref(text, &tokens, &nodes, &targets, &roots, first, s.one)
-            if ref.kind == 0 { return bad }
             if pending.kind != 0 { return pending }
-            let got = atoms[ref.name]
-            if result != got { return ref_decision(4, nodes[s.one - 1].at, result, got) }
-            if ref.kind == 2 { return ref_decision(5, s.at, 0, 0) }
-            return ref_decision(1, ref.name, 0, 0)
+            return check
         }
-        if s.kind == 10 {
-            let check = ref_push(text, &tokens, &nodes, &targets, &roots, &atoms, first, s)
-            if check.kind == 0 { return bad }
-            if pending.kind == 0 && check.kind != 1 { pending = check }
-        } else {
-            if s.kind != 1 && s.kind != 2 { return bad }
-            let name = s.at + 1
-            if targets[name] != name + 1 { return bad }
-            if s.one == first + 1 && base.kind == 2 {
-                roots[name] = origin(3, name, 0)
-                atoms[name] = ref_literal(text, tokens[base.at])
-                if atoms[name] == 0 { return bad }
-            } else {
-                if s.one == first + 1 && base.kind == 7 {
-                    if base.data != base.at + 4 || !spells(text, tokens[base.at], "Array") { return bad }
-                    roots[name] = origin(4, name, 0)
-                    atoms[name] = ref_atom(text, tokens[base.at + 2])
-                    if atoms[name] == 0 { return bad }
-                } else {
-                    if s.kind != 2 { return bad }
-                    let ref = origin_ref(text, &tokens, &nodes, &targets, &roots, first, s.one)
-                    if ref.kind == 0 { return bad }
-                    // Types are read at the root, never at the alias slot.
-                    roots[name] = ref
-                }
-            }
-        }
+        if pending.kind == 0 && check.kind != 1 { pending = check }
         first = s.one
         j = j + 1
     }

@@ -1,0 +1,103 @@
+// Append to precedence.nova. Preorder statements, bound names, one function.
+// Additional decisions: 6 invalid condition, 7 unreachable, 8 missing return.
+// On success the sources array contains unique parameter declaration tokens.
+// No other status exposes a partial set.
+struct RefBranch {
+    index: usize
+    second: bool
+    yes: bool
+}
+
+fn ref_condition(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
+                 targets: &Array<usize>, roots: &Array<Origin>, atoms: &Array<usize>,
+                 first: usize, s: Stmt) -> RefDecision {
+    let bad = ref_decision(0, 0, 0, 0)
+    if s.one != first + 1 { return bad }
+    let test = nodes[first]
+    var got: usize = 0
+    if test.kind == 2 { got = ref_literal(text, tokens[test.at]) }
+    if test.kind == 4 && targets[test.at] != 0 {
+        let name = targets[test.at] - 1
+        if roots[name].kind == 3 { got = atoms[name] }
+    }
+    if got == 0 { return bad }
+    if got != 2 { return ref_decision(6, test.at, 2, got) }
+    return ref_decision(1, 0, 0, 0)
+}
+
+fn ref_flow(text: String, tokens: &Array<Token>, heads: &Array<Header>,
+            fields: &Array<Field>, stmts: &Array<Stmt>, nodes: &Array<Expr>,
+            targets: &Array<usize>, roots: &mut Array<Origin>, atoms: &mut Array<usize>,
+            frames: &mut Array<RefBranch>, sources: &mut Array<usize>,
+            limit: usize, levels: usize, room: usize) -> RefDecision {
+    let full = ref_decision(9, 0, 0, 0)
+    if roots.len != 0 || atoms.len != 0 || limit < tokens.len { return full }
+    if frames.len != 0 || sources.len != 0 || room < fields.len { return full }
+    let bad = ref_decision(0, 0, 0, 0)
+    let result = ref_signature(text, &tokens, &heads, &fields, &mut roots, &mut atoms, true)
+    if result == 0 { return bad }
+    var pending = bad
+    var depth: usize = 0
+    var exits = false
+    var j: usize = 0
+    var first: usize = 0
+    loop {
+        // Several boundaries can refer to the same instruction, including
+        // the position just beyond the final instruction of the function.
+        if depth != 0 {
+            let top = depth - 1
+            let frame = frames[top]
+            let outer = stmts[frame.index]
+            if !frame.second && j == outer.other {
+                frames[top].yes = exits
+                frames[top].second = true
+                exits = false
+                continue
+            }
+            if j == outer.finish {
+                exits = frame.yes && exits
+                depth = top
+                continue
+            }
+        }
+        if j == stmts.len { break }
+        let s = stmts[j]
+        if exits && pending.kind == 0 { pending = ref_decision(7, s.at, 0, 0) }
+        var check = bad
+        if s.kind == 5 {
+            check = ref_condition(text, &tokens, &nodes, &targets, &roots, &atoms, first, s)
+            if depth >= levels { return full }
+            let entry = RefBranch { index: j, second: false, yes: false }
+            if depth == frames.len {
+                frames.push(entry)
+            } else {
+                frames[depth] = entry
+            }
+            depth = depth + 1
+            exits = false
+        } else {
+            check = ref_action(text, &tokens, &nodes, &targets, &mut roots, &mut atoms,
+                               first, s, result)
+            if s.kind == 6 {
+                exits = true
+                if check.kind == 1 {
+                    // Mark the declaration, never an intermediate alias.
+                    roots[check.at].at = s.at
+                }
+            }
+        }
+        if check.kind == 0 { return bad }
+        if pending.kind == 0 && check.kind != 1 { pending = check }
+        first = s.one
+        j = j + 1
+    }
+    if pending.kind != 0 { return pending }
+    if !exits { return ref_decision(8, heads[0].name - 1, 0, 0) }
+    var p: usize = 0
+    while p < fields.len {
+        let name = fields[p].name
+        if roots[name].at != 0 { sources.push(name) }
+        p = p + 1
+    }
+    return ref_decision(1, 0, 0, 0)
+}
