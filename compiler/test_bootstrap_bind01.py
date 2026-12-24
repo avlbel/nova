@@ -23,6 +23,20 @@ class Binding(TestCase):
                 )
                 self.assertEqual(run.returncode, 0, run.stderr)
 
+    def test_conditional_scopes(self):
+        run = sp.run(
+            [sys.executable, "-S", LIB / "guard_check.py", "--smoke"],
+            text=True,
+            capture_output=True,
+            timeout=180,
+        )
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn("before 6 status 24", run.stdout)
+        self.assertIn("after 6 status 0", run.stdout)
+        self.assertIn("directed 24", run.stdout)
+        self.assertIn("outside 12", run.stdout)
+        self.assertIn("consumer controls 3", run.stdout)
+
     def test_own_source(self):
         source = "".join((LIB / (name + ".nova")).read_text() for name in BIND)
         client = r"""
