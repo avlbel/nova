@@ -108,7 +108,8 @@ class ReferenceDiagnostics(TestCase):
         self.assertEqual(run.returncode, 0, run.stderr)
         self.assertIn("commands 32 {'E_BORROW': 12,", run.stdout)
         self.assertIn("'E_TYPE': 3, 'ok': 13, 'unknown': 1}", run.stdout)
-        self.assertIn("commands 11 {'E_BORROW': 4, 'E_MOVE': 4, 'ok': 1, 'unknown': 2}", run.stdout)
+        self.assertIn("commands 11 {'E_BORROW': 4, 'E_MOVE': 4, 'ok': 3}", run.stdout)
+        self.assertIn("commands 8 {'E_MOVE': 4, 'ok': 3, 'unknown': 1}", run.stdout)
 
     def test_reference_continuation_rank(self):
         run = sp.run(

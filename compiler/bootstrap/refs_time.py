@@ -45,15 +45,15 @@ def inputs():
         yield name, text, answer, reason
 
 
-def schedule(names, rounds):
+def schedule(names, rounds, seed=SEED, variants=KEYS):
     for order in ("ab", "ba"):
-        rng = random.Random(SEED)
+        rng = random.Random(seed)
         for turn in range(rounds):
             texts = list(names)
             rng.shuffle(texts)
             jobs = []
             for name in texts:
-                keys = list(KEYS)
+                keys = list(variants)
                 rng.shuffle(keys)
                 jobs.extend((order, turn, name, key) for key in keys)
             yield from jobs if order == "ab" else reversed(jobs)
@@ -126,43 +126,44 @@ def fingerprint(response):
     return sha256(json.dumps(response, separators=(",", ":")).encode()).hexdigest()
 
 
-def run(root, save, tools, rounds):
+def run(root, save, tools, rounds, *, variants=KEYS, seed=SEED, corpus=inputs, check=validate):
     cpu = sorted(os.sched_getaffinity(0))
     assert len(cpu) == 1 and os.environ.get("PYTHONHASHSEED") == "0"
-    bins = {key: p.resolve(strict=True) for key, p in zip(KEYS[1:], tools, strict=True)}
+    bins = {key: p.resolve(strict=True) for key, p in zip(variants[1:], tools, strict=True)}
     meta = dict(
         cpu=cpu,
         platform=platform.platform(),
         python=sys.version.split()[0],
         versions=[
-            sp.check_output([cc, "--version"], text=True).splitlines()[0] for cc in bins
+            sp.check_output([cc, "--version"], text=True).splitlines()[0] for cc in ('gcc', 'clang')
         ],
-        seed=SEED,
+        seed=seed,
         rounds=rounds,
         revision=sp.check_output(
             ["git", "-C", HERE, "rev-parse", "HEAD"], text=True
         ).strip(),
         binaries={k: sha256(p.read_bytes()).hexdigest() for k, p in bins.items()},
+        bytes={k: p.stat().st_size for k, p in bins.items()},
         docs={},
     )
     docs = meta["docs"]
     texts = {}
     path = root / "q.nova"
-    for name, text, answer, reason in inputs():
+    for name, text, answer, reason in corpus():
         raw = text.encode()
         path.write_bytes(raw)
         texts[name] = raw
         item = docs[name] = dict(sha256=sha256(raw).hexdigest())
-        for key in KEYS:
+        for key in variants:
             item[key] = measure(root, bins.get(key))[2]
-        validate(name, item, text, answer, reason)
+        check(name, item, text, answer, reason)
     save.mkdir()
     (save / "host.json").write_text(json.dumps(meta, indent=2) + "\n")
     with (save / "run.csv").open("x", newline="") as out:
         writer = csv.writer(out, lineterminator="\n")
         writer.writerow(FIELDS)
         last = None
-        for order, turn, name, key in schedule(texts, rounds):
+        for order, turn, name, key in schedule(texts, rounds, seed, variants):
             if last != (order, turn):
                 last = order, turn
                 out.flush()
@@ -185,23 +186,19 @@ def run(root, save, tools, rounds):
             )
 
 
-def read(save, rounds):
+def read_run(save, rounds, variants, seed, cases, check):
     meta = json.loads((save / "host.json").read_text())
-    assert len(meta["cpu"]) == 1 and (meta["seed"], meta["rounds"]) == (SEED, rounds)
+    assert len(meta["cpu"]) == 1 and (meta["seed"], meta["rounds"]) == (seed, rounds)
     docs = meta["docs"]
-    groups = defaultdict(list)
-    for name, text, answer, reason in inputs():
-        validate(name, docs[name], text, answer, reason)
-        group = "retry" if reason else "ok" if answer[0] == "ok" else "error"
-        groups[group].append(name)
-    assert [len(groups[g]) for g in ("ok", "error", "retry")] == [12, 20, 4]
-    names = [name for name, *_ in inputs()]
+    for name, text, answer, reason in cases:
+        check(name, docs[name], text, answer, reason)
+    names = [name for name, *_ in cases]
     assert list(docs) == names
     timings = defaultdict(list)
     with (save / "run.csv").open() as src:
         reader = csv.reader(src)
         assert next(reader) == FIELDS
-        for event, row in zip(schedule(names, rounds), reader, strict=True):
+        for event, row in zip(schedule(names, rounds, seed, variants), reader, strict=True):
             assert row[:4] == list(map(str, event)) and len(row) == len(FIELDS)
             order, turn, name, key = event
             ns, retry = map(int, row[4:6])
@@ -211,7 +208,18 @@ def read(save, rounds):
             bucket = timings[order, name, key]
             assert len(bucket) == turn
             bucket.append((ns, retry))
-    return groups, timings, docs
+    return timings, meta
+
+
+def read(save, rounds):
+    cases = list(inputs())
+    timings, meta = read_run(save, rounds, KEYS, SEED, cases, validate)
+    groups = defaultdict(list)
+    for name, _, answer, reason in cases:
+        group = "retry" if reason else "ok" if answer[0] == "ok" else "error"
+        groups[group].append(name)
+    assert [len(groups[g]) for g in ("ok", "error", "retry")] == [12, 20, 4]
+    return groups, timings, meta["docs"]
 
 
 def messages(groups, docs):
