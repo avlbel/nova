@@ -17,20 +17,6 @@
 
 enum { INPUT = EMIT_MODE >= 12 ? 131072 : 65536, OUTPUT = 32 * INPUT + 256 };
 
-static bool valid_utf8(const uint8_t *p, size_t n) {
-    for (size_t i = 0; i < n;) {
-        unsigned b = p[i++];
-        if (b < 128) continue;
-        if (b < 194 || b > 244) return false;
-        size_t k = b < 224 ? 1 : b < 240 ? 2 : 3;
-        if (k > n-i) return false;
-        if ((b == 224 && p[i] < 160) || (b == 237 && p[i] >= 160) ||
-            (b == 240 && p[i] < 144) || (b == 244 && p[i] >= 144)) return false;
-        while (k--) if ((p[i++] & 192) != 128) return false;
-    }
-    return true;
-}
-
 static int compile(NString text, size_t capacity, bool diagnostics) {
     int code = 2;
     const size_t n = text.len;

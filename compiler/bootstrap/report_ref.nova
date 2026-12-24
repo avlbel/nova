@@ -1,0 +1,147 @@
+// Append to moves.nova. Only validated identifier tokens (ASCII letters,
+// digits and underscore) and fixed strings are allowed in JSON strings.
+// A false result invalidates the entire buffer, including any prefix.
+fn report_text(out: &mut Array<usize>, cap: usize, value: String) -> bool {
+    if value.byte_len > cap - out.len { return false }
+    var i: usize = 0
+    while i < value.byte_len {
+        out.push(value.byte(i))
+        i = i + 1
+    }
+    return true
+}
+
+fn report_number(out: &mut Array<usize>, cap: usize, value: usize) -> bool {
+    var place: usize = 1
+    while place <= value / 10 { place = place * 10 }
+    while place > 0 {
+        if out.len >= cap { return false }
+        out.push(48 + value / place % 10)
+        place = place / 10
+    }
+    return true
+}
+
+fn report_pos(out: &mut Array<usize>, cap: usize, site: Token) -> bool {
+    return (report_number(&mut out, cap, site.line) &&
+           report_text(&mut out, cap, ":") && report_number(&mut out, cap, site.column))
+}
+
+fn report_id(out: &mut Array<usize>, cap: usize, text: String, t: Token) -> bool {
+    return report_text(&mut out, cap, text.slice_bytes(t.start, t.end))
+}
+
+fn report_before(text: String, a: Token, b: Token) -> bool {
+    var i = a.start
+    var j = b.start
+    while i < a.end && j < b.end {
+        let x = text.byte(i)
+        let y = text.byte(j)
+        if x != y { return x < y }
+        i = i + 1
+        j = j + 1
+    }
+    return i == a.end
+}
+
+// Merge declaration indices using the now-dead atom table. Never sort
+// transfer witnesses: their source order is part of the diagnostic.
+fn report_sort(text: String, tokens: &Array<Token>, data: &mut Array<usize>,
+               scratch: &mut Array<usize>) {
+    var width: usize = 1
+    let size = data.len
+    while width < size {
+        var begin: usize = 0
+        while begin + width < size {
+            let split = begin + width
+            var end = split + width
+            if end > size { end = size }
+            var left = begin
+            var right = split
+            var k = begin
+            while k < end {
+                if right == end || (left < split && report_before(text, tokens[data[left]], tokens[data[right]])) {
+                    scratch[k] = data[left]
+                    left = left + 1
+                } else {
+                    scratch[k] = data[right]
+                    right = right + 1
+                }
+                k = k + 1
+            }
+            k = begin
+            while k < end {
+                data[k] = scratch[k]
+                k = k + 1
+            }
+            begin = end
+        }
+        width = width * 2
+    }
+}
+
+fn report_atom(out: &mut Array<usize>, cap: usize, atom: usize, ref: bool) -> bool {
+    if ref && !report_text(&mut out, cap, "&") { return false }
+    if atom == 1 { return report_text(&mut out, cap, "i32") }
+    if atom == 2 { return report_text(&mut out, cap, "bool") }
+    return false
+}
+
+fn report_error(out: &mut Array<usize>, cap: usize, text: String,
+                t: Token, result: RefDecision) -> bool {
+    let kind = result.kind
+    if kind == 12 {
+        return (report_text(&mut out, cap, "E_MOVE\",\"message\":\"use after move: ") &&
+               report_id(&mut out, cap, text, t))
+    }
+    if kind == 5 {
+        return report_text(&mut out, cap, "E_ESCAPE\",\"message\":\"reference escapes local storage")
+    }
+    if kind == 3 {
+        return report_text(&mut out, cap, "E_MUT\",\"message\":\"immutable destination")
+    }
+    if !report_text(&mut out, cap, "E_TYPE\",\"message\":\"") { return false }
+    if kind == 7 { return report_text(&mut out, cap, "unreachable statement") }
+    if kind == 8 { return report_text(&mut out, cap, "missing return") }
+    if kind != 2 && kind != 4 && kind != 6 { return false }
+    return (report_text(&mut out, cap, "expected ") &&
+           report_atom(&mut out, cap, result.want, kind == 4) &&
+           report_text(&mut out, cap, ", got ") && report_atom(&mut out, cap, result.got, kind == 4))
+}
+
+// Entry after a defined prediction. payload and atoms are consumed here.
+fn report_ref(text: String, tokens: &Array<Token>, result: RefDecision,
+              payload: &mut Array<usize>, atoms: &mut Array<usize>,
+              out: &mut Array<usize>, cap: usize) -> bool {
+    if out.len != 0 || atoms.len < payload.len { return false }
+    let success = result.kind == 1
+    if success {
+        report_sort(text, &tokens, &mut payload, &mut atoms)
+        if !report_text(&mut out, cap, "{\"prediction\":{\"returns_ref_from\":[") { return false }
+    } else {
+        let t = tokens[result.at]
+        if !report_text(&mut out, cap, "{\"prediction\":{\"code\":\"") { return false }
+        if !report_error(&mut out, cap, text, t, result) { return false }
+        if !report_text(&mut out, cap, "\",\"pos\":\"") { return false }
+        if !report_pos(&mut out, cap, t) { return false }
+        if !report_text(&mut out, cap, "\",\"related\":[") { return false }
+    }
+    var i: usize = 0
+    while i < payload.len {
+        let item = tokens[payload[i]]
+        if i != 0 && !report_text(&mut out, cap, ",") { return false }
+        if success {
+            if !report_text(&mut out, cap, "\"") { return false }
+            if !report_id(&mut out, cap, text, item) { return false }
+            if !report_text(&mut out, cap, "\"") { return false }
+        } else {
+            if !report_text(&mut out, cap, "{\"role\":\"move\",\"pos\":\"") { return false }
+            if !report_pos(&mut out, cap, item) { return false }
+            if !report_text(&mut out, cap, "\",\"name\":\"") { return false }
+            if !report_id(&mut out, cap, text, item) { return false }
+            if !report_text(&mut out, cap, "\"}") { return false }
+        }
+        i = i + 1
+    }
+    return report_text(&mut out, cap, "]}}\n")
+}
