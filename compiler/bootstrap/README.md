@@ -92,6 +92,8 @@ python3 -S scalar_check.py --smoke
 
 [Проверка представления Node и старта](NODE_COST.md) — `python3 -S node_report.py node-results`. Слоты не перенесены.
 
+[Условные привязки в if и while](GUARD_BIND.md) проверяются отдельно через `python3 -S guard_check.py --smoke`. Установка --places пока отвергает эти условия.
+
 Для [проверки границ декодера](STREAM_CYCLE.md#границы-декодера) выполнить `python3 -S stream_review.py`. [Контроль одинаковых установок](EARLY.md) повторяется без сборки через `python3 -S early_time.py --match early-results`.
 
 [Проверка условий и повреждённого текста](CONDITIONS.md) описана для первых двух вариантов emit. Для короткой проверки из compiler/bootstrap выполнить `python3 -S emit_check.py --smoke`. Для проверки границы принятия через Clang выполнить `python3 -S emit_mutate.py`.
