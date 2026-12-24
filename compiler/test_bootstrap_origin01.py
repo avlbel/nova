@@ -173,3 +173,15 @@ class ReferenceDiagnostics(TestCase):
         self.assertIn("matrix 4608", run.stdout)
         self.assertIn("widths 72 {'ok': 72}", run.stdout)
         self.assertIn("outside 26", run.stdout)
+
+    def test_record_selectors(self):
+        run = sp.run(
+            [sys.executable, "-S", LIB / "record_roots_check.py", "--smoke"],
+            text=True,
+            capture_output=True,
+            timeout=120,
+        )
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn("directed 11 {'E_TYPE': 4, 'ok': 7}", run.stdout)
+        self.assertIn("matrix 4608", run.stdout)
+        self.assertIn("outside 29 {'outside': 29}", run.stdout)
