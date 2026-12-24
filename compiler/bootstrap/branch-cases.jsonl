@@ -26,3 +26,7 @@
 {"id":"both-exit","source":"fn f(z:&i32,a:&i32,flag:bool)->&i32{\nlet v=Array<i32>()\nif flag{let b=v\nreturn z}else{let c=v\nreturn a}\nlet t=v\nreturn a\n}","expect":["E_TYPE","6:1","unreachable statement",[]]}
 {"id":"literal-live","source":"fn f(z:&i32,a:&i32,flag:bool)->&i32{\nlet v=Array<i32>()\nif false{let b=v}\nlet t=v\nreturn a\n}","expect":["E_MOVE","4:7","use after move: v",[{"role":"move","pos":"3:16","name":"v"}]]}
 {"id":"shared","source":"fn f(z:&i32,a:&i32,flag:bool)->&i32{\nif flag{let q=z}\nlet r=z\nreturn r\n}","expect":["ok",["z"]]}
+{"id":"select-true-refs","source":"fn f(z:&i32,a:&i32)->&i32{\nif true{return z}else{return a}\n}","expect":["ok",["a","z"]]}
+{"id":"select-false-refs","source":"fn f(z:&i32,a:&i32)->&i32{\nif false{return z}else{return a}\n}","expect":["ok",["a","z"]]}
+{"id":"literal-missing-refs","source":"fn f(z:&i32,a:&i32)->&i32{\nif true{return a}\n}","expect":["E_TYPE","1:1","missing return",[]]}
+{"id":"else-escape-refs","source":"fn f(z:&i32,a:&i32)->&i32{\nlet x=1\nif true{return z}else{return &x}\n}","expect":["E_ESCAPE","3:23","reference escapes local storage",[]]}
