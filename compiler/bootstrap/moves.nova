@@ -1,0 +1,207 @@
+// Append to flow.nova. Separate observer, including *local* Array transfers.
+// A successful prediction says nothing about placement or general B4 admission.
+struct Transfer {
+    name: usize
+    at: usize
+    active: bool
+}
+
+struct TransferBranch {
+    index: usize
+    second: bool
+    yes: bool
+    begin: usize
+    split: usize
+}
+
+struct TransferBudget {
+    tables: usize
+    levels: usize
+    entries: usize
+    visits: usize
+    output: usize
+}
+
+// Each entry belongs to a distinct transfer, in source order. On a
+// successful prefix no new transfer can target an already moved binding.
+// Consequently clearing an arm cannot destroy a flag inherited at entry.
+// Zero name is a permanent exclusion, inactive entries with a name are
+// suspended while the sibling arm is being visited.
+fn transfer_range(events: &mut Array<Transfer>, roots: &mut Array<Origin>,
+                  begin: usize, end: usize, resume: bool, drop: bool) {
+    var i = begin
+    while i < end {
+        let name = events[i].name
+        if name != 0 {
+            events[i].active = resume
+            if resume {
+                roots[name].at = events[i].at
+            } else {
+                roots[name].at = 0
+                if drop { events[i].name = 0 }
+            }
+        }
+        i = i + 1
+    }
+}
+
+// Report all reaching sites, not just the one used as a nonzero flag.
+// Check the actual output length before writing a single token number.
+fn transfer_sites(events: &Array<Transfer>, name: usize,
+                  output: &mut Array<usize>, room: usize) -> bool {
+    var count: usize = 0
+    var i: usize = 0
+    while i < events.len {
+        let event = events[i]
+        if event.active && event.name == name { count = count + 1 }
+        i = i + 1
+    }
+    if count > room { return false }
+    i = 0
+    while i < events.len {
+        let event = events[i]
+        if event.active && event.name == name { output.push(event.at) }
+        i = i + 1
+    }
+    return true
+}
+
+fn transfer_flow(text: String, tokens: &Array<Token>, heads: &Array<Header>,
+                 fields: &Array<Field>, stmts: &Array<Stmt>, nodes: &Array<Expr>,
+                 targets: &Array<usize>, roots: &mut Array<Origin>, atoms: &mut Array<usize>,
+                 frames: &mut Array<TransferBranch>, events: &mut Array<Transfer>,
+                 output: &mut Array<usize>, cap: TransferBudget) -> RefDecision {
+    let full = ref_decision(9, 0, 0, 0)
+    if roots.len != 0 || atoms.len != 0 || cap.tables < tokens.len { return full }
+    if frames.len != 0 || events.len != 0 || output.len != 0 { return full }
+    if cap.output < fields.len { return full }
+    let bad = ref_decision(0, 0, 0, 0)
+    let result = ref_signature(text, &tokens, &heads, &fields, &mut roots, &mut atoms, true)
+    if result == 0 { return bad }
+    var pending = bad
+    var visits = cap.visits
+    var depth: usize = 0
+    var exits = false
+    var borrowed = false
+    var moved = false
+    var j: usize = 0
+    var first: usize = 0
+    loop {
+        if depth != 0 {
+            let top = depth - 1
+            let frame = frames[top]
+            let outer = stmts[frame.index]
+            if !frame.second && j == outer.other {
+                if pending.kind == 0 {
+                    let split = events.len
+                    let cost = split - frame.begin
+                    if cost > visits { return full }
+                    visits = visits - cost
+                    transfer_range(&mut events, &mut roots, frame.begin, split, false, exits)
+                }
+                frames[top].yes = exits
+                frames[top].second = true
+                frames[top].split = events.len
+                exits = false
+                continue
+            }
+            if j == outer.finish {
+                if pending.kind == 0 {
+                    if exits {
+                        let stop = events.len
+                        let drop = stop - frame.split
+                        if drop > visits { return full }
+                        visits = visits - drop
+                        transfer_range(&mut events, &mut roots, frame.split, stop, false, true)
+                    }
+                    if !frame.yes {
+                        let cost = frame.split - frame.begin
+                        if cost > visits { return full }
+                        visits = visits - cost
+                        transfer_range(&mut events, &mut roots, frame.begin, frame.split, true, false)
+                    }
+                }
+                exits = frame.yes && exits
+                depth = top
+                continue
+            }
+        }
+        if j == stmts.len { break }
+        let s = stmts[j]
+        if exits && pending.kind == 0 { pending = ref_decision(7, s.at, 0, 0) }
+        if s.one == 0 || s.two != 0 || s.ty != 0 { return bad }
+        var check = bad
+        if s.kind == 5 {
+            check = ref_condition(text, &tokens, &nodes, &targets, &roots, &atoms, first, s)
+            if depth >= cap.levels { return full }
+            let entry = TransferBranch { index: j, second: false, yes: false,
+                                         begin: events.len, split: events.len }
+            if depth == frames.len {
+                frames.push(entry)
+            } else {
+                frames[depth] = entry
+            }
+            depth = depth + 1
+            exits = false
+        } else {
+            // In the supported grammar an owner read is always the first
+            // node: transfer, push receiver, or base of a borrowed element.
+            let base = nodes[first]
+            var src: usize = 0
+            if base.kind == 4 && targets[base.at] != 0 {
+                let name = targets[base.at] - 1
+                if roots[name].kind == 4 { src = name }
+            }
+            let binding = s.kind == 1 || s.kind == 2
+            let take = binding && src != 0 && s.one == first + 1
+            if take {
+                let dest = s.at + 1
+                if targets[dest] != dest + 1 { return bad }
+                roots[dest] = origin(4, dest, 0)
+                atoms[dest] = atoms[src]
+                moved = true
+                check = ref_decision(1, 0, 0, 0)
+            } else {
+                check = ref_action(text, &tokens, &nodes, &targets, &mut roots, &mut atoms,
+                                   first, s, result)
+                if binding && src != 0 { borrowed = true }
+            }
+            // Liveness of named element references is outside this pass.
+            if moved && borrowed { return bad }
+            if check.kind == 0 { return bad }
+            if pending.kind == 0 && src != 0 {
+                if roots[src].at != 0 {
+                    pending = ref_decision(12, base.at, 0, 0)
+                } else {
+                    if take {
+                        if events.len >= cap.entries { return full }
+                        events.push(Transfer { name: src, at: base.at, active: true })
+                        roots[src].at = base.at
+                    }
+                }
+            }
+            if s.kind == 6 {
+                exits = true
+                if check.kind == 1 { roots[check.at].at = s.at }
+            }
+        }
+        if check.kind == 0 { return bad }
+        if pending.kind == 0 && check.kind != 1 { pending = check }
+        first = s.one
+        j = j + 1
+    }
+    // The first error froze all journal updates, even at scope boundaries.
+    if pending.kind == 12 {
+        let name = targets[pending.at] - 1
+        if !transfer_sites(&events, name, &mut output, cap.output) { return full }
+    }
+    if pending.kind != 0 { return pending }
+    if !exits { return ref_decision(8, heads[0].name - 1, 0, 0) }
+    var p: usize = 0
+    while p < fields.len {
+        let name = fields[p].name
+        if roots[name].kind != 3 && roots[name].at != 0 { output.push(name) }
+        p = p + 1
+    }
+    return ref_decision(1, 0, 0, 0)
+}

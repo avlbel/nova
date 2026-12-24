@@ -34,3 +34,16 @@ class ReferenceDiagnostics(TestCase):
         self.assertIn("'matrix': 2000, 'nest': 3125", run.stdout)
         self.assertIn("requests 13052 {0: 29, 1: 700,", run.stdout)
         self.assertIn("6: 502, 7: 277, 8: 70, 9: 6516}", run.stdout)
+
+    def test_owner_transfers(self):
+        run = sp.run(
+            [sys.executable, "-S", LIB / "move_check.py", "--smoke"],
+            text=True,
+            capture_output=True,
+            timeout=120,
+        )
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn("'manual': 32, 'move-matrix': 768, 'nested': 1280", run.stdout)
+        self.assertIn("sites {1: 773, 2: 307, 3: 60, 4: 5}", run.stdout)
+        self.assertIn("requests 18386 {0: 28,", run.stdout)
+        self.assertIn("9: 9766, 12: 1153}", run.stdout)

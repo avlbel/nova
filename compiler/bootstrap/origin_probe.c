@@ -2,7 +2,9 @@
 #include "probe_arrays.h"
 
 int main(void) {
-#ifdef CHECK_FLOW
+#ifdef CHECK_MOVES
+    size_t input[7];
+#elif defined(CHECK_FLOW)
     size_t input[5];
 #else
     size_t input[3];
@@ -45,12 +47,25 @@ int main(void) {
 #ifdef CHECK_FLOW
         const size_t levels=input[3],room=input[4];
         assert(levels<=n+2 && room<=n+2);
-        ARRAY(frames, RefBranch, S_RefBranch, levels);
         ARRAY(sources, usize, size_t, room);
+#ifdef CHECK_MOVES
+        const size_t entries=input[5],visits=input[6];
+        assert(entries<=n+2);
+        ARRAY(events, Transfer, S_Transfer, entries);
+        ARRAY(frames, TransferBranch, S_TransferBranch, levels);
+        S_TransferBudget budget_moves={lim,levels,entries,visits,room};
+        if (!b.f_status)
+            out=fn_transfer_flow(text,&tokens,&heads,&fields,&stmts,&nodes,
+                                 &targets,&roots,&atoms,&frames,&events,&sources,budget_moves);
+        RELEASE(events);
+        assert((out.f_kind==1 || out.f_kind==12)==(sources.len!=0));
+#else
+        ARRAY(frames, RefBranch, S_RefBranch, levels);
         if (!b.f_status)
             out=fn_ref_flow(text,&tokens,&heads,&fields,&stmts,&nodes,
                             &targets,&roots,&atoms,&frames,&sources,lim,levels,room);
         assert((out.f_kind==1)==(sources.len!=0));
+#endif
         size_t row[]={out.f_kind,out.f_at,out.f_want,out.f_got,sources.len};
         RELEASE(frames);
 #else
