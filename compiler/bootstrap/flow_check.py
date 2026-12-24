@@ -40,7 +40,7 @@ def execute(runners, batch, request=HEADER):
     return data, result
 
 
-def decode(raw, *, moves=False, loans=False):
+def decode(raw, *, moves=False, loans=False, unit=False):
     offset = 0
     while offset < len(raw):
         kind, at, want, got, n = HEADER.unpack_from(raw, offset)
@@ -48,7 +48,8 @@ def decode(raw, *, moves=False, loans=False):
         assert n <= (len(raw) - offset) // 8
         sources = struct.unpack_from(f"<{n}Q", raw, offset)
         offset += n * 8
-        assert bool(sources) == (kind == 1 or moves and kind == 12 or loans and kind == 13)
+        expected = (kind == 1 and not unit) or (moves and kind == 12) or (loans and kind == 13)
+        assert bool(sources) == expected
         if kind in (0, 1, 9, 10, 11):
             assert (at, want, got) == (0, 0, 0)
         yield (kind, at, want, got), sources

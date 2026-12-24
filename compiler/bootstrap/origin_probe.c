@@ -1,6 +1,8 @@
 /* Private B4 probe. Send only the source and capacity bounds. */
 #include "probe_arrays.h"
-#ifdef CHECK_INDEX
+#ifdef CHECK_UNIT
+#include "unit_audit.h"
+#elif defined(CHECK_INDEX)
 #include "index_audit.h"
 #elif defined(CHECK_SPAN)
 #include "span_audit.h"
@@ -58,6 +60,18 @@ int main(void) {
 #ifdef CHECK_PATHS
         ARRAY(frames, Path, S_Path, levels);
         S_PathBudget limits={lim,levels,input[5],room};
+#ifdef CHECK_UNIT
+        ARRAY(ranks, RankEntry, S_RankEntry, levels);
+        ARRAY(links, UseLink, S_UseLink, levels);
+        if (!b.f_status) {
+            out=fn_unit_flow(text,&tokens,&heads,&fields,&stmts,&nodes,
+                             &targets,&roots,&atoms,&frames,&ranks,&links,&sources,limits);
+            if (out.f_kind && out.f_kind!=9) audit_layout(stmts,frames);
+        }
+        RELEASE(links);
+        RELEASE(ranks);
+        assert((out.f_kind==12)==(sources.len!=0));
+#else
 #if defined(CHECK_INDEX) || defined(CHECK_SPAN)
         ARRAY(ranks, RankEntry, S_RankEntry, levels);
 #ifdef CHECK_SPAN
@@ -112,6 +126,7 @@ int main(void) {
                              &targets,&roots,&atoms,&frames,&sources,limits);
 #endif
         assert((out.f_kind==1 || out.f_kind==12 || out.f_kind==13)==(sources.len!=0));
+#endif
 #elif defined(CHECK_MOVES)
         const size_t entries=input[5],visits=input[6];
         assert(entries<=n+2);

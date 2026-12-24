@@ -145,3 +145,15 @@ class ReferenceDiagnostics(TestCase):
         self.assertIn("mixed 12", run.stdout)
         self.assertIn("requests 769 {0: 11, 1: 65,", run.stdout)
         self.assertIn("sha256 6c222bfb424178c3d463ff17c12667d211cfc1d97c3376e2b0f7f50d4df0a34a", run.stdout)
+
+    def test_unit_transfers(self):
+        run = sp.run(
+            [sys.executable, "-S", LIB / "unit_check.py", "--smoke"],
+            text=True,
+            capture_output=True,
+            timeout=120,
+        )
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertIn("('pairs', 'E_MOVE'): 16, ('pairs', 'ok'): 16", run.stdout)
+        self.assertIn("requests 359 {0: 49, 1: 103, 7: 72, 9: 40, 12: 95}", run.stdout)
+        self.assertIn("sha256 fccec1d007f9336d1f896ed7479b6c11639b6c66934b90107570dc192f7d05fe", run.stdout)
