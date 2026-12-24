@@ -1,5 +1,7 @@
 # B3. Что даёт общий запуск для независимых проверок
 
+После опыта [в отдельный инструмент перенесён collect](INSTALL.md), [проверены токены](SERIES_TOKENS.md). Для исторического batch используйте `f5da2e7` или временную копию из series_run.py.
+
 24 декабря 2026 года по UTC. База [#274](https://github.com/avlbel/nova/pull/274) `0fceb64`. Измерения на `f5da2e7`. После [цены запуска](NODE_COST.md) и [проверки if let и while let](GUARD_HOST.md). [План](SERIES_PLAN.md), [драйвер](series.py), [сверка](series_check.py), [память](series_run.py), [время и чтение результатов](series_time.py).
 
 ## Что измерено

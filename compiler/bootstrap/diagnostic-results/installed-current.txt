@@ -1,0 +1,7 @@
+extra ['compiler/bootstrap/guard_bind.nova', 'compiler/bootstrap/record_roots.nova', 'compiler/bootstrap/report_paths.nova']
+guard_bind.nova E_TYPE E_TYPE E_TYPE E_TYPE E_TYPE E_TYPE
+record_roots.nova E_TYPE E_TYPE E_TYPE E_TYPE E_TYPE E_TYPE
+report_paths.nova E_TYPE E_TYPE E_TYPE E_TYPE E_TYPE E_TYPE
+assembled.nova ok ok ok ok ok ok
+check 123 {'ok': 79, 'E_UNKNOWN': 11, 'E_TYPE': 31, 'E_SYNTAX': 2}
+inspect 123 {'ok': 79, 'E_UNKNOWN': 11, 'E_TYPE': 31, 'E_SYNTAX': 2}
