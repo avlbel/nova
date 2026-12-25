@@ -1,0 +1,68 @@
+parser old-gcc 168363 1827f70c1507740f54a1aed8890068269279c10d4ff74296a1e24d8d8b9ffd73
+parser old-clang 168363 1827f70c1507740f54a1aed8890068269279c10d4ff74296a1e24d8d8b9ffd73
+parser new-gcc 173459 bdcba77ab274120d68d5695b0445de5748127b8affb1d24068a45a6eca6b7f56
+parser new-clang 173459 bdcba77ab274120d68d5695b0445de5748127b8affb1d24068a45a6eca6b7f56
+new-gcc controls 9 23 {'E_MOVE': 1, 'E_TYPE': 2, 'E_UNKNOWN': 1}
+new-clang controls 9 23 {'E_MOVE': 1, 'E_TYPE': 2, 'E_UNKNOWN': 1}
+tables 1024
+tables 2048
+tables 3072
+tables 4096
+tables 5120
+tables 6144
+tables 7168
+tables 8192
+verified {'direct_E_CYCLE': 4, 'direct_E_ENTITY': 1348, 'direct_E_MOVE': 288, 'direct_E_MUT': 22, 'direct_E_TYPE': 5831, 'direct_E_UNKNOWN': 199, 'direct_ok': 516, 'fields': 386, 'ir_E_CYCLE': 4, 'ir_E_ENTITY': 1348, 'ir_E_MOVE': 288, 'ir_E_MUT': 22, 'ir_E_TYPE': 5831, 'ir_E_UNKNOWN': 199, 'ir_ok': 516, 'sources': 8208} eeeab3c4116c548c81ff6636eace77a628d78c51423b34d376b61ffda7de0895
+corpus {'E_SYNTAX': 2, 'E_TYPE': 35, 'E_UNKNOWN': 11, 'ok': 79} accepted 6
+outside 12
+reference {'E_CYCLE': 6, 'E_ENTITY': 9, 'E_LLVM_SCOPE': 6, 'E_MOVE': 7, 'E_MUT': 4, 'E_SYNTAX': 2, 'E_TYPE': 121, 'E_UNKNOWN': 34, 'ok': 247} 3a4c6ba2735e5985209f8dfee74f166fabb6bb0f8fde0559e8eff1d5441ee974
+parser old-gcc 168363 1827f70c1507740f54a1aed8890068269279c10d4ff74296a1e24d8d8b9ffd73
+parser old-clang 168363 1827f70c1507740f54a1aed8890068269279c10d4ff74296a1e24d8d8b9ffd73
+parser new-gcc 173459 bdcba77ab274120d68d5695b0445de5748127b8affb1d24068a45a6eca6b7f56
+parser new-clang 173459 bdcba77ab274120d68d5695b0445de5748127b8affb1d24068a45a6eca6b7f56
+new-gcc controls 9 23 {'E_MOVE': 1, 'E_TYPE': 2, 'E_UNKNOWN': 1}
+new-clang controls 9 23 {'E_MOVE': 1, 'E_TYPE': 2, 'E_UNKNOWN': 1}
+tables 1024
+tables 2048
+tables 3072
+tables 4096
+tables 5120
+tables 6144
+tables 7168
+tables 8192
+verified {'direct_E_CYCLE': 4, 'direct_E_ENTITY': 1348, 'direct_E_MOVE': 288, 'direct_E_MUT': 22, 'direct_E_TYPE': 5831, 'direct_E_UNKNOWN': 199, 'direct_ok': 516, 'fields': 386, 'ir_E_CYCLE': 4, 'ir_E_ENTITY': 1348, 'ir_E_MOVE': 288, 'ir_E_MUT': 22, 'ir_E_TYPE': 5831, 'ir_E_UNKNOWN': 199, 'ir_ok': 516, 'sources': 8208} eeeab3c4116c548c81ff6636eace77a628d78c51423b34d376b61ffda7de0895
+corpus {'ok': 6} accepted 6
+outside 12
+reference {'E_CYCLE': 6, 'E_ENTITY': 9, 'E_LLVM_SCOPE': 6, 'E_MOVE': 7, 'E_MUT': 4, 'E_TYPE': 86, 'E_UNKNOWN': 23, 'ok': 174} 905011b10216d262654d385b719f725de6f4845b0c68498c2f0cccf46b9ddadc
+parser old-gcc 168363 1827f70c1507740f54a1aed8890068269279c10d4ff74296a1e24d8d8b9ffd73
+parser old-clang 168363 1827f70c1507740f54a1aed8890068269279c10d4ff74296a1e24d8d8b9ffd73
+parser new-gcc 173459 bdcba77ab274120d68d5695b0445de5748127b8affb1d24068a45a6eca6b7f56
+parser new-clang 173459 bdcba77ab274120d68d5695b0445de5748127b8affb1d24068a45a6eca6b7f56
+store0 ok
+store1 ok
+store2 ok
+store3 12:5: Nova trap: invalid entity handle
+store4 12:5: Nova trap: invalid entity handle
+store5 11:18: Nova trap: invalid entity handle
+store6 11:5: Nova trap: invalid entity handle
+reuse ok
+owner ok
+zero ok
+exact ok
+space 10:9: Nova trap: stack capacity
+key 10:1: Nova trap: store key out of range
+stale 11:1: Nova trap: invalid entity handle
+occupied 10:1: Nova trap: occupied store key
+mixed ok
+nested ok
+update ok
+copies ok
+sameName ok
+divisor 3:8: Nova trap: zero divisor
+indexed ok
+mutate ok
+nestedIndex ok
+emptyIndex 3:9: Nova trap: index out of range
+innerIndex 4:11: Nova trap: index out of range
+rhs 3:13: Nova trap: zero divisor
+{'emitted': 270, 'ok': 240, 'trap': 192} af23f151c50c9e1f39fcb2861c8de6963ba0e2bbae549ac704e3e76fd8a22df0

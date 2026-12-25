@@ -1,0 +1,188 @@
+"""Balanced full-process comparison with two runs of each --members control."""
+
+from argparse import ArgumentParser
+import csv
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import platform
+from random import Random
+from statistics import median
+import subprocess as sp
+import sys
+import tempfile
+
+import guard_time
+import indexed_cli
+import indexed_host
+import member_host
+import node_study
+from param_outside import LABELS, profile
+import param_time
+import snapshot_cli as cli
+import snapshot_time as timing
+
+BASE = Path(__file__).resolve().parent
+SEED = 29161
+ROUNDS = 42
+GROUPS = {**param_time.GROUPS, "indexed": (52, 60), "self": (60, 61)}
+
+
+def inputs():
+    texts = param_time.inputs()
+    for n in (16, 512):
+        for kind, source in zip(("read", "write", "nested", "copy"),
+                                indexed_cli.shapes(n), strict=True):
+            texts[kind + "Index" + str(n)] = source.encode()
+    texts["indexedModule"] = indexed_cli.module().encode()
+    assert len(set(texts.values())) == len(texts) == 61
+    return texts
+
+
+def schedule(names, rounds, seed=SEED):
+    assert len(LABELS) == 7 and (rounds == 1 or rounds > 0 and rounds % 7 == 0)
+    for order in ("ab", "ba"):
+        rng = Random(seed)
+        for turn in range(rounds):
+            if turn % 7 == 0:
+                rows = {}
+                for name in names:
+                    labels, shifts = list(LABELS), list(range(7))
+                    rng.shuffle(labels)
+                    rng.shuffle(shifts)
+                    rows[name] = labels, shifts
+            texts = list(names)
+            rng.shuffle(texts)
+            for name in texts:
+                labels, shifts = rows[name]
+                i = shifts[turn % 7]
+                block = labels[i:] + labels[:i]
+                for label in block if order == "ab" else reversed(block):
+                    yield order, turn, name, label
+
+
+def verify(meta, texts, rounds):
+    ref = json.loads((BASE / "param-results/host.json").read_text())
+    assert meta["cpu"] == [0] and meta["seed"] == SEED and meta["rounds"] == rounds
+    assert meta["meter"] == ref["meter"] == sha256(timing.METER.read_bytes()).hexdigest()
+    assert meta["versions"] == ref["versions"] and meta["python"] == ref["python"]
+    builds = meta["builds"]
+    assert tuple(builds) == cli.KEYS and builds["python"] == ref["builds"]["python"]
+    for cc in ("gcc", "clang"):
+        control = builds["old-" + cc]
+        assert control == ref["builds"]["old-" + cc]
+        new = builds["new-" + cc]
+        assert new.keys() == control.keys()
+        changed = {path for path in new if new[path] != control[path]}
+        assert changed == {"member_values.py", "parser.c", "tree_adapter.py",
+                           "_nova_parse.cpython-312-x86_64-linux-gnu.so"}, changed
+    parser = builds["new-gcc"]["parser.c"]
+    assert parser == builds["new-clang"]["parser.c"] != ref["builds"]["new-gcc"]["parser.c"]
+    assert list(meta["docs"]) == list(texts)
+    hashes = {}
+    for name, body in texts.items():
+        doc = meta["docs"][name]
+        assert doc["sha256"] == sha256(body).hexdigest() and doc["size"] == len(body)
+        if name in ref["docs"]:
+            assert doc == ref["docs"][name], name
+        else:
+            assert all(row == ["ok", 0, "", ""] for row in doc["answers"].values())
+        hashes[name] = timing.verify(doc["answers"], name)
+    assert list(texts)[:52] == list(ref["docs"])
+    return hashes
+
+
+def run(root, folder, rounds):
+    assert not folder.exists()
+    assert os.environ["PYTHONHASHSEED"] == "0" and os.sched_getaffinity(0) == {0}
+    sp.run(["gcc", "-O2", "-std=c11", timing.METER, "-o", root / "meter"], check=True)
+    envs = cli.install(root, cli.KEYS, control=member_host, candidate=indexed_host,
+                       marker=b"fn_array_record(")
+    builds = {key: node_study.hashes(root / key) for key in cli.KEYS}
+    texts, docs = inputs(), {}
+    for name, body in texts.items():
+        answers = {}
+        for key in cli.KEYS:
+            reply, _, _ = timing.measure(root, key, envs[key], body)
+            answers[key] = guard_time.unpack(reply)
+        docs[name] = dict(size=len(body), sha256=sha256(body).hexdigest(), answers=answers)
+    versions = [sp.check_output([cc, "--version"], text=True).splitlines()[0] for cc in ("gcc", "clang")]
+    revision = sp.check_output(["git", "-C", BASE, "rev-parse", "HEAD"], text=True).strip()
+    meta = dict(cpu=[0], platform=platform.platform(), python=sys.version.split()[0],
+                versions=versions, builds=builds, revision=revision, docs=docs,
+                meter=sha256(timing.METER.read_bytes()).hexdigest(), seed=SEED, rounds=rounds)
+    verify(meta, texts, rounds)
+    folder.mkdir()
+    (folder / "host.json").write_text(json.dumps(meta, indent=2) + "\n")
+    with (folder / "run.csv").open("x", newline="") as out:
+        writer = csv.writer(out, lineterminator="\n")
+        writer.writerow(timing.HEADER)
+        last = None
+        for order, turn, name, label in schedule(texts, rounds):
+            if last != (order, turn):
+                last = order, turn
+                out.flush()
+                print(*last, flush=True)
+            key = profile(label)
+            reply, ns, kib = timing.measure(root, key, envs[key], texts[name])
+            assert guard_time.unpack(reply) == docs[name]["answers"][key], (name, label)
+            writer.writerow((order, turn, name, label, ns, kib, cli.signature(reply)[:16]))
+
+
+def report(folder, rounds):
+    texts = inputs()
+    hashes = verify(json.loads((folder / "host.json").read_text()), texts, rounds)
+    points = {}
+    with (folder / "run.csv").open() as stream:
+        reader = csv.reader(stream)
+        assert next(reader) == timing.HEADER
+        for event, row in zip(schedule(texts, rounds), reader, strict=True):
+            order, turn, name, label, ns, kib, digest = row
+            assert event == (order, int(turn), name, label) and event not in points
+            assert digest == hashes[name][profile(label)]
+            points[event] = int(ns), int(kib)
+            assert min(points[event]) > 0
+    assert len(points) == 854 * rounds
+    print("counts", len(points), len(texts), rounds)
+    misses = []
+    for order in ("ab", "ba"):
+        for cc in ("gcc", "clang"):
+            for i, metric in enumerate(("time", "rss")):
+                for group, (lo, hi) in GROUPS.items():
+                    names = list(texts)[lo:hi]
+                    for variant in ("new", "repeat"):
+                        def ratio(name, key):
+                            return median(points[order, j, name, variant + "-" + cc][i] /
+                                          points[order, j, name, key][i] for j in range(rounds))
+
+                        values = {name: ratio(name, "old-" + cc) for name in names}
+                        for name, value in values.items():
+                            if value > 1.10:
+                                misses.append((order, cc, metric, name, variant, value))
+                        middle = median(values.values())
+                        if middle > 1.05:
+                            misses.append((order, cc, metric, group, variant, middle))
+                        python = "-" if group == "outside" else "%.5f" % median(
+                            ratio(name, "python") for name in names)
+                        print(order, cc, metric, group, variant, "%.5f" % middle,
+                              "%.5f" % min(values.values()), "%.5f" % max(values.values()), python)
+    print("exceeded", len(misses))
+    for row in misses:
+        print(*row)
+
+
+if __name__ == "__main__":
+    if not __debug__:
+        raise SystemExit("use Python without -O")
+    opt = ArgumentParser(description=__doc__)
+    mode = opt.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--new", type=Path)
+    mode.add_argument("--match", type=Path)
+    opt.add_argument("--pilot", action="store_true")
+    args = opt.parse_args()
+    rounds = 1 if args.pilot else ROUNDS
+    if args.new:
+        with tempfile.TemporaryDirectory() as work:
+            run(Path(work), args.new, rounds)
+    report(args.new or args.match, rounds)

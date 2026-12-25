@@ -50,9 +50,11 @@ def cycle(root, cc, sanitize):
 
 
 def build(folder, cc="gcc", sanitize=False, *, guards=False, snapshots=False,
-          members=False, parameters=False):
+          members=False, parameters=False, indexed=False):
     if not __debug__:
         raise RuntimeError("use Python without -O")
+    if indexed and not parameters:
+        raise ValueError("indexed targets require parameter fields")
     if parameters and not members:
         raise ValueError("parameters require field targets")
     if members and not snapshots:
@@ -71,7 +73,11 @@ def build(folder, cc="gcc", sanitize=False, *, guards=False, snapshots=False,
             if snapshots:
                 import snapshot_patch
 
-                if parameters:
+                if indexed:
+                    import indexed_patch
+
+                    parser = indexed_patch.ordered(base)
+                elif parameters:
                     import param_patch
 
                     parser = param_patch.ordered(base)

@@ -1,0 +1,40 @@
+
+// Only complete B3 parameters. The name token holds a direct struct
+// owner. Its following colon holds a distinct array element owner.
+fn array_record(text: String, tokens: &Array<Token>, codes: &Array<usize>,
+                globals: &Array<usize>, param: Field) -> usize {
+    var i = param.begin
+    if spells(text, tokens[i], "&") {
+        i = i + 1
+        if spells(text, tokens[i], "mut") { i = i + 1 }
+    }
+    if i + 4 != param.end || !spells(text, tokens[i], "Array") { return 0 }
+    let code = codes[i + 2]
+    if code == 0 { return 0 }
+    let decl = globals[code - 1]
+    if decl == 0 || !spells(text, tokens[decl - 2], "struct") { return 0 }
+    return decl
+}
+
+// Before the final field pass, a self link marks a method call.
+// The only other nonzero temporary link is the declaration of an
+// array base id. Both markers are consumed even on a failed lookup.
+fn field_owner(text: String, tokens: &Array<Token>, field: Expr, recv: Expr,
+               targets: &Array<usize>, local: &Array<usize>) -> usize {
+    let link = targets[field.data]
+    let method = link == field.data + 1
+    if recv.kind == 10 {
+        if link == 0 || method { return 0 }
+        return local[link]
+    }
+    if recv.kind != 4 { return 0 }
+    let decl = targets[recv.at]
+    if decl < 2 { return 0 }
+    let record = local[decl - 1]
+    if record != 0 {
+        if method { return 0 }
+        return record
+    }
+    if !spells(text, tokens[decl - 2], "let") { return 0 }
+    return targets[decl - 2]
+}
