@@ -9,7 +9,7 @@
 
 ```bash
 python3 -S - <<'PY'
-import subprocess, sys
+import json, subprocess, sys
 import os
 from pathlib import Path
 from tempfile import TemporaryDirectory
