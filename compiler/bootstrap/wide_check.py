@@ -45,10 +45,10 @@ for row in sys.stdin:
 """
 
 
-def baseline(folder):
+def baseline(folder, revision=BASE):
     # Copy only compiler files from the tested original commit.
     git = ["git", "-C", HERE.parents[1]]
-    names = sp.check_output([*git, "ls-tree", "-r", "--name-only", BASE, "compiler"], text=True)
+    names = sp.check_output([*git, "ls-tree", "-r", "--name-only", revision, "compiler"], text=True)
     for name in names.splitlines():
         p = Path(name).relative_to("compiler")
         if (str(p.parent) not in (".", "llvm_backend01") or p.name.startswith("test_")
@@ -56,7 +56,7 @@ def baseline(folder):
             continue
         dest = folder / p
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_bytes(sp.check_output([*git, "show", f"{BASE}:{name}"]))
+        dest.write_bytes(sp.check_output([*git, "show", f"{revision}:{name}"]))
 
 
 def shapes(terms):
