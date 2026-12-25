@@ -1,5 +1,11 @@
 # Исследования Nova — передача в Codex
 
+## 25 декабря 2026 года по UTC. Длинные условия исправлены в штатном компиляторе
+
+База [#279](https://github.com/avlbel/nova/pull/279) `09e64ca`. [План](compiler/bootstrap/WIDE_PLAN.md) `68dee42`, исправление `f5965ad`, [результаты](compiler/bootstrap/WIDE.md) на `cbe41c2`. Из compiler — `python3 -S -m unittest -v test_wide_conditions01`. Из compiler/bootstrap — `python3 -S wide_time.py --match wide-results`. По 4 096 привязок в if и while проходят обычный и оптимизированный выпуск. Сверены 124 файла, 6 480 деревьев после мутаций, 6 144 сочетания привязок, 84 исполнения. Все 947 тестов прошли. На 27 648 запусках полных команд нет превышений исходных порогов цены. Для побайтных сверок старых установок --guards и --snapshots брать `09e64ca`. Глубокие блоки и графы вызовов отдельно не исправлялись.
+
+Далее B3 — сравнить на новых материалах пакетные и отдельные сводки с одинаковыми полями. Для B4 проверить, как использовать тип из --snapshots в следующем проходе на Nova.
+
 ## 25 декабря 2026 года по UTC. Подключён профиль --snapshots
 
 После [#278](https://github.com/avlbel/nova/pull/278) `336a31d`. [План](compiler/bootstrap/SNAPSHOT_INSTALL_PLAN.md) `7450a1d`, [сборка](compiler/bootstrap/SNAPSHOT_INSTALL.md) `3043d68`. Из compiler/bootstrap — `out=$(mktemp -d)`, `python3 -S emit_host.py "$out/compiler" --snapshots` и `python3 -S "$out/compiler/nova01.py" --library --check ../generalization/tree.nova`. Ключ сборщика, отдельно от --guards. Новые установки совпадают со всеми файлами измеренных профилей. Для повторения этой сверки использовать код `3043d68` и версии инструментов из отчёта. На 124 файлах совпали пакеты check и inspect. Повторены и совпали протоколы таблиц, порядка, команд и исполнения программ. Условия доступа, прежний --guards и штатная команда сохранены. Из корня `bash scripts/cloud.sh test` — 943 теста прошли.

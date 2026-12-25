@@ -102,6 +102,8 @@ python3 -S scalar_check.py --smoke
 
 [Таблицы, порядок вызовов и CLI с типами снимков](SNAPSHOT_HOST.md) — `python3 -S snapshot_cli.py --smoke`. Измерения читать через `python3 -S snapshot_time.py --match snapshot-results`.
 
+[Длинные условия](WIDE.md) в штатной команде — `python3 -S wide_time.py --match wide-results`. Для побайтной сверки исторических установок брать ревизию `09e64ca`.
+
 [Условные привязки в if и while](GUARD_BIND.md) проверяются отдельно через `python3 -S guard_check.py --smoke`. Проверка отдельной установки — `python3 -S guard_cli.py`. Установка --places по-прежнему отвергает эти условия.
 
 Для [проверки границ декодера](STREAM_CYCLE.md#границы-декодера) выполнить `python3 -S stream_review.py`. [Контроль одинаковых установок](EARLY.md) повторяется без сборки через `python3 -S early_time.py --match early-results`.
