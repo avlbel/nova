@@ -1,0 +1,19 @@
+verified fresh pipe 22
+rejected wrong-status wrong-out wrong-err
+verified large-reply
+gcc fresh 22 ok
+gcc fresh 32 ok
+gcc pipe 22 ok
+gcc pipe 32 ok
+clang fresh 22 ok
+clang fresh 32 ok
+clang pipe 22 ok
+clang pipe 32 ok
+rejected drop
+rejected swap
+rejected short_ns
+rejected client
+rejected digest
+rejected change-input
+rejected change-output
+rejected change-program
