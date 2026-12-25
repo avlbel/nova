@@ -121,6 +121,8 @@ python3 -S scalar_check.py --smoke
 
 [Установка с полями параметра](PARAM_HOST.md) собирается отдельно через `python3 -S param_host.py "$out/compiler"`, где `out=$(mktemp -d)`. Для проверки запустить `python3 -S param_cli.py --smoke`. [Полная серия](PARAM_COST.md) пересчитывается через `python3 -S param_time.py --match param-results`, [контроль раннего отказа](PARAM_OUTSIDE.md) через `python3 -S param_outside.py --match param-outside-results`. В общий сборщик новый профиль не включён.
 
+[Поля элементов массива-параметра](INDEX_FIELDS.md) доступны через `python3 -S indexed_host.py "$out/compiler"`, где `out=$(mktemp -d)`. Для проверки `python3 -S indexed_fields.py --smoke` и `python3 -S indexed_cli.py --smoke`. [Цена полной команды](INDEX_COST.md) пересчитывается через `python3 -S indexed_time.py --match indexed-results`. [Диагностика](INDEX_CPU.md) через `python3 -S indexed_cpu.py --match indexed-cpu-results`. Установка остаётся отдельной.
+
 [Условные привязки в if и while](GUARD_BIND.md) проверяются отдельно через `python3 -S guard_check.py --smoke`. Проверка отдельной установки — `python3 -S guard_cli.py`. Установка --places по-прежнему отвергает эти условия.
 
 Для [проверки границ декодера](STREAM_CYCLE.md#границы-декодера) выполнить `python3 -S stream_review.py`. [Контроль одинаковых установок](EARLY.md) повторяется без сборки через `python3 -S early_time.py --match early-results`.
