@@ -113,10 +113,9 @@ class SplitOutput(Output):
         self.decisions[name] = dict(applied=True, site=p.buffer.site, fallback="stream")
         return fused
 
-    def visit(self, k, path):
-        if k in self.done:
-            return
-        super().visit(k, path)
+    def finish_function(self, k, params, ret, body, f):
+        # Both dependency traversal and B4 schedule replay finish here.
+        super().finish_function(k, params, ret, body, f)
         self.trace[k]["split"] = self.decisions.get(
             k, dict(applied=False, keep="deferred")
         )

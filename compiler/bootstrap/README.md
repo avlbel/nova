@@ -106,6 +106,8 @@ python3 -S scalar_check.py --smoke
 
 [Длинные условия](WIDE.md) в штатной команде — `python3 -S wide_time.py --match wide-results`. Для побайтной сверки исторических установок брать ревизию `09e64ca`.
 
+[Резервный путь при --ir-split](SCHEDULE_SPLIT.md) восстановлен для установок с расписанием. При использовании этого сочетания пересобрать установки, выпущенные до `a06ab83`.
+
 [Условные привязки в if и while](GUARD_BIND.md) проверяются отдельно через `python3 -S guard_check.py --smoke`. Проверка отдельной установки — `python3 -S guard_cli.py`. Установка --places по-прежнему отвергает эти условия.
 
 Для [проверки границ декодера](STREAM_CYCLE.md#границы-декодера) выполнить `python3 -S stream_review.py`. [Контроль одинаковых установок](EARLY.md) повторяется без сборки через `python3 -S early_time.py --match early-results`.

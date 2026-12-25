@@ -1,0 +1,23 @@
+installed schedule-gcc
+installed places-gcc
+installed guards-gcc
+installed snapshots-gcc
+installed schedule-clang
+installed places-clang
+installed guards-clang
+installed snapshots-clang
+sensor ok
+renamed ok
+calls ok
+refuse ok
+empty ok
+unknown E_UNKNOWN
+cycle E_CYCLE
+type-first E_TYPE
+unknown-first E_UNKNOWN
+commands {'E_CYCLE': 100, 'E_TYPE': 100, 'E_UNKNOWN': 200, 'ok': 500} 563c8b9aadfcbe61c891f6be5f94f20a7685e4d20dcc7d6ba41f175ee20ed5f1
+zero SF ok
+exact SFFFF ok
+full SS 6:9: Nova trap: stack capacity
+busy SS 2:5: Nova trap: no free data stack
+programs {'busy': 16, 'exact': 16, 'full': 16, 'zero': 16} 0acf00f9febbf9dadc6351d3aba4d4f2f26b2aa4e6ff8e6ccc8e4bbedc958a16
