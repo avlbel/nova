@@ -76,7 +76,8 @@ def run(args, source):
     if args.check:
         return
     if args.inspect or args.emit_llvm:
-        text = json.dumps(info, indent=2) + "\n" if args.inspect else ir
+        fmt = dict(separators=(",", ":")) if args.compact_json else dict(indent=2)
+        text = json.dumps(info, **fmt) + "\n" if args.inspect else ir
         if args.o is None:
             sys.stdout.write(text)
         else:

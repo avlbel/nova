@@ -1,0 +1,17 @@
+tiktoken 0.14.0
+small o200k_base {"batch_cmd": 300, "batch_out": 3688, "direct_cmd": 880, "direct_out": 1312, "objects_cmd": 304, "objects_out": 2280, "plain_cmd": 784, "plain_out": 2080, "wrapped_out": 2280}
+small cl100k_base {"batch_cmd": 284, "batch_out": 3536, "direct_cmd": 864, "direct_out": 1248, "objects_cmd": 288, "objects_out": 2192, "plain_cmd": 768, "plain_out": 2016, "wrapped_out": 2192}
+calls o200k_base {"batch_cmd": 300, "batch_out": 21450, "direct_cmd": 880, "direct_out": 10514, "objects_cmd": 304, "objects_out": 11482, "plain_cmd": 784, "plain_out": 15990, "wrapped_out": 11482}
+calls cl100k_base {"batch_cmd": 308, "batch_out": 20680, "direct_cmd": 888, "direct_out": 9808, "objects_cmd": 312, "objects_out": 10776, "plain_cmd": 792, "plain_out": 15498, "wrapped_out": 10776}
+store o200k_base {"batch_cmd": 276, "batch_out": 4048, "direct_cmd": 856, "direct_out": 1600, "objects_cmd": 280, "objects_out": 2544, "plain_cmd": 760, "plain_out": 2464, "wrapped_out": 2544}
+store cl100k_base {"batch_cmd": 284, "batch_out": 3920, "direct_cmd": 864, "direct_out": 1536, "objects_cmd": 288, "objects_out": 2480, "plain_cmd": 768, "plain_out": 2400, "wrapped_out": 2480}
+errors o200k_base {"batch_cmd": 276, "batch_out": 2392, "direct_cmd": 856, "direct_out": 1328, "objects_cmd": 280, "objects_out": 2240, "plain_cmd": 760, "plain_out": 1328, "wrapped_out": 2240}
+errors cl100k_base {"batch_cmd": 284, "batch_out": 2384, "direct_cmd": 864, "direct_out": 1344, "objects_cmd": 288, "objects_out": 2256, "plain_cmd": 768, "plain_out": 1344, "wrapped_out": 2256}
+partial o200k_base {"direct_cmd": 216, "direct_out": 1392, "plain_cmd": 192, "plain_out": 1912}
+partial cl100k_base {"direct_cmd": 216, "direct_out": 1359, "plain_cmd": 192, "plain_out": 1879}
+all o200k_base {"batch_cmd": 1152, "batch_out": 31578, "direct_cmd": 3472, "direct_out": 14754, "objects_cmd": 1168, "objects_out": 18546, "plain_cmd": 3088, "plain_out": 21862, "wrapped_out": 18546}
+direct o200k_base 24950 18226 26.950 pass True
+objects o200k_base 32730 19714 39.768 pass True
+all cl100k_base {"batch_cmd": 1160, "batch_out": 30520, "direct_cmd": 3480, "direct_out": 13936, "objects_cmd": 1176, "objects_out": 17704, "plain_cmd": 3096, "plain_out": 21258, "wrapped_out": 17704}
+direct cl100k_base 24354 17416 28.488 pass True
+objects cl100k_base 31680 18880 40.404 pass True

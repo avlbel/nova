@@ -104,12 +104,13 @@ def focus(data, name):
     )
 
 
-def render(data, name):
-    """Preserve the full format unless an exact declaration was requested."""
+def render(data, name, *, compact=False):
+    """Full or focused projection. Focused replies are already compact."""
     import json
 
     if name is None:
-        return json.dumps(data, indent=2) + "\n"
+        fmt = dict(separators=(",", ":")) if compact else dict(indent=2)
+        return json.dumps(data, **fmt) + "\n"
     subset = focus(data, name)
     if subset is not None:
         return json.dumps(subset, separators=(",", ":")) + "\n"

@@ -79,6 +79,8 @@ def main():
                         help="disable removal of proven checks with --opt-ir")
     parser.add_argument("--no-compact", action="store_true",
                         help="disable automatic local Store specialization")
+    parser.add_argument("--compact-json", action="store_true",
+                        help="print --inspect JSON without indentation")
     parser.add_argument("--partial", action="store_true",
                         help="report verified functions and unknown dependencies on stdout with --inspect")
     parser.add_argument("--focus", action="append", metavar="NAME",
@@ -86,6 +88,8 @@ def main():
     parser.add_argument("--store-layout", action="store_true",
                         help="include local Store sizes and decisions with --inspect (C11, cc and nm)")
     args = parser.parse_args()
+    if args.compact_json and not args.inspect:
+        parser.error("--compact-json requires --inspect")
     if args.backend and len(args.backend) != 1:
         parser.error("choose only one --backend")
     native = args.backend == ["llvm"]
@@ -186,14 +190,15 @@ def main():
                     comp.info[name]["ir"] = report(result, graphs[name], fusion)
             if args.partial:
                 from partial01 import render, report
-                text = render(report(source, comp.info, {}), args.focus)
+                text = render(report(source, comp.info, {}), args.focus, compact=args.compact_json)
                 if text is None:
                     parser.error("no such function for --focus")
             else:
                 text = code
                 if args.inspect:
                     import json
-                    text = json.dumps(comp.info, indent=2) + "\n"
+                    fmt = dict(separators=(",", ":")) if args.compact_json else dict(indent=2)
+                    text = json.dumps(comp.info, **fmt) + "\n"
             if out:
                 out.write_text(text, encoding="utf8")
             else:
@@ -210,7 +215,7 @@ def main():
             from partial01 import recover, render
             result = recover(source, e, compact=not args.no_compact)
             if result is not None:
-                text = render(result, args.focus)
+                text = render(result, args.focus, compact=args.compact_json)
                 if text is not None:
                     sys.stdout.write(text)
         if args.diagnostics == "json":

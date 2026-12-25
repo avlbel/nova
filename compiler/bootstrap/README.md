@@ -1,8 +1,10 @@
 # Самохостинг Nova
 
-Состояние на 24 декабря 2026 года по UTC. Задача — постепенно собрать достаточный компилятор на самой Nova и сохранить проверяемую цепочку от исходного Python. Текущие приоритеты в [дорожной карте](../../ROADMAP.md#самохостинг-bootstrap), последняя проверенная ревизия в [журнале](../../RESEARCH_STATE.md).
+Состояние на 25 декабря 2026 года по UTC. Задача — постепенно собрать достаточный компилятор на самой Nova и сохранить проверяемую цепочку от исходного Python. Текущие приоритеты в [дорожной карте](../../ROADMAP.md#самохостинг-bootstrap), последняя проверенная ревизия в [журнале](../../RESEARCH_STATE.md).
 
 ## Что уже можно запускать
+
+[Компактные сводки](COMPACT_REPLY.md) для агента — `python3 -S series.py inspect-json ../examples/v01/choose.nova ../generalization/tree.nova`. Для одного файла доступен `python3 -S ../nova01.py --library --inspect --compact-json ../examples/v01/choose.nova`.
 
 Для списка из 1–16 библиотек — `python3 -S series.py check ../examples/v01/choose.nova ../generalization/tree.nova` или тот же список с inspect. Проверить status в каждой строке. [Установка --guards](INSTALL.md) переносит разрешение имён из if let и while let в парсер на Nova.
 
