@@ -1,0 +1,22 @@
+
+// The only eligible roots are final expressions of distinct let statements.
+// Their index subtrees are disjoint, even if a local has many field uses.
+fn indexed_locals(stmts: &Array<Stmt>, nodes: &Array<Expr>,
+                  targets: &Array<usize>, local: &mut Array<usize>) {
+    var i: usize = 0
+    while i < stmts.len {
+        let s = stmts[i]
+        i = i + 1
+        if s.kind != 2 || s.ty != 0 || targets[s.at + 1] != s.at + 2 { continue }
+        let root = s.one - 1
+        if nodes[root].kind != 10 { continue }
+        let base = nodes[first_child(&nodes, root)]
+        if base.kind != 4 { continue }
+        let decl = targets[base.at]
+        if decl == 0 { continue }
+        // Only a parameter colon can carry an array element owner.
+        // An ordinary local's name never occupies that position.
+        let record = local[decl]
+        local[s.at + 1] = record
+    }
+}
