@@ -1,0 +1,26 @@
+files {'E_SYNTAX': 2, 'E_TYPE': 33, 'E_UNKNOWN': 11, 'ok': 79} 8988db90f3948643dfc652a08369b612a563f3e2060f8fa27eed623af6b50b76
+calls {'all': 910} sites 549
+linked entity guard other 44 6
+lookup entity let/call other 24 3
+lookup struct index other 56 6
+lookup struct index signature 27 17
+lookup struct let/call other 26 6
+lookup struct let/index other 13 3
+lookup struct let/index signature 28 9
+lookup struct param signature 162 4
+lookup struct var/id signature 168 3
+lookup struct var/index signature 1 1
+module {'ok': 1} 63dbb51b9de4c768b2825f0e2b8f5b5432f3626ffe73bbeceb3e608707837753
+calls {'all': 461} sites 314
+lookup struct index signature 40 1
+lookup struct let/call other 52 1
+lookup struct let/index signature 111 1
+lookup struct param signature 45 1
+lookup struct var/call other 66 1
+ordered {'ok': 1} 46ee28e653d41512106df26f3615d7e3bf6df6e2774ce77cff6871966740b80d
+calls {'all': 502} sites 344
+lookup struct index signature 56 1
+lookup struct let/call other 52 1
+lookup struct let/index signature 123 1
+lookup struct param signature 47 1
+lookup struct var/call other 66 1

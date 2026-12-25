@@ -11,14 +11,15 @@ def observe(self, node, receiver, records):
     result = original(self, node, receiver, records)
     token = getattr(node, "member_token", None)
     expr = node.args[0]
-    use = self.indices.get(expr.pos) if expr.op == "id" else None
+    base = expr.args[0] if expr.op == "index" and sys.argv[1] == "origins" else expr
+    use = self.indices.get(base.pos) if base.op == "id" else None
     target = self.links[token] if token is not None else None
     events.append((token, receiver, node.args[1], result, expr.op, use, target))
     return result
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "observe":
+    if sys.argv[1] in ("observe", "origins"):
         from member_values import Members
 
         original = Members.member
