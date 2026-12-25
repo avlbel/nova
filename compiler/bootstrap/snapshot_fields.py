@@ -117,8 +117,12 @@ def compare(label, docs, before, after, consumer=None):
         if consumer:
             stock = consumer.reply("stock", rows)
             bound = consumer.reply("bound", rows)
-            for x, y in zip(stock, bound, strict=True):
+            for p, x, y in zip(refs, stock, bound, strict=True):
                 assert x == y, (label, x, y)
+                if x[0][0] == x[1][0] == "ok":
+                    found = sum(bool(v) for v in p.fields.values())
+                    counts["accepted_fields"] += found
+                    counts["accepted_with_fields"] += int(bool(found))
                 counts[x[0][0]] += 1
                 counts["ir_" + x[1][0]] += 1
     print(label, dict(sorted(counts.items())), digest.hexdigest(), flush=True)
@@ -185,7 +189,7 @@ def run(root, args):
     assert syntax == 2 and len(parsed) == 122
     compare("files", parsed, before, after, consumer)
     c = compare("matrix", snapshot_ref.matrix(), before, after, consumer)
-    assert c["sources"] == 6144
+    assert c["sources"] == 6144 and 0 < c["accepted_fields"] < c["resolved"]
     c = compare("wide", [large(n) for n in (1, 128, 4096)], before, after)
     assert c["resolved"] == 1 + 128 + 4096 + 3
     c = compare("long", [snapshot_ref.chain(n) for n in (1, 128, 4096)], before, after)

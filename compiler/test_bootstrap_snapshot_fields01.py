@@ -13,4 +13,5 @@ class SnapshotFields(TestCase):
                    text=True, capture_output=True, timeout=180)
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertIn("before 0/44 after 44/44", p.stdout)
+        self.assertIn("six {'accepted_fields': 44, 'accepted_with_fields': 6,", p.stdout)
         self.assertIn("limits", p.stdout)
