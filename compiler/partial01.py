@@ -69,9 +69,7 @@ def recover(source, first, *, compact=True):
         unknown = affected(compiler.fns, first.pos)
         if not unknown:
             return None
-        for name in compiler.fns:
-            if name not in unknown:
-                compiler.visit(name, [])
+        compiler.check_functions(name for name in compiler.fns if name not in unknown)
         compiler.checked_records()
         if compiler.info.keys() != compiler.fns.keys() - unknown.keys():
             return None

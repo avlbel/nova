@@ -58,15 +58,15 @@ def digest(reply):
     return sha256(bytes([status]) + len(stdout).to_bytes(8, "little") + stdout + stderr).hexdigest()
 
 
-def run(root, save, rounds):
+def run(root, save, rounds, *, revision=BASE, corpus=inputs):
     assert os.environ["PYTHONHASHSEED"] == "0" and os.sched_getaffinity(0) == {0}
     assert not save.exists()
     sp.run(["gcc", "-O2", "-std=c11", METER, "-o", root / "meter"], check=True)
-    baseline(root / "before")
+    baseline(root / "before", revision)
     host.build(root / "after", None)
     builds = {key: node_study.hashes(root / key) for key in KEYS}
     docs, answers = {}, {}
-    texts = inputs()
+    texts = corpus()
     for name, data in texts.items():
         doc = docs[name] = dict(size=len(data), sha256=sha256(data).hexdigest())
         for mode in FLAGS:
@@ -76,7 +76,7 @@ def run(root, save, rounds):
             doc[mode] = [a[0], digest(a)]
     git = ["git", "-C", HERE, "rev-parse", "HEAD"]
     meta = dict(cpu=[0], platform=platform.platform(), python=sys.version.split()[0],
-                builds=builds, base=BASE, revision=sp.check_output(git, text=True).strip(),
+                builds=builds, base=revision, revision=sp.check_output(git, text=True).strip(),
                 meter=sha256(METER.read_bytes()).hexdigest(), seed=SEED, rounds=rounds, docs=docs)
     save.mkdir()
     (save / "host.json").write_text(json.dumps(meta, indent=2) + "\n")
@@ -94,10 +94,10 @@ def run(root, save, rounds):
             writer.writerow((order, turn, name, mode, key, ns, kib, digest(reply)[:16]))
 
 
-def read(save, rounds):
-    texts = inputs()
+def read(save, rounds, *, revision=BASE, corpus=inputs):
+    texts = corpus()
     meta = json.loads((save / "host.json").read_text())
-    assert meta["base"] == BASE and meta["cpu"] == [0]
+    assert meta["base"] == revision and meta["cpu"] == [0]
     assert meta["seed"] == SEED and meta["rounds"] == rounds
     assert meta["meter"] == sha256(METER.read_bytes()).hexdigest()
     assert list(meta["docs"]) == list(texts) and tuple(meta["builds"]) == KEYS
@@ -126,8 +126,8 @@ def read(save, rounds):
     return list(texts), points
 
 
-def report(save, rounds):
-    texts, points = read(save, rounds)
+def report(save, rounds, *, revision=BASE, corpus=inputs):
+    texts, points = read(save, rounds, revision=revision, corpus=corpus)
     print("counts", len(points), len(texts), rounds)
     failures = 0
     for mode in FLAGS:

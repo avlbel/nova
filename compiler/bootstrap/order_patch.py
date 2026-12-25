@@ -22,23 +22,10 @@ def install(folder):
     if file.resolve() == (Path(__file__).parent.parent / file.name).resolve():
         raise ValueError("need a private copy")
     text = file.read_text()
-    driver = "        for k in self.fns:\n            self.visit(k, [])"
-    if text.count(driver) != 1 or text.count("self.visit(") != 2:
-        raise ValueError("changed visit hook")
-    start = text.index("    def visit(self, k, path):")
-    sig = text.index("        p, params, ret, body = self.fns[k]", start)
-    end = text.index("        # Visit actual calls only.", sig)
-    build = text.index("        f = self.checked_function(k, params, ret, body)", end)
-    text = (
-        # Keep the original DFS entry for partial01.recover. Its roots are
-        # filtered after E_UNKNOWN and the whole-program prefix may be truncated.
-        text[:sig]
-        + "        body = self.fns[k][3]\n        self.check_signature(k)\n\n"
-        + text[end:build]
-        + "        self.complete(k)\n\n"
-        + "    def check_signature(self, k):\n"
-        + text[sig:end]
-        + "    def complete(self, k):\n        _, params, ret, body = self.fns[k]\n"
-        + text[build:]
-    )
+    # Only replace the whole-module entry. Recovery after E_UNKNOWN still
+    # checks a filtered set of roots through the ordinary compiler.
+    driver = "        self.check_functions(self.fns)"
+    for hook in (driver, "    def check_signature(self, k):", "    def complete(self, k):"):
+        if text.count(hook) != 1:
+            raise ValueError("changed schedule hook: " + hook)
     file.write_text(text.replace(driver, REPLAY))

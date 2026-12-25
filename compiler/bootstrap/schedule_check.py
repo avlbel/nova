@@ -1,4 +1,4 @@
-"""Verify the full private compiler, including depths beyond Python's visit()."""
+"""Verify the full private compiler, including deep dependency graphs."""
 
 from argparse import ArgumentParser
 from collections import Counter
@@ -108,14 +108,6 @@ def depth(root, folders, n, loop, ir):
             capture_output=True,
             timeout=90,
         )
-        if (
-            key == "python"
-            and n > 1000
-            and b"maximum recursion depth exceeded" in run.stderr
-        ):
-            assert run.returncode and not run.stdout
-            outcomes.append("RecursionError")
-            continue
         if loop:
             assert run.returncode == 1 and not run.stdout, run.stderr[:200]
             diag = json.loads(run.stderr)
@@ -197,8 +189,9 @@ def controls(folder):
 import tree_adapter as a
 from compiler01 import Compiler
 def unavailable(*args):
-    raise AssertionError("ordinary check still uses recursive visit")
-Compiler.visit = unavailable
+    raise AssertionError("scheduled check used ordinary traversal")
+assert hasattr(Compiler, "check_functions")
+Compiler.check_functions = unavailable
 Compiler("fn caller(){callee()}\\nfn callee(){}").build(True)
 s="fn x(a:i32) -> i32 {return a}"
 p=a.Parser(s).parse()
