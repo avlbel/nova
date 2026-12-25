@@ -1,0 +1,48 @@
+
+// After snapshot_types, only for a complete binding table. Link the first
+// field of a direct snapshot receiver, even when later checks may reject it.
+// The head of each list temporarily occupies the entity declaration's name.
+// The name after a dot holds the next link until replaced by a field target.
+fn snapshot_fields(text: String, tokens: &Array<Token>, codes: &Array<usize>,
+                   heads: &Array<Header>, fields: &Array<Field>, nodes: &Array<Expr>,
+                   targets: &mut Array<usize>, local: &mut Array<usize>) {
+    var i: usize = 1
+    while i < nodes.len {
+        let field = nodes[i]
+        let recv = nodes[i - 1]
+        i = i + 1
+        if field.kind != 9 || recv.kind != 4 { continue }
+        let decl = targets[recv.at]
+        if decl < 2 || !spells(text, tokens[decl - 2], "let") { continue }
+        let owner = targets[decl - 2]
+        if owner == 0 { continue }
+        let prev = targets[owner - 1]
+        targets[field.data] = prev
+        targets[owner - 1] = field.data + 1
+    }
+    var h: usize = 0
+    while h < heads.len {
+        let item = heads[h]
+        h = h + 1
+        if item.body != 0 { continue }
+        var link = targets[item.name]
+        if link == 0 { continue }
+        targets[item.name] = 0
+        var p = item.first
+        while p < item.after {
+            let at = fields[p].name
+            local[codes[at] - 1] = at + 1
+            p = p + 1
+        }
+        while link != 0 {
+            let site = link - 1
+            link = targets[site]
+            targets[site] = local[codes[site] - 1]
+        }
+        p = item.first
+        while p < item.after {
+            local[codes[fields[p].name] - 1] = 0
+            p = p + 1
+        }
+    }
+}
