@@ -2,7 +2,10 @@
 
 from argparse import ArgumentParser
 import csv
+from dataclasses import dataclass
 from hashlib import sha256
+from types import ModuleType
+from typing import Callable
 import json
 import os
 from pathlib import Path
@@ -40,6 +43,41 @@ def inputs():
     return texts
 
 
+@dataclass(frozen=True)
+class Study:
+    seed: int
+    rounds: int
+    groups: dict
+    corpus: Callable
+    candidate: ModuleType
+    marker: bytes
+    previous: str
+    retained: int
+
+
+INDEXED = Study(SEED, ROUNDS, GROUPS, inputs, indexed_host, b"fn_array_record(", "param-results", 52)
+
+
+def elements():
+    import let_host
+
+    groups = {**GROUPS, "locals": (61, 69), "localModule": (69, 70)}
+    return Study(29370, 35, groups, element_inputs, let_host, b"fn_indexed_locals(", "indexed-results", 61)
+
+
+def element_inputs():
+    import let_cli
+
+    texts = inputs()
+    for n in (16, 512):
+        for kind, source in zip(("read", "write", "nested", "typed"),
+                                let_cli.shapes(n), strict=True):
+            texts[kind + "Let" + str(n)] = source.encode()
+    texts["letModule"] = let_cli.module().encode()
+    assert len(set(texts.values())) == len(texts) == 70
+    return texts
+
+
 def schedule(names, rounds, seed=SEED):
     assert len(LABELS) == 7 and (rounds == 1 or rounds > 0 and rounds % 7 == 0)
     for order in ("ab", "ba"):
@@ -62,9 +100,9 @@ def schedule(names, rounds, seed=SEED):
                     yield order, turn, name, label
 
 
-def verify(meta, texts, rounds):
-    ref = json.loads((BASE / "param-results/host.json").read_text())
-    assert meta["cpu"] == [0] and meta["seed"] == SEED and meta["rounds"] == rounds
+def verify(meta, texts, rounds, study=INDEXED):
+    ref = json.loads((BASE / study.previous / "host.json").read_text())
+    assert meta["cpu"] == [0] and meta["seed"] == study.seed and meta["rounds"] == rounds
     assert meta["meter"] == ref["meter"] == sha256(timing.METER.read_bytes()).hexdigest()
     assert meta["versions"] == ref["versions"] and meta["python"] == ref["python"]
     builds = meta["builds"]
@@ -89,18 +127,18 @@ def verify(meta, texts, rounds):
         else:
             assert all(row == ["ok", 0, "", ""] for row in doc["answers"].values())
         hashes[name] = timing.verify(doc["answers"], name)
-    assert list(texts)[:52] == list(ref["docs"])
+    assert list(texts)[:study.retained] == list(ref["docs"])
     return hashes
 
 
-def run(root, folder, rounds):
+def run(root, folder, rounds, study=INDEXED):
     assert not folder.exists()
     assert os.environ["PYTHONHASHSEED"] == "0" and os.sched_getaffinity(0) == {0}
     sp.run(["gcc", "-O2", "-std=c11", timing.METER, "-o", root / "meter"], check=True)
-    envs = cli.install(root, cli.KEYS, control=member_host, candidate=indexed_host,
-                       marker=b"fn_array_record(")
+    envs = cli.install(root, cli.KEYS, control=member_host, candidate=study.candidate,
+                       marker=study.marker)
     builds = {key: node_study.hashes(root / key) for key in cli.KEYS}
-    texts, docs = inputs(), {}
+    texts, docs = study.corpus(), {}
     for name, body in texts.items():
         answers = {}
         for key in cli.KEYS:
@@ -111,15 +149,15 @@ def run(root, folder, rounds):
     revision = sp.check_output(["git", "-C", BASE, "rev-parse", "HEAD"], text=True).strip()
     meta = dict(cpu=[0], platform=platform.platform(), python=sys.version.split()[0],
                 versions=versions, builds=builds, revision=revision, docs=docs,
-                meter=sha256(timing.METER.read_bytes()).hexdigest(), seed=SEED, rounds=rounds)
-    verify(meta, texts, rounds)
+                meter=sha256(timing.METER.read_bytes()).hexdigest(), seed=study.seed, rounds=rounds)
+    verify(meta, texts, rounds, study)
     folder.mkdir()
     (folder / "host.json").write_text(json.dumps(meta, indent=2) + "\n")
     with (folder / "run.csv").open("x", newline="") as out:
         writer = csv.writer(out, lineterminator="\n")
         writer.writerow(timing.HEADER)
         last = None
-        for order, turn, name, label in schedule(texts, rounds):
+        for order, turn, name, label in schedule(texts, rounds, study.seed):
             if last != (order, turn):
                 last = order, turn
                 out.flush()
@@ -130,26 +168,26 @@ def run(root, folder, rounds):
             writer.writerow((order, turn, name, label, ns, kib, cli.signature(reply)[:16]))
 
 
-def report(folder, rounds):
-    texts = inputs()
-    hashes = verify(json.loads((folder / "host.json").read_text()), texts, rounds)
+def report(folder, rounds, study=INDEXED):
+    texts = study.corpus()
+    hashes = verify(json.loads((folder / "host.json").read_text()), texts, rounds, study)
     points = {}
     with (folder / "run.csv").open() as stream:
         reader = csv.reader(stream)
         assert next(reader) == timing.HEADER
-        for event, row in zip(schedule(texts, rounds), reader, strict=True):
+        for event, row in zip(schedule(texts, rounds, study.seed), reader, strict=True):
             order, turn, name, label, ns, kib, digest = row
             assert event == (order, int(turn), name, label) and event not in points
             assert digest == hashes[name][profile(label)]
             points[event] = int(ns), int(kib)
             assert min(points[event]) > 0
-    assert len(points) == 854 * rounds
+    assert len(points) == 2 * len(texts) * len(LABELS) * rounds
     print("counts", len(points), len(texts), rounds)
     misses = []
     for order in ("ab", "ba"):
         for cc in ("gcc", "clang"):
             for i, metric in enumerate(("time", "rss")):
-                for group, (lo, hi) in GROUPS.items():
+                for group, (lo, hi) in study.groups.items():
                     names = list(texts)[lo:hi]
                     for variant in ("new", "repeat"):
                         def ratio(name, key):
@@ -180,9 +218,11 @@ if __name__ == "__main__":
     mode.add_argument("--new", type=Path)
     mode.add_argument("--match", type=Path)
     opt.add_argument("--pilot", action="store_true")
+    opt.add_argument("--elements", action="store_true", help="include immutable element copies")
     args = opt.parse_args()
-    rounds = 1 if args.pilot else ROUNDS
+    study = elements() if args.elements else INDEXED
+    rounds = 1 if args.pilot else study.rounds
     if args.new:
         with tempfile.TemporaryDirectory() as work:
-            run(Path(work), args.new, rounds)
-    report(args.new or args.match, rounds)
+            run(Path(work), args.new, rounds, study)
+    report(args.new or args.match, rounds, study)

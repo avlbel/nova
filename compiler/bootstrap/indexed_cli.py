@@ -53,13 +53,16 @@ def extra(compare, smoke):
             assert compare(text)[0] == "ok"
 
 
+def inputs(smoke):
+    return chain(param_cli.inputs(smoke), fields.directed(), [module()], shapes(16),
+                 (s for _, s, _ in examples.programs()), () if smoke else fields.matrix())
+
+
 def check(root, smoke, sanitize):
     keys = ("python", cli.OLD[0], cli.NEW[0]) if smoke else cli.KEYS
     envs = install(root, keys, sanitize)
     member_cli.controls(root, envs, builder=indexed_host)
-    docs = chain(param_cli.inputs(smoke), fields.directed(), [module()], shapes(16),
-                 (s for _, s, _ in examples.programs()), () if smoke else fields.matrix())
-    count = member_cli.compare_tables(root, envs, docs, fields.Reference)
+    count = member_cli.compare_tables(root, envs, inputs(smoke), fields.Reference)
     assert count["sources"] == (144 if smoke else 8208)
     cli.commands(root, envs, smoke, sanitize, base=fields.BASE, size=127, extra=extra)
 
