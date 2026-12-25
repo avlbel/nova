@@ -24,7 +24,8 @@ HERE = Path(__file__).resolve().parent
 PROBE = (HERE / "snapshot_child.py").read_text()
 
 
-def install(root, keys, sanitize=False):
+def install(root, keys, sanitize=False, *, control=guard_host, candidate=snapshot_host,
+            marker=b"fn_snapshot_types("):
     envs = {}
     for key in keys:
         folder = root / key
@@ -33,7 +34,7 @@ def install(root, keys, sanitize=False):
             host.build(folder, None)
             continue
         _, cc = key.split("-")
-        module = snapshot_host if key in NEW else guard_host
+        module = candidate if key in NEW else control
         module.build(folder, cc, sanitize)
         if sanitize:
             envs[key].update(host.instrument(cc))
@@ -42,7 +43,7 @@ def install(root, keys, sanitize=False):
             assert b"__asan_" in lib.read_bytes() and b"__ubsan_" in lib.read_bytes()
         parser = (folder / "parser.c").read_bytes()
         assert b"fn_bind_guard(" in parser
-        assert (b"fn_snapshot_types(" in parser) == (key in NEW)
+        assert (marker in parser) == (key in NEW)
         print("parser", key, len(parser), sha256(parser).hexdigest(), flush=True)
     for name in ("bootstrap.c", "definitions.c", "parser.c"):
         for group in ((NEW, OLD) if name == "parser.c" else (NEW + OLD,)):
@@ -135,6 +136,10 @@ def check(root, smoke, sanitize):
     else:
         raise AssertionError("existing folder")
     tables(root, envs, smoke)
+    commands(root, envs, smoke, sanitize)
+
+
+def commands(root, envs, smoke, sanitize, *, base=BASE, size=124, extra=None):
     counts, digest = Counter(), sha256()
 
     def compare(source, flags=CHECK, outside=False):
@@ -153,7 +158,7 @@ def check(root, smoke, sanitize):
         return replies["python"]
 
     six = {}
-    for path, source in ref.files(BASE, 124):
+    for path, source in ref.files(base, size):
         if path in cases.SIX:
             six[path] = source
         if not (smoke or sanitize) or path in cases.SIX:
@@ -182,6 +187,8 @@ def check(root, smoke, sanitize):
     for source in outside:
         compare(source, outside=True)
     print("outside", len(outside))
+    if extra:
+        extra(compare, smoke)
     print("reference", dict(sorted(counts.items())), digest.hexdigest())
 
 
