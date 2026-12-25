@@ -10,8 +10,8 @@ from compact01 import payload_order, plan_store, birth_plan
 from memory01 import container_code, pool_methods, store_methods, write_link
 from dataclasses import dataclass
 from pathlib import Path
-from syntax01 import Parser, Error, Node, simple, prec
-from diagnostics01 import borrow_sites, live_before
+from syntax01 import Parser, Error, Node, simple, prec  # noqa: F401 - tree_host import hook
+from diagnostics01 import all_nodes, borrow_sites, conjuncts, live_before, nodes
 
 
 def base(t):
@@ -264,16 +264,9 @@ class Compiler:
             self.validate(ret, p)
 
         # Visit actual calls only. A local may have the name of a function.
-        def calls(x):
-            if isinstance(x, Node):
-                if x.op == "call" and x.args[0].op == "id":
-                    yield x.args[0].args[0]
-                yield from calls(x.args)
-            elif isinstance(x, (tuple, list)):
-                for entry in x:
-                    yield from calls(entry)
-
-        for dep in sorted(set(calls(body)) & self.fns.keys()):
+        calls = {x.args[0].args[0] for x in nodes(body)
+                 if x.op == "call" and x.args[0].op == "id"}
+        for dep in sorted(calls & self.fns.keys()):
             self.visit(dep, path + [k])
         f = self.checked_function(k, params, ret, body)
         self.info[k] = dict(
@@ -1093,14 +1086,7 @@ class Function:
     def condition(self, expr):
         # Bindings are allowed only as terms of a top-level conjunction.
         # Each successful lookup copies the value before the next term runs.
-        def terms(node):
-            if node.op == "binary" and node.args[0] == "&&":
-                yield from terms(node.args[1])
-                yield from terms(node.args[2])
-            else:
-                yield node
-
-        parts = list(terms(expr))
+        parts = list(conjuncts(expr))
         if not any(x.op == "bind" for x in parts):
             return self.value(expr, "bool"), []
         names = []
@@ -1200,7 +1186,7 @@ class Function:
                         u,
                         p,
                         self.frozen_parent(
-                            u, set().union(*(row.names() for row in body[i + 1 :]))
+                            u, {n.args[0] for n in all_nodes(body[i + 1 :]) if n.op == "id"}
                         ),
                     )
                 else:

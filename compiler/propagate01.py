@@ -8,6 +8,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING
 
+from diagnostics01 import conjuncts, is_conjunction
 from effects01 import effects, nodes
 from intervals01 import FULL, arithmetic, intersect, scalar
 from lookup01 import fuse
@@ -192,6 +193,14 @@ class Inference:
                         value = plan.elements
                     if high < lengths.get(array, 0):
                         plan.indices.add(id(x))
+            elif is_conjunction(x):
+                # Logical joins have the default value FULL. Preserve child
+                # order and entries for any typed joins in the same tree.
+                for part in conjuncts(x, joins=True):
+                    if not is_conjunction(part):
+                        expression(part, env, lengths)
+                    elif part is not x and id(part) in typed:
+                        plan.values[id(part)] = intersect(typed[id(part)], FULL)
             else:
                 expression(a, env, lengths)
             if id(x) not in typed:

@@ -6,16 +6,8 @@ from copy import deepcopy
 from demand01 import Flow, log_site
 from intervals01 import FULL, arithmetic
 from compiler01 import Compiler
+from diagnostics01 import all_nodes as nodes
 from syntax01 import Node
-
-
-def nodes(x):
-    if isinstance(x, Node):
-        yield x
-        yield from nodes(x.args)
-    elif isinstance(x, (tuple, list)):
-        for y in x:
-            yield from nodes(y)
 
 
 class Unknown(Exception):

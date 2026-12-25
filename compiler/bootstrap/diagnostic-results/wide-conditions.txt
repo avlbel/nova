@@ -1,0 +1,14 @@
+files 124 {'E_SYNTAX': 2, 'E_TYPE': 32, 'E_UNKNOWN': 11, 'ok': 79} 7ad2d94d7f122b3fe895a2a2aa342b908bb47e33b115a1385746cf8a066b638c
+trees 6480 {'ok': 6480} bc1d26a31d702e50e5f977b622324b8ed097cbd7ea579f9438bfebf11e1e22d9
+guards 6144 {'E_ENTITY': 1344, 'E_MOVE': 124, 'E_TYPE': 4296, 'ok': 380} c709177f95c192668fbf30d2fdcbccd2bcdf1a0cbdfd30a46946913b4efc5720
+files {'E_SYNTAX': 10, 'E_TYPE': 160, 'E_UNKNOWN': 55, 'ok': 395} ee6912d7255e3e117d8bc81cddae5b5d680ba4dc1ab555c0c3b18d56753b3047
+widths {'depth': 36, 'ok': 72} 4d8687799f838cfa0f71a24106edb34148878c7cacaeb47564ac8bb2be757a32
+errors {'E_CYCLE': 18, 'E_TYPE': 36, 'E_UNKNOWN': 36, 'depth': 72, 'ok': 18} 0c2cb8f422bd4c041ef6478121acb2938d463a547026e1e0aa7b654f798aafa5
+if ok
+while ok
+skip ok
+invalid 12:5: Nova trap: invalid entity handle
+left 13:10168: Nova trap: index out of range
+right 13:10167: Nova trap: index out of range
+recheck ok
+{'ok': 48, 'trap': 36} 7dfce11cb5228eeb10c7f6430905c22b2c9d86b0633d5c46b9e6b9945bcb2234
