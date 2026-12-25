@@ -1,5 +1,7 @@
 # B4. Прямые поля условных снимков Store
 
+Продолжение — [использование объявления в проверке тела и стоимость полной команды](MEMBER.md).
+
 25 декабря 2026 года по UTC. После [#283](https://github.com/avlbel/nova/pull/283) `77a44d4`. [План](SNAPSHOT_FIELDS_PLAN.md) `b8dcfc6`, [сопоставление](snapshot_fields.py) `2dc5644`, [проход на Nova](snapshot_fields.nova) `1e30f5b`, [проверка порядка](snapshot_field_order.py) и разделение результатов `60d746e`.
 
 ## Что удалось найти

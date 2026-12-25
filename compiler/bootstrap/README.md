@@ -112,6 +112,8 @@ python3 -S scalar_check.py --smoke
 
 [Прямые поля условных снимков Store](SNAPSHOT_FIELDS.md) разрешаются на отдельном стенде B4. Для проверки `python3 -S snapshot_fields.py --smoke`. Сборка --snapshots остаётся контрольной.
 
+[Потребитель прямых полей](MEMBER.md) в отдельной установке проверяется через `python3 -S member_cli.py --smoke`. Для пересчёта времени и памяти `python3 -S member_time.py --match member-results`.
+
 [Условные привязки в if и while](GUARD_BIND.md) проверяются отдельно через `python3 -S guard_check.py --smoke`. Проверка отдельной установки — `python3 -S guard_cli.py`. Установка --places по-прежнему отвергает эти условия.
 
 Для [проверки границ декодера](STREAM_CYCLE.md#границы-декодера) выполнить `python3 -S stream_review.py`. [Контроль одинаковых установок](EARLY.md) повторяется без сборки через `python3 -S early_time.py --match early-results`.
