@@ -1,5 +1,11 @@
 # Исследования Nova — передача в Codex
 
+## 25 декабря 2026 года по UTC. Компактные сводки подключены
+
+После [#280](https://github.com/avlbel/nova/pull/280) `365d91e`. [План](compiler/bootstrap/COMPACT_REPLY_PLAN.md) `253b026`, [итоги](compiler/bootstrap/COMPACT_REPLY.md), код `bcd9698`. Из compiler — `python3 -S nova01.py --inspect --compact-json --library examples/v01/choose.nova` или `python3 -S bootstrap/series.py inspect-json examples/v01/choose.nova generalization/tree.nova`. В пакете проверять status каждой записи. На 128 новых программах экономия токенов команд и ответов относительно прежних вариантов 27–28% и около 40%. На ошибке без сводки отдельный ключ добавляет три токена. Ограничения времени и памяти пройдены, замерены 39 168 процессов. Проведена сверка обеих установок с измеренными файлами. Все 949 тестов прошли через `bash scripts/cloud.sh test`. Стоимость успешной правки ещё не измерялась.
+
+Следующий дефект B4 воспроизведён на --snapshots. Вызов `--library --emit-c --opt-ir --ir-fusion stream --ir-split versus_c/integration/sensor.nova` даёт вызов nova_slow_calibrate без определения, GCC -std=c11 -pedantic-errors -fsyntax-only его отвергает. В обычной команде определение есть. Проверить Frame SplitOutput.visit и замену обхода в order_patch.py.
+
 ## 25 декабря 2026 года по UTC. Длинные условия исправлены в штатном компиляторе
 
 База [#279](https://github.com/avlbel/nova/pull/279) `09e64ca`. [План](compiler/bootstrap/WIDE_PLAN.md) `68dee42`, исправление `f5965ad`, [результаты](compiler/bootstrap/WIDE.md) на `cbe41c2`. Из compiler — `python3 -S -m unittest -v test_wide_conditions01`. Из compiler/bootstrap — `python3 -S wide_time.py --match wide-results`. По 4 096 привязок в if и while проходят обычный и оптимизированный выпуск. Сверены 124 файла, 6 480 деревьев после мутаций, 6 144 сочетания привязок, 84 исполнения. Все 947 тестов прошли. На 27 648 запусках полных команд нет превышений исходных порогов цены. Для побайтных сверок старых установок --guards и --snapshots брать `09e64ca`. Глубокие блоки и графы вызовов отдельно не исправлялись.
