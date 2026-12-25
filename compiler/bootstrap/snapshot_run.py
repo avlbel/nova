@@ -45,10 +45,10 @@ def execute(root, src, cc, static, san):
     return result.returncode, result.stdout, result.stderr
 
 
-def run(root):
-    envs = cli.install(root, cli.KEYS)
+def run(root, *, install=cli.install, extra=()):
+    envs = install(root, cli.KEYS)
     hits, digest = Counter(), sha256()
-    for name, source, why in programs():
+    for name, source, why in (*programs(), *extra):
         assert bool(why) == (name in TRAPS)
         err = f"{TRAPS[name]}: Nova trap: {why}\n".encode() if why else b""
         expected = (-signal.SIGABRT if why else 0, b"", err)
@@ -62,7 +62,7 @@ def run(root):
                 assert actual == expected, (name, ir, options, expected, actual)
                 hits["trap" if why else "ok"] += 1
         print(name, err.decode().strip() or "ok", flush=True)
-    assert hits == {"emitted": 150, "ok": 112, "trap": 128}
+    assert hits == {"emitted": 150 + 10 * len(extra), "ok": 112 + 16 * len(extra), "trap": 128}
     print(dict(sorted(hits.items())), digest.hexdigest())
 
 
