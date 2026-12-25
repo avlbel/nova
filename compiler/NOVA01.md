@@ -12,6 +12,8 @@
 
 [Профиль --snapshots](bootstrap/SNAPSHOT_INSTALL.md) выбирается вместо --guards при сборке. Из compiler выполняют `out=$(mktemp -d)`, затем `python3 -S bootstrap/emit_host.py "$out/compiler" --snapshots` и `python3 -S "$out/compiler/nova01.py" --library --check generalization/tree.nova`. Профиль включает условные привязки и определяет на Nova тип снимка для простого имени Store. Проверка владения, дескриптора и сама операция чтения сохраняются. E_B4 означает выход за пределы профиля. Автоматического перезапуска нет.
 
+[Профиль --members](bootstrap/MEMBER_INSTALL.md) включает возможности --snapshots и получает от Nova объявление прямого поля условного снимка. Из compiler выполняют `out=$(mktemp -d)`, затем `python3 -S bootstrap/emit_host.py "$out/compiler" --members` и `python3 -S "$out/compiler/nova01.py" --library --check generalization/tree.nova`. Ключ выбирают только при сборке этой копии. При отсутствии цели поля остаётся обычный поиск. Права чтения и записи проверяются прежним способом.
+
 Для самостоятельного выпуска библиотеки на ограниченном подмножестве существует [отдельный комплект](bootstrap/KIT.md). Ключи `--diagnostics=json` и `--capacity=N` относятся к его c11.sh. [Отказ профиля](bootstrap/DIAGNOSTICS.md) не позволяет судить о корректности программы по всем правилам Nova 0.1. Ограничения на размер библиотечного входа и C описаны [отдельно](bootstrap/HEADROOM.md).
 
 [Совмещённый адаптер B3](bootstrap/STREAM_CYCLE.md) доступен только в копии установки, созданной через stream_time.py --install. Ключ --stream есть у стендов сравнения. Сам nova01.py продолжает принимать прежние аргументы и исполнять семантический обход на Python.
