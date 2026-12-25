@@ -1,0 +1,16 @@
+conflicts CLI and API 10
+python all
+old-gcc all
+old-clang all
+new-gcc all
+new-clang all
+sensor C bytes 9543
+check 125 {'E_SYNTAX': 2, 'E_TYPE': 33, 'E_UNKNOWN': 11, 'ok': 79}
+check repeat 16
+check six outside six
+inspect 125 {'E_SYNTAX': 2, 'E_TYPE': 33, 'E_UNKNOWN': 11, 'ok': 79}
+inspect repeat 16
+inspect six outside six
+inspect-json 125 {'E_SYNTAX': 2, 'E_TYPE': 33, 'E_UNKNOWN': 11, 'ok': 79}
+inspect-json repeat 16
+inspect-json six outside six
