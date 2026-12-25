@@ -31,8 +31,8 @@ def program():
     return source + Path(__file__).with_name("indexed_fields.nova").read_text()
 
 
-def ordered(source):
+def ordered(source, *, parser=program):
     base = bind_check.program()
     if not source.startswith(base):
         raise ValueError("review ordered parser")
-    return program() + source[len(base):]
+    return parser() + source[len(base):]
