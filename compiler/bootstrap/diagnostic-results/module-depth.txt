@@ -1,0 +1,23 @@
+self {'sources': 1, 'ok': 1, 'ir_ok': 1} ada730c1dbad3d89addd3c0ce35c4c336e6255ab45fca40697f715aa9785b489 9cabcaebc9f7b8031a8dce2282c8907006f494a81e47f54ec1a6a5aa61b4386f
+cases {'sources': 645, 'ok': 111, 'ir_ok': 111, 'conditional': 7, 'syntax': 2, 'cycles': 511, 'E_CYCLE': 508, 'ir_E_CYCLE': 508, 'wrong_first': 3, 'E_TYPE': 15, 'ir_E_TYPE': 15, 'E_UNKNOWN': 11, 'ir_E_UNKNOWN': 11} 883030a7098a026ddab4338ad7d1842382de34fa0f48a6777dea73456899562f 850c98cfb782559f5b7e3b1a4830b97e413771c9e642c39b8125bea75256107e
+final {'sources': 10645, 'ok': 3121, 'ir_ok': 3121, 'conditional': 7, 'syntax': 2, 'cycles': 5492, 'E_CYCLE': 3498, 'ir_E_CYCLE': 3498, 'wrong_first': 1994, 'E_TYPE': 4015, 'ir_E_TYPE': 4015, 'E_UNKNOWN': 11, 'ir_E_UNKNOWN': 11} 82d63476ddd6810fd64c91b4d313531c5c5d8a2cbb4bb14dd4debd77be706eca 33ffa43a7d1abbd2003c76fbf279d380bfddcce3871f8c5583afd50bb47e3a1e
+long_chain 2048 False [['ok', '492d6c7644dd7231e24ab5b84eecef44730369dc5ec9f7b7b79b85887acf2b81'], ['ok', '4fbe649e65d7c58ee6b9db86f75fa9c31a36d52753b2f361f297cce91d309d91']] [['ok', '492d6c7644dd7231e24ab5b84eecef44730369dc5ec9f7b7b79b85887acf2b81'], ['ok', '4fbe649e65d7c58ee6b9db86f75fa9c31a36d52753b2f361f297cce91d309d91']]
+long_chain 2048 True [['E_CYCLE', 'job1024', 'recursive call', []], ['E_CYCLE', 'job1024', 'recursive call', []]] [['E_CYCLE', 'job1024', 'recursive call', []], ['E_CYCLE', 'job1024', 'recursive call', []]]
+partial ok
+depth 256 False False ['0f04bf011e0bb8d73d4bb24db78bfdf7b2addc44fd07c385c98fe30af0a7d842', '0f04bf011e0bb8d73d4bb24db78bfdf7b2addc44fd07c385c98fe30af0a7d842', '0f04bf011e0bb8d73d4bb24db78bfdf7b2addc44fd07c385c98fe30af0a7d842']
+depth 256 False True ['0f04bf011e0bb8d73d4bb24db78bfdf7b2addc44fd07c385c98fe30af0a7d842', '0f04bf011e0bb8d73d4bb24db78bfdf7b2addc44fd07c385c98fe30af0a7d842', '0f04bf011e0bb8d73d4bb24db78bfdf7b2addc44fd07c385c98fe30af0a7d842']
+depth 256 True False ['job128', 'job128', 'job128']
+depth 256 True True ['job128', 'job128', 'job128']
+depth 2048 False False ['53402a619e32c8ab60b7969305e2c511ac7991ebcd43df8cbb162f60f192a811', '53402a619e32c8ab60b7969305e2c511ac7991ebcd43df8cbb162f60f192a811', '53402a619e32c8ab60b7969305e2c511ac7991ebcd43df8cbb162f60f192a811']
+depth 2048 False True ['53402a619e32c8ab60b7969305e2c511ac7991ebcd43df8cbb162f60f192a811', '53402a619e32c8ab60b7969305e2c511ac7991ebcd43df8cbb162f60f192a811', '53402a619e32c8ab60b7969305e2c511ac7991ebcd43df8cbb162f60f192a811']
+depth 2048 True False ['job1024', 'job1024', 'job1024']
+depth 2048 True True ['job1024', 'job1024', 'job1024']
+compare {'checked': 10671, 'ok': 1625, 'ir_ok': 1625, 'outside': 9, 'E_SYNTAX': 2, 'ir_E_SYNTAX': 2, 'E_UNKNOWN': 576, 'ir_E_UNKNOWN': 576, 'E_TYPE': 5976, 'ir_E_TYPE': 5976, 'E_CYCLE': 2492, 'ir_E_CYCLE': 2492} 7c8faae25ab2145647262eafcb4ee0c06aaf973e35cb4321a3e695d58648b631
+common {'E_CYCLE': 40, 'E_TYPE': 80, 'E_UNKNOWN': 40, 'ok': 120}
+calls 4096 4096 3d25303ded38392de78d558efdd5654f8712584852d8ff3222cf5e998fac812a
+calls cycle E_CYCLE job2048
+types 4096 1 445bcee65de41049677be4ad6f6791a3922f58c8dd6127d0cf33f00a8cdf11ec
+types cycle E_TYPE R2048
+partial 4096 focus 1 other errors suppress both outputs
+final {'E_CYCLE': 52, 'E_TYPE': 92, 'E_UNKNOWN': 58, 'ok': 152, 'old-depth-error': 4, 'old-empty': 6, 'runs': 8} 7b20b0993d8226ce7db16ec1c60d47cc7f79d30c2ae8c9932d2158f55273d504
+{'invalid type Missing': 6372, 'ok': 142, 'recursive value type': 9111} 23c21ba0fe041ad8e78b2b3843a145267d64f66e19a945989a49ee50ea7331e0 0eed3fa2bfddfa1b81fe529e9c17e4f413a0ad2df658dc612661e63cf28010d9
