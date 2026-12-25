@@ -37,12 +37,19 @@ def requests(root, folders, *, base=snapshot_cli.BASE, counts=None, extra=()):
         (root / name).write_text(source)
     for mode in ("check", "inspect", "inspect-json"):
         def code(row):
+            nested = mode == "inspect-json"
+            empty = None if nested else ""
+            out, err = row["stdout"], row["stderr"]
             if not row["status"]:
-                assert not row["stderr"] and bool(row["stdout"]) == (mode != "check")
+                assert err == empty
+                if mode == "check":
+                    assert out == ""
+                else:
+                    # An input with no functions has a valid empty summary.
+                    assert isinstance(out if nested else json.loads(out), dict)
                 return "ok"
-            assert row["status"] == 1 and not row["stdout"]
-            err = row["stderr"]
-            return (err if mode == "inspect-json" else json.loads(err))["code"]
+            assert row["status"] == 1 and out == empty
+            return (err if nested else json.loads(err))["code"]
 
         actual = Counter()
 
