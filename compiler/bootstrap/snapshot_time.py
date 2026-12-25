@@ -101,13 +101,13 @@ def verify(replies, name):
     return {key: cli.signature(guard_time.pack(row))[:16] for key, row in replies.items()}
 
 
-def run(root, save, rounds):
+def run(root, save, rounds, *, corpus=inputs, install=cli.install):
     assert os.environ["PYTHONHASHSEED"] == "0" and os.sched_getaffinity(0) == {0}
     assert not save.exists()
     sp.run(["gcc", "-O2", "-std=c11", METER, "-o", root / "meter"], check=True)
-    envs = cli.install(root, cli.KEYS)
+    envs = install(root, cli.KEYS)
     builds = {key: node_study.hashes(root / key) for key in cli.KEYS}
-    texts, docs = inputs(), {}
+    texts, docs = corpus(), {}
     for name, data in texts.items():
         answers = {}
         for key in cli.KEYS:
@@ -136,8 +136,8 @@ def run(root, save, rounds):
             writer.writerow((order, turn, name, key, ns, kib, cli.signature(reply)[:16]))
 
 
-def read(save, rounds):
-    texts = inputs()
+def read(save, rounds, *, corpus=inputs):
+    texts = corpus()
     meta = json.loads((save / "host.json").read_text())
     assert meta["cpu"] == [0] and meta["seed"] == SEED and meta["rounds"] == rounds
     assert meta["meter"] == sha256(METER.read_bytes()).hexdigest()
@@ -167,14 +167,14 @@ def read(save, rounds):
     return list(texts), points
 
 
-def report(save, rounds):
-    texts, points = read(save, rounds)
+def report(save, rounds, *, corpus=inputs, groups=GROUPS):
+    texts, points = read(save, rounds, corpus=corpus)
     print("counts", len(points), len(texts), rounds)
     misses = []
     for order in ("ab", "ba"):
         for old, new in zip(cli.OLD, cli.NEW, strict=True):
             for j, field in enumerate(("time", "rss")):
-                for group, (start, end) in GROUPS.items():
+                for group, (start, end) in groups.items():
                     ratios, controls = [], []
                     for name in texts[start:end]:
                         rows = [{key: points[order, turn, name, key][j] for key in ("python", old, new)}
