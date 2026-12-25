@@ -1,0 +1,21 @@
+directed {'E_CYCLE': 1, 'E_MOVE': 1, 'E_MUT': 1, 'E_TYPE': 8, 'E_UNKNOWN': 1, 'accepted_fields': 20, 'accepted_with_fields': 13, 'ir_E_CYCLE': 1, 'ir_E_MOVE': 1, 'ir_E_MUT': 1, 'ir_E_TYPE': 8, 'ir_E_UNKNOWN': 1, 'ir_ok': 17, 'missing': 2, 'ok': 17, 'resolved': 33, 'sources': 29} 7b040fcf166be22be9e8ba1db34df91fd729e1444174be614d6ca3848b22595f
+ordered {'accepted_fields': 47, 'accepted_with_fields': 1, 'ir_ok': 1, 'ok': 1, 'resolved': 47, 'sources': 1} d3b3b10083ec7d2cc5272506202bf00f449969558c91b8eb2a952ea556dce9e4
+ordered 0/47 -> 47/47
+limits {0: 47, 9: 184, 24: 12} c39b52abbecf6a08e626adde18b4131dfc89c04295193f6c972c33e4df83776d
+preview {'E_TYPE': 33, 'E_UNKNOWN': 11, 'accepted_fields': 162, 'accepted_with_fields': 4, 'ir_E_TYPE': 33, 'ir_E_UNKNOWN': 11, 'ir_ok': 79, 'ok': 79, 'resolved': 189, 'sources': 123} 684fda2c20f9c4fdc152c025709ac2c5d70d973e6a121ca74d5c9147b3e93b01
+files {'E_TYPE': 34, 'E_UNKNOWN': 11, 'accepted_fields': 162, 'accepted_with_fields': 4, 'ir_E_TYPE': 34, 'ir_E_UNKNOWN': 11, 'ir_ok': 79, 'ok': 79, 'resolved': 189, 'sources': 124} c16e9f4342a1eef754a9d862c701403d64b9b81c984a20794ac6a7f8266ebca2
+candidate {'accepted_fields': 47, 'accepted_with_fields': 1, 'ir_ok': 1, 'ok': 1, 'resolved': 47, 'sources': 1} 17d93a3c078912b9a9e5c69ea2941223ccfa11397332448ea5582f0ca3735844
+matrix {'E_MOVE': 40, 'E_MUT': 12, 'E_TYPE': 782, 'E_UNKNOWN': 96, 'accepted_fields': 16, 'accepted_with_fields': 16, 'ir_E_MOVE': 40, 'ir_E_MUT': 12, 'ir_E_TYPE': 782, 'ir_E_UNKNOWN': 96, 'ir_ok': 30, 'missing': 80, 'ok': 30, 'resolved': 80, 'sources': 960} 495cdf236d78e1817b5fdbb406fceb3151ba43f6fcdff38e96fbefdc31a531a7
+wide {'resolved': 4228, 'sources': 3} 66698568e9fc3d76d99ac8ced9aa6233cb8fc11ca4c7f11119feb23de15e3f37
+C snapshot_fields 148437 0a88c68a37b79976fe7b7f4ccf06bb2ea72636c8804e9d58f43e272b4e68b529
+C __main__ 153148 9298285ea7d3654b81fbfc2567753eca96d4c234e5b7dd8094a5f88425c6ef65
+directed {'E_CYCLE': 1, 'E_MOVE': 1, 'E_MUT': 1, 'E_TYPE': 8, 'E_UNKNOWN': 1, 'accepted_fields': 20, 'accepted_with_fields': 13, 'ir_E_CYCLE': 1, 'ir_E_MOVE': 1, 'ir_E_MUT': 1, 'ir_E_TYPE': 8, 'ir_E_UNKNOWN': 1, 'ir_ok': 17, 'missing': 2, 'ok': 17, 'resolved': 33, 'sources': 29} 7b040fcf166be22be9e8ba1db34df91fd729e1444174be614d6ca3848b22595f
+ordered {'accepted_fields': 47, 'accepted_with_fields': 1, 'ir_ok': 1, 'ok': 1, 'resolved': 47, 'sources': 1} d3b3b10083ec7d2cc5272506202bf00f449969558c91b8eb2a952ea556dce9e4
+ordered 0/47 -> 47/47
+limits {0: 47, 9: 184, 24: 12} c39b52abbecf6a08e626adde18b4131dfc89c04295193f6c972c33e4df83776d
+preview {'E_TYPE': 33, 'E_UNKNOWN': 11, 'accepted_fields': 162, 'accepted_with_fields': 4, 'ir_E_TYPE': 33, 'ir_E_UNKNOWN': 11, 'ir_ok': 79, 'ok': 79, 'resolved': 189, 'sources': 123} 684fda2c20f9c4fdc152c025709ac2c5d70d973e6a121ca74d5c9147b3e93b01
+files {'E_TYPE': 34, 'E_UNKNOWN': 11, 'accepted_fields': 162, 'accepted_with_fields': 4, 'ir_E_TYPE': 34, 'ir_E_UNKNOWN': 11, 'ir_ok': 79, 'ok': 79, 'resolved': 189, 'sources': 124} c16e9f4342a1eef754a9d862c701403d64b9b81c984a20794ac6a7f8266ebca2
+candidate {'accepted_fields': 47, 'accepted_with_fields': 1, 'ir_ok': 1, 'ok': 1, 'resolved': 47, 'sources': 1} 17d93a3c078912b9a9e5c69ea2941223ccfa11397332448ea5582f0ca3735844
+matrix {'E_MOVE': 40, 'E_MUT': 12, 'E_TYPE': 782, 'E_UNKNOWN': 96, 'accepted_fields': 16, 'accepted_with_fields': 16, 'ir_E_MOVE': 40, 'ir_E_MUT': 12, 'ir_E_TYPE': 782, 'ir_E_UNKNOWN': 96, 'ir_ok': 30, 'missing': 80, 'ok': 30, 'resolved': 80, 'sources': 960} 495cdf236d78e1817b5fdbb406fceb3151ba43f6fcdff38e96fbefdc31a531a7
+wide {'resolved': 4228, 'sources': 3} 66698568e9fc3d76d99ac8ced9aa6233cb8fc11ca4c7f11119feb23de15e3f37
+order {'cycles': 2, 'edges': 515, 'events': 2254, 'fields': 207, 'sources': 1002} dc5da60929cacc193e566e03ecb353e8e88e37d1048d72f526634519cb8fa0ec

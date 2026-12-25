@@ -1,5 +1,9 @@
 # Исследования Nova — передача в Codex
 
+## 25 декабря 2026 года по UTC. Прямые поля параметров структур на Nova
+
+После [#288](https://github.com/avlbel/nova/pull/288) `01e8f56`. [Проход](compiler/bootstrap/PARAM_FIELDS.md) `177f7c3` получил все 47 дополнительных целей в модуле --members и 162 в принятых файлах. Точный контроль таблицы, ограничений, первой ошибки и порядка вызовов. Протоколы GCC и Clang, также с ASan/UBSan и при генерации через комплекты B4, совпали. Из compiler/bootstrap `python3 -S param_fields.py --smoke`, `python3 -S param_fields.py --order`. Установка --members не менялась. Дальше сравнить действительного потребителя с [подготовленными позициями](compiler/bootstrap/PARAM_PREVIEW.md), проверить исполнение и измерить стоимость.
+
 ## 25 декабря 2026 года по UTC. Воспроизведение B4 из чистого каталога
 
 После [#287](https://github.com/avlbel/nova/pull/287) `c6f8554`. В чистой копии пройдены member_install.py без --exact, пересчёт member_time.py, все четыре режима из COPY_FIELDS.md, проверка собственного модуля, member_coverage.py --origins и param_preview.py --sanitize. У четырёх установок B4 меняется emit из-за путей к исходникам. [Проверка смены каталога](compiler/bootstrap/MEMBER_PATHS.md) на тех же GCC и Clang воспроизвела исходные хеши через -ffile-prefix-map. Сборку и проверку --exact не ослабляли. Приоритет остаётся за прямыми полями параметров структур. [Прогноз и контроли](compiler/bootstrap/PARAM_PREVIEW.md) с данными от Python нужно повторить с таблицей, которую вычислит Nova.

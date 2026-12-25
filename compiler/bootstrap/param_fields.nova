@@ -1,0 +1,68 @@
+
+// Only complete B3 headers. Accept one named struct, optionally behind
+// one reference. A same-named entity or function is not a record parameter.
+fn parameter_record(text: String, tokens: &Array<Token>, codes: &Array<usize>,
+                    globals: &Array<usize>, param: Field) -> usize {
+    var i = param.begin
+    if spells(text, tokens[i], "&") {
+        i = i + 1
+        if spells(text, tokens[i], "mut") { i = i + 1 }
+    }
+    if i + 1 != param.end { return 0 }
+    let code = codes[i]
+    if code == 0 { return 0 }
+    let decl = globals[code - 1]
+    if decl == 0 || !spells(text, tokens[decl - 2], "struct") { return 0 }
+    return decl
+}
+
+// After lexical binding, local is clear. Key it by declaration token,
+// not by spelling. Form the same per-owner lists as for snapshots.
+fn receiver_lists(text: String, tokens: &Array<Token>, codes: &Array<usize>,
+                  globals: &Array<usize>, heads: &Array<Header>, fields: &Array<Field>,
+                  nodes: &Array<Expr>, targets: &mut Array<usize>, local: &mut Array<usize>) {
+    var h: usize = 0
+    while h < heads.len {
+        let item = heads[h]
+        h = h + 1
+        if item.body == 0 { continue }
+        var p = item.first
+        while p < item.after {
+            let param = fields[p]
+            let record = parameter_record(text, &tokens, &codes, &globals, param)
+            local[param.name] = record
+            p = p + 1
+        }
+    }
+    var i: usize = 1
+    while i < nodes.len {
+        let field = nodes[i]
+        let recv = nodes[i - 1]
+        i = i + 1
+        if field.kind != 9 { continue }
+        // bind_expr marks a field in call-head position. Consume the marker
+        // even for non-id receivers. Leave previous snapshot facts intact.
+        let method = targets[field.data] != 0
+        targets[field.data] = 0
+        if recv.kind != 4 { continue }
+        let decl = targets[recv.at]
+        if decl < 2 { continue }
+        var record = local[decl - 1]
+        if record != 0 {
+            if method { continue }
+        } else {
+            if !spells(text, tokens[decl - 2], "let") { continue }
+            record = targets[decl - 2]
+            if record == 0 { continue }
+        }
+        let prev = targets[record - 1]
+        targets[field.data] = prev
+        targets[record - 1] = field.data + 1
+    }
+    // The next pass indexes local by field spelling.
+    var j: usize = 0
+    while j < fields.len {
+        local[fields[j].name] = 0
+        j = j + 1
+    }
+}
