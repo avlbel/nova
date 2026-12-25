@@ -17,15 +17,15 @@ SIZES = dict(base=12, six=6, outside=2, generated=16, fields=6, parameters=8, mo
              indexed=8, self=1)
 
 
-def answers(meta):
-    ref = json.loads((HERE / "param-results/host.json").read_text())
+def answers(meta, sizes, previous):
+    ref = json.loads((HERE / previous / "host.json").read_text())
     assert meta["meter"] == sha256((HERE / "driver_meter.c").read_bytes()).hexdigest()
     assert list(meta["builds"]) == KEYS
     for key in KEYS[:3]:
         assert meta["builds"][key] == ref["builds"][key]
     docs = meta["docs"]
-    assert list(docs)[:52] == list(ref["docs"])
-    assert len(docs) == len({row["sha256"] for row in docs.values()}) == sum(SIZES.values())
+    assert list(docs)[:len(ref["docs"])] == list(ref["docs"])
+    assert len(docs) == len({row["sha256"] for row in docs.values()}) == sum(sizes.values())
     result = {}
     for name, doc in docs.items():
         if name in ref["docs"]:
@@ -49,16 +49,16 @@ def answers(meta):
     return result
 
 
-def read(folder, rounds):
+def read(folder, rounds, sizes, seed, previous):
     meta = json.loads((folder / "host.json").read_text())
-    assert meta["cpu"] == [0] and meta["seed"] == 29161 and meta["rounds"] == rounds
-    signatures = answers(meta)
+    assert meta["cpu"] == [0] and meta["seed"] == seed and meta["rounds"] == rounds
+    signatures = answers(meta, sizes, previous)
     names = list(meta["docs"])
     with (folder / "run.csv").open() as stream:
         data = list(csv.DictReader(stream))
-    half = rounds * 427
+    half = rounds * len(names) * 7
     assert len(data) == 2 * half
-    rng = random.Random(29161)
+    rng = random.Random(seed)
     slots = Counter()
     points = defaultdict(list)
     for first in range(0, rounds, 7):
@@ -75,7 +75,7 @@ def read(folder, rounds):
                 keys, offsets = patterns[name]
                 row = deque(keys)
                 row.rotate(-offsets[turn - first])
-                pos = (turn * 61 + i) * 7
+                pos = (turn * len(names) + i) * 7
                 for j, key in enumerate(row):
                     for order, at in (("ab", pos+j), ("ba", half+pos+6-j)):
                         record = data[at]
@@ -87,21 +87,24 @@ def read(folder, rounds):
                         pair = int(record["ns"]), int(record["kib"])
                         assert min(pair) > 0
                         points[order, name, key].append(pair)
-    if rounds == 42:
-        assert len(slots) == 2 * 61 * 49 and set(slots.values()) == {6}
-    assert len(points) == 854 and all(len(series) == rounds for series in points.values())
+    if rounds != 1:
+        assert len(slots) == 2 * len(names) * 49 and set(slots.values()) == {rounds // 7}
+    assert len(points) == 14 * len(names) and all(len(series) == rounds for series in points.values())
     return names, points
 
 
-def replay(folder, rounds):
-    names, points = read(folder, rounds)
-    print("counts", 854 * rounds, len(names), rounds)
+def replay(folder, rounds, *, elements=False):
+    sizes = {**SIZES, "locals": 8, "localModule": 1} if elements else SIZES
+    seed, previous = (29370, "indexed-results") if elements else (29161, "param-results")
+    assert rounds in (1, 35 if elements else 42)
+    names, points = read(folder, rounds, sizes, seed, previous)
+    print("counts", 14 * len(names) * rounds, len(names), rounds)
     exceeded = []
     for order in ["ab", "ba"]:
         for cc in ["gcc", "clang"]:
             for index, metric in enumerate(["time", "rss"]):
                 offset = 0
-                for group, n in SIZES.items():
+                for group, n in sizes.items():
                     docs = names[offset:offset+n]
                     offset += n
                     for variant in ["new", "repeat"]:
@@ -131,5 +134,7 @@ if __name__ == "__main__":
     opt = ArgumentParser(description=__doc__)
     opt.add_argument("folder", type=Path)
     opt.add_argument("--pilot", action="store_true")
+    opt.add_argument("--elements", action="store_true")
     args = opt.parse_args()
-    replay(args.folder, 1 if args.pilot else 42)
+    rounds = 35 if args.elements else 42
+    replay(args.folder, 1 if args.pilot else rounds, elements=args.elements)
