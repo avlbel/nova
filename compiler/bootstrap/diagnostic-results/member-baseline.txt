@@ -1,0 +1,17 @@
+files {'E_SYNTAX': 2, 'E_TYPE': 33, 'E_UNKNOWN': 11, 'ok': 79} d42efb07048ab628d85740208403a910288db196783e54db77a4e748fb1840c9
+calls {'all': 910} sites 549
+linked entity guard 44 6
+lookup entity let/call 24 3
+lookup struct index 83 21
+lookup struct let/call 26 6
+lookup struct let/index 41 10
+lookup struct param 162 4
+lookup struct var/id 168 3
+lookup struct var/index 1 1
+module {'ok': 1} 136ff94287cd7989dcae98567da28856c1c9f1770c3ae845fa98f48656b80916
+calls {'all': 461} sites 314
+lookup struct index 40 1
+lookup struct let/call 52 1
+lookup struct let/index 111 1
+lookup struct param 45 1
+lookup struct var/call 66 1
