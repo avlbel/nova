@@ -1,0 +1,25 @@
+ordered {'accepted_fields': 56, 'accepted_with_fields': 1, 'ir_ok': 1, 'ok': 1, 'resolved': 56, 'sources': 1} b25692a25fc56c78d1ce5d628caeaeae9c520bf926496041af5651659a79e59c
+ordered 0/56 -> 56/56
+directed {'E_CYCLE': 1, 'E_MOVE': 1, 'E_MUT': 1, 'E_TYPE': 10, 'E_UNKNOWN': 2, 'accepted_fields': 12, 'accepted_with_fields': 8, 'ir_E_CYCLE': 1, 'ir_E_MOVE': 1, 'ir_E_MUT': 1, 'ir_E_TYPE': 10, 'ir_E_UNKNOWN': 2, 'ir_ok': 10, 'missing': 1, 'ok': 10, 'resolved': 26, 'sources': 25} db018175a769341e8aa9c420e21b65497380a5e0c0894f23ac8cbbe0d9c6ddbd
+limits {0: 43, 9: 168, 24: 12} e2583e2d70ded9985b5c96de18047abcc93c88d2596f9d9fda7f69199bdf4dd6
+coverage {'E_TYPE': 33, 'E_UNKNOWN': 11, 'accepted_fields': 27, 'accepted_with_fields': 17, 'ir_E_TYPE': 33, 'ir_E_UNKNOWN': 11, 'ir_ok': 79, 'ok': 79, 'resolved': 152, 'sources': 123} ea1f576330bf885d10eadf9d773e3f461fb7c9cb10ebba7119ea4cbac993fbf7
+current {'E_TYPE': 35, 'E_UNKNOWN': 11, 'accepted_fields': 27, 'accepted_with_fields': 17, 'ir_E_TYPE': 35, 'ir_E_UNKNOWN': 11, 'ir_ok': 79, 'ok': 79, 'resolved': 152, 'sources': 125} 7d9b52f14b8c8483a657bbf4f77ef6f76f87360fc04871e5d5bc1ba06d80ee0b
+previous {'E_CYCLE': 1, 'E_MOVE': 1, 'E_MUT': 1, 'E_TYPE': 8, 'E_UNKNOWN': 1, 'accepted_fields': 1, 'accepted_with_fields': 1, 'ir_E_CYCLE': 1, 'ir_E_MOVE': 1, 'ir_E_MUT': 1, 'ir_E_TYPE': 8, 'ir_E_UNKNOWN': 1, 'ir_ok': 17, 'ok': 17, 'resolved': 1, 'sources': 29} e57a92ff22681d555e0178ff15fe9717d12756ca77054e5731563fe1b1831988
+candidate {'accepted_fields': 45, 'accepted_with_fields': 1, 'ir_ok': 1, 'ok': 1, 'resolved': 45, 'sources': 1} 4ff47f692aa997c08a905e1e9678c3b923bc43b1725724453a3cf116f3e35916
+matrix {'E_MOVE': 120, 'E_MUT': 8, 'E_TYPE': 714, 'E_UNKNOWN': 96, 'accepted_fields': 8, 'accepted_with_fields': 8, 'ir_E_MOVE': 120, 'ir_E_MUT': 8, 'ir_E_TYPE': 714, 'ir_E_UNKNOWN': 96, 'ir_ok': 22, 'missing': 80, 'ok': 22, 'resolved': 80, 'sources': 960} 82de455afcd370a8c728215b16dea97eb04975c9cd5f65b962bc4a0a0fd1fab0
+nested {'resolved': 49, 'sources': 3} c0321b2db1a387040bdd2fd704eaf58d4d2692251dbdeaa21cb5bb9ef4924701
+deep 4096 4098
+C param_fields 153148 9298285ea7d3654b81fbfc2567753eca96d4c234e5b7dd8094a5f88425c6ef65
+C __main__ 158244 75536d7e70eafcf129856bde9c46bee0d71238a90e43dd626a8ccd44bf2f8ec5
+ordered {'accepted_fields': 56, 'accepted_with_fields': 1, 'ir_ok': 1, 'ok': 1, 'resolved': 56, 'sources': 1} b25692a25fc56c78d1ce5d628caeaeae9c520bf926496041af5651659a79e59c
+ordered 0/56 -> 56/56
+directed {'E_CYCLE': 1, 'E_MOVE': 1, 'E_MUT': 1, 'E_TYPE': 10, 'E_UNKNOWN': 2, 'accepted_fields': 12, 'accepted_with_fields': 8, 'ir_E_CYCLE': 1, 'ir_E_MOVE': 1, 'ir_E_MUT': 1, 'ir_E_TYPE': 10, 'ir_E_UNKNOWN': 2, 'ir_ok': 10, 'missing': 1, 'ok': 10, 'resolved': 26, 'sources': 25} db018175a769341e8aa9c420e21b65497380a5e0c0894f23ac8cbbe0d9c6ddbd
+limits {0: 43, 9: 168, 24: 12} e2583e2d70ded9985b5c96de18047abcc93c88d2596f9d9fda7f69199bdf4dd6
+coverage {'E_TYPE': 33, 'E_UNKNOWN': 11, 'accepted_fields': 27, 'accepted_with_fields': 17, 'ir_E_TYPE': 33, 'ir_E_UNKNOWN': 11, 'ir_ok': 79, 'ok': 79, 'resolved': 152, 'sources': 123} ea1f576330bf885d10eadf9d773e3f461fb7c9cb10ebba7119ea4cbac993fbf7
+current {'E_TYPE': 35, 'E_UNKNOWN': 11, 'accepted_fields': 27, 'accepted_with_fields': 17, 'ir_E_TYPE': 35, 'ir_E_UNKNOWN': 11, 'ir_ok': 79, 'ok': 79, 'resolved': 152, 'sources': 125} 7d9b52f14b8c8483a657bbf4f77ef6f76f87360fc04871e5d5bc1ba06d80ee0b
+previous {'E_CYCLE': 1, 'E_MOVE': 1, 'E_MUT': 1, 'E_TYPE': 8, 'E_UNKNOWN': 1, 'accepted_fields': 1, 'accepted_with_fields': 1, 'ir_E_CYCLE': 1, 'ir_E_MOVE': 1, 'ir_E_MUT': 1, 'ir_E_TYPE': 8, 'ir_E_UNKNOWN': 1, 'ir_ok': 17, 'ok': 17, 'resolved': 1, 'sources': 29} e57a92ff22681d555e0178ff15fe9717d12756ca77054e5731563fe1b1831988
+candidate {'accepted_fields': 45, 'accepted_with_fields': 1, 'ir_ok': 1, 'ok': 1, 'resolved': 45, 'sources': 1} 4ff47f692aa997c08a905e1e9678c3b923bc43b1725724453a3cf116f3e35916
+matrix {'E_MOVE': 120, 'E_MUT': 8, 'E_TYPE': 714, 'E_UNKNOWN': 96, 'accepted_fields': 8, 'accepted_with_fields': 8, 'ir_E_MOVE': 120, 'ir_E_MUT': 8, 'ir_E_TYPE': 714, 'ir_E_UNKNOWN': 96, 'ir_ok': 22, 'missing': 80, 'ok': 22, 'resolved': 80, 'sources': 960} 82de455afcd370a8c728215b16dea97eb04975c9cd5f65b962bc4a0a0fd1fab0
+nested {'resolved': 49, 'sources': 3} c0321b2db1a387040bdd2fd704eaf58d4d2692251dbdeaa21cb5bb9ef4924701
+deep 4096 4098
+order {'cycles': 2, 'edges': 760, 'events': 4180, 'fields': 207, 'sources': 998} f4d27279cb32f9be93a645e93e16a125276e818d732a1147f6377f1d241779f5

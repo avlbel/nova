@@ -1,5 +1,6 @@
 """Confirm the predicted positions against member lookups of accepted libraries."""
 
+from argparse import ArgumentParser
 from collections import Counter
 from hashlib import sha256
 import json
@@ -70,5 +71,11 @@ def check(root, builder, native):
 
 
 if __name__ == "__main__":
+    opt = ArgumentParser(description=__doc__)
+    opt.add_argument("--native", action="store_true")
+    args = opt.parse_args()
+    builder = param_host
+    if args.native:
+        import indexed_host as builder
     with tempfile.TemporaryDirectory() as work:
-        check(Path(work), param_host, False)
+        check(Path(work), builder, args.native)
