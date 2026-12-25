@@ -189,8 +189,9 @@ def controls(folder):
 import tree_adapter as a
 from compiler01 import Compiler
 def unavailable(*args):
-    raise AssertionError("ordinary check still uses recursive visit")
-Compiler.visit = unavailable
+    raise AssertionError("scheduled check used ordinary traversal")
+assert hasattr(Compiler, "check_functions")
+Compiler.check_functions = unavailable
 Compiler("fn caller(){callee()}\\nfn callee(){}").build(True)
 s="fn x(a:i32) -> i32 {return a}"
 p=a.Parser(s).parse()
