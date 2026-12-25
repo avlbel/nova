@@ -30,6 +30,15 @@ class Wide(unittest.TestCase):
                 self.assertIn("fn_use(", optimized.build(True))
                 self.assertEqual(list(graphs), ["use"])
 
+    def test_local_owner_and_invalidation(self):
+        text = source(512, tail=" && i<a.len && shrink(&mut a) && a[i]>0",
+                      extra="fn shrink(a:&mut Array<usize>)->bool{a.truncate(0)\nreturn true}")
+        text = text.replace(" if let", " var a=Array<usize>()\na.push(1)\nlet i:usize=0\nif let")
+        for normalize in (False, True):
+            c, _ = optimize(text, library=True, normalize=normalize)
+            c.build(True)
+            self.assertIn("index_of(", c.done["use"])
+
     def test_partial(self):
         text = source(512, extra="fn bad()->i32{return missing()}")
         with self.assertRaises(Error) as caught:

@@ -1,21 +1,43 @@
-"""Shared borrow traversal. Source witnesses are computed only on rejection."""
+"""Shared syntax walks, liveness and borrow witnesses computed on rejection."""
 
 from syntax01 import Node
 
 
-def nodes(root):
-    """Walk in source order without treating the name of a function as a read."""
+def nodes(root, *, include_callees=False):
+    """Preorder traversal. Skip direct callee names for read and liveness queries."""
     stack = [root]
     while stack:
         item = stack.pop()
         if isinstance(item, Node):
             yield item
-            if item.op == "call" and item.args[0].op == "id":
+            if not include_callees and item.op == "call" and item.args[0].op == "id":
                 stack.append(item.args[1])
             else:
                 stack.append(item.args)
         elif isinstance(item, (list, tuple)):
             stack.extend(reversed(item))
+
+
+def all_nodes(x):
+    return nodes(x, include_callees=True)
+
+
+def is_conjunction(x):
+    return x is not None and x.op == "binary" and x.args[0] == "&&"
+
+
+def conjuncts(root, *, joins=False):
+    """Terms in evaluation order. Optionally emit each && after its operands."""
+    stack = [(root, False)]
+    while stack:
+        x, done = stack.pop()
+        if not done and is_conjunction(x):
+            if joins:
+                stack.append((x, True))
+            stack.append((x.args[2], False))
+            stack.append((x.args[1], False))
+        else:
+            yield x
 
 
 def live_before(statement, after, jumps):

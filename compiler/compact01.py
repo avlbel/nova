@@ -1,17 +1,9 @@
 """Conservative proof for one non-escaping Store with a nonzero u32 id."""
 
 from dataclasses import dataclass
-from syntax01 import Node, simple
+from diagnostics01 import all_nodes as nodes
+from syntax01 import simple
 from intervals01 import ranged, storage
-
-
-def nodes(x):
-    if isinstance(x, Node):
-        yield x
-        yield from nodes(x.args)
-    elif isinstance(x, (list, tuple)):
-        for y in x:
-            yield from nodes(y)
 
 
 def writes(tree):

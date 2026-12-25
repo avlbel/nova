@@ -1,4 +1,5 @@
 """Forward facts for checked usize expressions. Never infer a storage contract."""
+from diagnostics01 import conjuncts
 from syntax01 import Error
 
 MAX = 2**64 - 1
@@ -36,13 +37,16 @@ class Facts:
         out = Facts()
         out.known = self.known.copy()
         out.ge = self.ge.copy()
+        for term in conjuncts(cond) if truth else (cond,):
+            out._refine(term, truth, env, intervals)
+        return out
+
+    def _refine(self, cond, truth, env, intervals):
         if not cond or cond.op != "binary":
-            return out
+            return
         op, l, r = cond.args
-        if op == "&&" and truth:
-            return self.branch(l, True, env, intervals).branch(r, True, env, intervals)
         if op not in ("==", "!=", "<", ">", "<=", ">="):
-            return out
+            return
         if not truth:
             op = {"==": "!=", "!=": "==", "<": ">=", ">": "<=", "<=": ">", ">=": "<"}[op]
         if l.op == "literal" or (op in ("<", "<=") and r.op != "literal"):
@@ -50,18 +54,17 @@ class Facts:
             op = {"<": ">", ">": "<", "<=": ">=", ">=": "<="}.get(op, op)
         key = stable(l, env)
         if not key:
-            return out
+            return
         other = stable(r, env)
         if other and op in (">=", ">", "=="):
-            out.ge.add((key, other))
+            self.ge.add((key, other))
         if r.op == "literal" and r.args[0].isdecimal():
             n = int(r.args[0])
-            a, b = intersect(intervals.get(id(l), FULL), out.known.get(key, FULL))
+            a, b = intersect(intervals.get(id(l), FULL), self.known.get(key, FULL))
             limit = {"==": (n, n), "!=": (a + (a == n), b - (b == n)),
                      ">": (n+1, MAX), ">=": (n, MAX),
                      "<": (0, n-1), "<=": (0, n)}[op]
-            out.known[key] = intersect((a, b), limit)
-        return out
+            self.known[key] = intersect((a, b), limit)
 
 
 def stable(x, env):

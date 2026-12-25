@@ -2,8 +2,8 @@
 
 from collections import Counter, defaultdict
 from dataclasses import asdict, dataclass, field
-from functools import cache
 
+from diagnostics01 import conjuncts, is_conjunction
 from intervals01 import FULL, bounds, intersect, ranged, scalar
 from compiler01 import Compiler, Error, Function, borrowed, inner, owner, unique
 from propagate01 import ARRAY, Inference, Output, Plan, join
@@ -107,7 +107,17 @@ class IR:
             rows.append(self.lower(row, env, scope).id)
         return scope
 
-    def lower(self, x, env, scope):
+    def lower(self, x, env, scope, joined=None):
+        if joined is None and is_conjunction(x):
+            operands = []
+            for part in conjuncts(x, joins=True):
+                if is_conjunction(part):
+                    right, left = operands.pop(), operands.pop()
+                    operands.append(self.lower(part, env, scope, (left, right)))
+                else:
+                    operands.append(self.lower(part, env, scope))
+            result, = operands
+            return result
         kind, a = x.op, x.args
         typ = self.f.types.get(id(x), "void")
         tag, parts = "", a
@@ -131,7 +141,9 @@ class IR:
             tag = a[1]
         elif kind == "string":
             tag = a[0].decode()
-        args = [self.lower(z, env, scope) for z in parts if isinstance(z, Node)]
+        args = joined
+        if args is None:
+            args = [self.lower(z, env, scope) for z in parts if isinstance(z, Node)]
         if kind in ("let", "var"):
             typ = a[1] or args[0].type
         elif kind == "init":
@@ -294,18 +306,17 @@ def checks(ir, plan, normalize):
     """Facts hold along true edges. Invalidate on writes, including back edges."""
 
     def changes(v):
-        return collect(v.id)
-
-    @cache
-    def collect(key):
-        v = ir.ops[key]
-        roots = set(v.writes)
-        for arg in ir.inputs(v):
-            roots.update(changes(arg))
-        for region in v.regions:
-            for i in ir.regions[region]:
-                roots.update(changes(ir.ops[i]))
-        return frozenset(roots)
+        # Summarize only the requested subtree. Retaining a set of every
+        # prefix's writes would require quadratic space on wide conditions.
+        roots = set()
+        pending = [v]
+        while pending:
+            item = pending.pop()
+            roots.update(item.writes)
+            pending.extend(ir.inputs(item))
+            for region in item.regions:
+                pending.extend(ir.ops[i] for i in ir.regions[region])
+        return roots
 
     def kill(facts, roots):
         if "*" in roots:
@@ -314,12 +325,36 @@ def checks(ir, plan, normalize):
             key: proof for key, proof in facts.items() if not roots.intersection(key)
         }
 
+    # A true conjunction adds facts in order. Each later term may
+    # invalidate earlier facts before introducing its own. Reuse the
+    # immediate prefix already queried at the preceding short circuit.
+    prefixes = {}
+
     def guard(test):
+        if not (normalize and test.op == "binary" and test.tag == "&&"):
+            return simple_guard(test)
+        pending = [test]
+        facts = {}
+        while pending:
+            item = pending.pop()
+            if item.id in prefixes:
+                extra = prefixes.pop(item.id)
+            elif item.op == "binary" and item.tag == "&&":
+                left, right = ir.inputs(item)
+                pending.extend((right, left))
+                continue
+            else:
+                extra = simple_guard(item)
+            if facts:
+                facts = kill(facts, changes(item))
+            facts.update(extra)
+        prefixes[test.id] = facts
+        return facts
+
+    def simple_guard(test):
         if test.op != "binary":
             return {}
         l, r = ir.inputs(test)
-        if normalize and test.tag == "&&":
-            return kill(guard(l), changes(r)) | guard(r)
         if test.tag == "<" or normalize and test.tag == ">":
             index, upper = (l, r) if test.tag == "<" else (r, l)
             if index.op == "id" and scalar(index.type) == scalar(upper.type) == "usize":
@@ -355,16 +390,34 @@ def checks(ir, plan, normalize):
             return {(None, l.root): (int(r.tag) + (test.tag == ">"), test.id)}
         return {}
 
+    def logical(root, facts):
+        # The right side sees facts from the true edge of the left side.
+        # On exit, only the saved facts minus possible writes survive.
+        pending = [("visit", root, None)]
+        while pending:
+            action, item, saved = pending.pop()
+            if action == "right":
+                left, right = ir.inputs(item)
+                if normalize:
+                    pending.append(("leave", right, facts))
+                    facts = facts | guard(left)
+                pending.append(("visit", right, None))
+            elif action == "leave":
+                facts = kill(saved, changes(item)) if saved else {}
+            elif item.op == "binary" and item.tag == "&&":
+                pending.append(("right", item, None))
+                pending.append(("visit", ir.ops[item.inputs[0]], None))
+            else:
+                facts = visit(item, facts)
+        return facts
+
     def visit(v, facts):
         changed = changes(v) if v.regions else set(v.writes)
         if v.op in ("while", "loop"):
             facts = kill(facts, changed)
         args = ir.inputs(v)
-        if normalize and v.op == "binary" and v.tag == "&&":
-            left, right = args
-            facts = visit(left, facts)
-            visit(right, facts | guard(left))
-            return kill(facts, changes(right))
+        if v.op == "binary" and v.tag == "&&":
+            return logical(v, facts)
         for x in args:
             facts = visit(x, facts)
         if v.regions:

@@ -2,22 +2,13 @@
 
 from dataclasses import dataclass
 
-from syntax01 import Node
+from diagnostics01 import all_nodes as nodes
 
 ARRAY = "Array<i32>"
 
 
 class Unsupported(Exception):
     pass
-
-
-def nodes(x):
-    if isinstance(x, Node):
-        yield x
-        yield from nodes(x.args)
-    elif isinstance(x, (tuple, list)):
-        for y in x:
-            yield from nodes(y)
 
 
 @dataclass
