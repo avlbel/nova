@@ -52,6 +52,16 @@ assert len(seen) == 3, seen
             self.assertEqual(rows[1]["stderr"]["code"], "E_SYNTAX")
             self.assertIsNone(rows[1]["stdout"])
 
+    def test_lossless_streams(self):
+        from bootstrap.series import stream_value
+
+        for pretty in (False, True):
+            self.assertIsNone(stream_value("", pretty=pretty))
+            self.assertEqual(stream_value("{}\n", pretty=pretty), {})
+            for text in ("ошибка\n", "42\n", "null\n", "[]\n", "{bad", "{}\r\n",
+                         '{"key":1,"key":2}\n', '{"num":NaN}\n', '{"a":1}'):
+                self.assertEqual(stream_value(text, pretty=pretty), text)
+
     def test_isolation(self):
         with tempfile.TemporaryDirectory() as work:
             folder = Path(work)
