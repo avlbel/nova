@@ -27,12 +27,15 @@ def modules():
     return param_fields.ordered(), param_patch.ordered(order_check.program())
 
 
-def tables(root, envs, smoke):
+def inputs(smoke):
     extra = [*param_fields.directed(), *modules(), *(s for _, s, _ in param_cases.programs()),
              param_cases.writes(16), param_cases.repeated(16), param_fields.wide(16)]
     assert len(extra) == 38
-    docs = chain(member_cli.inputs(smoke), extra, () if smoke else param_fields.matrix())
-    count = member_cli.compare_tables(root, envs, docs, param_fields.Reference)
+    return chain(member_cli.inputs(smoke), extra, () if smoke else param_fields.matrix())
+
+
+def tables(root, envs, smoke):
+    count = member_cli.compare_tables(root, envs, inputs(smoke), param_fields.Reference)
     assert count["sources"] == (108 if smoke else 7212)
 
 
