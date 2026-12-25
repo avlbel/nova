@@ -74,7 +74,10 @@ def cases():
         yield code, decls + f"fn f(a:{typ})->i32{{{body}}}"
 
 
-def run(root, sanitize):
+def run(root, sanitize, *, native=False):
+    builder = member_host
+    if native:
+        import param_host as builder
     controls = list(cases())
     texts = [s for _, s in controls]
     texts.extend(text for _, text in snapshot_ref.files(copy_fields.BASE, 125))
@@ -88,7 +91,7 @@ def run(root, sanitize):
     previous = None
     for cc in ("gcc", "clang"):
         folder = root / cc
-        member_host.build(folder, cc, sanitize)
+        builder.build(folder, cc, sanitize)
         env = dict(os.environ, PYTHONHASHSEED="0")
         if sanitize:
             env.update(host.instrument(cc))
@@ -97,7 +100,8 @@ def run(root, sanitize):
             code = lib.read_bytes()
             assert b"__asan_" in code and b"__ubsan_" in code
         assert member_coverage.execute(folder, raw, env=env) == stock
-        p = sp.run([sys.executable, "-S", "-c", CHILD], cwd=folder, input=prepared,
+        cmd = [sys.executable, "-S", "-c", CHILD] + (["native"] if native else [])
+        p = sp.run(cmd, cwd=folder, input=prepared,
                    env=env, capture_output=True, timeout=180)
         assert not p.returncode and not p.stderr, (cc, p.stderr[-700:])
         assert previous is None or previous == p.stdout
@@ -132,6 +136,7 @@ if __name__ == "__main__":
         raise SystemExit("use Python without -O")
     opt = ArgumentParser(description=__doc__)
     opt.add_argument("--sanitize", action="store_true")
+    opt.add_argument("--native", action="store_true", help="require actual B4 targets")
     args = opt.parse_args()
     with tempfile.TemporaryDirectory() as work:
-        run(Path(work), args.sanitize)
+        run(Path(work), args.sanitize, native=args.native)

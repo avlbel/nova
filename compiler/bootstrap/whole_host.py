@@ -49,9 +49,12 @@ def cycle(root, cc, sanitize):
     return fresh, first, generated
 
 
-def build(folder, cc="gcc", sanitize=False, *, guards=False, snapshots=False, members=False):
+def build(folder, cc="gcc", sanitize=False, *, guards=False, snapshots=False,
+          members=False, parameters=False):
     if not __debug__:
         raise RuntimeError("use Python without -O")
+    if parameters and not members:
+        raise ValueError("parameters require field targets")
     if members and not snapshots:
         raise ValueError("members require snapshot types")
     if snapshots and not guards:
@@ -68,7 +71,11 @@ def build(folder, cc="gcc", sanitize=False, *, guards=False, snapshots=False, me
             if snapshots:
                 import snapshot_patch
 
-                if members:
+                if parameters:
+                    import param_patch
+
+                    parser = param_patch.ordered(base)
+                elif members:
                     import member_patch
 
                     parser = member_patch.ordered(base)
@@ -95,7 +102,9 @@ def build(folder, cc="gcc", sanitize=False, *, guards=False, snapshots=False, me
             if snapshots:
                 snapshot_patch.consumer(folder)
                 if members:
-                    member_patch.consumer(folder)
+                    import member_patch
+
+                    member_patch.consumer(folder, parameters=parameters)
         (folder / "definitions.c").write_text(code)
         (folder / "bootstrap.c").write_bytes((root / "lexer.c").read_bytes())
         (folder / "parser.c").write_text(generated)
