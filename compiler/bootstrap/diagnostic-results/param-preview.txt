@@ -1,0 +1,4 @@
+controls {'E_MUT': 1, 'E_TYPE': 2, 'E_UNKNOWN': 1, 'available': 7, 'ok': 6, 'prepared': 11, 'used': 7}
+files {'E_SYNTAX': 2, 'E_TYPE': 33, 'E_UNKNOWN': 11, 'available': 162, 'ok': 79, 'prepared': 189, 'used': 162}
+ordered {'available': 47, 'ok': 1, 'prepared': 47, 'used': 47}
+errors missing swap e562eb5700931580904d35645ee5de5efaa255c737fecc84dbc63cc0406d9b32
