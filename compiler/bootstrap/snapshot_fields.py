@@ -24,6 +24,9 @@ class Reference(snapshot_ref.Reference):
         self.reads = []
         super().__init__(source)
         self.before = self.targets.copy()
+        self.resolve(self.sites)
+
+    def resolve(self, sites):
         fields = {}
         for name, lo, hi, _, body, _ in self.tree.heads:
             if not body and self.items[name][0] in self.entities:
@@ -31,7 +34,7 @@ class Reference(snapshot_ref.Reference):
         self.fields = {}
         for receiver, word in self.reads:
             let = self.before[receiver] - 2
-            entity = self.sites.get(let)
+            entity = sites.get(let)
             if not entity:
                 continue
             at = receiver + 1
@@ -91,11 +94,11 @@ def large(n):
     )
 
 
-def compare(label, docs, before, after, consumer=None):
+def compare(label, docs, before, after, consumer=None, *, reference=Reference):
     counts, digest = Counter(), sha256()
     texts = iter(docs)
     while block := list(islice(texts, 64)):
-        refs = [Reference(text) for text in block]
+        refs = [reference(text) for text in block]
         batch = [(text, len(p.items), len(p.items)) for text, p in zip(block, refs, strict=True)]
         data, base = bind_check.execute(before, batch)
         _, got = bind_check.execute(after, batch)
@@ -129,11 +132,11 @@ def compare(label, docs, before, after, consumer=None):
     return counts
 
 
-def limits(before, after):
-    docs = ["", "fn empty(){}", *directed(), large(128)]
+def limits(before, after, *, reference=Reference, extra=()):
+    docs = ["", "fn empty(){}", *directed(), large(128), *extra]
     cases = []
     for source in docs:
-        p = Reference(source)
+        p = reference(source)
         n = len(p.items)
         _, raw = bind_check.execute(before, [(source, n, n)])
         (_, _, _, high), = bind_check.unpack(raw, 1)
@@ -152,7 +155,7 @@ def limits(before, after):
         if x[0]:
             assert x == y and not y[2]
         else:
-            p = Reference(source)
+            p = reference(source)
             assert list(x[2]) == p.before and list(y[2]) == p.targets
     assert counts[24] == 12 and counts[9] and counts[0]
     print("limits", dict(sorted(counts.items())), sha256(b).hexdigest(), flush=True)

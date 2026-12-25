@@ -1,0 +1,24 @@
+// Statements are in source order. The let token of an ordinary declaration
+// has no public target. Borrow it until the field pass has finished.
+fn copy_fields(text: String, tokens: &Array<Token>, codes: &Array<usize>,
+               heads: &Array<Header>, fields: &Array<Field>, stmts: &Array<Stmt>,
+               nodes: &Array<Expr>, targets: &mut Array<usize>, local: &mut Array<usize>) {
+    var i: usize = 0
+    while i < stmts.len {
+        let s = stmts[i]
+        i = i + 1
+        if s.kind != 2 || s.ty != 0 || targets[s.at + 1] != s.at + 2 { continue }
+        let init = nodes[s.one - 1]
+        if init.kind != 4 { continue }
+        let decl = targets[init.at]
+        if decl < 2 || !spells(text, tokens[decl - 2], "let") { continue }
+        let owner = targets[decl - 2]
+        targets[s.at] = owner
+    }
+    snapshot_fields(text, &tokens, &codes, &heads, &fields, &nodes, &mut targets, &mut local)
+    while i > 0 {
+        i = i - 1
+        let s = stmts[i]
+        if s.kind == 2 { targets[s.at] = 0 }
+    }
+}
