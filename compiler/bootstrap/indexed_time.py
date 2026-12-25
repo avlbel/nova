@@ -40,10 +40,10 @@ def inputs():
     return texts
 
 
-def schedule(names, rounds):
-    assert len(LABELS) == 7 and rounds in (1, ROUNDS)
+def schedule(names, rounds, seed=SEED):
+    assert len(LABELS) == 7 and (rounds == 1 or rounds > 0 and rounds % 7 == 0)
     for order in ("ab", "ba"):
-        rng = Random(SEED)
+        rng = Random(seed)
         for turn in range(rounds):
             if turn % 7 == 0:
                 rows = {}
