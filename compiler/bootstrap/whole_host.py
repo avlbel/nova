@@ -49,9 +49,11 @@ def cycle(root, cc, sanitize):
     return fresh, first, generated
 
 
-def build(folder, cc="gcc", sanitize=False, *, guards=False, snapshots=False):
+def build(folder, cc="gcc", sanitize=False, *, guards=False, snapshots=False, members=False):
     if not __debug__:
         raise RuntimeError("use Python without -O")
+    if members and not snapshots:
+        raise ValueError("members require snapshot types")
     if snapshots and not guards:
         raise ValueError("snapshots require conditional bindings")
     if guards and folder.exists():
@@ -66,7 +68,12 @@ def build(folder, cc="gcc", sanitize=False, *, guards=False, snapshots=False):
             if snapshots:
                 import snapshot_patch
 
-                parser = snapshot_patch.ordered(base)
+                if members:
+                    import member_patch
+
+                    parser = member_patch.ordered(base)
+                else:
+                    parser = snapshot_patch.ordered(base)
             else:
                 parser = guard_patch.extend(base)
             definitions = emit_check.compile_source(exe, parser)
@@ -87,6 +94,8 @@ def build(folder, cc="gcc", sanitize=False, *, guards=False, snapshots=False):
             guard_patch.consumer(folder)
             if snapshots:
                 snapshot_patch.consumer(folder)
+                if members:
+                    member_patch.consumer(folder)
         (folder / "definitions.c").write_text(code)
         (folder / "bootstrap.c").write_bytes((root / "lexer.c").read_bytes())
         (folder / "parser.c").write_text(generated)
