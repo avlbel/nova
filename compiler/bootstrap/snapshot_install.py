@@ -20,10 +20,12 @@ import snapshot_ref
 FLAGS = ("places", "guards", "records", "calls", "views", "readers", "forward", "stores", "push")
 
 
-def requests(root, folders):
+def requests(root, folders, *, base=snapshot_cli.BASE, counts=None, extra=()):
+    if counts is None:
+        counts = {"ok": 79, "E_TYPE": 32, "E_UNKNOWN": 11, "E_SYNTAX": 2}
     for folder in folders.values():
         shutil.copyfile(snapshot_cli.HERE / "series.py", folder / "series.py")
-    files = list(snapshot_ref.files(snapshot_cli.BASE, 124))
+    files = list(snapshot_ref.files(base, sum(counts.values())))
     for name, data in files:
         dest = root / name
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -31,8 +33,18 @@ def requests(root, folders):
     paths = [name for name, _ in files]
     outside = "outside.nova"
     (root / outside).write_text(next(guard_cases.excluded()))
-    for mode in ("check", "inspect"):
-        counts = Counter()
+    for name, source, _ in extra:
+        (root / name).write_text(source)
+    for mode in ("check", "inspect", "inspect-json"):
+        def code(row):
+            if not row["status"]:
+                assert not row["stderr"] and bool(row["stdout"]) == (mode != "check")
+                return "ok"
+            assert row["status"] == 1 and not row["stdout"]
+            err = row["stderr"]
+            return (err if mode == "inspect-json" else json.loads(err))["code"]
+
+        actual = Counter()
 
         def run(key, names):
             cmd = [sys.executable, "-S", folders[key] / "series.py", mode, *names]
@@ -41,30 +53,33 @@ def requests(root, folders):
             assert not p.returncode and not p.stderr, (key, p.stderr[-500:])
             rows = [json.loads(r) for r in p.stdout.splitlines()]
             assert [r["source"] for r in rows] == names
+            return rows, p.stdout
+
+        def compare(names):
+            rows, raw = run("python", names)
+            for key in (*snapshot_cli.OLD, *snapshot_cli.NEW):
+                assert run(key, names)[1] == raw, (key, mode, names)
             return rows
 
         for i in range(0, len(paths), 16):
             names = paths[i:i + 16]
-            expected = run("python", names)
-            for row in expected:
-                if row["status"]:
-                    assert row["status"] == 1 and not row["stdout"]
-                    counts[json.loads(row["stderr"])["code"]] += 1
-                else:
-                    assert not row["stderr"] and bool(row["stdout"]) == (mode == "inspect")
-                    counts["ok"] += 1
-            for key in (*snapshot_cli.OLD, *snapshot_cli.NEW):
-                assert run(key, names) == expected, (key, mode, i)
-        assert counts == {"ok": 79, "E_TYPE": 32, "E_UNKNOWN": 11, "E_SYNTAX": 2}
-        print(mode, len(paths), dict(sorted(counts.items())), flush=True)
+            actual.update(code(row) for row in compare(names))
+        assert actual == counts, actual
+        print(mode, len(paths), dict(sorted(actual.items())), flush=True)
+        if extra:
+            batch = [*extra, *reversed(extra)]
+            names = [name for name, _, _ in batch]
+            rows = compare(names)
+            assert [code(row) for row in rows] == [c for _, _, c in batch]
+            assert rows == rows[::-1]
+            print(mode, "repeat", len(batch), flush=True)
         names = [*guard_cases.SIX, outside, *guard_cases.SIX]
-        expected = run("python", names)
+        expected, _ = run("python", names)
         assert all(not row["status"] for i, row in enumerate(expected) if i != 6)
         for key in (*snapshot_cli.OLD, *snapshot_cli.NEW):
-            rows = run(key, names)
+            rows, _ = run(key, names)
             assert rows[:6] == rows[7:] == expected[:6] == expected[7:]
-            assert rows[6]["status"] == 1 and not rows[6]["stdout"]
-            assert json.loads(rows[6]["stderr"])["code"] == "E_B4"
+            assert code(rows[6]) == "E_B4"
         print(mode, "six outside six", flush=True)
 
 
