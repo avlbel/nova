@@ -29,14 +29,14 @@ def install(root, keys, sanitize=False):
                        marker=b"fn_snapshot_fields(")
 
 
-def controls(root, envs):
+def controls(root, envs, *, builder=member_host):
     for key in cli.NEW:
         if key not in envs:
             continue
         folder = root / key
         before = (folder / "nova01.py").read_bytes()
         try:
-            member_host.build(folder)
+            builder.build(folder)
         except FileExistsError:
             assert (folder / "nova01.py").read_bytes() == before
         else:
@@ -48,17 +48,24 @@ def controls(root, envs):
         print(key, p.stdout.strip(), flush=True)
 
 
-def tables(root, envs, smoke):
-    texts = chain(fields.six(), fields.directed(), snapshot_ref.directed(), cli.cycles(),
+def inputs(smoke):
+    return chain(fields.six(), fields.directed(), snapshot_ref.directed(), cli.cycles(),
                   cases.controls(), [cases.nested(), cases.mixed(16), cases.payload(16)],
                   () if smoke else snapshot_ref.matrix())
+
+def tables(root, envs, smoke):
+    count = compare_tables(root, envs, inputs(smoke), fields.Reference)
+    assert count["sources"] == (70 if smoke else 6214)
+
+
+def compare_tables(root, envs, texts, reference):
     count, digest = Counter(), sha256()
     while block := list(islice(texts, 256)):
         data = "".join(json.dumps(s) + "\n" for s in block)
         rows = "".join(json.dumps([s, None]) + "\n" for s in block)
         expected = {False: [], True: []}
         for source in block:
-            ref = fields.Reference(source)
+            ref = reference(source)
             events = cli.Schedule(ref).events
             for key, targets in ((False, ref.before), (True, ref.targets)):
                 expected[key].append(sha256(json.dumps([events, targets]).encode()).hexdigest())
@@ -84,8 +91,8 @@ def tables(root, envs, smoke):
         count["sources"] += len(block)
         if count["sources"] % 1024 == 0:
             print("tables", count["sources"], flush=True)
-    assert count["sources"] == (70 if smoke else 6214)
     print("verified", dict(sorted(count.items())), digest.hexdigest(), flush=True)
+    return count
 
 
 def extra(compare, smoke):
