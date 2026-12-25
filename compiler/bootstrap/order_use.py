@@ -116,7 +116,7 @@ class Trial(bind_use.Trial):
                 assert c == [["E_CYCLE", f"job{n // 2}", "recursive call", []]] * 2, c
             else:
                 assert all(x[0] == "ok" for x in c), c
-            assert all(x == y or x == ["RecursionError"] for x, y in zip(a, c))
+            assert a == c, (a, c)
             print("long_chain", n, cycle, a, c, flush=True)
 
 

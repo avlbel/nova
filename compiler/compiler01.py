@@ -72,6 +72,31 @@ class Value:
     path: tuple = ()
 
 
+def dependency_order(roots, children, cycle, *, done=()):
+    """Yield completed declarations. Discover edges lazily to keep error order."""
+    finished = set(done)
+    active = set()
+    for root in roots:
+        if root in finished:
+            continue
+        active.add(root)
+        stack = [(root, iter(children(root)))]
+        while stack:
+            name, edges = stack[-1]
+            for child in edges:
+                if child in active:
+                    raise Error(child, *cycle)
+                if child not in finished:
+                    active.add(child)
+                    stack.append((child, iter(children(child))))
+                    break
+            else:
+                stack.pop()
+                active.remove(name)
+                finished.add(name)
+                yield name
+
+
 class Compiler:
     def __init__(self, text, opt_ranges=False, *, compact=True, birth=True,
                  opt_scans=False, loop_ir=None, fuse_loops=False, elide_frames=False,
@@ -146,23 +171,13 @@ class Compiler:
 
     def checked_records(self):
         """Check even unused declarations, preserving dependency and error order."""
-        seen = set()
-        order = []
-
-        def visit(t, path):
-            if t not in self.records or t in seen:
-                return
-            if t in path:
-                raise Error(t, "recursive value type")
+        def fields(t):
             for u in self.records[t].values():
                 self.validate(u, t, True)
-                visit(u, path + [t])
-            seen.add(t)
-            order.append(t)
+                if u in self.records:
+                    yield u
 
-        for t in self.records:
-            visit(t, [])
-        return order
+        return list(dependency_order(self.records, fields, ("recursive value type",)))
 
     def declarations(self, peak=None):
         def record(t):
@@ -252,22 +267,28 @@ class Compiler:
             self._store_plans[k] = plan
         return self._store_plans[k]
 
-    def visit(self, k, path):
-        if k in path:
-            raise Error(k, "recursive call", "E_CYCLE")
-        if k in self.done:
-            return
-        p, params, ret, body = self.fns[k]
+    def check_functions(self, roots):
+        def callees(k):
+            self.check_signature(k)
+            # Visit actual calls only. A local may have the name of a function.
+            body = self.fns[k][3]
+            calls = {x.args[0].args[0] for x in nodes(body)
+                     if x.op == "call" and x.args[0].op == "id"}
+            return sorted(calls & self.fns.keys())
+
+        cycle = ("recursive call", "E_CYCLE")
+        for k in dependency_order(roots, callees, cycle, done=self.done):
+            self.complete(k)
+
+    def check_signature(self, k):
+        p, params, ret, _ = self.fns[k]
         for t in params.values():
             self.validate(t, p)
         if ret != "void":
             self.validate(ret, p)
 
-        # Visit actual calls only. A local may have the name of a function.
-        calls = {x.args[0].args[0] for x in nodes(body)
-                 if x.op == "call" and x.args[0].op == "id"}
-        for dep in sorted(calls & self.fns.keys()):
-            self.visit(dep, path + [k])
+    def complete(self, k):
+        _, params, ret, body = self.fns[k]
         f = self.checked_function(k, params, ret, body)
         self.info[k] = dict(
             signature=f'({", ".join(params.values())}) -> {ret}',
@@ -419,8 +440,7 @@ class Compiler:
             "main" not in self.fns or self.fns["main"][1:3] != ({}, "i32")
         ):
             raise Error("main", "expected fn main() -> i32")
-        for k in self.fns:
-            self.visit(k, [])
+        self.check_functions(self.fns)
         self.record_order = self.checked_records()
 
     def build(self, library=False):

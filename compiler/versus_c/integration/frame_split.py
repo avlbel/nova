@@ -28,10 +28,8 @@ class Split(Output):
                 )
         return f
 
-    def visit(self, k, path):
-        if k in self.done:
-            return
-        super().visit(k, path)
+    def finish_function(self, k, params, ret, body, f):
+        super().finish_function(k, params, ret, body, f)
         if k in self.slow:
             self.done[k] = self.slow[k] + self.done[k]
 
