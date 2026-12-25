@@ -1,5 +1,7 @@
 # B4. Как собрать компилятор с разрешением полей снимка
 
+При смене пути см. [сверку генератора с исходной сборкой](MEMBER_PATHS.md).
+
 Продолжение — [проверка собственного модуля](MEMBER_SELF.md), [локальные копии снимка](COPY_FIELDS.md) и [подсчёт охвата](MEMBER_COVERAGE.md).
 
 25 декабря 2026 года по UTC. После [#285](https://github.com/avlbel/nova/pull/285) `7acb9a9`. [План](MEMBER_INSTALL_PLAN.md) `27fd528`. Изменение [сборщика](emit_host.py) `ad40cee`, [сверка](member_install.py) `6dbc033`.
