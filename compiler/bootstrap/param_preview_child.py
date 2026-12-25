@@ -24,12 +24,17 @@ def compile_one(text, headers, pairs, mode):
         if mode == "swap":
             a, z = pairs[:2]
             b.links[a[0]] = z[1]
+        if mode == "type":
+            target = pairs[0][1]
+            owner, name, typ = b.members[target]
+            assert typ == "bool"
+            b.members[target] = owner, name, "i32"
         member = b.member
 
         def observe(node, receiver, records):
             value = member(node, receiver, records)
             site = getattr(node, "member_token", None)
-            if site in injected:
+            if site in injected and mode != "type":
                 assert value == records[receiver][node.args[1]]
                 used.add(site)
             return value
@@ -50,7 +55,11 @@ def compile_one(text, headers, pairs, mode):
 if __name__ == "__main__":
     for line in sys.stdin:
         text, headers, pairs, control = json.loads(line)
-        if control:
+        if control == "pair":
             for mode in ("missing", "swap"):
                 assert compile_one(text, headers, pairs, mode)[0] == ["inconsistent"]
-        print(json.dumps(compile_one(text, headers, pairs, "normal")))
+            assert compile_one(text, headers, pairs, "type")[0][0] == "E_TYPE"
+        reply = compile_one(text, headers, pairs, "normal")
+        if control == "earlier":
+            assert compile_one(text, headers, pairs, "missing") == reply
+        print(json.dumps(reply))

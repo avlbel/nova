@@ -21,10 +21,10 @@ HERE = Path(__file__).resolve().parent
 PROBE = (HERE / "member_observe.py").read_text()
 
 
-def execute(folder, data, mode="plain"):
+def execute(folder, data, mode="plain", *, env=None):
     cmd = [sys.executable, "-S", "-c", PROBE, mode]
     p = sp.run(cmd, input=data, capture_output=True, cwd=folder, timeout=180,
-               env=dict(os.environ, PYTHONHASHSEED="0"))
+               env=dict(os.environ if env is None else env, PYTHONHASHSEED="0"))
     assert not p.returncode and not p.stderr, (folder.name, p.stderr[-700:])
     return [json.loads(row) for row in p.stdout.splitlines()]
 

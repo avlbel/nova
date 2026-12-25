@@ -1,5 +1,6 @@
 """Test the existing member consumer using parameter facts supplied by the Python AST."""
 
+from argparse import ArgumentParser
 from collections import Counter
 from hashlib import sha256
 import json
@@ -10,6 +11,7 @@ import sys
 import tempfile
 
 import copy_fields
+import host
 import member_coverage
 import member_host
 import member_patch
@@ -72,12 +74,13 @@ def cases():
         yield code, decls + f"fn f(a:{typ})->i32{{{body}}}"
 
 
-def run(root):
+def run(root, sanitize):
     controls = list(cases())
     texts = [s for _, s in controls]
     texts.extend(text for _, text in snapshot_ref.files(copy_fields.BASE, 125))
     texts.append(member_patch.ordered(order_check.program()))
-    inputs = [(s, *prepare(s), i == 0) for i, s in enumerate(texts)]
+    check = {0: "pair", 5: "earlier"}
+    inputs = [(s, *prepare(s), check.get(i)) for i, s in enumerate(texts)]
     assert [len(row[2]) for row in inputs[:len(controls)]] == [2, 1, 1, 3, 2, 1, 0, 1, 0, 0]
     raw = "".join(json.dumps(s) + "\n" for s in texts).encode()
     prepared = "".join(json.dumps(r) + "\n" for r in inputs).encode()
@@ -85,10 +88,17 @@ def run(root):
     previous = None
     for cc in ("gcc", "clang"):
         folder = root / cc
-        member_host.build(folder, cc)
-        assert member_coverage.execute(folder, raw) == stock
+        member_host.build(folder, cc, sanitize)
+        env = dict(os.environ, PYTHONHASHSEED="0")
+        if sanitize:
+            env.update(host.instrument(cc))
+            env["PYTHONHASHSEED"] = "0"
+            lib, = folder.glob("_nova_parse*.so")
+            code = lib.read_bytes()
+            assert b"__asan_" in code and b"__ubsan_" in code
+        assert member_coverage.execute(folder, raw, env=env) == stock
         p = sp.run([sys.executable, "-S", "-c", CHILD], cwd=folder, input=prepared,
-                   env=dict(os.environ, PYTHONHASHSEED="0"), capture_output=True, timeout=180)
+                   env=env, capture_output=True, timeout=180)
         assert not p.returncode and not p.stderr, (cc, p.stderr[-700:])
         assert previous is None or previous == p.stdout
         previous = p.stdout
@@ -120,5 +130,8 @@ def run(root):
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("use Python without -O")
+    opt = ArgumentParser(description=__doc__)
+    opt.add_argument("--sanitize", action="store_true")
+    args = opt.parse_args()
     with tempfile.TemporaryDirectory() as work:
-        run(Path(work))
+        run(Path(work), args.sanitize)
