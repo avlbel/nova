@@ -15,7 +15,7 @@ class Members(TestCase):
         with tempfile.TemporaryDirectory() as work:
             folder = Path(work) / "host"
             cmd = [sys.executable, "-S"]
-            sp.run([*cmd, "member_host.py", folder], cwd=LIB, check=True,
+            sp.run([*cmd, "emit_host.py", folder, "--members"], cwd=LIB, check=True,
                    stdout=sp.PIPE, timeout=180)
             data = sp.check_output(
                 [*cmd, "-c", "import json, member_cases; print(json.dumps(member_cases.controls()))"],
