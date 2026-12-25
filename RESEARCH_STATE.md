@@ -1,5 +1,11 @@
 # Исследования Nova — передача в Codex
 
+## 25 декабря 2026 года по UTC. Подключён профиль --snapshots
+
+После [#278](https://github.com/avlbel/nova/pull/278) `336a31d`. [План](compiler/bootstrap/SNAPSHOT_INSTALL_PLAN.md) `7450a1d`, [сборка](compiler/bootstrap/SNAPSHOT_INSTALL.md) `3043d68`. Из compiler/bootstrap — `out=$(mktemp -d)`, `python3 -S emit_host.py "$out/compiler" --snapshots` и `python3 -S "$out/compiler/nova01.py" --library --check ../generalization/tree.nova`. Ключ сборщика, отдельно от --guards. Новые установки совпадают со всеми файлами измеренных профилей. Для повторения этой сверки использовать код `3043d68` и версии инструментов из отчёта. На 124 файлах совпали пакеты check и inspect. Повторены и совпали протоколы таблиц, порядка, команд и исполнения программ. Условия доступа, прежний --guards и штатная команда сохранены. Из корня `bash scripts/cloud.sh test` — 943 теста прошли.
+
+Далее в штатном Compiler.visit исследовать обход вызовов на условии с 512 привязками. [Воспроизведение](compiler/bootstrap/SNAPSHOT_HOST.md#ограничение-и-решение). Для B3 открыта проверка компактных сводок на новых входах, для B4 — перенос следующего потребителя типа на Nova.
+
 ## 24 декабря 2026 года по UTC. Проверен тип снимка в полной команде B4
 
 После [#277](https://github.com/avlbel/nova/pull/277) `a3115a3`. [Проверка](compiler/bootstrap/SNAPSHOT_HOST.md) `bf6eee9`, [данные](compiler/bootstrap/snapshot-results/run.csv) на `ddcea6f`. Из compiler/bootstrap — `python3 -S snapshot_cli.py --smoke` и `python3 -S snapshot_time.py --match snapshot-results`. Сверены 124 файла, 6 209 вариантов порядка и связей, 150 выпусков C и 240 запусков программ. Сверены ошибки на двух независимых стеках и устаревшие дескрипторы. Все 942 теста прошли через `bash scripts/cloud.sh test`. В 46 080 измерениях нет превышений порогов для отдельного профиля. Ускорение относительно --guards не подтверждено.
