@@ -17,7 +17,11 @@ def ordered(source):
     return snapshot_fields.program() + source[len(base):]
 
 
-def consumer(folder):
+def consumer(folder, *, parameters=False):
+    # Register only entities in --members. The parameter experiment also
+    # needs descriptors for ordinary structs.
+    indent = 16 if parameters else 20
+    register = " " * indent + "self.bindings.register(key, table, fields, lo, hi)"
     edits = {
         "materialize.py": [
             ("        stack.append((label, Node(pos, op, tuple(args))))",
@@ -29,8 +33,7 @@ def consumer(folder):
         "tree_adapter.py": [
             ("from bind_values import Targets", "from member_values import Members as Targets"),
             ("                    self.entities.add(key)",
-             """                    self.entities.add(key)
-                    self.bindings.register(key, table, fields, lo, hi)"""),
+             "                    self.entities.add(key)\n" + register),
         ],
         "compiler01.py": [
             ("return self.comp.records.get(u, {}).get(a[1])",
@@ -50,6 +53,14 @@ def consumer(folder):
         for old, new in changes:
             text = change(text, old, new)
         sources[path] = text
-    shutil.copyfile(HERE / "member_values.py", folder / "member_values.py")
+    values = HERE / "member_values.py"
+    if parameters:
+        sources[folder / values.name] = change(
+            values.read_text(),
+            "Only direct fields of\n        # conditional snapshots have nonzero targets in the B4 tables.",
+            "Both parameter and snapshot\n        # fields may have targets in this profile.",
+        )
+    else:
+        shutil.copyfile(values, folder / values.name)
     for path, text in sources.items():
         path.write_text(text)
