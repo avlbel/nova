@@ -45,10 +45,11 @@ def collisions():
         yield snapshot_ref.example(body) + "\nfn cost()->i32{return 1}\n"
 
 
-def run(root, args):
+def run(root, args, *, before=snapshot_patch.program, after=fields.program,
+        reference=fields.Reference, inputs=None):
     order = (fields.HERE / "order.nova").read_text()
     runners = {}
-    for key, program in (("before", snapshot_patch.program), ("after", fields.program)):
+    for key, program in (("before", before), ("after", after)):
         folder = root / key
         folder.mkdir()
         runners[key] = names_check.build(folder, args.smoke, args.sanitize,
@@ -57,11 +58,12 @@ def run(root, args):
             for path in runners[key].values():
                 data = path.read_bytes()
                 assert b"__asan_" in data and b"__ubsan_" in data
-    docs = chain(collisions(), fields.six(), fields.directed(), snapshot_ref.directed(),
-                 snapshot_cli.cycles(), () if args.smoke else snapshot_ref.matrix())
+    docs = inputs if inputs is not None else chain(
+        collisions(), fields.six(), fields.directed(), snapshot_ref.directed(),
+        snapshot_cli.cycles(), () if args.smoke else snapshot_ref.matrix())
     stats, digest = Counter(), sha256()
     while rows := list(islice(docs, 64)):
-        refs = [fields.Reference(text) for text in rows]
+        refs = [reference(text) for text in rows]
         batch = [(text, (len(p.items),) * 3) for text, p in zip(rows, refs, strict=True)]
         data, base = order_check.execute(runners["before"], batch)
         _, actual = order_check.execute(runners["after"], batch)
