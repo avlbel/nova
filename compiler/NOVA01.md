@@ -6,6 +6,8 @@
 
 [Профиль --guards](bootstrap/INSTALL.md) выбирается при сборке через bootstrap/emit_host.py. В нём имена из if let и while let в верхней конъюнкции разрешаются на Nova. Форма условных привязок самого языка та же. Отдельная команда `python3 -S bootstrap/series.py check examples/v01/choose.nova examples/v01/entity.nova` обрабатывает 1–16 библиотек. Для получения сводок заменить check на inspect. Проверить status каждой строки JSON, даже при выходе процесса с кодом 0. [Объём сводок](bootstrap/SERIES_TOKENS.md) в текущем формате может вырасти.
 
+[Профиль --snapshots](bootstrap/SNAPSHOT_INSTALL.md) выбирается вместо --guards при сборке. Из compiler выполняют `out=$(mktemp -d)`, затем `python3 -S bootstrap/emit_host.py "$out/compiler" --snapshots` и `python3 -S "$out/compiler/nova01.py" --library --check generalization/tree.nova`. Профиль включает условные привязки и определяет на Nova тип снимка для простого имени Store. Проверка владения, дескриптора и сама операция чтения сохраняются. E_B4 означает выход за пределы профиля. Автоматического перезапуска нет.
+
 Для самостоятельного выпуска библиотеки на ограниченном подмножестве существует [отдельный комплект](bootstrap/KIT.md). Ключи `--diagnostics=json` и `--capacity=N` относятся к его c11.sh. [Отказ профиля](bootstrap/DIAGNOSTICS.md) не позволяет судить о корректности программы по всем правилам Nova 0.1. Ограничения на размер библиотечного входа и C описаны [отдельно](bootstrap/HEADROOM.md).
 
 [Совмещённый адаптер B3](bootstrap/STREAM_CYCLE.md) доступен только в копии установки, созданной через stream_time.py --install. Ключ --stream есть у стендов сравнения. Сам nova01.py продолжает принимать прежние аргументы и исполнять семантический обход на Python.

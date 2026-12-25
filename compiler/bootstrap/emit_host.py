@@ -236,13 +236,14 @@ def build(
     push=False,
     places=False,
     guards=False,
+    snapshots=False,
 ):
-    if guards:
-        if any((records, calls, views, readers, forward, stores, push, places)):
-            raise ValueError("guards is a separate build")
+    if guards or snapshots:
+        if guards and snapshots or any((records, calls, views, readers, forward, stores, push, places)):
+            raise ValueError("guards and snapshots are separate builds")
         import whole_host
 
-        return whole_host.build(folder, cc, sanitize, guards=True)
+        return whole_host.build(folder, cc, sanitize, guards=True, snapshots=snapshots)
     if places:
         import whole_host
 
@@ -292,6 +293,8 @@ if __name__ == "__main__":
     mode.add_argument("--places", action="store_true")
     mode.add_argument("--guards", action="store_true",
                       help="private CLI with if/while let bindings")
+    mode.add_argument("--snapshots", action="store_true",
+                      help="private CLI with if/while let bindings and Store snapshot types")
     args = opt.parse_args()
     print(
         build(
@@ -306,5 +309,6 @@ if __name__ == "__main__":
             push=args.push,
             places=args.places,
             guards=args.guards,
+            snapshots=args.snapshots,
         )
     )

@@ -221,6 +221,33 @@ class Emitter(TestCase):
         self.assertEqual(p.returncode, 0, p.stderr)
         self.assertIn("mixed push ok", p.stdout)
 
+    def test_snapshot_installation(self):
+        with tempfile.TemporaryDirectory() as work:
+            folder = Path(work) / "snapshots"
+            cmd = [sys.executable, "-S", LIB / "emit_host.py", folder, "--snapshots"]
+            for flag in ("--places", "--guards", "--push"):
+                refused = sp.run([*cmd, flag], capture_output=True, timeout=30)
+                self.assertEqual(refused.returncode, 2)
+                self.assertFalse(folder.exists())
+            built = sp.run(cmd, capture_output=True, text=True, timeout=180)
+            self.assertEqual(built.returncode, 0, built.stderr)
+            entry = folder / "nova01.py"
+            self.assertEqual(Path(built.stdout.strip()), entry)
+            before = entry.read_bytes()
+            repeated = sp.run(cmd, capture_output=True, timeout=30)
+            self.assertNotEqual(repeated.returncode, 0)
+            self.assertEqual(entry.read_bytes(), before)
+            doc = sp.check_output(
+                [sys.executable, "-S", "-c",
+                 "import snapshot_ref as r;print(next(r.directed()))"], cwd=LIB, timeout=30,
+            )
+            p = sp.run(
+                [sys.executable, "-S", "-c", (LIB / "snapshot_child.py").read_text(), "test"],
+                cwd=folder, input=doc, capture_output=True, timeout=30,
+            )
+            self.assertEqual(p.returncode, 0, p.stderr)
+            self.assertIn(b"facts Job Task controls 2", p.stdout)
+
     def test_guard_installation(self):
         with tempfile.TemporaryDirectory() as work:
             folder = Path(work) / "guards"

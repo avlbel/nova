@@ -1,0 +1,10 @@
+conflicts 9
+python all
+old-gcc all
+old-clang all
+new-gcc all
+new-clang all
+check 124 {'E_SYNTAX': 2, 'E_TYPE': 32, 'E_UNKNOWN': 11, 'ok': 79}
+check six outside six
+inspect 124 {'E_SYNTAX': 2, 'E_TYPE': 32, 'E_UNKNOWN': 11, 'ok': 79}
+inspect six outside six
