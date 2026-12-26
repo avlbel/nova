@@ -1,0 +1,69 @@
+remove direct ok 1 0 0 1 1 ['5:8', 49, 'A', 'n']
+remove ir ok 2 0 0 1 1 ['5:8', 49, 'A', 'n']
+second direct ok 1 1 1 1 1 ['7:8', 59, 'A', 'n']
+second ir ok 2 2 2 1 1 ['7:8', 59, 'A', 'n']
+mutable direct ok 1 1 1 1 1 ['6:8', 54, 'A', 'n']
+mutable ir ok 2 2 2 1 1 ['6:8', 54, 'A', 'n']
+earlier direct E_UNKNOWN 0 0 0 0 0 -
+earlier ir E_UNKNOWN 0 0 0 0 0 -
+both direct ok 2 2 0 1 0 -
+both ir ok 4 4 0 1 0 -
+generator direct ok 1499 0 0 0 0 -
+generator ir ok 2998 0 0 0 0 -
+prior direct ok 716 0 0 0 0 -
+prior ir ok 1432 0 0 0 0 -
+current direct ok 731 0 0 0 0 -
+current ir ok 1462 0 0 0 0 -
+local_check direct ok 1193 0 0 0 0 -
+local_check ir ok 2386 0 0 0 0 -
+flow_check direct ok 634 17 0 1 0 -
+flow_check ir ok 1268 34 0 1 0 -
+path_check direct ok 913 54 0 1 0 -
+path_check ir ok 1826 108 0 1 0 -
+unit_check direct ok 1086 54 0 1 0 -
+unit_check ir ok 2172 108 0 1 0 -
+loan_check direct ok 865 57 0 1 0 -
+loan_check ir ok 1730 114 0 1 0 -
+refs_paths direct ok 1525 74 0 1 0 -
+refs_paths ir ok 3050 148 0 1 0 -
+bind_check direct ok 347 0 0 0 0 -
+bind_check ir ok 694 0 0 0 0 -
+expr_check direct ok 204 0 0 0 0 -
+expr_check ir ok 408 0 0 0 0 -
+fields_check direct ok 47 0 0 0 0 -
+fields_check ir ok 94 0 0 0 0 -
+headers_check direct ok 76 0 0 0 0 -
+headers_check ir ok 152 0 0 0 0 -
+index_check direct ok 981 54 0 1 0 -
+index_check ir ok 1962 108 0 1 0 -
+literals_check direct ok 73 0 0 0 0 -
+literals_check ir ok 146 0 0 0 0 -
+move_check direct ok 747 41 0 1 0 -
+move_check ir ok 1494 82 0 1 0 -
+names_check direct ok 7 0 0 0 0 -
+names_check ir ok 14 0 0 0 0 -
+order_check direct ok 388 0 0 0 0 -
+order_check ir ok 776 0 0 0 0 -
+origin_check direct ok 468 0 0 0 0 -
+origin_check ir ok 936 0 0 0 0 -
+precedence_check direct ok 586 4 0 1 0 -
+precedence_check ir ok 1172 8 0 1 0 -
+program_check direct ok 291 0 0 0 0 -
+program_check ir ok 582 0 0 0 0 -
+projection_check direct ok 461 0 0 0 0 -
+projection_check ir ok 922 0 0 0 0 -
+rank_check direct ok 945 54 0 1 0 -
+rank_check ir ok 1890 108 0 1 0 -
+record_roots_check direct ok 738 17 0 1 0 -
+record_roots_check ir ok 1476 34 0 1 0 -
+refs_check direct ok 762 41 0 1 0 -
+refs_check ir ok 1524 82 0 1 0 -
+signature_check direct ok 420 0 0 0 0 -
+signature_check ir ok 840 0 0 0 0 -
+span_check direct ok 1041 58 0 1 0 -
+span_check ir ok 2082 116 0 1 0 -
+substitute_check direct ok 781 17 0 1 0 -
+substitute_check ir ok 1562 34 0 1 0 -
+files direct {'E_SYNTAX': 2, 'E_TYPE': 33, 'E_UNKNOWN': 11, 'blocked': 0, 'nonempty': 41, 'ok': 79, 'requests': 910}
+files ir {'E_SYNTAX': 2, 'E_TYPE': 33, 'E_UNKNOWN': 11, 'blocked': 0, 'nonempty': 41, 'ok': 79, 'requests': 1745}
+verified 0e01640cce737b7c3f18e554d903e4a75213c02ae0a7d83061a717e946191c00

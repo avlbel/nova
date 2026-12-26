@@ -1,0 +1,28 @@
+parser old-gcc 201797 21176d4ce2123770214f660c4244a0cae95af6e4e1e2eb8334dae54b52e7a87f
+parser old-clang 201797 21176d4ce2123770214f660c4244a0cae95af6e4e1e2eb8334dae54b52e7a87f
+parser new-gcc 203243 3fab2910521b96de0a8eeadac2ee14b312dabb1a3c2c5dd52e7b92ae7a226df3
+parser new-clang 203243 3fab2910521b96de0a8eeadac2ee14b312dabb1a3c2c5dd52e7b92ae7a226df3
+local_check --emit-c ok 372687 958e829bd02da5abf964e4c8f74ed13a2d1f7a35b95f921aebaf139c620701d4
+local_check --emit-c --opt-ir ok 369441 050c04544bf196d31d9dfe9a85ef151b9c57c789bfd51abc197a92c41e08d354
+local_check --inspect --compact-json ok 17445 c9d03cb4f72d733e34eb8e0fcf640c7453f16386749a3d78fd4960884a236c20
+local_check --inspect --compact-json --opt-ir ok 22725 591a368c6d9346b78f31e414e1d57ccd95ac2d158073e017e7c41211a8ca1c50
+flow_check --emit-c ok 243129 e608761658a68eee7d2c8575b95d00acd3e1a993145d53eac545caf41aa7b4e6
+flow_check --emit-c --opt-ir ok 241755 192fc9e1aa01707aa871cfa0d6245a604247a71eb609b7e35b8219c849c0721f
+flow_check --inspect --compact-json ok 12764 4eb3ee0f832d00b656bef329856d0f63d5146dd2d0d72b5109bfa680ec97d48b
+flow_check --inspect --compact-json --opt-ir ok 17164 2baa6e50edd232ffe64d6033bdffe51010494c7f6974f873dc97e4abe51b8d0d
+path_check --emit-c ok 308673 7cdbcfa5cc063a89e39b4f180ac8e3db27a195ac6d75175b9b8e007a279972a9
+path_check --emit-c --opt-ir ok 306713 93fd01835f9036ccfe5b45085d18f8ac0be696add6e4fd32495f04dd4c6f6599
+path_check --inspect --compact-json ok 16538 e7c76b6b1fb640152f7b69b933594837f67a65fe08ae4e3991c9d79d3b32e739
+path_check --inspect --compact-json --opt-ir ok 21978 fcc30984336e2635986665af669e766c73e9702b087ebbe673c1cd4716c6f756
+unit_check --emit-c ok 353766 2c7925c40829d5c706026eff0f52eb70d7bc183bf9ced190707833fa98c01c16
+unit_check --emit-c --opt-ir ok 351425 4539d5400c8e06965fbeed2102a3f17b3aaedff81ae6bec28fb466e0fcfaff55
+unit_check --inspect --compact-json ok 19363 0b1eb032b103e5901a003c37c69c333e9e14e9cfeaa19954d65c6bc6e7772da0
+unit_check --inspect --compact-json --opt-ir ok 25523 056b73ad8b8abff1d6d73dd47366e7578a1332dbf9f160d681f9fd883c067172
+loan_check --emit-c ok 313747 02d9e5c70589d224c3f29e951578440a323869636283a9b0c2822498b51f5cf9
+loan_check --emit-c --opt-ir ok 311794 c7d584a2469b4ca4813895ddc6fbab535acfb22f3f8d74a861543eedb03ce975
+loan_check --inspect --compact-json ok 17678 b8a2140b0f9bc3b8694bdbab64340309ff355f4e15c73f623e57991e6e95805b
+loan_check --inspect --compact-json --opt-ir ok 23518 32019c068b56e7d19442cddcbd730245329b01aeb4d66c03c3399aee1ca2fe49
+refs_paths --emit-c ok 486497 46c5fe78dec3eaa5981b4cbf6526a9915245e8cc029735347d5fe5e5f1ae66d9
+refs_paths --emit-c --opt-ir ok 482805 7683b443456eb28091a64ef1426480030d91350b2e8588cf629425879b6ffcb2
+refs_paths --inspect --compact-json ok 28920 9c481f178f300a28024292c07384a17f2250cb3da7451f07de5a63e64303ecd8
+refs_paths --inspect --compact-json --opt-ir ok 37880 831de7650fd26e25886b33b855678be32456d2fb08acf88698c7f50788aa4c4d
