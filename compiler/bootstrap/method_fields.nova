@@ -1,0 +1,89 @@
+
+// Type facts only. Pool.get/get_mut return references. Store.read returns
+// a snapshot. Neither the handle nor the permission to read it is checked here.
+fn container_owner(text: String, tokens: &Array<Token>, codes: &Array<usize>,
+                   globals: &Array<usize>, begin: usize, end: usize) -> usize {
+    var i = begin
+    if spells(text, tokens[i], "&") {
+        i = i + 1
+        if spells(text, tokens[i], "mut") { i = i + 1 }
+    }
+    if i + 4 != end { return 0 }
+    let code = codes[i + 2]
+    if code == 0 { return 0 }
+    let owner = globals[code - 1]
+    if owner == 0 { return 0 }
+    if spells(text, tokens[i], "Pool") && spells(text, tokens[owner - 2], "struct") {
+        return owner
+    }
+    if spells(text, tokens[i], "Store") && spells(text, tokens[owner - 2], "entity") {
+        return owner
+    }
+    return 0
+}
+
+fn method_locals(text: String, tokens: &Array<Token>, codes: &Array<usize>,
+                 globals: &Array<usize>, heads: &Array<Header>, fields: &Array<Field>,
+                 stmts: &Array<Stmt>, nodes: &Array<Expr>, targets: &Array<usize>,
+                 local: &mut Array<usize>) {
+    // Use the colon or '=' temporarily. The name itself holds a result
+    // owner, so a returned reference cannot become a new container here.
+    var h: usize = 0
+    while h < heads.len {
+        let f = heads[h]
+        h = h + 1
+        if f.body == 0 { continue }
+        var p = f.first
+        while p < f.after {
+            let param = fields[p]
+            local[param.name + 1] = container_owner(text, &tokens, &codes, &globals,
+                                                    param.begin, param.end)
+            p = p + 1
+        }
+    }
+    var i: usize = 0
+    while i < stmts.len {
+        let s = stmts[i]
+        i = i + 1
+        if s.kind != 1 && s.kind != 2 { continue }
+        if s.ty != 0 || targets[s.at + 1] != s.at + 2 { continue }
+        let init = nodes[s.one - 1]
+        if init.kind != 7 { continue }
+        local[s.at + 2] = container_owner(text, &tokens, &codes, &globals, init.at, init.data)
+    }
+    i = 0
+    while i < stmts.len {
+        let s = stmts[i]
+        i = i + 1
+        if s.kind != 2 || s.ty != 0 || targets[s.at + 1] != s.at + 2 { continue }
+        let root = s.one - 1
+        if nodes[root].kind != 11 || nodes[root].count != 2 { continue }
+        let head = first_child(&nodes, root)
+        if nodes[head].kind != 9 { continue }
+        let base = nodes[head - 1]
+        if base.kind != 4 { continue }
+        let decl = targets[base.at]
+        if decl == 0 { continue }
+        let owner = local[decl]
+        if owner == 0 { continue }
+        let name = tokens[nodes[head].data]
+        if spells(text, tokens[owner - 2], "struct") {
+            if !spells(text, name, "get") && !spells(text, name, "get_mut") { continue }
+        } else {
+            if !spells(text, name, "read") { continue }
+        }
+        local[s.at + 1] = owner
+    }
+    // Clear the temporary slots before indexing arrays. Leave only
+    // inferred result types on the declaration name tokens.
+    var j: usize = 0
+    while j < fields.len {
+        local[fields[j].name + 1] = 0
+        j = j + 1
+    }
+    while i > 0 {
+        i = i - 1
+        let s = stmts[i]
+        if s.kind == 1 || s.kind == 2 { local[s.at + 2] = 0 }
+    }
+}
