@@ -37,7 +37,7 @@ def observed(ref, calls):
     counts = Counter(ref.origins[s] for s in added)
     counts.update(requests=len(calls), sites=len(sites), old=sum(bool(ref.before[s]) for s in sites),
                   new=sum(bool(ref.targets[s]) for s in sites), accepted=1, touched=int(bool(added)))
-    assert counts["old"] + counts["let"] + counts["var"] == counts["new"]
+    assert counts["old"] + len(added) == counts["new"]
     return counts, added, ref.before
 
 

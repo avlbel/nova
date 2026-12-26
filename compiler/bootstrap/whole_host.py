@@ -51,9 +51,11 @@ def cycle(root, cc, sanitize):
 
 def build(folder, cc="gcc", sanitize=False, *, guards=False, snapshots=False,
           members=False, parameters=False, indexed=False, elements=False, results=False,
-          values=False):
+          values=False, receiver_profile=None):
     if not __debug__:
         raise RuntimeError("use Python without -O")
+    if receiver_profile is not None and not values:
+        raise ValueError("extended field passes require the value profile")
     if values and not results:
         raise ValueError("value copies require the call result profile")
     if results and not elements:
@@ -83,7 +85,8 @@ def build(folder, cc="gcc", sanitize=False, *, guards=False, snapshots=False,
                 if values:
                     import value_patch
 
-                    parser = value_patch.ordered(base)
+                    extend = value_patch.ordered if receiver_profile is None else receiver_profile
+                    parser = extend(base)
                 elif results:
                     import result_patch
 
