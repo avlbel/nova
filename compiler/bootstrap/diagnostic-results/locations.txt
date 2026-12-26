@@ -1,0 +1,59 @@
+diagnostics 242 {'E_SYNTAX': 11, 'E_RANGE_TYPE': 3, 'B4_PROFILE': 8, 'B4_CYCLE': 1, 'B4_CHECK': 2, 'B4_EMIT': 1, 'B4_INPUT': 2, 'ok': 85, 'B4_BORROW': 129} 8561feec5cc759a5c16b3f686288db29fbe072badec8caebe739e858913044b7
+source 97228 9a94f699acd2170345d4d560d4afa5e7d3d1ae65d5421832848725976b115ec7
+C 264354 179906f15b5514cb6d08ed04e97061a25930cca2e502b8a2acc3ee1525269195
+change oracle 203 use 1:4 1:10 statement_shape 0
+change oracle 204 move 1:4 1:28 statement_check 0
+change oracle 207 bad 1:4 1:10 statement_shape 0
+change marked array f 1:4 3:2 statement_shape 2
+change marked unicode f 1:4 3:2 statement_shape 2
+change marked inner f 1:4 2:2 statement_shape 1
+change marked else f 1:4 2:2 statement_shape 1
+change marked method f 1:4 3:2 statement_check 2
+change marked call f 1:4 2:2 statement_check 1
+change marked write f 1:4 2:2 statement_check 1
+change marked shape_first f 1:4 3:2 statement_shape 2
+change marked two_shapes f 1:4 2:2 statement_shape 1
+change marked two_functions f 1:4 2:2 statement_check 1
+change marked after_record f 2:4 3:2 statement_check 1
+change valid compiler/bench01/work.nova scan 1:4 2:5 statement_shape 1
+change valid compiler/bootstrap/probe.nova main 21:4 23:5 statement_shape 2
+change valid compiler/examples/v01/compact.nova compact 6:4 19:5 statement_check 13
+change valid compiler/examples/v01/scores.nova main 15:4 16:5 statement_shape 1
+change valid compiler/pilot/dedup.nova dedup 1:4 2:5 statement_shape 1
+change valid compiler/pilot/peak.nova peak 1:4 3:5 statement_shape 2
+change valid compiler/pilot/tickets.nova tickets 5:4 6:5 statement_shape 1
+change valid compiler/queue/base/queue.nova run 17:4 18:5 statement_shape 1
+change valid compiler/queue/solutions/nova1/queue.nova run 14:4 15:5 statement_shape 1
+change valid compiler/queue/solutions/nova2/queue.nova run 10:4 11:5 statement_shape 1
+change invalid compiler/versus_c/bits/example.nova count 1:4 1:31 statement_check 0
+change invalid compiler/versus_c/demand/app.nova query 1:4 2:5 statement_shape 1
+change valid compiler/versus_c/demand/native/clock.nova split 11:4 12:5 statement_shape 1
+change invalid compiler/versus_c/flights/query.nova query 15:4 16:5 statement_shape 1
+change valid compiler/versus_c/flights/staged.nova report 6:4 7:5 statement_shape 1
+change valid compiler/versus_c/integration/sensor.nova calibrate 1:4 2:5 statement_shape 1
+change valid compiler/versus_c/integration/tally.nova tally 1:4 2:5 statement_shape 1
+change invalid compiler/versus_c/llvm01/live.nova main 1:4 2:5 statement_shape 1
+change valid compiler/versus_c/llvm01/mixed.nova main 12:4 13:5 statement_shape 1
+change valid compiler/versus_c/llvm01/owner.nova main 16:4 17:5 statement_shape 1
+change valid compiler/versus_c/llvm01/resize.nova update 5:4 6:5 statement_check 1
+change valid compiler/versus_c/llvm01/select_count.nova work 6:4 7:5 statement_shape 1
+change valid compiler/versus_c/llvm01/selected.nova work 14:4 15:5 statement_shape 1
+change valid compiler/versus_c/llvm01/stack_loop.nova main 15:4 16:5 statement_shape 1
+change invalid compiler/versus_c/llvm01/write_live.nova main 1:4 2:5 statement_shape 1
+change invalid compiler/versus_c/propagate/direct.nova report 1:4 6:13 statement_check 5
+change valid compiler/versus_c/propagate/work.nova report 13:4 15:9 statement_shape 2
+change valid compiler/versus_c/stream/work.nova summary 2:4 3:5 statement_shape 1
+change valid compiler/versus_c/study/lines.nova run 1:4 5:9 statement_shape 4
+count invalid same 49
+count invalid statement_check 2
+count invalid statement_shape 4
+count marked statement_check 5
+count marked statement_shape 6
+count oracle same 239
+count oracle statement_check 1
+count oracle statement_shape 2
+count stable same 7
+count valid same 56
+count valid statement_check 2
+count valid statement_shape 21
+checked 394 96da2cff994330cc97db4964b65d1f09e26215a1baaf38197d7c5408a199fa24
