@@ -1,0 +1,21 @@
+clone 22 cases 1bbcac6e47dfb710fe0feacbfc429b8d41cdfb6d71e91064c27b9e4997019419
+clone edge d67e25f002c29883339b86f89c3b6b678627da89895593e762c0c36d33342122
+clone corpus 258 [('E_SYNTAX', 4), ('E_TYPE', 74), ('E_UNKNOWN', 22), ('ok', 158)] 574b32c454851f5d46c2716db3e65921178fb26e1222b3edf303815999586e07
+gcc 22 cases 43affe4ef114611877488e86fedea9754b3671ca0b32aae9ec3b291f26910122
+gcc edge d67e25f002c29883339b86f89c3b6b678627da89895593e762c0c36d33342122
+gcc corpus 258 [('E_SYNTAX', 4), ('E_TYPE', 74), ('E_UNKNOWN', 22), ('ok', 158)] 574b32c454851f5d46c2716db3e65921178fb26e1222b3edf303815999586e07
+clang 22 cases 43affe4ef114611877488e86fedea9754b3671ca0b32aae9ec3b291f26910122
+clang edge d67e25f002c29883339b86f89c3b6b678627da89895593e762c0c36d33342122
+clang corpus 258 [('E_SYNTAX', 4), ('E_TYPE', 74), ('E_UNKNOWN', 22), ('ok', 158)] 574b32c454851f5d46c2716db3e65921178fb26e1222b3edf303815999586e07
+gcc short fresh ok
+gcc short pipe ok
+gcc mixed fresh ok
+gcc mixed pipe ok
+gcc large fresh ok
+gcc large pipe ok
+clang short fresh ok
+clang short pipe ok
+clang mixed fresh ok
+clang mixed pipe ok
+clang large fresh ok
+clang large pipe ok

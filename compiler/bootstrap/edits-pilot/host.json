@@ -1,0 +1,26 @@
+{
+  "revision": "6497b09c80bc83d82bf0ea797e7cf103162e7591",
+  "cpu": [
+    0
+  ],
+  "seed": 29624,
+  "rounds": 1,
+  "scripts": {
+    "edits.py": "97f5537b38f50bece693e06f92f2c19a66d2087e990f606ea8f0d1897c5ebfec",
+    "series.py": "2c44a58230a4cb3c1f9a6db9c72fb02def081fed1d2bfa985ddace9aa928af7f",
+    "client": "2a7223c15be9f5c9c16a59c1688445f5270d9f3f958854a0fcf8eb7f7ae83c4c",
+    "reference": "b14bdd9f09f7b5e2720cf0c096cd3c4a2ade74fda9091adcb3f6b3a61f141cdd"
+  },
+  "python": "3.12.14",
+  "machine": "x86_64",
+  "system": "6.18.64",
+  "libc": [
+    "glibc",
+    "2.41"
+  ],
+  "sizes": [
+    8,
+    16,
+    32
+  ]
+}

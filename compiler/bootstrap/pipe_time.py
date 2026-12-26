@@ -20,9 +20,9 @@ MODES = ("fresh", "pipe", "fresh2", "pipe2")
 HEADER = "order round trace size key mode ns first_ns peak_kib client_kib packet".split()
 
 
-def schedule(rounds):
-    rng = Random(SEED)
-    groups = [(name, size) for name in lab.TRACES for size in lab.SIZES]
+def schedule(rounds, sizes=lab.SIZES, seed=SEED):
+    rng = Random(seed)
+    groups = [(name, size) for name in lab.TRACES for size in sizes]
     labels = [(key, mode) for key in lab.KEYS for mode in MODES]
     for turn in range(rounds):
         if turn % len(labels) == 0:
@@ -130,7 +130,10 @@ def read(folder, rounds):
 
 
 def report(folder, rounds):
-    points = read(folder, rounds)
+    summarize(read(folder, rounds), rounds, lab.SIZES)
+
+
+def summarize(points, rounds, sizes):
     print("counts", len(points), sum(e[3] for e in points))
     print("client_max child_min", max(r[3] for r in points.values()), min(r[2] for r in points.values()))
     print("order key trace size fresh_ms pipe_ms fresh_first_ms pipe_first_ms fresh_kib pipe_kib",
@@ -138,7 +141,7 @@ def report(folder, rounds):
     for order in ORDERS:
         for key in lab.KEYS:
             for name in lab.TRACES:
-                for size in lab.SIZES:
+                for size in sizes:
                     rows = [[points[order, turn, name, size, key, mode] for mode in MODES]
                             for turn in range(rounds)]
                     numbers = [median(r[m][i] for r in rows) / scale
