@@ -101,6 +101,45 @@ def result_inputs():
     return texts
 
 
+def profiles():
+    import record_host
+
+    groups = dict(results().groups)
+    for i, key in enumerate(("value", "array", "method", "record")):
+        start = 79 + 9 * i
+        groups[key + "Forms"] = (start, start + 8)
+        groups[key + "Module"] = (start + 8, start + 9)
+    # The existing emit task is the complete generator. Reuse its points.
+    groups["generator"] = (11, 12)
+    return Study(303116, 56, groups, profile_inputs, record_host, b"fn_record_locals(",
+                 "result-cost", 79, qualify_failures=True)
+
+
+def profile_inputs():
+    import array_cli
+    import array_examples
+    import emit_check
+    import method_cli
+    import method_examples
+    import record_cli
+    import record_examples
+    import value_cli
+    import value_examples
+
+    texts = result_inputs()
+    for key, examples, build in (
+        ("value", value_examples, value_cli), ("array", array_examples, array_cli),
+        ("method", method_examples, method_cli), ("record", record_examples, record_cli),
+    ):
+        for n in (16, 512):
+            for i, source in enumerate(examples.shapes(n), 1):
+                texts[f"{key}Form{i}_{n}"] = source.encode()
+        texts[key + "Module"] = build.module().encode()
+    assert list(texts)[11] == "emit" and texts["emit"] == emit_check.program().encode()
+    assert len(set(texts.values())) == len(texts) == 115
+    return texts
+
+
 def schedule(names, rounds, seed=SEED):
     assert len(LABELS) == 7 and (rounds == 1 or rounds > 0 and rounds % 7 == 0)
     for order in ("ab", "ba"):
@@ -219,7 +258,7 @@ def report(folder, rounds, study=INDEXED):
 
                         values = {name: ratio(name, "old-" + cc) for name in names}
                         for name, value in values.items():
-                            if value > 1.10:
+                            if value > 1.10 and group != "generator":
                                 label = "text/" + name if study.qualify_failures else name
                                 misses.append((order, cc, metric, label, variant, value))
                         middle = median(values.values())
@@ -246,8 +285,10 @@ if __name__ == "__main__":
     variant = opt.add_mutually_exclusive_group()
     variant.add_argument("--elements", action="store_true", help="include immutable element copies")
     variant.add_argument("--results", action="store_true", help="also include direct call results")
+    variant.add_argument("--profiles", action="store_true", help="all receiver profiles and the generator")
     args = opt.parse_args()
-    study = results() if args.results else elements() if args.elements else INDEXED
+    study = (profiles() if args.profiles else results() if args.results
+             else elements() if args.elements else INDEXED)
     rounds = 1 if args.pilot else study.rounds
     if args.new:
         with tempfile.TemporaryDirectory() as work:
