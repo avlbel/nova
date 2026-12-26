@@ -1,0 +1,23 @@
+local_check 93444 062fc33e9afaa250510643b59e90b4e84d21705ed110e8ec3d4d4f827c87f4cf
+sites {'accepted': 1, 'element': 6, 'literal': 54, 'new': 751, 'old': 691, 'requests': 1193, 'sites': 751, 'touched': 1}
+flow_check 58710 4f302cc0a4d80a66893bf211ae76fe215f73d19cfda7b59a01de23fec32fbc52
+sites {'accepted': 1, 'new': 405, 'old': 405, 'requests': 634, 'sites': 414, 'touched': 0}
+lookup RefDecision var/id check <- bad let/call 4
+lookup RefDecision var/id pending <- bad let/call 5
+path_check 76915 8fddedf9a19f2683b922033ae8444e1be21ccdf2dcf6fa1be00f88cc6ca0821a
+sites {'accepted': 1, 'new': 562, 'old': 562, 'requests': 913, 'sites': 591, 'touched': 0}
+lookup RefDecision var/id check <- bad let/call 13
+lookup RefDecision var/id pending <- bad let/call 16
+unit_check 88816 5015902edeeb5bd5f4f174e9eb046e7b883f7e827cea86f35c935d0fb3d74009
+sites {'accepted': 1, 'new': 677, 'old': 677, 'requests': 1086, 'sites': 706, 'touched': 0}
+lookup RefDecision var/id check <- bad let/call 13
+lookup RefDecision var/id pending <- bad let/call 16
+loan_check 79261 a2f52c3bc70a2f597822eca09a9ad5ce5d0657c61266f8d6d3c67b0b9a97180f
+sites {'accepted': 1, 'new': 534, 'old': 534, 'requests': 865, 'sites': 565, 'touched': 0}
+lookup RefDecision var/id check <- bad let/call 11
+lookup RefDecision var/id pending <- bad let/call 20
+refs_paths 122575 6c23ee83afaebfa982aea46569646ed159fa1941b54d12964f56662e66eecf7a
+sites {'accepted': 1, 'new': 953, 'old': 953, 'requests': 1525, 'sites': 993, 'touched': 0}
+lookup RefDecision var/id check <- bad let/call 15
+lookup RefDecision var/id pending <- bad let/call 23
+lookup SpanMin var/id value <- empty let/record 2

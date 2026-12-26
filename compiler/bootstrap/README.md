@@ -139,7 +139,7 @@ python3 -S scalar_check.py --smoke
 
 [Пересборка генератора B5](PROFILE_SEED.md) через method_host.py — `python3 -S profile_seed.py --smoke` для начального шага GCC, `python3 -S profile_seed.py` для шести цепочек.
 
-[Поля литералов и копий элементов](RECORD_FIELDS.md) в record_host.py. Установка в новый каталог через `python3 -S record_host.py "$out/compiler"` после `out=$(mktemp -d)`. Проверки — `python3 -S record_fields.py --smoke`, `python3 -S record_cli.py --smoke`, `python3 -S profile_seed.py --records --smoke`. Для пересчёта пробы и запуска полной серии см. [проверку стоимости](RECORD_COST.md).
+[Поля литералов и копий элементов](RECORD_FIELDS.md) в record_host.py. Установка в новый каталог через `python3 -S record_host.py "$out/compiler"` после `out=$(mktemp -d)`. Проверки — `python3 -S record_fields.py --smoke`, `python3 -S record_cli.py --smoke`, `python3 -S profile_seed.py --records --smoke`. Для пересчёта пробы и запуска полной серии см. [проверку стоимости](RECORD_COST.md). [Границы на шести других модулях](RECORD_MODULES.md).
 
 [Последовательные правки](LET_SEQUENCE.md) проверены в одном загруженном процессе с возвратом к прежнему тексту. Воспроизведение короткой серии — `python3 -S let_sequence.py`. Команда служит для проверки корректности и памяти, не измеряет время.
 
