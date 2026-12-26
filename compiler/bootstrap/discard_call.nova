@@ -1,0 +1,11 @@
+
+// A statement can ignore a direct call's value. The sentinel used for a
+// procedure remains mandatory in every other context. Arguments keep
+// their own needs and are still visited in scalar_expr.
+fn discard_call(nodes: &Array<Expr>, info: &Array<Inference>, root: usize,
+                want: usize, marker: usize, mode: usize) -> bool {
+    if mode != 13 || want != marker || nodes[root].kind != 11 { return false }
+    let p = info[root]
+    if p.atom == 0 || p.atom == marker || p.rank != 0 { return false }
+    return nodes[p.start].kind == 4
+}
