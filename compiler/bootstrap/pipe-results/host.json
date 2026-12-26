@@ -1,0 +1,922 @@
+{
+  "revision": "a326cfc199f88073e00ad9c98bf114c77d38c7f7",
+  "cpu": [
+    0
+  ],
+  "seed": 29548,
+  "rounds": 48,
+  "scripts": {
+    "pipe_client.c": "4faea462aab7f71148be7766ec21d970baedc28d800a857afc3a70d3c23c3aaa",
+    "pipe_child.py": "0e78cafac74a20e1c8b9830e10b544186c4e8222d927464c550c3a3ee1064ff6"
+  },
+  "python": "3.12.14",
+  "machine": "x86_64",
+  "system": "6.18.64",
+  "libc": [
+    "glibc",
+    "2.41"
+  ],
+  "builds": {
+    "python": {
+      "arraymath01.py": "5acb9be7e2d91add578e8d15d755eb00a64ee8740a6f48ae9fb07ee5443a1037",
+      "arrays01.py": "7212d83365f78e7a9c898bb33e2208a45cb806a9553964fa5d37b2fe01179c1f",
+      "batches01.py": "f2bec65d31535467ca192e99ec7bd40527f060d5cfe3a1fbae933f63e5e53a3c",
+      "compact01.py": "b180b70c4d7a58c67e5c4a578ae295972ce8008f3ca04c0b737f54de2dc2f8cd",
+      "compiler01.py": "c76e8bb51d0316d34e7adfac338a163114239b5399de38401eff646d3baf1c13",
+      "demand01.py": "576fb70b3825227fbb6b1c3f854de92f8948efcd85f0fb28d3c6d5c9c01f2339",
+      "diagnostics01.py": "fcffa93403b421fdc8d7e6f6c05d03dc6ad91ed214f01ba833d62b2b15dc9dba",
+      "digits01.py": "cba658a0277bcdc3607d90c03c3631b995e72c16c1b4dde6e7f6701898c49dba",
+      "effects01.py": "8984419586b95b44151de16fe18f99b1845b983f37ab30586eb53b49fba908d5",
+      "flow01.py": "46fd85bfbab1c803ac49c679e2493e181afaac827f2a0a8bdf4f5f6f8b313e93",
+      "frame01.py": "dd298662aaf97362cd4930d5c57296461fc83d2ffc9647447e9d6f32df5e31b3",
+      "fusion01.py": "300244608001deb8434a1024f9017658419a29148884ea72ddb9de9c7525a861",
+      "intervals01.py": "39ec3f775db5d68a88f25056c7c17feed25fab1fc9acf9aab3b1c87f8c56187c",
+      "ir01.py": "9201ef4294c7245d4b616398a6692ef45d28934252c249a38ff1cc1b1d83d13f",
+      "lanes01.py": "7742c4c643244d009ac8dfb813101cdf14b95376759753e650d73810d21d80fe",
+      "llvm_backend01/__init__.py": "e7392b347c05be01cb578168c675da39d0c7c0a2fc5a51e5a5cf8d22810cac28",
+      "llvm_backend01/adjacent.py": "ddea2ccf2762988a19bd003933251cd7f6c817a76dd324d28f3e8cf0fc5cd98a",
+      "llvm_backend01/backend.py": "ea075237b7608362700fe7a965e3e1dbba595b34e2547d356554853859ce0ad8",
+      "llvm_backend01/borrow.py": "d2c19373cc183e0aee4825338a5b42e1e0b82479d4c7cff5e411444e8277bf78",
+      "llvm_backend01/driver.py": "4a290463a41c9e7fd464404fc4904b295625cc8f715180d64e7bf1eeff512e99",
+      "llvm_backend01/external.py": "2c3255951943a51e2ed20e30a99f3721854ac46694c9d888218beec2ba2ce7a7",
+      "llvm_backend01/loops.py": "5540916d7c8c68ebfe2cc2cf8e0c39c7d5333725b2325fecbe9a186f1043a77b",
+      "llvm_backend01/owner.py": "4071ed7b3bf62e315f0483d828dd139a9efe605dd8d11f67d94f6fd5ea2b1b35",
+      "llvm_backend01/records.py": "ee304b2e68e900ee40787a9a70565dab337f7c22cfeaea2ffbfaa2e0f3f5f77a",
+      "llvm_backend01/scalar.py": "a68492ccaae91ec3c6ce1ebb4e1e761eb6dd8c5cc9e3740f3c3d09a0834a97de",
+      "llvm_backend01/write.py": "b6193ee4d55c17bea2c4f12827bccf35d8b94865990a51c62d7e3f3b2509d9f2",
+      "llvm_native.py": "fb339e71d019143147436235d9b3d04f333b64ef26b994238022d881f4f75177",
+      "lookup01.py": "dd33a4b11177b8a474766e6768338587a35af9d83fbede7a1ee510ea37d369ab",
+      "loopcode01.py": "dd068adeda7b3425cf1f73088359e875fbfaf23bd9c9dcc4f701a59f4356e313",
+      "loopir01.py": "2f795ad2a1145f5c27296665509445743a99b44a899b9abeed94f536bc588052",
+      "memory01.py": "03d2a84de1463a167e998572dfdcd46a6c7cea4371f3d44cf206b93002db54a3",
+      "native01.py": "3bec79e7d27eb3f162ef810c7ea68cc82112c2cce7c435b3f83b816b0a2b4373",
+      "nova01.py": "314c529ecebce6e156b11f2567c78a0ee1862f0b3322753ba9ba9810b8c96b06",
+      "partial01.py": "8b10c73a3e1c2d4fb2582a390db78ddc5e039211f80a30e00fcb7fd1a62b26cf",
+      "projection01.py": "7d83ef0550114d60d0c1cce9ded97b910b6f9e48eff7df8f52e9019e38a22aad",
+      "propagate01.py": "1e8f97a251defd6cdccfd97e8a638d581482b47e8f9847d7c82a0f3185525694",
+      "ranges01.py": "0b6cf183451cb3a77673e4816f57f7550c108d770ac58e26771ec5f541d40144",
+      "recordfusion01.py": "58bcbbe8c621f64e131cdd8ecdf091f59ffba785384e0e6d58de31aa750e0050",
+      "reduction01.py": "487b2a2c5dcf7d1fef3bca3138497ee26ec84adc1c0e2c06e282fbf41dc67321",
+      "runtime01.h": "e6a143073e593b25fad8a12e103bafa5d31b30f3facd8ba2956e149fa5bb5ef4",
+      "scan01.h": "77287804c4b64faf673c16a507b7037bc7355f652df99eb8db218f1a07c29715",
+      "scan01.py": "e968c0e187b4efe2cd447ed8b6a1c1c1d054c28b2353f69b3e6812f399452d30",
+      "selection01.py": "f81e887095b787d2388f9460fac09460c82c36bcad22f5fd955023761b48ad6e",
+      "store_layout01.py": "7dacb25dee5f4544098a250fbcaf696a2e44bbd2032523141cdd95dff01e9074",
+      "strings01.h": "1331331e127c419bb0b3d449f5e599673b49cbad4a10fccae52ceddddbbec600",
+      "syntax01.py": "7c82bd71844788d75af94a89e014182474fb96b31a04c71ab8a4a56bda9123ad",
+      "writer01.h": "12b4dc99df93c6911012db2f5b7268a34a94439f8f940142f33746da2c2ec38f",
+      "writer01.py": "ccc26174a08682d748cae71e89b5c02ae4336141fd2b784be620722ecf96b683"
+    },
+    "old-gcc": {
+      "_nova_parse.cpython-312-x86_64-linux-gnu.so": "53046a51ad88267fc91f2d8130b0a41acb380ae2ee5217315eb1884d6c68def5",
+      "arraymath01.py": "5acb9be7e2d91add578e8d15d755eb00a64ee8740a6f48ae9fb07ee5443a1037",
+      "arrays01.py": "7212d83365f78e7a9c898bb33e2208a45cb806a9553964fa5d37b2fe01179c1f",
+      "batches01.py": "f2bec65d31535467ca192e99ec7bd40527f060d5cfe3a1fbae933f63e5e53a3c",
+      "bind_values.py": "bc1542a49338094d13f5d47f25a51df398f2c2f2572f9cab475317dba7178344",
+      "bootstrap.c": "4d943ded17f8a41fed488af6da67512c12527dc0746a2c39cc17da6db0f7077f",
+      "compact01.py": "b180b70c4d7a58c67e5c4a578ae295972ce8008f3ca04c0b737f54de2dc2f8cd",
+      "compiler01.py": "563dba535e252da2acc2e65f9e7da5feea404e6f660713c7e8e64af13e06e98d",
+      "definitions.c": "cd4d1fb0125e422ca5848363efb0e53d986f69f0ca575eb2243c532e93e1bdf6",
+      "demand01.py": "576fb70b3825227fbb6b1c3f854de92f8948efcd85f0fb28d3c6d5c9c01f2339",
+      "diagnostics01.py": "fcffa93403b421fdc8d7e6f6c05d03dc6ad91ed214f01ba833d62b2b15dc9dba",
+      "digits01.py": "cba658a0277bcdc3607d90c03c3631b995e72c16c1b4dde6e7f6701898c49dba",
+      "effects01.py": "8984419586b95b44151de16fe18f99b1845b983f37ab30586eb53b49fba908d5",
+      "emit": "f5ed7d9ac10ea3e3e69306a2d20e03b5145a2ace75cbb736307d9239c1cd85df",
+      "flow01.py": "46fd85bfbab1c803ac49c679e2493e181afaac827f2a0a8bdf4f5f6f8b313e93",
+      "frame01.py": "dd298662aaf97362cd4930d5c57296461fc83d2ffc9647447e9d6f32df5e31b3",
+      "fusion01.py": "300244608001deb8434a1024f9017658419a29148884ea72ddb9de9c7525a861",
+      "intervals01.py": "39ec3f775db5d68a88f25056c7c17feed25fab1fc9acf9aab3b1c87f8c56187c",
+      "ir01.py": "9201ef4294c7245d4b616398a6692ef45d28934252c249a38ff1cc1b1d83d13f",
+      "lanes01.py": "7742c4c643244d009ac8dfb813101cdf14b95376759753e650d73810d21d80fe",
+      "llvm_backend01/__init__.py": "e7392b347c05be01cb578168c675da39d0c7c0a2fc5a51e5a5cf8d22810cac28",
+      "llvm_backend01/adjacent.py": "ddea2ccf2762988a19bd003933251cd7f6c817a76dd324d28f3e8cf0fc5cd98a",
+      "llvm_backend01/backend.py": "ea075237b7608362700fe7a965e3e1dbba595b34e2547d356554853859ce0ad8",
+      "llvm_backend01/borrow.py": "d2c19373cc183e0aee4825338a5b42e1e0b82479d4c7cff5e411444e8277bf78",
+      "llvm_backend01/driver.py": "4a290463a41c9e7fd464404fc4904b295625cc8f715180d64e7bf1eeff512e99",
+      "llvm_backend01/external.py": "2c3255951943a51e2ed20e30a99f3721854ac46694c9d888218beec2ba2ce7a7",
+      "llvm_backend01/loops.py": "5540916d7c8c68ebfe2cc2cf8e0c39c7d5333725b2325fecbe9a186f1043a77b",
+      "llvm_backend01/owner.py": "4071ed7b3bf62e315f0483d828dd139a9efe605dd8d11f67d94f6fd5ea2b1b35",
+      "llvm_backend01/records.py": "ee304b2e68e900ee40787a9a70565dab337f7c22cfeaea2ffbfaa2e0f3f5f77a",
+      "llvm_backend01/scalar.py": "a68492ccaae91ec3c6ce1ebb4e1e761eb6dd8c5cc9e3740f3c3d09a0834a97de",
+      "llvm_backend01/write.py": "b6193ee4d55c17bea2c4f12827bccf35d8b94865990a51c62d7e3f3b2509d9f2",
+      "llvm_native.py": "fb339e71d019143147436235d9b3d04f333b64ef26b994238022d881f4f75177",
+      "lookup01.py": "dd33a4b11177b8a474766e6768338587a35af9d83fbede7a1ee510ea37d369ab",
+      "loopcode01.py": "dd068adeda7b3425cf1f73088359e875fbfaf23bd9c9dcc4f701a59f4356e313",
+      "loopir01.py": "2f795ad2a1145f5c27296665509445743a99b44a899b9abeed94f536bc588052",
+      "materialize.py": "8657c8de051a2df20bd16ce81940bc772bdc92241a3f06fdf2865f88bf7fea9d",
+      "member_values.py": "a1769d2f5f5391cfbfcb9f2f43fcbd64bb948a71d8a40cac63b630b8fb2b7caf",
+      "memory01.py": "03d2a84de1463a167e998572dfdcd46a6c7cea4371f3d44cf206b93002db54a3",
+      "native01.py": "3bec79e7d27eb3f162ef810c7ea68cc82112c2cce7c435b3f83b816b0a2b4373",
+      "nova01.py": "314c529ecebce6e156b11f2567c78a0ee1862f0b3322753ba9ba9810b8c96b06",
+      "parser.c": "2e0e5918ef3dbd608015cc84bc623e86ea17d04aaab18a770c6a0f169922308e",
+      "partial01.py": "8b10c73a3e1c2d4fb2582a390db78ddc5e039211f80a30e00fcb7fd1a62b26cf",
+      "projection01.py": "7d83ef0550114d60d0c1cce9ded97b910b6f9e48eff7df8f52e9019e38a22aad",
+      "propagate01.py": "1e8f97a251defd6cdccfd97e8a638d581482b47e8f9847d7c82a0f3185525694",
+      "ranges01.py": "0b6cf183451cb3a77673e4816f57f7550c108d770ac58e26771ec5f541d40144",
+      "recordfusion01.py": "58bcbbe8c621f64e131cdd8ecdf091f59ffba785384e0e6d58de31aa750e0050",
+      "reduction01.py": "487b2a2c5dcf7d1fef3bca3138497ee26ec84adc1c0e2c06e282fbf41dc67321",
+      "runtime01.h": "e6a143073e593b25fad8a12e103bafa5d31b30f3facd8ba2956e149fa5bb5ef4",
+      "scan01.h": "77287804c4b64faf673c16a507b7037bc7355f652df99eb8db218f1a07c29715",
+      "scan01.py": "e968c0e187b4efe2cd447ed8b6a1c1c1d054c28b2353f69b3e6812f399452d30",
+      "selection01.py": "f81e887095b787d2388f9460fac09460c82c36bcad22f5fd955023761b48ad6e",
+      "store_layout01.py": "7dacb25dee5f4544098a250fbcaf696a2e44bbd2032523141cdd95dff01e9074",
+      "strings01.h": "1331331e127c419bb0b3d449f5e599673b49cbad4a10fccae52ceddddbbec600",
+      "syntax01.py": "7c82bd71844788d75af94a89e014182474fb96b31a04c71ab8a4a56bda9123ad",
+      "tree_adapter.py": "af16520b5a53e31b28976df245ccf7480650c9cb12cda1df744fd2104522f372",
+      "writer01.h": "12b4dc99df93c6911012db2f5b7268a34a94439f8f940142f33746da2c2ec38f",
+      "writer01.py": "ccc26174a08682d748cae71e89b5c02ae4336141fd2b784be620722ecf96b683"
+    },
+    "old-clang": {
+      "_nova_parse.cpython-312-x86_64-linux-gnu.so": "a2b0a194661d332033f386bcd6a0f45e6eb41201e880b996d97d532646721142",
+      "arraymath01.py": "5acb9be7e2d91add578e8d15d755eb00a64ee8740a6f48ae9fb07ee5443a1037",
+      "arrays01.py": "7212d83365f78e7a9c898bb33e2208a45cb806a9553964fa5d37b2fe01179c1f",
+      "batches01.py": "f2bec65d31535467ca192e99ec7bd40527f060d5cfe3a1fbae933f63e5e53a3c",
+      "bind_values.py": "bc1542a49338094d13f5d47f25a51df398f2c2f2572f9cab475317dba7178344",
+      "bootstrap.c": "4d943ded17f8a41fed488af6da67512c12527dc0746a2c39cc17da6db0f7077f",
+      "compact01.py": "b180b70c4d7a58c67e5c4a578ae295972ce8008f3ca04c0b737f54de2dc2f8cd",
+      "compiler01.py": "563dba535e252da2acc2e65f9e7da5feea404e6f660713c7e8e64af13e06e98d",
+      "definitions.c": "cd4d1fb0125e422ca5848363efb0e53d986f69f0ca575eb2243c532e93e1bdf6",
+      "demand01.py": "576fb70b3825227fbb6b1c3f854de92f8948efcd85f0fb28d3c6d5c9c01f2339",
+      "diagnostics01.py": "fcffa93403b421fdc8d7e6f6c05d03dc6ad91ed214f01ba833d62b2b15dc9dba",
+      "digits01.py": "cba658a0277bcdc3607d90c03c3631b995e72c16c1b4dde6e7f6701898c49dba",
+      "effects01.py": "8984419586b95b44151de16fe18f99b1845b983f37ab30586eb53b49fba908d5",
+      "emit": "f605ea658d4cbb130869b623ea94c3da74ec319cb2b884901e5f6846d678e935",
+      "flow01.py": "46fd85bfbab1c803ac49c679e2493e181afaac827f2a0a8bdf4f5f6f8b313e93",
+      "frame01.py": "dd298662aaf97362cd4930d5c57296461fc83d2ffc9647447e9d6f32df5e31b3",
+      "fusion01.py": "300244608001deb8434a1024f9017658419a29148884ea72ddb9de9c7525a861",
+      "intervals01.py": "39ec3f775db5d68a88f25056c7c17feed25fab1fc9acf9aab3b1c87f8c56187c",
+      "ir01.py": "9201ef4294c7245d4b616398a6692ef45d28934252c249a38ff1cc1b1d83d13f",
+      "lanes01.py": "7742c4c643244d009ac8dfb813101cdf14b95376759753e650d73810d21d80fe",
+      "llvm_backend01/__init__.py": "e7392b347c05be01cb578168c675da39d0c7c0a2fc5a51e5a5cf8d22810cac28",
+      "llvm_backend01/adjacent.py": "ddea2ccf2762988a19bd003933251cd7f6c817a76dd324d28f3e8cf0fc5cd98a",
+      "llvm_backend01/backend.py": "ea075237b7608362700fe7a965e3e1dbba595b34e2547d356554853859ce0ad8",
+      "llvm_backend01/borrow.py": "d2c19373cc183e0aee4825338a5b42e1e0b82479d4c7cff5e411444e8277bf78",
+      "llvm_backend01/driver.py": "4a290463a41c9e7fd464404fc4904b295625cc8f715180d64e7bf1eeff512e99",
+      "llvm_backend01/external.py": "2c3255951943a51e2ed20e30a99f3721854ac46694c9d888218beec2ba2ce7a7",
+      "llvm_backend01/loops.py": "5540916d7c8c68ebfe2cc2cf8e0c39c7d5333725b2325fecbe9a186f1043a77b",
+      "llvm_backend01/owner.py": "4071ed7b3bf62e315f0483d828dd139a9efe605dd8d11f67d94f6fd5ea2b1b35",
+      "llvm_backend01/records.py": "ee304b2e68e900ee40787a9a70565dab337f7c22cfeaea2ffbfaa2e0f3f5f77a",
+      "llvm_backend01/scalar.py": "a68492ccaae91ec3c6ce1ebb4e1e761eb6dd8c5cc9e3740f3c3d09a0834a97de",
+      "llvm_backend01/write.py": "b6193ee4d55c17bea2c4f12827bccf35d8b94865990a51c62d7e3f3b2509d9f2",
+      "llvm_native.py": "fb339e71d019143147436235d9b3d04f333b64ef26b994238022d881f4f75177",
+      "lookup01.py": "dd33a4b11177b8a474766e6768338587a35af9d83fbede7a1ee510ea37d369ab",
+      "loopcode01.py": "dd068adeda7b3425cf1f73088359e875fbfaf23bd9c9dcc4f701a59f4356e313",
+      "loopir01.py": "2f795ad2a1145f5c27296665509445743a99b44a899b9abeed94f536bc588052",
+      "materialize.py": "8657c8de051a2df20bd16ce81940bc772bdc92241a3f06fdf2865f88bf7fea9d",
+      "member_values.py": "a1769d2f5f5391cfbfcb9f2f43fcbd64bb948a71d8a40cac63b630b8fb2b7caf",
+      "memory01.py": "03d2a84de1463a167e998572dfdcd46a6c7cea4371f3d44cf206b93002db54a3",
+      "native01.py": "3bec79e7d27eb3f162ef810c7ea68cc82112c2cce7c435b3f83b816b0a2b4373",
+      "nova01.py": "314c529ecebce6e156b11f2567c78a0ee1862f0b3322753ba9ba9810b8c96b06",
+      "parser.c": "2e0e5918ef3dbd608015cc84bc623e86ea17d04aaab18a770c6a0f169922308e",
+      "partial01.py": "8b10c73a3e1c2d4fb2582a390db78ddc5e039211f80a30e00fcb7fd1a62b26cf",
+      "projection01.py": "7d83ef0550114d60d0c1cce9ded97b910b6f9e48eff7df8f52e9019e38a22aad",
+      "propagate01.py": "1e8f97a251defd6cdccfd97e8a638d581482b47e8f9847d7c82a0f3185525694",
+      "ranges01.py": "0b6cf183451cb3a77673e4816f57f7550c108d770ac58e26771ec5f541d40144",
+      "recordfusion01.py": "58bcbbe8c621f64e131cdd8ecdf091f59ffba785384e0e6d58de31aa750e0050",
+      "reduction01.py": "487b2a2c5dcf7d1fef3bca3138497ee26ec84adc1c0e2c06e282fbf41dc67321",
+      "runtime01.h": "e6a143073e593b25fad8a12e103bafa5d31b30f3facd8ba2956e149fa5bb5ef4",
+      "scan01.h": "77287804c4b64faf673c16a507b7037bc7355f652df99eb8db218f1a07c29715",
+      "scan01.py": "e968c0e187b4efe2cd447ed8b6a1c1c1d054c28b2353f69b3e6812f399452d30",
+      "selection01.py": "f81e887095b787d2388f9460fac09460c82c36bcad22f5fd955023761b48ad6e",
+      "store_layout01.py": "7dacb25dee5f4544098a250fbcaf696a2e44bbd2032523141cdd95dff01e9074",
+      "strings01.h": "1331331e127c419bb0b3d449f5e599673b49cbad4a10fccae52ceddddbbec600",
+      "syntax01.py": "7c82bd71844788d75af94a89e014182474fb96b31a04c71ab8a4a56bda9123ad",
+      "tree_adapter.py": "af16520b5a53e31b28976df245ccf7480650c9cb12cda1df744fd2104522f372",
+      "writer01.h": "12b4dc99df93c6911012db2f5b7268a34a94439f8f940142f33746da2c2ec38f",
+      "writer01.py": "ccc26174a08682d748cae71e89b5c02ae4336141fd2b784be620722ecf96b683"
+    },
+    "new-gcc": {
+      "_nova_parse.cpython-312-x86_64-linux-gnu.so": "4ea8a7d18da0f3c3ca2f75217568e4c25241197590f62b9ece76141b0b36a0a1",
+      "arraymath01.py": "5acb9be7e2d91add578e8d15d755eb00a64ee8740a6f48ae9fb07ee5443a1037",
+      "arrays01.py": "7212d83365f78e7a9c898bb33e2208a45cb806a9553964fa5d37b2fe01179c1f",
+      "batches01.py": "f2bec65d31535467ca192e99ec7bd40527f060d5cfe3a1fbae933f63e5e53a3c",
+      "bind_values.py": "bc1542a49338094d13f5d47f25a51df398f2c2f2572f9cab475317dba7178344",
+      "bootstrap.c": "4d943ded17f8a41fed488af6da67512c12527dc0746a2c39cc17da6db0f7077f",
+      "compact01.py": "b180b70c4d7a58c67e5c4a578ae295972ce8008f3ca04c0b737f54de2dc2f8cd",
+      "compiler01.py": "563dba535e252da2acc2e65f9e7da5feea404e6f660713c7e8e64af13e06e98d",
+      "definitions.c": "cd4d1fb0125e422ca5848363efb0e53d986f69f0ca575eb2243c532e93e1bdf6",
+      "demand01.py": "576fb70b3825227fbb6b1c3f854de92f8948efcd85f0fb28d3c6d5c9c01f2339",
+      "diagnostics01.py": "fcffa93403b421fdc8d7e6f6c05d03dc6ad91ed214f01ba833d62b2b15dc9dba",
+      "digits01.py": "cba658a0277bcdc3607d90c03c3631b995e72c16c1b4dde6e7f6701898c49dba",
+      "effects01.py": "8984419586b95b44151de16fe18f99b1845b983f37ab30586eb53b49fba908d5",
+      "emit": "f5ed7d9ac10ea3e3e69306a2d20e03b5145a2ace75cbb736307d9239c1cd85df",
+      "flow01.py": "46fd85bfbab1c803ac49c679e2493e181afaac827f2a0a8bdf4f5f6f8b313e93",
+      "frame01.py": "dd298662aaf97362cd4930d5c57296461fc83d2ffc9647447e9d6f32df5e31b3",
+      "fusion01.py": "300244608001deb8434a1024f9017658419a29148884ea72ddb9de9c7525a861",
+      "intervals01.py": "39ec3f775db5d68a88f25056c7c17feed25fab1fc9acf9aab3b1c87f8c56187c",
+      "ir01.py": "9201ef4294c7245d4b616398a6692ef45d28934252c249a38ff1cc1b1d83d13f",
+      "lanes01.py": "7742c4c643244d009ac8dfb813101cdf14b95376759753e650d73810d21d80fe",
+      "llvm_backend01/__init__.py": "e7392b347c05be01cb578168c675da39d0c7c0a2fc5a51e5a5cf8d22810cac28",
+      "llvm_backend01/adjacent.py": "ddea2ccf2762988a19bd003933251cd7f6c817a76dd324d28f3e8cf0fc5cd98a",
+      "llvm_backend01/backend.py": "ea075237b7608362700fe7a965e3e1dbba595b34e2547d356554853859ce0ad8",
+      "llvm_backend01/borrow.py": "d2c19373cc183e0aee4825338a5b42e1e0b82479d4c7cff5e411444e8277bf78",
+      "llvm_backend01/driver.py": "4a290463a41c9e7fd464404fc4904b295625cc8f715180d64e7bf1eeff512e99",
+      "llvm_backend01/external.py": "2c3255951943a51e2ed20e30a99f3721854ac46694c9d888218beec2ba2ce7a7",
+      "llvm_backend01/loops.py": "5540916d7c8c68ebfe2cc2cf8e0c39c7d5333725b2325fecbe9a186f1043a77b",
+      "llvm_backend01/owner.py": "4071ed7b3bf62e315f0483d828dd139a9efe605dd8d11f67d94f6fd5ea2b1b35",
+      "llvm_backend01/records.py": "ee304b2e68e900ee40787a9a70565dab337f7c22cfeaea2ffbfaa2e0f3f5f77a",
+      "llvm_backend01/scalar.py": "a68492ccaae91ec3c6ce1ebb4e1e761eb6dd8c5cc9e3740f3c3d09a0834a97de",
+      "llvm_backend01/write.py": "b6193ee4d55c17bea2c4f12827bccf35d8b94865990a51c62d7e3f3b2509d9f2",
+      "llvm_native.py": "fb339e71d019143147436235d9b3d04f333b64ef26b994238022d881f4f75177",
+      "lookup01.py": "dd33a4b11177b8a474766e6768338587a35af9d83fbede7a1ee510ea37d369ab",
+      "loopcode01.py": "dd068adeda7b3425cf1f73088359e875fbfaf23bd9c9dcc4f701a59f4356e313",
+      "loopir01.py": "2f795ad2a1145f5c27296665509445743a99b44a899b9abeed94f536bc588052",
+      "materialize.py": "8657c8de051a2df20bd16ce81940bc772bdc92241a3f06fdf2865f88bf7fea9d",
+      "member_values.py": "7020401b40832c393b475665c7a7c3023fcc3aaac30dafbe0e8c93daf95a7c5d",
+      "memory01.py": "03d2a84de1463a167e998572dfdcd46a6c7cea4371f3d44cf206b93002db54a3",
+      "native01.py": "3bec79e7d27eb3f162ef810c7ea68cc82112c2cce7c435b3f83b816b0a2b4373",
+      "nova01.py": "314c529ecebce6e156b11f2567c78a0ee1862f0b3322753ba9ba9810b8c96b06",
+      "parser.c": "31e2d05b561836964da5ad407da0ba4614529e8f19f0fb7707c53d5622782d1d",
+      "partial01.py": "8b10c73a3e1c2d4fb2582a390db78ddc5e039211f80a30e00fcb7fd1a62b26cf",
+      "projection01.py": "7d83ef0550114d60d0c1cce9ded97b910b6f9e48eff7df8f52e9019e38a22aad",
+      "propagate01.py": "1e8f97a251defd6cdccfd97e8a638d581482b47e8f9847d7c82a0f3185525694",
+      "ranges01.py": "0b6cf183451cb3a77673e4816f57f7550c108d770ac58e26771ec5f541d40144",
+      "recordfusion01.py": "58bcbbe8c621f64e131cdd8ecdf091f59ffba785384e0e6d58de31aa750e0050",
+      "reduction01.py": "487b2a2c5dcf7d1fef3bca3138497ee26ec84adc1c0e2c06e282fbf41dc67321",
+      "runtime01.h": "e6a143073e593b25fad8a12e103bafa5d31b30f3facd8ba2956e149fa5bb5ef4",
+      "scan01.h": "77287804c4b64faf673c16a507b7037bc7355f652df99eb8db218f1a07c29715",
+      "scan01.py": "e968c0e187b4efe2cd447ed8b6a1c1c1d054c28b2353f69b3e6812f399452d30",
+      "selection01.py": "f81e887095b787d2388f9460fac09460c82c36bcad22f5fd955023761b48ad6e",
+      "store_layout01.py": "7dacb25dee5f4544098a250fbcaf696a2e44bbd2032523141cdd95dff01e9074",
+      "strings01.h": "1331331e127c419bb0b3d449f5e599673b49cbad4a10fccae52ceddddbbec600",
+      "syntax01.py": "7c82bd71844788d75af94a89e014182474fb96b31a04c71ab8a4a56bda9123ad",
+      "tree_adapter.py": "045266607eb021de3e155e945882727577174aed17288935167e696df4ef191c",
+      "writer01.h": "12b4dc99df93c6911012db2f5b7268a34a94439f8f940142f33746da2c2ec38f",
+      "writer01.py": "ccc26174a08682d748cae71e89b5c02ae4336141fd2b784be620722ecf96b683"
+    },
+    "new-clang": {
+      "_nova_parse.cpython-312-x86_64-linux-gnu.so": "1e1569a5906660f7ea1ee9644c5f925cd6133a3fb3e4429c8e9bc0ac4695bc33",
+      "arraymath01.py": "5acb9be7e2d91add578e8d15d755eb00a64ee8740a6f48ae9fb07ee5443a1037",
+      "arrays01.py": "7212d83365f78e7a9c898bb33e2208a45cb806a9553964fa5d37b2fe01179c1f",
+      "batches01.py": "f2bec65d31535467ca192e99ec7bd40527f060d5cfe3a1fbae933f63e5e53a3c",
+      "bind_values.py": "bc1542a49338094d13f5d47f25a51df398f2c2f2572f9cab475317dba7178344",
+      "bootstrap.c": "4d943ded17f8a41fed488af6da67512c12527dc0746a2c39cc17da6db0f7077f",
+      "compact01.py": "b180b70c4d7a58c67e5c4a578ae295972ce8008f3ca04c0b737f54de2dc2f8cd",
+      "compiler01.py": "563dba535e252da2acc2e65f9e7da5feea404e6f660713c7e8e64af13e06e98d",
+      "definitions.c": "cd4d1fb0125e422ca5848363efb0e53d986f69f0ca575eb2243c532e93e1bdf6",
+      "demand01.py": "576fb70b3825227fbb6b1c3f854de92f8948efcd85f0fb28d3c6d5c9c01f2339",
+      "diagnostics01.py": "fcffa93403b421fdc8d7e6f6c05d03dc6ad91ed214f01ba833d62b2b15dc9dba",
+      "digits01.py": "cba658a0277bcdc3607d90c03c3631b995e72c16c1b4dde6e7f6701898c49dba",
+      "effects01.py": "8984419586b95b44151de16fe18f99b1845b983f37ab30586eb53b49fba908d5",
+      "emit": "f605ea658d4cbb130869b623ea94c3da74ec319cb2b884901e5f6846d678e935",
+      "flow01.py": "46fd85bfbab1c803ac49c679e2493e181afaac827f2a0a8bdf4f5f6f8b313e93",
+      "frame01.py": "dd298662aaf97362cd4930d5c57296461fc83d2ffc9647447e9d6f32df5e31b3",
+      "fusion01.py": "300244608001deb8434a1024f9017658419a29148884ea72ddb9de9c7525a861",
+      "intervals01.py": "39ec3f775db5d68a88f25056c7c17feed25fab1fc9acf9aab3b1c87f8c56187c",
+      "ir01.py": "9201ef4294c7245d4b616398a6692ef45d28934252c249a38ff1cc1b1d83d13f",
+      "lanes01.py": "7742c4c643244d009ac8dfb813101cdf14b95376759753e650d73810d21d80fe",
+      "llvm_backend01/__init__.py": "e7392b347c05be01cb578168c675da39d0c7c0a2fc5a51e5a5cf8d22810cac28",
+      "llvm_backend01/adjacent.py": "ddea2ccf2762988a19bd003933251cd7f6c817a76dd324d28f3e8cf0fc5cd98a",
+      "llvm_backend01/backend.py": "ea075237b7608362700fe7a965e3e1dbba595b34e2547d356554853859ce0ad8",
+      "llvm_backend01/borrow.py": "d2c19373cc183e0aee4825338a5b42e1e0b82479d4c7cff5e411444e8277bf78",
+      "llvm_backend01/driver.py": "4a290463a41c9e7fd464404fc4904b295625cc8f715180d64e7bf1eeff512e99",
+      "llvm_backend01/external.py": "2c3255951943a51e2ed20e30a99f3721854ac46694c9d888218beec2ba2ce7a7",
+      "llvm_backend01/loops.py": "5540916d7c8c68ebfe2cc2cf8e0c39c7d5333725b2325fecbe9a186f1043a77b",
+      "llvm_backend01/owner.py": "4071ed7b3bf62e315f0483d828dd139a9efe605dd8d11f67d94f6fd5ea2b1b35",
+      "llvm_backend01/records.py": "ee304b2e68e900ee40787a9a70565dab337f7c22cfeaea2ffbfaa2e0f3f5f77a",
+      "llvm_backend01/scalar.py": "a68492ccaae91ec3c6ce1ebb4e1e761eb6dd8c5cc9e3740f3c3d09a0834a97de",
+      "llvm_backend01/write.py": "b6193ee4d55c17bea2c4f12827bccf35d8b94865990a51c62d7e3f3b2509d9f2",
+      "llvm_native.py": "fb339e71d019143147436235d9b3d04f333b64ef26b994238022d881f4f75177",
+      "lookup01.py": "dd33a4b11177b8a474766e6768338587a35af9d83fbede7a1ee510ea37d369ab",
+      "loopcode01.py": "dd068adeda7b3425cf1f73088359e875fbfaf23bd9c9dcc4f701a59f4356e313",
+      "loopir01.py": "2f795ad2a1145f5c27296665509445743a99b44a899b9abeed94f536bc588052",
+      "materialize.py": "8657c8de051a2df20bd16ce81940bc772bdc92241a3f06fdf2865f88bf7fea9d",
+      "member_values.py": "7020401b40832c393b475665c7a7c3023fcc3aaac30dafbe0e8c93daf95a7c5d",
+      "memory01.py": "03d2a84de1463a167e998572dfdcd46a6c7cea4371f3d44cf206b93002db54a3",
+      "native01.py": "3bec79e7d27eb3f162ef810c7ea68cc82112c2cce7c435b3f83b816b0a2b4373",
+      "nova01.py": "314c529ecebce6e156b11f2567c78a0ee1862f0b3322753ba9ba9810b8c96b06",
+      "parser.c": "31e2d05b561836964da5ad407da0ba4614529e8f19f0fb7707c53d5622782d1d",
+      "partial01.py": "8b10c73a3e1c2d4fb2582a390db78ddc5e039211f80a30e00fcb7fd1a62b26cf",
+      "projection01.py": "7d83ef0550114d60d0c1cce9ded97b910b6f9e48eff7df8f52e9019e38a22aad",
+      "propagate01.py": "1e8f97a251defd6cdccfd97e8a638d581482b47e8f9847d7c82a0f3185525694",
+      "ranges01.py": "0b6cf183451cb3a77673e4816f57f7550c108d770ac58e26771ec5f541d40144",
+      "recordfusion01.py": "58bcbbe8c621f64e131cdd8ecdf091f59ffba785384e0e6d58de31aa750e0050",
+      "reduction01.py": "487b2a2c5dcf7d1fef3bca3138497ee26ec84adc1c0e2c06e282fbf41dc67321",
+      "runtime01.h": "e6a143073e593b25fad8a12e103bafa5d31b30f3facd8ba2956e149fa5bb5ef4",
+      "scan01.h": "77287804c4b64faf673c16a507b7037bc7355f652df99eb8db218f1a07c29715",
+      "scan01.py": "e968c0e187b4efe2cd447ed8b6a1c1c1d054c28b2353f69b3e6812f399452d30",
+      "selection01.py": "f81e887095b787d2388f9460fac09460c82c36bcad22f5fd955023761b48ad6e",
+      "store_layout01.py": "7dacb25dee5f4544098a250fbcaf696a2e44bbd2032523141cdd95dff01e9074",
+      "strings01.h": "1331331e127c419bb0b3d449f5e599673b49cbad4a10fccae52ceddddbbec600",
+      "syntax01.py": "7c82bd71844788d75af94a89e014182474fb96b31a04c71ab8a4a56bda9123ad",
+      "tree_adapter.py": "045266607eb021de3e155e945882727577174aed17288935167e696df4ef191c",
+      "writer01.h": "12b4dc99df93c6911012db2f5b7268a34a94439f8f940142f33746da2c2ec38f",
+      "writer01.py": "ccc26174a08682d748cae71e89b5c02ae4336141fd2b784be620722ecf96b683"
+    }
+  },
+  "sources": [
+    {
+      "size": 103,
+      "sha256": "6d469a85879054b8c113aa0138df98b529c802b681cbbbd4e9efa355bc0bb1b6",
+      "args": [
+        "--inspect",
+        "--compact-json"
+      ]
+    },
+    {
+      "size": 103,
+      "sha256": "6d469a85879054b8c113aa0138df98b529c802b681cbbbd4e9efa355bc0bb1b6",
+      "args": [
+        "--emit-c"
+      ]
+    },
+    {
+      "size": 103,
+      "sha256": "d00302195229f90c99f5424c84382defac4bf43eaac002f683afdf447647eb32",
+      "args": [
+        "--emit-c"
+      ]
+    },
+    {
+      "size": 100,
+      "sha256": "df4886a93698f923153cc440280264afbaf46784797ca980119a581aa5c9e4f5",
+      "args": [
+        "--check"
+      ]
+    },
+    {
+      "size": 103,
+      "sha256": "6d469a85879054b8c113aa0138df98b529c802b681cbbbd4e9efa355bc0bb1b6",
+      "args": [
+        "--check"
+      ]
+    },
+    {
+      "size": 108,
+      "sha256": "90b6df1ae4aa51486d944994faec7923109fcd20af0533eff5586313b38085a6",
+      "args": [
+        "--inspect",
+        "--compact-json"
+      ]
+    },
+    {
+      "size": 103,
+      "sha256": "6d469a85879054b8c113aa0138df98b529c802b681cbbbd4e9efa355bc0bb1b6",
+      "args": [
+        "--inspect",
+        "--compact-json",
+        "--opt-ir"
+      ]
+    },
+    {
+      "size": 125,
+      "sha256": "46658fa15203b5ae34a5104f3865d98ce1baff6f39b7e769c2dc8a2d7c39e4f4",
+      "args": [
+        "--inspect",
+        "--compact-json",
+        "--partial",
+        "--focus",
+        "read"
+      ]
+    },
+    {
+      "size": 125,
+      "sha256": "46658fa15203b5ae34a5104f3865d98ce1baff6f39b7e769c2dc8a2d7c39e4f4",
+      "args": [
+        "--inspect",
+        "--compact-json",
+        "--partial",
+        "--focus",
+        "first"
+      ]
+    },
+    {
+      "size": 125,
+      "sha256": "46658fa15203b5ae34a5104f3865d98ce1baff6f39b7e769c2dc8a2d7c39e4f4",
+      "args": [
+        "--check"
+      ]
+    },
+    {
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "args": [
+        "--check"
+      ]
+    },
+    {
+      "size": 8,
+      "sha256": "ef97dff1f98d6832f7dbd97d271553711dc01af404877fa015495c5ab49e5054",
+      "args": [
+        "--check"
+      ]
+    },
+    {
+      "size": 103,
+      "sha256": "6d469a85879054b8c113aa0138df98b529c802b681cbbbd4e9efa355bc0bb1b6",
+      "args": [
+        "--emit-c",
+        "--opt-ir"
+      ]
+    },
+    {
+      "size": 176,
+      "sha256": "a975304cbeae901f77e7b03bb16f6f210ceda447aa33d5e84591e3d5bddbcf79",
+      "args": [
+        "--check"
+      ]
+    },
+    {
+      "size": 103,
+      "sha256": "6d469a85879054b8c113aa0138df98b529c802b681cbbbd4e9efa355bc0bb1b6",
+      "args": [
+        "--inspect",
+        "--compact-json",
+        "--partial",
+        "--focus",
+        "read"
+      ]
+    },
+    {
+      "size": 111,
+      "sha256": "78a2047d41041c2dfc0f359b5e236b62b3e4deae98bbf90e99e4d87f4fdd8864",
+      "args": [
+        "--check"
+      ]
+    },
+    {
+      "size": 103,
+      "sha256": "61a00472cc5b6cd633553da9db979717859967c4b43ac9693846cc4fa946b351",
+      "args": [
+        "--check"
+      ]
+    },
+    {
+      "size": 15112,
+      "sha256": "7fd601ddc278583e94249b573c9d026996039e6f6b98bdf7a1d19d736dd6c648",
+      "args": [
+        "--check"
+      ]
+    },
+    {
+      "size": 445,
+      "sha256": "f06fa1af6d671fe94e6e9d19c21fd515182c782253331dbe56c23f43aa58f735",
+      "args": [
+        "--check"
+      ]
+    },
+    {
+      "size": 61755,
+      "sha256": "c0252b856b30d77cc26af6ac509a887e8cd787027ea157466f458761c80282de",
+      "args": [
+        "--check"
+      ]
+    },
+    {
+      "size": 6238,
+      "sha256": "2ba203d0c7ad43e6cf2fd0e08b568a8c0eded4805621d89feadfbd5be76ac180",
+      "args": [
+        "--check"
+      ]
+    },
+    {
+      "size": 62884,
+      "sha256": "5129200991c4dd28e29f9fda86e9c0e16f36d1264de4ba8a136be93a3acd9002",
+      "args": [
+        "--check"
+      ]
+    }
+  ],
+  "traces": {
+    "short": [
+      0,
+      3,
+      2,
+      5,
+      7,
+      8,
+      10,
+      0,
+      11,
+      4,
+      1,
+      2,
+      6,
+      14,
+      15,
+      16,
+      0,
+      3,
+      2,
+      5,
+      7,
+      8,
+      10,
+      0,
+      11,
+      4,
+      1,
+      2,
+      6,
+      14,
+      15,
+      16
+    ],
+    "mixed": [
+      0,
+      17,
+      3,
+      18,
+      2,
+      19,
+      13,
+      0,
+      8,
+      20,
+      9,
+      21,
+      5,
+      17,
+      12,
+      0,
+      0,
+      17,
+      3,
+      18,
+      2,
+      19,
+      13,
+      0,
+      8,
+      20,
+      9,
+      21,
+      5,
+      17,
+      12,
+      0
+    ],
+    "large": [
+      19,
+      20,
+      21,
+      17,
+      19,
+      18,
+      21,
+      20,
+      19,
+      20,
+      21,
+      17,
+      19,
+      18,
+      21,
+      20,
+      19,
+      20,
+      21,
+      17,
+      19,
+      18,
+      21,
+      20,
+      19,
+      20,
+      21,
+      17,
+      19,
+      18,
+      21,
+      20
+    ]
+  },
+  "answers": {
+    "python": [
+      [
+        0,
+        "{\"read\":{\"signature\":\"(&mut Array<Cell>) -> i32\",\"reads\":[\"a\"],\"writes\":[\"a\"],\"returns_ref_from\":[],\"may_trap\":true,\"unknown_effects\":false,\"placement\":[]}}\n",
+        ""
+      ],
+      [
+        0,
+        "#if defined(__linux__) && !defined(_DEFAULT_SOURCE)\n#define _DEFAULT_SOURCE\n#endif\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdlib.h>\n#include <stdio.h>\n#include <string.h>\ntypedef struct { uint32_t owner, slot, generation; } NLink;\nstatic uint32_t serial;\nstatic void check(bool valid, const char *why, const char *site) {\n    if (!valid) {\n        fprintf(stderr, \"%s: Nova trap: %s\\n\", site, why);\n        abort();\n    }\n}\nstatic inline uint32_t fresh(const char *site) {\n    check(serial != UINT32_MAX, \"identity exhausted\", site);\n    return ++serial;\n}\nstatic inline int32_t narrow(int64_t x, const char *site) {\n    check(x >= INT32_MIN && x <= INT32_MAX, \"overflow\", site);\n    return (int32_t)x;\n}\nstatic inline size_t index_of(size_t i, size_t n, const char *site) {\n    check(i < n, \"index out of range\", site);\n    return i;\n}\n\n/* Each lane is a data stack, independent of the C call stack. On Linux\n   reserve virtual address space lazily. The portable backend uses BSS. */\n#if defined(__linux__) && !defined(NOVA_STATIC_STACKS)\n#include <sys/mman.h>\n#define NOVA_STORAGE(cell, count, limit)\n#define NOVA_BASE(i) NULL\n#else\n#define NOVA_STORAGE(cell, count, limit) static cell storage[count][limit];\n#define NOVA_BASE(i) storage[i]\n#endif\n\n#ifndef NOVA_STACK_BYTES\n#define NOVA_STACK_BYTES (8u * 1024u * 1024u)\n#endif\n#ifdef NOVA_CAP\n#define NOVA_LIMIT(cell) NOVA_CAP\n#else\n#define NOVA_LIMIT(cell) (NOVA_STACK_BYTES / sizeof(cell))\n#endif\n\ntypedef struct {\n    void *data;\n    size_t top, depth, capacity;\n} NStack;\n\ntypedef struct {\n    NStack *stack;\n    size_t mark, level;\n} NFrame;\n\nstatic inline void reserve_stack(NStack *s, void *backing, size_t count,\n                                 size_t width, const char *site) {\n    if (s->data) return;\n    check(count && count <= SIZE_MAX / width, \"stack size\", site);\n#if defined(__linux__) && !defined(NOVA_STATIC_STACKS)\n    backing = mmap(NULL, count * width, PROT_READ | PROT_WRITE,\n                   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);\n    check(backing != MAP_FAILED, \"stack reservation failed\", site);\n#endif\n    check(backing != NULL, \"no data stack\", site);\n    s->data = backing;\n    s->capacity = count;\n}\n\nstatic inline NFrame enter_frame(NStack *s) {\n    return (NFrame){s, s->top, ++s->depth};\n}\nstatic inline void resize_frame(NFrame f, size_t length, const char *site) {\n    check(f.stack && f.level == f.stack->depth, \"covered stack frame\", site);\n    check(length <= f.stack->capacity - f.mark, \"stack capacity\", site);\n    f.stack->top = f.mark + length;\n}\nstatic inline void leave_frame(NFrame *f) {\n    if (!f->stack) return; /* moved */\n    resize_frame(*f, 0, \"scope exit\");\n    --f->stack->depth;\n    f->stack = NULL;\n}\ntypedef struct {int32_t f_value;} S_Cell;\n\ntypedef struct {\n    NFrame frame;\n    size_t len;\n    S_Cell *data;\n    \n} Array_0_Cell;\nint32_t fn_read(Array_0_Cell * v_a) {\n_Static_assert(UINT64_C(0)<=SIZE_MAX,\"usize literal\");\nsize_t t1 = index_of(((size_t)UINT64_C(0)),(*v_a).len,\"3:8\");\nS_Cell t2 = (*v_a).data[t1];\nS_Cell v_p=t2;\n_Static_assert(UINT64_C(0)<=SIZE_MAX,\"usize literal\");\nsize_t t3 = index_of(((size_t)UINT64_C(0)),(*v_a).len,\"4:2\");\n(*v_a).data[t3].f_value=3;\nint32_t t4 = v_p.f_value;\nreturn t4;\n}\n",
+        ""
+      ],
+      [
+        0,
+        "#if defined(__linux__) && !defined(_DEFAULT_SOURCE)\n#define _DEFAULT_SOURCE\n#endif\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdlib.h>\n#include <stdio.h>\n#include <string.h>\ntypedef struct { uint32_t owner, slot, generation; } NLink;\nstatic uint32_t serial;\nstatic void check(bool valid, const char *why, const char *site) {\n    if (!valid) {\n        fprintf(stderr, \"%s: Nova trap: %s\\n\", site, why);\n        abort();\n    }\n}\nstatic inline uint32_t fresh(const char *site) {\n    check(serial != UINT32_MAX, \"identity exhausted\", site);\n    return ++serial;\n}\nstatic inline int32_t narrow(int64_t x, const char *site) {\n    check(x >= INT32_MIN && x <= INT32_MAX, \"overflow\", site);\n    return (int32_t)x;\n}\nstatic inline size_t index_of(size_t i, size_t n, const char *site) {\n    check(i < n, \"index out of range\", site);\n    return i;\n}\n\n/* Each lane is a data stack, independent of the C call stack. On Linux\n   reserve virtual address space lazily. The portable backend uses BSS. */\n#if defined(__linux__) && !defined(NOVA_STATIC_STACKS)\n#include <sys/mman.h>\n#define NOVA_STORAGE(cell, count, limit)\n#define NOVA_BASE(i) NULL\n#else\n#define NOVA_STORAGE(cell, count, limit) static cell storage[count][limit];\n#define NOVA_BASE(i) storage[i]\n#endif\n\n#ifndef NOVA_STACK_BYTES\n#define NOVA_STACK_BYTES (8u * 1024u * 1024u)\n#endif\n#ifdef NOVA_CAP\n#define NOVA_LIMIT(cell) NOVA_CAP\n#else\n#define NOVA_LIMIT(cell) (NOVA_STACK_BYTES / sizeof(cell))\n#endif\n\ntypedef struct {\n    void *data;\n    size_t top, depth, capacity;\n} NStack;\n\ntypedef struct {\n    NStack *stack;\n    size_t mark, level;\n} NFrame;\n\nstatic inline void reserve_stack(NStack *s, void *backing, size_t count,\n                                 size_t width, const char *site) {\n    if (s->data) return;\n    check(count && count <= SIZE_MAX / width, \"stack size\", site);\n#if defined(__linux__) && !defined(NOVA_STATIC_STACKS)\n    backing = mmap(NULL, count * width, PROT_READ | PROT_WRITE,\n                   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);\n    check(backing != MAP_FAILED, \"stack reservation failed\", site);\n#endif\n    check(backing != NULL, \"no data stack\", site);\n    s->data = backing;\n    s->capacity = count;\n}\n\nstatic inline NFrame enter_frame(NStack *s) {\n    return (NFrame){s, s->top, ++s->depth};\n}\nstatic inline void resize_frame(NFrame f, size_t length, const char *site) {\n    check(f.stack && f.level == f.stack->depth, \"covered stack frame\", site);\n    check(length <= f.stack->capacity - f.mark, \"stack capacity\", site);\n    f.stack->top = f.mark + length;\n}\nstatic inline void leave_frame(NFrame *f) {\n    if (!f->stack) return; /* moved */\n    resize_frame(*f, 0, \"scope exit\");\n    --f->stack->depth;\n    f->stack = NULL;\n}\ntypedef struct {int32_t f_value;} S_Cell;\n\ntypedef struct {\n    NFrame frame;\n    size_t len;\n    S_Cell *data;\n    \n} Array_0_Cell;\nint32_t fn_read(Array_0_Cell * v_a) {\n_Static_assert(UINT64_C(0)<=SIZE_MAX,\"usize literal\");\nsize_t t1 = index_of(((size_t)UINT64_C(0)),(*v_a).len,\"3:8\");\nS_Cell t2 = (*v_a).data[t1];\nS_Cell v_p=t2;\n_Static_assert(UINT64_C(0)<=SIZE_MAX,\"usize literal\");\nsize_t t3 = index_of(((size_t)UINT64_C(0)),(*v_a).len,\"4:2\");\n(*v_a).data[t3].f_value=4;\nint32_t t4 = v_p.f_value;\nreturn t4;\n}\n",
+        ""
+      ],
+      [
+        1,
+        "",
+        "{\"source\":\"sample.nova\",\"pos\":\"4:2\",\"code\":\"E_MUT\",\"message\":\"immutable destination\",\"related\":[]}\n"
+      ],
+      [
+        0,
+        "",
+        ""
+      ],
+      [
+        0,
+        "{\"read\":{\"signature\":\"(&mut Array<Cell>) -> bool\",\"reads\":[\"a\"],\"writes\":[\"a\"],\"returns_ref_from\":[],\"may_trap\":true,\"unknown_effects\":false,\"placement\":[]}}\n",
+        ""
+      ],
+      [
+        0,
+        "{\"read\":{\"signature\":\"(&mut Array<Cell>) -> i32\",\"reads\":[\"a\"],\"writes\":[\"a\"],\"returns_ref_from\":[],\"may_trap\":true,\"unknown_effects\":false,\"placement\":[],\"ir\":{\"storage_bits\":null,\"index_checks_removed\":0,\"overflow_checks_removed\":0}}}\n",
+        ""
+      ],
+      [
+        1,
+        "{\"status\":\"unknown\",\"sha256\":\"46658fa15203b5ae34a5104f3865d98ce1baff6f39b7e769c2dc8a2d7c39e4f4\",\"focus\":\"read\",\"checked\":{\"read\":{\"signature\":\"(&mut Array<Cell>) -> i32\",\"reads\":[\"a\"],\"writes\":[\"a\"],\"returns_ref_from\":[],\"may_trap\":true,\"unknown_effects\":false,\"placement\":[]}},\"unknown\":{}}\n",
+        "{\"source\":\"sample.nova\",\"pos\":\"1:12\",\"code\":\"E_UNKNOWN\",\"message\":\"unknown function (effects: unknown)\",\"related\":[]}\n"
+      ],
+      [
+        1,
+        "{\"status\":\"unknown\",\"sha256\":\"46658fa15203b5ae34a5104f3865d98ce1baff6f39b7e769c2dc8a2d7c39e4f4\",\"focus\":\"first\",\"checked\":{},\"unknown\":{\"first\":{\"unknown_effects\":true,\"reason\":\"missing\",\"callee\":\"missing\",\"site\":\"1:12\"}}}\n",
+        "{\"source\":\"sample.nova\",\"pos\":\"1:12\",\"code\":\"E_UNKNOWN\",\"message\":\"unknown function (effects: unknown)\",\"related\":[]}\n"
+      ],
+      [
+        1,
+        "",
+        "{\"source\":\"sample.nova\",\"pos\":\"1:12\",\"code\":\"E_UNKNOWN\",\"message\":\"unknown function (effects: unknown)\",\"related\":[]}\n"
+      ],
+      [
+        0,
+        "",
+        ""
+      ],
+      [
+        1,
+        "",
+        "{\"source\":\"sample.nova\",\"pos\":\"EOF\",\"code\":\"E_SYNTAX\",\"message\":\"expected name\",\"related\":[]}\n"
+      ],
+      [
+        0,
+        "#if defined(__linux__) && !defined(_DEFAULT_SOURCE)\n#define _DEFAULT_SOURCE\n#endif\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdlib.h>\n#include <stdio.h>\n#include <string.h>\ntypedef struct { uint32_t owner, slot, generation; } NLink;\nstatic uint32_t serial;\nstatic void check(bool valid, const char *why, const char *site) {\n    if (!valid) {\n        fprintf(stderr, \"%s: Nova trap: %s\\n\", site, why);\n        abort();\n    }\n}\nstatic inline uint32_t fresh(const char *site) {\n    check(serial != UINT32_MAX, \"identity exhausted\", site);\n    return ++serial;\n}\nstatic inline int32_t narrow(int64_t x, const char *site) {\n    check(x >= INT32_MIN && x <= INT32_MAX, \"overflow\", site);\n    return (int32_t)x;\n}\nstatic inline size_t index_of(size_t i, size_t n, const char *site) {\n    check(i < n, \"index out of range\", site);\n    return i;\n}\n\n/* Each lane is a data stack, independent of the C call stack. On Linux\n   reserve virtual address space lazily. The portable backend uses BSS. */\n#if defined(__linux__) && !defined(NOVA_STATIC_STACKS)\n#include <sys/mman.h>\n#define NOVA_STORAGE(cell, count, limit)\n#define NOVA_BASE(i) NULL\n#else\n#define NOVA_STORAGE(cell, count, limit) static cell storage[count][limit];\n#define NOVA_BASE(i) storage[i]\n#endif\n\n#ifndef NOVA_STACK_BYTES\n#define NOVA_STACK_BYTES (8u * 1024u * 1024u)\n#endif\n#ifdef NOVA_CAP\n#define NOVA_LIMIT(cell) NOVA_CAP\n#else\n#define NOVA_LIMIT(cell) (NOVA_STACK_BYTES / sizeof(cell))\n#endif\n\ntypedef struct {\n    void *data;\n    size_t top, depth, capacity;\n} NStack;\n\ntypedef struct {\n    NStack *stack;\n    size_t mark, level;\n} NFrame;\n\nstatic inline void reserve_stack(NStack *s, void *backing, size_t count,\n                                 size_t width, const char *site) {\n    if (s->data) return;\n    check(count && count <= SIZE_MAX / width, \"stack size\", site);\n#if defined(__linux__) && !defined(NOVA_STATIC_STACKS)\n    backing = mmap(NULL, count * width, PROT_READ | PROT_WRITE,\n                   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);\n    check(backing != MAP_FAILED, \"stack reservation failed\", site);\n#endif\n    check(backing != NULL, \"no data stack\", site);\n    s->data = backing;\n    s->capacity = count;\n}\n\nstatic inline NFrame enter_frame(NStack *s) {\n    return (NFrame){s, s->top, ++s->depth};\n}\nstatic inline void resize_frame(NFrame f, size_t length, const char *site) {\n    check(f.stack && f.level == f.stack->depth, \"covered stack frame\", site);\n    check(length <= f.stack->capacity - f.mark, \"stack capacity\", site);\n    f.stack->top = f.mark + length;\n}\nstatic inline void leave_frame(NFrame *f) {\n    if (!f->stack) return; /* moved */\n    resize_frame(*f, 0, \"scope exit\");\n    --f->stack->depth;\n    f->stack = NULL;\n}\ntypedef struct {int32_t f_value;} S_Cell;\n\ntypedef struct {\n    NFrame frame;\n    size_t len;\n    S_Cell *data;\n    \n} Array_0_Cell;\nint32_t fn_read(Array_0_Cell * v_a) {\n_Static_assert(UINT64_C(0)<=SIZE_MAX,\"usize literal\");\nsize_t t1 = index_of(((size_t)UINT64_C(0)),(*v_a).len,\"3:8\");\nS_Cell t2 = (*v_a).data[t1];\nS_Cell v_p=t2;\n_Static_assert(UINT64_C(0)<=SIZE_MAX,\"usize literal\");\nsize_t t3 = index_of(((size_t)UINT64_C(0)),(*v_a).len,\"4:2\");\n(*v_a).data[t3].f_value=3;\nint32_t t4 = v_p.f_value;\nreturn t4;\n}\n",
+        ""
+      ],
+      [
+        1,
+        "",
+        "{\"source\":\"sample.nova\",\"pos\":\"8:4\",\"code\":\"E_TYPE\",\"message\":\"expected place\",\"related\":[]}\n"
+      ],
+      [
+        0,
+        "{\"status\":\"complete\",\"sha256\":\"6d469a85879054b8c113aa0138df98b529c802b681cbbbd4e9efa355bc0bb1b6\",\"focus\":\"read\",\"checked\":{\"read\":{\"signature\":\"(&mut Array<Cell>) -> i32\",\"reads\":[\"a\"],\"writes\":[\"a\"],\"returns_ref_from\":[],\"may_trap\":true,\"unknown_effects\":false,\"placement\":[]}},\"unknown\":{}}\n",
+        ""
+      ],
+      [
+        1,
+        "",
+        "{\"source\":\"sample.nova\",\"pos\":\"3:10\",\"code\":\"E_UNKNOWN\",\"message\":\"unknown function (effects: unknown)\",\"related\":[]}\n"
+      ],
+      [
+        1,
+        "",
+        "{\"source\":\"sample.nova\",\"pos\":\"5:9\",\"code\":\"E_TYPE\",\"message\":\"unknown field wrong\",\"related\":[]}\n"
+      ],
+      [
+        0,
+        "",
+        ""
+      ],
+      [
+        0,
+        "",
+        ""
+      ],
+      [
+        0,
+        "",
+        ""
+      ],
+      [
+        0,
+        "",
+        ""
+      ],
+      [
+        0,
+        "",
+        ""
+      ]
+    ],
+    "gcc": [
+      [
+        0,
+        "{\"read\":{\"signature\":\"(&mut Array<Cell>) -> i32\",\"reads\":[\"a\"],\"writes\":[\"a\"],\"returns_ref_from\":[],\"may_trap\":true,\"unknown_effects\":false,\"placement\":[]}}\n",
+        ""
+      ],
+      [
+        0,
+        "#if defined(__linux__) && !defined(_DEFAULT_SOURCE)\n#define _DEFAULT_SOURCE\n#endif\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdlib.h>\n#include <stdio.h>\n#include <string.h>\ntypedef struct { uint32_t owner, slot, generation; } NLink;\nstatic uint32_t serial;\nstatic void check(bool valid, const char *why, const char *site) {\n    if (!valid) {\n        fprintf(stderr, \"%s: Nova trap: %s\\n\", site, why);\n        abort();\n    }\n}\nstatic inline uint32_t fresh(const char *site) {\n    check(serial != UINT32_MAX, \"identity exhausted\", site);\n    return ++serial;\n}\nstatic inline int32_t narrow(int64_t x, const char *site) {\n    check(x >= INT32_MIN && x <= INT32_MAX, \"overflow\", site);\n    return (int32_t)x;\n}\nstatic inline size_t index_of(size_t i, size_t n, const char *site) {\n    check(i < n, \"index out of range\", site);\n    return i;\n}\n\n/* Each lane is a data stack, independent of the C call stack. On Linux\n   reserve virtual address space lazily. The portable backend uses BSS. */\n#if defined(__linux__) && !defined(NOVA_STATIC_STACKS)\n#include <sys/mman.h>\n#define NOVA_STORAGE(cell, count, limit)\n#define NOVA_BASE(i) NULL\n#else\n#define NOVA_STORAGE(cell, count, limit) static cell storage[count][limit];\n#define NOVA_BASE(i) storage[i]\n#endif\n\n#ifndef NOVA_STACK_BYTES\n#define NOVA_STACK_BYTES (8u * 1024u * 1024u)\n#endif\n#ifdef NOVA_CAP\n#define NOVA_LIMIT(cell) NOVA_CAP\n#else\n#define NOVA_LIMIT(cell) (NOVA_STACK_BYTES / sizeof(cell))\n#endif\n\ntypedef struct {\n    void *data;\n    size_t top, depth, capacity;\n} NStack;\n\ntypedef struct {\n    NStack *stack;\n    size_t mark, level;\n} NFrame;\n\nstatic inline void reserve_stack(NStack *s, void *backing, size_t count,\n                                 size_t width, const char *site) {\n    if (s->data) return;\n    check(count && count <= SIZE_MAX / width, \"stack size\", site);\n#if defined(__linux__) && !defined(NOVA_STATIC_STACKS)\n    backing = mmap(NULL, count * width, PROT_READ | PROT_WRITE,\n                   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);\n    check(backing != MAP_FAILED, \"stack reservation failed\", site);\n#endif\n    check(backing != NULL, \"no data stack\", site);\n    s->data = backing;\n    s->capacity = count;\n}\n\nstatic inline NFrame enter_frame(NStack *s) {\n    return (NFrame){s, s->top, ++s->depth};\n}\nstatic inline void resize_frame(NFrame f, size_t length, const char *site) {\n    check(f.stack && f.level == f.stack->depth, \"covered stack frame\", site);\n    check(length <= f.stack->capacity - f.mark, \"stack capacity\", site);\n    f.stack->top = f.mark + length;\n}\nstatic inline void leave_frame(NFrame *f) {\n    if (!f->stack) return; /* moved */\n    resize_frame(*f, 0, \"scope exit\");\n    --f->stack->depth;\n    f->stack = NULL;\n}\ntypedef struct {int32_t f_value;} S_Cell;\n\ntypedef struct {\n    NFrame frame;\n    size_t len;\n    S_Cell *data;\n    \n} Array_0_Cell;\nint32_t fn_read(Array_0_Cell * v_a) {\n_Static_assert(UINT64_C(0)<=SIZE_MAX,\"usize literal\");\nsize_t t1 = index_of(((size_t)UINT64_C(0)),(*v_a).len,\"3:8\");\nS_Cell t2 = (*v_a).data[t1];\nS_Cell v_p=t2;\n_Static_assert(UINT64_C(0)<=SIZE_MAX,\"usize literal\");\nsize_t t3 = index_of(((size_t)UINT64_C(0)),(*v_a).len,\"4:2\");\n(*v_a).data[t3].f_value=3;\nint32_t t4 = v_p.f_value;\nreturn t4;\n}\n",
+        ""
+      ],
+      [
+        0,
+        "#if defined(__linux__) && !defined(_DEFAULT_SOURCE)\n#define _DEFAULT_SOURCE\n#endif\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdlib.h>\n#include <stdio.h>\n#include <string.h>\ntypedef struct { uint32_t owner, slot, generation; } NLink;\nstatic uint32_t serial;\nstatic void check(bool valid, const char *why, const char *site) {\n    if (!valid) {\n        fprintf(stderr, \"%s: Nova trap: %s\\n\", site, why);\n        abort();\n    }\n}\nstatic inline uint32_t fresh(const char *site) {\n    check(serial != UINT32_MAX, \"identity exhausted\", site);\n    return ++serial;\n}\nstatic inline int32_t narrow(int64_t x, const char *site) {\n    check(x >= INT32_MIN && x <= INT32_MAX, \"overflow\", site);\n    return (int32_t)x;\n}\nstatic inline size_t index_of(size_t i, size_t n, const char *site) {\n    check(i < n, \"index out of range\", site);\n    return i;\n}\n\n/* Each lane is a data stack, independent of the C call stack. On Linux\n   reserve virtual address space lazily. The portable backend uses BSS. */\n#if defined(__linux__) && !defined(NOVA_STATIC_STACKS)\n#include <sys/mman.h>\n#define NOVA_STORAGE(cell, count, limit)\n#define NOVA_BASE(i) NULL\n#else\n#define NOVA_STORAGE(cell, count, limit) static cell storage[count][limit];\n#define NOVA_BASE(i) storage[i]\n#endif\n\n#ifndef NOVA_STACK_BYTES\n#define NOVA_STACK_BYTES (8u * 1024u * 1024u)\n#endif\n#ifdef NOVA_CAP\n#define NOVA_LIMIT(cell) NOVA_CAP\n#else\n#define NOVA_LIMIT(cell) (NOVA_STACK_BYTES / sizeof(cell))\n#endif\n\ntypedef struct {\n    void *data;\n    size_t top, depth, capacity;\n} NStack;\n\ntypedef struct {\n    NStack *stack;\n    size_t mark, level;\n} NFrame;\n\nstatic inline void reserve_stack(NStack *s, void *backing, size_t count,\n                                 size_t width, const char *site) {\n    if (s->data) return;\n    check(count && count <= SIZE_MAX / width, \"stack size\", site);\n#if defined(__linux__) && !defined(NOVA_STATIC_STACKS)\n    backing = mmap(NULL, count * width, PROT_READ | PROT_WRITE,\n                   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);\n    check(backing != MAP_FAILED, \"stack reservation failed\", site);\n#endif\n    check(backing != NULL, \"no data stack\", site);\n    s->data = backing;\n    s->capacity = count;\n}\n\nstatic inline NFrame enter_frame(NStack *s) {\n    return (NFrame){s, s->top, ++s->depth};\n}\nstatic inline void resize_frame(NFrame f, size_t length, const char *site) {\n    check(f.stack && f.level == f.stack->depth, \"covered stack frame\", site);\n    check(length <= f.stack->capacity - f.mark, \"stack capacity\", site);\n    f.stack->top = f.mark + length;\n}\nstatic inline void leave_frame(NFrame *f) {\n    if (!f->stack) return; /* moved */\n    resize_frame(*f, 0, \"scope exit\");\n    --f->stack->depth;\n    f->stack = NULL;\n}\ntypedef struct {int32_t f_value;} S_Cell;\n\ntypedef struct {\n    NFrame frame;\n    size_t len;\n    S_Cell *data;\n    \n} Array_0_Cell;\nint32_t fn_read(Array_0_Cell * v_a) {\n_Static_assert(UINT64_C(0)<=SIZE_MAX,\"usize literal\");\nsize_t t1 = index_of(((size_t)UINT64_C(0)),(*v_a).len,\"3:8\");\nS_Cell t2 = (*v_a).data[t1];\nS_Cell v_p=t2;\n_Static_assert(UINT64_C(0)<=SIZE_MAX,\"usize literal\");\nsize_t t3 = index_of(((size_t)UINT64_C(0)),(*v_a).len,\"4:2\");\n(*v_a).data[t3].f_value=4;\nint32_t t4 = v_p.f_value;\nreturn t4;\n}\n",
+        ""
+      ],
+      [
+        1,
+        "",
+        "{\"source\":\"sample.nova\",\"pos\":\"4:2\",\"code\":\"E_MUT\",\"message\":\"immutable destination\",\"related\":[]}\n"
+      ],
+      [
+        0,
+        "",
+        ""
+      ],
+      [
+        0,
+        "{\"read\":{\"signature\":\"(&mut Array<Cell>) -> bool\",\"reads\":[\"a\"],\"writes\":[\"a\"],\"returns_ref_from\":[],\"may_trap\":true,\"unknown_effects\":false,\"placement\":[]}}\n",
+        ""
+      ],
+      [
+        0,
+        "{\"read\":{\"signature\":\"(&mut Array<Cell>) -> i32\",\"reads\":[\"a\"],\"writes\":[\"a\"],\"returns_ref_from\":[],\"may_trap\":true,\"unknown_effects\":false,\"placement\":[],\"ir\":{\"storage_bits\":null,\"index_checks_removed\":0,\"overflow_checks_removed\":0}}}\n",
+        ""
+      ],
+      [
+        1,
+        "{\"status\":\"unknown\",\"sha256\":\"46658fa15203b5ae34a5104f3865d98ce1baff6f39b7e769c2dc8a2d7c39e4f4\",\"focus\":\"read\",\"checked\":{\"read\":{\"signature\":\"(&mut Array<Cell>) -> i32\",\"reads\":[\"a\"],\"writes\":[\"a\"],\"returns_ref_from\":[],\"may_trap\":true,\"unknown_effects\":false,\"placement\":[]}},\"unknown\":{}}\n",
+        "{\"source\":\"sample.nova\",\"pos\":\"1:12\",\"code\":\"E_UNKNOWN\",\"message\":\"unknown function (effects: unknown)\",\"related\":[]}\n"
+      ],
+      [
+        1,
+        "{\"status\":\"unknown\",\"sha256\":\"46658fa15203b5ae34a5104f3865d98ce1baff6f39b7e769c2dc8a2d7c39e4f4\",\"focus\":\"first\",\"checked\":{},\"unknown\":{\"first\":{\"unknown_effects\":true,\"reason\":\"missing\",\"callee\":\"missing\",\"site\":\"1:12\"}}}\n",
+        "{\"source\":\"sample.nova\",\"pos\":\"1:12\",\"code\":\"E_UNKNOWN\",\"message\":\"unknown function (effects: unknown)\",\"related\":[]}\n"
+      ],
+      [
+        1,
+        "",
+        "{\"source\":\"sample.nova\",\"pos\":\"1:12\",\"code\":\"E_UNKNOWN\",\"message\":\"unknown function (effects: unknown)\",\"related\":[]}\n"
+      ],
+      [
+        0,
+        "",
+        ""
+      ],
+      [
+        1,
+        "",
+        "{\"source\":\"sample.nova\",\"pos\":\"EOF\",\"code\":\"E_SYNTAX\",\"message\":\"expected name\",\"related\":[]}\n"
+      ],
+      [
+        0,
+        "#if defined(__linux__) && !defined(_DEFAULT_SOURCE)\n#define _DEFAULT_SOURCE\n#endif\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdlib.h>\n#include <stdio.h>\n#include <string.h>\ntypedef struct { uint32_t owner, slot, generation; } NLink;\nstatic uint32_t serial;\nstatic void check(bool valid, const char *why, const char *site) {\n    if (!valid) {\n        fprintf(stderr, \"%s: Nova trap: %s\\n\", site, why);\n        abort();\n    }\n}\nstatic inline uint32_t fresh(const char *site) {\n    check(serial != UINT32_MAX, \"identity exhausted\", site);\n    return ++serial;\n}\nstatic inline int32_t narrow(int64_t x, const char *site) {\n    check(x >= INT32_MIN && x <= INT32_MAX, \"overflow\", site);\n    return (int32_t)x;\n}\nstatic inline size_t index_of(size_t i, size_t n, const char *site) {\n    check(i < n, \"index out of range\", site);\n    return i;\n}\n\n/* Each lane is a data stack, independent of the C call stack. On Linux\n   reserve virtual address space lazily. The portable backend uses BSS. */\n#if defined(__linux__) && !defined(NOVA_STATIC_STACKS)\n#include <sys/mman.h>\n#define NOVA_STORAGE(cell, count, limit)\n#define NOVA_BASE(i) NULL\n#else\n#define NOVA_STORAGE(cell, count, limit) static cell storage[count][limit];\n#define NOVA_BASE(i) storage[i]\n#endif\n\n#ifndef NOVA_STACK_BYTES\n#define NOVA_STACK_BYTES (8u * 1024u * 1024u)\n#endif\n#ifdef NOVA_CAP\n#define NOVA_LIMIT(cell) NOVA_CAP\n#else\n#define NOVA_LIMIT(cell) (NOVA_STACK_BYTES / sizeof(cell))\n#endif\n\ntypedef struct {\n    void *data;\n    size_t top, depth, capacity;\n} NStack;\n\ntypedef struct {\n    NStack *stack;\n    size_t mark, level;\n} NFrame;\n\nstatic inline void reserve_stack(NStack *s, void *backing, size_t count,\n                                 size_t width, const char *site) {\n    if (s->data) return;\n    check(count && count <= SIZE_MAX / width, \"stack size\", site);\n#if defined(__linux__) && !defined(NOVA_STATIC_STACKS)\n    backing = mmap(NULL, count * width, PROT_READ | PROT_WRITE,\n                   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);\n    check(backing != MAP_FAILED, \"stack reservation failed\", site);\n#endif\n    check(backing != NULL, \"no data stack\", site);\n    s->data = backing;\n    s->capacity = count;\n}\n\nstatic inline NFrame enter_frame(NStack *s) {\n    return (NFrame){s, s->top, ++s->depth};\n}\nstatic inline void resize_frame(NFrame f, size_t length, const char *site) {\n    check(f.stack && f.level == f.stack->depth, \"covered stack frame\", site);\n    check(length <= f.stack->capacity - f.mark, \"stack capacity\", site);\n    f.stack->top = f.mark + length;\n}\nstatic inline void leave_frame(NFrame *f) {\n    if (!f->stack) return; /* moved */\n    resize_frame(*f, 0, \"scope exit\");\n    --f->stack->depth;\n    f->stack = NULL;\n}\ntypedef struct {int32_t f_value;} S_Cell;\n\ntypedef struct {\n    NFrame frame;\n    size_t len;\n    S_Cell *data;\n    \n} Array_0_Cell;\nint32_t fn_read(Array_0_Cell * v_a) {\n_Static_assert(UINT64_C(0)<=SIZE_MAX,\"usize literal\");\nsize_t t1 = index_of(((size_t)UINT64_C(0)),(*v_a).len,\"3:8\");\nS_Cell t2 = (*v_a).data[t1];\nS_Cell v_p=t2;\n_Static_assert(UINT64_C(0)<=SIZE_MAX,\"usize literal\");\nsize_t t3 = index_of(((size_t)UINT64_C(0)),(*v_a).len,\"4:2\");\n(*v_a).data[t3].f_value=3;\nint32_t t4 = v_p.f_value;\nreturn t4;\n}\n",
+        ""
+      ],
+      [
+        1,
+        "",
+        "{\"source\":\"sample.nova\",\"pos\":\"8:4\",\"code\":\"E_B4\",\"message\":\"conditional binding outside B4 profile\",\"related\":[]}\n"
+      ],
+      [
+        0,
+        "{\"status\":\"complete\",\"sha256\":\"6d469a85879054b8c113aa0138df98b529c802b681cbbbd4e9efa355bc0bb1b6\",\"focus\":\"read\",\"checked\":{\"read\":{\"signature\":\"(&mut Array<Cell>) -> i32\",\"reads\":[\"a\"],\"writes\":[\"a\"],\"returns_ref_from\":[],\"may_trap\":true,\"unknown_effects\":false,\"placement\":[]}},\"unknown\":{}}\n",
+        ""
+      ],
+      [
+        1,
+        "",
+        "{\"source\":\"sample.nova\",\"pos\":\"3:10\",\"code\":\"E_UNKNOWN\",\"message\":\"unknown function (effects: unknown)\",\"related\":[]}\n"
+      ],
+      [
+        1,
+        "",
+        "{\"source\":\"sample.nova\",\"pos\":\"5:9\",\"code\":\"E_TYPE\",\"message\":\"unknown field wrong\",\"related\":[]}\n"
+      ],
+      [
+        0,
+        "",
+        ""
+      ],
+      [
+        0,
+        "",
+        ""
+      ],
+      [
+        0,
+        "",
+        ""
+      ],
+      [
+        0,
+        "",
+        ""
+      ],
+      [
+        0,
+        "",
+        ""
+      ]
+    ],
+    "clang": [
+      [
+        0,
+        "{\"read\":{\"signature\":\"(&mut Array<Cell>) -> i32\",\"reads\":[\"a\"],\"writes\":[\"a\"],\"returns_ref_from\":[],\"may_trap\":true,\"unknown_effects\":false,\"placement\":[]}}\n",
+        ""
+      ],
+      [
+        0,
+        "#if defined(__linux__) && !defined(_DEFAULT_SOURCE)\n#define _DEFAULT_SOURCE\n#endif\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdlib.h>\n#include <stdio.h>\n#include <string.h>\ntypedef struct { uint32_t owner, slot, generation; } NLink;\nstatic uint32_t serial;\nstatic void check(bool valid, const char *why, const char *site) {\n    if (!valid) {\n        fprintf(stderr, \"%s: Nova trap: %s\\n\", site, why);\n        abort();\n    }\n}\nstatic inline uint32_t fresh(const char *site) {\n    check(serial != UINT32_MAX, \"identity exhausted\", site);\n    return ++serial;\n}\nstatic inline int32_t narrow(int64_t x, const char *site) {\n    check(x >= INT32_MIN && x <= INT32_MAX, \"overflow\", site);\n    return (int32_t)x;\n}\nstatic inline size_t index_of(size_t i, size_t n, const char *site) {\n    check(i < n, \"index out of range\", site);\n    return i;\n}\n\n/* Each lane is a data stack, independent of the C call stack. On Linux\n   reserve virtual address space lazily. The portable backend uses BSS. */\n#if defined(__linux__) && !defined(NOVA_STATIC_STACKS)\n#include <sys/mman.h>\n#define NOVA_STORAGE(cell, count, limit)\n#define NOVA_BASE(i) NULL\n#else\n#define NOVA_STORAGE(cell, count, limit) static cell storage[count][limit];\n#define NOVA_BASE(i) storage[i]\n#endif\n\n#ifndef NOVA_STACK_BYTES\n#define NOVA_STACK_BYTES (8u * 1024u * 1024u)\n#endif\n#ifdef NOVA_CAP\n#define NOVA_LIMIT(cell) NOVA_CAP\n#else\n#define NOVA_LIMIT(cell) (NOVA_STACK_BYTES / sizeof(cell))\n#endif\n\ntypedef struct {\n    void *data;\n    size_t top, depth, capacity;\n} NStack;\n\ntypedef struct {\n    NStack *stack;\n    size_t mark, level;\n} NFrame;\n\nstatic inline void reserve_stack(NStack *s, void *backing, size_t count,\n                                 size_t width, const char *site) {\n    if (s->data) return;\n    check(count && count <= SIZE_MAX / width, \"stack size\", site);\n#if defined(__linux__) && !defined(NOVA_STATIC_STACKS)\n    backing = mmap(NULL, count * width, PROT_READ | PROT_WRITE,\n                   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);\n    check(backing != MAP_FAILED, \"stack reservation failed\", site);\n#endif\n    check(backing != NULL, \"no data stack\", site);\n    s->data = backing;\n    s->capacity = count;\n}\n\nstatic inline NFrame enter_frame(NStack *s) {\n    return (NFrame){s, s->top, ++s->depth};\n}\nstatic inline void resize_frame(NFrame f, size_t length, const char *site) {\n    check(f.stack && f.level == f.stack->depth, \"covered stack frame\", site);\n    check(length <= f.stack->capacity - f.mark, \"stack capacity\", site);\n    f.stack->top = f.mark + length;\n}\nstatic inline void leave_frame(NFrame *f) {\n    if (!f->stack) return; /* moved */\n    resize_frame(*f, 0, \"scope exit\");\n    --f->stack->depth;\n    f->stack = NULL;\n}\ntypedef struct {int32_t f_value;} S_Cell;\n\ntypedef struct {\n    NFrame frame;\n    size_t len;\n    S_Cell *data;\n    \n} Array_0_Cell;\nint32_t fn_read(Array_0_Cell * v_a) {\n_Static_assert(UINT64_C(0)<=SIZE_MAX,\"usize literal\");\nsize_t t1 = index_of(((size_t)UINT64_C(0)),(*v_a).len,\"3:8\");\nS_Cell t2 = (*v_a).data[t1];\nS_Cell v_p=t2;\n_Static_assert(UINT64_C(0)<=SIZE_MAX,\"usize literal\");\nsize_t t3 = index_of(((size_t)UINT64_C(0)),(*v_a).len,\"4:2\");\n(*v_a).data[t3].f_value=3;\nint32_t t4 = v_p.f_value;\nreturn t4;\n}\n",
+        ""
+      ],
+      [
+        0,
+        "#if defined(__linux__) && !defined(_DEFAULT_SOURCE)\n#define _DEFAULT_SOURCE\n#endif\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdlib.h>\n#include <stdio.h>\n#include <string.h>\ntypedef struct { uint32_t owner, slot, generation; } NLink;\nstatic uint32_t serial;\nstatic void check(bool valid, const char *why, const char *site) {\n    if (!valid) {\n        fprintf(stderr, \"%s: Nova trap: %s\\n\", site, why);\n        abort();\n    }\n}\nstatic inline uint32_t fresh(const char *site) {\n    check(serial != UINT32_MAX, \"identity exhausted\", site);\n    return ++serial;\n}\nstatic inline int32_t narrow(int64_t x, const char *site) {\n    check(x >= INT32_MIN && x <= INT32_MAX, \"overflow\", site);\n    return (int32_t)x;\n}\nstatic inline size_t index_of(size_t i, size_t n, const char *site) {\n    check(i < n, \"index out of range\", site);\n    return i;\n}\n\n/* Each lane is a data stack, independent of the C call stack. On Linux\n   reserve virtual address space lazily. The portable backend uses BSS. */\n#if defined(__linux__) && !defined(NOVA_STATIC_STACKS)\n#include <sys/mman.h>\n#define NOVA_STORAGE(cell, count, limit)\n#define NOVA_BASE(i) NULL\n#else\n#define NOVA_STORAGE(cell, count, limit) static cell storage[count][limit];\n#define NOVA_BASE(i) storage[i]\n#endif\n\n#ifndef NOVA_STACK_BYTES\n#define NOVA_STACK_BYTES (8u * 1024u * 1024u)\n#endif\n#ifdef NOVA_CAP\n#define NOVA_LIMIT(cell) NOVA_CAP\n#else\n#define NOVA_LIMIT(cell) (NOVA_STACK_BYTES / sizeof(cell))\n#endif\n\ntypedef struct {\n    void *data;\n    size_t top, depth, capacity;\n} NStack;\n\ntypedef struct {\n    NStack *stack;\n    size_t mark, level;\n} NFrame;\n\nstatic inline void reserve_stack(NStack *s, void *backing, size_t count,\n                                 size_t width, const char *site) {\n    if (s->data) return;\n    check(count && count <= SIZE_MAX / width, \"stack size\", site);\n#if defined(__linux__) && !defined(NOVA_STATIC_STACKS)\n    backing = mmap(NULL, count * width, PROT_READ | PROT_WRITE,\n                   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);\n    check(backing != MAP_FAILED, \"stack reservation failed\", site);\n#endif\n    check(backing != NULL, \"no data stack\", site);\n    s->data = backing;\n    s->capacity = count;\n}\n\nstatic inline NFrame enter_frame(NStack *s) {\n    return (NFrame){s, s->top, ++s->depth};\n}\nstatic inline void resize_frame(NFrame f, size_t length, const char *site) {\n    check(f.stack && f.level == f.stack->depth, \"covered stack frame\", site);\n    check(length <= f.stack->capacity - f.mark, \"stack capacity\", site);\n    f.stack->top = f.mark + length;\n}\nstatic inline void leave_frame(NFrame *f) {\n    if (!f->stack) return; /* moved */\n    resize_frame(*f, 0, \"scope exit\");\n    --f->stack->depth;\n    f->stack = NULL;\n}\ntypedef struct {int32_t f_value;} S_Cell;\n\ntypedef struct {\n    NFrame frame;\n    size_t len;\n    S_Cell *data;\n    \n} Array_0_Cell;\nint32_t fn_read(Array_0_Cell * v_a) {\n_Static_assert(UINT64_C(0)<=SIZE_MAX,\"usize literal\");\nsize_t t1 = index_of(((size_t)UINT64_C(0)),(*v_a).len,\"3:8\");\nS_Cell t2 = (*v_a).data[t1];\nS_Cell v_p=t2;\n_Static_assert(UINT64_C(0)<=SIZE_MAX,\"usize literal\");\nsize_t t3 = index_of(((size_t)UINT64_C(0)),(*v_a).len,\"4:2\");\n(*v_a).data[t3].f_value=4;\nint32_t t4 = v_p.f_value;\nreturn t4;\n}\n",
+        ""
+      ],
+      [
+        1,
+        "",
+        "{\"source\":\"sample.nova\",\"pos\":\"4:2\",\"code\":\"E_MUT\",\"message\":\"immutable destination\",\"related\":[]}\n"
+      ],
+      [
+        0,
+        "",
+        ""
+      ],
+      [
+        0,
+        "{\"read\":{\"signature\":\"(&mut Array<Cell>) -> bool\",\"reads\":[\"a\"],\"writes\":[\"a\"],\"returns_ref_from\":[],\"may_trap\":true,\"unknown_effects\":false,\"placement\":[]}}\n",
+        ""
+      ],
+      [
+        0,
+        "{\"read\":{\"signature\":\"(&mut Array<Cell>) -> i32\",\"reads\":[\"a\"],\"writes\":[\"a\"],\"returns_ref_from\":[],\"may_trap\":true,\"unknown_effects\":false,\"placement\":[],\"ir\":{\"storage_bits\":null,\"index_checks_removed\":0,\"overflow_checks_removed\":0}}}\n",
+        ""
+      ],
+      [
+        1,
+        "{\"status\":\"unknown\",\"sha256\":\"46658fa15203b5ae34a5104f3865d98ce1baff6f39b7e769c2dc8a2d7c39e4f4\",\"focus\":\"read\",\"checked\":{\"read\":{\"signature\":\"(&mut Array<Cell>) -> i32\",\"reads\":[\"a\"],\"writes\":[\"a\"],\"returns_ref_from\":[],\"may_trap\":true,\"unknown_effects\":false,\"placement\":[]}},\"unknown\":{}}\n",
+        "{\"source\":\"sample.nova\",\"pos\":\"1:12\",\"code\":\"E_UNKNOWN\",\"message\":\"unknown function (effects: unknown)\",\"related\":[]}\n"
+      ],
+      [
+        1,
+        "{\"status\":\"unknown\",\"sha256\":\"46658fa15203b5ae34a5104f3865d98ce1baff6f39b7e769c2dc8a2d7c39e4f4\",\"focus\":\"first\",\"checked\":{},\"unknown\":{\"first\":{\"unknown_effects\":true,\"reason\":\"missing\",\"callee\":\"missing\",\"site\":\"1:12\"}}}\n",
+        "{\"source\":\"sample.nova\",\"pos\":\"1:12\",\"code\":\"E_UNKNOWN\",\"message\":\"unknown function (effects: unknown)\",\"related\":[]}\n"
+      ],
+      [
+        1,
+        "",
+        "{\"source\":\"sample.nova\",\"pos\":\"1:12\",\"code\":\"E_UNKNOWN\",\"message\":\"unknown function (effects: unknown)\",\"related\":[]}\n"
+      ],
+      [
+        0,
+        "",
+        ""
+      ],
+      [
+        1,
+        "",
+        "{\"source\":\"sample.nova\",\"pos\":\"EOF\",\"code\":\"E_SYNTAX\",\"message\":\"expected name\",\"related\":[]}\n"
+      ],
+      [
+        0,
+        "#if defined(__linux__) && !defined(_DEFAULT_SOURCE)\n#define _DEFAULT_SOURCE\n#endif\n#include <stdbool.h>\n#include <stddef.h>\n#include <stdint.h>\n#include <stdlib.h>\n#include <stdio.h>\n#include <string.h>\ntypedef struct { uint32_t owner, slot, generation; } NLink;\nstatic uint32_t serial;\nstatic void check(bool valid, const char *why, const char *site) {\n    if (!valid) {\n        fprintf(stderr, \"%s: Nova trap: %s\\n\", site, why);\n        abort();\n    }\n}\nstatic inline uint32_t fresh(const char *site) {\n    check(serial != UINT32_MAX, \"identity exhausted\", site);\n    return ++serial;\n}\nstatic inline int32_t narrow(int64_t x, const char *site) {\n    check(x >= INT32_MIN && x <= INT32_MAX, \"overflow\", site);\n    return (int32_t)x;\n}\nstatic inline size_t index_of(size_t i, size_t n, const char *site) {\n    check(i < n, \"index out of range\", site);\n    return i;\n}\n\n/* Each lane is a data stack, independent of the C call stack. On Linux\n   reserve virtual address space lazily. The portable backend uses BSS. */\n#if defined(__linux__) && !defined(NOVA_STATIC_STACKS)\n#include <sys/mman.h>\n#define NOVA_STORAGE(cell, count, limit)\n#define NOVA_BASE(i) NULL\n#else\n#define NOVA_STORAGE(cell, count, limit) static cell storage[count][limit];\n#define NOVA_BASE(i) storage[i]\n#endif\n\n#ifndef NOVA_STACK_BYTES\n#define NOVA_STACK_BYTES (8u * 1024u * 1024u)\n#endif\n#ifdef NOVA_CAP\n#define NOVA_LIMIT(cell) NOVA_CAP\n#else\n#define NOVA_LIMIT(cell) (NOVA_STACK_BYTES / sizeof(cell))\n#endif\n\ntypedef struct {\n    void *data;\n    size_t top, depth, capacity;\n} NStack;\n\ntypedef struct {\n    NStack *stack;\n    size_t mark, level;\n} NFrame;\n\nstatic inline void reserve_stack(NStack *s, void *backing, size_t count,\n                                 size_t width, const char *site) {\n    if (s->data) return;\n    check(count && count <= SIZE_MAX / width, \"stack size\", site);\n#if defined(__linux__) && !defined(NOVA_STATIC_STACKS)\n    backing = mmap(NULL, count * width, PROT_READ | PROT_WRITE,\n                   MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);\n    check(backing != MAP_FAILED, \"stack reservation failed\", site);\n#endif\n    check(backing != NULL, \"no data stack\", site);\n    s->data = backing;\n    s->capacity = count;\n}\n\nstatic inline NFrame enter_frame(NStack *s) {\n    return (NFrame){s, s->top, ++s->depth};\n}\nstatic inline void resize_frame(NFrame f, size_t length, const char *site) {\n    check(f.stack && f.level == f.stack->depth, \"covered stack frame\", site);\n    check(length <= f.stack->capacity - f.mark, \"stack capacity\", site);\n    f.stack->top = f.mark + length;\n}\nstatic inline void leave_frame(NFrame *f) {\n    if (!f->stack) return; /* moved */\n    resize_frame(*f, 0, \"scope exit\");\n    --f->stack->depth;\n    f->stack = NULL;\n}\ntypedef struct {int32_t f_value;} S_Cell;\n\ntypedef struct {\n    NFrame frame;\n    size_t len;\n    S_Cell *data;\n    \n} Array_0_Cell;\nint32_t fn_read(Array_0_Cell * v_a) {\n_Static_assert(UINT64_C(0)<=SIZE_MAX,\"usize literal\");\nsize_t t1 = index_of(((size_t)UINT64_C(0)),(*v_a).len,\"3:8\");\nS_Cell t2 = (*v_a).data[t1];\nS_Cell v_p=t2;\n_Static_assert(UINT64_C(0)<=SIZE_MAX,\"usize literal\");\nsize_t t3 = index_of(((size_t)UINT64_C(0)),(*v_a).len,\"4:2\");\n(*v_a).data[t3].f_value=3;\nint32_t t4 = v_p.f_value;\nreturn t4;\n}\n",
+        ""
+      ],
+      [
+        1,
+        "",
+        "{\"source\":\"sample.nova\",\"pos\":\"8:4\",\"code\":\"E_B4\",\"message\":\"conditional binding outside B4 profile\",\"related\":[]}\n"
+      ],
+      [
+        0,
+        "{\"status\":\"complete\",\"sha256\":\"6d469a85879054b8c113aa0138df98b529c802b681cbbbd4e9efa355bc0bb1b6\",\"focus\":\"read\",\"checked\":{\"read\":{\"signature\":\"(&mut Array<Cell>) -> i32\",\"reads\":[\"a\"],\"writes\":[\"a\"],\"returns_ref_from\":[],\"may_trap\":true,\"unknown_effects\":false,\"placement\":[]}},\"unknown\":{}}\n",
+        ""
+      ],
+      [
+        1,
+        "",
+        "{\"source\":\"sample.nova\",\"pos\":\"3:10\",\"code\":\"E_UNKNOWN\",\"message\":\"unknown function (effects: unknown)\",\"related\":[]}\n"
+      ],
+      [
+        1,
+        "",
+        "{\"source\":\"sample.nova\",\"pos\":\"5:9\",\"code\":\"E_TYPE\",\"message\":\"unknown field wrong\",\"related\":[]}\n"
+      ],
+      [
+        0,
+        "",
+        ""
+      ],
+      [
+        0,
+        "",
+        ""
+      ],
+      [
+        0,
+        "",
+        ""
+      ],
+      [
+        0,
+        "",
+        ""
+      ],
+      [
+        0,
+        "",
+        ""
+      ]
+    ]
+  }
+}
