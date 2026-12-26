@@ -63,6 +63,11 @@ def measure(study, folder, text, cc):
     ref = study.fields.Reference(text)
     counts, _, _ = result_sites.observed(ref, events)
     kinds, _ = member_coverage.initializers(ref)
+    assert counts["requests"] == 1499 and counts["sites"] == 942
+    if study is not method_cli.study:
+        assert counts["old"] == 882 and counts["new"] == 942
+        assert counts["literal"] == 54 and counts["element"] == 6
+        print(cc, "added", counts["literal"], counts["element"])
     seen, missed = {}, Counter()
     for event in events:
         at, owner, _, _, form, use, target = event
@@ -167,7 +172,15 @@ if __name__ == "__main__":
         raise SystemExit("use Python without -O")
     opt = ArgumentParser(description=__doc__)
     opt.add_argument("--smoke", action="store_true")
+    opt.add_argument("--records", action="store_true", help="use the record literal and element profile")
     args = opt.parse_args()
+    study = method_cli.study
+    if args.records:
+        import record_cli
+        study = record_cli.study
     with tempfile.TemporaryDirectory() as work:
-        gaps = check(Path(work), method_cli.study, args.smoke)
-        assert gaps == {("Inference", "var/record"): 54, ("Stmt", "var/id"): 6}
+        gaps = check(Path(work), study, args.smoke)
+        if args.records:
+            assert not gaps
+        else:
+            assert gaps == {("Inference", "var/record"): 54, ("Stmt", "var/id"): 6}

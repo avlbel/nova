@@ -1,0 +1,11 @@
+owners {'accepted_fields': 2, 'accepted_with_fields': 1, 'ir_ok': 1, 'ok': 1, 'resolved': 2, 'sources': 1} dcc09a9e026d64553197161055b0be5d0c31d0b2b50cb2b5d31b67913147a4d1
+two owners 2
+directed {'E_CYCLE': 1, 'E_MOVE': 1, 'E_MUT': 1, 'E_TYPE': 13, 'E_UNKNOWN': 2, 'accepted_fields': 11, 'accepted_with_fields': 7, 'ir_E_CYCLE': 1, 'ir_E_MOVE': 1, 'ir_E_MUT': 1, 'ir_E_TYPE': 13, 'ir_E_UNKNOWN': 2, 'ir_ok': 12, 'missing': 3, 'ok': 12, 'resolved': 21, 'sources': 30} 45710974152795c6b8203ee9f8f12f8fd51f30669b6e7585794cde2f599363ba
+limits {0: 48, 9: 188, 24: 12} 73d9377f1e0db09d32858102bd941bdc0be757f204066ab3170d9ed534168dbf
+coverage {'E_TYPE': 33, 'E_UNKNOWN': 11, 'accepted_fields': 0, 'accepted_with_fields': 0, 'ir_E_TYPE': 33, 'ir_E_UNKNOWN': 11, 'ir_ok': 79, 'ok': 79, 'resolved': 54, 'sources': 123} feb85f553e4b378f566ae199be9e601100efdfce398615c53c60d34a9444662d
+generator {'accepted_fields': 60, 'accepted_with_fields': 1, 'ir_ok': 1, 'ok': 1, 'resolved': 60, 'sources': 1} 1ed5e47b6d711aea9b18c7064d60f58208743724b2f2c20d6fd00e34a347dc82
+previous {'E_BORROW': 1, 'E_CYCLE': 1, 'E_MOVE': 1, 'E_MUT': 2, 'E_TYPE': 13, 'E_UNKNOWN': 2, 'accepted_fields': 0, 'accepted_with_fields': 0, 'ir_E_BORROW': 1, 'ir_E_CYCLE': 1, 'ir_E_MOVE': 1, 'ir_E_MUT': 2, 'ir_E_TYPE': 13, 'ir_E_UNKNOWN': 2, 'ir_ok': 13, 'ok': 13, 'sources': 33} 2196e3efb8da5d30e00d835a4195b8f600117903e7cead916c0e88825f1711d9
+candidate {'accepted_fields': 0, 'accepted_with_fields': 0, 'ir_ok': 1, 'ok': 1, 'sources': 1} 36143c1803a6ec004d64faae2472013e40a5f266bad58a895d7a1cc1d841754f
+matrix {'E_MUT': 48, 'E_TYPE': 420, 'E_UNKNOWN': 144, 'accepted_fields': 40, 'accepted_with_fields': 32, 'ir_E_MUT': 48, 'ir_E_TYPE': 420, 'ir_E_UNKNOWN': 144, 'ir_ok': 60, 'missing': 40, 'ok': 60, 'resolved': 200, 'sources': 672} 8af5d2afcc543ab0c39e2707b378d1e1f54206affab77ca54d26b4f7921b439f
+wide {'resolved': 4225, 'sources': 3} 21e5420ce8e0be753a249802ee80294002c0bd1efb7d6b3cb496e8fc53ed1445
+order {'cycles': 2, 'edges': 545, 'events': 1676, 'fields': 221, 'sources': 715} ecb131174154f92e705d552bad4342743397c6d25d7343f0bcd1d7b5a7b24dc5
