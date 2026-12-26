@@ -18,8 +18,7 @@ import result_patch
 import snapshot_ref
 
 
-def observed(text, calls):
-    ref = result_fields.Reference(text)
+def observed(ref, calls):
     records = {}
     for at, lo, hi, _, body, _ in ref.tree.heads:
         if not body:
@@ -42,14 +41,12 @@ def observed(text, calls):
     return counts, added, ref.before
 
 
-def check(root):
-    modules = [("ordered", param_fields.ordered()), ("elements", let_cli.module()),
-               ("results", result_patch.ordered(order_check.program()))]
+def compare(root, modules, control, candidate, reference, detail=None):
     inputs = [*snapshot_ref.files(copy_fields.BASE, 125), *modules]
     data = "".join(json.dumps(text) + "\n" for _, text in inputs).encode()
     stock = member_coverage.execute(member_coverage.HERE.parent, data)
     runs = []
-    for name, builder in (("old", let_host), ("new", result_host)):
+    for name, builder in (("old", control), ("new", candidate)):
         pair = []
         for cc in ("gcc", "clang"):
             folder = root / (name + cc)
@@ -63,7 +60,10 @@ def check(root):
         assert old == new == reply, path
         if reply[0] != "ok":
             continue
-        counts, added, before = observed(text, calls)
+        ref = reference(text)
+        counts, added, before = observed(ref, calls)
+        if detail is not None:
+            detail(path, ref, calls, added)
         assert previous == [[*event[:-1], before[event[0]]] for event in calls]
         totals[path if path in totals else "files"].update(counts)
         digest.update(json.dumps([path, sorted(added.items())]).encode())
@@ -71,6 +71,13 @@ def check(root):
         print(name, dict(sorted(counts.items())))
     print("sites", digest.hexdigest())
     assert totals["files"]["accepted"] == 79
+    return totals
+
+
+def check(root):
+    modules = [("ordered", param_fields.ordered()), ("elements", let_cli.module()),
+               ("results", result_patch.ordered(order_check.program()))]
+    totals = compare(root, modules, let_host, result_host, result_fields.Reference)
     assert (totals["files"]["sites"], totals["files"]["old"], totals["files"]["new"]) == (549, 261, 272)
     for key, size in (("elements", 379), ("results", 396)):
         assert totals[key]["new"] == totals[key]["sites"] == size
