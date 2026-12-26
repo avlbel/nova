@@ -15,12 +15,15 @@ def shapes(n):
 
 
 def programs():
-    yield "resultCopy", FACTORIES + """fn main()->i32{
+    # Compare the field read on the local with a read through a reference.
+    # This also exercises pointer checks in the instrumented C build.
+    readers = FACTORIES + "fn value(a:&A)->i32{return a.n}\n"
+    yield "resultCopy", readers + """fn main()->i32{
  var p=make()
  let q=echo(p)
  p=echo(A{n:1})
  p.n=p.n+1
- if p.n+q.n==42{return 0}
+ if p.n+q.n==42 && value(&q)==40{return 0}
  return 1
 }""", None
     yield "resultEffects", FACTORIES + """fn take(a:&mut A)->A{
@@ -34,11 +37,11 @@ fn main()->i32{
  if p.n==40 && p.n+counter.n==81{return 0}
  return 1
 }""", None
-    yield "resultOwners", FACTORIES + """fn main()->i32{
+    yield "resultOwners", readers + """fn main()->i32{
  let make=flag()
  var p=make()
  if make.n{p.n=p.n+2}
- if p.n==42{return 0}
+ if p.n==42 && value(&p)==42{return 0}
  return 1
 }""", None
     yield "resultFirst", FACTORIES + """fn read(a:&Array<A>,d:i32)->i32{
