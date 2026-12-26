@@ -128,3 +128,36 @@ with tempfile.TemporaryDirectory() as work:
         print(i, reply[0], [(e[1], e[2], e[-1]) for e in calls])
 PY
 ```
+
+## Сверка на уровне CLI
+
+По дополнительному [плану](RECORD_FIELDS_PLAN.md) `9d2154d` в чистом клоне `36d7047` для каждого из шести модулей проверены --emit-c и --inspect --compact-json, каждый с --opt-ir и без него. Пять установок — исходный Python, method_host.py и record_host.py с GCC и Clang. Для четырёх нативных модулей разбора включены ASan/UBSan. Эти шесть библиотек не исполнялись.
+
+Все 120 команд завершились успешно. В каждом из 24 сравнений байты выдачи, диагностика и статус совпали с Python при тех же флагах, включая пять модулей с неполной таблицей целей. Между разными режимами оптимизации равенство не требуется. Например, на refs_paths прямой выпуск дал 486 497 байт C, через IR получено 482 805. В [протоколе](diagnostic-results/record-module-cli.txt) сохранены размеры и SHA-256.
+
+```bash
+set -euo pipefail
+python3 -S - <<'PY' | cmp - diagnostic-results/record-module-cli.txt
+from hashlib import sha256
+from pathlib import Path
+import tempfile
+import snapshot_cli as cli
+import record_cli
+import local_check, flow_check, path_check, unit_check, loan_check, refs_paths
+
+with tempfile.TemporaryDirectory() as work:
+    root = Path(work)
+    envs = record_cli.study.install(root, cli.KEYS, sanitize=True)
+    for mod in (local_check, flow_check, path_check, unit_check, loan_check, refs_paths):
+        text = mod.program()
+        for key in envs:
+            (root / key / "sample.nova").write_text(text)
+        for option in (("--emit-c",), ("--inspect", "--compact-json")):
+            for suffix in ((), ("--opt-ir",)):
+                flags = option + suffix
+                replies = {k: cli.execute(root / k, flags, env) for k, env in envs.items()}
+                reply = replies["python"]
+                assert all(row == reply for row in replies.values()), (mod.__name__, flags)
+                print(mod.__name__, *flags, reply[0], len(reply[2]), sha256(reply[2]).hexdigest(), flush=True)
+PY
+```
