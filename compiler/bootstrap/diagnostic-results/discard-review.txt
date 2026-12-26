@@ -1,0 +1,8 @@
+changed 438 362
+missing_return 90 90
+ok 340 264
+type_mismatch 6 6
+unknown_variable 2 2
+position True missing_return 90
+position True type_mismatch 6
+position True unknown_variable 2
