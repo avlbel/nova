@@ -1,0 +1,703 @@
+counts 1610 115 1
+ab gcc time base new 1.10266 0.57238 3.19887 1.01762
+ab gcc time base repeat 0.94745 0.75292 1.65381 0.92331
+ab gcc time six new 0.91197 0.79497 3.24277 1.02771
+ab gcc time six repeat 0.96437 0.69037 2.04455 1.00709
+ab gcc time outside new 1.40941 0.99648 1.82235 -
+ab gcc time outside repeat 1.19191 1.07866 1.30515 -
+ab gcc time generated new 1.04140 0.38836 1.99902 1.09003
+ab gcc time generated repeat 1.04005 0.63972 1.68305 0.99308
+ab gcc time fields new 1.13941 0.91999 1.55026 1.00699
+ab gcc time fields repeat 1.09936 0.86721 1.30345 0.97684
+ab gcc time parameters new 0.96442 0.73471 1.32711 0.82091
+ab gcc time parameters repeat 0.96978 0.66513 1.33946 0.71920
+ab gcc time modules new 0.78409 0.45855 1.10963 0.92285
+ab gcc time modules repeat 0.94771 0.66485 1.23058 1.18343
+ab gcc time indexed new 1.03944 0.65265 1.26818 1.01479
+ab gcc time indexed repeat 1.00445 0.53655 1.21290 0.93363
+ab gcc time self new 1.22240 1.22240 1.22240 0.82393
+ab gcc time self repeat 1.08679 1.08679 1.08679 0.73252
+ab gcc time locals new 1.00856 0.72022 1.65623 1.07545
+ab gcc time locals repeat 0.85215 0.64248 1.14449 0.90301
+ab gcc time localModule new 1.25673 1.25673 1.25673 0.94184
+ab gcc time localModule repeat 1.34785 1.34785 1.34785 1.01013
+ab gcc time results new 1.15899 0.70055 1.76526 1.18449
+ab gcc time results repeat 0.96628 0.52572 1.36214 1.02897
+ab gcc time resultModule new 0.87228 0.87228 0.87228 0.95472
+ab gcc time resultModule repeat 0.74525 0.74525 0.74525 0.81568
+ab gcc time valueForms new 0.93822 0.77153 1.05333 1.01551
+ab gcc time valueForms repeat 0.99009 0.77334 1.40543 1.16490
+ab gcc time valueModule new 0.93772 0.93772 0.93772 0.88538
+ab gcc time valueModule repeat 0.92823 0.92823 0.92823 0.87642
+ab gcc time arrayForms new 0.94368 0.53370 1.30429 0.88725
+ab gcc time arrayForms repeat 0.85930 0.55489 1.42032 0.90850
+ab gcc time arrayModule new 0.98017 0.98017 0.98017 1.13533
+ab gcc time arrayModule repeat 0.92114 0.92114 0.92114 1.06695
+ab gcc time methodForms new 1.11581 0.67635 1.66248 1.03226
+ab gcc time methodForms repeat 1.09217 0.61162 1.77995 0.95274
+ab gcc time methodModule new 1.06633 1.06633 1.06633 1.08040
+ab gcc time methodModule repeat 1.29895 1.29895 1.29895 1.31610
+ab gcc time recordForms new 0.96054 0.69397 1.16038 0.99463
+ab gcc time recordForms repeat 0.97719 0.62271 1.20312 0.99925
+ab gcc time recordModule new 0.75263 0.75263 0.75263 0.76453
+ab gcc time recordModule repeat 1.05320 1.05320 1.05320 1.06985
+ab gcc time generator new 1.00289 1.00289 1.00289 0.55562
+ab gcc time generator repeat 1.42437 1.42437 1.42437 0.78913
+ab gcc rss base new 1.00065 1.00025 1.00100 1.05372
+ab gcc rss base repeat 1.00000 0.99951 1.00051 1.05311
+ab gcc rss six new 1.00049 0.99014 1.01117 1.02331
+ab gcc rss six repeat 1.00000 0.99967 1.00033 1.02256
+ab gcc rss outside new 1.00083 1.00066 1.00100 -
+ab gcc rss outside repeat 1.00017 1.00000 1.00033 -
+ab gcc rss generated new 1.00065 0.99720 1.01162 1.03431
+ab gcc rss generated repeat 1.00000 0.99622 1.00033 1.03363
+ab gcc rss fields new 1.00066 1.00026 1.00095 1.03919
+ab gcc rss fields repeat 1.00000 0.99972 1.00033 1.03853
+ab gcc rss parameters new 1.00075 1.00052 1.01116 1.03343
+ab gcc rss parameters repeat 1.00016 1.00000 1.00232 1.02750
+ab gcc rss modules new 1.00416 1.00090 1.00742 1.10172
+ab gcc rss modules repeat 1.00000 0.99978 1.00022 1.09715
+ab gcc rss indexed new 1.00066 0.99975 1.00071 1.04978
+ab gcc rss indexed repeat 1.00000 0.99967 1.00214 1.04940
+ab gcc rss self new 1.00066 1.00066 1.00066 1.09876
+ab gcc rss self repeat 1.00000 1.00000 1.00000 1.09803
+ab gcc rss locals new 1.00051 1.00029 1.00100 1.03972
+ab gcc rss locals repeat 1.00000 0.99942 1.00033 1.03910
+ab gcc rss localModule new 1.00044 1.00044 1.00044 1.10144
+ab gcc rss localModule repeat 1.00044 1.00044 1.00044 1.10144
+ab gcc rss results new 1.00052 1.00028 1.01129 1.04567
+ab gcc rss results repeat 1.00000 0.99967 1.00057 1.04520
+ab gcc rss resultModule new 1.00044 1.00044 1.00044 1.10468
+ab gcc rss resultModule repeat 1.00022 1.00022 1.00022 1.10444
+ab gcc rss valueForms new 1.00061 1.00029 1.00100 1.03358
+ab gcc rss valueForms repeat 1.00000 0.99967 1.01063 1.03836
+ab gcc rss valueModule new 1.00022 1.00022 1.00022 1.10704
+ab gcc rss valueModule repeat 0.99978 0.99978 0.99978 1.10656
+ab gcc rss arrayForms new 1.00066 1.00029 1.00081 1.03900
+ab gcc rss arrayForms repeat 1.00000 0.99971 1.00000 1.03836
+ab gcc rss arrayModule new 0.99978 0.99978 0.99978 1.10045
+ab gcc rss arrayModule repeat 1.00022 1.00022 1.00022 1.10093
+ab gcc rss methodForms new 1.00066 0.99892 1.00100 1.04554
+ab gcc rss methodForms repeat 1.00000 0.99810 1.00000 1.04473
+ab gcc rss methodModule new 1.00064 1.00064 1.00064 1.10120
+ab gcc rss methodModule repeat 1.00000 1.00000 1.00000 1.10049
+ab gcc rss recordForms new 1.00066 0.99739 1.00100 1.03358
+ab gcc rss recordForms repeat 1.00000 0.99739 1.00033 1.03309
+ab gcc rss recordModule new 1.00042 1.00042 1.00042 1.10367
+ab gcc rss recordModule repeat 1.00000 1.00000 1.00000 1.10320
+ab gcc rss generator new 1.00049 1.00049 1.00049 1.16459
+ab gcc rss generator repeat 1.00000 1.00000 1.00000 1.16401
+ab clang time base new 1.02188 0.57918 1.72327 0.94623
+ab clang time base repeat 1.15809 0.63492 3.48208 1.05370
+ab clang time six new 1.07140 0.62608 1.90157 0.90066
+ab clang time six repeat 1.04297 0.85464 1.26525 1.00652
+ab clang time outside new 1.06655 0.89311 1.23999 -
+ab clang time outside repeat 1.24632 1.17798 1.31465 -
+ab clang time generated new 1.02134 0.63057 1.67255 0.96232
+ab clang time generated repeat 1.00926 0.51023 1.77238 0.96530
+ab clang time fields new 1.01323 0.86323 1.30485 1.00573
+ab clang time fields repeat 0.97528 0.89056 1.08932 0.98939
+ab clang time parameters new 1.04953 0.72425 2.63005 0.84781
+ab clang time parameters repeat 1.04090 0.61803 1.60863 0.79400
+ab clang time modules new 0.77498 0.43745 1.11251 1.01970
+ab clang time modules repeat 1.10323 0.70376 1.50270 1.52502
+ab clang time indexed new 1.07901 0.74342 1.65479 0.91420
+ab clang time indexed repeat 1.16709 0.90248 1.57613 0.96403
+ab clang time self new 1.00239 1.00239 1.00239 0.70888
+ab clang time self repeat 1.23269 1.23269 1.23269 0.87175
+ab clang time locals new 1.01472 0.73387 1.75444 0.96245
+ab clang time locals repeat 1.09360 0.72112 1.43411 0.95451
+ab clang time localModule new 0.88727 0.88727 0.88727 0.81141
+ab clang time localModule repeat 1.19603 1.19603 1.19603 1.09377
+ab clang time results new 1.04769 0.66756 1.77205 1.03779
+ab clang time results repeat 1.03552 0.78387 1.58515 0.99579
+ab clang time resultModule new 1.37924 1.37924 1.37924 1.25992
+ab clang time resultModule repeat 1.04198 1.04198 1.04198 0.95184
+ab clang time valueForms new 1.06777 0.80191 1.38946 1.17974
+ab clang time valueForms repeat 1.03837 0.61981 1.10294 1.06592
+ab clang time valueModule new 0.86270 0.86270 0.86270 0.69288
+ab clang time valueModule repeat 1.29468 1.29468 1.29468 1.03982
+ab clang time arrayForms new 1.01837 0.85275 2.25685 0.94262
+ab clang time arrayForms repeat 1.06199 0.76124 2.23030 0.93974
+ab clang time arrayModule new 1.02577 1.02577 1.02577 0.90585
+ab clang time arrayModule repeat 1.14099 1.14099 1.14099 1.00760
+ab clang time methodForms new 0.96846 0.69981 1.31079 1.03556
+ab clang time methodForms repeat 0.87928 0.60157 3.00681 0.97374
+ab clang time methodModule new 1.05624 1.05624 1.05624 1.78490
+ab clang time methodModule repeat 0.96109 0.96109 0.96109 1.62411
+ab clang time recordForms new 0.98200 0.95656 1.89475 1.05749
+ab clang time recordForms repeat 1.07248 0.82950 1.59915 1.00212
+ab clang time recordModule new 1.05604 1.05604 1.05604 1.12555
+ab clang time recordModule repeat 1.35017 1.35017 1.35017 1.43905
+ab clang time generator new 0.78074 0.78074 0.78074 0.47654
+ab clang time generator repeat 0.87124 0.87124 0.87124 0.53178
+ab clang rss base new 1.00066 1.00016 1.00263 1.05386
+ab clang rss base repeat 0.99988 0.99161 1.00503 1.05282
+ab clang rss six new 1.00081 1.00065 1.01117 1.02872
+ab clang rss six repeat 1.00000 0.99967 1.00033 1.02268
+ab clang rss outside new 1.00066 1.00066 1.00066 -
+ab clang rss outside repeat 0.99983 0.99967 1.00000 -
+ab clang rss generated new 1.00066 1.00000 1.00408 1.03448
+ab clang rss generated repeat 1.00000 0.99949 1.01063 1.03363
+ab clang rss fields new 1.00064 1.00028 1.00077 1.03903
+ab clang rss fields repeat 0.99987 0.99967 1.00033 1.03836
+ab clang rss parameters new 1.00066 1.00000 1.01148 1.03360
+ab clang rss parameters repeat 1.00000 0.99948 1.00029 1.02717
+ab clang rss modules new 1.00056 1.00045 1.00067 1.09789
+ab clang rss modules repeat 1.00000 1.00000 1.00000 1.09728
+ab clang rss indexed new 1.00066 1.00025 1.00076 1.05001
+ab clang rss indexed repeat 1.00000 0.99967 1.00033 1.04967
+ab clang rss self new 1.00022 1.00022 1.00022 1.09827
+ab clang rss self repeat 1.00000 1.00000 1.00000 1.09803
+ab clang rss locals new 1.00066 1.00029 1.00099 1.03974
+ab clang rss locals repeat 1.00000 0.99971 1.00375 1.03893
+ab clang rss localModule new 1.00044 1.00044 1.00044 1.10192
+ab clang rss localModule repeat 0.99956 0.99956 0.99956 1.10095
+ab clang rss results new 1.00066 1.00046 1.00115 1.04599
+ab clang rss results repeat 1.00014 0.99967 1.00056 1.04505
+ab clang rss resultModule new 1.00087 1.00087 1.00087 1.10516
+ab clang rss resultModule repeat 1.00022 1.00022 1.00022 1.10444
+ab clang rss valueForms new 1.00051 1.00033 1.00099 1.03345
+ab clang rss valueForms repeat 1.00000 0.99967 1.01029 1.03820
+ab clang rss valueModule new 1.00065 1.00065 1.00065 1.10728
+ab clang rss valueModule repeat 1.00022 1.00022 1.00022 1.10680
+ab clang rss arrayForms new 1.00062 1.00033 1.00081 1.03900
+ab clang rss arrayForms repeat 1.00000 1.00000 1.00081 1.03852
+ab clang rss arrayModule new 1.00043 1.00043 1.00043 1.10165
+ab clang rss arrayModule repeat 1.00000 1.00000 1.00000 1.10117
+ab clang rss methodForms new 1.00066 1.00054 1.01129 1.04537
+ab clang rss methodForms repeat 0.99974 0.99901 1.00029 1.04422
+ab clang rss methodModule new 1.00021 1.00021 1.00021 1.10096
+ab clang rss methodModule repeat 0.99979 0.99979 0.99979 1.10049
+ab clang rss recordForms new 1.00066 0.99971 1.00204 1.03341
+ab clang rss recordForms repeat 1.00000 0.99971 1.00102 1.03309
+ab clang rss recordModule new 0.99958 0.99958 0.99958 1.10390
+ab clang rss recordModule repeat 0.99873 0.99873 0.99873 1.10297
+ab clang rss generator new 1.00016 1.00016 1.00016 1.16440
+ab clang rss generator repeat 0.99967 0.99967 0.99967 1.16382
+ba gcc time base new 0.90030 0.50825 1.43701 1.00638
+ba gcc time base repeat 1.01760 0.52084 1.79674 1.04003
+ba gcc time six new 0.99005 0.81892 1.17995 0.94788
+ba gcc time six repeat 0.98499 0.88277 1.08947 0.97896
+ba gcc time outside new 0.84691 0.49504 1.19879 -
+ba gcc time outside repeat 0.70777 0.56822 0.84731 -
+ba gcc time generated new 1.03396 0.64442 1.49958 1.03403
+ba gcc time generated repeat 0.90577 0.66403 1.67851 0.94948
+ba gcc time fields new 0.93978 0.81926 1.01953 0.89982
+ba gcc time fields repeat 1.09389 0.88775 1.65492 1.16676
+ba gcc time parameters new 1.03256 0.80913 1.43733 1.15402
+ba gcc time parameters repeat 1.03037 0.85558 1.34160 1.15503
+ba gcc time modules new 0.87850 0.66995 1.08706 0.60307
+ba gcc time modules repeat 0.92098 0.64510 1.19686 0.63319
+ba gcc time indexed new 0.97031 0.74226 1.34083 1.09410
+ba gcc time indexed repeat 0.82969 0.67723 1.12292 0.95108
+ba gcc time self new 0.92907 0.92907 0.92907 0.82057
+ba gcc time self repeat 1.07147 1.07147 1.07147 0.94635
+ba gcc time locals new 0.97392 0.47112 1.12931 0.93428
+ba gcc time locals repeat 0.93295 0.57300 1.03362 0.91572
+ba gcc time localModule new 0.93267 0.93267 0.93267 0.81368
+ba gcc time localModule repeat 1.19855 1.19855 1.19855 1.04564
+ba gcc time results new 1.03941 0.53918 1.76665 1.02393
+ba gcc time results repeat 0.93531 0.54556 1.60452 0.97332
+ba gcc time resultModule new 0.72443 0.72443 0.72443 0.82374
+ba gcc time resultModule repeat 0.88504 0.88504 0.88504 1.00637
+ba gcc time valueForms new 1.06720 0.96891 1.32881 1.05456
+ba gcc time valueForms repeat 1.07528 0.87370 2.24035 1.06835
+ba gcc time valueModule new 1.71000 1.71000 1.71000 1.51813
+ba gcc time valueModule repeat 0.90316 0.90316 0.90316 0.80182
+ba gcc time arrayForms new 0.99243 0.49570 1.32367 0.97748
+ba gcc time arrayForms repeat 1.10499 0.65008 1.83968 1.18577
+ba gcc time arrayModule new 0.99061 0.99061 0.99061 0.72547
+ba gcc time arrayModule repeat 0.98019 0.98019 0.98019 0.71784
+ba gcc time methodForms new 1.04074 0.76231 1.10496 0.84659
+ba gcc time methodForms repeat 1.20346 0.96848 1.78554 1.05208
+ba gcc time methodModule new 1.28653 1.28653 1.28653 0.83497
+ba gcc time methodModule repeat 1.45962 1.45962 1.45962 0.94731
+ba gcc time recordForms new 1.10657 0.68509 1.96605 0.98651
+ba gcc time recordForms repeat 1.03335 0.54122 1.38767 0.98922
+ba gcc time recordModule new 0.56866 0.56866 0.56866 0.38629
+ba gcc time recordModule repeat 0.68941 0.68941 0.68941 0.46830
+ba gcc time generator new 0.73238 0.73238 0.73238 0.64669
+ba gcc time generator repeat 1.20872 1.20872 1.20872 1.06730
+ba gcc rss base new 1.00064 1.00022 1.00216 1.05343
+ba gcc rss base repeat 1.00000 0.99974 1.00144 1.05284
+ba gcc rss six new 1.00065 0.98992 1.00099 1.02335
+ba gcc rss six repeat 1.00000 1.00000 1.00033 1.02788
+ba gcc rss outside new 1.00083 1.00066 1.00100 -
+ba gcc rss outside repeat 1.00000 1.00000 1.00000 -
+ba gcc rss generated new 1.00066 0.99014 1.00307 1.03431
+ba gcc rss generated repeat 1.00000 0.98948 1.00259 1.03361
+ba gcc rss fields new 1.00033 1.00026 1.00066 1.03903
+ba gcc rss fields repeat 0.99971 0.99967 1.00033 1.03836
+ba gcc rss parameters new 1.00057 1.00026 1.01084 1.03343
+ba gcc rss parameters repeat 0.99986 0.99936 1.00000 1.02700
+ba gcc rss modules new 1.00405 1.00067 1.00742 1.10199
+ba gcc rss modules repeat 1.00550 1.00381 1.00720 1.10359
+ba gcc rss indexed new 1.00056 0.99545 1.00099 1.04488
+ba gcc rss indexed repeat 1.00000 0.99545 1.00033 1.04401
+ba gcc rss self new 1.00044 1.00044 1.00044 1.09874
+ba gcc rss self repeat 0.99978 0.99978 0.99978 1.09801
+ba gcc rss locals new 1.00066 1.00029 1.00116 1.03972
+ba gcc rss locals repeat 1.00000 0.99971 1.00033 1.03908
+ba gcc rss localModule new 1.00088 1.00088 1.00088 1.10165
+ba gcc rss localModule repeat 1.00022 1.00022 1.00022 1.10092
+ba gcc rss results new 1.00066 1.00028 1.00092 1.04552
+ba gcc rss results repeat 1.00012 0.99967 1.00033 1.04520
+ba gcc rss resultModule new 1.00044 1.00044 1.00044 1.10492
+ba gcc rss resultModule repeat 0.99978 0.99978 0.99978 1.10420
+ba gcc rss valueForms new 1.00066 1.00029 1.00087 1.03341
+ba gcc rss valueForms repeat 1.00000 0.99971 1.00029 1.03277
+ba gcc rss valueModule new 1.00044 1.00044 1.00044 1.10731
+ba gcc rss valueModule repeat 1.00022 1.00022 1.00022 1.10707
+ba gcc rss arrayForms new 1.00054 1.00029 1.00099 1.03917
+ba gcc rss arrayForms repeat 1.00000 0.99946 1.00033 1.03883
+ba gcc rss arrayModule new 1.00065 1.00065 1.00065 1.10165
+ba gcc rss arrayModule repeat 0.99978 0.99978 0.99978 1.10069
+ba gcc rss methodForms new 1.00066 1.00029 1.00109 1.04537
+ba gcc rss methodForms repeat 1.00000 0.99967 1.00082 1.04473
+ba gcc rss methodModule new 1.00043 1.00043 1.00043 1.10071
+ba gcc rss methodModule repeat 1.00043 1.00043 1.00043 1.10071
+ba gcc rss recordForms new 1.00093 1.00058 1.00145 1.03373
+ba gcc rss recordForms repeat 1.00000 0.99913 1.00026 1.03277
+ba gcc rss recordModule new 1.00021 1.00021 1.00021 1.10367
+ba gcc rss recordModule repeat 1.00000 1.00000 1.00000 1.10343
+ba gcc rss generator new 1.00066 1.00066 1.00066 1.16437
+ba gcc rss generator repeat 1.00016 1.00016 1.00016 1.16379
+ba clang time base new 0.97931 0.55242 1.68659 0.92112
+ba clang time base repeat 0.99793 0.50678 2.18772 0.95365
+ba clang time six new 0.93651 0.78437 1.34500 0.86787
+ba clang time six repeat 0.96413 0.76595 1.11414 1.04164
+ba clang time outside new 1.09131 0.96714 1.21547 -
+ba clang time outside repeat 1.06316 0.94629 1.18003 -
+ba clang time generated new 1.00801 0.69578 1.29559 0.95613
+ba clang time generated repeat 0.97305 0.48952 1.73238 1.00264
+ba clang time fields new 0.91111 0.82070 1.02012 0.80598
+ba clang time fields repeat 1.13281 0.82383 1.56363 0.95869
+ba clang time parameters new 1.07628 0.57762 1.51043 1.10559
+ba clang time parameters repeat 1.12046 0.73964 1.42142 1.25157
+ba clang time modules new 1.19195 1.01189 1.37201 0.63578
+ba clang time modules repeat 1.21536 0.93354 1.49717 0.65552
+ba clang time indexed new 0.96444 0.66589 1.68573 0.94832
+ba clang time indexed repeat 0.94219 0.51896 2.09716 1.08535
+ba clang time self new 0.82189 0.82189 0.82189 0.85542
+ba clang time self repeat 0.95697 0.95697 0.95697 0.99600
+ba clang time locals new 0.98396 0.62943 2.11821 0.93101
+ba clang time locals repeat 1.05926 0.61345 2.11972 0.98257
+ba clang time localModule new 0.82230 0.82230 0.82230 0.71034
+ba clang time localModule repeat 1.00518 1.00518 1.00518 0.86832
+ba clang time results new 0.99315 0.47648 1.78461 0.99651
+ba clang time results repeat 0.87164 0.36004 1.06806 0.91500
+ba clang time resultModule new 0.89701 0.89701 0.89701 0.80666
+ba clang time resultModule repeat 0.92293 0.92293 0.92293 0.82997
+ba clang time valueForms new 1.08101 0.80962 2.38550 1.18026
+ba clang time valueForms repeat 1.04141 0.74032 1.36899 1.06794
+ba clang time valueModule new 0.88988 0.88988 0.88988 0.68083
+ba clang time valueModule repeat 1.03767 1.03767 1.03767 0.79389
+ba clang time arrayForms new 0.99935 0.62571 1.21780 0.96353
+ba clang time arrayForms repeat 0.99223 0.69198 3.04703 1.07847
+ba clang time arrayModule new 1.41007 1.41007 1.41007 0.90906
+ba clang time arrayModule repeat 1.01056 1.01056 1.01056 0.65149
+ba clang time methodForms new 1.10903 0.66079 1.36548 1.01068
+ba clang time methodForms repeat 0.98598 0.61619 1.59787 0.83940
+ba clang time methodModule new 0.71661 0.71661 0.71661 0.39608
+ba clang time methodModule repeat 0.55693 0.55693 0.55693 0.30782
+ba clang time recordForms new 0.93624 0.39152 1.12532 0.88459
+ba clang time recordForms repeat 1.05368 0.91300 1.34013 1.02689
+ba clang time recordModule new 0.99544 0.99544 0.99544 0.57231
+ba clang time recordModule repeat 0.98282 0.98282 0.98282 0.56505
+ba clang time generator new 0.73921 0.73921 0.73921 0.65098
+ba clang time generator repeat 0.81632 0.81632 0.81632 0.71889
+ba clang rss base new 1.00064 1.00030 1.00646 1.05356
+ba clang rss base repeat 1.00000 0.99978 1.00596 1.05327
+ba clang rss six new 1.00065 1.00032 1.00164 1.02319
+ba clang rss six repeat 1.00016 0.99968 1.00132 1.02273
+ba clang rss outside new 1.00066 1.00066 1.00066 -
+ba clang rss outside repeat 1.00000 1.00000 1.00000 -
+ba clang rss generated new 1.00051 0.99014 1.00408 1.03431
+ba clang rss generated repeat 1.00000 0.98916 1.00321 1.03345
+ba clang rss fields new 1.00066 1.00051 1.00099 1.03920
+ba clang rss fields repeat 1.00013 0.99967 1.00580 1.03836
+ba clang rss parameters new 1.00066 1.00029 1.01084 1.03327
+ba clang rss parameters repeat 1.00000 1.00000 1.00032 1.02733
+ba clang rss modules new 0.99765 0.99486 1.00045 1.09804
+ba clang rss modules repeat 0.99866 0.99709 1.00022 1.09915
+ba clang rss indexed new 1.00066 1.00000 1.00076 1.04445
+ba clang rss indexed repeat 1.00000 0.99950 1.00033 1.04401
+ba clang rss self new 1.00044 1.00044 1.00044 1.09849
+ba clang rss self repeat 1.00000 1.00000 1.00000 1.09801
+ba clang rss locals new 1.00062 0.99495 1.00100 1.03972
+ba clang rss locals repeat 1.00000 0.99583 1.00033 1.03908
+ba clang rss localModule new 1.00044 1.00044 1.00044 1.10141
+ba clang rss localModule repeat 0.99978 0.99978 0.99978 1.10068
+ba clang rss results new 1.00067 1.00066 1.00115 1.04582
+ba clang rss results repeat 1.00000 0.98948 1.00645 1.04488
+ba clang rss resultModule new 1.00066 1.00066 1.00066 1.10492
+ba clang rss resultModule repeat 1.00000 1.00000 1.00000 1.10420
+ba clang rss valueForms new 1.00062 0.99047 1.00087 1.03373
+ba clang rss valueForms repeat 1.00000 0.98948 1.00028 1.03277
+ba clang rss valueModule new 1.00044 1.00044 1.00044 1.10731
+ba clang rss valueModule repeat 1.00022 1.00022 1.00022 1.10707
+ba clang rss arrayForms new 1.00066 1.00027 1.00178 1.03932
+ba clang rss arrayForms repeat 1.00000 0.99967 1.00054 1.03852
+ba clang rss arrayModule new 1.00065 1.00065 1.00065 1.10141
+ba clang rss arrayModule repeat 1.00000 1.00000 1.00000 1.10069
+ba clang rss methodForms new 1.00066 0.99943 1.00694 1.04491
+ba clang rss methodForms repeat 1.00000 0.99971 1.00694 1.04473
+ba clang rss methodModule new 1.00021 1.00021 1.00021 1.10071
+ba clang rss methodModule repeat 0.99979 0.99979 0.99979 1.10024
+ba clang rss recordForms new 1.00066 1.00000 1.00100 1.03358
+ba clang rss recordForms repeat 1.00000 0.99971 1.00033 1.03309
+ba clang rss recordModule new 1.00042 1.00042 1.00042 1.10390
+ba clang rss recordModule repeat 1.00000 1.00000 1.00000 1.10343
+ba clang rss generator new 1.00033 1.00033 1.00033 1.16437
+ba clang rss generator repeat 0.99984 0.99984 0.99984 1.16379
+exceeded 349
+ab gcc time text/program new 3.198873235789273
+ab gcc time text/lib1024 new 1.537011217440606
+ab gcc time text/early new 1.4294125159214746
+ab gcc time text/escaped new 1.8057212067948811
+ab gcc time text/binder new 2.0054902849127694
+ab gcc time text/order new 1.202438161944229
+ab gcc time group/base new 1.102664251078881
+ab gcc time text/program repeat 1.1321983727749987
+ab gcc time text/escaped repeat 1.6538071832388153
+ab gcc time text/order repeat 1.4811537152585776
+ab gcc time text/emit repeat 1.4243729327464774
+ab gcc time text/bind2 new 3.2427717591512892
+ab gcc time text/bind2 repeat 2.0445543810494127
+ab gcc time text/outside-while new 1.8223459799450676
+ab gcc time group/outside new 1.40941366868278
+ab gcc time text/outside-while repeat 1.3051502707531364
+ab gcc time group/outside repeat 1.1919072334429255
+ab gcc time text/empty16 new 1.290319872811243
+ab gcc time text/borrow16 new 1.9990179984224588
+ab gcc time text/calls16 new 1.2763714979262877
+ab gcc time text/alias16 new 1.1512428955187117
+ab gcc time text/late16 new 1.2305072037033276
+ab gcc time text/borrow512 new 1.172885501827769
+ab gcc time text/alias512 new 1.1431598118873398
+ab gcc time text/empty16 repeat 1.131587872137281
+ab gcc time text/lookup16 repeat 1.6022662125738734
+ab gcc time text/borrow16 repeat 1.4443201487519288
+ab gcc time text/calls512 repeat 1.6830458721584667
+ab gcc time text/alias512 repeat 1.1838990070630542
+ab gcc time text/late512 repeat 1.5544800720809926
+ab gcc time text/mixed16 new 1.2693322867038301
+ab gcc time text/unused16 new 1.5502606376924937
+ab gcc time text/unused512 new 1.5168342987254324
+ab gcc time group/fields new 1.1394111553304935
+ab gcc time text/mixed16 repeat 1.30345058628912
+ab gcc time text/payload16 repeat 1.124705452311619
+ab gcc time text/payload512 repeat 1.1458140537726904
+ab gcc time group/fields repeat 1.0993592088385382
+ab gcc time text/unusedParam16 new 1.327109665625855
+ab gcc time text/unusedParam512 repeat 1.3394588854651588
+ab gcc time text/paramModule new 1.1096298044281239
+ab gcc time text/paramModule repeat 1.2305802535383614
+ab gcc time text/writeIndex512 new 1.180680461760118
+ab gcc time text/copyIndex512 new 1.2681776053357623
+ab gcc time text/nestedIndex16 repeat 1.2129019348905843
+ab gcc time text/nestedIndex512 repeat 1.1712810830130287
+ab gcc time text/indexedModule new 1.2224009920143617
+ab gcc time group/self new 1.2224009920143617
+ab gcc time group/self repeat 1.0867936972028838
+ab gcc time text/readLet16 new 1.184106586739624
+ab gcc time text/readLet512 new 1.1647043174528915
+ab gcc time text/writeLet512 new 1.6562303278176724
+ab gcc time text/nestedLet512 repeat 1.1444880211665869
+ab gcc time text/letModule new 1.2567322948505362
+ab gcc time group/localModule new 1.2567322948505362
+ab gcc time text/letModule repeat 1.3478537329274132
+ab gcc time group/localModule repeat 1.3478537329274132
+ab gcc time text/readResult16 new 1.269160548382087
+ab gcc time text/readResult512 new 1.7652556650677236
+ab gcc time text/writeResult512 new 1.4244619462637154
+ab gcc time text/nestedResult512 new 1.2966159380101674
+ab gcc time group/results new 1.1589912298558824
+ab gcc time text/readResult16 repeat 1.362143123658769
+ab gcc time text/readResult512 repeat 1.11416193400153
+ab gcc time text/nestedResult512 repeat 1.1807666911263457
+ab gcc time text/valueForm2_16 repeat 1.2169217455663746
+ab gcc time text/valueForm3_16 repeat 1.4054256106341874
+ab gcc time text/valueForm3_512 repeat 1.1378208415678486
+ab gcc time text/arrayForm1_16 new 1.1671036371171029
+ab gcc time text/arrayForm4_16 new 1.304289411164118
+ab gcc time text/arrayForm1_16 repeat 1.197737149098545
+ab gcc time text/arrayForm4_16 repeat 1.4203186221201416
+ab gcc time text/methodForm4_16 new 1.2196617852274116
+ab gcc time text/methodForm1_512 new 1.6061998980123602
+ab gcc time text/methodForm2_512 new 1.6624803997633244
+ab gcc time text/methodForm3_512 new 1.1141527824928839
+ab gcc time text/methodForm4_512 new 1.117469667142106
+ab gcc time group/methodForms new 1.115811224817495
+ab gcc time text/methodForm1_16 repeat 1.7799515600278903
+ab gcc time text/methodForm4_16 repeat 1.1831608080916685
+ab gcc time text/methodForm1_512 repeat 1.5595411956230507
+ab gcc time group/methodForms repeat 1.0921732644631574
+ab gcc time group/methodModule new 1.0663258967063145
+ab gcc time text/methodModule repeat 1.2989459759126827
+ab gcc time group/methodModule repeat 1.2989459759126827
+ab gcc time text/recordForm3_16 new 1.1603760386132864
+ab gcc time text/recordForm2_16 repeat 1.1099350093055158
+ab gcc time text/recordForm3_16 repeat 1.2031213436571082
+ab gcc time group/recordModule repeat 1.0532047698153792
+ab gcc time group/generator repeat 1.4243729327464774
+ab clang time text/small new 1.3758291550094923
+ab clang time text/program new 1.1442823705421794
+ab clang time text/early new 1.1871660585761796
+ab clang time text/bad4096 new 1.1270293550809773
+ab clang time text/binder new 1.723265246741032
+ab clang time text/small repeat 1.301705444764276
+ab clang time text/self repeat 1.1148847332598952
+ab clang time text/lib64 repeat 3.4820816632001628
+ab clang time text/lib1024 repeat 1.6406538328876534
+ab clang time text/early repeat 1.2241034393571197
+ab clang time text/escaped repeat 1.881649945935715
+ab clang time text/binder repeat 1.2012989083684225
+ab clang time group/base repeat 1.1580918208141588
+ab clang time text/bind2 new 1.9015746824454167
+ab clang time group/six new 1.0714022286716005
+ab clang time text/cache repeat 1.1152863857585447
+ab clang time text/tree repeat 1.2652470751620901
+ab clang time text/outside-while new 1.239991278389304
+ab clang time group/outside new 1.0665498768687316
+ab clang time text/outside-if repeat 1.314647125761788
+ab clang time text/outside-while repeat 1.1779837345967348
+ab clang time group/outside repeat 1.2463154301792614
+ab clang time text/borrow16 new 1.6725473955398478
+ab clang time text/wide16 new 1.1915624266805567
+ab clang time text/lookup512 new 1.150942154769818
+ab clang time text/wide128 new 1.1696645878784686
+ab clang time text/alias512 new 1.1033976986614231
+ab clang time text/lookup16 repeat 1.182404663576734
+ab clang time text/wrong16 repeat 1.1076376019919476
+ab clang time text/empty512 repeat 1.7723758603473605
+ab clang time text/lookup512 repeat 1.120297075690142
+ab clang time text/calls512 repeat 1.574157087403659
+ab clang time text/alias512 repeat 1.2004223844912758
+ab clang time text/mixed16 new 1.3048502231987096
+ab clang time text/writeParam16 new 1.102173950554996
+ab clang time text/wideParam16 new 2.6300452068341675
+ab clang time text/writeParam512 new 1.3139054841237554
+ab clang time text/writeParam16 repeat 1.1818029586958096
+ab clang time text/wideParam16 repeat 1.6086282114166672
+ab clang time text/paramModule new 1.1125133664138134
+ab clang time text/paramModule repeat 1.5027011561631949
+ab clang time group/modules repeat 1.103230189664371
+ab clang time text/readIndex512 new 1.1257486105542507
+ab clang time text/writeIndex512 new 1.296023013883369
+ab clang time text/copyIndex512 new 1.6547886598417942
+ab clang time group/indexed new 1.079010035041529
+ab clang time text/readIndex16 repeat 1.1252492563652707
+ab clang time text/writeIndex16 repeat 1.140919910454778
+ab clang time text/copyIndex16 repeat 1.1932620217649397
+ab clang time text/readIndex512 repeat 1.2196319155358935
+ab clang time text/writeIndex512 repeat 1.3057450449113568
+ab clang time text/copyIndex512 repeat 1.5761318579331365
+ab clang time group/indexed repeat 1.1670909661098587
+ab clang time text/indexedModule repeat 1.2326930933121476
+ab clang time group/self repeat 1.2326930933121476
+ab clang time text/readLet512 new 1.7544396923602557
+ab clang time text/typedLet512 new 1.166237146434379
+ab clang time text/readLet16 repeat 1.1519666055995488
+ab clang time text/typedLet16 repeat 1.1435242803115726
+ab clang time text/readLet512 repeat 1.2826778908660283
+ab clang time text/typedLet512 repeat 1.4341110549423215
+ab clang time group/locals repeat 1.0935987032808268
+ab clang time text/letModule repeat 1.1960299885822172
+ab clang time group/localModule repeat 1.1960299885822172
+ab clang time text/nestedResult16 new 1.4199999464857391
+ab clang time text/readResult512 new 1.7720521347368126
+ab clang time text/nestedResult16 repeat 1.2393772030895018
+ab clang time text/writeResult512 repeat 1.5851465772431066
+ab clang time text/resultModule new 1.3792383497235583
+ab clang time group/resultModule new 1.3792383497235583
+ab clang time text/valueForm3_16 new 1.3894580364277278
+ab clang time text/valueForm4_16 new 1.2528384711616032
+ab clang time text/valueForm2_512 new 1.1011857749572869
+ab clang time text/valueForm4_512 new 1.1703317184783373
+ab clang time group/valueForms new 1.067771397217966
+ab clang time text/valueForm3_16 repeat 1.1029381709484471
+ab clang time text/valueForm4_16 repeat 1.1013912686237257
+ab clang time text/valueModule repeat 1.2946769216698815
+ab clang time group/valueModule repeat 1.2946769216698815
+ab clang time text/arrayForm2_16 new 2.2568483905425376
+ab clang time text/arrayForm4_16 new 1.1061651333511653
+ab clang time text/arrayForm4_512 new 1.1561998803985114
+ab clang time text/arrayForm1_16 repeat 2.230301456562732
+ab clang time text/arrayForm4_16 repeat 2.025979713607543
+ab clang time group/arrayForms repeat 1.0619923530529352
+ab clang time text/arrayModule repeat 1.1409909984066327
+ab clang time group/arrayModule repeat 1.1409909984066327
+ab clang time text/methodForm2_16 new 1.2881045738478314
+ab clang time text/methodForm2_512 new 1.3107850596256856
+ab clang time text/methodForm3_512 new 1.162556124849205
+ab clang time text/methodForm2_16 repeat 3.0068085237421736
+ab clang time group/methodModule new 1.0562408955194031
+ab clang time text/recordForm1_16 new 1.8947453002401724
+ab clang time text/recordForm4_512 new 1.3322718067402537
+ab clang time text/recordForm1_16 repeat 1.5991543320161499
+ab clang time text/recordForm2_16 repeat 1.546048486314263
+ab clang time text/recordForm4_16 repeat 1.1281321608482704
+ab clang time text/recordForm2_512 repeat 1.138044291826077
+ab clang time group/recordForms repeat 1.0724831835342132
+ab clang time group/recordModule new 1.0560370175413496
+ab clang time text/recordModule repeat 1.3501694609037764
+ab clang time group/recordModule repeat 1.3501694609037764
+ba gcc time text/program new 1.1709731554106584
+ba gcc time text/lib64 new 1.4370136393910102
+ba gcc time text/chain new 1.3698723491598006
+ba gcc time text/lib64 repeat 1.2688373652040383
+ba gcc time text/lib1024 repeat 1.7967439609959885
+ba gcc time text/emit repeat 1.208717865569671
+ba gcc time text/bind2 new 1.179945259880759
+ba gcc time text/outside-while new 1.1987885115367178
+ba gcc time text/borrow16 new 1.2341167216465405
+ba gcc time text/calls16 new 1.1061471048603566
+ba gcc time text/alias16 new 1.2714833042025795
+ba gcc time text/empty512 new 1.2014075004572324
+ba gcc time text/wrong512 new 1.4995757800988692
+ba gcc time text/alias512 repeat 1.6785089205756762
+ba gcc time text/unused16 repeat 1.2588313060103549
+ba gcc time text/mixed512 repeat 1.1134287282275754
+ba gcc time text/payload512 repeat 1.6549238638505837
+ba gcc time group/fields repeat 1.0938899812697653
+ba gcc time text/wideParam16 new 1.1619994544397416
+ba gcc time text/writeParam512 new 1.4373319115685854
+ba gcc time text/wideParam512 new 1.1159133193709119
+ba gcc time text/unusedParam512 new 1.1641282631047176
+ba gcc time text/unusedParam16 repeat 1.3415952928154067
+ba gcc time text/writeParam512 repeat 1.2653696759230006
+ba gcc time text/wideParam512 repeat 1.1437282393014916
+ba gcc time text/memberModule repeat 1.1968632572206612
+ba gcc time text/readIndex16 new 1.3408328739324737
+ba gcc time text/writeIndex512 new 1.299485262277012
+ba gcc time text/writeIndex512 repeat 1.1229161658776605
+ba gcc time group/self repeat 1.071472222969556
+ba gcc time text/readLet16 new 1.1293075184406156
+ba gcc time text/typedLet16 new 1.1247719789568065
+ba gcc time text/letModule repeat 1.1985474741651074
+ba gcc time group/localModule repeat 1.1985474741651074
+ba gcc time text/readResult512 new 1.766651898548711
+ba gcc time text/nestedResult512 new 1.7188349844150808
+ba gcc time text/readResult512 repeat 1.6045162931379384
+ba gcc time text/nestedResult512 repeat 1.5158627685205839
+ba gcc time text/valueForm1_16 new 1.165088132826918
+ba gcc time text/valueForm4_512 new 1.3288091592941087
+ba gcc time group/valueForms new 1.067199610348843
+ba gcc time text/valueForm1_16 repeat 1.1463310777115272
+ba gcc time text/valueForm3_16 repeat 1.3386531994230069
+ba gcc time text/valueForm4_16 repeat 1.261453355286818
+ba gcc time text/valueForm4_512 repeat 2.24034723867871
+ba gcc time group/valueForms repeat 1.0752805279027908
+ba gcc time text/valueModule new 1.7099996822507924
+ba gcc time group/valueModule new 1.7099996822507924
+ba gcc time text/arrayForm3_512 new 1.2757658745098615
+ba gcc time text/arrayForm4_512 new 1.323673111710999
+ba gcc time text/arrayForm1_16 repeat 1.2053461115223472
+ba gcc time text/arrayForm2_16 repeat 1.4828852174179992
+ba gcc time text/arrayForm3_16 repeat 1.839682453773718
+ba gcc time text/arrayForm1_512 repeat 1.2877981613563096
+ba gcc time group/arrayForms repeat 1.1049926190581
+ba gcc time text/methodForm2_16 new 1.1049594168950672
+ba gcc time text/methodForm1_16 repeat 1.275144039282696
+ba gcc time text/methodForm2_16 repeat 1.1197288687118412
+ba gcc time text/methodForm3_16 repeat 1.2217271233014153
+ba gcc time text/methodForm1_512 repeat 1.410813080356476
+ba gcc time text/methodForm2_512 repeat 1.1313553550872872
+ba gcc time text/methodForm3_512 repeat 1.7855442188458328
+ba gcc time text/methodForm4_512 repeat 1.18518816338396
+ba gcc time group/methodForms repeat 1.2034576433426878
+ba gcc time text/methodModule new 1.2865251575170908
+ba gcc time group/methodModule new 1.2865251575170908
+ba gcc time text/methodModule repeat 1.4596197113579437
+ba gcc time group/methodModule repeat 1.4596197113579437
+ba gcc time text/recordForm2_16 new 1.1507837059997899
+ba gcc time text/recordForm3_16 new 1.9660477856324776
+ba gcc time text/recordForm1_512 new 1.3354376471790557
+ba gcc time text/recordForm3_512 new 1.1718923153702079
+ba gcc time group/recordForms new 1.1065721046843011
+ba gcc time text/recordForm1_16 repeat 1.387674163145743
+ba gcc time text/recordForm2_16 repeat 1.2317968907062913
+ba gcc time text/recordForm3_16 repeat 1.1745658443162887
+ba gcc time group/generator repeat 1.208717865569671
+ba clang time text/self new 1.2862451429140354
+ba clang time text/program new 1.2877835727367357
+ba clang time text/lib64 new 1.6865942382850043
+ba clang time text/binder new 1.1265073562690728
+ba clang time text/program repeat 2.1877226710201585
+ba clang time text/lib64 repeat 1.6138984104292629
+ba clang time text/binder repeat 1.5097658735822437
+ba clang time text/bind2 new 1.3450045915648623
+ba clang time text/cache repeat 1.1141443439108303
+ba clang time text/world repeat 1.107521778659088
+ba clang time text/outside-if new 1.2154677921841477
+ba clang time group/outside new 1.091306381971323
+ba clang time text/outside-if repeat 1.1800345023733627
+ba clang time group/outside repeat 1.0631641638297542
+ba clang time text/empty16 new 1.1642946570268986
+ba clang time text/calls16 new 1.2222442524114274
+ba clang time text/empty512 new 1.295587705601473
+ba clang time text/calls512 new 1.2038520531868642
+ba clang time text/empty16 repeat 1.7323835887426162
+ba clang time text/calls512 repeat 1.2164313430392542
+ba clang time text/wrong512 repeat 1.1050878804992983
+ba clang time text/wide128 repeat 1.3361470275664171
+ba clang time text/alias512 repeat 1.2787992273141962
+ba clang time text/mixed512 repeat 1.3608046501207591
+ba clang time text/payload512 repeat 1.563628786547401
+ba clang time text/unused512 repeat 1.2545460351034154
+ba clang time group/fields repeat 1.132814837184878
+ba clang time text/writeParam16 new 1.4628609550067602
+ba clang time text/readParam512 new 1.258197120449317
+ba clang time text/wideParam512 new 1.5104344259690783
+ba clang time text/unusedParam512 new 1.154236957569768
+ba clang time group/parameters new 1.0762791759464942
+ba clang time text/readParam16 repeat 1.3163065673158785
+ba clang time text/writeParam16 repeat 1.4214231919371842
+ba clang time text/wideParam16 repeat 1.1939844247622817
+ba clang time text/unusedParam16 repeat 1.3031182192900228
+ba clang time group/parameters repeat 1.1204569611848925
+ba clang time text/memberModule new 1.372005083769944
+ba clang time group/modules new 1.1919498748549375
+ba clang time text/memberModule repeat 1.4971675935004671
+ba clang time group/modules repeat 1.2153550137130136
+ba clang time text/copyIndex16 new 1.6857277852377794
+ba clang time text/nestedIndex512 new 1.386709083012293
+ba clang time text/copyIndex16 repeat 1.2227051512495808
+ba clang time text/readIndex512 repeat 2.0971649971174613
+ba clang time text/copyIndex512 repeat 1.9069586851346305
+ba clang time text/typedLet16 new 2.118209260193089
+ba clang time text/readLet512 new 1.3403301890180261
+ba clang time text/nestedLet16 repeat 1.4421044773242486
+ba clang time text/readLet512 repeat 1.1931865193321525
+ba clang time text/typedLet512 repeat 2.1197240330257086
+ba clang time group/locals repeat 1.0592607969750247
+ba clang time text/nestedResult16 new 1.784605612200772
+ba clang time text/typedResult512 new 1.1227669490909549
+ba clang time text/valueForm2_16 new 1.52904418102481
+ba clang time text/valueForm3_16 new 1.1645550145888148
+ba clang time text/valueForm4_16 new 1.5416662958354315
+ba clang time text/valueForm2_512 new 2.3854983922472486
+ba clang time group/valueForms new 1.0810118211608928
+ba clang time text/valueForm4_16 repeat 1.3689927126564354
+ba clang time text/valueForm2_512 repeat 1.1747587586418022
+ba clang time text/valueForm4_512 repeat 1.1670205432257603
+ba clang time text/arrayForm1_512 new 1.2178035594581613
+ba clang time text/arrayForm2_512 new 1.213523262245868
+ba clang time text/arrayForm4_16 repeat 3.0470258678994564
+ba clang time text/arrayForm2_512 repeat 1.4833649877914052
+ba clang time text/arrayModule new 1.4100728432650238
+ba clang time group/arrayModule new 1.4100728432650238
+ba clang time text/methodForm3_16 new 1.1254148888710411
+ba clang time text/methodForm4_16 new 1.3654818712875643
+ba clang time text/methodForm1_512 new 1.1348801233731303
+ba clang time text/methodForm2_512 new 1.2011664142728458
+ba clang time group/methodForms new 1.1090311970407982
+ba clang time text/methodForm4_16 repeat 1.59787281368465
+ba clang time text/methodForm2_512 repeat 1.398094792815607
+ba clang time text/recordForm4_16 new 1.125315839268038
+ba clang time text/recordForm3_16 repeat 1.3401326534861893
+ba clang time text/recordForm4_16 repeat 1.1740050567048002
+ba clang time text/recordForm4_512 repeat 1.2742613239578262
+ba clang time group/recordForms repeat 1.0536753837155193
