@@ -78,6 +78,27 @@ def element_inputs():
     return texts
 
 
+def results():
+    import result_host
+
+    groups = {**elements().groups, "results": (70, 78), "resultModule": (78, 79)}
+    return Study(29779, 56, groups, result_inputs, result_host, b"fn_result_locals(", "let-results", 70)
+
+
+def result_inputs():
+    import result_cli
+    import result_examples
+
+    texts = element_inputs()
+    for n in (16, 512):
+        for kind, source in zip(("read", "write", "nested", "typed"),
+                                result_examples.shapes(n), strict=True):
+            texts[kind + "Result" + str(n)] = source.encode()
+    texts["resultModule"] = result_cli.module().encode()
+    assert len(set(texts.values())) == len(texts) == 79
+    return texts
+
+
 def schedule(names, rounds, seed=SEED):
     assert len(LABELS) == 7 and (rounds == 1 or rounds > 0 and rounds % 7 == 0)
     for order in ("ab", "ba"):
@@ -218,9 +239,11 @@ if __name__ == "__main__":
     mode.add_argument("--new", type=Path)
     mode.add_argument("--match", type=Path)
     opt.add_argument("--pilot", action="store_true")
-    opt.add_argument("--elements", action="store_true", help="include immutable element copies")
+    variant = opt.add_mutually_exclusive_group()
+    variant.add_argument("--elements", action="store_true", help="include immutable element copies")
+    variant.add_argument("--results", action="store_true", help="also include direct call results")
     args = opt.parse_args()
-    study = elements() if args.elements else INDEXED
+    study = results() if args.results else elements() if args.elements else INDEXED
     rounds = 1 if args.pilot else study.rounds
     if args.new:
         with tempfile.TemporaryDirectory() as work:
