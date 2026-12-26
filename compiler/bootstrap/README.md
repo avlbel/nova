@@ -10,6 +10,8 @@
 
 Для выпуска библиотеки без Python после первой сборки используйте [комплект B4](KIT.md) с отдельной [диагностикой](DIAGNOSTICS.md). Из compiler/bootstrap выполните `bash build_b4.sh "$out/b4"` при существующем рабочем каталоге out, затем `bash "$out/b4/c11.sh" --diagnostics=json < module.nova > lib.c`. Поддержано подмножество для повторной сборки генератора. Ниже перечислены варианты установки с Python.
 
+Для [проверки модуля до генерации C](NATIVE_CHECK.md) соберите из комплекта отдельную команду `bash build_check.sh "$out/b4" "$out/b4-check"`. Проверьте `"$out/b4-check" < module.nova`. Успех профиля B4 даёт статус 0 без вывода, отказ даёт 2 и одну диагностику JSON в stderr. Для полной проверки языка остаётся nova01.py.
+
 Для короткого вопроса об источниках возвращаемой ссылки есть отдельная [команда refs](REFS.md). Из готового комплекта собирается без Python. Вне профиля обязательно обратиться к полному компилятору.
 
 Проверка [цены запроса](REFS_COST.md) по сохранённой серии без повторной сборки — `python3 -S refs_time.py --match refs-results`.
@@ -140,6 +142,8 @@ python3 -S scalar_check.py --smoke
 [Пересборка генератора B5](PROFILE_SEED.md) через method_host.py — `python3 -S profile_seed.py --smoke` для начального шага GCC, `python3 -S profile_seed.py` для шести цепочек.
 
 [Поля литералов и копий элементов](RECORD_FIELDS.md) в record_host.py. Установка в новый каталог через `python3 -S record_host.py "$out/compiler"` после `out=$(mktemp -d)`. Проверки — `python3 -S record_fields.py --smoke`, `python3 -S record_cli.py --smoke`, `python3 -S profile_seed.py --records --smoke`. Для пересчёта пробы и запуска полной серии см. [проверку стоимости](RECORD_COST.md). [Границы на шести других модулях](RECORD_MODULES.md).
+
+[Поля одной копии из вызова или литерала](DIRECT_COPIES.md) в direct_host.py. Установка в новый каталог через `python3 -S direct_host.py out/compiler`. Проверить цели полей через `python3 -S direct_fields.py --smoke`, перехват запасного поиска через `python3 -S direct_strict.py --smoke`.
 
 [Последовательные правки](LET_SEQUENCE.md) проверены в одном загруженном процессе с возвратом к прежнему тексту. Воспроизведение короткой серии — `python3 -S let_sequence.py`. Команда служит для проверки корректности и памяти, не измеряет время.
 
