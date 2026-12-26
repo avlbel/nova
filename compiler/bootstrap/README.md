@@ -133,6 +133,8 @@ python3 -S scalar_check.py --smoke
 
 [Поля через копию параметра структуры](VALUE_FIELDS.md) подключены в value_host.py поверх result_host.py. Проверки — `python3 -S value_fields.py --smoke`, `python3 -S value_cli.py --smoke`. Для пересборки четырьмя путями доступна команда `bash profile_kit.sh value` или `bash profile_kit.sh result` для предыдущего профиля.
 
+[Поля локальных массивов](ARRAY_FIELDS.md) подключены в array_host.py. Проверки — `python3 -S array_fields.py --smoke`, `python3 -S array_cli.py --smoke`, `bash profile_kit.sh array`.
+
 [Последовательные правки](LET_SEQUENCE.md) проверены в одном загруженном процессе с возвратом к прежнему тексту. Воспроизведение короткой серии — `python3 -S let_sequence.py`. Команда служит для проверки корректности и памяти, не измеряет время.
 
 [Правки одного файла](EDITS.md) через edits.py в [#296](https://github.com/avlbel/nova/pull/296) остаются экспериментом. [Ответы совпали](EDITS_METHOD.md), [приёмка не пройдена](EDITS_COST.md) из-за разброса контрольных запусков. Отдельно проверены [чувствительность данных #295 к длине серии измерений](PIPE_BLOCKS.md), [объём JSON в токенах](EDITS_TOKENS.md) и [отображение C у клиента](EDITS_VIEW.md).
