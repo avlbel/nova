@@ -3,8 +3,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 case "${1:-}" in
-    result|value|array) profile=$1 ;;
-    *) echo "usage: bash profile_kit.sh result|value|array" >&2; exit 2 ;;
+    result|value|array|method) profile=$1 ;;
+    *) echo "usage: bash profile_kit.sh result|value|array|method" >&2; exit 2 ;;
 esac
 test "$#" = 1 || exit 2
 out=$(mktemp -d)

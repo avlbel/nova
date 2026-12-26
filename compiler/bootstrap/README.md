@@ -135,6 +135,8 @@ python3 -S scalar_check.py --smoke
 
 [Поля локальных массивов](ARRAY_FIELDS.md) подключены в array_host.py. Проверки — `python3 -S array_fields.py --smoke`, `python3 -S array_cli.py --smoke`, `bash profile_kit.sh array`.
 
+[Поля через методы Pool и Store](METHOD_FIELDS.md) подключены в method_host.py. Проверки — `python3 -S method_fields.py --smoke`, `python3 -S method_cli.py --smoke`, `bash profile_kit.sh method`.
+
 [Последовательные правки](LET_SEQUENCE.md) проверены в одном загруженном процессе с возвратом к прежнему тексту. Воспроизведение короткой серии — `python3 -S let_sequence.py`. Команда служит для проверки корректности и памяти, не измеряет время.
 
 [Правки одного файла](EDITS.md) через edits.py в [#296](https://github.com/avlbel/nova/pull/296) остаются экспериментом. [Ответы совпали](EDITS_METHOD.md), [приёмка не пройдена](EDITS_COST.md) из-за разброса контрольных запусков. Отдельно проверены [чувствительность данных #295 к длине серии измерений](PIPE_BLOCKS.md), [объём JSON в токенах](EDITS_TOKENS.md) и [отображение C у клиента](EDITS_VIEW.md).
