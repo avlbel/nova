@@ -50,9 +50,12 @@ def cycle(root, cc, sanitize):
 
 
 def build(folder, cc="gcc", sanitize=False, *, guards=False, snapshots=False,
-          members=False, parameters=False, indexed=False, elements=False, results=False):
+          members=False, parameters=False, indexed=False, elements=False, results=False,
+          values=False):
     if not __debug__:
         raise RuntimeError("use Python without -O")
+    if values and not results:
+        raise ValueError("value copies require the call result profile")
     if results and not elements:
         raise ValueError("call results require the local element profile")
     if elements and not indexed:
@@ -77,7 +80,11 @@ def build(folder, cc="gcc", sanitize=False, *, guards=False, snapshots=False,
             if snapshots:
                 import snapshot_patch
 
-                if results:
+                if values:
+                    import value_patch
+
+                    parser = value_patch.ordered(base)
+                elif results:
                     import result_patch
 
                     parser = result_patch.ordered(base)

@@ -1,0 +1,13 @@
+files {'accepted': 79, 'new': 440, 'old': 272, 'requests': 910, 'sites': 549, 'touched': 3, 'var': 168}
+ordered {'accepted': 1, 'new': 344, 'old': 344, 'requests': 502, 'sites': 344, 'touched': 0}
+results {'accepted': 1, 'new': 396, 'old': 396, 'requests': 587, 'sites': 396, 'touched': 0}
+values {'accepted': 1, 'new': 405, 'old': 405, 'requests': 604, 'sites': 405, 'touched': 0}
+sites 158ac8590f1623b1db0662c8e1038f65e869d84468e2d0bc5bc4e52c07973693
+added compiler/edit/base/wallet.nova 46
+added compiler/edit/solutions/nova1/wallet.nova 61
+added compiler/edit/solutions/nova2/wallet.nova 61
+lookup entity let/call 24 3
+lookup struct index 56 6
+lookup struct let/call 15 4
+lookup struct let/index 13 3
+lookup struct var/index 1 1
