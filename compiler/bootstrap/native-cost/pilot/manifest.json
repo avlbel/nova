@@ -1,0 +1,486 @@
+{
+  "cpu": [
+    3
+  ],
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "cc": [
+    "gcc (Debian 14.2.0-19) 14.2.0",
+    "Debian clang version 19.1.7 (3+b1)"
+  ],
+  "series": "pilot",
+  "seed": 30500,
+  "revision": "3920f23560a6c5378963e840883d592ba5006f48",
+  "base": "34fbffd794f6ef8f43e3cbeffb75c5e32af84439",
+  "binaries": {
+    "gcc-emit": {
+      "build_ns": 17472800827,
+      "file": [
+        139680,
+        "2d00fbaf7010dd0ae4eded735a77cd356a92b08037bacbeb9976925d70416e14"
+      ]
+    },
+    "gcc-check": {
+      "build_ns": 5446365448,
+      "file": [
+        114240,
+        "ceba7e436f7d4426698527dd037f1aed2c07c6c74c66ddef362b240d1eaff5dd"
+      ]
+    },
+    "clang-emit": {
+      "build_ns": 18347202001,
+      "file": [
+        139288,
+        "b9163d5a57fa75e78805a4dc77edf1012e2432965537a12c6cca5e94877a0d96"
+      ]
+    },
+    "clang-check": {
+      "build_ns": 4363383981,
+      "file": [
+        109584,
+        "febfc41edc99785aa0290dce6ebca4a3b10a82a9e3c02255139b5f2531db89f2"
+      ]
+    }
+  },
+  "cases": {
+    "small": {
+      "input": [
+        32,
+        "b9b5f0d8e7e1cd6fb644d866263b1f6acde37065f772237864aee5f8d703264f"
+      ],
+      "code": "ok",
+      "check": [
+        0,
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ]
+      ],
+      "emit": [
+        0,
+        [
+          133,
+          "72be179f94ae6be485cbaedfdf1b8af2dfd9426fd3fe6323d91551550097bb63"
+        ],
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ]
+      ]
+    },
+    "parser": {
+      "input": [
+        48709,
+        "2e6a896f520cbd95f3af419a850ce5b9038d686ee22bf2bca50cfca0b6a37e81"
+      ],
+      "code": "ok",
+      "check": [
+        0,
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ]
+      ],
+      "emit": [
+        0,
+        [
+          133281,
+          "2c5c3a7dd5f7ce2ccc17c7f3a32b6035388f1da938bfc9ded3eb38da1f1b3d4c"
+        ],
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ]
+      ]
+    },
+    "generator": {
+      "input": [
+        125798,
+        "db70b0a56c8de2f8ce4fedfd26b176e324007ed1f65d166c8db5ff0220a3a98b"
+      ],
+      "code": "ok",
+      "check": [
+        0,
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ]
+      ],
+      "emit": [
+        0,
+        [
+          343538,
+          "cd4d1fb0125e422ca5848363efb0e53d986f69f0ca575eb2243c532e93e1bdf6"
+        ],
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ]
+      ]
+    },
+    "early": {
+      "input": [
+        125799,
+        "e6846888ba74a174cb18692f11bbdb62568fcbc56c4e89ad2dd2b241ef83f67a"
+      ],
+      "code": "E_SYNTAX",
+      "check": [
+        2,
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          64,
+          "958ff1f2e860e8c4a1328159ffe5c4c16e35497f6557831d7361df75978f69ef"
+        ]
+      ],
+      "emit": [
+        2,
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          64,
+          "958ff1f2e860e8c4a1328159ffe5c4c16e35497f6557831d7361df75978f69ef"
+        ]
+      ]
+    },
+    "late": {
+      "input": [
+        125804,
+        "ee77ef7d8c43a0029e660250f6185a684c78661fab2a9c9e841e2e56cc92f875"
+      ],
+      "code": "E_SYNTAX",
+      "check": [
+        2,
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          71,
+          "16249518171b9899ba6fced989f3d9529e8e148a6b29af4c63a76e1cc14aaae9"
+        ]
+      ],
+      "emit": [
+        2,
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          71,
+          "16249518171b9899ba6fced989f3d9529e8e148a6b29af4c63a76e1cc14aaae9"
+        ]
+      ]
+    },
+    "range": {
+      "input": [
+        19,
+        "ea24ada0b9a39501fc581ff98439176b6ef1e6b68664bff67e0b9a43999cce5f"
+      ],
+      "code": "E_RANGE_TYPE",
+      "check": [
+        2,
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          67,
+          "2eb7ec545211d37f9f232877d8e480f02c8a47a28494b529689f68335bd197e2"
+        ]
+      ],
+      "emit": [
+        2,
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          67,
+          "2eb7ec545211d37f9f232877d8e480f02c8a47a28494b529689f68335bd197e2"
+        ]
+      ]
+    },
+    "loan": {
+      "input": [
+        100,
+        "a5635b35eb548db64eb8d0fd8bfaa1ca18fe15a08b9a00272f7dfdaf8b0faee7"
+      ],
+      "code": "B4_BORROW",
+      "check": [
+        2,
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          68,
+          "f30de20934b006ec46ac984ae2eae04bfa82cdaf0520643813b84270e1aa1b08"
+        ]
+      ],
+      "emit": [
+        2,
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          68,
+          "f30de20934b006ec46ac984ae2eae04bfa82cdaf0520643813b84270e1aa1b08"
+        ]
+      ]
+    },
+    "loan_end": {
+      "input": [
+        125899,
+        "e89fcb74149a9e8952b4da00d6a8bc99cf2792b150c87e2bf1bf3887e8564037"
+      ],
+      "code": "B4_BORROW",
+      "check": [
+        2,
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          79,
+          "731e9dbf789a944188bd9f6e17f7ba3af4e6f9b7ded5667241cfa437678f06d4"
+        ]
+      ],
+      "emit": [
+        2,
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          79,
+          "731e9dbf789a944188bd9f6e17f7ba3af4e6f9b7ded5667241cfa437678f06d4"
+        ]
+      ]
+    },
+    "cycle": {
+      "input": [
+        11,
+        "2f2ebb830dc8d7e535760f8b6c4f3d9dd25f42c865b24bdf181b8e5f9623367e"
+      ],
+      "code": "B4_CYCLE",
+      "check": [
+        2,
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          71,
+          "75c69490ab4e4a313eed0a13b19305f80353b6f5470f2d8e07427df7e26890a4"
+        ]
+      ],
+      "emit": [
+        2,
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          71,
+          "75c69490ab4e4a313eed0a13b19305f80353b6f5470f2d8e07427df7e26890a4"
+        ]
+      ]
+    },
+    "profile": {
+      "input": [
+        31,
+        "f612421bd012f09aba6904b6e7b7234421fa4501f71211295f92b19cfbedf2c7"
+      ],
+      "code": "B4_PROFILE",
+      "check": [
+        2,
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          68,
+          "b94762720ef5fc7196661efc832f00f7697bd806f1a6d3792ba8ea9d5768bf95"
+        ]
+      ],
+      "emit": [
+        2,
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          68,
+          "b94762720ef5fc7196661efc832f00f7697bd806f1a6d3792ba8ea9d5768bf95"
+        ]
+      ]
+    },
+    "check": {
+      "input": [
+        23,
+        "0bb6a7ab56b47049a58215b85a1a0715116c387507e68d5814937a6bf67e9c48"
+      ],
+      "code": "B4_CHECK",
+      "check": [
+        2,
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          76,
+          "9a9dc1ad489dc5e0e6d193e459bc025e943241c1fc955f7b14bf8f8ce27050a7"
+        ]
+      ],
+      "emit": [
+        2,
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          76,
+          "9a9dc1ad489dc5e0e6d193e459bc025e943241c1fc955f7b14bf8f8ce27050a7"
+        ]
+      ]
+    },
+    "empty": {
+      "input": [
+        0,
+        "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      ],
+      "code": "B4_EMIT",
+      "check": [
+        2,
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          69,
+          "aa4de5bd44f4ac35de2ba2a2888e6cecae801102115cfd3c1b18158fe65fa35f"
+        ]
+      ],
+      "emit": [
+        2,
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          69,
+          "aa4de5bd44f4ac35de2ba2a2888e6cecae801102115cfd3c1b18158fe65fa35f"
+        ]
+      ]
+    },
+    "utf8": {
+      "input": [
+        2,
+        "3c1c36c746e9b9106e77cfc2ede3374d38a883e23fbcd3b20023e326008c5434"
+      ],
+      "code": "B4_INPUT",
+      "check": [
+        2,
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          59,
+          "3fd7f533f70eaae141e51a83c89582fa4f5d95a6a678c41db9f2666d22e223c7"
+        ]
+      ],
+      "emit": [
+        2,
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          59,
+          "3fd7f533f70eaae141e51a83c89582fa4f5d95a6a678c41db9f2666d22e223c7"
+        ]
+      ]
+    },
+    "oversize": {
+      "input": [
+        131073,
+        "8c3f1a6fae47b52bf2eadc82ab4a991bd37ef2281270850ad1b22d06b839ad83"
+      ],
+      "code": "B4_INPUT",
+      "check": [
+        2,
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          59,
+          "6d71318de23442c6f5fd8defaf0c38019e51df03921be2d86e6427125aeb5def"
+        ]
+      ],
+      "emit": [
+        2,
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          59,
+          "6d71318de23442c6f5fd8defaf0c38019e51df03921be2d86e6427125aeb5def"
+        ]
+      ]
+    },
+    "checker": {
+      "input": [
+        95996,
+        "2db2563e776674e7dcd5437fba69871100dd6c230e0aa50fc957c0fe02681bd4"
+      ],
+      "code": "ok",
+      "check": [
+        0,
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ],
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ]
+      ],
+      "emit": [
+        0,
+        [
+          256145,
+          "c713ee7974368bac1646970964674983f21e4d062ea2f53db6e105175386a559"
+        ],
+        [
+          0,
+          "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        ]
+      ]
+    }
+  },
+  "meter": [
+    16568,
+    "645d0870e1b0bf92d9e001c70150bd35bfd9ddf118ecb1d9bf4d04c9acb6db14"
+  ]
+}

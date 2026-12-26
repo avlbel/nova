@@ -1,0 +1,11 @@
+rejected short
+rejected extra
+rejected swap
+rejected wrong-bytes
+rejected zero
+rejected rss
+synthetic 89 110 True
+synthetic 90 100 False
+synthetic 89 111 False
+synthetic 89 90 True
+synthetic 89 89 False
