@@ -1,0 +1,11 @@
+// Only the experimental profile checker interprets detail on kind 5.
+// A statement-level limitation is not a type error in Nova.
+fn statement_stop(p: Projection, s: Stmt) -> Projection {
+    if p.kind == 5 { return verdict(5, s.at, 0, 2) }
+    return p
+}
+
+fn shape_stop(previous: Projection, ready: bool, ok: bool, s: Stmt) -> Projection {
+    if ready && !ok { return verdict(5, s.at, 0, 1) }
+    return previous
+}
