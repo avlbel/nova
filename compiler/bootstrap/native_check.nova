@@ -1,0 +1,45 @@
+
+// One bounded B4 library. The caller allocates each scratch array for
+// tokens.len entries and the visit log for twice that many.
+fn profile_steps(text: String, tokens: &Array<Token>,
+                 codes: &mut Array<usize>, slots: &mut Array<usize>,
+                 heads: &mut Array<Header>, fields: &mut Array<Field>,
+                 local: &mut Array<usize>, stmts: &mut Array<Stmt>,
+                 nodes: &mut Array<Expr>, pending: &mut Array<Pending>,
+                 types: &mut Array<Declared>, targets: &mut Array<usize>,
+                 work: &mut Array<Active>, ranges: &mut Array<CallRange>,
+                 calls: &mut Array<usize>, events: &mut Array<Visit>,
+                 answers: &mut Array<Projection>, info: &mut Array<Inference>) -> Step {
+    let n = tokens.len
+    if !index_names(text, tokens, &mut codes, &mut slots, n, n) { return state(9, 0) }
+    let budget = Budget { headers: n, fields: n, space: n }
+    let body = BodyBudget { statements: n, nodes: n, levels: n }
+    var step = parse_file(text, tokens, &codes, &mut heads, &mut fields, &mut slots,
+                          &mut local, &mut stmts, &mut nodes, &mut pending, budget, body)
+    if step.status != 0 { return step }
+    step = signatures(text, tokens, &codes, &slots, &heads, &fields, &mut types, n)
+    if step.status != 0 { return step }
+    step = bind_names(text, tokens, &codes, &heads, &fields, &slots, &mut local,
+                      &stmts, &nodes, &mut targets, &mut work, n, n)
+    if step.status != 0 { return step }
+    let plan = CallBudget { ranges: heads.len, calls: n, events: 2 * heads.len }
+    step = call_ranges(text, tokens, &heads, &targets, &mut local, &mut ranges, &mut calls, plan)
+    if step.status != 0 { return step }
+    step = visit_plan(&heads, &mut ranges, &calls, &mut events, plan.events)
+    if step.status != 0 { return step }
+    if step.at != 0 { return state(26, step.at) }
+    return check_profile(text, tokens, &codes, &slots, &heads, &fields,
+                         &stmts, &nodes, &targets, &types, &mut local, &mut answers,
+                         heads.len, true, &mut info, nodes.len, true, 13)
+}
+
+// Check the whole module. Success says nothing about space for the C output.
+fn profile_accept(step: Step, heads: &Array<Header>, answers: &Array<Projection>) -> bool {
+    if step.status != 0 || heads.len == 0 || heads.len != answers.len { return false }
+    var i: usize = 0
+    while i < heads.len {
+        if answers[i].kind > 1 { return false }
+        i = i + 1
+    }
+    return true
+}
