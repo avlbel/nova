@@ -1,0 +1,24 @@
+
+// Only the type of the original parameter survives assignment to a var.
+// No link to a value, a reference, or a chain of local copies is created.
+fn value_locals(text: String, tokens: &Array<Token>, stmts: &Array<Stmt>,
+                nodes: &Array<Expr>, targets: &Array<usize>, local: &mut Array<usize>) {
+    var i: usize = 0
+    while i < stmts.len {
+        let s = stmts[i]
+        i = i + 1
+        if s.kind != 1 && s.kind != 2 { continue }
+        if s.ty != 0 || targets[s.at + 1] != s.at + 2 { continue }
+        let src = nodes[s.one - 1]
+        if src.kind != 4 { continue }
+        let decl = targets[src.at]
+        if decl == 0 { continue }
+        let owner = local[decl - 1]
+        if owner == 0 { continue }
+        // The name of an inferred local is followed by '='. Only
+        // parameter names here can have both an owner and a colon.
+        if !spells(text, tokens[decl], ":") { continue }
+        if spells(text, tokens[decl + 1], "&") { continue }
+        local[s.at + 1] = owner
+    }
+}
