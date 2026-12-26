@@ -53,6 +53,7 @@ class Study:
     marker: bytes
     previous: str
     retained: int
+    qualify_failures: bool = False
 
 
 INDEXED = Study(SEED, ROUNDS, GROUPS, inputs, indexed_host, b"fn_array_record(", "param-results", 52)
@@ -82,7 +83,8 @@ def results():
     import result_host
 
     groups = {**elements().groups, "results": (70, 78), "resultModule": (78, 79)}
-    return Study(29779, 56, groups, result_inputs, result_host, b"fn_result_locals(", "let-results", 70)
+    return Study(29779, 56, groups, result_inputs, result_host, b"fn_result_locals(", "let-results", 70,
+                 qualify_failures=True)
 
 
 def result_inputs():
@@ -218,10 +220,12 @@ def report(folder, rounds, study=INDEXED):
                         values = {name: ratio(name, "old-" + cc) for name in names}
                         for name, value in values.items():
                             if value > 1.10:
-                                misses.append((order, cc, metric, name, variant, value))
+                                label = "text/" + name if study.qualify_failures else name
+                                misses.append((order, cc, metric, label, variant, value))
                         middle = median(values.values())
                         if middle > 1.05:
-                            misses.append((order, cc, metric, group, variant, middle))
+                            label = "group/" + group if study.qualify_failures else group
+                            misses.append((order, cc, metric, label, variant, middle))
                         python = "-" if group == "outside" else "%.5f" % median(
                             ratio(name, "python") for name in names)
                         print(order, cc, metric, group, variant, "%.5f" % middle,

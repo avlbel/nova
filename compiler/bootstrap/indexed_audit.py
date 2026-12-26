@@ -107,6 +107,8 @@ def replay(folder, rounds, *, elements=False, results=False):
     assert rounds in (1, count)
     names, points = read(folder, rounds, sizes, seed, previous)
     print("counts", 14 * len(names) * rounds, len(names), rounds)
+    # Earlier reports have unqualified names. Preserve their exact rendering.
+    text_prefix, group_prefix = ("text/", "group/") if results else ("", "")
     exceeded = []
     for order in ["ab", "ba"]:
         for cc in ["gcc", "clang"]:
@@ -124,10 +126,10 @@ def replay(folder, rounds, *, elements=False, results=False):
                             control.append(median(a[index]/b[index] for a, b in zip(series, old, strict=True)))
                             python.append(median(a[index]/b[index] for a, b in zip(series, standard, strict=True)))
                             if control[-1] > 1.10:
-                                exceeded.append((order, cc, metric, name, variant, control[-1]))
+                                exceeded.append((order, cc, metric, text_prefix + name, variant, control[-1]))
                         middle = median(control)
                         if middle > 1.05:
-                            exceeded.append((order, cc, metric, group, variant, middle))
+                            exceeded.append((order, cc, metric, group_prefix + group, variant, middle))
                         summary = [middle, min(control), max(control)]
                         print(order, cc, metric, group, variant, *(f"{x:.5f}" for x in summary),
                               "-" if group == "outside" else f"{median(python):.5f}")

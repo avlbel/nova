@@ -208,10 +208,10 @@ ba clang rss results repeat 1.00000 0.99977 1.00000 1.04488
 ba clang rss resultModule new 1.00022 1.00022 1.00022 1.10444
 ba clang rss resultModule repeat 1.00000 1.00000 1.00000 1.10420
 exceeded 7
-ab gcc time self new 1.106993287990362
-ab gcc time bad4096 new 1.1059517999521127
-ab gcc time self new 1.070251052266062
-ba clang time tree new 1.1165030845896506
-ba clang time tree repeat 1.1436217098979684
-ba clang time nestedLet16 repeat 1.1234003641161143
-ba clang time readResult16 new 1.1270634356904785
+ab gcc time text/self new 1.106993287990362
+ab gcc time text/bad4096 new 1.1059517999521127
+ab gcc time group/self new 1.070251052266062
+ba clang time text/tree new 1.1165030845896506
+ba clang time text/tree repeat 1.1436217098979684
+ba clang time text/nestedLet16 repeat 1.1234003641161143
+ba clang time text/readResult16 new 1.1270634356904785
