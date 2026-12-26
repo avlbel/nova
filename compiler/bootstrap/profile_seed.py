@@ -67,6 +67,12 @@ def measure(study, folder, text, cc):
     if study is not method_cli.study:
         assert counts["old"] == 882 and counts["new"] == 942
         assert counts["literal"] == 54 and counts["element"] == 6
+        control = folder.parent / ("control-" + cc)
+        study.control.build(control, cc)
+        (old, prior), = member_coverage.execute(control, data, "origins")
+        assert old == reply
+        assert prior == [[*event[:-1], ref.before[event[0]]] for event in events]
+        print(cc, "matched", len(prior), sha256(json.dumps(prior).encode()).hexdigest())
         print(cc, "added", counts["literal"], counts["element"])
     seen, missed = {}, Counter()
     for event in events:
