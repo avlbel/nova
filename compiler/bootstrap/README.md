@@ -129,6 +129,8 @@ python3 -S scalar_check.py --smoke
 
 [Поля локальных результатов вызовов](RESULT_FIELDS.md) подключены в result_host.py. В модуле --members разрешены все 344 места. Для проверки запустить `python3 -S result_fields.py --smoke` и `python3 -S result_cli.py --smoke`. [Полная цена команды](RESULT_COST.md) не прошла приёмку. [Диагностика по CPU](RESULT_CPU.md) на шести текстах не меняет решение. [Четыре пути выпуска](RESULT_KIT.md) воспроизвели parser.c.
 
+[Время запуска и повторных вызовов](PROCESS.md) измерено для --members и result_host.py. Для проверки запустить `python3 -S process_audit.py process-results | cmp - process-results/report.txt`. Прогретый вызов не прошёл контроль разброса.
+
 [Последовательные правки](LET_SEQUENCE.md) проверены в одном загруженном процессе с возвратом к прежнему тексту. Воспроизведение короткой серии — `python3 -S let_sequence.py`. Команда служит для проверки корректности и памяти, не измеряет время.
 
 [Правки одного файла](EDITS.md) через edits.py в [#296](https://github.com/avlbel/nova/pull/296) остаются экспериментом. [Ответы совпали](EDITS_METHOD.md), [приёмка не пройдена](EDITS_COST.md) из-за разброса контрольных запусков. Отдельно проверены [чувствительность данных #295 к длине серии измерений](PIPE_BLOCKS.md), [объём JSON в токенах](EDITS_TOKENS.md) и [отображение C у клиента](EDITS_VIEW.md).
