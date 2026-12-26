@@ -157,7 +157,7 @@ def run(root, folder, rounds):
                 stream.flush()
                 last = order, turn
                 print(*last, flush=True)
-            writer.writerow([*event, signatures[name, key], *point(name, key, mode)])
+            writer.writerow([*event, signatures[name][key], *point(name, key, mode)])
 
 
 def read(folder, rounds):
@@ -171,7 +171,7 @@ def read(folder, rounds):
         for event, row in zip(schedule(rounds), rows, strict=True):
             order, turn, name, key, mode, copy, sig, *raw = row
             assert event == (order, int(turn), name, key, mode, int(copy)) and event not in points
-            assert sig == signatures[name, key]
+            assert sig == signatures[name][key]
             values = tuple(map(int, raw))
             validate(mode, values)
             points[event] = values
