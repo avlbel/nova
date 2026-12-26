@@ -56,12 +56,25 @@ def extra(compare, smoke):
             assert compare(text)[0] == "ok"
 
 
+TRAPS = {"divisor": "3:8", "emptyIndex": "3:9", "innerIndex": "4:11", "rhs": "3:13",
+         "emptyCopy": "3:8", "unusedCopy": "3:8", "oldDivisor": "5:9"}
+
+
+def programs():
+    return chain(member_cases.programs(), param_cases.programs(),
+                 indexed_examples.programs(), examples.programs())
+
+
+def inputs(smoke):
+    return chain(indexed_cli.inputs(smoke), fields.directed(), [module()], shapes(16),
+                 (s for _, s, _ in examples.programs()), () if smoke else fields.matrix())
+
+
 def check(root, smoke, sanitize):
     keys = ("python", cli.OLD[0], cli.NEW[0]) if smoke else cli.KEYS
     envs = install(root, keys, sanitize)
     member_cli.controls(root, envs, builder=let_host)
-    docs = chain(indexed_cli.inputs(smoke), fields.directed(), [module()], shapes(16),
-                 (s for _, s, _ in examples.programs()), () if smoke else fields.matrix())
+    docs = inputs(smoke)
     count = member_cli.compare_tables(root, envs, docs, fields.Reference)
     assert count["sources"] == (177 if smoke else 9105)
     cli.commands(root, envs, smoke, sanitize, base=BASE, size=129, extra=extra)
@@ -80,11 +93,6 @@ if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as work:
         root = Path(work)
         if args.run:
-            snapshot_run.run(root, install=install,
-                             traps={"divisor": "3:8", "emptyIndex": "3:9", "innerIndex": "4:11",
-                                    "rhs": "3:13", "emptyCopy": "3:8", "unusedCopy": "3:8",
-                                    "oldDivisor": "5:9"},
-                             extra=(*member_cases.programs(), *param_cases.programs(),
-                                    *indexed_examples.programs(), *examples.programs()))
+            snapshot_run.run(root, install=install, traps=TRAPS, extra=tuple(programs()))
         else:
             check(root, args.smoke, args.sanitize)
