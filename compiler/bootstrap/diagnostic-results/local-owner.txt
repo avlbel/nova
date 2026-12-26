@@ -1,0 +1,1 @@
+{'14:12: Nova trap: zero divisor': 160, '14:5: Nova trap: stack capacity': 48, '2:5: Nova trap: stack capacity': 96, 'lost release': 16, 'ok': 160, 'swapped': 16}
