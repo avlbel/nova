@@ -65,8 +65,11 @@ def measure(study, folder, text, cc):
     kinds, _ = member_coverage.initializers(ref)
     assert counts["requests"] == 1499 and counts["sites"] == 942
     if study is not method_cli.study:
-        assert counts["old"] == 882 and counts["new"] == 942
-        assert counts["literal"] == 54 and counts["element"] == 6
+        assert counts["new"] == 942
+        if study.previous is method_cli.study:
+            assert counts["old"] == 882 and counts["literal"] == 54 and counts["element"] == 6
+        else:
+            assert counts["old"] == 942 and not counts["touched"]
         control = folder.parent / ("control-" + cc)
         study.control.build(control, cc)
         (old, prior), = member_coverage.execute(control, data, "origins")
@@ -178,15 +181,20 @@ if __name__ == "__main__":
         raise SystemExit("use Python without -O")
     opt = ArgumentParser(description=__doc__)
     opt.add_argument("--smoke", action="store_true")
-    opt.add_argument("--records", action="store_true", help="use the record literal and element profile")
+    variant = opt.add_mutually_exclusive_group()
+    variant.add_argument("--records", action="store_true", help="use the record literal and element profile")
+    variant.add_argument("--direct-copies", action="store_true", help="include one copy of calls and literals")
     args = opt.parse_args()
     study = method_cli.study
     if args.records:
         import record_cli
         study = record_cli.study
+    elif args.direct_copies:
+        import direct_cli
+        study = direct_cli.study
     with tempfile.TemporaryDirectory() as work:
         gaps = check(Path(work), study, args.smoke)
-        if args.records:
+        if args.records or args.direct_copies:
             assert not gaps
         else:
             assert gaps == {("Inference", "var/record"): 54, ("Stmt", "var/id"): 6}
