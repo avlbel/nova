@@ -31,7 +31,9 @@ def check(folder):
             assert turn == i // 42 % 56 and name in NAMES and key in audit.LABELS
             assert row["answer"] == signatures[name, key.replace("repeat", "old")]
             slots[order, name, key, i % 7] += 1
-            cpu = int(row["user_us"]) + int(row["system_us"])
+            user, system = int(row["user_us"]), int(row["system_us"])
+            assert min(user, system) >= 0
+            cpu = user + system
             values = int(row["ns"]), cpu, int(row["kib"])
             assert min(values) > 0 and (order, turn, name, key) not in points
             points[order, turn, name, key] = values
