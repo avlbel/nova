@@ -143,3 +143,48 @@ function measure(meta,unit,cost){
 Для независимой сверки через tiktoken можно использовать [команду Python](EDITS_TOKENS.md) с заменой `cost(line)` только в расчёте values на `cost("emit-c 0\n" + out)` при успешном emit-c с непустым stdout и пустым stderr. Сравнить новую сумму с колонкой view второго CSV. На остальных строках сохранить исходную формулу. Такая сверка Python и реальная передача через интерфейс агента ещё не проводились.
 
 </details>
+
+## Дополнительный корпус из 130 текстов C
+
+26 декабря 2026 года по UTC. После [дополнения плана](EDITS_VIEW_PLAN.md) `46c8d30`. [Данные по файлам](diagnostic-results/edits-c-view.csv) `f546bc4`. По полному дереву `27288196df39e8ba7e63f48f2370d9a0054a29c7` отобраны все 130 путей с расширением .c. Все файлы различны по идентификаторам Git, содержат только ASCII, имеют переводы строк и занимают в сумме 226 180 байт. Сюда входят ручные решения, измерители, проверки и код связи. Это дополнительная проверка представления строк, не корпус выпусков Nova. Никакой C-код в этом опыте не компилировался и не запускался.
+
+Каждый файл взят как значение stdout успешного emit-c при пустом stderr. Команды и запросы здесь не учитываются, так как одинаковы. У каждого текста сверены идентификатор и размер с деревом и побайтовое восстановление исходной строки ответа. Все 130 ответов преобразованы. Два расчёта числа токенов совпали по всем ячейкам. Условие строгой экономии выполнено на каждом тексте в обеих кодировках.
+
+| Кодировка | Только текст | JSON | Отображение | Экономия к JSON суммарно | На одном ответе |
+|---|---:|---:|---:|---:|---:|
+| o200k_base | 67 984 | 78 130 | 68 634 | 9496 | 9–421 |
+| cl100k_base | 67 662 | 77 785 | 68 312 | 9473 | 9–420 |
+
+Медиана экономии — 58 токенов в обеих кодировках. Во всех случаях отображение стоило на пять токенов больше голого исходника. Это стоимость сохранения признака успешного ответа. Относительная экономия к JSON по сумме составила 12,15% и 12,18% соответственно. Выигрыш за пределами этого набора не гарантирован, в частности при не-ASCII или иной сериализации. В реальной системе число видимых токенов зависит от обвязки агента.
+
+Для пересчёта через Git и tiktoken из compiler/bootstrap можно воспользоваться командой ниже. В V8 использованы фактическая функция present и две реализации подсчёта из [описания методики](EDITS_TOKENS.md). Обёртка на Python для независимой проверки ещё не запускалась. Она использует установленное свойство этого набора — все ответы канонические, ASCII и допускают преобразование.
+
+```bash
+python3 - <<'PY'
+import csv
+from pathlib import Path
+import json
+import subprocess as sp
+import tiktoken
+
+ref = "27288196df39e8ba7e63f48f2370d9a0054a29c7"
+enc = [tiktoken.get_encoding(name) for name in ("o200k_base","cl100k_base")]
+tree = sp.check_output(["git","ls-tree","--full-tree","-r",ref]).decode().splitlines()
+rows = list(csv.reader(Path("diagnostic-results/edits-c-view.csv").read_text().splitlines()))
+items = []
+for line in tree:
+    meta, path = line.split("\t", 1)
+    if path.endswith(".c"):
+        items.append((path, meta.split()[2]))
+assert len(items) == 130 == len(rows)-1
+for (path, sha), row in zip(sorted(items), rows[1:], strict=True):
+    text = sp.check_output(["git","cat-file","blob",sha]).decode("ascii")
+    assert "\n" in text
+    raw = json.dumps(dict(status=0, stdout=text, stderr=None), separators=(",",":")) + "\n"
+    view = "emit-c 0\n" + text
+    assert json.loads(raw)["stdout"] == view.split("\n", 1)[1]
+    nums = [len(e.encode_ordinary(s)) for e in enc for s in (text, raw, view)]
+    assert row == [path, sha, str(len(text)), "1", *map(str, nums)]
+print("130 checked")
+PY
+```
