@@ -1,4 +1,4 @@
-"""Direct value copies, independent state, moved data and first failures."""
+"""Direct value copies, independent state, side effects and first failures."""
 
 from direct_fields import HEAD
 
@@ -14,14 +14,15 @@ def shapes(n):
 
 
 def programs():
-    yield "directCopy", HEAD + """fn main()->i32{
+    reader = HEAD + "fn read(a:&A)->i32{return a.n}\n"
+    yield "directCopy", reader + """fn main()->i32{
  let x=make()
  var y=x
  y.n=41
- if x.n+y.n==42{return 0}
+ if x.n+y.n==42 && read(&y)==41{return 0}
  return 1
 }""", None
-    yield "directOwners", HEAD + """fn main()->i32{
+    yield "directOwners", reader + """fn main()->i32{
  let x=make()
  var y=x
  if x.n==1{
@@ -30,7 +31,7 @@ def programs():
   if !selected.n{return 1}
  }
  y=A{n:2}
- if y.n==2 && x.n==1{return 0}
+ if y.n==2 && read(&y)==2 && x.n==1{return 0}
  return 1
 }""", None
     yield "directOnce", HEAD + """fn bump(p:&mut A)->A{
