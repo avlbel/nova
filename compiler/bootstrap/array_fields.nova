@@ -1,0 +1,18 @@
+
+// Store the element owner on the '=' immediately after the declaration
+// name. A parameter uses its colon in the same slot. Never follow a move.
+fn local_arrays(text: String, tokens: &Array<Token>, codes: &Array<usize>,
+                globals: &Array<usize>, stmts: &Array<Stmt>, nodes: &Array<Expr>,
+                targets: &Array<usize>, local: &mut Array<usize>) {
+    var i: usize = 0
+    while i < stmts.len {
+        let s = stmts[i]
+        i = i + 1
+        if s.kind != 1 && s.kind != 2 { continue }
+        if s.ty != 0 || targets[s.at + 1] != s.at + 2 { continue }
+        let init = nodes[s.one - 1]
+        if init.kind != 7 { continue }
+        let span = Field { name:s.at + 1, begin:init.at, end:init.data }
+        local[s.at + 2] = array_record(text, &tokens, &codes, &globals, span)
+    }
+}
