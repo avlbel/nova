@@ -1,0 +1,16 @@
+files {'accepted': 79, 'index': 56, 'let': 13, 'new': 510, 'old': 440, 'requests': 910, 'sites': 549, 'touched': 9, 'var': 1}
+ordered {'accepted': 1, 'new': 344, 'old': 344, 'requests': 502, 'sites': 344, 'touched': 0}
+values {'accepted': 1, 'new': 405, 'old': 405, 'requests': 604, 'sites': 405, 'touched': 0}
+current {'accepted': 1, 'new': 420, 'old': 420, 'requests': 632, 'sites': 420, 'touched': 0}
+sites a736512ceae0fc8d4efb1dcc43dd727014eef32845e155565f7ffa59bbdd2c4e
+added compiler/bootstrap/probe.nova {'let': 6}
+added compiler/examples/v01/compact.nova {'index': 2}
+added compiler/queue/base/queue.nova {'index': 3}
+added compiler/queue/solutions/nova1/queue.nova {'index': 25}
+added compiler/queue/solutions/nova2/queue.nova {'index': 22}
+added compiler/versus_c/demand/native/clock.nova {'index': 1}
+added compiler/versus_c/flights/staged.nova {'let': 3}
+added compiler/versus_c/llvm01/mixed.nova {'index': 3, 'var': 1}
+added compiler/versus_c/llvm01/selected.nova {'let': 4}
+lookup entity let/call 24
+lookup struct let/call 15
