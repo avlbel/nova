@@ -57,6 +57,14 @@ fn f()->i32{
 
 [Комплекты](diagnostic-results/direct-kit.txt) GCC и Clang выпустили одинаковые 203 243 байта C из 72 052 байт модуля разбора и отказали при нулевой ёмкости без частичного результата. [Пересборка генератора](diagnostic-results/direct-seed.txt) сохранила все 1499 запросов и целей, 487 726 байт начального C и 24 143 байта сводки. Все шесть цепочек B5 воспроизвели [прежние бинарники](diagnostic-results/record-seed.txt) внутри каждого C-компилятора.
 
+## Команды и исполнение
+
+[Сравнение](direct_cli.py) новой и прежней установки с Python на 14 708 текстах оставило по 1163 успеха напрямую и через IR. В [протоколе](diagnostic-results/direct-cli.txt) сначала идут 1008 эталонных запросов CLI в обычном режиме и 885 с инструментированными модулями разбора. Для 12 входов вне профиля эталон ответа экспериментальной установки берётся из прежней установки. Набор с санитайзерами ограничивает часть исторического корпуса шестью файлами.
+
+На 70 программах сверены 700 выдач C пяти установок для двух путей генерации. Каждая совпавшая выдача запущена под GCC и Clang, с обычными и статическими стеками, с ASan/UBSan и без них. При NOVA_CAP=8 совпали 576 успехов и 544 остановки с точными координатами и причиной.
+
+В первой попытке стенд остановился из-за отсутствия маркера UBSan. В двух коротких примерах GCC не оставил инструментируемого действия. В `76a826b` добавлено чтение через заимствование в directCopy и directOwners. Проверку обоих маркеров сохранили. В протоколе только повтор на исправленных примерах.
+
 ## Повторение из compiler/bootstrap
 
 Нужно [окружение B4](MEMBER_INSTALL.md), CPython 3.12 с заголовками, история исходных ревизий, GCC и Clang. Для санитайзеров при необходимости задать CLANG_SAN_RESOURCE. Каталог установки должен быть новым.
@@ -79,4 +87,8 @@ python3 -S direct_strict.py | cmp - diagnostic-results/direct-strict.txt
 python3 -S direct_module_cli.py | cmp - diagnostic-results/direct-modules.txt
 bash profile_kit.sh direct | cmp - diagnostic-results/direct-kit.txt
 python3 -S profile_seed.py --direct-copies | cmp - diagnostic-results/direct-seed.txt
+python3 -S direct_cli.py > "$out/cli"
+python3 -S direct_cli.py --sanitize >> "$out/cli"
+python3 -S direct_cli.py --run >> "$out/cli"
+cmp "$out/cli" diagnostic-results/direct-cli.txt
 ```
