@@ -1,0 +1,10 @@
+
+// A method call may return a reference or a snapshot of an entity.
+// Only a direct function with a by-value record result can seed a copy.
+// The caller has already checked the owner and the inferred let binding.
+fn direct_source(nodes: &Array<Expr>, root: usize) -> bool {
+    let init = nodes[root]
+    if init.kind == 8 { return true }
+    if init.kind != 11 { return false }
+    return nodes[first_child(&nodes, root)].kind == 4
+}
