@@ -1,0 +1,10 @@
+ordered {'accepted_fields': 118, 'accepted_with_fields': 1, 'ir_ok': 1, 'ok': 1, 'resolved': 118, 'sources': 1} 268c58413287b28d14ab1cd8dd47791278caf064a0555e981038e15aea6fc8fa
+ordered let 52 var 66
+directed {'E_CYCLE': 1, 'E_ENTITY': 1, 'E_MOVE': 1, 'E_MUT': 1, 'E_TYPE': 15, 'E_UNKNOWN': 3, 'accepted_fields': 12, 'accepted_with_fields': 9, 'ir_E_CYCLE': 1, 'ir_E_ENTITY': 1, 'ir_E_MOVE': 1, 'ir_E_MUT': 1, 'ir_E_TYPE': 15, 'ir_E_UNKNOWN': 3, 'ir_ok': 12, 'missing': 1, 'ok': 12, 'resolved': 27, 'sources': 34} 8748c1858d8af043df3b7de40e372f1915af51db938a823966b45866c97ccb69
+limits {0: 52, 9: 204, 24: 12} 20f00ff9a46b4733f0f088ce57555c20eb6fa2b8ebfeaf904eecb4a7ae66e9bb
+coverage {'E_TYPE': 33, 'E_UNKNOWN': 11, 'accepted_fields': 11, 'accepted_with_fields': 3, 'ir_E_TYPE': 33, 'ir_E_UNKNOWN': 11, 'ir_ok': 79, 'ok': 79, 'resolved': 116, 'sources': 123} 04fc59caf75213524ffb77e2b1bc014f0e4d17a1d92267ddf9e169c7c21f0e3f
+previous {'E_CYCLE': 1, 'E_MOVE': 1, 'E_MUT': 1, 'E_TYPE': 9, 'E_UNKNOWN': 2, 'accepted_fields': 0, 'accepted_with_fields': 0, 'ir_E_CYCLE': 1, 'ir_E_MOVE': 1, 'ir_E_MUT': 1, 'ir_E_TYPE': 9, 'ir_E_UNKNOWN': 2, 'ir_ok': 8, 'ok': 8, 'sources': 22} 0550c8641d37dc5a3ccb34f9b8d62321b9ffc3ab76dea215d43070c362bd2050
+candidate {'accepted_fields': 118, 'accepted_with_fields': 1, 'ir_ok': 1, 'ok': 1, 'resolved': 118, 'sources': 1} 910370418c8a9c8937659a7897d8cdc5f54e575f948146735538ae5d7bb7f446
+matrix {'E_MUT': 16, 'E_TYPE': 322, 'E_UNKNOWN': 190, 'accepted_fields': 28, 'accepted_with_fields': 24, 'ir_E_MUT': 16, 'ir_E_TYPE': 322, 'ir_E_UNKNOWN': 190, 'ir_ok': 32, 'missing': 20, 'ok': 32, 'resolved': 120, 'sources': 560} e4df8ba6ced714b1ce77e9003579a118c5fbf7b7ea479ea57adb609f64077efe
+wide {'resolved': 4225, 'sources': 3} c29e8dbd12d996fb8f37c34d5f7de2766060fb4fde7514fbdc8b542525717162
+order {'cycles': 2, 'edges': 1151, 'events': 5066, 'fields': 383, 'sources': 607} b0552b3c99beef86ca56b7480aeb8157ef53334bbc84d17305f307c21edebdf8
