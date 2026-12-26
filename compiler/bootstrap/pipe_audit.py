@@ -73,20 +73,20 @@ def digests(meta):
     return result
 
 
-def events(rounds):
-    rng = random.Random(29548)
+def events(rounds, sizes=SIZES, seed=29548):
+    rng = random.Random(seed)
     names = list(TRACES)
-    groups = len(names) * len(SIZES)
+    groups = len(names) * len(sizes)
     for start in range(0, rounds, 12):
         queues = [deque(rng.sample(range(12), 12)) for _ in range(groups)]
         for turn in range(start, min(start + 12, rounds)):
             group_order = rng.sample(range(groups), groups)
             for order in ["ab", "ba"]:
                 for group in group_order:
-                    a, b = divmod(group, len(SIZES))
+                    a, b = divmod(group, len(sizes))
                     for pos, index in enumerate(queues[group] if order == "ab" else reversed(queues[group])):
                         key, mode = divmod(index, 4)
-                        yield pos, (order, turn, names[a], SIZES[b], KEYS[key], MODES[mode])
+                        yield pos, (order, turn, names[a], sizes[b], KEYS[key], MODES[mode])
             for q in queues:
                 q.rotate(-1)
 
@@ -95,6 +95,11 @@ def audit(folder, rounds):
     meta = json.loads((folder / "host.json").read_text())
     assert meta["rounds"] == rounds
     hashes = digests(meta)
+    audit_rows(folder, rounds, SIZES, 29548,
+               {(k, t, n, m): h for (k, t, n), h in hashes.items() for m in MODES})
+
+
+def audit_rows(folder, rounds, sizes, seed, hashes):
     slots = Counter()
     table = defaultdict(dict)
     calls = maximum = count = 0
@@ -102,10 +107,10 @@ def audit(folder, rounds):
     with (folder / "run.csv").open() as stream:
         r = csv.DictReader(stream)
         assert r.fieldnames == "order round trace size key mode ns first_ns peak_kib client_kib packet".split()
-        for (pos, exp), row in zip(events(rounds), r, strict=True):
+        for (pos, exp), row in zip(events(rounds, sizes, seed), r, strict=True):
             order, turn, trace, size, key, mode = exp
             assert list(row.values())[:6] == [str(x) for x in exp] and len(row) == 11
-            assert row["packet"] == hashes[key, trace, size]
+            assert row["packet"] == hashes[key, trace, size, mode]
             t, first, peak, client = [int(row[k]) for k in ("ns", "first_ns", "peak_kib", "client_kib")]
             assert 0 < first <= t and 0 < client < peak
             minimum, maximum = min(minimum, peak), max(maximum, client)
@@ -113,9 +118,10 @@ def audit(folder, rounds):
             calls += size
             slots[order, trace, size, key, mode, pos] += 1
             table[order, key, trace, size][turn, mode] = (t, first, peak)
-    assert count == 432 * rounds and calls == 4536 * rounds
+    series = 72 * len(sizes)
+    assert count == series * rounds and calls == 72 * sum(sizes) * rounds
     if rounds > 1:
-        assert len(slots) == 432 * 12 and set(slots.values()) == {rounds // 12}
+        assert len(slots) == series * 12 and set(slots.values()) == {rounds // 12}
     print("counts", count, calls)
     print("client_max child_min", maximum, minimum)
     print("order key trace size fresh_ms pipe_ms fresh_first_ms pipe_first_ms fresh_kib pipe_kib",
@@ -123,7 +129,7 @@ def audit(folder, rounds):
     for order in ["ab", "ba"]:
         for key in KEYS:
             for trace in TRACES:
-                for size in SIZES:
+                for size in sizes:
                     part = table[order, key, trace, size]
                     absolute, relative, valid = [], [], True
                     for i in range(3):
