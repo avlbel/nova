@@ -1,0 +1,42 @@
+diagnostics 242 {'E_SYNTAX': 11, 'E_RANGE_TYPE': 3, 'B4_PROFILE': 8, 'B4_CYCLE': 1, 'B4_CHECK': 2, 'B4_EMIT': 1, 'B4_INPUT': 2, 'ok': 85, 'B4_BORROW': 129} 8561feec5cc759a5c16b3f686288db29fbe072badec8caebe739e858913044b7
+kit gcc-gcc 1191919feff70c3f282d38c590a27588ceb148999e7cb8ecbf8320a0d67cba34
+kit gcc-clang 1191919feff70c3f282d38c590a27588ceb148999e7cb8ecbf8320a0d67cba34
+kit clang-gcc d94f3e40ef07cb3288fe18ef8be5334f2bd81ec0659cfd08ae6b3902646d2048
+kit clang-clang d94f3e40ef07cb3288fe18ef8be5334f2bd81ec0659cfd08ae6b3902646d2048
+changed repo compiler/versus_c/llvm01/probe.nova ok ok
+changed direct minimal ok ok
+changed direct effect ok ok
+changed direct order ok ok
+changed direct later E_UNKNOWN body
+changed direct twice ok ok
+changed direct shadow ok ok
+changed direct flow E_TYPE missing_return
+changed direct matrix-0 ok ok
+changed direct matrix-1 ok ok
+changed direct matrix-4 ok ok
+changed direct matrix-5 ok ok
+changed direct matrix-18 ok ok
+changed direct matrix-19 ok ok
+changed direct matrix-22 ok ok
+changed direct matrix-23 ok ok
+changed direct matrix-24 ok ok
+changed direct matrix-25 ok ok
+changed direct matrix-28 ok ok
+changed direct matrix-29 ok ok
+changed direct matrix-48 ok ok
+changed direct matrix-49 ok ok
+changed direct matrix-52 ok ok
+changed direct matrix-53 ok ok
+changed direct matrix-96 ok ok
+changed direct matrix-97 ok ok
+changed direct matrix-100 ok ok
+changed direct matrix-101 ok ok
+count direct 0 0 12
+count direct 2 0 25
+count direct 2 2 103
+count oracle 0 0 85
+count oracle 2 2 157
+count repo 0 0 35
+count repo 2 0 1
+count repo 2 2 98
+verified 516 4d48bf6727e8862ff51a9c45b028781fcf709dd78ce867a4c8f5b23f97c57eac

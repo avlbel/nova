@@ -1,0 +1,10 @@
+input 52fbe852e799d172711ca92b546cd751244693f5fffffa2f4e3f1e1d98bbf83b 5155f16bfa1cb286eb5ad0977006fc9abf684cf2506bf9960b2e63d4328a964c
+gcc normal {'3:8: Nova trap: index out of range': 72, '3:8: Nova trap: overflow': 24, '4:8: Nova trap: zero divisor': 20, '7:15: Nova trap: index out of range': 108, 'changed': 20, 'ok': 100} 62b18262eef0a05dd244fef820a7871f038f29f163c1509a5f55709b3e21fc70
+gcc san {'3:8: Nova trap: index out of range': 72, '3:8: Nova trap: overflow': 24, '4:8: Nova trap: zero divisor': 20, '7:15: Nova trap: index out of range': 108, 'changed': 20, 'ok': 100} 62b18262eef0a05dd244fef820a7871f038f29f163c1509a5f55709b3e21fc70
+clang normal {'3:8: Nova trap: index out of range': 72, '3:8: Nova trap: overflow': 24, '4:8: Nova trap: zero divisor': 20, '7:15: Nova trap: index out of range': 108, 'changed': 20, 'ok': 100} 62b18262eef0a05dd244fef820a7871f038f29f163c1509a5f55709b3e21fc70
+clang san {'3:8: Nova trap: index out of range': 72, '3:8: Nova trap: overflow': 24, '4:8: Nova trap: zero divisor': 20, '7:15: Nova trap: index out of range': 108, 'changed': 20, 'ok': 100} 62b18262eef0a05dd244fef820a7871f038f29f163c1509a5f55709b3e21fc70
+input aeff3fd94f181275288f5aed5b4ff3f7f263c600b44d52de1d57c173c4231ae4 cc964c368817e0f301815d59ecbb210943556c9de9a738ec33134c94b0af21aa
+gcc normal {'3:8: Nova trap: index out of range': 168, '3:8: Nova trap: overflow': 56, 'changed': 80, 'ok': 100} 135cf1a8fdaa6582bf1977af9a1f223b72eb6624b0446a3398e76daba1675893
+gcc san {'3:8: Nova trap: index out of range': 168, '3:8: Nova trap: overflow': 56, 'changed': 80, 'ok': 100} 135cf1a8fdaa6582bf1977af9a1f223b72eb6624b0446a3398e76daba1675893
+clang normal {'3:8: Nova trap: index out of range': 168, '3:8: Nova trap: overflow': 56, 'changed': 80, 'ok': 100} 135cf1a8fdaa6582bf1977af9a1f223b72eb6624b0446a3398e76daba1675893
+clang san {'3:8: Nova trap: index out of range': 168, '3:8: Nova trap: overflow': 56, 'changed': 80, 'ok': 100} 135cf1a8fdaa6582bf1977af9a1f223b72eb6624b0446a3398e76daba1675893
