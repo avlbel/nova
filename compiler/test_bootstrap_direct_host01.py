@@ -45,3 +45,11 @@ for body, control, count in (
             self.assertEqual([result[0] for result, _ in rows],
                              ["ok", "E_UNKNOWN", "E_MUT", "ok", "E_TYPE", "ok", "ok", "ok", "ok", "E_TYPE"])
             self.assertEqual([len(used) for result, used in rows if result[0] == "ok"], [2, 2, 0, 0, 0, 0])
+
+    def test_strict_controls(self):
+        p = sp.run([sys.executable, "-S", LIB / "direct_strict.py", "--smoke"],
+                   text=True, capture_output=True, timeout=240)
+        self.assertEqual(p.returncode, 0, p.stderr)
+        self.assertIn("remove direct ok 1 0 0 1 1", p.stdout)
+        self.assertIn("both direct ok 2 2 0 1 0 -", p.stdout)
+        self.assertIn("earlier ir E_UNKNOWN 0 0 0 0 0 -", p.stdout)
