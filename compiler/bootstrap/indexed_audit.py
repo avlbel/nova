@@ -93,12 +93,17 @@ def read(folder, rounds, sizes, seed, previous):
     return names, points
 
 
-def replay(folder, rounds, *, elements=False, results=False):
+def replay(folder, rounds, *, elements=False, results=False, profiles=False):
     sizes = dict(SIZES)
-    if elements or results:
+    if elements or results or profiles:
         sizes.update(locals=8, localModule=1)
-    if results:
+    if results or profiles:
         sizes.update(results=8, resultModule=1)
+    if profiles:
+        sizes.update(valueForms=8, valueModule=1, arrayForms=8, arrayModule=1,
+                     methodForms=8, methodModule=1, recordForms=8, recordModule=1)
+        seed, previous, count = 303116, "result-cost", 56
+    elif results:
         seed, previous, count = 29779, "let-results", 56
     elif elements:
         seed, previous, count = 29370, "indexed-results", 35
@@ -107,8 +112,12 @@ def replay(folder, rounds, *, elements=False, results=False):
     assert rounds in (1, count)
     names, points = read(folder, rounds, sizes, seed, previous)
     print("counts", 14 * len(names) * rounds, len(names), rounds)
+    if profiles:
+        # A separate group gate on already measured points, no extra runs.
+        sizes["generator"] = 1
+        names.append("emit")
     # Earlier reports have unqualified names. Preserve their exact rendering.
-    text_prefix, group_prefix = ("text/", "group/") if results else ("", "")
+    text_prefix, group_prefix = ("text/", "group/") if results or profiles else ("", "")
     exceeded = []
     for order in ["ab", "ba"]:
         for cc in ["gcc", "clang"]:
@@ -125,7 +134,7 @@ def replay(folder, rounds, *, elements=False, results=False):
                             standard = points[order, name, "python"]
                             control.append(median(a[index]/b[index] for a, b in zip(series, old, strict=True)))
                             python.append(median(a[index]/b[index] for a, b in zip(series, standard, strict=True)))
-                            if control[-1] > 1.10:
+                            if control[-1] > 1.10 and group != "generator":
                                 exceeded.append((order, cc, metric, text_prefix + name, variant, control[-1]))
                         middle = median(control)
                         if middle > 1.05:
@@ -147,6 +156,8 @@ if __name__ == "__main__":
     variant = opt.add_mutually_exclusive_group()
     variant.add_argument("--elements", action="store_true")
     variant.add_argument("--results", action="store_true")
+    variant.add_argument("--profiles", action="store_true")
     args = opt.parse_args()
-    rounds = 56 if args.results else 35 if args.elements else 42
-    replay(args.folder, 1 if args.pilot else rounds, elements=args.elements, results=args.results)
+    rounds = 56 if args.results or args.profiles else 35 if args.elements else 42
+    replay(args.folder, 1 if args.pilot else rounds, elements=args.elements, results=args.results,
+           profiles=args.profiles)

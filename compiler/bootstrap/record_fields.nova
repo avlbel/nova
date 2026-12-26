@@ -1,0 +1,29 @@
+
+// The temporary mark on 'let' is only set for a direct indexed element.
+// Writing a result on its name token never extends this to a second copy.
+fn record_locals(text: String, tokens: &Array<Token>, codes: &Array<usize>,
+                 globals: &Array<usize>, stmts: &Array<Stmt>, nodes: &Array<Expr>,
+                 targets: &Array<usize>, local: &mut Array<usize>) {
+    var i: usize = 0
+    while i < stmts.len {
+        let s = stmts[i]
+        i = i + 1
+        if s.kind != 1 && s.kind != 2 { continue }
+        if s.ty != 0 || targets[s.at + 1] != s.at + 2 { continue }
+        let init = nodes[s.one - 1]
+        if init.kind == 8 {
+            let code = codes[init.at]
+            if code == 0 { continue }
+            let owner = globals[code - 1]
+            if owner != 0 && spells(text, tokens[owner - 2], "struct") {
+                local[s.at + 1] = owner
+            }
+        }
+        if init.kind == 4 {
+            let decl = targets[init.at]
+            if decl < 2 || !spells(text, tokens[decl - 2], "let") { continue }
+            let record = local[decl - 2]
+            if record != 0 { local[s.at + 1] = record }
+        }
+    }
+}

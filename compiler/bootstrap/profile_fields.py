@@ -46,6 +46,8 @@ def run(root, args, old, new):
     assert len(docs) == 123
     c = check("coverage", docs)
     assert c["accepted_fields"] == new.ADDED and c["accepted_with_fields"] == new.FILES
+    if hasattr(new, "generator"):
+        new.generator(check)
     check("previous", old.directed())
     check("candidate", [new.program()])
     c = check("matrix", new.matrix())
