@@ -1,0 +1,44 @@
+
+// An inferred local keeps its type even when a var is reassigned.
+// Only by-value, single-name struct results qualify. Bind all headers
+// before looking at calls, including forward references.
+fn result_locals(text: String, tokens: &Array<Token>, codes: &Array<usize>,
+                 globals: &Array<usize>, heads: &Array<Header>, stmts: &Array<Stmt>,
+                 nodes: &Array<Expr>, targets: &Array<usize>, local: &mut Array<usize>) {
+    var h: usize = 0
+    while h < heads.len {
+        let f = heads[h]
+        h = h + 1
+        if f.result == 0 || f.result + 1 != f.body { continue }
+        let code = codes[f.result]
+        if code == 0 { continue }
+        let owner = globals[code - 1]
+        if owner != 0 && spells(text, tokens[owner - 2], "struct") {
+            local[f.name] = owner
+        }
+    }
+
+    // The expression roots belong to disjoint initializers. A direct
+    // call's id links to a function name, never a same-spelled local.
+    var i: usize = 0
+    while i < stmts.len {
+        let s = stmts[i]
+        i = i + 1
+        if s.kind != 1 && s.kind != 2 { continue }
+        if s.ty != 0 || targets[s.at + 1] != s.at + 2 { continue }
+        let root = s.one - 1
+        if nodes[root].kind != 11 { continue }
+        let head = nodes[first_child(&nodes, root)]
+        if head.kind != 4 { continue }
+        let decl = targets[head.at]
+        if decl != 0 {
+            let record = local[decl - 1]
+            local[s.at + 1] = record
+        }
+    }
+    // Discard the temporary function entries before looking up receivers.
+    while h > 0 {
+        h = h - 1
+        local[heads[h].name] = 0
+    }
+}

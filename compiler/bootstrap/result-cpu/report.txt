@@ -1,0 +1,81 @@
+counts 4704 56
+order cc name metric new/old repeat/old max/min
+ab gcc self wall 1.06820 1.04934 1.23254
+ab gcc self cpu 1.06846 1.04849 1.22646
+ab gcc self rss 1.00032 1.00000 1.00000
+ab gcc bad4096 wall 0.99880 1.07918 1.21716
+ab gcc bad4096 cpu 0.99892 1.07841 1.21294
+ab gcc bad4096 rss 1.00033 1.00000 1.00000
+ab gcc tree wall 1.05693 0.97888 1.17650
+ab gcc tree cpu 1.05729 0.97808 1.16534
+ab gcc tree rss 1.00033 1.00000 1.00000
+ab gcc indexedModule wall 0.99275 0.96157 1.12447
+ab gcc indexedModule cpu 1.00045 0.96913 1.12083
+ab gcc indexedModule rss 1.00022 1.00000 1.00022
+ab gcc nestedLet16 wall 1.03359 1.05658 1.20919
+ab gcc nestedLet16 cpu 1.03681 1.05304 1.17784
+ab gcc nestedLet16 rss 1.00033 1.00000 1.00000
+ab gcc readResult16 wall 1.00892 0.97582 1.27105
+ab gcc readResult16 cpu 1.01035 0.97640 1.29327
+ab gcc readResult16 rss 1.00033 1.00000 1.00033
+ab clang self wall 0.97354 0.95037 1.15010
+ab clang self cpu 0.97851 0.94772 1.14895
+ab clang self rss 1.00032 1.00000 1.00000
+ab clang bad4096 wall 1.03108 1.05328 1.16486
+ab clang bad4096 cpu 1.03160 1.04691 1.16645
+ab clang bad4096 rss 1.00033 1.00000 1.00000
+ab clang tree wall 1.00873 1.03885 1.18886
+ab clang tree cpu 0.99893 1.03320 1.18887
+ab clang tree rss 1.00033 1.00000 1.00000
+ab clang indexedModule wall 0.94820 0.98909 1.22972
+ab clang indexedModule cpu 0.94352 0.99367 1.19660
+ab clang indexedModule rss 1.00022 1.00000 1.00022
+ab clang nestedLet16 wall 1.01004 0.98557 1.13187
+ab clang nestedLet16 cpu 1.00954 0.99301 1.14154
+ab clang nestedLet16 rss 1.00033 1.00000 1.00000
+ab clang readResult16 wall 0.99532 1.04243 1.24789
+ab clang readResult16 cpu 0.98277 1.04221 1.24897
+ab clang readResult16 rss 1.00033 1.00000 1.00531
+ba gcc self wall 0.95115 1.00159 1.21074
+ba gcc self cpu 0.95031 1.00232 1.20529
+ba gcc self rss 1.00032 1.00000 1.00000
+ba gcc bad4096 wall 1.00495 0.97529 1.21054
+ba gcc bad4096 cpu 1.00215 0.97626 1.19640
+ba gcc bad4096 rss 1.00033 1.00000 1.00000
+ba gcc tree wall 0.93715 0.94736 1.23931
+ba gcc tree cpu 0.93744 0.95829 1.24124
+ba gcc tree rss 1.00033 1.00000 1.00000
+ba gcc indexedModule wall 1.00546 0.97387 1.16181
+ba gcc indexedModule cpu 0.99668 0.98861 1.16046
+ba gcc indexedModule rss 1.00022 1.00000 1.00022
+ba gcc nestedLet16 wall 1.00357 0.91333 1.20851
+ba gcc nestedLet16 cpu 1.00892 0.91500 1.20454
+ba gcc nestedLet16 rss 1.00033 1.00000 1.00000
+ba gcc readResult16 wall 1.10299 1.08136 1.27978
+ba gcc readResult16 cpu 1.10268 1.08247 1.28857
+ba gcc readResult16 rss 1.00033 1.00000 1.00033
+ba clang self wall 0.90326 0.98459 1.17251
+ba clang self cpu 0.93526 0.98687 1.17862
+ba clang self rss 1.00032 1.00000 1.00000
+ba clang bad4096 wall 1.11858 1.06729 1.17742
+ba clang bad4096 cpu 1.09461 1.06741 1.17936
+ba clang bad4096 rss 1.00033 1.00000 1.00000
+ba clang tree wall 1.06440 0.99098 1.21958
+ba clang tree cpu 1.06537 0.99497 1.22021
+ba clang tree rss 1.00033 1.00000 1.00000
+ba clang indexedModule wall 1.00698 0.94714 1.17323
+ba clang indexedModule cpu 1.01020 0.94788 1.16101
+ba clang indexedModule rss 1.00022 1.00000 1.00022
+ba clang nestedLet16 wall 1.07797 1.12384 1.25277
+ba clang nestedLet16 cpu 1.08287 1.12613 1.25644
+ba clang nestedLet16 rss 1.00033 1.00000 1.00000
+ba clang readResult16 wall 1.08888 0.96962 1.25728
+ba clang readResult16 cpu 1.08594 0.98302 1.22919
+ba clang readResult16 rss 1.00033 1.00000 1.00033
+wall_larger 13 24
+exceeded 5
+ba gcc wall text/readResult16 new 1.102992460947029
+ba gcc cpu text/readResult16 new 1.1026807649787222
+ba clang wall text/bad4096 new 1.118581658420427
+ba clang wall text/nestedLet16 repeat 1.1238354374775725
+ba clang cpu text/nestedLet16 repeat 1.1261306336505372

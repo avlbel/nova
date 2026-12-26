@@ -53,6 +53,7 @@ class Study:
     marker: bytes
     previous: str
     retained: int
+    qualify_failures: bool = False
 
 
 INDEXED = Study(SEED, ROUNDS, GROUPS, inputs, indexed_host, b"fn_array_record(", "param-results", 52)
@@ -75,6 +76,28 @@ def element_inputs():
             texts[kind + "Let" + str(n)] = source.encode()
     texts["letModule"] = let_cli.module().encode()
     assert len(set(texts.values())) == len(texts) == 70
+    return texts
+
+
+def results():
+    import result_host
+
+    groups = {**elements().groups, "results": (70, 78), "resultModule": (78, 79)}
+    return Study(29779, 56, groups, result_inputs, result_host, b"fn_result_locals(", "let-results", 70,
+                 qualify_failures=True)
+
+
+def result_inputs():
+    import result_cli
+    import result_examples
+
+    texts = element_inputs()
+    for n in (16, 512):
+        for kind, source in zip(("read", "write", "nested", "typed"),
+                                result_examples.shapes(n), strict=True):
+            texts[kind + "Result" + str(n)] = source.encode()
+    texts["resultModule"] = result_cli.module().encode()
+    assert len(set(texts.values())) == len(texts) == 79
     return texts
 
 
@@ -197,10 +220,12 @@ def report(folder, rounds, study=INDEXED):
                         values = {name: ratio(name, "old-" + cc) for name in names}
                         for name, value in values.items():
                             if value > 1.10:
-                                misses.append((order, cc, metric, name, variant, value))
+                                label = "text/" + name if study.qualify_failures else name
+                                misses.append((order, cc, metric, label, variant, value))
                         middle = median(values.values())
                         if middle > 1.05:
-                            misses.append((order, cc, metric, group, variant, middle))
+                            label = "group/" + group if study.qualify_failures else group
+                            misses.append((order, cc, metric, label, variant, middle))
                         python = "-" if group == "outside" else "%.5f" % median(
                             ratio(name, "python") for name in names)
                         print(order, cc, metric, group, variant, "%.5f" % middle,
@@ -218,9 +243,11 @@ if __name__ == "__main__":
     mode.add_argument("--new", type=Path)
     mode.add_argument("--match", type=Path)
     opt.add_argument("--pilot", action="store_true")
-    opt.add_argument("--elements", action="store_true", help="include immutable element copies")
+    variant = opt.add_mutually_exclusive_group()
+    variant.add_argument("--elements", action="store_true", help="include immutable element copies")
+    variant.add_argument("--results", action="store_true", help="also include direct call results")
     args = opt.parse_args()
-    study = elements() if args.elements else INDEXED
+    study = results() if args.results else elements() if args.elements else INDEXED
     rounds = 1 if args.pilot else study.rounds
     if args.new:
         with tempfile.TemporaryDirectory() as work:

@@ -93,12 +93,22 @@ def read(folder, rounds, sizes, seed, previous):
     return names, points
 
 
-def replay(folder, rounds, *, elements=False):
-    sizes = {**SIZES, "locals": 8, "localModule": 1} if elements else SIZES
-    seed, previous = (29370, "indexed-results") if elements else (29161, "param-results")
-    assert rounds in (1, 35 if elements else 42)
+def replay(folder, rounds, *, elements=False, results=False):
+    sizes = dict(SIZES)
+    if elements or results:
+        sizes.update(locals=8, localModule=1)
+    if results:
+        sizes.update(results=8, resultModule=1)
+        seed, previous, count = 29779, "let-results", 56
+    elif elements:
+        seed, previous, count = 29370, "indexed-results", 35
+    else:
+        seed, previous, count = 29161, "param-results", 42
+    assert rounds in (1, count)
     names, points = read(folder, rounds, sizes, seed, previous)
     print("counts", 14 * len(names) * rounds, len(names), rounds)
+    # Earlier reports have unqualified names. Preserve their exact rendering.
+    text_prefix, group_prefix = ("text/", "group/") if results else ("", "")
     exceeded = []
     for order in ["ab", "ba"]:
         for cc in ["gcc", "clang"]:
@@ -116,10 +126,10 @@ def replay(folder, rounds, *, elements=False):
                             control.append(median(a[index]/b[index] for a, b in zip(series, old, strict=True)))
                             python.append(median(a[index]/b[index] for a, b in zip(series, standard, strict=True)))
                             if control[-1] > 1.10:
-                                exceeded.append((order, cc, metric, name, variant, control[-1]))
+                                exceeded.append((order, cc, metric, text_prefix + name, variant, control[-1]))
                         middle = median(control)
                         if middle > 1.05:
-                            exceeded.append((order, cc, metric, group, variant, middle))
+                            exceeded.append((order, cc, metric, group_prefix + group, variant, middle))
                         summary = [middle, min(control), max(control)]
                         print(order, cc, metric, group, variant, *(f"{x:.5f}" for x in summary),
                               "-" if group == "outside" else f"{median(python):.5f}")
@@ -134,7 +144,9 @@ if __name__ == "__main__":
     opt = ArgumentParser(description=__doc__)
     opt.add_argument("folder", type=Path)
     opt.add_argument("--pilot", action="store_true")
-    opt.add_argument("--elements", action="store_true")
+    variant = opt.add_mutually_exclusive_group()
+    variant.add_argument("--elements", action="store_true")
+    variant.add_argument("--results", action="store_true")
     args = opt.parse_args()
-    rounds = 35 if args.elements else 42
-    replay(args.folder, 1 if args.pilot else rounds, elements=args.elements)
+    rounds = 56 if args.results else 35 if args.elements else 42
+    replay(args.folder, 1 if args.pilot else rounds, elements=args.elements, results=args.results)
