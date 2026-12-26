@@ -141,6 +141,8 @@ python3 -S scalar_check.py --smoke
 
 [Поля литералов и копий элементов](RECORD_FIELDS.md) в record_host.py. Установка в новый каталог через `python3 -S record_host.py "$out/compiler"` после `out=$(mktemp -d)`. Проверки — `python3 -S record_fields.py --smoke`, `python3 -S record_cli.py --smoke`, `python3 -S profile_seed.py --records --smoke`. Для пересчёта пробы и запуска полной серии см. [проверку стоимости](RECORD_COST.md). [Границы на шести других модулях](RECORD_MODULES.md).
 
+[Поля одной копии из вызова или литерала](DIRECT_COPIES.md) в direct_host.py. Установка в новый каталог через `python3 -S direct_host.py out/compiler`. Проверить цели полей через `python3 -S direct_fields.py --smoke`, перехват запасного поиска через `python3 -S direct_strict.py --smoke`.
+
 [Последовательные правки](LET_SEQUENCE.md) проверены в одном загруженном процессе с возвратом к прежнему тексту. Воспроизведение короткой серии — `python3 -S let_sequence.py`. Команда служит для проверки корректности и памяти, не измеряет время.
 
 [Правки одного файла](EDITS.md) через edits.py в [#296](https://github.com/avlbel/nova/pull/296) остаются экспериментом. [Ответы совпали](EDITS_METHOD.md), [приёмка не пройдена](EDITS_COST.md) из-за разброса контрольных запусков. Отдельно проверены [чувствительность данных #295 к длине серии измерений](PIPE_BLOCKS.md), [объём JSON в токенах](EDITS_TOKENS.md) и [отображение C у клиента](EDITS_VIEW.md).
