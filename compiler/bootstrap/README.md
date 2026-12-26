@@ -127,7 +127,7 @@ python3 -S scalar_check.py --smoke
 
 [Поля локальных копий](LET_HOST.md) подключены в let_host.py, 226 из 344 мест модуля --members. [Полная цена](LET_COST.md) с A/A не прошла приёмку. [Импорт и повторы](LET_WARM.md) измерены отдельно.
 
-[Поля локальных результатов вызовов](RESULT_FIELDS.md) подключены в result_host.py. В модуле --members разрешены все 344 места. Для проверки запустить `python3 -S result_fields.py --smoke` и `python3 -S result_cli.py --smoke`. Отдельно проверяется [полная цена команды](RESULT_COST_PLAN.md).
+[Поля локальных результатов вызовов](RESULT_FIELDS.md) подключены в result_host.py. В модуле --members разрешены все 344 места. Для проверки запустить `python3 -S result_fields.py --smoke` и `python3 -S result_cli.py --smoke`. [Полная цена команды](RESULT_COST.md) не прошла приёмку. [Четыре пути выпуска](RESULT_KIT.md) воспроизвели parser.c.
 
 [Последовательные правки](LET_SEQUENCE.md) проверены в одном загруженном процессе с возвратом к прежнему тексту. Воспроизведение короткой серии — `python3 -S let_sequence.py`. Команда служит для проверки корректности и памяти, не измеряет время.
 

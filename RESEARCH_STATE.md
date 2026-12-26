@@ -1,4 +1,10 @@
 # Исследования Nova — передача в Codex
+## 26 декабря 2026 года по UTC. Приёмка четырёх источников сведений о полях
+
+В [#297](https://github.com/avlbel/nova/pull/297) на `2c8f94e` выполнены 61 936 запусков. [Исходные данные](compiler/bootstrap/result-cost/run.csv) `0398392`, разделены обозначения self для лексера и группы indexedModule в `c7414dd`. [Решение](compiler/bootstrap/RESULT_COST.md) — не переносить из-за пяти превышений у кандидата и двух у контроля. [Перекрёстные сборки](compiler/bootstrap/RESULT_KIT.md) с GCC и Clang воспроизвели установленный parser.c размером 181 006 байт.
+
+Для диагностики задан [план](compiler/bootstrap/RESULT_CPU_PLAN.md) `a52c480`. В отдельном каталоге получить 4704 точки командой `env -u PYTHONPATH -u PYTHONDONTWRITEBYTECODE PYTHONHASHSEED=0 taskset -c 0 python3 -S indexed_cpu.py --results --new "$out/cpu"` из compiler/bootstrap. Сверить indexed_cpu.py --results --match с result_cpu_audit.py. Не менять решение о переносе по этой подвыборке.
+
 ## 26 декабря 2026 года по UTC. Поля через вызовы
 
 После [#296](https://github.com/avlbel/nova/pull/296), база `9c1cc11`. [Распознавание и потребитель](compiler/bootstrap/RESULT_FIELDS.md) `575e43c` и `9a54056`, [примеры](compiler/bootstrap/result_examples.py) `42a6343`. На фиксированном полном модуле все 344 места разрешены в отдельной сборке, на расширенном 396 из 396, на 79 принятых файлах 272 из 549. Основной компилятор и CLI без изменений.
