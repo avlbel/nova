@@ -137,13 +137,18 @@ def check():
                 args = task, xs, [777]*(n+3), reps
                 assert model(*args) == model(*args, slow=True)
     a = text("hours")
-    for mode in ("base", "map"):
-        try:
-            emit(a.replace("work(&src", "other(&src"), mode)
-        except Error as e:
-            assert e.code == "E_UNKNOWN", str(e)
-        else:
-            raise AssertionError("accepted unknown function")
+    for source, code in ((a.replace("work(&src", "other(&src"), "E_UNKNOWN"),
+                         (a.replace("work(&src, &mut dst)", "work(&src, &dst)"), "E_TYPE")):
+        diagnostics = []
+        for mode in ("base", "map"):
+            try:
+                emit(source, mode)
+            except Error as e:
+                assert e.code == code, str(e)
+                diagnostics.append((e.pos, e.message))
+            else:
+                raise AssertionError(f"expected {code}")
+        assert diagnostics[0] == diagnostics[1]
     for bad in (a.replace("i + 1", "i + 2"), a.replace("a[i]", "a[0]"),
                 a + "fn extra(x:usize)->usize { return charge(x) }\n"):
         assert not lower(bad)[1]["work"]["applied"]
