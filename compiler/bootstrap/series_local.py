@@ -17,8 +17,10 @@ from time import perf_counter_ns
 import series_cost as base
 from series_cost import HERE, TAGS, FIELDS, encoded, driver_time
 from native_time import stamp
+from series_reply import project
 
 SEEDS = {"first": 32401, "second": 32402}
+INSTALLED_SEEDS = {"first": 32601, "second": 32602}
 ROLES = ("single", "series", "local", "local2")
 SHORT = ("small1", "small16", "mixed")
 
@@ -50,39 +52,61 @@ def schedule(names, seed):
                     yield r + rev * (count // 2), name, tag, role
 
 
-def fingerprints():
-    rows = (HERE / "diagnostic-results/series-local.txt").read_text().splitlines()[:4]
+def fingerprints(installed=False):
+    mode = "combined" if installed else "local"
+    rows = (HERE / f"diagnostic-results/series-{mode}.txt").read_text().splitlines()[:4]
     return {tag: sha for _, tag, sha in map(str.split, rows)}
 
 
-def build(root):
+def executable(root, tag, installed):
+    if installed:
+        return root / (tag + "-installed") / "check-series"
+    return root / (tag + "-local")
+
+
+def build(root, installed):
     stats = base.build(root)
     for tag in TAGS:
-        app = root / (tag + "-local")
+        profile, cc = tag.split("-")
+        app = executable(root, tag, installed)
         start = perf_counter_ns()
-        sp.run(["bash", "build_series_check.sh", "--local", "--cc", tag.split("-")[1],
-                root / tag, app], cwd=HERE, check=True, timeout=120)
+        if installed:
+            sp.run(["bash", "build_b4.sh", "--with-series", "--cc", cc, "--profile", profile,
+                    app.parent], cwd=HERE, check=True, timeout=300)
+            stats[tag]["installed"] = stamp((app.parent / "SHA256SUMS").read_bytes())[1]
+            sp.run(["sha256sum", "--check", "--strict", "--quiet", "SHA256SUMS"],
+                   cwd=app.parent, check=True)
+            assert (app.parent / "check").read_bytes() == (root / tag / "check").read_bytes()
+        else:
+            sp.run(["bash", "build_series_check.sh", "--local", "--cc", cc,
+                    root / tag, app], cwd=HERE, check=True, timeout=120)
         stats[tag]["build_ns"].append(perf_counter_ns() - start)
         stats[tag]["local"] = stamp(app.read_bytes())
-        assert stats[tag]["local"][1] == fingerprints()[tag]
+        assert stats[tag]["local"][1] == fingerprints(installed)[tag]
     return stats
 
 
-def execute(root, paths, tag, role):
+def execute(root, paths, tag, role, installed):
     if role.startswith("local"):
-        yield base.sample(root, root / (tag + "-local"), Path("/dev/null"), paths)
+        yield base.sample(root, executable(root, tag, installed), Path("/dev/null"), paths)
     else:
         yield from base.execute(root, paths, tag, role)
 
 
-def prepare(root, docs):
+def wire(role, installed):
+    if installed and role.startswith("local"):
+        return "brief"
+    return "single" if role == "single" else "series"
+
+
+def prepare(root, docs, installed):
     paths, replies, info = {}, {}, {}
     for name, items in docs.items():
         paths[name] = [root / (name + "-" + str(i)) for i in range(len(items))]
         for path, (raw, _) in zip(paths[name], items, strict=True):
             path.write_bytes(raw)
         for tag, role in product(TAGS, ROLES):
-            rows = [v for _, _, v in execute(root, paths[name], tag, role)]
+            rows = [v for _, _, v in execute(root, paths[name], tag, role, installed)]
             if role == "single":
                 for (raw, code), (rc, out, err) in zip(items, rows, strict=True):
                     assert rc == code and not out and bool(err) == bool(rc)
@@ -90,35 +114,39 @@ def prepare(root, docs):
                         base.native_time.dc.decode(raw, err)
                 answer = b"".join(encoded(rc, err) for rc, _, err in rows)
                 assert replies.setdefault((name, "series"), [(0, answer, b"")]) == [(0, answer, b"")]
-            key = name, "single" if role == "single" else "series"
+                if installed:
+                    short = project([(rc, err) for rc, _, err in rows])
+                    assert replies.setdefault((name, "brief"), [(0, short, b"")]) == [(0, short, b"")]
+            key = name, wire(role, installed)
             assert replies.setdefault(key, rows) == rows
         info[name] = dict(inputs=[stamp(raw) for raw, _ in items])
-        for mode in ("single", "series"):
+        for mode in (("single", "series", "brief") if installed else ("single", "series")):
             info[name][mode] = [[rc, stamp(out), stamp(err)] for rc, out, err in replies[name, mode]]
     return paths, replies, info
 
 
-def run(root, dest, series):
+def run(root, dest, series, installed=False):
+    seed = (INSTALLED_SEEDS if installed else SEEDS)[series]
     assert os.sched_getaffinity(0) == {0}
     assert not any(key.startswith("MALLOC_") or key == "GLIBC_TUNABLES" for key in os.environ)
     rev = driver_time.revision(HERE)
     dest.mkdir()
-    stats = build(root)
+    stats = build(root, installed)
     docs = cases()
-    paths, replies, info = prepare(root, docs)
+    paths, replies, info = prepare(root, docs, installed)
     meta = dict(cpu=[0], platform=platform.platform(), python=sys.version.split()[0],
                 cc=[sp.check_output([cc, "--version"], text=True).splitlines()[0] for cc in ("gcc", "clang")],
-                revision=rev, series=series, seed=SEEDS[series], binaries=stats, cases=info,
+                revision=rev, series=series, seed=seed, installed=installed, binaries=stats, cases=info,
                 meter=stamp((root / "meter").read_bytes()))
     (dest / "manifest.json").write_text(json.dumps(meta, indent=2) + "\n")
     start = perf_counter_ns()
     with (dest / "raw.csv").open("x", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(FIELDS)
-        for key in schedule(docs, SEEDS[series]):
+        for key in schedule(docs, seed):
             r, name, tag, role = key
-            mode = "single" if role == "single" else "series"
-            calls = execute(root, paths[name], tag, role)
+            mode = wire(role, installed)
+            calls = execute(root, paths[name], tag, role, installed)
             for i, ((ns, rss, reply), want) in enumerate(zip(calls, replies[name, mode], strict=True)):
                 assert reply == want, (key, i)
                 writer.writerow((*key, i, ns, rss, reply[0], len(reply[1]), len(reply[2])))
@@ -128,20 +156,34 @@ def run(root, dest, series):
 
 def read(folder, series):
     env = json.loads((folder / "manifest.json").read_text())
-    assert env["series"] == series and env["seed"] == SEEDS[series] and env["cpu"] == [0]
+    installed = env.get("installed", False)
+    seed = (INSTALLED_SEEDS if installed else SEEDS)[series]
+    assert env["series"] == series and env["seed"] == seed and env["cpu"] == [0]
     prev = json.loads((HERE / "series-cost/first/manifest.json").read_text())
     assert env["meter"] == prev["meter"]
-    for tag, sha in fingerprints().items():
+    if installed:
+        log = (HERE / "diagnostic-results/series-install.txt").read_text().splitlines()[:4]
+        expected = {tag: sha for tag, _, sha in map(str.split, log)}
+    for tag, sha in fingerprints(installed).items():
         row = env["binaries"][tag]
         assert row["local"][1] == sha
+        if installed:
+            assert row["installed"] == expected[tag]
         assert all(row[k] == prev["binaries"][tag][k] for k in ("manifest", "single", "series"))
     docs = cases()
     assert env["cases"].keys() == docs.keys()
     for name, items in docs.items():
         entry = env["cases"][name]
         assert entry["inputs"] == [list(stamp(raw)) for raw, _ in items]
+        if installed:
+            # Successful responses require two bytes. A refusal keeps its original newline.
+            length = sum(err[0] if code else 2 for code, _, err in entry["single"])
+            [(rc, out, err)] = entry["brief"]
+            assert rc == 0 and err == stamp(b"") and out[0] == length
+            if name != "mixed":
+                assert out == stamp(b"0\n" * len(items))
         if name in SHORT:
-            assert entry == prev["cases"][name]
+            assert {k: v for k, v in entry.items() if k != "brief"} == prev["cases"][name]
         else:
             assert entry["single"] == [[0, list(stamp(b"")), list(stamp(b""))]] * len(items)
             assert entry["series"] == [[0, list(stamp(encoded(0, b"") * len(items))), list(stamp(b""))]]
@@ -149,9 +191,9 @@ def read(folder, series):
     with (folder / "raw.csv").open(newline="") as stream:
         reader = csv.reader(stream)
         assert next(reader) == FIELDS
-        for r, name, tag, role in schedule(docs, SEEDS[series]):
+        for r, name, tag, role in schedule(docs, seed):
             wall = peak = 0
-            mode = "single" if role == "single" else "series"
+            mode = wire(role, installed)
             for i, (status, out, err) in enumerate(env["cases"][name][mode]):
                 row = next(reader, None)
                 assert row and row[:5] == [str(r), name, tag, role, str(i)]
@@ -206,11 +248,14 @@ if __name__ == "__main__":
     opt = ArgumentParser()
     opt.add_argument("directory", type=Path)
     opt.add_argument("--run", choices=SEEDS)
+    opt.add_argument("--installed", action="store_true", help="measure the installed short command")
     args = opt.parse_args()
+    if args.installed and not args.run:
+        opt.error("replay uses the manifest, supply --installed only with --run")
     if args.run:
         with tempfile.TemporaryDirectory() as work:
             folder = args.directory / args.run
-            run(Path(work), folder, args.run)
+            run(Path(work), folder, args.run, args.installed)
             report(folder, args.run)
     else:
         first, second = [report(args.directory / key, key) for key in SEEDS]

@@ -44,6 +44,8 @@ def review(folder, summary):
                             assert forward[r - n // 2, index, place] == (name, tag, role)
                         duration = peak = 0
                         mode = "single" if role == "single" else "series"
+                        if meta.get("installed") and role in ("local", "local2"):
+                            mode = "brief"
                         for j in range(counts[name] if role == "single" else 1):
                             if j:
                                 row = next(samples, None)
