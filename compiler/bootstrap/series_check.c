@@ -27,8 +27,14 @@ int main(int argc, char **argv) {
         int status = check_path(argv[i]);
         if (status == 1) failed = 1;
         if (status == 2 && !series_error[0]) return 1;
+#ifdef B4_BRIEF
+        /* A refusal is already an unambiguous single-line JSON object. */
+        const char *line = status == 2 ? series_error : (status == 1 ? "1" : "0");
+        if (printf("%s\n", line) < 0 || fflush(stdout)) return 1;
+#else
         if (printf("{\"status\":%d,\"error\":%s}\n", status,
                    status == 2 ? series_error : "null") < 0 || fflush(stdout)) return 1;
+#endif
     }
     return failed;
 }

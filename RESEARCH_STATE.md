@@ -1,4 +1,10 @@
 # Исследования Nova — передача в Codex
+## 27 декабря 2026 года по UTC. Короткие ответы отдельной команды B4
+
+База `e63c615` после [#324](https://github.com/avlbel/nova/pull/324). [--brief](compiler/bootstrap/SERIES_REPLY.md) в build_series_check.sh, реализация `6d9aaee`, данные `1429df5` и `6cdf737`. Из compiler/bootstrap выполнить `python3 series_reply_tokens.py KIT FULL --brief SHORT` для комплекта и полной и короткой сборок. На 141 файле по 16 имён 3677 вместо 4664 токенов o200k_base, по одному пути выгоднее check. Повторено 200 575 решений на каждом из двух вариантов короткого ответа.
+
+**Следующий шаг.** Для owner и counter проверить явное включение check-series с --local --brief в комплект, повторную сборку без Python, точную идентичность и цену вызова после установки.
+
 ## 27 декабря 2026 года по UTC. Ограничена рабочая память автономной пакетной проверки
 
 База `76d6c74` после [#323](https://github.com/avlbel/nova/pull/323). [Локальный режим](compiler/bootstrap/SERIES_LOCAL.md) `5a69c4a`, измеритель `e556fe2`, данные `e55a1fb`. В compiler/bootstrap выполнить `python3 -S series_local.py series-local | cmp - series-local/report.txt`. Две серии по 90 880 процессов прошли пороги. На 24 перестановках медианы пика 4096–4304 КиБ вместо 6900–10744. Подтверждены 200 575 решений на четырёх сборках. Ключ --local перед --cc в build_series_check.sh, стандартная установка не менялась.

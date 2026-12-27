@@ -2,13 +2,17 @@
 # Standalone experiment. KIT is a trusted owner or counter installation.
 set -euo pipefail
 usage() {
-    echo 'usage: bash build_series_check.sh [--local] [--cc gcc|clang] KIT DEST' >&2
+    echo 'usage: bash build_series_check.sh [--local] [--brief] [--cc gcc|clang] KIT DEST' >&2
     exit 2
 }
 cc=gcc
 flags=()
-if [[ ${1:-} == --local ]]; then
+if [[ $# -gt 2 && $1 == --local ]]; then
     flags=(-DB4_LOCAL_SCRATCH)
+    shift
+fi
+if [[ $# -gt 2 && $1 == --brief ]]; then
+    flags+=(-DB4_BRIEF)
     shift
 fi
 if [[ $# == 4 && $1 == --cc ]]; then
