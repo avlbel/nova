@@ -249,3 +249,8 @@ python3 -S graphs.py --new "$out/graphs"
 LANE_SANITIZE=1 python3 -S graphs.py --san --new "$out/sanitized"
 (cd ../.. && python3 -S -m unittest test_recheck01)
 ```
+
+[Проверка на двух задачах P3](../../trials/demand/README.md) показала,
+что при доступном пути демонстрация самой возможности `--show` и более
+длинные ответы повысили цену успешного финала. Утилита сохраняет
+явный выбор режима. Команду нет оснований включать в каждую карточку.
