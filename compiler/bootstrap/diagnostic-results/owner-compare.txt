@@ -1,0 +1,81 @@
+diagnostics 242 {'E_SYNTAX': 11, 'E_RANGE_TYPE': 3, 'B4_PROFILE': 8, 'B4_CYCLE': 1, 'B4_CHECK': 2, 'B4_EMIT': 1, 'B4_INPUT': 2, 'ok': 85, 'B4_BORROW': 129} 8561feec5cc759a5c16b3f686288db29fbe072badec8caebe739e858913044b7
+kit gcc-gcc 6430b151c6a9cd1113faaa79433cf21c3903bc3e9b82cb007907e94be637961e
+kit gcc-clang 6430b151c6a9cd1113faaa79433cf21c3903bc3e9b82cb007907e94be637961e
+kit clang-gcc c5cb939d5d6d1314d960f0ab7f4db1a404ec17ea2438060639b05a26313dea4c
+kit clang-clang c5cb939d5d6d1314d960f0ab7f4db1a404ec17ea2438060639b05a26313dea4c
+check 97669 70a2fcdc5fb6e16215bbc58b162ef6b81a4d8771d49106d51fdea0f50ff93352 265820 c17e9a3e66e33c4c730c9ddb98ab43d5f43675466ad9133848e17b2d34d55c0d
+generator 130755 c473d0fa1c7eb632a749f36d9c2b3766705cd96f8a9960b6276897bdf08ecb83 363141 6a8f3ae4db886fe3ef035734bdb2b058fef10b9bde37feed5039a498eff8f207
+limits gcc-clang 2640
+limits clang-clang 2640
+limits gcc-san 2640
+limits clang-san 2640
+changed direct contract ok ok
+changed direct borrow E_BORROW overlap
+changed direct scopes ok ok
+changed direct writes ok ok
+changed direct empty ok ok
+changed direct loop ok ok
+changed direct use-0 ok ok
+changed direct use-1 ok ok
+changed direct use-2 ok ok
+changed direct use-3 ok ok
+changed direct use-4 ok ok
+changed direct use-5 ok ok
+changed direct use-6 ok ok
+changed direct use-7 ok ok
+changed direct use-8 ok ok
+changed direct use-9 ok ok
+changed direct use-10 ok ok
+changed direct reject-3 E_TYPE type_mismatch
+changed direct reject-8 E_BORROW overlap
+changed direct reject-9 E_TYPE shadow
+changed direct reject-10 E_TYPE shadow
+changed direct reject-11 E_TYPE type_mismatch
+changed direct reject-15 E_BORROW overlap
+changed direct reject-16 E_BORROW overlap
+changed direct reject-17 E_BORROW overlap
+changed direct reject-18 E_BORROW overlap
+changed direct matrix-2 E_TYPE unreachable
+changed direct matrix-5 E_TYPE unreachable
+changed direct matrix-8 E_TYPE unreachable
+changed direct matrix-11 E_TYPE unreachable
+changed direct matrix-14 E_TYPE unreachable
+changed direct matrix-17 E_TYPE unreachable
+changed direct matrix-20 E_TYPE unreachable
+changed direct matrix-23 E_TYPE unreachable
+changed direct matrix-26 E_TYPE unreachable
+changed direct matrix-29 E_TYPE unreachable
+changed direct matrix-32 E_TYPE unreachable
+changed direct matrix-35 E_TYPE unreachable
+changed direct matrix-36 E_BORROW overlap
+changed direct matrix-37 E_BORROW overlap
+changed direct matrix-38 E_TYPE unreachable
+changed direct matrix-39 E_BORROW overlap
+changed direct matrix-40 E_BORROW overlap
+changed direct matrix-41 E_TYPE unreachable
+changed direct matrix-42 E_BORROW overlap
+changed direct matrix-43 E_BORROW overlap
+changed direct matrix-44 E_TYPE unreachable
+changed direct matrix-45 E_BORROW overlap
+changed direct matrix-46 E_BORROW overlap
+changed direct matrix-47 E_TYPE unreachable
+changed direct matrix-48 ok ok
+changed direct matrix-49 ok ok
+changed direct matrix-50 E_TYPE unreachable
+changed direct matrix-51 E_TYPE type_mismatch
+changed direct matrix-52 E_TYPE type_mismatch
+changed direct matrix-53 E_TYPE unreachable
+changed repo compiler/bench01/work.nova ok body
+changed repo compiler/pilot/dedup.nova ok ok
+changed repo compiler/pilot/peak.nova ok ok
+changed repo compiler/versus_c/integration/sensor.nova ok ok
+changed repo compiler/versus_c/propagate/work.nova ok ok
+changed repo compiler/versus_c/stream/work.nova ok ok
+count direct 2 0 18
+count direct 2 2 86
+count oracle 0 0 85
+count oracle 2 2 157
+count repo 0 0 36
+count repo 2 0 5
+count repo 2 2 93
+verified 480 4275c86a652c87ecf8e81ea5265718e3db7fbd2e11fc78e880e86dbd24a498b2
