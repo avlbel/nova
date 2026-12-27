@@ -38,6 +38,9 @@
 
 ## Как проверено
 
+На `86884a3` прошли 1037 тестов за 778,768 с. Обычная проверка
+compact.nova и --inspect --library для choose.nova выполнены отдельно.
+
 1. На ревизиях `f393bb5` и `86884a3` из compiler выполнено
    `python3 -BS versus_c/prefix/regression.py`. Два потока совпали
    побайтно с SHA-256
