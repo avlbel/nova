@@ -7,34 +7,44 @@ from random import Random
 ROOT = Path(__file__).resolve().parent
 SEED = 201694
 WORDS = "ash birch chalk dove ember fern glen hail iris jade kelp lake moss oak pine quartz reed sand tide wool".split()
+MORE = """alder bear bird bluff braid brook brush cedar cliff cloud coral crane creek crow
+daisy dawn deer dune eagle echo elm fin fox frost gale gate grass grove gull hazel hill
+holly ivy lily linen maple mist moon nest night ocean pearl pike pond poppy rain ridge rock
+rose shell shore sky snow sparrow star steel stone sun swan thorn trail trout tulip vine wave wind""".split()
 ENTRIES = ("red", "blue", "gold", "grey")
 
 
-def schedule():
-    rng = Random(SEED)
+def root(wide):
+    return ROOT / "related" if wide else ROOT
+
+
+def schedule(wide=False):
+    rng = Random(SEED + wide)
+    feature = "related" if wide else "paths"
     rows = []
     for pair in range(6):
         paths = [False, True]
         rng.shuffle(paths)
         for enabled in paths:
-            rows.append(dict(pair=pair, paths=enabled, order="AB" if pair%2 == 0 else "BA"))
+            rows.append({"pair": pair, feature: enabled, "order": "AB" if pair % 2 == 0 else "BA"})
     rng.shuffle(rows)
     return {f"s{i:02d}": row for i, row in enumerate(rows)}
 
 
-def case(pair, kind):
-    rng = Random(SEED + 100 * pair + ord(kind))
-    names = rng.sample(WORDS, 12)
+def case(pair, kind, wide=False):
+    rng = Random(SEED + wide + 100 * pair + ord(kind))
+    labels = rng.sample(WORDS + MORE, 60) if wide else rng.sample(WORDS, 12)
+    names = labels[:12]
     leaves, middle, high = names[:4], names[4:8], names[8:]
     old = [rng.randrange(2, 6) for _ in ENTRIES]
     new = [v + rng.randrange(1, 4) for v in old]
     triggers = rng.sample(range(8, 29), 4)
     bad, shared = rng.sample(range(4), 2)
-    order = names.copy()
+    order = labels.copy()
     rng.shuffle(order)
 
     def bodies(values):
-        rows = {}
+        rows = {name: f"return x % {i+2}" for i, name in enumerate(labels[12:])}
         for i, entry in enumerate(ENTRIES):
             leaf, inner, outer = leaves[i], middle[i], high[i]
             rows[leaf] = f"if x == {triggers[i]} {{ return {values[i]} }}\nreturn x % {i+3}"
@@ -76,12 +86,12 @@ def key(data):
     return sha256(data.encode()).hexdigest()
 
 
-def manifest():
+def manifest(wide=False):
     rows = []
     for pair in range(6):
         for kind in "AB":
-            old, new, request, oracle = case(pair, kind)
+            old, new, request, oracle = case(pair, kind, wide)
             rows.append(dict(pair=pair, task=kind, before=key(source(old)), after=key(source(new)),
                              request=key(json.dumps(request)),
                              goal=key(json.dumps([oracle(x, "goal") for x in range(2048)]))))
-    return dict(schedule=schedule(), fixtures=rows)
+    return dict(schedule=schedule(wide), fixtures=rows)
