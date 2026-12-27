@@ -1,0 +1,2200 @@
+[
+  {
+    "sha256": [
+      "f5ac753c4259cca1553321b5a5377af5b097bc0dc6caa53121d33dbd22bed042",
+      "96402d9cb36dbe01b13d778c805f09fe60e683648849003147d93b6aea429117"
+    ],
+    "status": "matches-on-domain",
+    "plan": {
+      "edits": {
+        "fee0": "position",
+        "fee1": "position",
+        "fee10": "position",
+        "fee11": "position",
+        "fee2": "position",
+        "fee3": "position",
+        "fee4": "position",
+        "fee5": "position",
+        "fee6": "position",
+        "fee7": "position",
+        "fee8": "position",
+        "fee9": "position",
+        "net0": "position",
+        "net1": "position",
+        "net10": "position",
+        "net11": "position",
+        "net2": "position",
+        "net3": "position",
+        "net4": "position",
+        "net5": "position",
+        "net6": "position",
+        "net7": "position",
+        "net8": "position",
+        "net9": "position",
+        "quote0": "position",
+        "quote1": "position",
+        "quote10": "position",
+        "quote11": "position",
+        "quote2": "position",
+        "quote3": "position",
+        "quote4": "position",
+        "quote5": "position",
+        "quote6": "position",
+        "quote7": "position",
+        "quote8": "position",
+        "quote9": "position"
+      },
+      "entries": {
+        "quote0": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote0"
+          ]
+        },
+        "quote1": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote1"
+          ]
+        },
+        "quote2": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote2"
+          ]
+        },
+        "quote3": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote3"
+          ]
+        },
+        "quote4": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote4"
+          ]
+        },
+        "quote5": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote5"
+          ]
+        },
+        "quote6": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote6"
+          ]
+        },
+        "quote7": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote7"
+          ]
+        },
+        "quote8": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote8"
+          ]
+        },
+        "quote9": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote9"
+          ]
+        },
+        "quote10": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote10"
+          ]
+        },
+        "quote11": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote11"
+          ]
+        }
+      }
+    },
+    "reused": [
+      "quote0",
+      "quote1",
+      "quote2",
+      "quote3",
+      "quote4",
+      "quote5",
+      "quote6",
+      "quote7",
+      "quote8",
+      "quote9",
+      "quote10",
+      "quote11"
+    ],
+    "checks": [
+      {
+        "entry": "quote0",
+        "lo": "0",
+        "hi": "2047",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote1",
+        "lo": "0",
+        "hi": "2047",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote2",
+        "lo": "0",
+        "hi": "2047",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote3",
+        "lo": "0",
+        "hi": "2047",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote4",
+        "lo": "0",
+        "hi": "2047",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote5",
+        "lo": "0",
+        "hi": "2047",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote6",
+        "lo": "0",
+        "hi": "2047",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote7",
+        "lo": "0",
+        "hi": "2047",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote8",
+        "lo": "0",
+        "hi": "2047",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote9",
+        "lo": "0",
+        "hi": "2047",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote10",
+        "lo": "0",
+        "hi": "2047",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote11",
+        "lo": "0",
+        "hi": "2047",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      }
+    ],
+    "builds": 1,
+    "launches": 12
+  },
+  {
+    "sha256": [
+      "f5ac753c4259cca1553321b5a5377af5b097bc0dc6caa53121d33dbd22bed042",
+      "ad8243b0efac504cf97d8795bc9d9eddd6058ab844c8d909af75ac3708379dd9"
+    ],
+    "status": "violation",
+    "plan": {
+      "edits": {
+        "fee0": "body",
+        "fee1": "position",
+        "fee10": "position",
+        "fee11": "position",
+        "fee2": "position",
+        "fee3": "position",
+        "fee4": "position",
+        "fee5": "position",
+        "fee6": "position",
+        "fee7": "position",
+        "fee8": "position",
+        "fee9": "position",
+        "net0": "position",
+        "net1": "position",
+        "net10": "position",
+        "net11": "position",
+        "net2": "position",
+        "net3": "position",
+        "net4": "position",
+        "net5": "position",
+        "net6": "position",
+        "net7": "position",
+        "net8": "position",
+        "net9": "position",
+        "quote0": "position",
+        "quote1": "position",
+        "quote10": "position",
+        "quote11": "position",
+        "quote2": "position",
+        "quote3": "position",
+        "quote4": "position",
+        "quote5": "position",
+        "quote6": "position",
+        "quote7": "position",
+        "quote8": "position",
+        "quote9": "position"
+      },
+      "entries": {
+        "quote0": {
+          "action": "repeat",
+          "reason": "body",
+          "path": [
+            "quote0",
+            "net0",
+            "fee0"
+          ]
+        },
+        "quote1": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote1"
+          ]
+        },
+        "quote2": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote2"
+          ]
+        },
+        "quote3": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote3"
+          ]
+        },
+        "quote4": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote4"
+          ]
+        },
+        "quote5": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote5"
+          ]
+        },
+        "quote6": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote6"
+          ]
+        },
+        "quote7": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote7"
+          ]
+        },
+        "quote8": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote8"
+          ]
+        },
+        "quote9": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote9"
+          ]
+        },
+        "quote10": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote10"
+          ]
+        },
+        "quote11": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote11"
+          ]
+        }
+      }
+    },
+    "reused": [
+      "quote1",
+      "quote2",
+      "quote3",
+      "quote4",
+      "quote5",
+      "quote6",
+      "quote7",
+      "quote8",
+      "quote9",
+      "quote10",
+      "quote11"
+    ],
+    "checks": [
+      {
+        "entry": "quote0",
+        "lo": "0",
+        "hi": "2047",
+        "status": "violation",
+        "other_count": 1,
+        "examples": [
+          {
+            "x": "1",
+            "before": "17",
+            "after": "19"
+          }
+        ]
+      },
+      {
+        "entry": "quote1",
+        "lo": "0",
+        "hi": "2047",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote2",
+        "lo": "0",
+        "hi": "2047",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote3",
+        "lo": "0",
+        "hi": "2047",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote4",
+        "lo": "0",
+        "hi": "2047",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote5",
+        "lo": "0",
+        "hi": "2047",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote6",
+        "lo": "0",
+        "hi": "2047",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote7",
+        "lo": "0",
+        "hi": "2047",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote8",
+        "lo": "0",
+        "hi": "2047",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote9",
+        "lo": "0",
+        "hi": "2047",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote10",
+        "lo": "0",
+        "hi": "2047",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote11",
+        "lo": "0",
+        "hi": "2047",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      }
+    ],
+    "builds": 2,
+    "launches": 13
+  },
+  {
+    "sha256": [
+      "f5ac753c4259cca1553321b5a5377af5b097bc0dc6caa53121d33dbd22bed042",
+      "aa4971f5629be5e7280c1abeb95990c6d7d5a46be6e63654b76efcacb605766f"
+    ],
+    "status": "violation",
+    "plan": {
+      "edits": {
+        "fee0": "body",
+        "fee1": "body",
+        "fee10": "position",
+        "fee11": "position",
+        "fee2": "body",
+        "fee3": "position",
+        "fee4": "position",
+        "fee5": "position",
+        "fee6": "position",
+        "fee7": "position",
+        "fee8": "position",
+        "fee9": "position",
+        "net0": "position",
+        "net1": "position",
+        "net10": "position",
+        "net11": "position",
+        "net2": "position",
+        "net3": "position",
+        "net4": "position",
+        "net5": "position",
+        "net6": "position",
+        "net7": "position",
+        "net8": "position",
+        "net9": "position",
+        "quote0": "position",
+        "quote1": "position",
+        "quote10": "position",
+        "quote11": "position",
+        "quote2": "position",
+        "quote3": "position",
+        "quote4": "position",
+        "quote5": "position",
+        "quote6": "position",
+        "quote7": "position",
+        "quote8": "position",
+        "quote9": "position"
+      },
+      "entries": {
+        "quote0": {
+          "action": "repeat",
+          "reason": "body",
+          "path": [
+            "quote0",
+            "net0",
+            "fee0"
+          ]
+        },
+        "quote1": {
+          "action": "repeat",
+          "reason": "body",
+          "path": [
+            "quote1",
+            "net1",
+            "fee1"
+          ]
+        },
+        "quote2": {
+          "action": "repeat",
+          "reason": "body",
+          "path": [
+            "quote2",
+            "net2",
+            "fee2"
+          ]
+        },
+        "quote3": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote3"
+          ]
+        },
+        "quote4": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote4"
+          ]
+        },
+        "quote5": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote5"
+          ]
+        },
+        "quote6": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote6"
+          ]
+        },
+        "quote7": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote7"
+          ]
+        },
+        "quote8": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote8"
+          ]
+        },
+        "quote9": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote9"
+          ]
+        },
+        "quote10": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote10"
+          ]
+        },
+        "quote11": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote11"
+          ]
+        }
+      }
+    },
+    "reused": [
+      "quote3",
+      "quote4",
+      "quote5",
+      "quote6",
+      "quote7",
+      "quote8",
+      "quote9",
+      "quote10",
+      "quote11"
+    ],
+    "checks": [
+      {
+        "entry": "quote0",
+        "lo": "0",
+        "hi": "2047",
+        "status": "violation",
+        "other_count": 1,
+        "examples": [
+          {
+            "x": "1",
+            "before": "17",
+            "after": "19"
+          }
+        ]
+      },
+      {
+        "entry": "quote1",
+        "lo": "0",
+        "hi": "2047",
+        "status": "violation",
+        "other_count": 1,
+        "examples": [
+          {
+            "x": "2",
+            "before": "17",
+            "after": "19"
+          }
+        ]
+      },
+      {
+        "entry": "quote2",
+        "lo": "0",
+        "hi": "2047",
+        "status": "violation",
+        "other_count": 1,
+        "examples": [
+          {
+            "x": "3",
+            "before": "17",
+            "after": "19"
+          }
+        ]
+      },
+      {
+        "entry": "quote3",
+        "lo": "0",
+        "hi": "2047",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote4",
+        "lo": "0",
+        "hi": "2047",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote5",
+        "lo": "0",
+        "hi": "2047",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote6",
+        "lo": "0",
+        "hi": "2047",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote7",
+        "lo": "0",
+        "hi": "2047",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote8",
+        "lo": "0",
+        "hi": "2047",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote9",
+        "lo": "0",
+        "hi": "2047",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote10",
+        "lo": "0",
+        "hi": "2047",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote11",
+        "lo": "0",
+        "hi": "2047",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      }
+    ],
+    "builds": 2,
+    "launches": 15
+  },
+  {
+    "sha256": [
+      "f5ac753c4259cca1553321b5a5377af5b097bc0dc6caa53121d33dbd22bed042",
+      "e59c0383d26c0c81d7b2e13d1ea7e4c693d8f4ab973818aa1868aae0d8094cab"
+    ],
+    "status": "violation",
+    "plan": {
+      "edits": {
+        "fee0": "body",
+        "fee1": "body",
+        "fee10": "body",
+        "fee11": "body",
+        "fee2": "body",
+        "fee3": "body",
+        "fee4": "body",
+        "fee5": "body",
+        "fee6": "body",
+        "fee7": "body",
+        "fee8": "body",
+        "fee9": "body",
+        "net0": "position",
+        "net1": "position",
+        "net10": "position",
+        "net11": "position",
+        "net2": "position",
+        "net3": "position",
+        "net4": "position",
+        "net5": "position",
+        "net6": "position",
+        "net7": "position",
+        "net8": "position",
+        "net9": "position",
+        "quote0": "position",
+        "quote1": "position",
+        "quote10": "position",
+        "quote11": "position",
+        "quote2": "position",
+        "quote3": "position",
+        "quote4": "position",
+        "quote5": "position",
+        "quote6": "position",
+        "quote7": "position",
+        "quote8": "position",
+        "quote9": "position"
+      },
+      "entries": {
+        "quote0": {
+          "action": "repeat",
+          "reason": "body",
+          "path": [
+            "quote0",
+            "net0",
+            "fee0"
+          ]
+        },
+        "quote1": {
+          "action": "repeat",
+          "reason": "body",
+          "path": [
+            "quote1",
+            "net1",
+            "fee1"
+          ]
+        },
+        "quote2": {
+          "action": "repeat",
+          "reason": "body",
+          "path": [
+            "quote2",
+            "net2",
+            "fee2"
+          ]
+        },
+        "quote3": {
+          "action": "repeat",
+          "reason": "body",
+          "path": [
+            "quote3",
+            "net3",
+            "fee3"
+          ]
+        },
+        "quote4": {
+          "action": "repeat",
+          "reason": "body",
+          "path": [
+            "quote4",
+            "net4",
+            "fee4"
+          ]
+        },
+        "quote5": {
+          "action": "repeat",
+          "reason": "body",
+          "path": [
+            "quote5",
+            "net5",
+            "fee5"
+          ]
+        },
+        "quote6": {
+          "action": "repeat",
+          "reason": "body",
+          "path": [
+            "quote6",
+            "net6",
+            "fee6"
+          ]
+        },
+        "quote7": {
+          "action": "repeat",
+          "reason": "body",
+          "path": [
+            "quote7",
+            "net7",
+            "fee7"
+          ]
+        },
+        "quote8": {
+          "action": "repeat",
+          "reason": "body",
+          "path": [
+            "quote8",
+            "net8",
+            "fee8"
+          ]
+        },
+        "quote9": {
+          "action": "repeat",
+          "reason": "body",
+          "path": [
+            "quote9",
+            "net9",
+            "fee9"
+          ]
+        },
+        "quote10": {
+          "action": "repeat",
+          "reason": "body",
+          "path": [
+            "quote10",
+            "net10",
+            "fee10"
+          ]
+        },
+        "quote11": {
+          "action": "repeat",
+          "reason": "body",
+          "path": [
+            "quote11",
+            "net11",
+            "fee11"
+          ]
+        }
+      }
+    },
+    "reused": [],
+    "checks": [
+      {
+        "entry": "quote0",
+        "lo": "0",
+        "hi": "2047",
+        "status": "violation",
+        "other_count": 1,
+        "examples": [
+          {
+            "x": "1",
+            "before": "17",
+            "after": "19"
+          }
+        ]
+      },
+      {
+        "entry": "quote1",
+        "lo": "0",
+        "hi": "2047",
+        "status": "violation",
+        "other_count": 1,
+        "examples": [
+          {
+            "x": "2",
+            "before": "17",
+            "after": "19"
+          }
+        ]
+      },
+      {
+        "entry": "quote2",
+        "lo": "0",
+        "hi": "2047",
+        "status": "violation",
+        "other_count": 1,
+        "examples": [
+          {
+            "x": "3",
+            "before": "17",
+            "after": "19"
+          }
+        ]
+      },
+      {
+        "entry": "quote3",
+        "lo": "0",
+        "hi": "2047",
+        "status": "violation",
+        "other_count": 1,
+        "examples": [
+          {
+            "x": "4",
+            "before": "17",
+            "after": "19"
+          }
+        ]
+      },
+      {
+        "entry": "quote4",
+        "lo": "0",
+        "hi": "2047",
+        "status": "violation",
+        "other_count": 1,
+        "examples": [
+          {
+            "x": "5",
+            "before": "17",
+            "after": "19"
+          }
+        ]
+      },
+      {
+        "entry": "quote5",
+        "lo": "0",
+        "hi": "2047",
+        "status": "violation",
+        "other_count": 1,
+        "examples": [
+          {
+            "x": "6",
+            "before": "17",
+            "after": "19"
+          }
+        ]
+      },
+      {
+        "entry": "quote6",
+        "lo": "0",
+        "hi": "2047",
+        "status": "violation",
+        "other_count": 1,
+        "examples": [
+          {
+            "x": "7",
+            "before": "17",
+            "after": "19"
+          }
+        ]
+      },
+      {
+        "entry": "quote7",
+        "lo": "0",
+        "hi": "2047",
+        "status": "violation",
+        "other_count": 1,
+        "examples": [
+          {
+            "x": "8",
+            "before": "17",
+            "after": "19"
+          }
+        ]
+      },
+      {
+        "entry": "quote8",
+        "lo": "0",
+        "hi": "2047",
+        "status": "violation",
+        "other_count": 1,
+        "examples": [
+          {
+            "x": "9",
+            "before": "17",
+            "after": "19"
+          }
+        ]
+      },
+      {
+        "entry": "quote9",
+        "lo": "0",
+        "hi": "2047",
+        "status": "violation",
+        "other_count": 1,
+        "examples": [
+          {
+            "x": "10",
+            "before": "17",
+            "after": "19"
+          }
+        ]
+      },
+      {
+        "entry": "quote10",
+        "lo": "0",
+        "hi": "2047",
+        "status": "violation",
+        "other_count": 1,
+        "examples": [
+          {
+            "x": "11",
+            "before": "17",
+            "after": "19"
+          }
+        ]
+      },
+      {
+        "entry": "quote11",
+        "lo": "0",
+        "hi": "2047",
+        "status": "violation",
+        "other_count": 1,
+        "examples": [
+          {
+            "x": "12",
+            "before": "17",
+            "after": "19"
+          }
+        ]
+      }
+    ],
+    "builds": 2,
+    "launches": 24
+  },
+  {
+    "sha256": [
+      "f5ac753c4259cca1553321b5a5377af5b097bc0dc6caa53121d33dbd22bed042",
+      "96402d9cb36dbe01b13d778c805f09fe60e683648849003147d93b6aea429117"
+    ],
+    "status": "matches-on-domain",
+    "plan": {
+      "edits": {
+        "fee0": "position",
+        "fee1": "position",
+        "fee10": "position",
+        "fee11": "position",
+        "fee2": "position",
+        "fee3": "position",
+        "fee4": "position",
+        "fee5": "position",
+        "fee6": "position",
+        "fee7": "position",
+        "fee8": "position",
+        "fee9": "position",
+        "net0": "position",
+        "net1": "position",
+        "net10": "position",
+        "net11": "position",
+        "net2": "position",
+        "net3": "position",
+        "net4": "position",
+        "net5": "position",
+        "net6": "position",
+        "net7": "position",
+        "net8": "position",
+        "net9": "position",
+        "quote0": "position",
+        "quote1": "position",
+        "quote10": "position",
+        "quote11": "position",
+        "quote2": "position",
+        "quote3": "position",
+        "quote4": "position",
+        "quote5": "position",
+        "quote6": "position",
+        "quote7": "position",
+        "quote8": "position",
+        "quote9": "position"
+      },
+      "entries": {
+        "quote0": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote0"
+          ]
+        },
+        "quote1": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote1"
+          ]
+        },
+        "quote2": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote2"
+          ]
+        },
+        "quote3": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote3"
+          ]
+        },
+        "quote4": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote4"
+          ]
+        },
+        "quote5": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote5"
+          ]
+        },
+        "quote6": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote6"
+          ]
+        },
+        "quote7": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote7"
+          ]
+        },
+        "quote8": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote8"
+          ]
+        },
+        "quote9": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote9"
+          ]
+        },
+        "quote10": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote10"
+          ]
+        },
+        "quote11": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote11"
+          ]
+        }
+      }
+    },
+    "reused": [
+      "quote0",
+      "quote1",
+      "quote2",
+      "quote3",
+      "quote4",
+      "quote5",
+      "quote6",
+      "quote7",
+      "quote8",
+      "quote9",
+      "quote10",
+      "quote11"
+    ],
+    "checks": [
+      {
+        "entry": "quote0",
+        "lo": "0",
+        "hi": "8191",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote1",
+        "lo": "0",
+        "hi": "8191",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote2",
+        "lo": "0",
+        "hi": "8191",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote3",
+        "lo": "0",
+        "hi": "8191",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote4",
+        "lo": "0",
+        "hi": "8191",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote5",
+        "lo": "0",
+        "hi": "8191",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote6",
+        "lo": "0",
+        "hi": "8191",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote7",
+        "lo": "0",
+        "hi": "8191",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote8",
+        "lo": "0",
+        "hi": "8191",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote9",
+        "lo": "0",
+        "hi": "8191",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote10",
+        "lo": "0",
+        "hi": "8191",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote11",
+        "lo": "0",
+        "hi": "8191",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      }
+    ],
+    "builds": 1,
+    "launches": 12
+  },
+  {
+    "sha256": [
+      "f5ac753c4259cca1553321b5a5377af5b097bc0dc6caa53121d33dbd22bed042",
+      "ad8243b0efac504cf97d8795bc9d9eddd6058ab844c8d909af75ac3708379dd9"
+    ],
+    "status": "violation",
+    "plan": {
+      "edits": {
+        "fee0": "body",
+        "fee1": "position",
+        "fee10": "position",
+        "fee11": "position",
+        "fee2": "position",
+        "fee3": "position",
+        "fee4": "position",
+        "fee5": "position",
+        "fee6": "position",
+        "fee7": "position",
+        "fee8": "position",
+        "fee9": "position",
+        "net0": "position",
+        "net1": "position",
+        "net10": "position",
+        "net11": "position",
+        "net2": "position",
+        "net3": "position",
+        "net4": "position",
+        "net5": "position",
+        "net6": "position",
+        "net7": "position",
+        "net8": "position",
+        "net9": "position",
+        "quote0": "position",
+        "quote1": "position",
+        "quote10": "position",
+        "quote11": "position",
+        "quote2": "position",
+        "quote3": "position",
+        "quote4": "position",
+        "quote5": "position",
+        "quote6": "position",
+        "quote7": "position",
+        "quote8": "position",
+        "quote9": "position"
+      },
+      "entries": {
+        "quote0": {
+          "action": "repeat",
+          "reason": "body",
+          "path": [
+            "quote0",
+            "net0",
+            "fee0"
+          ]
+        },
+        "quote1": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote1"
+          ]
+        },
+        "quote2": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote2"
+          ]
+        },
+        "quote3": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote3"
+          ]
+        },
+        "quote4": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote4"
+          ]
+        },
+        "quote5": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote5"
+          ]
+        },
+        "quote6": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote6"
+          ]
+        },
+        "quote7": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote7"
+          ]
+        },
+        "quote8": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote8"
+          ]
+        },
+        "quote9": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote9"
+          ]
+        },
+        "quote10": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote10"
+          ]
+        },
+        "quote11": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote11"
+          ]
+        }
+      }
+    },
+    "reused": [
+      "quote1",
+      "quote2",
+      "quote3",
+      "quote4",
+      "quote5",
+      "quote6",
+      "quote7",
+      "quote8",
+      "quote9",
+      "quote10",
+      "quote11"
+    ],
+    "checks": [
+      {
+        "entry": "quote0",
+        "lo": "0",
+        "hi": "8191",
+        "status": "violation",
+        "other_count": 1,
+        "examples": [
+          {
+            "x": "1",
+            "before": "17",
+            "after": "19"
+          }
+        ]
+      },
+      {
+        "entry": "quote1",
+        "lo": "0",
+        "hi": "8191",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote2",
+        "lo": "0",
+        "hi": "8191",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote3",
+        "lo": "0",
+        "hi": "8191",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote4",
+        "lo": "0",
+        "hi": "8191",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote5",
+        "lo": "0",
+        "hi": "8191",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote6",
+        "lo": "0",
+        "hi": "8191",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote7",
+        "lo": "0",
+        "hi": "8191",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote8",
+        "lo": "0",
+        "hi": "8191",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote9",
+        "lo": "0",
+        "hi": "8191",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote10",
+        "lo": "0",
+        "hi": "8191",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote11",
+        "lo": "0",
+        "hi": "8191",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      }
+    ],
+    "builds": 2,
+    "launches": 13
+  },
+  {
+    "sha256": [
+      "f5ac753c4259cca1553321b5a5377af5b097bc0dc6caa53121d33dbd22bed042",
+      "aa4971f5629be5e7280c1abeb95990c6d7d5a46be6e63654b76efcacb605766f"
+    ],
+    "status": "violation",
+    "plan": {
+      "edits": {
+        "fee0": "body",
+        "fee1": "body",
+        "fee10": "position",
+        "fee11": "position",
+        "fee2": "body",
+        "fee3": "position",
+        "fee4": "position",
+        "fee5": "position",
+        "fee6": "position",
+        "fee7": "position",
+        "fee8": "position",
+        "fee9": "position",
+        "net0": "position",
+        "net1": "position",
+        "net10": "position",
+        "net11": "position",
+        "net2": "position",
+        "net3": "position",
+        "net4": "position",
+        "net5": "position",
+        "net6": "position",
+        "net7": "position",
+        "net8": "position",
+        "net9": "position",
+        "quote0": "position",
+        "quote1": "position",
+        "quote10": "position",
+        "quote11": "position",
+        "quote2": "position",
+        "quote3": "position",
+        "quote4": "position",
+        "quote5": "position",
+        "quote6": "position",
+        "quote7": "position",
+        "quote8": "position",
+        "quote9": "position"
+      },
+      "entries": {
+        "quote0": {
+          "action": "repeat",
+          "reason": "body",
+          "path": [
+            "quote0",
+            "net0",
+            "fee0"
+          ]
+        },
+        "quote1": {
+          "action": "repeat",
+          "reason": "body",
+          "path": [
+            "quote1",
+            "net1",
+            "fee1"
+          ]
+        },
+        "quote2": {
+          "action": "repeat",
+          "reason": "body",
+          "path": [
+            "quote2",
+            "net2",
+            "fee2"
+          ]
+        },
+        "quote3": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote3"
+          ]
+        },
+        "quote4": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote4"
+          ]
+        },
+        "quote5": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote5"
+          ]
+        },
+        "quote6": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote6"
+          ]
+        },
+        "quote7": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote7"
+          ]
+        },
+        "quote8": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote8"
+          ]
+        },
+        "quote9": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote9"
+          ]
+        },
+        "quote10": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote10"
+          ]
+        },
+        "quote11": {
+          "action": "if-numeric",
+          "reason": "position",
+          "path": [
+            "quote11"
+          ]
+        }
+      }
+    },
+    "reused": [
+      "quote3",
+      "quote4",
+      "quote5",
+      "quote6",
+      "quote7",
+      "quote8",
+      "quote9",
+      "quote10",
+      "quote11"
+    ],
+    "checks": [
+      {
+        "entry": "quote0",
+        "lo": "0",
+        "hi": "8191",
+        "status": "violation",
+        "other_count": 1,
+        "examples": [
+          {
+            "x": "1",
+            "before": "17",
+            "after": "19"
+          }
+        ]
+      },
+      {
+        "entry": "quote1",
+        "lo": "0",
+        "hi": "8191",
+        "status": "violation",
+        "other_count": 1,
+        "examples": [
+          {
+            "x": "2",
+            "before": "17",
+            "after": "19"
+          }
+        ]
+      },
+      {
+        "entry": "quote2",
+        "lo": "0",
+        "hi": "8191",
+        "status": "violation",
+        "other_count": 1,
+        "examples": [
+          {
+            "x": "3",
+            "before": "17",
+            "after": "19"
+          }
+        ]
+      },
+      {
+        "entry": "quote3",
+        "lo": "0",
+        "hi": "8191",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote4",
+        "lo": "0",
+        "hi": "8191",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote5",
+        "lo": "0",
+        "hi": "8191",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote6",
+        "lo": "0",
+        "hi": "8191",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote7",
+        "lo": "0",
+        "hi": "8191",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote8",
+        "lo": "0",
+        "hi": "8191",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote9",
+        "lo": "0",
+        "hi": "8191",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote10",
+        "lo": "0",
+        "hi": "8191",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      },
+      {
+        "entry": "quote11",
+        "lo": "0",
+        "hi": "8191",
+        "status": "matches-on-domain",
+        "other_count": 0,
+        "examples": []
+      }
+    ],
+    "builds": 2,
+    "launches": 15
+  },
+  {
+    "sha256": [
+      "f5ac753c4259cca1553321b5a5377af5b097bc0dc6caa53121d33dbd22bed042",
+      "e59c0383d26c0c81d7b2e13d1ea7e4c693d8f4ab973818aa1868aae0d8094cab"
+    ],
+    "status": "violation",
+    "plan": {
+      "edits": {
+        "fee0": "body",
+        "fee1": "body",
+        "fee10": "body",
+        "fee11": "body",
+        "fee2": "body",
+        "fee3": "body",
+        "fee4": "body",
+        "fee5": "body",
+        "fee6": "body",
+        "fee7": "body",
+        "fee8": "body",
+        "fee9": "body",
+        "net0": "position",
+        "net1": "position",
+        "net10": "position",
+        "net11": "position",
+        "net2": "position",
+        "net3": "position",
+        "net4": "position",
+        "net5": "position",
+        "net6": "position",
+        "net7": "position",
+        "net8": "position",
+        "net9": "position",
+        "quote0": "position",
+        "quote1": "position",
+        "quote10": "position",
+        "quote11": "position",
+        "quote2": "position",
+        "quote3": "position",
+        "quote4": "position",
+        "quote5": "position",
+        "quote6": "position",
+        "quote7": "position",
+        "quote8": "position",
+        "quote9": "position"
+      },
+      "entries": {
+        "quote0": {
+          "action": "repeat",
+          "reason": "body",
+          "path": [
+            "quote0",
+            "net0",
+            "fee0"
+          ]
+        },
+        "quote1": {
+          "action": "repeat",
+          "reason": "body",
+          "path": [
+            "quote1",
+            "net1",
+            "fee1"
+          ]
+        },
+        "quote2": {
+          "action": "repeat",
+          "reason": "body",
+          "path": [
+            "quote2",
+            "net2",
+            "fee2"
+          ]
+        },
+        "quote3": {
+          "action": "repeat",
+          "reason": "body",
+          "path": [
+            "quote3",
+            "net3",
+            "fee3"
+          ]
+        },
+        "quote4": {
+          "action": "repeat",
+          "reason": "body",
+          "path": [
+            "quote4",
+            "net4",
+            "fee4"
+          ]
+        },
+        "quote5": {
+          "action": "repeat",
+          "reason": "body",
+          "path": [
+            "quote5",
+            "net5",
+            "fee5"
+          ]
+        },
+        "quote6": {
+          "action": "repeat",
+          "reason": "body",
+          "path": [
+            "quote6",
+            "net6",
+            "fee6"
+          ]
+        },
+        "quote7": {
+          "action": "repeat",
+          "reason": "body",
+          "path": [
+            "quote7",
+            "net7",
+            "fee7"
+          ]
+        },
+        "quote8": {
+          "action": "repeat",
+          "reason": "body",
+          "path": [
+            "quote8",
+            "net8",
+            "fee8"
+          ]
+        },
+        "quote9": {
+          "action": "repeat",
+          "reason": "body",
+          "path": [
+            "quote9",
+            "net9",
+            "fee9"
+          ]
+        },
+        "quote10": {
+          "action": "repeat",
+          "reason": "body",
+          "path": [
+            "quote10",
+            "net10",
+            "fee10"
+          ]
+        },
+        "quote11": {
+          "action": "repeat",
+          "reason": "body",
+          "path": [
+            "quote11",
+            "net11",
+            "fee11"
+          ]
+        }
+      }
+    },
+    "reused": [],
+    "checks": [
+      {
+        "entry": "quote0",
+        "lo": "0",
+        "hi": "8191",
+        "status": "violation",
+        "other_count": 1,
+        "examples": [
+          {
+            "x": "1",
+            "before": "17",
+            "after": "19"
+          }
+        ]
+      },
+      {
+        "entry": "quote1",
+        "lo": "0",
+        "hi": "8191",
+        "status": "violation",
+        "other_count": 1,
+        "examples": [
+          {
+            "x": "2",
+            "before": "17",
+            "after": "19"
+          }
+        ]
+      },
+      {
+        "entry": "quote2",
+        "lo": "0",
+        "hi": "8191",
+        "status": "violation",
+        "other_count": 1,
+        "examples": [
+          {
+            "x": "3",
+            "before": "17",
+            "after": "19"
+          }
+        ]
+      },
+      {
+        "entry": "quote3",
+        "lo": "0",
+        "hi": "8191",
+        "status": "violation",
+        "other_count": 1,
+        "examples": [
+          {
+            "x": "4",
+            "before": "17",
+            "after": "19"
+          }
+        ]
+      },
+      {
+        "entry": "quote4",
+        "lo": "0",
+        "hi": "8191",
+        "status": "violation",
+        "other_count": 1,
+        "examples": [
+          {
+            "x": "5",
+            "before": "17",
+            "after": "19"
+          }
+        ]
+      },
+      {
+        "entry": "quote5",
+        "lo": "0",
+        "hi": "8191",
+        "status": "violation",
+        "other_count": 1,
+        "examples": [
+          {
+            "x": "6",
+            "before": "17",
+            "after": "19"
+          }
+        ]
+      },
+      {
+        "entry": "quote6",
+        "lo": "0",
+        "hi": "8191",
+        "status": "violation",
+        "other_count": 1,
+        "examples": [
+          {
+            "x": "7",
+            "before": "17",
+            "after": "19"
+          }
+        ]
+      },
+      {
+        "entry": "quote7",
+        "lo": "0",
+        "hi": "8191",
+        "status": "violation",
+        "other_count": 1,
+        "examples": [
+          {
+            "x": "8",
+            "before": "17",
+            "after": "19"
+          }
+        ]
+      },
+      {
+        "entry": "quote8",
+        "lo": "0",
+        "hi": "8191",
+        "status": "violation",
+        "other_count": 1,
+        "examples": [
+          {
+            "x": "9",
+            "before": "17",
+            "after": "19"
+          }
+        ]
+      },
+      {
+        "entry": "quote9",
+        "lo": "0",
+        "hi": "8191",
+        "status": "violation",
+        "other_count": 1,
+        "examples": [
+          {
+            "x": "10",
+            "before": "17",
+            "after": "19"
+          }
+        ]
+      },
+      {
+        "entry": "quote10",
+        "lo": "0",
+        "hi": "8191",
+        "status": "violation",
+        "other_count": 1,
+        "examples": [
+          {
+            "x": "11",
+            "before": "17",
+            "after": "19"
+          }
+        ]
+      },
+      {
+        "entry": "quote11",
+        "lo": "0",
+        "hi": "8191",
+        "status": "violation",
+        "other_count": 1,
+        "examples": [
+          {
+            "x": "12",
+            "before": "17",
+            "after": "19"
+          }
+        ]
+      }
+    ],
+    "builds": 2,
+    "launches": 24
+  }
+]
