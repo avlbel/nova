@@ -1,0 +1,24 @@
+@foreign("libnova_cells.so", "get_cell")
+getCell: (xs: Ptr(u64), i: u64) -> u64 | #lost;
+@foreign("libnova_cells.so", "put_cell")
+putCell: (ys: Ptr(u64), i: u64, x: u64) -> u64 | #lost;
+charge(x: u64) -> u64 {
+    price = x mod 65536;
+    units = (x div 65536) mod 512;
+    discount = (x div 33554432) mod 512;
+    due = price * units - discount;
+    if due <= 0 { 0 } else { due + (due * 7 + 50) div 100 }
+}
+walk(xs: Ptr(u64), ys: Ptr(u64), i: u64, n: u64) -> u64 {
+    if i >= n { i } else {
+        match getCell(xs, i) {
+            #lost -> 0,
+            x -> match putCell(ys, i, charge(x)) {
+                #lost -> 0,
+                _ -> walk(xs, ys, i + 1, n),
+            },
+        }
+    }
+}
+@export("c")
+fn_work(xs: Ptr(u64), ys: Ptr(u64), n: u64) -> u64 = walk(xs, ys, 0, n);
