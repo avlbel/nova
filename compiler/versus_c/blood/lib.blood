@@ -1,0 +1,48 @@
+namespace charges
+
+pub fn charge(x: u64) -> u64 {
+    let price = x % 65536
+    let units = x / 65536 % 512
+    let discount = x / 33554432 % 512
+    let subtotal = price * units
+    if subtotal <= discount { return 0 }
+    let due = subtotal - discount
+    due + (due * 7 + 50) / 100
+}
+
+@export("invoice")
+pub fn invoice(a: [u64], mut dst: [u64]) -> u64 {
+    let i = 0u64
+    while i < a.len() {
+        dst[i] = charge(a[i])
+        i += 1
+    }
+    i
+}
+
+fn residual(x: u64) -> u64 {
+    if x % 113 == 17 { x % 31 + 9 } else { x % 31 + 1 }
+}
+
+@export("branch")
+pub fn branch(a: [u64], mut dst: [u64]) -> u64 {
+    let i = 0u64
+    while i < a.len() {
+        let x = a[i]
+        dst[i] = residual(x)
+        i += 1
+    }
+    i
+}
+
+test "exact discount" {
+    assert charge(7 + 65536 + 7 * 33554432) == 0
+}
+
+test "rounded charge" {
+    assert charge(8 + 65536) == 9
+}
+
+test "remainder" {
+    assert residual(17) == 26
+}
