@@ -102,6 +102,7 @@ def compile_app(folder, tool, kernel, sanitize, host):
 
 
 class Pilot(Scalar):
+    options = PIE
     builder = staticmethod(compile_app)
     uninstrumented = Scalar.uninstrumented + tuple(ZIG) + ("blood",)
 
@@ -114,7 +115,7 @@ class Pilot(Scalar):
     def replay(self, root):
         env = json.loads((root / "env.json").read_text())
         assert env["package"] == digest(PACKAGE) and env["boundary"] == digest(BOUNDARY)
-        assert env["object_flags"] == PIE and env["blood"] == FLAGS
+        assert env["object_flags"] == self.options and env["blood"] == FLAGS
         assert env["zig"] == ZIG_FLAGS and env["optimization"] == ZIG
         return super().replay(root)
 
@@ -122,7 +123,7 @@ class Pilot(Scalar):
         env = super().metadata(cpu)
         for args in (["blood", "--version"], ["zig", "version"]):
             env["versions"][args[0]] = sp.check_output(args, text=True).strip()
-        env.update(object_flags=PIE, blood=FLAGS, package=digest(PACKAGE),
+        env.update(object_flags=self.options, blood=FLAGS, package=digest(PACKAGE),
                    header=self.header, boundary=digest(BOUNDARY), zig=ZIG_FLAGS,
                    optimization=ZIG)
         return env
