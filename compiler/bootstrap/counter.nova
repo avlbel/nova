@@ -1,0 +1,29 @@
+// The checker already proved the assignment writes a mutable local. Neither
+// the read of that scalar nor the literal can trap on the untaken path.
+// j is the index of the first statement AFTER the if header.
+fn guarded_increment(text: String, tokens: &Array<Token>, stmts: &Array<Stmt>,
+                     nodes: &Array<Expr>, info: &Array<Inference>,
+                     targets: &Array<usize>, branch: Stmt, j: usize) -> bool {
+    if branch.kind != 5 || branch.other != branch.finish || branch.finish != j + 1 { return false }
+    let store = stmts[j]
+    let begin = branch.one
+    if store.kind != 9 || store.one != begin + 1 || store.two != begin + 4 { return false }
+    let target = nodes[begin]
+    let operand = nodes[begin + 1]
+    let unit = nodes[begin + 2]
+    let sum = nodes[begin + 3]
+    if target.kind != 4 || operand.kind != 4 || unit.kind != 2 || sum.kind != 12 { return false }
+    if targets[target.at] == 0 || targets[target.at] != targets[operand.at] { return false }
+    if info[begin + 3].atom != 2 { return false }
+    return spells(text, tokens[sum.data], "+") && spells(text, tokens[unit.at], "1")
+}
+
+fn increment_c(variable: usize, condition: usize, site: Token,
+               out: &mut Array<usize>, cap: usize) -> bool {
+    // A bool is converted to 0 or 1. Preserve the checked operation and its
+    // original location, including the case SIZE_MAX + 0.
+    return (variable_c(&mut out, cap, variable) && append_c(&mut out, cap, "=nv_unsigned(") &&
+            variable_c(&mut out, cap, variable) && append_c(&mut out, cap, ",'+',") &&
+            tmp_c(&mut out, cap, condition) && location_c(site, &mut out, cap) &&
+            append_c(&mut out, cap, ";\n"))
+}
