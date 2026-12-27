@@ -1,0 +1,13 @@
+round rejected twice
+name rejected twice
+tag rejected twice
+role rejected twice
+index rejected twice
+ns rejected twice
+rss_kib rejected twice
+status rejected twice
+stdout rejected twice
+stderr rejected twice
+lost rejected twice
+extra rejected twice
+swapped rejected twice

@@ -1,0 +1,8 @@
+owner-gcc x4 967603698ccc075c45aed29bc84cf895bfbe7513d1283c91f99bfcb5077aed85
+owner-clang x4 7e9b776fb4e39cf283269afecd0c2262a00d11426475e96c9ae2bd3b11aa30e2
+counter-gcc x4 1bf0f833115a5dac20f3e970968547818fa861d34e7bf48f62c472373b15bbba
+counter-clang x4 3c3b92e82dee6e546e39568904095052b6935f057ac7dde036272adedb0514b0
+changed binary detected
+occupied and dangling preserved
+rejected 5 invalid selections or seeds
+late failure left no installation
