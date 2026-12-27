@@ -107,24 +107,33 @@ def example(m, form, detail, execute):
         assert row["examples"][0]["x"] == str(expected[name]["first"]["x"])
 
 
-def trap_controls(m, form):
+def controls(m, form):
     fixed = oracle.FIXED[m]
     before, after = pair(m, form, fixed)
-    code, _, seen = run((before, b"\n" + after), m, execute=True)
-    assert code == 1
+    yield "shift", (before, b"\n" + after)
+    yield "trap", pair(m, form, fixed + " + 0 / (1 - x / 4095)")
+
+
+def check_control(m, label, seen):
     a, b = seen["risk"]
-    assert a[0] == Trap("zero divisor", "11:8") and b[0] == Trap("zero divisor", "12:8")
-    code, _, seen = run(pair(m, form, fixed + " + 0 / (1 - x / 4095)"), m, execute=True)
-    assert code == 1
-    bad = seen[GUARD][1]
-    assert bad[:-1] == [1] * 4095
-    assert bad[-1] == Trap("zero divisor", {"A": "2:35", "B": "2:45"}[m])
+    assert a[0] == Trap("zero divisor", "11:8")
+    assert b[0] == Trap("zero divisor", "12:8" if label == "shift" else "11:8")
+    if label == "trap":
+        bad = seen[GUARD][1]
+        assert bad[:-1] == [1] * 4095
+        assert bad[-1] == Trap("zero divisor", {"A": "2:35", "B": "2:45"}[m])
+    else:
+        assert label == "shift" and seen[GUARD][1] == [1] * 4096
+
+
+def tables():
+    return json.loads((HERE / "cases.json").read_text(encoding="utf-8"))
 
 
 def main(execute):
-    tables = json.loads((HERE / "cases.json").read_text(encoding="utf-8"))
-    assert [t["module"] for t in tables] == ["A", "B"]
-    for table in tables:
+    data = tables()
+    assert [t["module"] for t in data] == ["A", "B"]
+    for table in data:
         m = table["module"]
         assert BAND[m] == (table["start"], table["start"] + table["period"])
         examples = table["examples"]
@@ -135,7 +144,10 @@ def main(execute):
             for detail in examples.values():
                 example(m, form, detail, execute)
             if execute:
-                trap_controls(m, form)
+                for label, raw in controls(m, form):
+                    code, _, seen = run(raw, m, execute=True)
+                    assert code == 1
+                    check_control(m, label, seen)
             print(m, form, len(examples), "verified with controls" if execute else "planned")
 
 
