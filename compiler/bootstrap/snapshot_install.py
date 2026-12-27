@@ -73,8 +73,10 @@ def requests(root, folders, *, base=snapshot_cli.BASE, counts=None, extra=()):
             actual.update(code(row) for row in compare(names))
         assert actual == counts, actual
         print(mode, len(paths), dict(sorted(actual.items())), flush=True)
-        if extra:
-            batch = [*extra, *reversed(extra)]
+        # series.py accepts at most 16 paths, including the mirrored copy.
+        for start in range(0, len(extra), 8):
+            part = extra[start:start + 8]
+            batch = [*part, *reversed(part)]
             names = [name for name, _, _ in batch]
             rows = compare(names)
             assert [code(row) for row in rows] == [c for _, _, c in batch]
