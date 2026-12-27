@@ -1,0 +1,31 @@
+fn copy_one(dst: &mut Array<usize>, i: usize, src: &Array<usize>, j: usize) -> usize {
+    dst[i] = src[j] + 1
+    return dst[i]
+}
+
+fn forward(src: &Array<usize>, dst: &mut Array<usize>, i: usize, j: usize) -> usize {
+    return copy_one(&mut dst, i, src, j)
+}
+
+fn work(src: &Array<usize>, op: usize, dst: &mut Array<usize>, i: usize, j: usize) -> usize {
+    if op == 0 { return forward(src, &mut dst, i, j) }
+    if op == 1 {
+        dst[i] = j
+        dst[src[j]] = dst[i] / j
+        return dst[i]
+    }
+    if op == 2 {
+        if i < dst.len && j < src.len { dst[i] = src[j] }
+        return src.len + dst.len
+    }
+    if op == 3 {
+        dst[i + 1] = src[j] + 1
+        return dst.len
+    }
+    var k: usize = 0
+    while k < src.len {
+        dst[k] = src[k] + 1
+        k = k + 1
+    }
+    return k
+}
