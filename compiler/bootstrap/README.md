@@ -8,6 +8,8 @@
 
 Для списка из 1–16 библиотек — `python3 -S series.py check ../examples/v01/choose.nova ../generalization/tree.nova` или тот же список с inspect. Проверить status в каждой строке. [Установка --guards](INSTALL.md) переносит разрешение имён из if let и while let в парсер на Nova.
 
+Для [автономной проверки B4](SERIES_CHECK.md) через расширенную установку — `bash build_series_check.sh --cc gcc KIT DEST`. Команда DEST принимает 1–16 путей, каждый модуль проверяется независимо. Вывод содержит по одной строке JSON с полями status и error. Нужны код процесса 0 и status 0 на каждом входе. Успех процесса допускает отказы отдельных модулей.
+
 Для выпуска библиотеки без Python после первой сборки используйте [комплект B4](KIT.md) с отдельной [диагностикой](DIAGNOSTICS.md). Из compiler/bootstrap выполните `bash build_b4.sh "$out/b4"` при существующем рабочем каталоге out, затем `bash "$out/b4/c11.sh" --diagnostics=json < module.nova > lib.c`. Поддержано подмножество для повторной сборки генератора. Ниже перечислены варианты установки с Python.
 
 Для [установки расширенного комплекта](B4_PROFILES.md) укажите --profile owner либо --profile counter. Оба доступны одной командой, например `bash build_b4.sh --profile owner "$out/owner"`. После установки используйте `"$out/owner/check"` и `bash "$out/owner/c11.sh" --diagnostics=json` со входом через stdin. При повторной сборке с --seed достаточно доверенного emit этого же профиля, компилятора C, исходников и системных утилит. Отдельные скрипты ниже сохранены для повторения опытов.
