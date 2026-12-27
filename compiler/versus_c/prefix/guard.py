@@ -21,14 +21,14 @@ def expected(task, xs, ys):
     return None
 
 
-def vectors(task):
+def vectors(task, observe=expected):
     good, bad = [], []
     for xs in ([], [MAX], [0], [1, MAX], [1, 0], [1, 5, MAX], [1, 5, 0],
                [1, 5, 3, 7], [2**32-1, 2**32, 2**32+1, 2**63], list(range(1, 513))):
         for size in (0, 1, 2, 3, 4, 511, 512):
             initial = [MAX - k for k in range(size)]
             ys = initial.copy()
-            error = expected(task, xs, ys)
+            error = observe(task, xs, ys)
             payload = array("Q", ys).tobytes()
             for left in range(2 if xs else 3):
                 for right in range(2 if size else 3):
