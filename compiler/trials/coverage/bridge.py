@@ -48,6 +48,8 @@ def run(raw, m, *, audit=False, execute=False):
     code, report = review.evaluate(raw, request(m, audit=audit), run=execute,
                                    full=audit and execute, observations=seen)
     assert code in (0, 1), report
+    if audit and execute:
+        assert code == 1, "audit expects changed rule and tier"
     if not execute:
         assert code == 0 and report["status"] == "plan"
         assert report["entries"][GUARD]["action"] == "repeat"
@@ -116,7 +118,7 @@ def trap_controls(m, form):
     assert code == 1
     bad = seen[GUARD][1]
     assert bad[:-1] == [1] * 4095
-    assert isinstance(bad[-1], Trap) and bad[-1].reason == "zero divisor"
+    assert bad[-1] == Trap("zero divisor", {"A": "2:35", "B": "2:45"}[m])
 
 
 def main(execute):
