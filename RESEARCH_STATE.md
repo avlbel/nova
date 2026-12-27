@@ -1,4 +1,10 @@
 # Исследования Nova — передача в Codex
+## 27 декабря 2026 года по UTC. Расширенные поля доступны в отдельной сборке
+
+После [#310](https://github.com/avlbel/nova/pull/310) на `e500d15` в [#311](https://github.com/avlbel/nova/pull/311) перенесён [профиль](compiler/bootstrap/RECORD_INSTALL.md) через emit_host.py --extended-fields. Реализация `c87d976`, сверка `8940bb2` и `9a19aae`. Из compiler/bootstrap выполнить `python3 -S record_install.py --exact | cmp - diagnostic-results/record-install.txt` по исходному пути. Совпали 276 из 276 файлов, три пакетных режима, два расчёта стоимости и сохранённые протоколы. Пройдены 992 теста. Это выбор установки с проверкой на Python. Штатный CLI без изменений.
+
+**Дальше.** Для автономного B4 проверить [локальный массив](compiler/bootstrap/LOCAL_OWNER.md). Для следующего расширения установки сначала определить стоимость direct_host.py относительно --extended-fields.
+
 ## 27 декабря 2026 года по UTC. Приёмка record_host.py прошла все пороги
 
 После [#309](https://github.com/avlbel/nova/pull/309) на `021b1cd` выполнен [план](compiler/bootstrap/RECORD_COST_PLAN.md). [Данные и пересчёт](compiler/bootstrap/RECORD_FULL.md) `74e5590`. Ни одного превышения на 90 160 точках у кандидата и повтора --members. Худшая медиана времени кандидата по тексту 1,03514, по группе 1,01538. Проба вне зачёта, совпали 276 хешей. Воспроизведён `bash profile_kit.sh record` с точным совпадением протокола. Разрешение полей относится к record_host.py. Цепочка direct_host.py и цена успешной правки агентами требуют своих измерений.
