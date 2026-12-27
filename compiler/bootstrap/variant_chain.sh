@@ -1,7 +1,8 @@
 # Source from compiler/bootstrap. Stage a complete kit before publishing it.
 b4_stage_variant() (
     local profile=$1 cc=$2 seed=$3 work=$4 prefix=${5:-}
-    local first
+    local first with_series=${6:-0}
+    local -a extra=()
     case "$profile" in
         discard|owner) first=1 ;;
         counter) first=2 ;;  # the new generator may transform its own source
@@ -13,6 +14,10 @@ b4_stage_variant() (
         cmp "$prefix" "$work/prefix.h"
     fi
     cp native_check_driver.c emit_driver.c bridge.c probe_arrays.h emit_diagnostics.h c11.sh "$work/"
+    if [[ $with_series == 1 ]]; then
+        cp series_check.c "$work/"
+        extra=(check-series)
+    fi
     cd "$work"
     last=$((first+2))
     for ((step=1;step<=last;step++)); do
@@ -32,8 +37,13 @@ b4_stage_variant() (
     mkdir kit
     cat prefix.h "check-$last.c" > lexer.c
     "$cc" -std=c11 -O2 -pedantic-errors native_check_driver.c -o kit/check
+    if [[ $with_series == 1 ]]; then
+        # Same verified check-$last.c, short ordered replies, per-module mappings.
+        "$cc" -std=c11 -O2 -pedantic-errors -DB4_LOCAL_SCRATCH -DB4_BRIEF series_check.c -o kit/check-series
+        test -x kit/check-series
+    fi
     cp "step$last" kit/emit
     cp prefix.h c11.sh kit/
     cd kit
-    sha256sum emit check prefix.h c11.sh > SHA256SUMS
+    sha256sum emit check prefix.h c11.sh "${extra[@]}" > SHA256SUMS
 )
