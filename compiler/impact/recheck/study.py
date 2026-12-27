@@ -24,7 +24,7 @@ EDITED = (0, 1, 3, 12)
 ROUNDS = 24
 
 
-def pair(size, edits):
+def pair(size, edits, shift=False):
     def module(change):
         parts = []
         for i in range(12):
@@ -37,7 +37,7 @@ def pair(size, edits):
         return ("\n".join(parts)+"\n").encode()
 
     checks = [dict(entry=f"quote{i}", lo=0, hi=size - 1) for i in range(12)]
-    return [module(False), module(True)], {"checks": checks}
+    return [module(False), (b"\n" if shift else b"") + module(True)], {"checks": checks}
 
 
 def digest(values):
@@ -45,16 +45,21 @@ def digest(values):
     return sha256(data).hexdigest()
 
 
-def verify(raw, request):
+def verify(raw, request, shift=False):
     full, selected = {}, {}
     a, left = evaluate(raw, request, run=True, full=True, observations=full)
     b, right = evaluate(raw, request, run=True, observations=selected)
     assert a == b and a < 2, (left, right)
     assert full == selected and left["checks"] == right["checks"], (left, right)
+    if shift:
+        side = {}
+        c, moved = evaluate(raw, request, run=True, reuse_values=True, observations=side)
+        assert a == c and full == side and left["checks"] == moved["checks"]
+        return moved, side
     return right, selected
 
 
-def panels():
+def panels(shift=False):
     rows = []
     for group in ("a", "b"):
         cases = json.loads((ROOT / f"edges_{group}.json").read_text())
@@ -62,7 +67,7 @@ def panels():
         for case in cases:
             raw = [case[k].encode() for k in ("before", "after")]
             jobs = [dict(entry=k, lo=0, hi=15) for k in ("left", "right")]
-            result, actual = verify(raw, {"checks": jobs})
+            result, actual = verify(raw, {"checks": jobs}, shift)
             changed = sorted(k for k, (old, new) in actual.items() if old != new)
             assert changed == sorted(case["changed"]), (case["name"], changed)
             prior = compare(*(snapshot(s.decode()) for s in raw))["review"]
@@ -78,9 +83,9 @@ def panels():
     return rows
 
 
-def expected(size, edits):
-    raw, spec = pair(size, edits)
-    result, values = verify(raw, spec)
+def expected(size, edits, shift=False):
+    raw, spec = pair(size, edits, shift)
+    result, values = verify(raw, spec, shift)
     assert len(result["reused"]) == 12 - edits
     for i, job in enumerate(spec["checks"]):
         old = [2 * (8 if x == i+1 else x % 53) + 1 for x in range(size)]
@@ -106,7 +111,7 @@ def schedule(seed):
             yield dict(round=r, position=pos, size=size, edits=edits, mode=mode, flip=flips[key][r])
 
 
-def run(root, seed):
+def run(root, seed, shift):
     if os.getenv("LANE_SANITIZE"):
         raise ValueError("use --verify for sanitizers")
     os.sched_setaffinity(0, {0})
@@ -114,25 +119,30 @@ def run(root, seed):
     env = dict(cpu=0, platform=platform.platform(), python=platform.python_version(), seed=seed,
                cc=sp.check_output(["cc", "--version"], text=True).splitlines()[0],
                flags=["-std=c11", "-O2"], rounds=ROUNDS)
+    env["shift"] = shift
     (root / "env.json").write_text(json.dumps(env, indent=2)+"\n")
-    reports = {(s, e): expected(s, e) for s in SIZES for e in EDITED}
+    reports = {(s, e): expected(s, e, shift) for s in SIZES for e in EDITED}
     (root / "reports.json").write_text(json.dumps(list(reports.values()), indent=2)+"\n")
     rows = []
     for conf in schedule(seed):
         if not conf["position"]:
             print("round", conf["round"] + 1, flush=True)
         s, e = conf["size"], conf["edits"]
-        raw, req = pair(s, e)
+        raw, req = pair(s, e, shift)
         reference = reports[s, e]
         row = dict(conf)
         for i in (conf["flip"], 1 - conf["flip"]):
             full = i == 0 or conf["mode"] == "full"
             cost = Cost()
             start = perf_counter_ns()
-            code, result = evaluate(raw, req, run=True, full=full, cost=cost)
+            code, result = evaluate(raw, req, run=True, full=full and not shift,
+                                    reuse_values=shift and not full, cost=cost)
             elapsed = perf_counter_ns() - start
             assert code == int(e > 0) and result["checks"] == reference["checks"]
-            assert result["plan"] == reference["plan"]
+            if shift and full:
+                assert all(v["action"] == "repeat" for v in result["plan"]["entries"].values())
+            else:
+                assert result["plan"] == reference["plan"]
             assert result["reused"] == ([] if full else reference["reused"])
             for field, value in (("ns", elapsed), ("compile", cost.compile_ns),
                                  ("builds", cost.builds), ("launches", cost.launches)):
@@ -141,14 +151,15 @@ def run(root, seed):
     write(root / "timing.csv", rows)
 
 
-def replay(root, seed):
+def replay(root, seed, shift):
     env = json.loads((root / "env.json").read_text())
     assert (env["seed"], env["rounds"]) == (seed, ROUNDS)
+    assert env.get("shift", False) == shift
     reports = json.loads((root / "reports.json").read_text())
     for (s, e), r in zip(((s, e) for s in SIZES for e in EDITED), reports, strict=True):
-        raw, req = pair(s, e)
+        raw, req = pair(s, e, shift)
         assert r["sha256"] == [sha256(b).hexdigest() for b in raw]
-        ticket = evaluate(raw, req)[1]
+        ticket = evaluate(raw, req, reuse_values=shift)[1]
         assert all(r["plan"][k] == ticket[k] for k in ("edits", "entries"))
         assert r["status"] == ("violation" if e else "matches-on-domain")
         assert r["reused"] == [f"quote{i}" for i in range(e, 12)]
@@ -182,24 +193,35 @@ if __name__ == "__main__":
     parser.add_argument("--second", action="store_true")
     parser.add_argument("--verify", action="store_true")
     parser.add_argument("--example", type=Path)
+    parser.add_argument("--shift", action="store_true")
     args = parser.parse_args()
     if not __debug__ or sum((args.new is not None, args.verify, args.example is not None)) > 1:
         parser.error("keep assertions and select one operation")
     if args.example:
         args.example.mkdir()
-        sources, request = pair(2048, 1)
+        sources, request = pair(2048, 1, args.shift)
         for name, data in zip(("before", "after"), sources):
             (args.example / (name+".nova")).write_bytes(data)
         (args.example / "request.json").write_text(json.dumps(request, indent=2)+"\n")
     elif args.verify:
-        assert [{k: str(v) for k,v in row.items()} for row in panels()] == read(ROOT / "panels.csv")
+        assert [{k: str(v) for k,v in row.items()} for row in panels(args.shift)] == read(ROOT / ("moved.csv" if args.shift else "panels.csv"))
         for size in SIZES:
             for edits in EDITED:
-                expected(size, edits)
+                expected(size, edits, args.shift)
+        if args.shift:
+            from impact.batch.study import bundle
+            from impact.batch.review import inspect
+            for narrow in (True, False):
+                raw, spec = bundle(narrow=narrow)
+                result, _ = verify(raw, {"checks": spec["checks"]}, True)
+                _, old = inspect(raw, spec, run=True, chains=True, reuse=True)
+                assert result["checks"] == old["checks"]
+                print("batch", narrow, "matched", len(old["checks"]))
         print("verified independent examples and generated programs")
     else:
-        seed = 201690 + args.second
-        root = args.new or ROOT / ("repeat" if args.second else "first")
+        seed = 201690 + args.second + 2 * args.shift
+        name = "repeat" if args.second else "first"
+        root = args.new or ROOT / ("shift_" + name if args.shift else name)
         if args.new:
-            run(root, seed)
-        replay(root, seed)
+            run(root, seed, args.shift)
+        replay(root, seed, args.shift)

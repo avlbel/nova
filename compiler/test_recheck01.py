@@ -60,3 +60,32 @@ class Recheck(TestCase):
     def test_examples(self):
         self.assertEqual([{k: str(v) for k,v in row.items()} for row in panels()],
                          read(ROOT / "panels.csv"))
+
+    def test_move(self):
+        raw = MODULE, b"\n" + MODULE
+        _, ticket = review.evaluate(raw, SPEC, reuse_values=True)
+        self.assertEqual(ticket["entries"]["quote"]["action"], "if-numeric")
+        code, result = review.evaluate(raw, SPEC, run=True, reuse_values=True)
+        self.assertEqual(code, 1)
+        self.assertEqual(result["reused"], ["stable"])
+        self.assertEqual(result["checks"][0]["other_count"], 1)
+        safe = {"checks": [dict(entry="quote", lo=1, hi=7)]}
+        _, result = review.evaluate(raw, safe, run=True, reuse_values=True)
+        self.assertEqual(result["reused"], ["quote"])
+        self.assertEqual(result["builds"], 1)
+
+    def test_position_cannot_mask_new_trap(self):
+        raw = MODULE, b"\n" + MODULE.replace(b"7 / x", b"7 / (x - 1)")
+        spec = {"checks": [dict(entry="quote", lo=1, hi=7)]}
+        code, result = review.evaluate(raw, spec, run=True, reuse_values=True)
+        self.assertEqual(code, 1)
+        self.assertEqual(result["reused"], [])
+        self.assertEqual(result["checks"][0]["examples"][0]["after"]["trap"], "zero divisor")
+        self.assertEqual(result["plan"]["entries"]["quote"]["path"], ["quote", "via", "fee"])
+
+    def test_move_and_required_change(self):
+        spec = {"checks": [dict(entry="stable", lo=1, hi=7, change=[2, 2, 3])]}
+        code, answer = review.evaluate((MODULE, b"\n" + MODULE), spec, run=True, reuse_values=True)
+        self.assertEqual(code, 1)
+        self.assertEqual(answer["reused"], ["stable"])
+        self.assertFalse(answer["checks"][0]["required"])

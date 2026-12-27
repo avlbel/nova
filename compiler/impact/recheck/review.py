@@ -69,7 +69,7 @@ def routes(edits, graphs):
             for child in children:
                 reverse[child].add(parent)
     # Store one tree of shortest reasons; materialize paths only for requested checks.
-    first = {name: None for name in edits}
+    first = dict.fromkeys(edits)
     todo = deque(first)
     while todo:
         current = todo.popleft()
@@ -80,10 +80,13 @@ def routes(edits, graphs):
     return first
 
 
-def plan(modules, jobs):
+def plan(modules, jobs, reuse_values=False):
     graphs = [edges(m) for m in modules]
     edits = dict(differences(*(m.fns for m in modules)))
     first = routes(edits, graphs)
+    # A nearby position shift must not hide a different body farther upstream.
+    structural = (routes((k for k, kind in edits.items() if kind != "position"), graphs)
+                  if reuse_values else first)
     entries = {}
     for job in jobs:
         name = job.entry
@@ -94,9 +97,11 @@ def plan(modules, jobs):
             entries[name] = dict(action="reuse", reason="unchanged closure")
             continue
         path = [name]
-        while first[path[-1]] is not None:
-            path.append(first[path[-1]])
-        entries[name] = dict(action="repeat", reason=edits[path[-1]], path=path)
+        links = structural if name in structural else first
+        while links[path[-1]] is not None:
+            path.append(links[path[-1]])
+        action = "repeat" if name in structural else "if-numeric"
+        entries[name] = dict(action=action, reason=edits[path[-1]], path=path)
     return dict(edits=edits, entries=entries)
 
 
@@ -104,12 +109,18 @@ def observe_all(modules, jobs, selection, cost, full):
     """Separate binaries per version, no executable or verdict loaded from a cache."""
     names = [j.entry for j in jobs]
     current = {}
+    reused = []
     with tempfile.TemporaryDirectory() as work:
         for side, module in enumerate(modules):
-            selected = [
-                (i, j) for i, j in enumerate(jobs)
-                if full or side == 0 or selection[j.entry]["action"] == "repeat"
-            ]
+            selected = []
+            for i, job in enumerate(jobs):
+                action = selection[job.entry]["action"]
+                if side and not full and (action == "reuse" or (
+                    action == "if-numeric" and all(type(x) is int for x in prior[job.entry])
+                )):
+                    reused.append(job.entry)
+                else:
+                    selected.append((i, job))
             if selected:
                 exe = Path(work) / ("after" if side else "before")
                 compile_one(exe, module, names, cost)
@@ -117,10 +128,10 @@ def observe_all(modules, jobs, selection, cost, full):
                     current[job.entry] = observe(exe, i, job.domain, cost)
             if side == 0:
                 prior = current.copy()
-    return {k: (prior[k], current[k]) for k in names}
+    return {k: (prior[k], current[k]) for k in names}, reused
 
 
-def evaluate(raw, request, *, run=False, full=False, cost=None, observations=None):
+def evaluate(raw, request, *, run=False, full=False, reuse_values=False, cost=None, observations=None):
     if cost is None:
         cost = Cost()
     result = dict(sha256=[sha256(text).hexdigest() for text in raw])
@@ -129,15 +140,14 @@ def evaluate(raw, request, *, run=False, full=False, cost=None, observations=Non
             raise Failure("expected two modules and checks")
         jobs = parse(dict(target="unused", checks=request["checks"]))
         modules = [Checked(b.decode("utf-8")) for b in raw]
-        info = plan(modules, jobs)
+        info = plan(modules, jobs, reuse_values)
         if not run:
             return 0, dict(**result, status="plan", **info)
-        values = observe_all(modules, jobs, info["entries"], cost, full)
+        values, reused = observe_all(modules, jobs, info["entries"], cost, full)
         checks = [dict(**j.request(), **contract(j, *values[j.entry])) for j in jobs]
         if observations is not None:
             observations.update(values)
         code = max(STATUS.index(r["status"]) for r in checks)
-        reused = [] if full else [k for k, v in info["entries"].items() if v["action"] == "reuse"]
         return code, dict(**result, status=STATUS[code], plan=info, reused=reused, checks=checks,
                           builds=cost.builds, launches=cost.launches)
     except Failure as exc:
@@ -156,13 +166,15 @@ def main():
     parser.add_argument("request", type=Path)
     parser.add_argument("--run", action="store_true", help="execute trusted sources")
     parser.add_argument("--full", action="store_true", help="repeat every check on both revisions")
+    parser.add_argument("--reuse-values", action="store_true",
+                        help="also accept all-number observations after position-only edits")
     args = parser.parse_args()
     if args.full and not args.run:
         parser.error("--full requires --run")
     try:
         request = load(args.request.read_text(encoding="utf-8"))
         raw = [args.before.read_bytes(), args.after.read_bytes()]
-        code, result = evaluate(raw, request, run=args.run, full=args.full)
+        code, result = evaluate(raw, request, run=args.run, full=args.full, reuse_values=args.reuse_values)
     except (Failure, OSError, ValueError, RecursionError, OverflowError):
         code, result = 2, dict(status="unknown", reason="invalid request or file")
     print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
