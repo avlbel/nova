@@ -101,7 +101,12 @@ def smoke(root):
     env = dict(os.environ, PYTHONHASHSEED="0", LC_ALL="C")
     build(root)
     key = "python"
-    answers = install(root, key, ref, cases, None, env)
+    # Smoke checks a plain copy of today's compiler against its sources.
+    # Retain the file list and reply oracle. Timed runs still pin all hashes.
+    current = {name: digest((HERE.parent / name).read_bytes())
+               for name in ref["builds"][key]}
+    smoke_ref = {**ref, "builds": {key: current}}
+    answers = install(root, key, smoke_ref, cases, None, env)
     rows = [record(c, a) for c, a in zip(cases, answers, strict=True)]
     for mode in ("fresh", "pipe"):
         measure(root, env, key, mode, packet(rows, range(len(rows))))
