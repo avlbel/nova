@@ -150,7 +150,7 @@ def audit(root, old, kits):
             first = result
         a, b = previous[0], result[0]
         if expected is not None:
-            assert (a, previous[2]) == expected
+            assert (a, previous[2]) == expected and previous == result, (group, label)
         if previous != result:
             assert a == 2, (label, "previous C changed")
             d = dc.decode(raw, previous[2])
