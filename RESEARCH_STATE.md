@@ -3,7 +3,7 @@
 
 После [#336](https://github.com/avlbel/nova/pull/336) на `681ad0c`. [Планы](compiler/versus_c/consumer/PLAN.md) `ab76058`, [измеритель](compiler/versus_c/consumer/timed.py) `8757177`. [Сборка](compiler/versus_c/consumer/WAIT.md) `d61f704`. На прежних объектах GCC Haswell отношение времени при блокирующем ожидании 1,3310…1,5242. Опрос CPython с timeout завышал разницу. Для нового модуля с внутренним потребителем фаза C в объект у GCC Haswell 1,4742…1,7246, при отключении векторизации циклов близка к 1. Контроль 3840 пар, сборка 4320 пар.
 
-[Исполнение](compiler/versus_c/consumer/README.md) `32c880f`. 97 344 пары. На 31 слове в двух профилях Haswell выполнены ограничения к ручному C, в целом перенос отклонён. Остаются ноль, длина 1, RGB в Clang -O2 и цена сборки. CLI и штатный режим прежние. Из compiler/versus_c/consumer повторить `python3 -BS analyze.py --cells`, `python3 -BS slices.py`, `python3 -BS positions.py`, `python3 -BS waiting.py` и с --second.
+[Исполнение](compiler/versus_c/consumer/README.md) `32c880f`. 97 344 пары. На `32c880f` прошли 1039 тестов. На 31 слове в двух профилях Haswell выполнены ограничения к ручному C, в целом перенос отклонён. Остаются ноль, длина 1, RGB в Clang -O2 и цена сборки. CLI и штатный режим прежние. Из compiler/versus_c/consumer повторить `python3 -BS analyze.py --cells`, `python3 -BS slices.py`, `python3 -BS positions.py`, `python3 -BS waiting.py` и с --second.
 
 Дальше проверить возврат при n=0 до вычисления минимума и единственное приватное тело цикла на коротких длинах. Для B4 и P3 — полная цена исправления нескольких библиотек с установленной check-series.
 
