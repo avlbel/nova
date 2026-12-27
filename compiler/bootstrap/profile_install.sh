@@ -70,7 +70,7 @@ refuse empty isolated --profile counter --seed /bin/true
 refuse failed isolated --profile owner --seed /bin/false
 refuse different isolated --profile owner --seed "$kits/counter-gcc/emit"
 grep -q 'differ' "$work/out"
-printf 'changed\n' >> "$base/default gcc/prefix.h"
+printf 'changed\n' > "$base/default gcc/prefix.h"
 refuse prefix bash build_counter.sh "$base/default gcc"
 grep -q 'differ' "$work/out"
 # Only the final compilation of check fails, after both fixed point tests.

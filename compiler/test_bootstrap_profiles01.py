@@ -37,12 +37,12 @@ class InstalledProfile(TestCase):
             root = Path(work)
             dest = root / "dest"
             dest.symlink_to(root / "absent")
-            for flags in (["--profile", "counter"], ["--profile", "other"],
-                          ["--profile", "owner", "--profile", "counter"]):
-                for target in (dest, root, root / "new"):
-                    if target.name == "new" and flags == ["--profile", "counter"]:
-                        continue
-                    p = sp.run(["bash", LIB / "build_b4.sh", *flags, target], cwd=root,
+            valid = ["--profile", "counter"]
+            for args in ([*valid, dest], [*valid, root], [*valid, ""],
+                         ["--profile", "other", root / "new"], ["--profile", "", root / "new"],
+                         ["--profile", "owner", *valid, root / "new"]):
+                with self.subTest(args=args):
+                    p = sp.run(["bash", LIB / "build_b4.sh", *args], cwd=root,
                                capture_output=True, timeout=10)
                     self.assertEqual((p.returncode, p.stdout), (2, b""))
                     self.assertIn(b"usage:", p.stderr)
