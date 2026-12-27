@@ -61,6 +61,18 @@ class RecordExternal(records.Access, External):
     pass
 
 
+def fixed_pair(ir):
+    refs = tuple(v.type for v in ir.ops if v.op == "param" and v.type in write.REFERENCES)
+    return refs in (write.REFERENCES, write.REFERENCES[::-1])
+
+
+def validate_fixed(ir):
+    if fixed_pair(ir):
+        scalar.supported(ir, extra=write.exclusive_op)
+    else:
+        write.validate(ir)
+
+
 def emit(graphs):
     arrays = {
         deref(v.type)
@@ -76,6 +88,11 @@ def emit(graphs):
         )
         emitter = partial(RecordExternal, choice="llvm", shape=shape)
         validate = partial(shape.validate, main=False)
+    elif any(fixed_pair(ir) for ir in graphs.values()):
+        # Apply the fixed-size restriction to callees too. Separate descriptors
+        # and per-access guards do not require equal lengths or IR noalias.
+        emitter = partial(write.Writer, choice="llvm")
+        validate = validate_fixed
     else:
         emitter = partial(External, choice="llvm")
         validate = partial(write.validate, resize=True)

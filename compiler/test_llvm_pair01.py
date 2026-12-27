@@ -59,7 +59,7 @@ class PairTests(unittest.TestCase):
             checked_graphs(text, library=True)
         with self.assertRaises(Error) as after:
             backend.lower(text, library=True)
-        self.assertNotIn("E_LLVM_SCOPE", str(after.exception))
+        self.assertIn("E_BORROW", str(after.exception))
         self.assertEqual(str(before.exception), str(after.exception))
 
     def test_cli_and_failed_publication(self):
