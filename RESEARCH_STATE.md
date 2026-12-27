@@ -1,4 +1,10 @@
 # Исследования Nova — передача в Codex
+## 27 декабря 2026 года по UTC. Короткая команда интегрирована в расширенные установки B4
+
+База `de29814` после [#325](https://github.com/avlbel/nova/pull/325). В compiler/bootstrap выполнить `bash build_b4.sh --profile owner --with-series KIT` для нового каталога. [Протокол и повтор](compiler/bootstrap/SERIES_INSTALL.md). Реализация `fb4f487`, измеритель `0550d3a`, данные `2e1be57` и `2e0d424`. Для пересчёта `python3 -S series_local.py series-installed | cmp - series-installed/report.txt`. Сверены 16 повторных сборок без Python, 200 575 решений, две серии по 90 880 запусков. На 16 коротких файлах 7,64–7,82% времени отдельных вызовов. На одном файле check выгоднее. Коды и семантика одиночных команд не менялись.
+
+**Следующий шаг.** Вернуться к [пилоту Zed и Zig](compiler/versus_c/zed/README.md) и проверить один вызов на весь массив. У B4 остаётся цена успешного исправления нескольких файлов.
+
 ## 27 декабря 2026 года по UTC. Короткие ответы отдельной команды B4
 
 База `e63c615` после [#324](https://github.com/avlbel/nova/pull/324). [--brief](compiler/bootstrap/SERIES_REPLY.md) в build_series_check.sh, реализация `6d9aaee`, данные `1429df5` и `6cdf737`. Из compiler/bootstrap выполнить `python3 series_reply_tokens.py KIT FULL --brief SHORT` для комплекта и полной и короткой сборок. На 141 файле по 16 имён 3677 вместо 4664 токенов o200k_base, по одному пути выгоднее check. Повторено 200 575 решений на каждом из двух вариантов короткого ответа.

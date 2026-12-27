@@ -4,6 +4,8 @@
 
 ## Что можно запустить
 
+В owner и counter доступен [--with-series](SERIES_INSTALL.md). По этому ключу к установке добавляется check-series для 1–16 библиотек с короткими ответами. Базовый профиль его отклоняет.
+
 Из compiler/bootstrap в Linux x86-64 с Python 3, Bash, GNU coreutils, awk, cmp, GCC или Clang и заголовками C11. Отсутствие --profile равносильно base. Вариант выбирается явно при сборке.
 
 ```bash
