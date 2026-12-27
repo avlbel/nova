@@ -1,0 +1,13 @@
+rejected round
+rejected name
+rejected tag
+rejected role
+rejected index
+rejected ns
+rejected rss_kib
+rejected status
+rejected stdout
+rejected stderr
+rejected lost
+rejected extra
+rejected swapped
