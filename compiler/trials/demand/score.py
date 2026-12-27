@@ -1,18 +1,30 @@
 """Audit the recorded sessions, charge every terminal exchange, select the exact finals."""
 import argparse
+from collections import Counter
 import json
 from pathlib import Path
 from statistics import median
 
-from cases import ROOT, TASKS, assignments, digest, read_log
+from cases import ROOT, TASKS, assignments, compact, digest, read_log
 from judge import judge, model_digest, expected, program, save, sealed, verify_kit
 from terminal import DENIED, stage, response
 from versus_c.calls.measure import read, write
 
+REPEATED = ("s10", "s11")
+INTERRUPTED = ("s11", "W")
 
-def cost(log, count):
-    sent = sum(count(" ".join(row["args"])) for row in log)
-    got = sum(count(row["text"]) for row in log)
+
+def checked_kit(kit):
+    stamp = verify_kit(kit)
+    assert stamp == json.loads((ROOT / "preparation.json").read_text())["kit"]
+    return stamp
+
+
+def cost(log, count=None, *, sent=None, got=None):
+    if count is not None:
+        sent = sum(count(" ".join(row["args"])) for row in log)
+        got = sum(count(row["text"]) for row in log)
+    assert min(sent, got) > 0
     assert all(0 < row["start_ns"] <= row["end_ns"] for row in log)
     assert all(a["end_ns"] <= b["start_ns"] for a,b in zip(log,log[1:]))
     return dict(sent=sent, received=got, total=sent+got, commands=len(log),
@@ -20,9 +32,20 @@ def cost(log, count):
                 service_ns=sum(r["end_ns"]-r["start_ns"] for r in log))
 
 
+def seats():
+    original = assignments()
+    assert tuple(s for s in original if original[s]["pair"] == 2) == REPEATED
+    for folder, names in (("sessions", original), ("repeat-seats", REPEATED)):
+        base = ROOT / folder
+        assert {p.stem for p in base.glob("*.jsonl")} == set(names)
+        for name in names:
+            seat = name if folder == "sessions" else "r"+name[1:]
+            yield seat, original[name], read_log(base / (name+".jsonl"))
+
+
 def sessions(live=False):
-    for seat, setup in assignments().items():
-        log = read_log(ROOT / "sessions" / (seat+".jsonl"))
+    for seat, setup, log in seats():
+        assert all(a["end_ns"] <= b["start_ns"] for a,b in zip(log,log[1:]))
         remaining = list(log)
         for task in setup["order"]:
             rows, answers = [], {}
@@ -39,9 +62,12 @@ def sessions(live=False):
                 rows.append(row)
                 if op == "final":
                     break
-            assert list(answers) == ["first","final"]
-            if answers["final"] == "same":
-                answers["final"] = answers["first"]
+            if (seat, task) == INTERRUPTED:
+                assert not answers and [r["args"][0] for r in rows] == ["card", "read"]
+            else:
+                assert list(answers) == ["first", "final"], (seat, task)
+                if answers["final"] == "same":
+                    answers["final"] = answers["first"]
             yield seat, setup, task, rows, answers
         assert not remaining
 
@@ -58,56 +84,122 @@ def grades(kit):
     return output
 
 
-def rows_for(grading):
-    import tiktoken
-    encoder = tiktoken.get_encoding("o200k_base")
-    def count(s):
-        return len(encoder.encode_ordinary(s))
-    prep = {m:cost(read_log(ROOT / "requests" / (m+".jsonl")), count) for m in TASKS}
-    print("preparation", prep)
-    for seat, setup, task, rows, answers in sessions():
-        prefix = seat+"-"+task+"-"
-        counts = cost(rows, count)
+def check_grade(task, answer, grade, wanted):
+    try:
+        text = program(task, answer)
+    except ValueError:
+        assert grade == {"status": "format"}
+        return
+    assert grade["source"] == digest(text)
+    status = grade["status"]
+    if status == "refused":
+        assert grade["python"] is grade["b4"] is False
+    elif status != "incomplete":
+        assert status in ("ok", "wrong")
+        assert grade["count"] == sum(map(len, expected(task).values()))
+        assert (status == "ok") == (grade["outcomes"] == wanted) == (not grade["errors"])
+        assert grade["errors"].keys() <= expected(task).keys()
+
+
+def rows_for(grading, saved=None):
+    """Without a tokenizer, reuse only the recorded token counts and check the rest."""
+    requests = {m:read_log(ROOT / "requests" / (m+".jsonl")) for m in TASKS}
+    prep = {}
+    if saved is None:
+        import tiktoken
+        encoder = tiktoken.get_encoding("o200k_base")
+        def count(s):
+            return len(encoder.encode_ordinary(s))
+        prep = {m:cost(log, count) for m,log in requests.items()}
+        print("preparation", prep)
+    wanted = {m:model_digest(expected(m)) for m in TASKS}
+    unique, used = {}, set()
+    for i, (seat, setup, task, rows, answers) in enumerate(sessions()):
+        if saved is None:
+            counts = cost(rows, count)
+        else:
+            row = saved[i]
+            counts = cost(rows, sent=int(row["sent"]), got=int(row["received"]))
+            prep.setdefault(task, dict(total=int(row["preparation"])))
+        price = prep[task]["total"]
+        assert price > 0
+        # Bind recorded counts and both logs, including first (only regenerated with --kit).
         counts.update(seat=seat, pair=setup["pair"], task=task, access=int(setup["focus"]),
-                      preparation=prep[task]["total"], charged=counts["total"]+prep[task]["total"],
-                      changed=int(answers["first"] != answers["final"]),
+                      transcript=digest(compact([requests[task], rows, counts, price])),
+                      preparation=price, charged=counts["total"]+price,
+                      changed=int(answers["first"] != answers["final"]) if answers else "",
                       denied=sum(row["text"] == DENIED for row in rows))
         for op in ("read","focus"):
             queries = [r for r in rows if r["args"][0] == op and r["text"] != DENIED]
             counts[op] = len(queries)
             counts[op+"_names"] = sum(len(r["args"])-1 for r in queries)
+        counts.update(first="interrupted", final="interrupted", fixed_outputs="", new_outputs="")
+        errors = []
         for op, answer in answers.items():
-            grade = grading[prefix+op]
+            key = seat+"-"+task+"-"+op
+            grade = grading[key]
+            used.add(key)
+            check_grade(task, answer, grade, wanted[task])
+            assert unique.setdefault((task, answer), grade) == grade
             counts[op] = grade["status"]
-            if "source" in grade:
-                assert grade["source"] == digest(program(task,answer))
-            if grade["status"] == "ok":
-                assert grade["outcomes"] == model_digest(expected(task)) and not grade["errors"]
-        a,b = (set(grading[prefix+op].get("errors",{})) for op in ("first","final"))
-        counts.update(fixed_outputs=len(a-b), new_outputs=len(b-a))
-        yield counts
+            if grade["status"] in ("ok", "wrong"):
+                errors.append(set(grade["errors"]))
+        if len(errors) == 2:
+            a, b = errors
+            counts.update(fixed_outputs=len(a-b), new_outputs=len(b-a))
+        yield counts, answers
+    assert used == grading.keys()
+
+
+def records():
+    grading = json.loads((ROOT / "grades.json").read_text())
+    saved = read(ROOT / "scores.csv")
+    assert len(saved) == (len(assignments()) + len(REPEATED)) * len(TASKS)
+    data = list(rows_for(grading, saved))
+    assert saved == [{k:str(v) for k,v in row.items()} for row,_ in data]
+    return data
 
 
 def finals():
-    grading = json.loads((ROOT / "grades.json").read_text())
-    for seat, _, m, _, answers in sessions():
-        grade = grading[seat+"-"+m+"-final"]
-        if grade["status"] == "ok":
-            code = answers["final"]
-            assert grade["source"] == digest(program(m,code))
-            yield seat, m, code
+    for row, answers in records():
+        if row["final"] == "ok":
+            yield row["seat"], row["task"], answers["final"]
+
+
+def scenarios(rows):
+    original = [r for r in rows if r["seat"].startswith("s")]
+    complete = [r for r in original if r["pair"] != 2]
+    replacement = [r for r in rows if r["seat"] not in REPEATED]
+    for name, group in (("original", original), ("complete", complete),
+                        ("replacement", replacement), ("all", rows)):
+        yield name, group, Counter(r["task"] for r in group)
+
+
+def prices(block, issued, wins):
+    """Full preparation, none, and one shared preparation per task across both arms."""
+    if not wins:
+        return None, None, None
+    full = sum(r["charged"] for r in block)
+    base = sum(r["total"] for r in block)
+    shared = sum(sum(r["preparation"] for r in block if r["task"] == m)/n
+                 for m,n in issued.items())
+    return tuple(round(n/wins, 2) for n in (full, base, base+shared))
 
 
 def summary(rows):
-    for label in ("P","W","PW"):
-        for feature in (0,1):
-            block = [r for r in rows if r["task"] in label and r["access"] == feature]
-            passed = [sum(r[op] == "ok" for r in block) for op in ("first", "final")]
-            n = sum(r["charged"] for r in block)
-            fields = ("changed","denied","read","focus","commands","sent","received","total","charged")
-            print(label, feature, passed, {k:sum(r[k] for r in block) for k in fields},
-                  "price", n/passed[1] if passed[1] else None,
-                  "time", round(median(r["elapsed_ns"]/1e9 for r in block),2))
+    fields = ("changed","fixed_outputs","new_outputs","denied","read","focus",
+              "commands","sent","received","total","charged")
+    print("scenario task access issued interrupted first final", *fields,
+          "price no_prep amortized median_s")
+    for name, group, issued in scenarios(rows):
+        for label in ("P","W","PW"):
+            for flag in (0,1):
+                block = [r for r in group if r["task"] in label and r["access"] == flag]
+                first, final = (sum(r[op] == "ok" for r in block) for op in ("first","final"))
+                totals = [sum(r[k] for r in block if r[k] != "") for k in fields]
+                print(name, label, flag, len(block), sum(r["final"] == "interrupted" for r in block),
+                      first, final, *totals, *prices(block, issued, final),
+                      round(median(r["elapsed_ns"]/1e9 for r in block),2))
 
 
 if __name__ == "__main__":
@@ -119,20 +211,20 @@ if __name__ == "__main__":
         parser.error("keep assertions, use --record only with --kit")
     sealed()
     file = ROOT / "grades.json"
+    path = ROOT / "scores.csv"
+    if args.record and (file.exists() or path.exists()):
+        parser.error("need fresh outputs")
     if args.kit:
-        verify_kit(args.kit)
+        checked_kit(args.kit)
         result = grades(args.kit)
-        assert not any(row["status"] == "refused" and row["python"] != row["b4"] for row in result.values())
-        if args.record:
-            save(file, result)
-        else:
+        if not args.record:
             assert json.loads(file.read_text()) == result
-    values = list(rows_for(json.loads(file.read_text())))
-    assert len(values) == 24
+    else:
+        result = json.loads(file.read_text())
+    values = [row for row,_ in rows_for(result)]
     if args.record:
-        path = ROOT / "scores.csv"
-        assert not path.exists()
+        save(file, result)
         write(path, values)
     else:
-        assert read(ROOT / "scores.csv") == [{k:str(v) for k,v in row.items()} for row in values]
+        assert read(path) == [{k:str(v) for k,v in row.items()} for row in values]
     summary(values)

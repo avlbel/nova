@@ -10,8 +10,8 @@ import tempfile
 from time import perf_counter_ns
 
 from cases import ROOT, TASKS, digest
-from judge import b4, big, measure as weave, program, programs, sealed, small, verify_kit
-from score import finals
+from judge import b4, big, measure as weave, program, programs, sealed, small
+from score import checked_kit, finals, prices, records, scenarios
 import foreign
 from trials.pick import measure as prior
 from trials.repair.native import FLAGS, SAN, invoke
@@ -98,8 +98,8 @@ def compile_all(kit,tmp,apps,inputs,san):
 
 
 def collect(kit, tmp, folder, seed, san):
+    stamp = checked_kit(kit)
     os.sched_setaffinity(0, {0})
-    stamp = verify_kit(kit)
     apps, _ = matrix()
     inputs = dict(prior.samples(modules=TASKS,seed=seed,level=level))
     rows = compile_all(kit,tmp,apps,inputs,san)
@@ -169,19 +169,18 @@ def outcomes():
         group = [s[name,order] for _,s in rounds for order in ORDERS]
         stats[name] = max(t for t,_ in group),max(p for _,p in group)
         print(name, *(f"{t:.4f}" for t,_ in group),stats[name][1])
-    rows = read(ROOT/"scores.csv")
-    print("backend limit focus price(all) correct qualified tokens_per_pass no_prep amortized")
-    for mode in NOVA:
-        for limit in (1.10,1.25):
-            for flag in ("0","1"):
-                block = [r for r in rows if r["access"] == flag]
-                good = [(r["seat"], r["task"]) for r in block if r["final"] == "ok"]
+    rows = [r for r,_ in records()]
+    print("scenario backend limit access charged correct qualified tokens_per_pass no_prep amortized")
+    for name, group, issued in scenarios(rows):
+        for flag in (0,1):
+            block = [r for r in group if r["access"] == flag]
+            good = [(r["seat"], r["task"]) for r in block if r["final"] == "ok"]
+            full = sum(r["charged"] for r in block)
+            for mode in NOVA:
                 scores = [stats[mode+"_"+rounds[0][0][key]] for key in good]
-                wins = sum(r <= limit and p <= MAX_KIB for r,p in scores)
-                base = sum(int(r["total"]) for r in block)
-                prep = sum(int(r["preparation"]) for r in block)
-                print(mode,limit,flag,base+prep,len(good),wins,
-                      *[round(n/wins,2) if wins else None for n in (base+prep,base,base+prep/12)])
+                for limit in (1.10,1.25):
+                    wins = sum(r <= limit and p <= MAX_KIB for r,p in scores)
+                    print(name,mode,limit,flag,full,len(good),wins,*prices(block,issued,wins))
 
 
 if __name__ == "__main__":
