@@ -1,5 +1,7 @@
 # Почему GCC оставлял вызов внутри цикла
 
+Продолжение — [проверка длины и чтение полей дескрипторов](FIELDS.md) на двух задачах.
+
 27 декабря 2026 года по UTC. После [#327](https://github.com/avlbel/nova/pull/327)
 на `56a72d1`. [План](BINDING_PLAN.md) `8d097b1`, [стенд](binding.py)
 `21ce7cf`, [первая серия](binding1/timing.csv) и [повтор](binding2/timing.csv)

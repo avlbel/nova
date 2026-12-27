@@ -140,3 +140,43 @@ done
 python3 -S series_local.py "$d" > "$d/report.txt"
 python3 -S series_local_review.py "$d" < "$d/report.txt"
 ```
+
+## Сверка после D137
+
+На `7ece1e5` после интеграции [двух массивов](../versus_c/llvm01/PAIR.md)
+в штатный LLVM пересобраны owner и counter с GCC и Clang. Каждый совпал
+с соответствующим комплектом этого опыта. В срезе уже 142 исходника
+.nova. В каждом профиле 42 приняты, 100 отвергнуты. Проверены 506 групп
+на комплект, включая [новый пример](../versus_c/llvm01/pair.nova).
+Во всех случаях ответы check-series совпали с одиночными по порядку,
+включая диагностические объекты. Подсчёт токенов выше остаётся на срезе
+из 141 файла. Для сверки ответов из compiler/bootstrap на 142 файлах
+задать KIT равным пути к новому комплекту.
+
+```bash
+python3 -S - "$KIT" <<'PY'
+from series_reply import project, encoded, expand
+from pathlib import Path
+import subprocess as sp
+import sys
+
+kit = Path(sys.argv[1]).resolve()
+root = Path.cwd().parents[1]
+paths = sp.check_output(["git", "ls-files", "-z", "--", "*.nova"], cwd=root).decode().split("\0")[:-1]
+assert len(paths) == 142
+rows = {}
+for path in paths:
+    p = sp.run([kit/"check"], input=(root/path).read_bytes(), capture_output=True, timeout=10)
+    assert p.returncode in (0, 2) and not p.stdout and bool(p.returncode) == bool(p.stderr)
+    rows[path] = (p.returncode, p.stderr)
+assert sum(x[0] == 0 for x in rows.values()) == 42
+for seq in (paths, paths[::-1]):
+    for width in (1, 2, 7, 15, 16):
+        for k in range(0, len(seq), width):
+            group = seq[k:k+width]
+            wanted = [rows[x] for x in group]
+            p = sp.run([kit/"check-series", *group], cwd=root, capture_output=True, timeout=15)
+            assert not p.returncode and not p.stderr and p.stdout == project(wanted)
+            assert expand(p.stdout, len(group), 0) == b"".join(encoded(*r) for r in wanted)
+PY
+```
