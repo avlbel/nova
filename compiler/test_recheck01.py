@@ -95,3 +95,42 @@ class Recheck(TestCase):
         code, result = review.evaluate([MODULE, new], SPEC)
         self.assertEqual((code, result["status"]), (2, "unknown"))
         self.assertIn("unary", result["reason"])
+
+    def test_related_and_path(self):
+        from impact.recheck.compact import render
+        raw = (MODULE, MODULE.replace(b"fee", b"cost").replace(b"7 / x", b"8 / x"))
+        code, result = review.evaluate(raw, SPEC, run=True, related=True)
+        self.assertEqual(code, 1)
+        plain = render({k: v for k, v in result.items() if k != "related"})
+        self.assertNotIn("fn ", plain)
+        self.assertNotIn("по вызовам", plain)
+        self.assertIn("quote → via", render(result, paths=True))
+        report = render(result)
+        for name in ("fee", "cost", "via", "quote"):
+            self.assertIn("fn " + name + "(", report)
+        self.assertEqual(report.count("fn quote("), 1)
+        self.assertEqual(report.count("fn via("), 2)
+        self.assertNotIn("fn stable", report)
+        self.assertIn("stable 0..7", report)
+        self.assertEqual(result["related"]["omitted"], 0)
+
+    def test_no_related_on_success_or_unknown(self):
+        for new, code in ((MODULE, 0), (b"???", 2)):
+            answer, result = review.evaluate((MODULE, new), SPEC, run=True, related=True)
+            self.assertEqual(answer, code)
+            self.assertNotIn("related", result)
+
+    def test_related_tokens_and_budget(self):
+        from impact.recheck.compact import definitions, context
+        text = ("// fn hidden() {\r\nfn f(x:usize)->usize { if x == 3 { return x }"
+                " // } fn g() {\r\nreturn 1 }\rfn g(x:usize)->usize {return 8}")
+        body = definitions(text, {"f"})
+        self.assertEqual(body, {"f": "fn f(x:usize)->usize { if x == 3 { return x }\nreturn 1 }"})
+        graph = {"f": set(), "g": set()}
+        both = [text.encode()] * 2
+        report = context(both, [graph]*2, ["g", "f"], count=1)
+        self.assertEqual(report["omitted"], 1)
+        self.assertIn("fn g(", report["text"])
+        self.assertNotIn("fn f(", report["text"])
+        report = context(both, [graph]*2, ["f", "g"], size=8)
+        self.assertEqual(report, {"text": "", "omitted": 2})

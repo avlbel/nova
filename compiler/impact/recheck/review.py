@@ -82,8 +82,7 @@ def routes(edits, graphs):
     return first
 
 
-def plan(modules, jobs, reuse_values=False):
-    graphs = [edges(m) for m in modules]
+def plan(modules, graphs, jobs, reuse_values):
     edits = dict(differences(*(m.fns for m in modules)))
     first = routes(edits, graphs)
     # A nearby position shift must not hide a different body farther upstream.
@@ -133,7 +132,8 @@ def observe_all(modules, jobs, selection, cost, full):
     return {k: (prior[k], current[k]) for k in names}, reused
 
 
-def evaluate(raw, request, *, run=False, full=False, reuse_values=False, cost=None, observations=None):
+def evaluate(raw, request, *, run=False, full=False, reuse_values=False, related=False,
+             cost=None, observations=None):
     if cost is None:
         cost = Cost()
     result = dict(sha256=[sha256(text).hexdigest() for text in raw])
@@ -142,7 +142,8 @@ def evaluate(raw, request, *, run=False, full=False, reuse_values=False, cost=No
             raise Failure("expected two modules and checks")
         jobs = parse(dict(target="unused", checks=request["checks"]))
         modules = [Checked(b.decode("utf-8")) for b in raw]
-        info = plan(modules, jobs, reuse_values)
+        graphs = [edges(m) for m in modules]
+        info = plan(modules, graphs, jobs, reuse_values)
         if not run:
             return 0, dict(**result, status="plan", **info)
         values, reused = observe_all(modules, jobs, info["entries"], cost, full)
@@ -150,8 +151,13 @@ def evaluate(raw, request, *, run=False, full=False, reuse_values=False, cost=No
         if observations is not None:
             observations.update(values)
         code = max(STATUS.index(r["status"]) for r in checks)
-        return code, dict(**result, status=STATUS[code], plan=info, reused=reused, checks=checks,
-                          builds=cost.builds, launches=cost.launches)
+        result.update(status=STATUS[code], plan=info, reused=reused, checks=checks,
+                      builds=cost.builds, launches=cost.launches)
+        if related and code == 1:
+            from impact.recheck.compact import context
+            roots = [r["entry"] for r in checks if r["status"] == "violation"]
+            result["related"] = context(raw, graphs, roots)
+        return code, result
     except Failure as exc:
         reason = str(exc)
     except Error as exc:
@@ -171,18 +177,23 @@ def main():
     parser.add_argument("--reuse-values", action="store_true",
                         help="also accept all-number observations after position-only edits")
     parser.add_argument("--brief", action="store_true", help="short report next to the request")
+    parser.add_argument("--paths", action="store_true", help="show a path from each violation to an edit")
+    parser.add_argument("--related", action="store_true", help="include code reachable from violations")
     args = parser.parse_args()
+    if (args.paths or args.related) and not (args.brief and args.run):
+        parser.error("--paths and --related require --brief --run")
     if args.full and not args.run:
         parser.error("--full requires --run")
     try:
         request = load(args.request.read_text(encoding="utf-8"))
         raw = [args.before.read_bytes(), args.after.read_bytes()]
-        code, result = evaluate(raw, request, run=args.run, full=args.full, reuse_values=args.reuse_values)
+        code, result = evaluate(raw, request, run=args.run, full=args.full,
+                                reuse_values=args.reuse_values, related=args.related)
     except (Failure, OSError, ValueError, RecursionError, OverflowError):
         code, result = 2, dict(status="unknown", reason="invalid request or file")
     if args.brief:
         from impact.recheck.compact import render
-        print(render(result))
+        print(render(result, paths=args.paths))
     else:
         print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
     return code
