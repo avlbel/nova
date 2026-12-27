@@ -1,4 +1,10 @@
 # Исследования Nova — передача в Codex
+## 27 декабря 2026 года по UTC. Прямые копии доступны через сборщик
+
+По итогам [#314](https://github.com/avlbel/nova/pull/314) и после объединения с [#315](https://github.com/avlbel/nova/pull/315) на `fcb29b3` в [#316](https://github.com/avlbel/nova/pull/316) добавлена [установка --direct-copies](compiler/bootstrap/DIRECT_INSTALL.md). Путь `cb2c817`, сверка `052d7dd` и `4e2fb09`. Из compiler/bootstrap выполнить `python3 -S record_install.py --direct --exact | cmp - diagnostic-results/direct-install.txt` в исходном клоне. Совпали все 276 файлов и протоколы. Установленный CLI и права записи прежние. Вторая копия, исходный var и другие неизвестные цели требуют запасного поиска. Эта установка по-прежнему использует Python.
+
+**Следующий шаг.** Измерить [проверяемый счётчик](compiler/bootstrap/CHECKED_COUNT.md) относительно owner и штатных путей на sensor и stream. Отдельно проверить упорядочение по результату сравнения и сопоставить с --ir-count.
+
 ## 27 декабря 2026 года по UTC. B4 выдаёт проверяемое сложение с условием
 
 После [#313](https://github.com/avlbel/nova/pull/313) на `19b905b` в [#315](https://github.com/avlbel/nova/pull/315) проверен [автономный вариант](compiler/bootstrap/CHECKED_COUNT.md). Реализация `a1f6b74`, протоколы `e3f8d9e` и `03e733a`. Из compiler выполнить `python3 -m unittest -v test_bootstrap_checked_count01`. Вместо 132 805 байт генератора на входе 117 696, сборка стабильна с учётом самоприменения. При 200 575 обращениях совпали решения и ошибки. В 703 выдачах C каждый изменённый блок совпал с независимым преобразованием. На 9216 запусках совпало наблюдаемое состояние. Прежняя Nova и owner сохранены.
