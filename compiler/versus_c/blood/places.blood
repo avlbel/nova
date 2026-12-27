@@ -1,0 +1,21 @@
+namespace places
+
+struct Pair {
+    left: str,
+    right: str,
+}
+
+fn edit(mut p: Pair) {
+    p.right = "changed"
+}
+
+fn relay(mut p: Pair) {
+    edit(mut p)
+}
+
+test "places" {
+    let p = Pair { left: "first", right: "last" }
+    let s = p.left[0..1]
+    relay(mut p)
+    assert s == "f"
+}
