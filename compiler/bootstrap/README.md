@@ -20,6 +20,8 @@
 
 [Контракт локального `Array<usize>`](LOCAL_OWNER.md) содержит исполняемую проверку эталона через штатную Nova 0.1. В [комплекте owner](OWNER.md) этот контракт проходит. Соберите `bash build_owner.sh "$out/b4" "$out/owner"`. Из compiler/bootstrap выполните `"$out/owner/check" < ../versus_c/integration/sensor.nova` или `bash "$out/owner/c11.sh" --diagnostics=json < ../versus_c/integration/sensor.nova`. Базовый B4 сохраняет отказ на создании владельца.
 
+[Сравнение исполнения](../versus_c/integration/OWNER_BENCH.md) на двух программах с одним локальным массивом. Комплект пока отстаёт от ручного C, особенно на условном подсчёте в sensor.
+
 Для короткого вопроса об источниках возвращаемой ссылки есть отдельная [команда refs](REFS.md). Из готового комплекта собирается без Python. Вне профиля обязательно обратиться к полному компилятору.
 
 Проверка [цены запроса](REFS_COST.md) по сохранённой серии без повторной сборки — `python3 -S refs_time.py --match refs-results`.
