@@ -15,7 +15,7 @@ class DirectHost(TestCase):
         cmd = [sys.executable, "-S"]
         with tempfile.TemporaryDirectory() as work:
             folder = Path(work) / "host"
-            sp.run([*cmd, "direct_host.py", folder], cwd=LIB, check=True, stdout=sp.PIPE, timeout=180)
+            sp.run([*cmd, "emit_host.py", folder, "--direct-copies"], cwd=LIB, check=True, stdout=sp.PIPE, timeout=180)
             data = sp.check_output([*cmd, "-c", r"""
 import json
 from direct_fields import Reference, HEAD, TWO
