@@ -92,3 +92,36 @@ pair и invoice, совпадающие с [пилотом](../zed/batch.py), в
 отклонена. Для записи старого опыта проверка прежних хешей сохранена и
 отвергает новую установку. Обе команды --match для пилота и полной серии
 дали прежние отчёты побайтно. Архив измерений не изменялся.
+
+## Сверка с компилятором на Nova
+
+Дополнительная приёмка на `7ece1e5`. Из этой папки при доверенном KIT
+из [установки B4](../../bootstrap/SERIES_INSTALL.md). Повторить для
+owner и counter с GCC и Clang. Каждый раз получен один и тот же C11
+с SHA-256 `d31e270d47fde1a748874d7c6f60b0cbebf9c1b5f55267b4ef2c060fca7a2601`.
+
+```bash
+ulimit -c 0
+out=$(mktemp -d)
+bash "$KIT/c11.sh" < pair.nova > "$out/pair.c"
+sha256sum "$out/pair.c"
+python3 -S - "$out/pair.c" <<'PY'
+from pair_check import bc, exercise, vectors
+from pathlib import Path
+import tempfile, sys
+cases = vectors()
+with tempfile.TemporaryDirectory() as work:
+    tmp = Path(work)
+    src, obj = tmp / "unit.c", tmp / "unit.o"
+    src.write_text(Path(sys.argv[1]).read_text() + bc.ASSERTS)
+    for san in (False, True):
+        for cc in ("gcc", "clang"):
+            bc.build_c(cc, "-fPIC", "-c", src, "-o", obj, san=san)
+            exercise(tmp, obj, cc, (cc, san), cases, san)
+PY
+```
+
+Общий результат генерации проверен через GCC и Clang с ASan/UBSan и без них.
+Все четыре запуска по 3012 ответов и 2611 остановок прошли проверку модели
+и памяти. Это один модуль из поддержанного подмножества B4. Проверка
+не охватывает самосборку всего фронтенда или генерацию LLVM на Nova.
