@@ -1,0 +1,338 @@
+{
+  "s00B": {
+    "sha256": "b7dfa87310214465e0236fb14450b006ba72cbddd676e0c68a2f97db49c5c5ee",
+    "status": "correct",
+    "errors": {
+      "red": 0,
+      "blue": 0,
+      "gold": 0,
+      "grey": 0
+    },
+    "reused": [
+      "red",
+      "grey"
+    ]
+  },
+  "s00A": {
+    "sha256": "7d19cca16445cfae19970697ef6cab8b7ed72b60df918c38602677701044d05b",
+    "status": "correct",
+    "errors": {
+      "red": 0,
+      "blue": 0,
+      "gold": 0,
+      "grey": 0
+    },
+    "reused": [
+      "red",
+      "blue"
+    ]
+  },
+  "s01A": {
+    "sha256": "6d01f90fcdb1b88bc6c7d73eee8608e9ce50d7075c10e460e4ae452feafa1079",
+    "status": "correct",
+    "errors": {
+      "red": 0,
+      "blue": 0,
+      "gold": 0,
+      "grey": 0
+    },
+    "reused": [
+      "gold",
+      "grey"
+    ]
+  },
+  "s01B": {
+    "sha256": "169a6fc0a1651697eb9a26e39bf37d3cd974a9a9948ce763fcda6f2b7b1295d0",
+    "status": "correct",
+    "errors": {
+      "red": 0,
+      "blue": 0,
+      "gold": 0,
+      "grey": 0
+    },
+    "reused": [
+      "blue",
+      "grey"
+    ]
+  },
+  "s02B": {
+    "sha256": "415fdf7db0fafd6a41be0aff0d1d0e3bedfb028c3bbd7850cf1a5fa8d0375b54",
+    "status": "correct",
+    "errors": {
+      "red": 0,
+      "blue": 0,
+      "gold": 0,
+      "grey": 0
+    },
+    "reused": [
+      "red",
+      "blue"
+    ]
+  },
+  "s02A": {
+    "sha256": "edb0f71df10f077b544fe7781d41abd741a59f041207c19c7b1960e13a4df152",
+    "status": "correct",
+    "errors": {
+      "red": 0,
+      "blue": 0,
+      "gold": 0,
+      "grey": 0
+    },
+    "reused": [
+      "red",
+      "blue"
+    ]
+  },
+  "s03A": {
+    "sha256": "6d01f90fcdb1b88bc6c7d73eee8608e9ce50d7075c10e460e4ae452feafa1079",
+    "status": "correct",
+    "errors": {
+      "red": 0,
+      "blue": 0,
+      "gold": 0,
+      "grey": 0
+    },
+    "reused": [
+      "gold",
+      "grey"
+    ]
+  },
+  "s03B": {
+    "sha256": "169a6fc0a1651697eb9a26e39bf37d3cd974a9a9948ce763fcda6f2b7b1295d0",
+    "status": "correct",
+    "errors": {
+      "red": 0,
+      "blue": 0,
+      "gold": 0,
+      "grey": 0
+    },
+    "reused": [
+      "blue",
+      "grey"
+    ]
+  },
+  "s04B": {
+    "sha256": "20f480635066bd8476ac08815dac9506d52de8b5f3fd4caa8174f0448672c11e",
+    "status": "correct",
+    "errors": {
+      "red": 0,
+      "blue": 0,
+      "gold": 0,
+      "grey": 0
+    },
+    "reused": [
+      "red",
+      "blue"
+    ]
+  },
+  "s04A": {
+    "sha256": "e5c6a43679a6abcf7b99d8f6dfd526c0dbcadf156f696c14fe954fa67623311a",
+    "status": "correct",
+    "errors": {
+      "red": 0,
+      "blue": 0,
+      "gold": 0,
+      "grey": 0
+    },
+    "reused": [
+      "blue",
+      "gold"
+    ]
+  },
+  "s05B": {
+    "sha256": "30235e49302e6cba277340eaad4f3c5d67535ffec6d449a9143850262224c35f",
+    "status": "correct",
+    "errors": {
+      "red": 0,
+      "blue": 0,
+      "gold": 0,
+      "grey": 0
+    },
+    "reused": [
+      "red",
+      "grey"
+    ]
+  },
+  "s05A": {
+    "sha256": "7d19cca16445cfae19970697ef6cab8b7ed72b60df918c38602677701044d05b",
+    "status": "correct",
+    "errors": {
+      "red": 0,
+      "blue": 0,
+      "gold": 0,
+      "grey": 0
+    },
+    "reused": [
+      "red",
+      "blue"
+    ]
+  },
+  "s06A": {
+    "sha256": "80a3e14288d8c931bf2adaf8b820b49a5edfbcd62a50b58765edac59dddf6664",
+    "status": "correct",
+    "errors": {
+      "red": 0,
+      "blue": 0,
+      "gold": 0,
+      "grey": 0
+    },
+    "reused": [
+      "red",
+      "blue"
+    ]
+  },
+  "s06B": {
+    "sha256": "94c7de9a91133effd210a5baa512aa4860659721fb194ca383ab48e9aecc7e21",
+    "status": "correct",
+    "errors": {
+      "red": 0,
+      "blue": 0,
+      "gold": 0,
+      "grey": 0
+    },
+    "reused": [
+      "blue",
+      "grey"
+    ]
+  },
+  "s07A": {
+    "sha256": "57be6e5f2d855729e715c10942035f68ce8885513124517ad063142600911930",
+    "status": "correct",
+    "errors": {
+      "red": 0,
+      "blue": 0,
+      "gold": 0,
+      "grey": 0
+    },
+    "reused": [
+      "blue",
+      "gold"
+    ]
+  },
+  "s07B": {
+    "sha256": "7ba30b5da61e189d17dd0ffd36fbe6e39c1c5f29d28ac9adfa9ff2d6b500e9f5",
+    "status": "correct",
+    "errors": {
+      "red": 0,
+      "blue": 0,
+      "gold": 0,
+      "grey": 0
+    },
+    "reused": [
+      "red",
+      "grey"
+    ]
+  },
+  "s08B": {
+    "sha256": "a34557a4c26b2173337273f6b95f232b68028fadc2fa6b874d86839f4722a994",
+    "status": "correct",
+    "errors": {
+      "red": 0,
+      "blue": 0,
+      "gold": 0,
+      "grey": 0
+    },
+    "reused": [
+      "red",
+      "blue"
+    ]
+  },
+  "s08A": {
+    "sha256": "edb0f71df10f077b544fe7781d41abd741a59f041207c19c7b1960e13a4df152",
+    "status": "correct",
+    "errors": {
+      "red": 0,
+      "blue": 0,
+      "gold": 0,
+      "grey": 0
+    },
+    "reused": [
+      "red",
+      "blue"
+    ]
+  },
+  "s09A": {
+    "sha256": "80a3e14288d8c931bf2adaf8b820b49a5edfbcd62a50b58765edac59dddf6664",
+    "status": "correct",
+    "errors": {
+      "red": 0,
+      "blue": 0,
+      "gold": 0,
+      "grey": 0
+    },
+    "reused": [
+      "red",
+      "blue"
+    ]
+  },
+  "s09B": {
+    "sha256": "94c7de9a91133effd210a5baa512aa4860659721fb194ca383ab48e9aecc7e21",
+    "status": "correct",
+    "errors": {
+      "red": 0,
+      "blue": 0,
+      "gold": 0,
+      "grey": 0
+    },
+    "reused": [
+      "blue",
+      "grey"
+    ]
+  },
+  "s10B": {
+    "sha256": "20f480635066bd8476ac08815dac9506d52de8b5f3fd4caa8174f0448672c11e",
+    "status": "correct",
+    "errors": {
+      "red": 0,
+      "blue": 0,
+      "gold": 0,
+      "grey": 0
+    },
+    "reused": [
+      "red",
+      "blue"
+    ]
+  },
+  "s10A": {
+    "sha256": "e5c6a43679a6abcf7b99d8f6dfd526c0dbcadf156f696c14fe954fa67623311a",
+    "status": "correct",
+    "errors": {
+      "red": 0,
+      "blue": 0,
+      "gold": 0,
+      "grey": 0
+    },
+    "reused": [
+      "blue",
+      "gold"
+    ]
+  },
+  "s11A": {
+    "sha256": "57be6e5f2d855729e715c10942035f68ce8885513124517ad063142600911930",
+    "status": "correct",
+    "errors": {
+      "red": 0,
+      "blue": 0,
+      "gold": 0,
+      "grey": 0
+    },
+    "reused": [
+      "blue",
+      "gold"
+    ]
+  },
+  "s11B": {
+    "sha256": "a40d40b8c17bf1ca01b53854b5de35dfe4c9b8f2846bb24238a967a4027b6576",
+    "status": "correct",
+    "errors": {
+      "red": 0,
+      "blue": 0,
+      "gold": 0,
+      "grey": 0
+    },
+    "reused": [
+      "red",
+      "grey"
+    ]
+  }
+}
