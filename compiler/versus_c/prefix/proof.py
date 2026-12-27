@@ -7,7 +7,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from flow01 import Keep, require, rows
-from ir01 import Frontend, _analyze_local, _graphs
+from ir01 import optimize
 from propagate01 import Local, Output
 from selection01 import read, step, zero
 
@@ -68,34 +68,17 @@ return n;"""
 
 
 class Quotient(Local):
-    def __init__(self, *args):
-        super().__init__(*args)
-        self.operands = {}
-
-    def value(self, x, want=None, **kw):
-        v = super().value(x, want, **kw)
-        self.operands[id(x)] = v.c
-        return v
-
-    def binary(self, x, want):
-        answer = super().binary(x, want)
-        op, lhs, rhs = x.args
-        if op != "/" or answer.t != "usize" or rhs.op != "literal":
-            return answer
-        lo, hi = self.intervals[id(lhs)]
-        divisor = int(rhs.args[0])
-        if not (0 <= lo <= hi < 2**32 and 0 < divisor < 2**32 and divisor & (divisor - 1)):
-            return answer
-        if self.intervals[id(rhs)] != (divisor, divisor):
-            return answer
-        a, b = self.operands[id(lhs)], self.operands[id(rhs)]
-        # Fail closed if the ordinary generator no longer emits a single division here.
-        head = f"size_t {answer.c} = "
-        if self.lines[-1] == head + f"{a} / {b};":
-            self.lines[-1] = head + f"(uint32_t)({a}) / (uint32_t)({b});"
-            self.comp.divisions[self.function_name].append(
-                dict(site=x.pos, numerator=[lo, hi], divisor=divisor))
-        return answer
+    def nonzero_division(self, x, a, b, lhs, rhs):
+        op, _, literal = x.args
+        lo, hi = lhs
+        if op == "/" and literal.op == "literal" and 0 <= lo <= hi < 2**32:
+            divisor = int(literal.args[0])
+            if (rhs == (divisor, divisor) and 0 < divisor < 2**32
+                    and divisor & (divisor - 1)):
+                self.comp.divisions[self.function_name].append(
+                    dict(site=x.pos, numerator=[lo, hi], divisor=divisor))
+                return f"(uint32_t)({a}) / (uint32_t)({b})"
+        return super().nonzero_division(x, a, b, lhs, rhs)
 
 
 class Maps(Output):
@@ -135,20 +118,8 @@ class Maps(Output):
 
 
 def lower(source):
-    """Mirror only the ordinary compact IR library pipeline, with fresh identities."""
-    front = Frontend(source, compact=False)
-    front.typed, front.functions = {}, {}
-    front.build(library=True)
-    output = Maps(source, compact=True, _parsed=front.program)
-    output.narrow, output.trace, output.plans = Counter(), {}, {}
-    output.eliminate, output.lookup = True, {}
-    graphs = {}
-    for name, ir, plan in _graphs(front, 128):
-        graphs[name] = ir
-        output.plans[name] = plan
-        if output._store_plan(name) is None:
-            _analyze_local(ir, plan, True, True)
-    output.prepare(graphs)
+    """Run standard local analysis with the experimental output class."""
+    output, _ = optimize(source, compact=True, library=True, _output=Maps)
     return output.build(library=True), output.decisions
 
 
