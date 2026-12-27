@@ -1,4 +1,4 @@
-"""Balanced full-process comparison with two runs of each --members control."""
+"""Balanced full-process comparison with two runs of each control."""
 
 from argparse import ArgumentParser
 import csv
@@ -54,6 +54,8 @@ class Study:
     previous: str
     retained: int
     qualify_failures: bool = False
+    control: ModuleType = member_host
+    promoted: bool = False
 
 
 INDEXED = Study(SEED, ROUNDS, GROUPS, inputs, indexed_host, b"fn_array_record(", "param-results", 52)
@@ -140,6 +142,40 @@ def profile_inputs():
     return texts
 
 
+def direct():
+    import direct_host
+    import record_host
+
+    groups = dict(profiles().groups)
+    generator = groups.pop("generator")
+    groups.update(directForms=(115, 123), directModule=(123, 124), coreModules=(124, 129),
+                  pathsModule=(129, 130), addedModules=(130, 146), generator=generator)
+    return Study(314146, 56, groups, direct_inputs, direct_host, b"fn_direct_source(",
+                 "record-cost", 115, qualify_failures=True, control=record_host, promoted=True)
+
+
+def direct_inputs():
+    import direct_cli
+    import direct_examples
+    import direct_sites
+
+    texts = profile_inputs()
+    for n in (16, 512):
+        for i, source in enumerate(direct_examples.shapes(n), 1):
+            texts[f"directForm{i}_{n}"] = source.encode()
+    texts["directModule"] = direct_cli.module().encode()
+    prior = {"bind_check": "binder", "order_check": "order", "program_check": "program"}
+    for name, source in direct_sites.modules():
+        raw = source.encode()
+        if name in prior:
+            assert raw == texts[prior.pop(name)]
+        else:
+            texts[name] = raw
+    assert not prior and list(texts)[129] == "refs_paths"
+    assert len(set(texts.values())) == len(texts) == 146
+    return texts
+
+
 def schedule(names, rounds, seed=SEED):
     assert len(LABELS) == 7 and (rounds == 1 or rounds > 0 and rounds % 7 == 0)
     for order in ("ab", "ba"):
@@ -171,12 +207,15 @@ def verify(meta, texts, rounds, study=INDEXED):
     assert tuple(builds) == cli.KEYS and builds["python"] == ref["builds"]["python"]
     for cc in ("gcc", "clang"):
         control = builds["old-" + cc]
-        assert control == ref["builds"]["old-" + cc]
+        role = "new-" if study.promoted else "old-"
+        assert control == ref["builds"][role + cc]
         new = builds["new-" + cc]
         assert new.keys() == control.keys()
         changed = {path for path in new if new[path] != control[path]}
-        assert changed == {"member_values.py", "parser.c", "tree_adapter.py",
-                           "_nova_parse.cpython-312-x86_64-linux-gnu.so"}, changed
+        expected = {"parser.c", "_nova_parse.cpython-312-x86_64-linux-gnu.so"}
+        if not study.promoted:
+            expected.update(("member_values.py", "tree_adapter.py"))
+        assert changed == expected, changed
     parser = builds["new-gcc"]["parser.c"]
     assert parser == builds["new-clang"]["parser.c"] != ref["builds"]["new-gcc"]["parser.c"]
     assert list(meta["docs"]) == list(texts)
@@ -197,7 +236,7 @@ def run(root, folder, rounds, study=INDEXED):
     assert not folder.exists()
     assert os.environ["PYTHONHASHSEED"] == "0" and os.sched_getaffinity(0) == {0}
     sp.run(["gcc", "-O2", "-std=c11", timing.METER, "-o", root / "meter"], check=True)
-    envs = cli.install(root, cli.KEYS, control=member_host, candidate=study.candidate,
+    envs = cli.install(root, cli.KEYS, control=study.control, candidate=study.candidate,
                        marker=study.marker)
     builds = {key: node_study.hashes(root / key) for key in cli.KEYS}
     texts, docs = study.corpus(), {}
@@ -286,8 +325,9 @@ if __name__ == "__main__":
     variant.add_argument("--elements", action="store_true", help="include immutable element copies")
     variant.add_argument("--results", action="store_true", help="also include direct call results")
     variant.add_argument("--profiles", action="store_true", help="all receiver profiles and the generator")
+    variant.add_argument("--direct", action="store_true", help="direct copies against extended fields")
     args = opt.parse_args()
-    study = (profiles() if args.profiles else results() if args.results
+    study = (direct() if args.direct else profiles() if args.profiles else results() if args.results
              else elements() if args.elements else INDEXED)
     rounds = 1 if args.pilot else study.rounds
     if args.new:
