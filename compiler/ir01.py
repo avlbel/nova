@@ -527,9 +527,17 @@ def optimize(
     reserve=None,
     compact=False,
     library=True,
+    _output=None,
 ):
     """The historical IR API opts out of Store unless explicitly requested."""
     backend = Output
+    if _output is not None:
+        # Internal experiments share the local analysis and the checked program.
+        if (not all((pack, eliminate, normalize, compact, library))
+                or fuse_lookup or stream or project or select or digits or split_frame
+                or prove_count or prove_sum or reserve is not None):
+            raise ValueError("custom output requires local library mode")
+        backend = _output
     if digits:
         if (not eliminate or fuse_lookup or stream or project or select or split_frame
                 or reserve is not None or prove_count or prove_sum):
@@ -604,6 +612,8 @@ def optimize(
                     count_sites[name].append(add.site)
             if plan.reduction:
                 plan.reduction.analyze(ir, pair, plan)
+    if _output is not None:
+        final.prepare(graphs)
     final.build(library=library)
     if prove_count:
         for name, result in final.trace.items():

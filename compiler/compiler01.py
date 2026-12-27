@@ -862,6 +862,10 @@ class Function:
             return self.temp(v.t, v.c, v.roots, v.path)
         return self.temp(v.t, v.c)
 
+    def nonzero_division(self, x, a, b, lhs, rhs):
+        """Evaluated usize operands with a strictly positive divisor."""
+        return f"{a} {x.args[0]} {b}"
+
     def binary(self, x, want):
         p = x.pos
         op, l, r = x.args
@@ -902,7 +906,7 @@ class Function:
                     raise Error(p, f"usize result outside bounds: {lo}..{hi}", "E_RANGE_WRITE")
             self.intervals[id(x)] = intersect(FULL, (lo, hi))
             if op in ("/", "%") and rhs[0] > 0:
-                return self.temp(t, f"{a} {op} {b}")
+                return self.temp(t, self.nonzero_division(x, a, b, lhs, rhs))
             if (op == "-" and lo >= 0) or (op in ("+", "*") and hi < 2**32):
                 return self.temp(t, f"{a} {op} {b}")
         self.traps = True
