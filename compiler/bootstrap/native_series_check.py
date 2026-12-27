@@ -21,8 +21,10 @@ def isolated(directory):
     return env
 
 
-def builds(root, kits, programs, local=False):
+def builds(root, kits, programs, local=False, brief=False):
     options = ["--local"] if local else []
+    if brief:
+        options.append("--brief")
     env = isolated(root / "bin")
     results = []
     for tag in TAGS:
@@ -48,6 +50,8 @@ def builds(root, kits, programs, local=False):
                  "-fsanitize=address,undefined", "-fno-sanitize-recover=all"]
         if local:
             flags.append("-DB4_LOCAL_SCRATCH")
+        if brief:
+            flags.append("-DB4_BRIEF")
         if cc == "clang" and os.getenv("CLANG_SAN_RESOURCE"):
             flags += ["-resource-dir", os.environ["CLANG_SAN_RESOURCE"]]
         sp.run([cc, *flags, "series_check.c", "-o", san], cwd=work, check=True, timeout=120)
@@ -69,7 +73,7 @@ def builds(root, kits, programs, local=False):
     return results
 
 
-def verify(root, kits, apps):
+def verify(root, kits, apps, brief=False):
     sensor = (HERE.parent / "versus_c/integration/sensor.nova").read_bytes()
     source = (root / "owner-gcc/generator.nova").read_bytes()
     limit = source.ljust(131072)
@@ -100,10 +104,10 @@ def verify(root, kits, apps):
     groups += [names[i:] + names[:i] for i in range(1, 16)]
     groups += [names[::-1], ["max", "utf8", "late", "valid"] * 4, ["--"] * 16]
     for group in groups:
-        assert batch(apps, folder, group) == [ref[name] for name in group]
+        assert batch(apps, folder, group, brief=brief) == [ref[name] for name in group]
     for name in ("", "missing", "."):
         group = ["utf8", name, "max", "--", name]
-        assert batch(apps, folder, group, 1) == [ref["utf8"], encoded(1, b""), ref["max"],
+        assert batch(apps, folder, group, 1, brief=brief) == [ref["utf8"], encoded(1, b""), ref["max"],
                                                 ref["--"], encoded(1, b"")]
     for app in apps:
         for n in (0, 17):
@@ -125,8 +129,10 @@ if __name__ == "__main__":
     opt.add_argument("kits", type=Path)
     opt.add_argument("programs", type=Path)
     opt.add_argument("--local", action="store_true")
+    opt.add_argument("--brief", action="store_true")
     args = opt.parse_args()
     with tempfile.TemporaryDirectory() as work:
         root = Path(work)
         kit_dir = args.kits.resolve()
-        verify(root, kit_dir, builds(root, kit_dir, args.programs.resolve(), args.local))
+        apps = builds(root, kit_dir, args.programs.resolve(), args.local, args.brief)
+        verify(root, kit_dir, apps, args.brief)

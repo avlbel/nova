@@ -1,45 +1,10 @@
 """Lossless B4 response projection for a trusted, ordered list of paths."""
 
-import json
 import subprocess as sp
 
-from series_replay import encoded, HERE
+from series_replay import encoded, expand, HERE
 
 BASE = "e63c615d7bbb6ab48e0c6b1ee46f5cc7e0c25a64"
-
-
-def expand(data, n, result):
-    """Reject incomplete and noncanonical responses before using a decision."""
-    if result not in (0, 1) or not 1 <= n <= 16 or not data.endswith(b"\n"):
-        raise ValueError("invalid batch")
-    lines = data[:-1].split(b"\n")
-    if len(lines) != n:
-        raise ValueError("wrong number of responses")
-    records, failed = [], False
-    for line in lines:
-        if line in (b"0", b"1"):
-            code = int(line)
-            failed |= code == 1
-            records.append(encoded(code, b""))
-            continue
-        if not line.startswith(b"{") or len(line) > 191:
-            raise ValueError("expected refusal")
-        diagnostic = json.loads(line.decode())
-        if (list(diagnostic) != ["code", "reason", "pos", "span"]
-                or json.dumps(diagnostic, separators=(",", ":")).encode() != line
-                or not all(isinstance(diagnostic[k], str) and diagnostic[k] for k in ("code", "reason"))):
-            raise ValueError("invalid refusal")
-        pos, span = diagnostic["pos"], diagnostic["span"]
-        if pos is None:
-            if span is not None:
-                raise ValueError("unexpected span")
-        elif not (isinstance(pos, str) and isinstance(span, list) and len(span) == 2
-                  and all(type(x) is int for x in span) and 0 <= span[0] <= span[1] <= 131072):
-            raise ValueError("invalid coordinates")
-        records.append(encoded(2, line + b"\n"))
-    if failed != bool(result):
-        raise ValueError("inconsistent status")
-    return b"".join(records)
 
 
 def project(rows):
