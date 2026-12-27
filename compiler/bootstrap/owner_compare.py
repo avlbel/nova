@@ -19,7 +19,8 @@ import snapshot_ref
 import verify as v
 
 
-def build(root, kits):
+def build(root, kits, profile="owner"):
+    assert profile in ("owner", "counter")
     tools = root / "tools"
     tools.mkdir()
     for name in (*CC, "as", "ld", "bash", "realpath", "dirname", "basename", "mktemp",
@@ -31,7 +32,7 @@ def build(root, kits):
         first = None
         for seed, kit in zip(CC, kits, strict=True):
             dest = root / (cc + "-" + seed)
-            cmd = ["bash", "build_owner.sh", "--cc", cc, kit, dest]
+            cmd = ["bash", f"build_{profile}.sh", "--cc", cc, kit, dest]
             sp.run(cmd, check=True, env=env, cwd=HERE, timeout=240)
             data = (dest / "SHA256SUMS").read_bytes()
             assert sp.run(cmd, cwd=HERE, env=env, capture_output=True, timeout=30).returncode == 2
@@ -43,7 +44,8 @@ def build(root, kits):
         yield dest
     source = root / "source"
     source.mkdir()
-    sp.run(["bash", "-ec", 'source ./owner_sources.sh; owner_sources "$1"', "collect", source],
+    collect = f'source ./{profile}_sources.sh; {profile}_sources "$1"'
+    sp.run(["bash", "-ec", collect, "collect", source],
            env=env, cwd=HERE, check=True)
     for cc in CC:
         (root / (cc + "-san")).mkdir()
@@ -51,7 +53,9 @@ def build(root, kits):
                                 ("emit", "generator", "emit_driver.c")):
         raw = (source / (module + ".nova")).read_bytes()
         assert len(raw) <= 131072
-        code = sp.check_output(["bash", kits[0] / "c11.sh", dc.FLAG], input=raw, env=env, timeout=30)
+        # Instrument the stabilized generator, including self-applied increments.
+        compiler = root / "gcc-gcc" if profile == "counter" else kits[0]
+        code = sp.check_output(["bash", compiler / "c11.sh", dc.FLAG], input=raw, env=env, timeout=30)
         (source / "lexer.c").write_bytes(code)
         print(module, len(raw), sha256(raw).hexdigest(), len(code), sha256(code).hexdigest(), flush=True)
         for cc in CC:

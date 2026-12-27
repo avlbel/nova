@@ -1,0 +1,63 @@
+diagnostics 242 {'E_SYNTAX': 11, 'E_RANGE_TYPE': 3, 'B4_PROFILE': 8, 'B4_CYCLE': 1, 'B4_CHECK': 2, 'B4_EMIT': 1, 'B4_INPUT': 2, 'ok': 85, 'B4_BORROW': 129} 8561feec5cc759a5c16b3f686288db29fbe072badec8caebe739e858913044b7
+kit gcc-gcc 20ddec2c23a0bf51bea33043de5d0603d6f3edf37963dd5d1e067d6974f86370
+kit gcc-clang 20ddec2c23a0bf51bea33043de5d0603d6f3edf37963dd5d1e067d6974f86370
+kit clang-gcc 8d1a613aebfce5ee10395e5735baa4433683c2f7d5cf8c51f87c44a80b9d9ba0
+kit clang-clang 8d1a613aebfce5ee10395e5735baa4433683c2f7d5cf8c51f87c44a80b9d9ba0
+check 97669 70a2fcdc5fb6e16215bbc58b162ef6b81a4d8771d49106d51fdea0f50ff93352 265118 3c1ad164baa36ece9e3cb7797fe0711304b88acae4b7ba0709d2c4cde2a5913e
+generator 117696 bf0fbc5c7b9b0236e545b5442a361164ca0cfe8c64ce866c97eecc5849424d95 368969 2902993bf2bcf2d2d6b5ba158899cc388d9ba5443c1db67e81780a7a8dbb5a58
+limits gcc-clang 2640
+limits clang-clang 2640
+limits gcc-san 2640
+limits clang-san 2640
+changed bootstrap check 10
+changed bootstrap generator 11
+changed direct guard-0 1
+changed direct guard-1 1
+changed direct guard-11 1
+changed direct guard-12 2
+changed direct guard-13 1
+changed direct rename-0 1
+changed direct rename-1 1
+changed direct rename-2 1
+changed direct rename-3 1
+changed direct rename-4 1
+changed direct rename-5 1
+changed direct rename-6 1
+changed direct rename-7 1
+changed direct rename-8 1
+changed direct rename-9 1
+changed direct rename-10 1
+changed direct rename-11 1
+changed direct rename-12 1
+changed direct rename-13 1
+changed direct rename-14 1
+changed direct rename-15 1
+changed direct rename-16 1
+changed direct rename-17 1
+changed direct rename-18 1
+changed direct rename-19 1
+changed direct rename-20 1
+changed direct rename-21 1
+changed direct rename-22 1
+changed direct rename-23 1
+changed direct rename-24 1
+changed direct rename-25 1
+changed direct rename-26 1
+changed direct rename-27 1
+changed direct rename-28 1
+changed direct rename-29 1
+changed repo compiler/bootstrap/lexer.nova 3
+changed repo compiler/versus_c/integration/sensor.nova 1
+changed repo compiler/versus_c/loops/work.nova 2
+changed repo compiler/versus_c/scan/work.nova 3
+changed repo compiler/versus_c/stream/work.nova 1
+count bootstrap changed 2
+count direct changed 35
+count direct reject 4
+count direct same 13
+count oracle reject 157
+count oracle same 85
+count repo changed 5
+count repo reject 93
+count repo same 36
+verified 430 f1452542edf4be3f27d43db4d4a32c9e921418f20bc27fee439cd7fd92328066
