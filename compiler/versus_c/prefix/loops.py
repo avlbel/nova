@@ -33,12 +33,16 @@ def oracle(name, x):
     return (sum(c * w for c, w in zip((r, g, b), (299, 587, 114))) + 500) // 1000
 
 
-def rgb(mode):
-    old = source("invoice", mode).split("{\n", 1)[1].split("\n}", 1)[0].splitlines()
-    new = render(RGB, mode).split("{\n", 1)[1].split("\n}", 1)[0].splitlines()
+def substitute(mode, body):
+    old = source("invoice", mode).split("{\n", 1)[1].split("\n}", 1)[0]
+    new = render(body, mode).split("{\n", 1)[1].split("\n}", 1)[0]
     text = program(mode)
-    assert text.count("\n".join(old)) == 1
-    return text.replace("\n".join(old), "\n".join(new))
+    assert text.count(old) == 1
+    return text.replace(old, new)
+
+
+def rgb(mode):
+    return substitute(mode, RGB)
 
 
 def fixture(task):
@@ -56,7 +60,13 @@ def manual(task, mode):
         assert c.count(f"{expr} / {d}") == 1
         c = c.replace(expr, "(unsigned int)" + expr)
     if mode == "abi":
-        return ABI + "#include <stdlib.h>\n" + c.split("void fn_work(")[0] + """
+        return descriptors(c)
+    assert mode == "small"
+    return c
+
+
+def descriptors(c):
+    return ABI + "#include <stdlib.h>\n" + c.split("void fn_work(")[0] + """
 size_t fn_work(Array_0_usize *src, Array_0_usize *dst) {
     size_t n = src->len, m = dst->len;
     size_t *a = src->data, *out = dst->data;
@@ -65,8 +75,6 @@ size_t fn_work(Array_0_usize *src, Array_0_usize *dst) {
     return n;
 }
 """
-    assert mode == "small"
-    return c
 
 
 def shorten(unit, d):
