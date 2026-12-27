@@ -125,6 +125,68 @@ class Recheck(TestCase):
             self.assertEqual(answer, code)
             self.assertNotIn("related", result)
 
+    def test_show(self):
+        from impact.recheck.compact import render
+        raw = MODULE, MODULE.replace(b"fee", b"cost")
+        with patch.object(review, "observe_all", side_effect=AssertionError):
+            code, result = review.evaluate(raw, SPEC, show=["stable", "quote"])
+        self.assertEqual((code, result["status"]), (0, "source"))
+        self.assertEqual(result["related"]["omitted"], 0)
+        report = render(result)
+        self.assertEqual(report, result["related"]["text"])
+        self.assertTrue(report.startswith("общий текст fn stable("))
+        self.assertLess(report.index("fn quote("), report.index("fn via("))
+        self.assertIn("было fn fee(x:usize)->usize { return 7 / x }\nсейчас отсутствует", report)
+        self.assertIn("было отсутствует\nсейчас fn cost(x:usize)->usize { return 7 / x }", report)
+
+    def test_show_separate_graphs(self):
+        # quote reaches via only before, via reaches stable only after.
+        new = MODULE.replace(b"return via(x)", b"return x").replace(b"return fee(x)", b"return stable(x)")
+        for raw in ((MODULE, new), (new, MODULE)):
+            code, result = review.evaluate(raw, SPEC, show=["quote"])
+            self.assertEqual(code, 0)
+            text = result["related"]["text"]
+            self.assertIn("fn fee(", text)
+            self.assertNotIn("fn stable(", text)
+
+    def test_show_limits(self):
+        from impact.recheck.compact import render
+        names = [f"f{i}" for i in range(9)]
+        raw = "".join(f"fn {name}(x:usize)->usize {{ return x }}\n" for name in names).encode()
+        spec = {"checks": [dict(entry=name, lo=0, hi=0) for name in names]}
+        code, result = review.evaluate((raw, raw), spec, show=names)
+        self.assertEqual(code, 0)
+        self.assertEqual(render(result).count("fn "), 8)
+        self.assertNotIn("fn f8(", render(result))
+        self.assertTrue(render(result).endswith("\nпропущено определений из-за лимита 1"))
+        huge = MODULE.replace(b"return x }", b" " * 4096 + b"return x }")
+        code, result = review.evaluate((MODULE, huge), SPEC, show=["stable"])
+        self.assertEqual(code, 0)
+        self.assertEqual(render(result), "пропущено определений из-за лимита 1")
+
+    def test_show_refuses_invalid_requests(self):
+        raw = MODULE, MODULE
+        for names in ([], "quote", [[]], ["fee"], ["quote", "missing"], ["quote", "quote"]):
+            with self.subTest(show=names):
+                code, result = review.evaluate(raw, SPEC, show=names)
+                self.assertEqual((code, result["status"]), (2, "unknown"))
+                self.assertNotIn("related", result)
+        for option in ("run", "related", "full", "reuse_values"):
+            with patch.object(review, "observe_all", side_effect=AssertionError):
+                self.assertEqual(review.evaluate(raw, SPEC, show=["quote"], **{option: True})[0], 2)
+
+    def test_show_requires_whole_plan(self):
+        invalid = MODULE + b"fn helper(x:usize)->usize { let p = &x\n return x }"
+        missing = MODULE.split(b"fn stable")[0]
+        bad_spec = {"checks": [SPEC["checks"][0], dict(entry="stable", lo=1, hi=0)]}
+        for before, after, spec in ((invalid, MODULE, SPEC), (MODULE, invalid, SPEC),
+                                    (missing, MODULE, SPEC), (MODULE, missing, SPEC),
+                                    (MODULE, MODULE, bad_spec)):
+            raw = before, after
+            refusal = review.evaluate(raw, spec)
+            self.assertEqual(refusal[0], 2)
+            self.assertEqual(review.evaluate(raw, spec, show=["quote"]), refusal)
+
     def test_related_tokens_and_budget(self):
         from impact.recheck.compact import definitions, context
         text = ("// fn hidden() {\r\nfn f(x:usize)->usize { if x == 3 { return x }"
@@ -157,6 +219,17 @@ class Recheck(TestCase):
             code, plan = command()
             self.assertEqual((code, json.loads(plan)["status"]), (0, "plan"))
             self.assertNotIn("fn ", command("--brief")[1])
+            code, source = command("--show", "stable", "quote")
+            self.assertEqual((code, json.loads(source)["status"]), (0, "source"))
+            self.assertEqual(command("--show", "stable", "quote", "--brief"),
+                             (0, json.loads(source)["related"]["text"] + "\n"))
+            self.assertEqual(command("--show", "via")[0], 2)
+            self.assertEqual(command("--show", "stable", "--show", "stable")[0], 2)
+            for args in ((), ("quote", "--run"), ("quote", "--paths"), ("quote", "--related"),
+                         ("quote", "--full"), ("quote", "--reuse-values")):
+                with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as exc:
+                    command("--show", *args)
+                self.assertEqual(exc.exception.code, 2)
             with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as exc:
                 command("--related")
             self.assertEqual(exc.exception.code, 2)
