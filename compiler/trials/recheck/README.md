@@ -138,6 +138,20 @@ c11.sh. Все 183 приняты. Полученный C собран чере�
 Проверено совпадение результатов, время исполнения и пиковая память
 этой серии не измерялись. Обязательной связи B4 с Python-утилитой нет.
 
+### Возврат к первому комплекту без начальной сборки Python
+
+По [дополнению плана](edit/PLAN.md#смена-начального-комплекта-после-ff9a67b)
+`b7bc515` выполнены две повторные установки из готового emit. Сначала
+комплект GCC стал начальным для Clang, затем комплект Clang для GCC.
+[Проверка](b4/seed-compat.txt) дала байт в байт одинаковые каталоги
+в начале и конце. Генератор промежуточного комплекта прошёл те же
+183 модуля с совпадением всех строк журнала после заголовка.
+В обоих прогонах библиотеки из выданного C собирались через GCC.
+Собственные проходы B4 на Nova работают в пределах профиля. При
+повторной установке остаются нужны исходники, ручной код C, системные
+утилиты, компилятор C и доверенный первый генератор. Оркестрация самой
+проверки программ в b4.py использует Python.
+
 ## Как воспроизвести
 
 Из compiler/trials/recheck, Python 3.10+ без -O. Первые четыре команды
@@ -155,7 +169,7 @@ python3 -S latency.py --second
 python3 -S b4.py
 ```
 
-Перепроверка доверенной выборки на Linux x86-64 с cc и C11.
+Перепроверка доверенной выборки в Bash на Linux x86-64 с cc и C11.
 Новые каталоги не должны существовать. Для повторения инструментированной
 проверки первых трёх команд установить LANE_SANITIZE=1 и использовать
 GCC с ASan и UBSan. Сравнение времени проводить без этой переменной.
@@ -169,6 +183,11 @@ python3 -S latency.py --new "$out/first"
 python3 -S latency.py --second --new "$out/repeat"
 bash ../../bootstrap/build_b4.sh --profile owner --with-series --cc gcc "$out/kit"
 python3 -S b4.py --kit "$out/kit" --new "$out/results"
+bash ../../bootstrap/build_b4.sh --seed "$out/kit/emit" --cc clang --profile owner --with-series "$out/alternate"
+bash ../../bootstrap/build_b4.sh --seed "$out/alternate/emit" --cc gcc --profile owner --with-series "$out/again"
+diff -qr "$out/kit" "$out/again"
+python3 -S b4.py --kit "$out/alternate" --new "$out/other"
+cmp <(tail -n +2 "$out/results/results.jsonl") <(tail -n +2 "$out/other/results.jsonl")
 ```
 
 Для B4 нужен доверенный комплект с одним из закреплённых отпечатков
