@@ -1,0 +1,19 @@
+conflicts CLI and API 12 existing preserved
+python 48 all
+old-gcc 57 all
+old-clang 57 all
+new-gcc 57 all
+new-clang 57 all
+sensor C bytes 9543
+check 129 {'E_SYNTAX': 2, 'E_TYPE': 37, 'E_UNKNOWN': 11, 'ok': 79}
+check repeat 16
+check repeat 6
+check six outside six
+inspect 129 {'E_SYNTAX': 2, 'E_TYPE': 37, 'E_UNKNOWN': 11, 'ok': 79}
+inspect repeat 16
+inspect repeat 6
+inspect six outside six
+inspect-json 129 {'E_SYNTAX': 2, 'E_TYPE': 37, 'E_UNKNOWN': 11, 'ok': 79}
+inspect-json repeat 16
+inspect-json repeat 6
+inspect-json six outside six
