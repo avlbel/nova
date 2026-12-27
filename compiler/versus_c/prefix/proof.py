@@ -103,6 +103,9 @@ class Maps(Output):
                 self.decisions[name] = info
                 self.divisions[helper] = []
 
+    def emit_prefix(self, name, info):
+        return prefix(info["source"], info["destination"], info["helper"], info["check"])
+
     def checked_function(self, k, params, ret, body):
         self.local_class = Quotient if k in self.divisions else Local
         f = super().checked_function(k, params, ret, body)
@@ -110,7 +113,7 @@ class Maps(Output):
         if "helper" in info:
             sites = self.divisions[info["helper"]]
             if sites:
-                f.lines[:] = [prefix(info["source"], info["destination"], info["helper"], info["check"])]
+                f.lines[:] = [self.emit_prefix(k, info)]
                 info.update(applied=True, divisions=sites)
             else:
                 info.update(applied=False, reason="no eligible division")
