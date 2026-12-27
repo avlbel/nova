@@ -1,0 +1,14 @@
+changed 534 201
+E_MOVE body 2 2
+E_TYPE body 35 35
+E_TYPE type_mismatch 14 14
+E_TYPE unknown_variable 22 22
+E_UNKNOWN body 19 19
+ok body 220 47
+ok ok 222 62
+position changed body True 276
+position changed type_mismatch True 14
+position changed unknown_variable True 22
+matches Python body False 56
+matches Python type_mismatch True 14
+matches Python unknown_variable True 22
