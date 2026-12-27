@@ -1,0 +1,2 @@
+@export("c")
+fn_work(x: u64) -> u64 = if x mod 113 == 17 { x mod 31 + 9 } else { x mod 31 + 1 };

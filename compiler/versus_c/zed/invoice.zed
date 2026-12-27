@@ -1,0 +1,8 @@
+@export("c")
+fn_work(x: u64) -> u64 {
+    price = x mod 65536;
+    units = (x div 65536) mod 512;
+    discount = (x div 33554432) mod 512;
+    due = price * units - discount;
+    if due <= 0 { 0 } else { due + (due * 7 + 50) div 100 }
+}

@@ -123,6 +123,9 @@ def build(folder, tool, kernel, sanitize, host):
 
 
 class Scalar(Study):
+    builder = staticmethod(build)
+    uninstrumented = ("llvm", "rust")
+
     def metadata(self, cpu):
         assert cpu == 0
         env = environment(cpu)
@@ -142,10 +145,10 @@ class Scalar(Study):
         paths, builds = {}, []
         for key, kernel in self.programs():
             name, tool, mode = key
-            if sanitize and kernel.backend in ("llvm", "rust"):
+            if sanitize and kernel.backend in self.uninstrumented:
                 continue
             folder = tmp / "_".join(key)
-            report = build(folder, tool, kernel, sanitize, self.driver_bytes)
+            report = self.builder(folder, tool, kernel, sanitize, self.driver_bytes)
             builds.append(dict(case=name, **report))
             exe = folder / "app"
             paths[key] = exe
