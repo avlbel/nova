@@ -1,0 +1,2378 @@
+{
+  "0A": {
+    "skip": [
+      "gold"
+    ],
+    "poppy": [
+      "gold"
+    ],
+    "holly": [
+      "gold"
+    ],
+    "alder": [
+      "gold"
+    ],
+    "trail": [
+      "gold"
+    ],
+    "ivy": [
+      "gold"
+    ],
+    "bluff": [
+      "gold"
+    ],
+    "daisy": [
+      "gold"
+    ],
+    "glen": [
+      "gold"
+    ],
+    "kelp": [
+      "gold"
+    ],
+    "creek": [
+      "gold"
+    ],
+    "elm": [
+      "gold"
+    ],
+    "moss": [
+      "gold"
+    ],
+    "wool": [
+      "gold"
+    ],
+    "ocean": [
+      "gold"
+    ],
+    "dune": [
+      "gold"
+    ],
+    "gate": [
+      "gold"
+    ],
+    "quartz": [
+      "gold"
+    ],
+    "eagle": [
+      "gold"
+    ],
+    "star": [
+      "gold"
+    ],
+    "frost": [
+      "gold"
+    ],
+    "brush": [
+      "gold"
+    ],
+    "pearl": [
+      "gold"
+    ],
+    "grove": [],
+    "swan": [
+      "gold"
+    ],
+    "grass": [
+      "gold"
+    ],
+    "gull": [
+      "blue",
+      "gold"
+    ],
+    "cloud": [
+      "gold"
+    ],
+    "tulip": [
+      "gold"
+    ],
+    "ember": [
+      "gold"
+    ],
+    "birch": [
+      "gold"
+    ],
+    "rose": [
+      "gold"
+    ],
+    "ash": [
+      "gold"
+    ],
+    "cedar": [
+      "gold"
+    ],
+    "rain": [
+      "gold"
+    ],
+    "sky": [
+      "gold"
+    ],
+    "chalk": [
+      "gold"
+    ],
+    "thorn": [
+      "gold"
+    ],
+    "deer": [
+      "gold"
+    ],
+    "hazel": [
+      "gold"
+    ],
+    "steel": [
+      "gold"
+    ],
+    "shell": [
+      "gold"
+    ],
+    "dove": [
+      "gold"
+    ],
+    "trout": [
+      "gold",
+      "red"
+    ],
+    "braid": [
+      "gold"
+    ],
+    "gale": [
+      "gold"
+    ],
+    "oak": [
+      "gold"
+    ],
+    "brook": [
+      "gold"
+    ],
+    "snow": [
+      "gold"
+    ],
+    "sun": [
+      "gold"
+    ],
+    "lily": [
+      "gold"
+    ],
+    "tide": [
+      "gold"
+    ],
+    "wind": [
+      "gold"
+    ],
+    "shore": [
+      "gold"
+    ],
+    "bear": [
+      "gold"
+    ],
+    "night": [
+      "gold"
+    ],
+    "sand": [
+      "gold",
+      "grey"
+    ],
+    "vine": [
+      "gold"
+    ],
+    "iris": [
+      "gold"
+    ],
+    "fern": [
+      "gold"
+    ],
+    "dawn": [
+      "gold"
+    ],
+    "red": [
+      "gold"
+    ],
+    "blue": [
+      "gold"
+    ],
+    "gold": [
+      "gold"
+    ],
+    "grey": [
+      "gold"
+    ]
+  },
+  "0B": {
+    "skip": [
+      "gold"
+    ],
+    "ash": [
+      "gold"
+    ],
+    "lake": [
+      "gold"
+    ],
+    "moss": [
+      "gold"
+    ],
+    "coral": [
+      "gold"
+    ],
+    "shore": [
+      "gold"
+    ],
+    "sparrow": [
+      "gold"
+    ],
+    "bluff": [
+      "gold"
+    ],
+    "moon": [
+      "gold"
+    ],
+    "fin": [
+      "gold"
+    ],
+    "cliff": [
+      "gold"
+    ],
+    "sun": [
+      "gold"
+    ],
+    "chalk": [
+      "gold"
+    ],
+    "fern": [
+      "gold"
+    ],
+    "rain": [
+      "gold"
+    ],
+    "hazel": [
+      "gold"
+    ],
+    "nest": [],
+    "shell": [
+      "gold"
+    ],
+    "sky": [
+      "gold",
+      "grey"
+    ],
+    "wave": [
+      "gold"
+    ],
+    "birch": [
+      "gold"
+    ],
+    "stone": [
+      "gold"
+    ],
+    "brook": [
+      "gold"
+    ],
+    "oak": [
+      "gold"
+    ],
+    "dune": [
+      "gold"
+    ],
+    "jade": [
+      "gold"
+    ],
+    "ocean": [
+      "gold"
+    ],
+    "steel": [
+      "gold"
+    ],
+    "crow": [
+      "gold"
+    ],
+    "lily": [
+      "gold"
+    ],
+    "ember": [
+      "gold"
+    ],
+    "gate": [
+      "gold"
+    ],
+    "kelp": [
+      "gold"
+    ],
+    "grove": [
+      "gold"
+    ],
+    "fox": [
+      "gold"
+    ],
+    "frost": [
+      "gold"
+    ],
+    "reed": [
+      "gold"
+    ],
+    "sand": [
+      "gold"
+    ],
+    "night": [
+      "gold"
+    ],
+    "poppy": [
+      "gold"
+    ],
+    "eagle": [
+      "gold"
+    ],
+    "dawn": [
+      "gold"
+    ],
+    "creek": [
+      "gold"
+    ],
+    "linen": [
+      "gold"
+    ],
+    "maple": [
+      "blue",
+      "gold"
+    ],
+    "rock": [
+      "gold"
+    ],
+    "quartz": [
+      "gold"
+    ],
+    "ridge": [
+      "gold"
+    ],
+    "cloud": [
+      "gold"
+    ],
+    "mist": [
+      "gold"
+    ],
+    "vine": [
+      "gold"
+    ],
+    "crane": [
+      "gold"
+    ],
+    "hail": [
+      "gold"
+    ],
+    "gale": [
+      "gold"
+    ],
+    "thorn": [
+      "gold",
+      "red"
+    ],
+    "deer": [
+      "gold"
+    ],
+    "gull": [
+      "gold"
+    ],
+    "elm": [
+      "gold"
+    ],
+    "snow": [
+      "gold"
+    ],
+    "brush": [
+      "gold"
+    ],
+    "pearl": [
+      "gold"
+    ],
+    "red": [
+      "gold"
+    ],
+    "blue": [
+      "gold"
+    ],
+    "gold": [
+      "gold"
+    ],
+    "grey": [
+      "gold"
+    ]
+  },
+  "1A": {
+    "skip": [
+      "red"
+    ],
+    "pine": [
+      "red"
+    ],
+    "wave": [
+      "red"
+    ],
+    "frost": [
+      "red"
+    ],
+    "poppy": [
+      "red"
+    ],
+    "ivy": [
+      "red"
+    ],
+    "jade": [
+      "red"
+    ],
+    "sky": [
+      "red"
+    ],
+    "moss": [
+      "red"
+    ],
+    "alder": [
+      "red"
+    ],
+    "quartz": [
+      "red"
+    ],
+    "mist": [
+      "red"
+    ],
+    "wind": [
+      "red"
+    ],
+    "deer": [
+      "red"
+    ],
+    "daisy": [
+      "red"
+    ],
+    "tide": [
+      "red"
+    ],
+    "ocean": [
+      "red"
+    ],
+    "bear": [
+      "red"
+    ],
+    "nest": [
+      "red"
+    ],
+    "lake": [
+      "red"
+    ],
+    "vine": [
+      "red"
+    ],
+    "fin": [
+      "red"
+    ],
+    "maple": [
+      "red"
+    ],
+    "grass": [
+      "grey",
+      "red"
+    ],
+    "gull": [
+      "red"
+    ],
+    "gale": [
+      "red"
+    ],
+    "pearl": [
+      "red"
+    ],
+    "pond": [
+      "red"
+    ],
+    "moon": [
+      "blue",
+      "red"
+    ],
+    "hill": [
+      "red"
+    ],
+    "snow": [
+      "red"
+    ],
+    "ash": [
+      "red"
+    ],
+    "kelp": [
+      "red"
+    ],
+    "cliff": [],
+    "hazel": [
+      "red"
+    ],
+    "braid": [
+      "red"
+    ],
+    "lily": [
+      "red"
+    ],
+    "elm": [
+      "red"
+    ],
+    "sparrow": [
+      "red"
+    ],
+    "fox": [
+      "red"
+    ],
+    "dove": [
+      "red"
+    ],
+    "star": [
+      "red"
+    ],
+    "rain": [
+      "red"
+    ],
+    "glen": [
+      "gold",
+      "red"
+    ],
+    "cloud": [
+      "red"
+    ],
+    "holly": [
+      "red"
+    ],
+    "brush": [
+      "red"
+    ],
+    "brook": [
+      "red"
+    ],
+    "tulip": [
+      "red"
+    ],
+    "reed": [
+      "red"
+    ],
+    "dune": [
+      "red"
+    ],
+    "birch": [
+      "red"
+    ],
+    "sun": [
+      "red"
+    ],
+    "rock": [
+      "red"
+    ],
+    "ridge": [
+      "red"
+    ],
+    "sand": [
+      "red"
+    ],
+    "swan": [
+      "red"
+    ],
+    "cedar": [
+      "red"
+    ],
+    "shell": [
+      "red"
+    ],
+    "thorn": [
+      "red"
+    ],
+    "creek": [
+      "red"
+    ],
+    "red": [
+      "red"
+    ],
+    "blue": [
+      "red"
+    ],
+    "gold": [
+      "red"
+    ],
+    "grey": [
+      "red"
+    ]
+  },
+  "1B": {
+    "skip": [
+      "red"
+    ],
+    "nest": [
+      "red"
+    ],
+    "gate": [
+      "red"
+    ],
+    "elm": [
+      "red"
+    ],
+    "iris": [
+      "red"
+    ],
+    "sand": [
+      "red"
+    ],
+    "fox": [
+      "red"
+    ],
+    "cliff": [
+      "red"
+    ],
+    "jade": [
+      "red"
+    ],
+    "glen": [
+      "red"
+    ],
+    "chalk": [
+      "red"
+    ],
+    "braid": [
+      "blue",
+      "red"
+    ],
+    "poppy": [
+      "red"
+    ],
+    "tide": [
+      "red"
+    ],
+    "moon": [
+      "red"
+    ],
+    "thorn": [
+      "red"
+    ],
+    "lily": [
+      "red"
+    ],
+    "daisy": [
+      "red"
+    ],
+    "dawn": [
+      "red"
+    ],
+    "maple": [
+      "red"
+    ],
+    "shore": [
+      "red"
+    ],
+    "rock": [
+      "red"
+    ],
+    "ember": [
+      "red"
+    ],
+    "bear": [
+      "red"
+    ],
+    "hazel": [
+      "red"
+    ],
+    "mist": [],
+    "wave": [
+      "red"
+    ],
+    "gale": [
+      "red"
+    ],
+    "dune": [
+      "red"
+    ],
+    "star": [
+      "red"
+    ],
+    "hill": [
+      "red"
+    ],
+    "shell": [
+      "red"
+    ],
+    "ash": [
+      "red"
+    ],
+    "linen": [
+      "red"
+    ],
+    "creek": [
+      "red"
+    ],
+    "trout": [
+      "grey",
+      "red"
+    ],
+    "reed": [
+      "red"
+    ],
+    "ridge": [
+      "red"
+    ],
+    "pike": [
+      "red"
+    ],
+    "stone": [
+      "red"
+    ],
+    "fern": [
+      "red"
+    ],
+    "pond": [
+      "red"
+    ],
+    "kelp": [
+      "red"
+    ],
+    "brook": [
+      "red"
+    ],
+    "tulip": [
+      "red"
+    ],
+    "lake": [
+      "red"
+    ],
+    "pine": [
+      "red"
+    ],
+    "pearl": [
+      "red"
+    ],
+    "oak": [
+      "red"
+    ],
+    "wind": [
+      "red"
+    ],
+    "grass": [
+      "red"
+    ],
+    "birch": [
+      "gold",
+      "red"
+    ],
+    "grove": [
+      "red"
+    ],
+    "holly": [
+      "red"
+    ],
+    "swan": [
+      "red"
+    ],
+    "frost": [
+      "red"
+    ],
+    "echo": [
+      "red"
+    ],
+    "dove": [
+      "red"
+    ],
+    "cedar": [
+      "red"
+    ],
+    "bird": [
+      "red"
+    ],
+    "ocean": [
+      "red"
+    ],
+    "red": [
+      "red"
+    ],
+    "blue": [
+      "red"
+    ],
+    "gold": [
+      "red"
+    ],
+    "grey": [
+      "red"
+    ]
+  },
+  "2A": {
+    "skip": [
+      "blue"
+    ],
+    "frost": [
+      "blue"
+    ],
+    "holly": [
+      "blue",
+      "grey"
+    ],
+    "birch": [
+      "blue"
+    ],
+    "pine": [
+      "blue"
+    ],
+    "gate": [
+      "blue"
+    ],
+    "oak": [
+      "blue"
+    ],
+    "poppy": [
+      "blue"
+    ],
+    "pond": [
+      "blue"
+    ],
+    "wave": [],
+    "brook": [
+      "blue"
+    ],
+    "gull": [
+      "blue"
+    ],
+    "bluff": [
+      "blue"
+    ],
+    "daisy": [
+      "blue"
+    ],
+    "elm": [
+      "blue"
+    ],
+    "cliff": [
+      "blue"
+    ],
+    "maple": [
+      "blue"
+    ],
+    "nest": [
+      "blue"
+    ],
+    "crane": [
+      "blue"
+    ],
+    "wind": [
+      "blue"
+    ],
+    "sand": [
+      "blue"
+    ],
+    "wool": [
+      "blue"
+    ],
+    "cedar": [
+      "blue"
+    ],
+    "bird": [
+      "blue"
+    ],
+    "rose": [
+      "blue"
+    ],
+    "brush": [
+      "blue"
+    ],
+    "sky": [
+      "blue"
+    ],
+    "reed": [
+      "blue"
+    ],
+    "lake": [
+      "blue"
+    ],
+    "ash": [
+      "blue"
+    ],
+    "star": [
+      "blue"
+    ],
+    "pike": [
+      "blue"
+    ],
+    "kelp": [
+      "blue"
+    ],
+    "tulip": [
+      "blue",
+      "red"
+    ],
+    "sparrow": [
+      "blue"
+    ],
+    "crow": [
+      "blue"
+    ],
+    "jade": [
+      "blue"
+    ],
+    "pearl": [
+      "blue"
+    ],
+    "iris": [
+      "blue"
+    ],
+    "echo": [
+      "blue"
+    ],
+    "bear": [
+      "blue"
+    ],
+    "grass": [
+      "blue"
+    ],
+    "rain": [
+      "blue"
+    ],
+    "ember": [
+      "blue"
+    ],
+    "chalk": [
+      "blue"
+    ],
+    "quartz": [
+      "blue"
+    ],
+    "steel": [
+      "blue"
+    ],
+    "stone": [
+      "blue"
+    ],
+    "sun": [
+      "blue",
+      "gold"
+    ],
+    "tide": [
+      "blue"
+    ],
+    "glen": [
+      "blue"
+    ],
+    "ivy": [
+      "blue"
+    ],
+    "ocean": [
+      "blue"
+    ],
+    "rock": [
+      "blue"
+    ],
+    "shell": [
+      "blue"
+    ],
+    "trail": [
+      "blue"
+    ],
+    "trout": [
+      "blue"
+    ],
+    "cloud": [
+      "blue"
+    ],
+    "thorn": [
+      "blue"
+    ],
+    "linen": [
+      "blue"
+    ],
+    "night": [
+      "blue"
+    ],
+    "red": [
+      "blue"
+    ],
+    "blue": [
+      "blue"
+    ],
+    "gold": [
+      "blue"
+    ],
+    "grey": [
+      "blue"
+    ]
+  },
+  "2B": {
+    "skip": [
+      "blue"
+    ],
+    "thorn": [
+      "blue"
+    ],
+    "ivy": [
+      "blue"
+    ],
+    "tide": [
+      "blue"
+    ],
+    "bluff": [
+      "blue"
+    ],
+    "crane": [
+      "blue"
+    ],
+    "poppy": [
+      "blue"
+    ],
+    "ocean": [
+      "blue",
+      "grey"
+    ],
+    "vine": [
+      "blue"
+    ],
+    "swan": [
+      "blue"
+    ],
+    "elm": [
+      "blue"
+    ],
+    "lily": [
+      "blue"
+    ],
+    "alder": [
+      "blue"
+    ],
+    "fern": [
+      "blue"
+    ],
+    "pond": [
+      "blue"
+    ],
+    "trout": [
+      "blue"
+    ],
+    "hill": [
+      "blue"
+    ],
+    "maple": [
+      "blue"
+    ],
+    "chalk": [
+      "blue"
+    ],
+    "fin": [
+      "blue"
+    ],
+    "wave": [
+      "blue"
+    ],
+    "creek": [
+      "blue"
+    ],
+    "rose": [
+      "blue"
+    ],
+    "eagle": [
+      "blue"
+    ],
+    "holly": [
+      "blue"
+    ],
+    "trail": [
+      "blue"
+    ],
+    "ridge": [
+      "blue",
+      "gold"
+    ],
+    "cliff": [
+      "blue"
+    ],
+    "dawn": [
+      "blue"
+    ],
+    "cloud": [
+      "blue"
+    ],
+    "lake": [
+      "blue"
+    ],
+    "shore": [
+      "blue"
+    ],
+    "gull": [
+      "blue"
+    ],
+    "nest": [
+      "blue"
+    ],
+    "cedar": [
+      "blue"
+    ],
+    "wind": [
+      "blue"
+    ],
+    "shell": [
+      "blue",
+      "red"
+    ],
+    "stone": [
+      "blue"
+    ],
+    "coral": [
+      "blue"
+    ],
+    "night": [],
+    "moss": [
+      "blue"
+    ],
+    "jade": [
+      "blue"
+    ],
+    "hail": [
+      "blue"
+    ],
+    "gate": [
+      "blue"
+    ],
+    "iris": [
+      "blue"
+    ],
+    "dune": [
+      "blue"
+    ],
+    "daisy": [
+      "blue"
+    ],
+    "moon": [
+      "blue"
+    ],
+    "echo": [
+      "blue"
+    ],
+    "steel": [
+      "blue"
+    ],
+    "bear": [
+      "blue"
+    ],
+    "bird": [
+      "blue"
+    ],
+    "crow": [
+      "blue"
+    ],
+    "pine": [
+      "blue"
+    ],
+    "deer": [
+      "blue"
+    ],
+    "mist": [
+      "blue"
+    ],
+    "reed": [
+      "blue"
+    ],
+    "grove": [
+      "blue"
+    ],
+    "sky": [
+      "blue"
+    ],
+    "pike": [
+      "blue"
+    ],
+    "pearl": [
+      "blue"
+    ],
+    "red": [
+      "blue"
+    ],
+    "blue": [
+      "blue"
+    ],
+    "gold": [
+      "blue"
+    ],
+    "grey": [
+      "blue"
+    ]
+  },
+  "3A": {
+    "skip": [
+      "blue"
+    ],
+    "ember": [
+      "blue"
+    ],
+    "ivy": [
+      "blue"
+    ],
+    "glen": [
+      "blue"
+    ],
+    "braid": [
+      "blue"
+    ],
+    "rose": [
+      "blue"
+    ],
+    "jade": [
+      "blue"
+    ],
+    "stone": [
+      "blue"
+    ],
+    "shell": [
+      "blue"
+    ],
+    "sparrow": [
+      "blue"
+    ],
+    "deer": [
+      "blue"
+    ],
+    "hazel": [
+      "blue"
+    ],
+    "vine": [
+      "blue"
+    ],
+    "oak": [
+      "blue"
+    ],
+    "brush": [
+      "blue"
+    ],
+    "pearl": [
+      "blue"
+    ],
+    "birch": [
+      "blue"
+    ],
+    "grove": [
+      "blue"
+    ],
+    "gale": [
+      "blue"
+    ],
+    "swan": [
+      "blue"
+    ],
+    "dune": [
+      "blue"
+    ],
+    "dove": [
+      "blue"
+    ],
+    "grass": [
+      "blue"
+    ],
+    "sand": [
+      "blue"
+    ],
+    "star": [
+      "blue"
+    ],
+    "bird": [
+      "blue"
+    ],
+    "pond": [
+      "blue"
+    ],
+    "fin": [
+      "blue"
+    ],
+    "wave": [
+      "blue"
+    ],
+    "ocean": [
+      "blue",
+      "red"
+    ],
+    "fox": [
+      "blue"
+    ],
+    "kelp": [
+      "blue"
+    ],
+    "mist": [
+      "blue"
+    ],
+    "trout": [
+      "blue"
+    ],
+    "lily": [
+      "blue"
+    ],
+    "hill": [
+      "blue"
+    ],
+    "pike": [
+      "blue"
+    ],
+    "elm": [
+      "blue",
+      "gold"
+    ],
+    "wool": [
+      "blue"
+    ],
+    "quartz": [
+      "blue"
+    ],
+    "sky": [
+      "blue"
+    ],
+    "crane": [
+      "blue"
+    ],
+    "tulip": [
+      "blue"
+    ],
+    "linen": [
+      "blue"
+    ],
+    "chalk": [
+      "blue"
+    ],
+    "bluff": [
+      "blue"
+    ],
+    "bear": [
+      "blue"
+    ],
+    "alder": [
+      "blue",
+      "grey"
+    ],
+    "poppy": [],
+    "nest": [
+      "blue"
+    ],
+    "fern": [
+      "blue"
+    ],
+    "sun": [
+      "blue"
+    ],
+    "tide": [
+      "blue"
+    ],
+    "ash": [
+      "blue"
+    ],
+    "thorn": [
+      "blue"
+    ],
+    "eagle": [
+      "blue"
+    ],
+    "cedar": [
+      "blue"
+    ],
+    "cliff": [
+      "blue"
+    ],
+    "daisy": [
+      "blue"
+    ],
+    "gull": [
+      "blue"
+    ],
+    "lake": [
+      "blue"
+    ],
+    "red": [
+      "blue"
+    ],
+    "blue": [
+      "blue"
+    ],
+    "gold": [
+      "blue"
+    ],
+    "grey": [
+      "blue"
+    ]
+  },
+  "3B": {
+    "skip": [
+      "red"
+    ],
+    "crow": [
+      "red"
+    ],
+    "holly": [
+      "red"
+    ],
+    "rock": [
+      "red"
+    ],
+    "fox": [
+      "red"
+    ],
+    "grass": [
+      "red"
+    ],
+    "hazel": [
+      "red"
+    ],
+    "braid": [
+      "red"
+    ],
+    "shore": [
+      "red"
+    ],
+    "night": [
+      "red"
+    ],
+    "rain": [
+      "red"
+    ],
+    "bear": [
+      "red"
+    ],
+    "daisy": [
+      "red"
+    ],
+    "wool": [
+      "red"
+    ],
+    "bird": [
+      "red"
+    ],
+    "steel": [
+      "red"
+    ],
+    "gate": [
+      "red"
+    ],
+    "coral": [
+      "red"
+    ],
+    "dove": [
+      "red"
+    ],
+    "wind": [
+      "red"
+    ],
+    "pine": [
+      "red"
+    ],
+    "ember": [
+      "red"
+    ],
+    "birch": [
+      "red"
+    ],
+    "snow": [
+      "red"
+    ],
+    "moss": [
+      "red"
+    ],
+    "frost": [
+      "red"
+    ],
+    "trout": [
+      "red"
+    ],
+    "cliff": [
+      "red"
+    ],
+    "cloud": [
+      "red"
+    ],
+    "gale": [
+      "red"
+    ],
+    "pike": [
+      "red"
+    ],
+    "pond": [
+      "red"
+    ],
+    "dune": [
+      "red"
+    ],
+    "deer": [
+      "red"
+    ],
+    "oak": [
+      "red"
+    ],
+    "tide": [
+      "red"
+    ],
+    "alder": [
+      "red"
+    ],
+    "star": [
+      "red"
+    ],
+    "echo": [
+      "red"
+    ],
+    "eagle": [
+      "red"
+    ],
+    "nest": [
+      "gold",
+      "red"
+    ],
+    "hail": [
+      "red"
+    ],
+    "jade": [
+      "red"
+    ],
+    "creek": [
+      "red"
+    ],
+    "kelp": [
+      "red"
+    ],
+    "bluff": [
+      "red"
+    ],
+    "dawn": [
+      "grey",
+      "red"
+    ],
+    "cedar": [
+      "red"
+    ],
+    "pearl": [
+      "red"
+    ],
+    "sand": [
+      "red"
+    ],
+    "wave": [
+      "red"
+    ],
+    "sun": [
+      "red"
+    ],
+    "ash": [
+      "blue",
+      "red"
+    ],
+    "brook": [
+      "red"
+    ],
+    "sky": [],
+    "moon": [
+      "red"
+    ],
+    "reed": [
+      "red"
+    ],
+    "brush": [
+      "red"
+    ],
+    "fin": [
+      "red"
+    ],
+    "glen": [
+      "red"
+    ],
+    "trail": [
+      "red"
+    ],
+    "red": [
+      "red"
+    ],
+    "blue": [
+      "red"
+    ],
+    "gold": [
+      "red"
+    ],
+    "grey": [
+      "red"
+    ]
+  },
+  "4A": {
+    "skip": [
+      "gold"
+    ],
+    "poppy": [
+      "gold"
+    ],
+    "rose": [
+      "gold"
+    ],
+    "hill": [
+      "gold"
+    ],
+    "trail": [
+      "gold"
+    ],
+    "grove": [
+      "gold"
+    ],
+    "cliff": [
+      "gold"
+    ],
+    "shell": [
+      "gold"
+    ],
+    "brook": [
+      "gold"
+    ],
+    "ocean": [
+      "gold"
+    ],
+    "wind": [
+      "gold"
+    ],
+    "gate": [
+      "gold"
+    ],
+    "pike": [
+      "gold",
+      "grey"
+    ],
+    "sky": [
+      "gold"
+    ],
+    "ember": [
+      "gold"
+    ],
+    "quartz": [
+      "gold"
+    ],
+    "fox": [
+      "gold"
+    ],
+    "brush": [
+      "gold"
+    ],
+    "linen": [
+      "gold"
+    ],
+    "bird": [
+      "gold"
+    ],
+    "star": [
+      "gold"
+    ],
+    "bluff": [
+      "gold"
+    ],
+    "hazel": [
+      "gold"
+    ],
+    "pine": [
+      "gold"
+    ],
+    "sparrow": [
+      "gold"
+    ],
+    "cedar": [
+      "gold"
+    ],
+    "iris": [
+      "gold"
+    ],
+    "wool": [
+      "gold"
+    ],
+    "night": [
+      "gold"
+    ],
+    "frost": [
+      "gold"
+    ],
+    "snow": [
+      "blue",
+      "gold"
+    ],
+    "crow": [
+      "gold"
+    ],
+    "ash": [
+      "gold"
+    ],
+    "oak": [
+      "gold"
+    ],
+    "ivy": [
+      "gold"
+    ],
+    "nest": [
+      "gold"
+    ],
+    "hail": [
+      "gold"
+    ],
+    "moon": [
+      "gold"
+    ],
+    "moss": [
+      "gold"
+    ],
+    "steel": [
+      "gold"
+    ],
+    "braid": [
+      "gold"
+    ],
+    "dawn": [
+      "gold"
+    ],
+    "elm": [
+      "gold"
+    ],
+    "crane": [
+      "gold"
+    ],
+    "dove": [
+      "gold"
+    ],
+    "kelp": [
+      "gold"
+    ],
+    "tide": [
+      "gold"
+    ],
+    "grass": [
+      "gold"
+    ],
+    "holly": [
+      "gold"
+    ],
+    "sand": [
+      "gold"
+    ],
+    "stone": [
+      "gold"
+    ],
+    "cloud": [
+      "gold"
+    ],
+    "gull": [
+      "gold"
+    ],
+    "tulip": [
+      "gold",
+      "red"
+    ],
+    "ridge": [
+      "gold"
+    ],
+    "pearl": [
+      "gold"
+    ],
+    "creek": [
+      "gold"
+    ],
+    "eagle": [
+      "gold"
+    ],
+    "bear": [
+      "gold"
+    ],
+    "wave": [],
+    "lily": [
+      "gold"
+    ],
+    "red": [
+      "gold"
+    ],
+    "blue": [
+      "gold"
+    ],
+    "gold": [
+      "gold"
+    ],
+    "grey": [
+      "gold"
+    ]
+  },
+  "4B": {
+    "skip": [
+      "red"
+    ],
+    "dune": [
+      "red"
+    ],
+    "fin": [
+      "red"
+    ],
+    "oak": [
+      "red"
+    ],
+    "rain": [
+      "red"
+    ],
+    "rock": [
+      "red"
+    ],
+    "birch": [
+      "red"
+    ],
+    "ocean": [
+      "red"
+    ],
+    "deer": [
+      "red"
+    ],
+    "pine": [
+      "red"
+    ],
+    "creek": [
+      "red"
+    ],
+    "crow": [
+      "red"
+    ],
+    "moon": [
+      "red"
+    ],
+    "dove": [
+      "blue",
+      "red"
+    ],
+    "cliff": [
+      "red"
+    ],
+    "ivy": [
+      "red"
+    ],
+    "brush": [
+      "red"
+    ],
+    "echo": [
+      "red"
+    ],
+    "grove": [
+      "red"
+    ],
+    "stone": [
+      "red"
+    ],
+    "shell": [
+      "red"
+    ],
+    "holly": [
+      "red"
+    ],
+    "gull": [
+      "red"
+    ],
+    "rose": [
+      "red"
+    ],
+    "pike": [
+      "red"
+    ],
+    "swan": [
+      "red"
+    ],
+    "crane": [
+      "red"
+    ],
+    "sparrow": [
+      "red"
+    ],
+    "star": [
+      "red"
+    ],
+    "cedar": [
+      "red"
+    ],
+    "grass": [
+      "red"
+    ],
+    "reed": [
+      "red"
+    ],
+    "poppy": [
+      "red"
+    ],
+    "tulip": [
+      "red"
+    ],
+    "fox": [
+      "red"
+    ],
+    "hill": [],
+    "mist": [
+      "red"
+    ],
+    "gale": [
+      "red"
+    ],
+    "wool": [
+      "red"
+    ],
+    "fern": [
+      "red"
+    ],
+    "hail": [
+      "red"
+    ],
+    "moss": [
+      "red"
+    ],
+    "vine": [
+      "red"
+    ],
+    "coral": [
+      "red"
+    ],
+    "ridge": [
+      "gold",
+      "red"
+    ],
+    "lake": [
+      "red"
+    ],
+    "iris": [
+      "red"
+    ],
+    "cloud": [
+      "red"
+    ],
+    "ash": [
+      "red"
+    ],
+    "bluff": [
+      "grey",
+      "red"
+    ],
+    "quartz": [
+      "red"
+    ],
+    "eagle": [
+      "red"
+    ],
+    "glen": [
+      "red"
+    ],
+    "linen": [
+      "red"
+    ],
+    "hazel": [
+      "red"
+    ],
+    "lily": [
+      "red"
+    ],
+    "shore": [
+      "red"
+    ],
+    "gate": [
+      "red"
+    ],
+    "elm": [
+      "red"
+    ],
+    "pond": [
+      "red"
+    ],
+    "frost": [
+      "red"
+    ],
+    "red": [
+      "red"
+    ],
+    "blue": [
+      "red"
+    ],
+    "gold": [
+      "red"
+    ],
+    "grey": [
+      "red"
+    ]
+  },
+  "5A": {
+    "skip": [
+      "gold"
+    ],
+    "gate": [
+      "gold"
+    ],
+    "coral": [
+      "gold"
+    ],
+    "bird": [
+      "blue",
+      "gold"
+    ],
+    "oak": [
+      "gold"
+    ],
+    "sky": [
+      "gold"
+    ],
+    "wool": [
+      "gold"
+    ],
+    "sparrow": [
+      "gold"
+    ],
+    "moss": [
+      "gold"
+    ],
+    "night": [
+      "gold"
+    ],
+    "pearl": [
+      "gold"
+    ],
+    "rose": [
+      "gold"
+    ],
+    "shell": [
+      "gold"
+    ],
+    "grove": [
+      "gold"
+    ],
+    "rain": [
+      "gold"
+    ],
+    "mist": [
+      "gold"
+    ],
+    "cliff": [
+      "gold"
+    ],
+    "frost": [
+      "gold"
+    ],
+    "vine": [
+      "gold"
+    ],
+    "chalk": [
+      "gold"
+    ],
+    "shore": [
+      "gold"
+    ],
+    "nest": [
+      "gold"
+    ],
+    "brook": [
+      "gold"
+    ],
+    "elm": [
+      "gold"
+    ],
+    "eagle": [
+      "gold"
+    ],
+    "snow": [
+      "gold"
+    ],
+    "ash": [
+      "gold"
+    ],
+    "cedar": [
+      "gold",
+      "grey"
+    ],
+    "jade": [
+      "gold"
+    ],
+    "cloud": [
+      "gold"
+    ],
+    "sun": [
+      "gold"
+    ],
+    "crane": [
+      "gold"
+    ],
+    "poppy": [
+      "gold"
+    ],
+    "hill": [
+      "gold"
+    ],
+    "braid": [
+      "gold"
+    ],
+    "crow": [
+      "gold"
+    ],
+    "fin": [
+      "gold"
+    ],
+    "echo": [
+      "gold"
+    ],
+    "maple": [
+      "gold"
+    ],
+    "swan": [
+      "gold"
+    ],
+    "ivy": [
+      "gold",
+      "red"
+    ],
+    "moon": [
+      "gold"
+    ],
+    "dune": [
+      "gold"
+    ],
+    "quartz": [
+      "gold"
+    ],
+    "dove": [
+      "gold"
+    ],
+    "tide": [
+      "gold"
+    ],
+    "ridge": [
+      "gold"
+    ],
+    "trout": [
+      "gold"
+    ],
+    "pond": [
+      "gold"
+    ],
+    "ember": [
+      "gold"
+    ],
+    "thorn": [
+      "gold"
+    ],
+    "alder": [],
+    "star": [
+      "gold"
+    ],
+    "wind": [
+      "gold"
+    ],
+    "grass": [
+      "gold"
+    ],
+    "lake": [
+      "gold"
+    ],
+    "hazel": [
+      "gold"
+    ],
+    "brush": [
+      "gold"
+    ],
+    "gale": [
+      "gold"
+    ],
+    "linen": [
+      "gold"
+    ],
+    "ocean": [
+      "gold"
+    ],
+    "red": [
+      "gold"
+    ],
+    "blue": [
+      "gold"
+    ],
+    "gold": [
+      "gold"
+    ],
+    "grey": [
+      "gold"
+    ]
+  },
+  "5B": {
+    "skip": [
+      "blue"
+    ],
+    "moss": [],
+    "moon": [
+      "blue"
+    ],
+    "dune": [
+      "blue"
+    ],
+    "brush": [
+      "blue"
+    ],
+    "pond": [
+      "blue"
+    ],
+    "hail": [
+      "blue"
+    ],
+    "iris": [
+      "blue",
+      "gold"
+    ],
+    "creek": [
+      "blue"
+    ],
+    "crow": [
+      "blue"
+    ],
+    "holly": [
+      "blue"
+    ],
+    "rock": [
+      "blue"
+    ],
+    "sand": [
+      "blue"
+    ],
+    "jade": [
+      "blue"
+    ],
+    "sparrow": [
+      "blue"
+    ],
+    "bear": [
+      "blue"
+    ],
+    "grove": [
+      "blue"
+    ],
+    "star": [
+      "blue"
+    ],
+    "maple": [
+      "blue"
+    ],
+    "gull": [
+      "blue",
+      "grey"
+    ],
+    "deer": [
+      "blue"
+    ],
+    "daisy": [
+      "blue",
+      "red"
+    ],
+    "tulip": [
+      "blue"
+    ],
+    "hazel": [
+      "blue"
+    ],
+    "elm": [
+      "blue"
+    ],
+    "grass": [
+      "blue"
+    ],
+    "stone": [
+      "blue"
+    ],
+    "echo": [
+      "blue"
+    ],
+    "sky": [
+      "blue"
+    ],
+    "dove": [
+      "blue"
+    ],
+    "frost": [
+      "blue"
+    ],
+    "linen": [
+      "blue"
+    ],
+    "oak": [
+      "blue"
+    ],
+    "birch": [
+      "blue"
+    ],
+    "fox": [
+      "blue"
+    ],
+    "glen": [
+      "blue"
+    ],
+    "tide": [
+      "blue"
+    ],
+    "pike": [
+      "blue"
+    ],
+    "cedar": [
+      "blue"
+    ],
+    "wind": [
+      "blue"
+    ],
+    "lily": [
+      "blue"
+    ],
+    "poppy": [
+      "blue"
+    ],
+    "wool": [
+      "blue"
+    ],
+    "rain": [
+      "blue"
+    ],
+    "steel": [
+      "blue"
+    ],
+    "ocean": [
+      "blue"
+    ],
+    "kelp": [
+      "blue"
+    ],
+    "pine": [
+      "blue"
+    ],
+    "chalk": [
+      "blue"
+    ],
+    "fin": [
+      "blue"
+    ],
+    "hill": [
+      "blue"
+    ],
+    "bird": [
+      "blue"
+    ],
+    "swan": [
+      "blue"
+    ],
+    "ash": [
+      "blue"
+    ],
+    "thorn": [
+      "blue"
+    ],
+    "shell": [
+      "blue"
+    ],
+    "coral": [
+      "blue"
+    ],
+    "crane": [
+      "blue"
+    ],
+    "cliff": [
+      "blue"
+    ],
+    "ember": [
+      "blue"
+    ],
+    "wave": [
+      "blue"
+    ],
+    "red": [
+      "blue"
+    ],
+    "blue": [
+      "blue"
+    ],
+    "gold": [
+      "blue"
+    ],
+    "grey": [
+      "blue"
+    ]
+  }
+}

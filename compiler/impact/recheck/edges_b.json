@@ -1,0 +1,43 @@
+[
+  {
+    "name": "b_shared_column",
+    "before": "fn unit(d: usize) -> usize {\n    return 32 / d\n}\nfn block(x: usize) -> usize {\n    return unit(x % 11)\n}\nfn left(x: usize) -> usize {\n    return block(x)\n}\nfn right(x: usize) -> usize {\n    return block(1 + x % 10)\n}\n",
+    "after": "fn unit(d: usize) -> usize {\n    return    32 / d\n}\nfn block(x: usize) -> usize {\n    return unit(x % 11)\n}\nfn left(x: usize) -> usize {\n    return block(x)\n}\nfn right(x: usize) -> usize {\n    return block(1 + x % 10)\n}\n",
+    "changed": [
+      "left"
+    ]
+  },
+  {
+    "name": "b_branch_line",
+    "before": "fn scale(x: usize) -> usize {\n    if x < 8 {\n        return 63 % x\n    }\n    return 63 % (x - 8)\n\n}\nfn left(x: usize) -> usize {\n    return scale(x % 8)\n}\nfn right(x: usize) -> usize {\n    return scale(8 + x % 8)\n}\n",
+    "after": "fn scale(x: usize) -> usize {\n    if x < 8 {\n        return 63 % x\n    }\n\n    return 63 % (x - 8)\n}\nfn left(x: usize) -> usize {\n    return scale(x % 8)\n}\nfn right(x: usize) -> usize {\n    return scale(8 + x % 8)\n}\n",
+    "changed": [
+      "right"
+    ]
+  },
+  {
+    "name": "b_short_circuit",
+    "before": "fn ratio(d: usize) -> usize {\n    return 121 / d\n}\nfn left(x: usize) -> usize {\n    if x == 0 || ratio(x) > 10 {\n        return 1\n    }\n    return 0\n}\nfn right(x: usize) -> usize {\n    if ratio(x) <= 10 && x != 0 {\n        return 1\n    }\n    return 0\n}\n",
+    "after": "fn ratio(d: usize) -> usize {\n    return 121 / d\n}\nfn left(x: usize) -> usize {\n    if ratio(x) > 10 || x == 0 {\n        return 1\n    }\n    return 0\n}\nfn right(x: usize) -> usize {\n    if x != 0 && ratio(x) <= 10 {\n        return 1\n    }\n    return 0\n}\n",
+    "changed": [
+      "left",
+      "right"
+    ]
+  },
+  {
+    "name": "b_argument_order",
+    "before": "fn prev(x: usize) -> usize {\n    return x - 1\n}\nfn weight(x: usize) -> usize {\n    return 42 / x\n}\nfn sum(a: usize, b: usize) -> usize {\n    return a + b\n}\nfn left(x: usize) -> usize {\n    return sum(prev(x), weight(x))\n}\nfn right(x: usize) -> usize {\n    return sum(prev(x + 1), weight(x))\n}\n",
+    "after": "fn prev(x: usize) -> usize {\n    return x - 1\n}\nfn weight(x: usize) -> usize {\n    return 42 / x\n}\nfn sum(a: usize, b: usize) -> usize {\n    return a + b\n}\nfn left(x: usize) -> usize {\n    return sum(weight(x), prev(x))\n}\nfn right(x: usize) -> usize {\n    return sum(prev(x + 1), weight(x))\n}\n",
+    "changed": [
+      "left"
+    ]
+  },
+  {
+    "name": "b_masked_failure",
+    "before": "fn probe(x: usize) -> usize {\n    return 14 - x\n}\nfn left(x: usize) -> usize {\n    let v = 13 - x\n    return v + probe(x)\n}\nfn right(x: usize) -> usize {\n    let v = 15 - x\n    return v + probe(x)\n}\n",
+    "after": "fn probe(x: usize) -> usize {\n        return 14 - x\n}\nfn left(x: usize) -> usize {\n    let v = 13 - x\n    return v + probe(x)\n}\nfn right(x: usize) -> usize {\n    let v = 15 - x\n    return v + probe(x)\n}\n",
+    "changed": [
+      "right"
+    ]
+  }
+]

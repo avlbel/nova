@@ -1,0 +1,11 @@
+B4 owner --with-series
+initial GCC
+967603698ccc075c45aed29bc84cf895bfbe7513d1283c91f99bfcb5077aed85  -
+Clang from GCC seed
+7e9b776fb4e39cf283269afecd0c2262a00d11426475e96c9ae2bd3b11aa30e2  -
+GCC from Clang seed
+967603698ccc075c45aed29bc84cf895bfbe7513d1283c91f99bfcb5077aed85  -
+all files equal
+B4 owner, GCC 14.2.0, модулей 183, допущено 183, ответов 1499136, отказов 0 {}
+identical records after header
+34a6ac37cf0a02f1c28ad858ef2f386f8873750cce3963a26d02bef82ee7336d  -
