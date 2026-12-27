@@ -86,7 +86,8 @@ function stats(random, grouped, i) {
     const first = pass(0, grouped.base) ? r : 0;
     const second = pass(random.base, 0) ? g : 0;
     const both = peak <= 32768 ? r * g : 0;
-    return {base, single: flips(first + second, 450), double: flips(both, 225 * 225)};
+    const single = flips(first + second, 450), double = flips(both, 225 * 225);
+    return {base, single, double, flips: single + double};
 }
 
 function analyze(groups) {
@@ -131,7 +132,7 @@ function prices(archive, ledger, index) {
     const {owners, amounts} = ledger;
     const names = [...new Set(owners.map(r => r.name))];
     const rows = names.map(name => archive.get(name).thresholds[index]);
-    const variable = names.filter((_, i) => rows[i].single || rows[i].double);
+    const variable = names.filter((_, i) => rows[i].flips);
     const scenarios = [];
     // Flip programs, never individual authors. All original results remain admissible.
     for (let mask = 0; mask < 2 ** variable.length; ++mask) {
@@ -180,19 +181,114 @@ function controls() {
           changes[1].arms.a.price === null && changes[1].arms.b.price === null, "shared");
 }
 
+// Supplemental diagnostic. Count balanced subsamples by their central two
+// order statistics, including all choices of distinct observations tied in time.
+function choose(n, k) {
+    if (k < 0 || k > n) return 0;
+    let v = 1;
+    for (let i = 1; i <= k; ++i) v = v * (n - i + 1) / i;
+    return v;
+}
+
+function balanced(rows, take) {
+    const n = rows.length;
+    const sorted = rows.slice().sort((x, y) => x.ratio - y.ratio);
+    const prefix = [0];
+    for (const row of sorted) prefix.push(prefix[prefix.length - 1] + row.flip);
+    const ways = (size, ones, k) => choose(ones, k) * choose(size - ones, take - 1 - k);
+    let total = 0;
+    const passes = limits.map(() => 0);
+    for (let i = take - 1; i < n - take; ++i) {
+        for (let j = i + 1; j <= n - take; ++j) {
+            // Sorted rows i,j are included. Nothing between them is chosen.
+            // Each outer side has take-1 rows, with take ones overall.
+            const rest = take - sorted[i].flip - sorted[j].flip;
+            let weight = 0;
+            for (let k = 0; k < take; ++k)
+                weight += ways(i, prefix[i], k) *
+                    ways(n - 1 - j, prefix[n] - prefix[j + 1], rest - k);
+            total += weight;
+            const ratio = (sorted[i].ratio + sorted[j].ratio) / 2;
+            limits.forEach((t, h) => { if (ratio <= t) passes[h] += weight; });
+        }
+    }
+    check(total > 0 && total === choose(prefix[n], take) * choose(n - prefix[n], take),
+          "subsample count");
+    const counts = [0, 0];
+    const first = rows.filter(r => ++counts[r.flip] <= take);
+    return {total, passes, first: median(first.sort((x, y) => x.ratio - y.ratio))};
+}
+
+function shorter(groups, full) {
+    const result = new Map();
+    for (const [name, data] of groups) {
+        const [r, g] = orders.map(k => balanced(data[k], 10));
+        const old = full.get(name);
+        const memory = Math.max(old.random.peak, old.grouped.peak) <= 32768;
+        const total = r.total * g.total;
+        check(r.total === 9018009 && g.total === 9018009 && Number.isSafeInteger(total), "joint");
+        const thresholds = limits.map((t, i) => {
+            const base = old.thresholds[i].base;
+            const first = memory && r.first <= t && g.first <= t;
+            const random = r.passes[i], grouped = g.passes[i];
+            const wins = memory ? random * grouped : 0;
+            const flips = base ? total - wins : wins;
+            // prices() includes the original vector of decisions. Ensure it is attainable.
+            check(flips < total && (first === base || flips > 0), "unattainable baseline");
+            return {base, first, random, grouped, flips};
+        });
+        result.set(name, {thresholds});
+    }
+    return result;
+}
+
+function showShort(trial, archive) {
+    for (const [name, row] of archive) {
+        const fields = [trial, name];
+        for (const st of row.thresholds)
+            fields.push(+st.base, +st.first, st.random, st.grouped, st.flips);
+        console.log(fields.join(","));
+    }
+}
+
+function testCounts() {
+    // All masks on a short, uneven series. Force ties and exact cutoffs.
+    const rows = [1.1, 1.0, 1.2, 1.1, 1.4, 1.0, 1.1, 1.25, 1.5].map((ratio, i) =>
+        ({ratio, flip: i % 2}));
+    for (let take = 1; take <= 4; ++take) {
+        const answer = balanced(rows, take);
+        const actual = limits.map(() => 0);
+        let total = 0;
+        for (let mask = 0; mask < 2 ** rows.length; ++mask) {
+            const chosen = rows.filter((_, i) => mask & (1 << i));
+            if (chosen.length !== take * 2 || chosen.filter(x => x.flip).length !== take) continue;
+            const ratio = median(chosen.sort((a, b) => a.ratio - b.ratio));
+            limits.forEach((t, i) => { if (ratio <= t) ++actual[i]; });
+            ++total;
+        }
+        check(total === answer.total && actual.every((v, i) => v === answer.passes[i]), "masks");
+    }
+}
+
 controls();
-const pick = analyze(readTimes("pick", 20));
-const weave = analyze(readTimes("weave", 18));
+testCounts();
+const pickData = readTimes("pick", 20), weaveData = readTimes("weave", 18);
+const pick = analyze(pickData), weave = analyze(weaveData);
 const ledger = weaveOwners(weave);
 const args = process.argv.slice(2);
 if (!args.length) {
     console.log("trial,name,peak_kib,random,r_min,r_max,grouped,g_min,g_max,pass110,one110,both110,pass125,one125,both125");
     display("pick", pick);
     display("weave", weave);
+} else if (args.length === 1 && args[0] === "--twenty") {
+    console.log("trial,name,base110,first110,r_pass110,g_pass110,flips110,base125,first125,r_pass125,g_pass125,flips125");
+    showShort("pick", shorter(pickData, pick));
+    showShort("weave", shorter(weaveData, weave));
 } else {
-    check(args.length === 1 && args[0] === "--prices", "expected --prices or no arguments");
+    check(args.length === 1 && ["--prices", "--twenty-prices"].includes(args[0]), "invalid option");
+    const archive = args[0] === "--prices" ? weave : shorter(weaveData, weave);
     for (const [i, limit] of limits.entries()) {
-        for (const scenario of prices(weave, ledger, i))
+        for (const scenario of prices(archive, ledger, i))
             console.log(JSON.stringify({limit, ...scenario}));
     }
 }
