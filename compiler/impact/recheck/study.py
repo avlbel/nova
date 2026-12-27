@@ -194,9 +194,12 @@ if __name__ == "__main__":
     parser.add_argument("--verify", action="store_true")
     parser.add_argument("--example", type=Path)
     parser.add_argument("--shift", action="store_true")
+    parser.add_argument("--clang", action="store_true", help="read the alternate compiler series")
     args = parser.parse_args()
     if not __debug__ or sum((args.new is not None, args.verify, args.example is not None)) > 1:
         parser.error("keep assertions and select one operation")
+    if args.clang and (args.shift or args.example or args.verify):
+        parser.error("--clang refers to the unshifted timing series")
     if args.example:
         args.example.mkdir()
         sources, request = pair(2048, 1, args.shift)
@@ -221,7 +224,13 @@ if __name__ == "__main__":
     else:
         seed = 201690 + args.second + 2 * args.shift
         name = "repeat" if args.second else "first"
-        root = args.new or ROOT / ("shift_" + name if args.shift else name)
+        prefix = "clang_" if args.clang else "shift_" if args.shift else ""
+        root = args.new or ROOT / (prefix + name)
         if args.new:
+            if args.clang and "clang" not in sp.check_output(["cc", "--version"], text=True).splitlines()[0]:
+                parser.error("--clang expects cc to invoke Clang")
             run(root, seed, args.shift)
+        if args.clang:
+            assert "clang" in json.loads((root / "env.json").read_text())["cc"]
+            assert (root / "reports.json").read_bytes() == (ROOT / name / "reports.json").read_bytes()
         replay(root, seed, args.shift)
