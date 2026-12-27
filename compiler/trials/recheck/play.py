@@ -1,0 +1,79 @@
+"""Public terminal: only cards, named bodies and one irreversible answer per problem."""
+import argparse
+import json
+from pathlib import Path
+import sys
+import time
+
+from cases import ROOT, case, schedule
+
+RULES = """Верни прежнее тело ровно одной функции. Требования на входах 0..2047 для всех четырёх выходов даны ниже. Путь до правки, если указан, показывает только достижимость. Для чтения тел команда show имя [имя ...] до шести вызовов. Ответ fix имя или fix skip. Ответ один, без обратной связи. Далее card для второй задачи."""
+DONE = "записано"
+
+
+def card(pair, task, paths):
+    old, _, spec, _ = case(pair, task)
+    reports = json.loads((ROOT / "reports.json").read_text())
+    lines = [RULES, "Имена " + " ".join(old)]
+    for row in spec["checks"]:
+        instruction = "сохранить всё"
+        if "change" in row:
+            x, a, b = row["change"]
+            instruction = f"только на {x} изменить {a} на {b}, остальные сохранить"
+        lines.append(row["entry"] + " " + instruction)
+    lines += ["Проверка текущей версии на 0..31", reports[str(pair)+task][int(paths)]]
+    return "\n".join(lines)
+
+
+def response(seat, log, words):
+    setup = schedule()[seat]
+    index = sum(row["command"].startswith("fix ") for row in log)
+    if index >= 2:
+        raise ValueError("finished")
+    pair, task = setup["pair"], setup["order"][index]
+    old, new, _, _ = case(pair, task)
+    if words == ["card"]:
+        if log and not log[-1]["command"].startswith("fix "):
+            raise ValueError("card already issued")
+        return task, card(pair, task, setup["paths"])
+    if not log or log[-1]["command"].startswith("fix "):
+        raise ValueError("use card")
+    if len(words) == 2 and words[0] == "fix" and (words[1] in old or words[1] == "skip"):
+        return task, DONE
+    if len(words) > 1 and words[0] == "show" and set(words[1:]) <= old.keys():
+        if sum(r["task"] == task and r["command"].startswith("show ") for r in log) >= 6:
+            raise ValueError("use fix")
+        lines = []
+        for name in words[1:]:
+            status = "без изменений" if old[name] == new[name] else "было " + old[name]
+            lines.append(f"{name}(x:usize)->usize  {status}\nсейчас {new[name]}")
+        return task, "\n".join(lines)
+    raise ValueError("invalid command")
+
+
+def replay(seat, log):
+    previous = []
+    for row in log:
+        task, output = response(seat, previous, row["command"].split())
+        assert (task, output) == (row["task"], row["output"])
+        previous.append(row)
+    return previous
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("folder", type=Path)
+    parser.add_argument("seat", choices=tuple(schedule()))
+    parser.add_argument("command", nargs="+")
+    args = parser.parse_args()
+    file = args.folder / (args.seat + ".jsonl")
+    log = [] if not file.exists() else [json.loads(r) for r in file.read_text().splitlines()]
+    task, output = response(args.seat, replay(args.seat, log), args.command)
+    row = dict(task=task, command=" ".join(args.command), output=output, time_ns=time.time_ns())
+    with file.open("a") as save:
+        print(json.dumps(row, ensure_ascii=False), file=save)
+    print(output)
+
+
+if __name__ == "__main__":
+    main()

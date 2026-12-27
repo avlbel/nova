@@ -168,6 +168,7 @@ def main():
     parser.add_argument("--full", action="store_true", help="repeat every check on both revisions")
     parser.add_argument("--reuse-values", action="store_true",
                         help="also accept all-number observations after position-only edits")
+    parser.add_argument("--brief", action="store_true", help="short report next to the request")
     args = parser.parse_args()
     if args.full and not args.run:
         parser.error("--full requires --run")
@@ -177,7 +178,11 @@ def main():
         code, result = evaluate(raw, request, run=args.run, full=args.full, reuse_values=args.reuse_values)
     except (Failure, OSError, ValueError, RecursionError, OverflowError):
         code, result = 2, dict(status="unknown", reason="invalid request or file")
-    print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
+    if args.brief:
+        from impact.recheck.compact import render
+        print(render(result))
+    else:
+        print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
     return code
 
 

@@ -1,0 +1,650 @@
+{
+  "0A": {
+    "skip": [
+      "grey"
+    ],
+    "birch": [
+      "grey"
+    ],
+    "fern": [
+      "grey"
+    ],
+    "quartz": [
+      "grey"
+    ],
+    "wool": [
+      "grey"
+    ],
+    "ember": [
+      "grey",
+      "red"
+    ],
+    "chalk": [
+      "gold",
+      "grey"
+    ],
+    "hail": [
+      "grey"
+    ],
+    "oak": [
+      "blue",
+      "grey"
+    ],
+    "kelp": [],
+    "pine": [
+      "grey"
+    ],
+    "lake": [
+      "grey"
+    ],
+    "glen": [
+      "grey"
+    ],
+    "red": [
+      "grey"
+    ],
+    "blue": [
+      "grey"
+    ],
+    "gold": [
+      "grey"
+    ],
+    "grey": [
+      "grey"
+    ]
+  },
+  "0B": {
+    "skip": [
+      "gold"
+    ],
+    "fern": [
+      "gold",
+      "grey"
+    ],
+    "wool": [
+      "gold"
+    ],
+    "pine": [
+      "gold"
+    ],
+    "lake": [
+      "blue",
+      "gold"
+    ],
+    "moss": [
+      "gold",
+      "red"
+    ],
+    "reed": [
+      "gold"
+    ],
+    "quartz": [
+      "gold"
+    ],
+    "ash": [
+      "gold"
+    ],
+    "tide": [
+      "gold"
+    ],
+    "dove": [
+      "gold"
+    ],
+    "ember": [],
+    "birch": [
+      "gold"
+    ],
+    "red": [
+      "gold"
+    ],
+    "blue": [
+      "gold"
+    ],
+    "gold": [
+      "gold"
+    ],
+    "grey": [
+      "gold"
+    ]
+  },
+  "1A": {
+    "skip": [
+      "grey"
+    ],
+    "ember": [
+      "grey"
+    ],
+    "wool": [
+      "gold",
+      "grey"
+    ],
+    "kelp": [
+      "grey"
+    ],
+    "glen": [
+      "grey"
+    ],
+    "ash": [
+      "blue",
+      "grey"
+    ],
+    "tide": [
+      "grey"
+    ],
+    "quartz": [],
+    "reed": [
+      "grey",
+      "red"
+    ],
+    "jade": [
+      "grey"
+    ],
+    "iris": [
+      "grey"
+    ],
+    "pine": [
+      "grey"
+    ],
+    "hail": [
+      "grey"
+    ],
+    "red": [
+      "grey"
+    ],
+    "blue": [
+      "grey"
+    ],
+    "gold": [
+      "grey"
+    ],
+    "grey": [
+      "grey"
+    ]
+  },
+  "1B": {
+    "skip": [
+      "blue"
+    ],
+    "ash": [
+      "blue"
+    ],
+    "chalk": [
+      "blue"
+    ],
+    "moss": [
+      "blue"
+    ],
+    "oak": [
+      "blue"
+    ],
+    "pine": [],
+    "birch": [
+      "blue",
+      "gold"
+    ],
+    "sand": [
+      "blue"
+    ],
+    "quartz": [
+      "blue"
+    ],
+    "hail": [
+      "blue",
+      "red"
+    ],
+    "jade": [
+      "blue"
+    ],
+    "dove": [
+      "blue"
+    ],
+    "lake": [
+      "blue",
+      "grey"
+    ],
+    "red": [
+      "blue"
+    ],
+    "blue": [
+      "blue"
+    ],
+    "gold": [
+      "blue"
+    ],
+    "grey": [
+      "blue"
+    ]
+  },
+  "2A": {
+    "skip": [
+      "gold"
+    ],
+    "fern": [
+      "blue",
+      "gold"
+    ],
+    "hail": [
+      "gold",
+      "red"
+    ],
+    "chalk": [
+      "gold"
+    ],
+    "oak": [
+      "gold",
+      "grey"
+    ],
+    "quartz": [
+      "gold"
+    ],
+    "pine": [],
+    "ash": [
+      "gold"
+    ],
+    "dove": [
+      "gold"
+    ],
+    "iris": [
+      "gold"
+    ],
+    "reed": [
+      "gold"
+    ],
+    "birch": [
+      "gold"
+    ],
+    "ember": [
+      "gold"
+    ],
+    "red": [
+      "gold"
+    ],
+    "blue": [
+      "gold"
+    ],
+    "gold": [
+      "gold"
+    ],
+    "grey": [
+      "gold"
+    ]
+  },
+  "2B": {
+    "skip": [
+      "blue"
+    ],
+    "quartz": [
+      "blue"
+    ],
+    "ash": [
+      "blue",
+      "grey"
+    ],
+    "ember": [
+      "blue"
+    ],
+    "hail": [
+      "blue"
+    ],
+    "pine": [
+      "blue"
+    ],
+    "fern": [
+      "blue",
+      "gold"
+    ],
+    "moss": [],
+    "glen": [
+      "blue"
+    ],
+    "wool": [
+      "blue",
+      "red"
+    ],
+    "reed": [
+      "blue"
+    ],
+    "chalk": [
+      "blue"
+    ],
+    "dove": [
+      "blue"
+    ],
+    "red": [
+      "blue"
+    ],
+    "blue": [
+      "blue"
+    ],
+    "gold": [
+      "blue"
+    ],
+    "grey": [
+      "blue"
+    ]
+  },
+  "3A": {
+    "skip": [
+      "blue"
+    ],
+    "wool": [
+      "blue",
+      "gold"
+    ],
+    "fern": [
+      "blue"
+    ],
+    "moss": [
+      "blue"
+    ],
+    "glen": [
+      "blue"
+    ],
+    "hail": [
+      "blue"
+    ],
+    "pine": [
+      "blue",
+      "grey"
+    ],
+    "lake": [
+      "blue"
+    ],
+    "iris": [
+      "blue",
+      "red"
+    ],
+    "chalk": [],
+    "quartz": [
+      "blue"
+    ],
+    "kelp": [
+      "blue"
+    ],
+    "tide": [
+      "blue"
+    ],
+    "red": [
+      "blue"
+    ],
+    "blue": [
+      "blue"
+    ],
+    "gold": [
+      "blue"
+    ],
+    "grey": [
+      "blue"
+    ]
+  },
+  "3B": {
+    "skip": [
+      "grey"
+    ],
+    "fern": [],
+    "wool": [
+      "grey"
+    ],
+    "glen": [
+      "grey"
+    ],
+    "kelp": [
+      "gold",
+      "grey"
+    ],
+    "quartz": [
+      "grey",
+      "red"
+    ],
+    "ash": [
+      "grey"
+    ],
+    "reed": [
+      "blue",
+      "grey"
+    ],
+    "oak": [
+      "grey"
+    ],
+    "tide": [
+      "grey"
+    ],
+    "chalk": [
+      "grey"
+    ],
+    "birch": [
+      "grey"
+    ],
+    "lake": [
+      "grey"
+    ],
+    "red": [
+      "grey"
+    ],
+    "blue": [
+      "grey"
+    ],
+    "gold": [
+      "grey"
+    ],
+    "grey": [
+      "grey"
+    ]
+  },
+  "4A": {
+    "skip": [
+      "gold"
+    ],
+    "wool": [
+      "gold"
+    ],
+    "iris": [
+      "gold",
+      "grey"
+    ],
+    "hail": [
+      "gold"
+    ],
+    "lake": [
+      "gold"
+    ],
+    "kelp": [
+      "gold"
+    ],
+    "ember": [
+      "gold"
+    ],
+    "quartz": [
+      "gold"
+    ],
+    "birch": [
+      "gold"
+    ],
+    "jade": [
+      "blue",
+      "gold"
+    ],
+    "reed": [
+      "gold",
+      "red"
+    ],
+    "pine": [],
+    "ash": [
+      "gold"
+    ],
+    "red": [
+      "gold"
+    ],
+    "blue": [
+      "gold"
+    ],
+    "gold": [
+      "gold"
+    ],
+    "grey": [
+      "gold"
+    ]
+  },
+  "4B": {
+    "skip": [
+      "gold"
+    ],
+    "lake": [
+      "gold"
+    ],
+    "wool": [
+      "blue",
+      "gold"
+    ],
+    "ember": [
+      "gold"
+    ],
+    "sand": [
+      "gold",
+      "grey"
+    ],
+    "fern": [
+      "gold"
+    ],
+    "hail": [
+      "gold"
+    ],
+    "tide": [
+      "gold",
+      "red"
+    ],
+    "dove": [
+      "gold"
+    ],
+    "quartz": [],
+    "pine": [
+      "gold"
+    ],
+    "glen": [
+      "gold"
+    ],
+    "reed": [
+      "gold"
+    ],
+    "red": [
+      "gold"
+    ],
+    "blue": [
+      "gold"
+    ],
+    "gold": [
+      "gold"
+    ],
+    "grey": [
+      "gold"
+    ]
+  },
+  "5A": {
+    "skip": [
+      "grey"
+    ],
+    "iris": [
+      "grey"
+    ],
+    "reed": [
+      "grey"
+    ],
+    "oak": [
+      "grey"
+    ],
+    "ember": [
+      "grey",
+      "red"
+    ],
+    "wool": [
+      "gold",
+      "grey"
+    ],
+    "chalk": [
+      "grey"
+    ],
+    "moss": [
+      "grey"
+    ],
+    "glen": [
+      "blue",
+      "grey"
+    ],
+    "lake": [
+      "grey"
+    ],
+    "hail": [],
+    "sand": [
+      "grey"
+    ],
+    "ash": [
+      "grey"
+    ],
+    "red": [
+      "grey"
+    ],
+    "blue": [
+      "grey"
+    ],
+    "gold": [
+      "grey"
+    ],
+    "grey": [
+      "grey"
+    ]
+  },
+  "5B": {
+    "skip": [
+      "blue"
+    ],
+    "birch": [
+      "blue"
+    ],
+    "kelp": [
+      "blue"
+    ],
+    "reed": [
+      "blue"
+    ],
+    "hail": [
+      "blue"
+    ],
+    "fern": [],
+    "iris": [
+      "blue"
+    ],
+    "oak": [
+      "blue",
+      "red"
+    ],
+    "wool": [
+      "blue"
+    ],
+    "glen": [
+      "blue",
+      "grey"
+    ],
+    "pine": [
+      "blue"
+    ],
+    "tide": [
+      "blue",
+      "gold"
+    ],
+    "dove": [
+      "blue"
+    ],
+    "red": [
+      "blue"
+    ],
+    "blue": [
+      "blue"
+    ],
+    "gold": [
+      "blue"
+    ],
+    "grey": [
+      "blue"
+    ]
+  }
+}
