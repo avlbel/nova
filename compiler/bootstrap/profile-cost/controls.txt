@@ -1,0 +1,10 @@
+rejected order
+rejected round
+rejected name
+rejected role
+rejected ns
+rejected rss_kib
+rejected status
+rejected stdout
+rejected stderr
+rejected lost
