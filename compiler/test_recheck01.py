@@ -1,4 +1,9 @@
 """Finite two-version test selection, including non-value outcomes."""
+import contextlib
+import io
+import json
+from pathlib import Path
+import tempfile
 from unittest import TestCase
 from unittest.mock import patch
 
@@ -134,3 +139,47 @@ class Recheck(TestCase):
         self.assertNotIn("fn f(", report["text"])
         report = context(both, [graph]*2, ["f", "g"], size=8)
         self.assertEqual(report, {"text": "", "omitted": 2})
+
+    def test_terminal(self):
+        with tempfile.TemporaryDirectory() as work:
+            folder = Path(work)
+            paths = [folder / x for x in ("before", "after", "checks")]
+            paths[0].write_bytes(MODULE)
+            paths[1].write_bytes(MODULE.replace(b"7 / x", b"9 / x"))
+            paths[2].write_text(json.dumps(SPEC))
+
+            def command(*args):
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out), patch("sys.argv", ["review", *map(str, paths), *args]):
+                    status = review.main()
+                return status, out.getvalue()
+
+            code, plan = command()
+            self.assertEqual((code, json.loads(plan)["status"]), (0, "plan"))
+            self.assertNotIn("fn ", command("--brief")[1])
+            with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit) as exc:
+                command("--related")
+            self.assertEqual(exc.exception.code, 2)
+            code, short = command("--brief", "--run")
+            self.assertEqual(code, 1)
+            self.assertNotIn("fn ", short)
+            code, details = command("--brief", "--run", "--paths", "--related")
+            self.assertEqual(code, 1)
+            self.assertTrue(details.startswith(short))
+            self.assertIn("quote → via → fee", details)
+            self.assertIn("fn fee(", details)
+            self.assertNotIn("fn stable", details)
+            self.assertEqual(json.loads(command("--run", "--full")[1])["reused"], [])
+            paths[2].write_text('{"checks":[], "checks":[]}')
+            self.assertEqual(command("--run", "--brief", "--related")[0], 2)
+
+    def test_no_partial_observations(self):
+        seen = {}
+        new = MODULE.replace(b"7 / x", b"9 / x")
+        with patch.object(review, "observe", side_effect=[list(range(8)), list(range(8)),
+                                                         review.Failure("interrupted")]):
+            code, result = review.evaluate((MODULE, new), SPEC, run=True, observations=seen, related=True)
+        self.assertEqual(code, 2)
+        self.assertEqual(seen, {})
+        self.assertNotIn("checks", result)
+        self.assertNotIn("related", result)
