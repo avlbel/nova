@@ -1,4 +1,10 @@
 # Исследования Nova — передача в Codex
+## 27 декабря 2026 года по UTC. Измерена цена проверяемого счётчика B4
+
+После [#316](https://github.com/avlbel/nova/pull/316) на `1373e34` в [#317](https://github.com/avlbel/nova/pull/317) проведено [сравнение](compiler/versus_c/integration/COUNTER_BENCH.md), данные `e5830cc`. Из compiler/versus_c/integration выполнить `python3 -S counter_summary.py counter_bench | cmp - counter_bench/summary.txt`. Сверены 110 592 пары, 48 пересборок и 40 приложений с санитайзерами. В B4 sensor на миллионе исходных значений занимает 0,372 и 0,332 от owner, на 31 значении проигрывает до 7,8%. У stream изменение в пределах 3%. Штатная Nova с дополнительными доказательствами и слиянием проходит ориентир 1,10 к C во всех 16 случаях на миллионе, B4 остаётся выше.
+
+**Следующий шаг.** Проверить явную установку owner и counter через одну команду сборщика B4 с сохранением базовой сборки, диагностик и воспроизводимости от доверенного комплекта без Python. Отдельно оценить время работы самого автономного компилятора.
+
 ## 27 декабря 2026 года по UTC. Прямые копии доступны через сборщик
 
 По итогам [#314](https://github.com/avlbel/nova/pull/314) и после объединения с [#315](https://github.com/avlbel/nova/pull/315) на `fcb29b3` в [#316](https://github.com/avlbel/nova/pull/316) добавлена [установка --direct-copies](compiler/bootstrap/DIRECT_INSTALL.md). Путь `cb2c817`, сверка `052d7dd` и `4e2fb09`. Из compiler/bootstrap выполнить `python3 -S record_install.py --direct --exact | cmp - diagnostic-results/direct-install.txt` в исходном клоне. Совпали все 276 файлов и протоколы. Установленный CLI и права записи прежние. Вторая копия, исходный var и другие неизвестные цели требуют запасного поиска. Эта установка по-прежнему использует Python.
