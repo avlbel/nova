@@ -239,19 +239,24 @@ def build(
     snapshots=False,
     members=False,
     extended_fields=False,
+    direct_copies=False,
 ):
-    if guards or snapshots or members or extended_fields:
+    profiles = (guards, snapshots, members, extended_fields, direct_copies)
+    if any(profiles):
         others = (records, calls, views, readers, forward, stores, push, places)
-        if sum(map(bool, (guards, snapshots, members, extended_fields))) > 1 or any(others):
-            raise ValueError("guards, snapshots, members and extended fields are separate builds")
+        if sum(map(bool, profiles)) > 1 or any(others):
+            raise ValueError("select only one private build profile")
         import whole_host
 
-        if extended_fields:
-            import record_patch
+        if direct_copies or extended_fields:
+            if direct_copies:
+                from direct_patch import ordered
+            else:
+                from record_patch import ordered
 
             return whole_host.build(folder, cc, sanitize, guards=True, snapshots=True,
                                     members=True, parameters=True, indexed=True, elements=True,
-                                    results=True, values=True, receiver_profile=record_patch.ordered)
+                                    results=True, values=True, receiver_profile=ordered)
         return whole_host.build(folder, cc, sanitize, guards=True,
                                 snapshots=snapshots or members, members=members)
     if places:
@@ -309,6 +314,9 @@ if __name__ == "__main__":
                       help="private CLI with Store snapshot types and direct field targets")
     mode.add_argument("--extended-fields", action="store_true",
                       help="private CLI with field targets through record literals and element copies")
+    mode.add_argument("--direct-copies", action="store_true",
+                      help="private CLI with field targets for one copy of a call result or a record literal")
+
     args = opt.parse_args()
     print(
         build(
@@ -326,5 +334,6 @@ if __name__ == "__main__":
             snapshots=args.snapshots,
             members=args.members,
             extended_fields=args.extended_fields,
+            direct_copies=args.direct_copies,
         )
     )

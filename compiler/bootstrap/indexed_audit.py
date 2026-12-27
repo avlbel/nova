@@ -22,7 +22,14 @@ def answers(meta, sizes, previous):
     assert meta["meter"] == sha256((HERE / "driver_meter.c").read_bytes()).hexdigest()
     assert list(meta["builds"]) == KEYS
     for key in KEYS[:3]:
-        assert meta["builds"][key] == ref["builds"][key]
+        prior = key.replace("old-", "new-") if previous == "record-cost" else key
+        assert meta["builds"][key] == ref["builds"][prior]
+    if previous == "record-cost":
+        for tool in ("gcc", "clang"):
+            a, b = [meta["builds"][role + tool] for role in ("old-", "new-")]
+            assert len(a) == 57 and a.keys() == b.keys()
+            assert sorted(k for k in a if a[k] != b[k]) == [
+                "_nova_parse.cpython-312-x86_64-linux-gnu.so", "parser.c"]
     docs = meta["docs"]
     assert list(docs)[:len(ref["docs"])] == list(ref["docs"])
     assert len(docs) == len({row["sha256"] for row in docs.values()}) == sum(sizes.values())
@@ -93,7 +100,8 @@ def read(folder, rounds, sizes, seed, previous):
     return names, points
 
 
-def replay(folder, rounds, *, elements=False, results=False, profiles=False):
+def replay(folder, rounds, *, elements=False, results=False, profiles=False, direct=False):
+    profiles = profiles or direct
     sizes = dict(SIZES)
     if elements or results or profiles:
         sizes.update(locals=8, localModule=1)
@@ -103,6 +111,9 @@ def replay(folder, rounds, *, elements=False, results=False, profiles=False):
         sizes.update(valueForms=8, valueModule=1, arrayForms=8, arrayModule=1,
                      methodForms=8, methodModule=1, recordForms=8, recordModule=1)
         seed, previous, count = 303116, "result-cost", 56
+        if direct:
+            sizes.update(directForms=8, directModule=1, coreModules=5, pathsModule=1, addedModules=16)
+            seed, previous = 314146, "record-cost"
     elif results:
         seed, previous, count = 29779, "let-results", 56
     elif elements:
@@ -157,7 +168,8 @@ if __name__ == "__main__":
     variant.add_argument("--elements", action="store_true")
     variant.add_argument("--results", action="store_true")
     variant.add_argument("--profiles", action="store_true")
+    variant.add_argument("--direct", action="store_true")
     args = opt.parse_args()
-    rounds = 56 if args.results or args.profiles else 35 if args.elements else 42
+    rounds = 56 if args.results or args.profiles or args.direct else 35 if args.elements else 42
     replay(args.folder, 1 if args.pilot else rounds, elements=args.elements, results=args.results,
-           profiles=args.profiles)
+           profiles=args.profiles, direct=args.direct)

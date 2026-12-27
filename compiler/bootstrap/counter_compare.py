@@ -45,6 +45,15 @@ def audit(root, old, kits):
     variants = list(owner_compare.build(root, kits, "counter"))
     for kit in variants:
         owner_compare.limits(kit)
+        # Exercise the cap while emitting the replacement itself, too.
+        raw = next(examples())[1].encode()
+        exe = kit / "emit"
+        valid = dc.invoke(exe, raw, dc.FLAG)
+        assert not valid[0] and b"=nv_unsigned(v" in valid[1]
+        size = len(valid[1])
+        assert dc.invoke(exe, raw, dc.FLAG, str(size)) == valid
+        for capacity in (0, size - 1, valid[1].index(b"=nv_unsigned(v") + 5):
+            assert dc.refusal(exe, raw, str(capacity))["code"] == "B4_EMIT"
     prefix = (old / "prefix.h").read_bytes()
     counts, digest = Counter(), sha256()
 

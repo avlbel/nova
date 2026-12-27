@@ -1,4 +1,22 @@
 # Исследования Nova — передача в Codex
+## 27 декабря 2026 года по UTC. Прямые копии доступны через сборщик
+
+По итогам [#314](https://github.com/avlbel/nova/pull/314) и после объединения с [#315](https://github.com/avlbel/nova/pull/315) на `fcb29b3` в [#316](https://github.com/avlbel/nova/pull/316) добавлена [установка --direct-copies](compiler/bootstrap/DIRECT_INSTALL.md). Путь `cb2c817`, сверка `052d7dd` и `4e2fb09`. Из compiler/bootstrap выполнить `python3 -S record_install.py --direct --exact | cmp - diagnostic-results/direct-install.txt` в исходном клоне. Совпали все 276 файлов и протоколы. Установленный CLI и права записи прежние. Вторая копия, исходный var и другие неизвестные цели требуют запасного поиска. Эта установка по-прежнему использует Python.
+
+**Следующий шаг.** Измерить [проверяемый счётчик](compiler/bootstrap/CHECKED_COUNT.md) относительно owner и штатных путей на sensor и stream. Отдельно проверить упорядочение по результату сравнения и сопоставить с --ir-count.
+
+## 27 декабря 2026 года по UTC. B4 выдаёт проверяемое сложение с условием
+
+После [#313](https://github.com/avlbel/nova/pull/313) на `19b905b` в [#315](https://github.com/avlbel/nova/pull/315) проверен [автономный вариант](compiler/bootstrap/CHECKED_COUNT.md). Реализация `a1f6b74`, протоколы `e3f8d9e` и `03e733a`. Из compiler выполнить `python3 -m unittest -v test_bootstrap_checked_count01`. Вместо 132 805 байт генератора на входе 117 696, сборка стабильна с учётом самоприменения. При 200 575 обращениях совпали решения и ошибки. В 703 выдачах C каждый изменённый блок совпал с независимым преобразованием. На 9216 запусках совпало наблюдаемое состояние. Прежняя Nova и owner сохранены.
+
+**Дальше.** Измерить counter к owner на исходных sensor и stream, добавить группировку по предикату. Различать влияние преобразования, доказательства инварианта счётчика в --opt-ir --ir-count и слияния циклов. Для расширений поиска полей проверить статус отдельной установки direct_host.py.
+
+## 27 декабря 2026 года по UTC. Приёмка прямых копий прошла все пороги
+
+После [#313](https://github.com/avlbel/nova/pull/313) на `19b905b` в [#314](https://github.com/avlbel/nova/pull/314) проведена [полная серия](compiler/bootstrap/DIRECT_COST.md) на `a912ce1`. Данные `b4a3415`. Из compiler/bootstrap выполнить `python3 -S indexed_audit.py --direct direct-cost | cmp - direct-cost/report.txt`. Контроль — установленный профиль --extended-fields. Ни одного превышения за 114 464 запуска. Все 146 текстов и оба порядка проверены двумя расчётами. Проба отдельно. Результат относится к цене проверки файлов и не устанавливает стоимость успешной правки агентами.
+
+**Следующий шаг.** Собрать direct_host.py через явный ключ, сверить все 276 файлов, три пакетных режима, влияние на диагностику, C и исполнение. Для автономного B4 остаётся [опыт с условным счётчиком](compiler/versus_c/integration/OWNER_BENCH.md) после проверки упаковки генератора.
+
 ## 27 декабря 2026 года по UTC. Измерено исполнение двух новых программ B4
 
 После [#312](https://github.com/avlbel/nova/pull/312) на `190ba77` в [#313](https://github.com/avlbel/nova/pull/313) проведено [сравнение](compiler/versus_c/integration/OWNER_BENCH.md). Измерена `2d2befc`, данные `1fb054d`. Из compiler/versus_c/integration выполнить `python3 -S owner_summary.py owner_bench | cmp - owner_bench/summary.txt`. Сохранены 43 008 пар, все самоконтроли в пределах 5%. На миллионе значений B4 к C 3,745–4,675 на sensor и 1,213–1,559 на stream. Результаты Go, Rust, Goose и C++ в отчёте. Rattle без готовой сборки. Оба пути Nova с Python также отстают в этом сравнении. Специальные флаги доказательств --ir-count и --ir-sum не применялись.
