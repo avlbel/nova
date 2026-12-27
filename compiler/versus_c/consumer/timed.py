@@ -173,7 +173,7 @@ def collect(root, seed, san):
         env.update(driver=fingerprint(DRIVER.read_bytes()), abi=fingerprint(HEADER.read_bytes()),
                    foreign=foreign_flags())
         for tool in ("zig", "blood", "clang++", "gcc"):
-            env["versions"][tool] = sp.check_output([tool, "--version"], text=True).splitlines()[0]
+            env["versions"][tool] = sp.check_output([tool, "version" if tool == "zig" else "--version"], text=True).splitlines()[0]
         root.mkdir()
         (root/"env.json").write_text(json.dumps(env, indent=2)+"\n")
         data = dict(samples(seed))
