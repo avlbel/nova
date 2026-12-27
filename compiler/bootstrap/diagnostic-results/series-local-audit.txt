@@ -1,0 +1,4 @@
+owner-gcc maps 17 17 17 17 0 17 0 repeated 17 x16, aborts 3
+owner-clang maps 17 17 17 17 0 17 0 repeated 17 x16, aborts 3
+counter-gcc maps 17 17 17 17 0 17 0 repeated 17 x16, aborts 3
+counter-clang maps 17 17 17 17 0 17 0 repeated 17 x16, aborts 3
