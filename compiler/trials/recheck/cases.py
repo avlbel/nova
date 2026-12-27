@@ -56,13 +56,13 @@ def case(pair, kind, wide=False):
             rows[entry] = f"return {outer}(x){extra} + {i+1}"
         return {k: rows[k] for k in order + list(ENTRIES)}
 
-    def expected(x, stage):
+    def expected(x, stage, revert=None):
         answers = {}
         for j, entry in enumerate(ENTRIES):
             value = x % (j + 3)
             if x == triggers[j]:
                 changed = stage == "after" or (stage == "goal" and j != bad)
-                value = new[j] if changed else old[j]
+                value = new[j] if changed and leaves[j] != revert else old[j]
             if j == bad and kind == "B":
                 value += (x & 7) % (shared + 3)
             answers[entry] = value + j + 1
