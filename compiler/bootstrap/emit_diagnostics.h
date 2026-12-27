@@ -10,8 +10,15 @@ static int refusal(const char *code, const char *reason, const S_Token *t) {
         }
         snprintf(span, sizeof span, "[%zu,%zu]", t->f_start, t->f_end);
     }
-    if (fprintf(stderr, "{\"code\":\"%s\",\"reason\":\"%s\",\"pos\":%s,\"span\":%s}\n",
+#define REFUSAL_JSON "{\"code\":\"%s\",\"reason\":\"%s\",\"pos\":%s,\"span\":%s}"
+#ifdef B4_SERIES
+    int n = snprintf(series_error, sizeof series_error, REFUSAL_JSON, code, reason, pos, span);
+    if (n < 0 || (size_t)n >= sizeof series_error) return 1;
+#else
+    if (fprintf(stderr, REFUSAL_JSON "\n",
                 code, reason, pos, span) < 0 || fflush(stderr)) return 1;
+#endif
+#undef REFUSAL_JSON
     return 2;
 }
 

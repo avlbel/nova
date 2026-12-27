@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Standalone experiment. KIT is a trusted owner or counter installation.
+set -euo pipefail
+usage() {
+    echo 'usage: bash build_series_check.sh [--cc gcc|clang] KIT DEST' >&2
+    exit 2
+}
+cc=gcc
+if [[ $# == 4 && $1 == --cc ]]; then
+    cc=$2
+    shift 2
+fi
+[[ $# == 2 && -n $2 && $2 != -* ]] || usage
+[[ $cc == gcc || $cc == clang ]] || usage
+kit=$(realpath -e -- "$1")
+[[ -x $kit/emit && -x $kit/check && -f $kit/prefix.h ]] || usage
+parent=$(realpath -e -- "$(dirname -- "$2")")
+name=$(basename -- "$2")
+dest="$parent/$name"
+[[ -d $parent && ! -e $dest && ! -L $dest ]] || usage
+cd "$(dirname -- "$0")"
+work=$(mktemp -d -- "$parent/.nova-series.XXXXXXXXXX")
+trap 'rm -rf -- "$work"' EXIT
+source ./owner_sources.sh
+# Both profiles share the checker source. The chosen emit compiles it.
+owner_sources "$work"
+cmp "$kit/prefix.h" "$work/prefix.h" >&2
+cp native_check_driver.c series_check.c bridge.c probe_arrays.h emit_diagnostics.h "$work/"
+(
+    cd "$work"
+    "$kit/emit" --diagnostics=json < check.nova > body.c
+    cat prefix.h body.c > lexer.c
+    "$cc" -std=c11 -O2 -pedantic-errors native_check_driver.c -o single
+    cmp "$kit/check" single >&2
+    "$cc" -std=c11 -O2 -pedantic-errors series_check.c -o series
+)
+ln -T -- "$work/series" "$dest"

@@ -55,6 +55,7 @@ static int check_input(NString text) {
     return status;
 }
 
+#ifndef B4_SERIES
 int main(int argc, char **argv) {
     (void)argv;
     if (argc != 1) return refusal("B4_INPUT", "arguments", NULL);
@@ -64,3 +65,4 @@ int main(int argc, char **argv) {
     if (n > INPUT) return refusal("B4_INPUT", "size", NULL);
     return check_input((NString){input, n});
 }
+#endif
