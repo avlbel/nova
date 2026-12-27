@@ -32,6 +32,8 @@
 
 [Генератор counter](bootstrap/CHECKED_COUNT.md) сохраняет проверку при преобразовании условного увеличения локальной usize. Это отдельная сборка автономного B4.
 
+В [сборщике автономного B4](bootstrap/B4_PROFILES.md) из bootstrap выполните `bash build_b4.sh --profile owner "$out/owner"` или `bash build_b4.sh --profile counter "$out/counter"`. Оба расширения включают check. Для повторной установки с доверенным emit того же профиля добавьте --seed FILE. Без выбора профиля сохраняется прежний базовый комплект.
+
 [Конструкторы записей](bootstrap/RECORD.md) довели покрытие проверки тел до 12 из 63 функций. Из bootstrap выполнить `python3 -S record_check.py --smoke`.
 
 [Вариант с передачей записей по значению](bootstrap/EMIT_RECORD.md) создаётся из bootstrap через `out=$(mktemp -d)` и `python3 -S emit_host.py "$out/compiler" --records`. При повторной сборке генератора на Nova получены определения 12 функций, в расширении парсера используются 11.
