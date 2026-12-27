@@ -61,7 +61,16 @@ def context(raw, graphs, roots, count=8, size=4096):
     return dict(text="\n".join(blocks), omitted=len(order)-len(blocks))
 
 
+def source_lines(part):
+    if part["text"]:
+        yield part["text"]
+    if part["omitted"]:
+        yield f"пропущено определений из-за лимита {part['omitted']}"
+
+
 def render(result, paths=False):
+    if result["status"] == "source":
+        return "\n".join(source_lines(result["related"]))
     if result["status"] == "plan":
         return "\n".join(" ".join((name, row["action"], " → ".join(row.get("path", ())))).rstrip()
                          for name, row in result["entries"].items())
@@ -80,9 +89,5 @@ def render(result, paths=False):
             if path:
                 lines.append("ближайшая правка по вызовам " + " → ".join(path))
     if "related" in result:
-        part = result["related"]
-        if part["text"]:
-            lines.append(part["text"])
-        if part["omitted"]:
-            lines.append(f"пропущено определений из-за лимита {part['omitted']}")
+        lines.extend(source_lines(result["related"]))
     return "\n".join(lines)

@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from impact.batch.review import Cost, Failure, compile_one, contract, load, observe, parse
 from impact.checked import Checked
 from impact.compare import shape
+from impact.recheck import compact
 from syntax01 import Error, Node
 
 OPS = frozenset(("let", "if", "return", "call", "binary", "unary", "literal", "id"))
@@ -133,7 +134,7 @@ def observe_all(modules, jobs, selection, cost, full):
 
 
 def evaluate(raw, request, *, run=False, full=False, reuse_values=False, related=False,
-             cost=None, observations=None):
+             show=None, cost=None, observations=None):
     if cost is None:
         cost = Cost()
     result = dict(sha256=[sha256(text).hexdigest() for text in raw])
@@ -144,6 +145,14 @@ def evaluate(raw, request, *, run=False, full=False, reuse_values=False, related
         modules = [Checked(b.decode("utf-8")) for b in raw]
         graphs = [edges(m) for m in modules]
         info = plan(modules, graphs, jobs, reuse_values)
+        if show is not None:
+            if run or full or reuse_values or related:
+                raise Failure("show is a separate source-only mode")
+            if (not isinstance(show, list) or not show
+                    or any(not isinstance(name, str) or name not in info["entries"] for name in show)
+                    or len(set(show)) != len(show)):
+                raise Failure("expected distinct entry names from checks")
+            return 0, dict(**result, status="source", related=compact.context(raw, graphs, show))
         if not run:
             return 0, dict(**result, status="plan", **info)
         values, reused = observe_all(modules, jobs, info["entries"], cost, full)
@@ -154,9 +163,8 @@ def evaluate(raw, request, *, run=False, full=False, reuse_values=False, related
         result.update(status=STATUS[code], plan=info, reused=reused, checks=checks,
                       builds=cost.builds, launches=cost.launches)
         if related and code == 1:
-            from impact.recheck.compact import context
             roots = [r["entry"] for r in checks if r["status"] == "violation"]
-            result["related"] = context(raw, graphs, roots)
+            result["related"] = compact.context(raw, graphs, roots)
         return code, result
     except Failure as exc:
         reason = str(exc)
@@ -179,7 +187,11 @@ def main():
     parser.add_argument("--brief", action="store_true", help="short report next to the request")
     parser.add_argument("--paths", action="store_true", help="show a path from each violation to an edit")
     parser.add_argument("--related", action="store_true", help="include code reachable from violations")
+    parser.add_argument("--show", action="extend", nargs="+", metavar="NAME",
+                        help="show code reachable from checked entries without execution")
     args = parser.parse_args()
+    if args.show is not None and (args.run or args.paths or args.related or args.full or args.reuse_values):
+        parser.error("--show cannot be combined with --run, --paths, --related, --full or --reuse-values")
     if (args.paths or args.related) and not (args.brief and args.run):
         parser.error("--paths and --related require --brief --run")
     if args.full and not args.run:
@@ -188,12 +200,11 @@ def main():
         request = load(args.request.read_text(encoding="utf-8"))
         raw = [args.before.read_bytes(), args.after.read_bytes()]
         code, result = evaluate(raw, request, run=args.run, full=args.full,
-                                reuse_values=args.reuse_values, related=args.related)
+                                reuse_values=args.reuse_values, related=args.related, show=args.show)
     except (Failure, OSError, ValueError, RecursionError, OverflowError):
         code, result = 2, dict(status="unknown", reason="invalid request or file")
     if args.brief:
-        from impact.recheck.compact import render
-        print(render(result, paths=args.paths))
+        print(compact.render(result, paths=args.paths))
     else:
         print(json.dumps(result, ensure_ascii=False, separators=(",", ":")))
     return code
