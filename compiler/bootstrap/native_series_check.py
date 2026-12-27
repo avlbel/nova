@@ -21,14 +21,15 @@ def isolated(directory):
     return env
 
 
-def builds(root, kits, programs):
+def builds(root, kits, programs, local=False):
+    options = ["--local"] if local else []
     env = isolated(root / "bin")
     results = []
     for tag in TAGS:
         cc = tag.split("-")[1]
         kit = kits / tag
         clean = root / (tag + " again")
-        cmd = ["bash", "build_series_check.sh", "--cc", cc, kit]
+        cmd = ["bash", "build_series_check.sh", *options, "--cc", cc, kit]
         sp.run([*cmd, clean], cwd=HERE, check=True, env=env, timeout=120)
         assert clean.read_bytes() == (programs / tag).read_bytes()
         p = sp.run([*cmd, clean], cwd=HERE, env=env, capture_output=True, timeout=10)
@@ -45,6 +46,8 @@ def builds(root, kits, programs):
         san = work / "san"
         flags = ["-std=c11", "-pedantic-errors", "-O1", "-fno-omit-frame-pointer", "-no-pie",
                  "-fsanitize=address,undefined", "-fno-sanitize-recover=all"]
+        if local:
+            flags.append("-DB4_LOCAL_SCRATCH")
         if cc == "clang" and os.getenv("CLANG_SAN_RESOURCE"):
             flags += ["-resource-dir", os.environ["CLANG_SAN_RESOURCE"]]
         sp.run([cc, *flags, "series_check.c", "-o", san], cwd=work, check=True, timeout=120)
@@ -59,7 +62,7 @@ def builds(root, kits, programs):
         f.write(b"x")
     for cc, kit in (("gcc", bad), ("gcc", kits / "base-gcc"), ("clang", kits / "owner-gcc")):
         dest = root / "missing"
-        p = sp.run(["bash", "build_series_check.sh", "--cc", cc, kit, dest], cwd=HERE,
+        p = sp.run(["bash", "build_series_check.sh", *options, "--cc", cc, kit, dest], cwd=HERE,
                    capture_output=True, env=env, timeout=120)
         assert p.returncode != 0 and not p.stdout and not dest.exists()
         assert not list(root.glob(".nova-series.*"))
@@ -121,8 +124,9 @@ if __name__ == "__main__":
     opt = ArgumentParser()
     opt.add_argument("kits", type=Path)
     opt.add_argument("programs", type=Path)
+    opt.add_argument("--local", action="store_true")
     args = opt.parse_args()
     with tempfile.TemporaryDirectory() as work:
         root = Path(work)
         kit_dir = args.kits.resolve()
-        verify(root, kit_dir, builds(root, kit_dir, args.programs.resolve()))
+        verify(root, kit_dir, builds(root, kit_dir, args.programs.resolve(), args.local))

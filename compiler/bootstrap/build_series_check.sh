@@ -2,10 +2,15 @@
 # Standalone experiment. KIT is a trusted owner or counter installation.
 set -euo pipefail
 usage() {
-    echo 'usage: bash build_series_check.sh [--cc gcc|clang] KIT DEST' >&2
+    echo 'usage: bash build_series_check.sh [--local] [--cc gcc|clang] KIT DEST' >&2
     exit 2
 }
 cc=gcc
+flags=()
+if [[ ${1:-} == --local ]]; then
+    flags=(-DB4_LOCAL_SCRATCH)
+    shift
+fi
 if [[ $# == 4 && $1 == --cc ]]; then
     cc=$2
     shift 2
@@ -32,6 +37,6 @@ cp native_check_driver.c series_check.c bridge.c probe_arrays.h emit_diagnostics
     cat prefix.h body.c > lexer.c
     "$cc" -std=c11 -O2 -pedantic-errors native_check_driver.c -o single
     cmp "$kit/check" single >&2
-    "$cc" -std=c11 -O2 -pedantic-errors series_check.c -o series
+    "$cc" -std=c11 -O2 -pedantic-errors "${flags[@]}" series_check.c -o series
 )
 ln -T -- "$work/series" "$dest"
