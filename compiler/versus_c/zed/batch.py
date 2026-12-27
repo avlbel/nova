@@ -54,8 +54,8 @@ class Batch(Kernel):
         return self.text
 
 
-def program(mode):
-    text = source("invoice", mode)
+def program(mode, task="invoice"):
+    text = source(task, mode)
     if mode in ("c", "cpp"):
         link = 'extern "C" ' if mode == "cpp" else ""
         return text.replace(link + "size_t fn_work", "static size_t charge") + link + """
@@ -86,12 +86,13 @@ export fn apply(a: u64[:], out: u64[:]) -> i64 {
 }
 """
     if mode in ZIG:
-        return (HERE / "invoice.zig").read_text().replace("export fn fn_work", "fn charge") + """
+        return (HERE / f"{task}.zig").read_text().replace("export fn fn_work", "fn charge") + """
 export fn fn_work(n: usize, a: [*]const u64, out: [*]u64) void {
     for (0..n) |i| out[i] = charge(a[i]);
 }
 """
     if mode in ZED:
+        assert task == "invoice"
         return (HERE / ("batch.zed" if mode == "vector" else "invoice.zed")).read_text()
     assert mode in ("nova", "llvm")
     return text.replace("fn work", "fn charge") + """

@@ -48,7 +48,7 @@ static void batch(size_t n, size_t *a, size_t *out) {
     ).encode()
 
 
-def build(folder, tool, kernel, sanitize, host):
+def build(folder, tool, kernel, sanitize, host, *, object_flags=None):
     folder.mkdir()
     mode = kernel.mode
     (folder / "driver.c").write_bytes(host)
@@ -57,7 +57,7 @@ def build(folder, tool, kernel, sanitize, host):
         sp.run(cmd, check=True, cwd=folder, timeout=90)
 
     cc = mode if mode in TOOLCHAINS else tool
-    flags = FLAGS.copy()
+    flags = (FLAGS if object_flags is None else object_flags).copy()
     if sanitize:
         flags.extend(SAN[:-1])
         if cc == "clang" and os.getenv("CLANG_SAN_RESOURCE"):
