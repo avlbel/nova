@@ -89,3 +89,9 @@ class Recheck(TestCase):
         self.assertEqual(code, 1)
         self.assertEqual(answer["reused"], ["stable"])
         self.assertFalse(answer["checks"][0]["required"])
+
+    def test_inferred_reference(self):
+        new = MODULE + b"fn helper(x:usize)->usize { let p = &x\n return x }"
+        code, result = review.evaluate([MODULE, new], SPEC)
+        self.assertEqual((code, result["status"]), (2, "unknown"))
+        self.assertIn("unary", result["reason"])

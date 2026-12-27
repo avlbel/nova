@@ -35,6 +35,8 @@ def edges(module):
             elif isinstance(x, Node):
                 if x.op not in OPS:
                     raise Failure("unsupported operation: " + x.op)
+                if x.op == "unary" and x.args[0] not in ("-", "!"):
+                    raise Failure("unsupported unary operation")
                 if x.op == "let" and x.args[1] not in (None, "usize", "bool", "i32"):
                     raise Failure("unsupported local type")
                 if x.op == "call":
