@@ -1,4 +1,4 @@
-"""Audit --extended-fields against the measured record profile and the Python CLI."""
+"""Audit field profiles against their measured builds and the Python CLI."""
 
 from argparse import ArgumentParser
 from pathlib import Path
@@ -16,18 +16,19 @@ import result_cli
 import snapshot_cli
 import snapshot_install
 
-FLAG = "--extended-fields"
 
-
-def conflicts(root):
+def conflicts(root, mode):
     flags = (*snapshot_install.FLAGS, "snapshots", "members")
+    if mode == "direct_copies":
+        flags += ("extended_fields",)
+    chosen = "--" + mode.replace("_", "-")
     for flag in flags:
         folder = root / flag
-        cmd = [sys.executable, "-S", emit_host.__file__, folder, "--" + flag, FLAG]
+        cmd = [sys.executable, "-S", emit_host.__file__, folder, "--" + flag.replace("_", "-"), chosen]
         p = sp.run(cmd, capture_output=True, timeout=30)
-        assert p.returncode == 2 and FLAG.encode() in p.stderr and not folder.exists(), flag
+        assert p.returncode == 2 and chosen.encode() in p.stderr and not folder.exists(), flag
         try:
-            emit_host.build(folder, extended_fields=True, **{flag: True})
+            emit_host.build(folder, **{mode: True, flag: True})
         except ValueError:
             assert not folder.exists()
         else:
@@ -37,7 +38,7 @@ def conflicts(root):
     marker = existing / "keep"
     marker.write_bytes(b"untouched")
     try:
-        emit_host.build(existing, extended_fields=True)
+        emit_host.build(existing, **{mode: True})
     except FileExistsError:
         assert list(existing.iterdir()) == [marker] and marker.read_bytes() == b"untouched"
     else:
@@ -60,9 +61,30 @@ def controls():
         yield f"case{i}.nova", pair + "fn f(a:&Array<A>)->i32{\n" + src + "\n}", code
 
 
-def check(root, exact):
-    conflicts(root)
-    expected = install_check.read("record-cost")["builds"]
+def direct_controls():
+    import direct_examples
+    from direct_fields import HEAD, TWO
+
+    yield "owners.nova", TWO, "ok"
+    for i, text in enumerate(direct_examples.shapes(2)):
+        yield f"copy{i}.nova", text, "ok"
+    for i, (src, code) in enumerate((
+        ("let x=make()\nlet y=x\ny.n=1\nreturn 0", "E_MUT"),
+        ("let x=A{n:2}\nvar y=x\ny.n=3\nreturn y.n", "ok"),
+        ("let x=make()\nvar y=x\ny=B{n:false}\nreturn y.n", "E_TYPE"),
+        ("let x=make()\nlet y=x\nlet z=y\nreturn z.n", "ok"),
+        ("var x=make()\nlet y=x\nreturn y.n", "ok"),
+        ("ghost()\nlet p=make()\nlet q=p\nreturn q.n", "E_UNKNOWN"),
+    )):
+        yield f"direct{i}.nova", HEAD + "fn f()->i32{\n" + src + "\n}", code
+
+
+def check(root, exact, direct=False):
+    mode = "direct_copies" if direct else "extended_fields"
+    chosen = "--" + mode.replace("_", "-")
+    prior = "--extended-fields" if direct else "--members"
+    conflicts(root, mode)
+    expected = install_check.read("direct-cost" if direct else "record-cost")["builds"]
     folders = {}
     for key in snapshot_cli.KEYS:
         folder = folders[key] = root / key
@@ -70,7 +92,7 @@ def check(root, exact):
             host.build(folder, None)
         else:
             variant, cc = key.split("-")
-            flag = "--members" if variant == "old" else FLAG
+            flag = prior if variant == "old" else chosen
             cmd = [sys.executable, "-S", emit_host.__file__, folder, "--cc", cc, flag]
             sp.run(cmd, check=True, stdout=sp.PIPE, timeout=180)
             p = sp.run(cmd, capture_output=True, timeout=30)
@@ -79,11 +101,11 @@ def check(root, exact):
         print(key, len(expected[key]), "all" if same else "except emit", flush=True)
         if exact:
             assert same, key
-        p = sp.run([sys.executable, "-S", folder / "nova01.py", FLAG, "--check", "a.nova"],
+        p = sp.run([sys.executable, "-S", folder / "nova01.py", chosen, "--check", "a.nova"],
                    capture_output=True, timeout=30)
-        assert p.returncode == 2 and FLAG.encode() in p.stderr and not p.stdout
+        assert p.returncode == 2 and chosen.encode() in p.stderr and not p.stdout
     member_install.check_ir(folders)
-    snapshot_install.requests(root, folders, base=result_cli.BASE, extra=list(controls()),
+    snapshot_install.requests(root, folders, base=result_cli.BASE, extra=list(direct_controls() if direct else controls()),
                               counts={"ok": 79, "E_TYPE": 37, "E_UNKNOWN": 11, "E_SYNTAX": 2})
 
 
@@ -92,6 +114,7 @@ if __name__ == "__main__":
         raise SystemExit("use Python without -O")
     opt = ArgumentParser()
     opt.add_argument("--exact", action="store_true")
+    opt.add_argument("--direct", action="store_true")
     args = opt.parse_args()
     with tempfile.TemporaryDirectory() as work:
-        check(Path(work), args.exact)
+        check(Path(work), args.exact, args.direct)
