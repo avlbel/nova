@@ -1,0 +1,2 @@
+{"limit":1.1,"changed":[],"arms":{"mixed_fold":{"cost":4984,"passes":4,"price":1246},"plain_tests":{"cost":5217,"passes":4,"price":1304.25},"mixed_tests":{"cost":6109,"passes":4,"price":1527.25},"plain_fold":{"cost":5252,"passes":4,"price":1313}}}
+{"limit":1.25,"changed":[],"arms":{"mixed_fold":{"cost":4984,"passes":8,"price":623},"plain_tests":{"cost":5217,"passes":8,"price":652.125},"mixed_tests":{"cost":6109,"passes":8,"price":763.625},"plain_fold":{"cost":5252,"passes":8,"price":656.5}}}

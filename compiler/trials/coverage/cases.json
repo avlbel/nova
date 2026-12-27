@@ -1,0 +1,744 @@
+[
+  {
+    "module": "A",
+    "start": 256,
+    "period": 60,
+    "stats": {
+      "short": {
+        "histogram": {
+          "6": 2968,
+          "7": 1128
+        },
+        "alternatives": 21608,
+        "ambiguous": 4096,
+        "first": {
+          "x": 0,
+          "values": [
+            267,
+            287,
+            307,
+            327,
+            347,
+            367
+          ]
+        },
+        "last": {
+          "x": 4095,
+          "values": [
+            273,
+            293,
+            313,
+            333,
+            353,
+            373
+          ]
+        }
+      },
+      "extended": {
+        "histogram": {
+          "2": 2968,
+          "3": 1128
+        },
+        "alternatives": 5224,
+        "ambiguous": 4096,
+        "first": {
+          "x": 0,
+          "values": [
+            307,
+            367
+          ]
+        },
+        "last": {
+          "x": 4095,
+          "values": [
+            313,
+            373
+          ]
+        }
+      },
+      "bounded": {
+        "histogram": {
+          "1": 4096
+        },
+        "alternatives": 0,
+        "ambiguous": 0,
+        "first": null,
+        "last": null
+      }
+    },
+    "examples": {
+      "minimum": {
+        "source": "256 + ((x % 29 + 7) + 44) % 60",
+        "pass": {
+          "short": true,
+          "extended": true,
+          "tier": true,
+          "bounded": true,
+          "oracle": true
+        },
+        "errors": {}
+      },
+      "draft": {
+        "source": "256 + (x % 29 + 7) % 2",
+        "pass": {
+          "short": false,
+          "extended": false,
+          "tier": false,
+          "bounded": false,
+          "oracle": false
+        },
+        "errors": {
+          "rule": {
+            "count": 3814,
+            "first": {
+              "x": 0,
+              "got": 257,
+              "wanted": 307
+            }
+          },
+          "card": {
+            "count": 2118,
+            "first": {
+              "x": 0,
+              "got": 2,
+              "wanted": 6
+            }
+          },
+          "lift": {
+            "count": 3390,
+            "first": {
+              "x": 1,
+              "got": 1,
+              "wanted": 3
+            }
+          },
+          "trip": {
+            "count": 2684,
+            "first": {
+              "x": 4096,
+              "got": 2,
+              "wanted": 1
+            }
+          }
+        }
+      },
+      "shifted_low": {
+        "source": "255 + ((x % 29 + 7) + 45) % 60",
+        "pass": {
+          "short": true,
+          "extended": true,
+          "tier": false,
+          "bounded": false,
+          "oracle": false
+        },
+        "errors": {
+          "rule": {
+            "count": 141,
+            "first": {
+              "x": 8,
+              "got": 255,
+              "wanted": 315
+            }
+          },
+          "tier": {
+            "count": 141,
+            "first": {
+              "x": 8,
+              "got": 1,
+              "wanted": 2
+            }
+          },
+          "in_band": {
+            "count": 141,
+            "first": {
+              "x": 8,
+              "got": false,
+              "wanted": true
+            }
+          }
+        }
+      },
+      "shifted_high": {
+        "source": "257 + ((x % 29 + 7) + 43) % 60",
+        "pass": {
+          "short": true,
+          "extended": true,
+          "tier": true,
+          "bounded": false,
+          "oracle": false
+        },
+        "errors": {
+          "rule": {
+            "count": 141,
+            "first": {
+              "x": 9,
+              "got": 316,
+              "wanted": 256
+            }
+          },
+          "in_band": {
+            "count": 141,
+            "first": {
+              "x": 9,
+              "got": false,
+              "wanted": true
+            }
+          }
+        }
+      },
+      "nonminimal": {
+        "source": "256 + ((x % 29 + 7) + 44) % 60 + 60 * (x / 4095)",
+        "pass": {
+          "short": true,
+          "extended": true,
+          "tier": true,
+          "bounded": false,
+          "oracle": false
+        },
+        "errors": {
+          "rule": {
+            "count": 1,
+            "first": {
+              "x": 4095,
+              "got": 373,
+              "wanted": 313
+            }
+          },
+          "in_band": {
+            "count": 1,
+            "first": {
+              "x": 4095,
+              "got": false,
+              "wanted": true
+            }
+          }
+        }
+      },
+      "wrong_class": {
+        "source": "256 + ((x % 29 + 7) + 44) % 60 - 120 * (x / 4095)",
+        "pass": {
+          "short": true,
+          "extended": true,
+          "tier": false,
+          "bounded": false,
+          "oracle": false
+        },
+        "errors": {
+          "rule": {
+            "count": 1,
+            "first": {
+              "x": 4095,
+              "got": 193,
+              "wanted": 313
+            }
+          },
+          "tier": {
+            "count": 1,
+            "first": {
+              "x": 4095,
+              "got": 1,
+              "wanted": 2
+            }
+          },
+          "in_band": {
+            "count": 1,
+            "first": {
+              "x": 4095,
+              "got": false,
+              "wanted": true
+            }
+          }
+        }
+      },
+      "visible_only": {
+        "source": "256 + ((x % 29 + 7) + 44) % 60 - 12 * (x / 4095)",
+        "pass": {
+          "short": false,
+          "extended": false,
+          "tier": false,
+          "bounded": false,
+          "oracle": false
+        },
+        "errors": {
+          "rule": {
+            "count": 1,
+            "first": {
+              "x": 4095,
+              "got": 301,
+              "wanted": 313
+            }
+          },
+          "lift": {
+            "count": 1,
+            "first": {
+              "x": 4095,
+              "got": 1,
+              "wanted": 3
+            }
+          }
+        }
+      },
+      "deep_only": {
+        "source": "256 + ((x % 29 + 7) + 44) % 60 - 30 * (x / 4095)",
+        "pass": {
+          "short": false,
+          "extended": false,
+          "tier": false,
+          "bounded": false,
+          "oracle": false
+        },
+        "errors": {
+          "rule": {
+            "count": 1,
+            "first": {
+              "x": 4095,
+              "got": 283,
+              "wanted": 313
+            }
+          },
+          "card": {
+            "count": 1,
+            "first": {
+              "x": 4095,
+              "got": 6,
+              "wanted": 2
+            }
+          }
+        }
+      },
+      "late_only": {
+        "source": "256 + ((x % 29 + 7) + 44) % 60 - 20 * (x / 4095)",
+        "pass": {
+          "short": true,
+          "extended": false,
+          "tier": false,
+          "bounded": false,
+          "oracle": false
+        },
+        "errors": {
+          "rule": {
+            "count": 1,
+            "first": {
+              "x": 4095,
+              "got": 293,
+              "wanted": 313
+            }
+          },
+          "trip": {
+            "count": 1,
+            "first": {
+              "x": 8191,
+              "got": 2,
+              "wanted": 1
+            }
+          }
+        }
+      },
+      "late_and_deep": {
+        "source": "256 + ((x % 29 + 7) + 44) % 60 - 10 * (x / 4095)",
+        "pass": {
+          "short": false,
+          "extended": false,
+          "tier": false,
+          "bounded": false,
+          "oracle": false
+        },
+        "errors": {
+          "rule": {
+            "count": 1,
+            "first": {
+              "x": 4095,
+              "got": 303,
+              "wanted": 313
+            }
+          },
+          "card": {
+            "count": 1,
+            "first": {
+              "x": 4095,
+              "got": 6,
+              "wanted": 2
+            }
+          },
+          "trip": {
+            "count": 1,
+            "first": {
+              "x": 8191,
+              "got": 0,
+              "wanted": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "module": "B",
+    "start": 512,
+    "period": 84,
+    "stats": {
+      "short": {
+        "histogram": {
+          "4": 1905,
+          "5": 2191
+        },
+        "alternatives": 14479,
+        "ambiguous": 4096,
+        "first": {
+          "x": 0,
+          "values": [
+            534,
+            562,
+            590,
+            618
+          ]
+        },
+        "last": {
+          "x": 4095,
+          "values": [
+            536,
+            564,
+            592,
+            620
+          ]
+        }
+      },
+      "extended": {
+        "histogram": {
+          "1": 762,
+          "2": 3334
+        },
+        "alternatives": 3334,
+        "ambiguous": 3334,
+        "first": {
+          "x": 2,
+          "values": [
+            512,
+            596
+          ]
+        },
+        "last": {
+          "x": 4095,
+          "values": [
+            536,
+            620
+          ]
+        }
+      },
+      "bounded": {
+        "histogram": {
+          "1": 4096
+        },
+        "alternatives": 0,
+        "ambiguous": 0,
+        "first": null,
+        "last": null
+      }
+    },
+    "examples": {
+      "minimum": {
+        "source": "512 + (((x * 3 + 2) % 43) + 76) % 84",
+        "pass": {
+          "short": true,
+          "extended": true,
+          "tier": true,
+          "bounded": true,
+          "oracle": true
+        },
+        "errors": {}
+      },
+      "draft": {
+        "source": "512 + ((x * 3 + 2) % 43) % 2",
+        "pass": {
+          "short": false,
+          "extended": false,
+          "tier": false,
+          "bounded": false,
+          "oracle": false
+        },
+        "errors": {
+          "rule": {
+            "count": 3905,
+            "first": {
+              "x": 0,
+              "got": 512,
+              "wanted": 590
+            }
+          },
+          "fee": {
+            "count": 3524,
+            "first": {
+              "x": 0,
+              "got": 1,
+              "wanted": 2
+            }
+          },
+          "part": {
+            "count": 2000,
+            "first": {
+              "x": 0,
+              "got": 0,
+              "wanted": 4
+            }
+          },
+          "bond": {
+            "count": 2760,
+            "first": {
+              "x": 4097,
+              "got": 0,
+              "wanted": 2
+            }
+          }
+        }
+      },
+      "shifted_low": {
+        "source": "511 + (((x * 3 + 2) % 43) + 77) % 84",
+        "pass": {
+          "short": true,
+          "extended": true,
+          "tier": false,
+          "bounded": false,
+          "oracle": false
+        },
+        "errors": {
+          "rule": {
+            "count": 95,
+            "first": {
+              "x": 16,
+              "got": 511,
+              "wanted": 595
+            }
+          },
+          "tier": {
+            "count": 95,
+            "first": {
+              "x": 16,
+              "got": 3,
+              "wanted": 4
+            }
+          },
+          "in_band": {
+            "count": 95,
+            "first": {
+              "x": 16,
+              "got": false,
+              "wanted": true
+            }
+          }
+        }
+      },
+      "shifted_high": {
+        "source": "513 + (((x * 3 + 2) % 43) + 75) % 84",
+        "pass": {
+          "short": true,
+          "extended": true,
+          "tier": true,
+          "bounded": false,
+          "oracle": false
+        },
+        "errors": {
+          "rule": {
+            "count": 96,
+            "first": {
+              "x": 2,
+              "got": 596,
+              "wanted": 512
+            }
+          },
+          "in_band": {
+            "count": 96,
+            "first": {
+              "x": 2,
+              "got": false,
+              "wanted": true
+            }
+          }
+        }
+      },
+      "nonminimal": {
+        "source": "512 + (((x * 3 + 2) % 43) + 76) % 84 + 84 * (x / 4095)",
+        "pass": {
+          "short": true,
+          "extended": true,
+          "tier": true,
+          "bounded": false,
+          "oracle": false
+        },
+        "errors": {
+          "rule": {
+            "count": 1,
+            "first": {
+              "x": 4095,
+              "got": 620,
+              "wanted": 536
+            }
+          },
+          "in_band": {
+            "count": 1,
+            "first": {
+              "x": 4095,
+              "got": false,
+              "wanted": true
+            }
+          }
+        }
+      },
+      "wrong_class": {
+        "source": "512 + (((x * 3 + 2) % 43) + 76) % 84 - 168 * (x / 4095)",
+        "pass": {
+          "short": true,
+          "extended": true,
+          "tier": false,
+          "bounded": false,
+          "oracle": false
+        },
+        "errors": {
+          "rule": {
+            "count": 1,
+            "first": {
+              "x": 4095,
+              "got": 368,
+              "wanted": 536
+            }
+          },
+          "tier": {
+            "count": 1,
+            "first": {
+              "x": 4095,
+              "got": 2,
+              "wanted": 4
+            }
+          },
+          "in_band": {
+            "count": 1,
+            "first": {
+              "x": 4095,
+              "got": false,
+              "wanted": true
+            }
+          }
+        }
+      },
+      "visible_only": {
+        "source": "512 + (((x * 3 + 2) % 43) + 76) % 84 + 12 * (x / 4095)",
+        "pass": {
+          "short": false,
+          "extended": false,
+          "tier": false,
+          "bounded": false,
+          "oracle": false
+        },
+        "errors": {
+          "rule": {
+            "count": 1,
+            "first": {
+              "x": 4095,
+              "got": 548,
+              "wanted": 536
+            }
+          },
+          "fee": {
+            "count": 1,
+            "first": {
+              "x": 4095,
+              "got": 2,
+              "wanted": 4
+            }
+          }
+        }
+      },
+      "deep_only": {
+        "source": "512 + (((x * 3 + 2) % 43) + 76) % 84 + 42 * (x / 4095)",
+        "pass": {
+          "short": false,
+          "extended": false,
+          "tier": false,
+          "bounded": false,
+          "oracle": false
+        },
+        "errors": {
+          "rule": {
+            "count": 1,
+            "first": {
+              "x": 4095,
+              "got": 578,
+              "wanted": 536
+            }
+          },
+          "part": {
+            "count": 1,
+            "first": {
+              "x": 4095,
+              "got": 4,
+              "wanted": 0
+            }
+          }
+        }
+      },
+      "late_only": {
+        "source": "512 + (((x * 3 + 2) % 43) + 76) % 84 + 28 * (x / 4095)",
+        "pass": {
+          "short": true,
+          "extended": false,
+          "tier": false,
+          "bounded": false,
+          "oracle": false
+        },
+        "errors": {
+          "rule": {
+            "count": 1,
+            "first": {
+              "x": 4095,
+              "got": 564,
+              "wanted": 536
+            }
+          },
+          "bond": {
+            "count": 1,
+            "first": {
+              "x": 8191,
+              "got": 0,
+              "wanted": 2
+            }
+          }
+        }
+      },
+      "late_and_deep": {
+        "source": "512 + (((x * 3 + 2) % 43) + 76) % 84 + 14 * (x / 4095)",
+        "pass": {
+          "short": false,
+          "extended": false,
+          "tier": false,
+          "bounded": false,
+          "oracle": false
+        },
+        "errors": {
+          "rule": {
+            "count": 1,
+            "first": {
+              "x": 4095,
+              "got": 550,
+              "wanted": 536
+            }
+          },
+          "part": {
+            "count": 1,
+            "first": {
+              "x": 4095,
+              "got": 4,
+              "wanted": 0
+            }
+          },
+          "bond": {
+            "count": 1,
+            "first": {
+              "x": 8191,
+              "got": 1,
+              "wanted": 2
+            }
+          }
+        }
+      }
+    }
+  }
+]
