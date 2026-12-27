@@ -2,14 +2,22 @@
 # Build the bounded B4 library compiler. The optional executable must be trusted.
 set -euo pipefail
 usage() {
-    echo 'usage: bash build_b4.sh [--cc gcc|clang] [--seed FILE] DEST' >&2
+    echo 'usage: bash build_b4.sh [--profile base|owner|counter] [--cc gcc|clang] [--seed FILE] DEST' >&2
     exit 2
 }
 cc=gcc
+profile=
 seed=
 while (( $# > 1 )); do
     case "$1" in
         --cc) cc=$2 ;;
+        --profile)
+            [[ -z $profile ]] || usage
+            case "$2" in
+                base|owner|counter) profile=$2 ;;
+                *) usage ;;
+            esac
+            ;;
         --seed)
             [[ -f $2 && -x $2 ]] || usage
             seed=$(realpath -e -- "$2")
@@ -28,6 +36,19 @@ dest="$parent/$name"
 cd "$(dirname -- "$0")"
 work=$(mktemp -d -- "$parent/.nova-b4.XXXXXXXXXX")
 trap 'rm -rf -- "$work"' EXIT
+if [[ ${profile:-base} != base ]]; then
+    source ./variant_chain.sh
+    if [[ -z $seed ]]; then
+        # The base install is private until the requested profile converges.
+        bash ./build_b4.sh --cc "$cc" "$work/base"
+        b4_stage_variant "$profile" "$cc" "$work/base/emit" "$work" "$work/base/prefix.h"
+    else
+        b4_stage_variant "$profile" "$cc" "$seed" "$work"
+    fi
+    mv -Tn -- "$work/kit" "$dest"
+    test ! -d "$work/kit"
+    exit 0
+fi
 source ./b4_sources.sh
 b4_collect_inputs "$work"
 cp emit_driver.c bridge.c probe_arrays.h emit_diagnostics.h "$work/"
