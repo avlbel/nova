@@ -1,0 +1,9 @@
+// Recognition by the parsed node, not by the spelling of the variable.
+// The generic initializer's data token is its opening parenthesis.
+fn owner_init(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
+              s: Stmt, begin: usize, mode: usize) -> bool {
+    if mode != 13 || s.kind != 1 || s.ty != 0 || s.one != begin + 1 { return false }
+    let x = nodes[begin]
+    if x.kind != 7 || x.count != 0 || x.data != x.at + 4 { return false }
+    return spells(text, tokens[x.at], "Array") && spells(text, tokens[x.at + 2], "usize")
+}
