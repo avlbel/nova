@@ -9,13 +9,20 @@ from study import DRIVER, HERE, Kernel, Pilot, build, cli, compile_app, ratios
 from tuned import OPTIONS, controls
 
 WIDE = ["-mllvm", "-force-vector-width=4"]
-PAIRS = (("c", "c"), ("c", "wide"), ("wide", "blood"), ("wide", "nova"), ("wide", "both"))
+PAIRS = (("c", "c"), ("c", "wide"), ("wide", "blood"), ("wide", "nova"), ("wide", "both"),
+         ("c", "narrow"), ("wide", "narrow"), ("narrow", "blood"))
 
 
 def invoice():
     sample = controls("invoice")
     del sample.kernels["scalar"]
     sample.kernels["wide"] = Kernel(sample.kernels["c"].text, "wide")
+    c = sample.kernels["c"].text
+    numerator = "(due * 7 + 50)"
+    assert c.count(numerator + " / 100") == 1
+    assert 65535 * 511 * 7 + 50 < 2**32
+    smaller = c.replace(numerator, "(unsigned int)" + numerator)
+    sample.kernels["narrow"] = Kernel(smaller, "narrow")
     sample.pairs = PAIRS
     return sample
 
@@ -26,7 +33,7 @@ def compile_width(folder, tool, kernel, sanitize, host):
         return compile_app(folder, tool, kernel, sanitize, host)
     if kernel.mode in ("nova", "both"):
         host = b"#define NOVA\n" + host
-    flags = OPTIONS if kernel.mode == "c" else OPTIONS + WIDE
+    flags = OPTIONS if kernel.mode in ("c", "narrow") else OPTIONS + WIDE
     return build(folder, tool, kernel, sanitize, host, object_flags=flags)
 
 
