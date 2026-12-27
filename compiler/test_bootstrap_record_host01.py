@@ -15,7 +15,7 @@ class RecordHost(TestCase):
         with tempfile.TemporaryDirectory() as work:
             folder = Path(work) / "host"
             cmd = [sys.executable, "-S"]
-            sp.run([*cmd, "record_host.py", folder], cwd=LIB, check=True, stdout=sp.PIPE, timeout=180)
+            sp.run([*cmd, "emit_host.py", folder, "--extended-fields"], cwd=LIB, check=True, stdout=sp.PIPE, timeout=180)
             data = sp.check_output([*cmd, "-c", r"""
 import json
 from record_fields import Reference, PAIR, TWO

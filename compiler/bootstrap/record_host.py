@@ -3,14 +3,11 @@
 from argparse import ArgumentParser
 from pathlib import Path
 
-import record_patch
-import whole_host
+import emit_host
 
 
 def build(folder, cc="gcc", sanitize=False):
-    return whole_host.build(folder, cc, sanitize, guards=True, snapshots=True, members=True,
-                            parameters=True, indexed=True, elements=True, results=True,
-                            values=True, receiver_profile=record_patch.ordered)
+    return emit_host.build(folder, cc, sanitize, extended_fields=True)
 
 
 if __name__ == "__main__":
