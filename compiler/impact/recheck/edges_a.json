@@ -1,0 +1,43 @@
+[
+  {
+    "name": "a_rotate_formals",
+    "before": "fn pack(a: usize, b: usize, c: usize) -> usize {\n    return a * 16 + b * 4 + c\n}\nfn code(x: usize) -> usize {\n    return pack(x, x, 0)\n}\nfn left(x: usize) -> usize {\n    return code(x)\n}\nfn right(x: usize) -> usize {\n    return pack(x, x, x)\n}\n",
+    "after": "fn pack(c: usize, a: usize, b: usize) -> usize {\n    return a * 16 + b * 4 + c\n}\nfn code(x: usize) -> usize {\n    return pack(x, x, 0)\n}\nfn left(x: usize) -> usize {\n    return code(x)\n}\nfn right(x: usize) -> usize {\n    return pack(x, x, x)\n}\n",
+    "changed": [
+      "left"
+    ]
+  },
+  {
+    "name": "a_reverse_chain",
+    "before": "fn low(t: usize) -> usize {\n    return t + 2\n}\nfn high(t: usize) -> usize {\n    return low(t) * 2\n}\nfn left(x: usize) -> usize {\n    return low(x)\n}\nfn right(x: usize) -> usize {\n    return high(x)\n}\n",
+    "after": "fn low(t: usize) -> usize {\n    return high(t) + 2\n}\nfn high(t: usize) -> usize {\n    return t * 2\n}\nfn left(x: usize) -> usize {\n    return low(x)\n}\nfn right(x: usize) -> usize {\n    return high(x)\n}\n",
+    "changed": [
+      "left",
+      "right"
+    ]
+  },
+  {
+    "name": "a_replace_guard",
+    "before": "fn right(x: usize) -> usize {\n    return x * 2\n}\nfn left(x: usize) -> usize {\n    return select(x) + 1\n}\nfn select(t: usize) -> usize {\n    if t < limit(t) {\n        return t\n    }\n    return 32\n}\nfn limit(t: usize) -> usize {\n    return t + 1\n}\n",
+    "after": "fn right(x: usize) -> usize {\n    return x * 2\n}\nfn left(x: usize) -> usize {\n    return select(x) + 1\n}\nfn select(t: usize) -> usize {\n    if t < bound(t) {\n        return t\n    }\n    return 32\n}\nfn bound(t: usize) -> usize {\n    return 15\n}\n",
+    "changed": [
+      "left"
+    ]
+  },
+  {
+    "name": "a_swap_nested_calls",
+    "before": "fn shift(t: usize) -> usize {\n    return t + 1\n}\nfn scale(t: usize) -> usize {\n    return t * 3\n}\nfn combine(t: usize) -> usize {\n    let v = scale(shift(t))\n    return v + scale(t)\n}\nfn left(x: usize) -> usize {\n    return scale(x) + shift(x)\n}\nfn right(x: usize) -> usize {\n    return combine(x)\n}\n",
+    "after": "fn shift(t: usize) -> usize {\n    return t + 1\n}\nfn scale(t: usize) -> usize {\n    return t * 3\n}\nfn combine(t: usize) -> usize {\n    let v = shift(scale(t))\n    return v + scale(t)\n}\nfn left(x: usize) -> usize {\n    return scale(x) + shift(x)\n}\nfn right(x: usize) -> usize {\n    return combine(x)\n}\n",
+    "changed": [
+      "right"
+    ]
+  },
+  {
+    "name": "a_shared_leaf",
+    "before": "fn score(t: usize) -> usize {\n    if t == 16 {\n        return 2\n    }\n    return 1\n}\nfn near(t: usize) -> usize {\n    return score(t)\n}\nfn far(t: usize) -> usize {\n    return score(t + 1)\n}\nfn both(t: usize) -> usize {\n    return near(t) + far(t)\n}\nfn left(x: usize) -> usize {\n    return both(x)\n}\nfn right(x: usize) -> usize {\n    return near(x)\n}\n",
+    "after": "fn score(t: usize) -> usize {\n    if t == 16 {\n        return 3\n    }\n    return 1\n}\nfn near(t: usize) -> usize {\n    return score(t)\n}\nfn far(t: usize) -> usize {\n    return score(t + 1)\n}\nfn both(t: usize) -> usize {\n    return near(t) + far(t)\n}\nfn left(x: usize) -> usize {\n    return both(x)\n}\nfn right(x: usize) -> usize {\n    return near(x)\n}\n",
+    "changed": [
+      "left"
+    ]
+  }
+]
