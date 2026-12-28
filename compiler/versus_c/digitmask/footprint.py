@@ -53,8 +53,8 @@ def collect():
 
 def check(data,runs):
     assert data["command"]==DUMP and data["objdump"] and stamp(data["rows"])==data["checksum"]
-    assert len(data["rows"])==12
     expected = {(cc,t,m) for cc in rt.CC for t,m in timing.sources()}
+    assert len(data["rows"]) == len(expected)
     print("cc task mode object_text all gather vperm")
     for row in data["rows"]:
         key = tuple(row[k] for k in ("cc","task","mode"))

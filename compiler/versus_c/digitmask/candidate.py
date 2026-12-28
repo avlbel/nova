@@ -23,9 +23,20 @@ def compiler(mode):
             yield
 
 
+def mask_prefix(data, take, count, groups):
+    return [
+        "for (size_t nv_i=0;nv_i<nv_stop;++nv_i) {",
+        f"const int32_t nv_take=({take});",
+        f"{count}+=(size_t)nv_take;",
+        *(f"nv_total_{i}+=({data}[nv_i].f_{g.field} & -nv_take);"
+          for i, g in enumerate(groups)),
+        "}",
+    ]
+
+
 # Based on digits01.lower in 82a5ceb5. The prototype only changes the
 # construction of the second loop in the closed arm. Do not edit emitted C.
-def lower(ir, f):
+def lower(ir, f, *, closed_scan=mask_prefix):
     source, count, loop, (lhs, op, rhs), groups = match(ir)
     # With k < R pairs the absolute sum is at most k * 2**31.
     # After k hits |high| <= ceil(abs(sum)/R) <= k*(2**31/R).
@@ -105,14 +116,7 @@ def lower(ir, f):
     ]
     # Closed intervals no longer need per-step signed remainders.
     # Only checked record fields, no expression evaluation on the untaken path.
-    closed = [
-        "for (size_t nv_i=0;nv_i<nv_stop;++nv_i) {",
-        f"const int32_t nv_take=({take});",
-        f"v_{count.tag}+=(size_t)nv_take;",
-        *(f"nv_total_{i}+=({data}[nv_i].f_{g.field} & -nv_take);"
-          for i, g in enumerate(groups)),
-        "}",
-    ]
+    closed = closed_scan(data, take, f"v_{count.tag}", groups)
     second = [f"if ({open_digit}) {{", *scan(partial), "} else {", *closed, "}"]
     code = [
         *f.lines[:start],
