@@ -57,6 +57,9 @@ with experiment():
                        for row in rt.schedule(seed))
         assert runs=={(*key,i):16 for key in refs for i in (0,1)}
     old = {key:(.90 if key[3]!=key[4] else 1., 32768, 1) for key in refs}
+    other = old.copy()
+    other["gcc","S","random","local","local"] = 1., 32768, 32769
+    assert not report.gates("gcc","S",[old,other])["pass_peak"]
     bad = old.copy()
     for cc,t,ref,target in (("gcc","S","mask","pass_mask"), ("clang","T","window","pass_window")):
         key = cc,t,"grouped","local",ref

@@ -20,9 +20,10 @@ def gates(cc, task, cells):
     window = max(ratios("local", "window"))
     c = max(ratios("local", "c"))
     wide = max(ratios("local", "wide"))
-    peak = max(s[cc, task, order, "local", ref][1]
+    peak = max(s[cc, task, order, app, ref][i]
                for s in cells for order in rt.native.ORDERS
-               for app, ref in trial.PAIRS if app == "local")
+               for app, ref in trial.PAIRS
+               for i, mode in enumerate((app, ref), 1) if mode == "local")
     controls = [r for mode in ("c", "window", "local") for r in ratios(mode, mode)]
     noisy = sum(not .95 <= r <= 1.05 for r in controls)
     return dict(mask=mask, window=window, c=c, wide=wide, peak=peak, noisy=noisy,
