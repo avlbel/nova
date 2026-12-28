@@ -120,7 +120,6 @@ def profiles():
 def profile_inputs():
     import array_cli
     import array_examples
-    import emit_check
     import method_cli
     import method_examples
     import record_cli
@@ -137,7 +136,7 @@ def profile_inputs():
             for i, source in enumerate(examples.shapes(n), 1):
                 texts[f"{key}Form{i}_{n}"] = source.encode()
         texts[key + "Module"] = build.module().encode()
-    assert list(texts)[11] == "emit" and texts["emit"] == emit_check.program().encode()
+    assert list(texts)[11] == "emit" and texts["emit"] == node_study.measured_generator().encode()
     assert len(set(texts.values())) == len(texts) == 115
     return texts
 
@@ -166,6 +165,8 @@ def direct_inputs():
     texts["directModule"] = direct_cli.module().encode()
     prior = {"bind_check": "binder", "order_check": "order", "program_check": "program"}
     for name, source in direct_sites.modules():
+        if name == "local_check":
+            source = node_study.measured_generator(locals_only=True)
         raw = source.encode()
         if name in prior:
             assert raw == texts[prior.pop(name)]

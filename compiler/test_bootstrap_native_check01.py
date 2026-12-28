@@ -21,6 +21,13 @@ class NativeProfile(TestCase):
             self.assertEqual(check.read_bytes(), original)
             for source, status in (
                 (b"fn f()->i32{return 1}", 0),
+                (b"fn f(s:String,l:usize,h:usize)->usize{return s.slice_bytes(l,h).byte(0)}", 2),
+                (b"fn f(s:String,h:usize)->usize{return s.slice_bytes(true,h).byte(0)}", 2),
+                (b"fn f(s:String,l:usize,h:usize)->usize{"
+                 b"return s.slice_bytes(l,h).slice_bytes(0,1).byte_len}", 2),
+                (b"fn f(s:String,l:usize,h:usize)->usize{return s.slice_bytes(l,h).len}", 0),
+                (b"fn f(s:String,l:usize,h:usize)->usize{return s.slice_bytes(l,h).byte_len}", 0),
+                (b"fn f(s:String,l:usize,h:usize)->usize{let t=s.slice_bytes(l,h)\nreturn t.byte(0)}", 0),
                 (b"fn f(", 2),
                 (b"fn f(){f()}", 2),
                 (b"fn f()->usize{return false}", 2),
