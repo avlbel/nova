@@ -255,6 +255,12 @@ class Compiler:
             raise Error(self.fns[k][0], "missing return")
         return f
 
+    def _store_function(self, k, params, ret, body, plan):
+        """Emit the compact Store body independently of the checked fallback."""
+        local = Function(self, k, params, ret, plan)
+        local.block(body, set())
+        return local
+
     def _store_plan(self, k):
         """One choice per checked function for both IR and C emission."""
         if not self.compact:
@@ -335,8 +341,7 @@ class Compiler:
             writer = string_output(params, body, ret, self.fns)
         checks = list(guards) if guards and f.fast else []
         if plan:
-            local = Function(self, k, params, ret, plan)
-            local.block(body, set())
+            local = self._store_function(k, params, ret, body, plan)
             checks.extend(f"v_{x} <= UINT32_MAX" for x in plan.bounds)
             if plan.capacity_guard:
                 checks.append(plan.capacity_guard)
