@@ -1,0 +1,454 @@
+{
+ "builds": [
+  {
+   "binary": "59289c501a152776d49e4806a46f36d44fba489411b9c6b7f1f3410772d8fc5e",
+   "cc": "gcc",
+   "checks": 2391,
+   "elf_bytes": 16936,
+   "emit_ns": 0,
+   "generated": [
+    "9238be864e9dbbe036705b15d405ad0aa047c4aaceab9c3603dcb446e9ea99fa"
+   ],
+   "host": "32db5260047a3121786b42fe1955adbf0bc0c549a4f30c94010114f80d647416",
+   "layout": "",
+   "mode": "c",
+   "object_ns": 74018245,
+   "sources": [
+    "9238be864e9dbbe036705b15d405ad0aa047c4aaceab9c3603dcb446e9ea99fa"
+   ],
+   "task": "queue",
+   "text_bytes": 4854,
+   "total_ns": 133825198
+  },
+  {
+   "binary": "9213ad7f2fad6ec119e30c969f661eec62e319efed47d4b1bd0e327e3d1a1584",
+   "cc": "gcc",
+   "checks": 2391,
+   "elf_bytes": 21168,
+   "emit_ns": 4147785,
+   "generated": [
+    "c338df86d7a8f8b195c2521547a35cd5b1a2d8cdbdbc70a5945a2a0393a685ff"
+   ],
+   "host": "32db5260047a3121786b42fe1955adbf0bc0c549a4f30c94010114f80d647416",
+   "layout": "",
+   "mode": "regular",
+   "object_ns": 142337478,
+   "sources": [
+    "11105399ad57e4d2ce9df53ff2749701f005dec6bcb212e1996e67bb7e73a630"
+   ],
+   "task": "queue",
+   "text_bytes": 6852,
+   "total_ns": 216104657
+  },
+  {
+   "binary": "eb4df276c40062ff81b20c0308d343a6c6581b533cc34bdbd867a796aeb1eceb",
+   "cc": "gcc",
+   "checks": 2391,
+   "elf_bytes": 21264,
+   "emit_ns": 7965812,
+   "generated": [
+    "38d631377b189efa2e45a4c8ca09d6aa3d61ff7717feaf49a4d2de929f3141e4"
+   ],
+   "host": "32db5260047a3121786b42fe1955adbf0bc0c549a4f30c94010114f80d647416",
+   "layout": "Local",
+   "mode": "local",
+   "object_ns": 241909022,
+   "sources": [
+    "11105399ad57e4d2ce9df53ff2749701f005dec6bcb212e1996e67bb7e73a630"
+   ],
+   "task": "queue",
+   "text_bytes": 9341,
+   "total_ns": 302898331
+  },
+  {
+   "binary": "ec2047c645bd7eb038666c438bc8b77f2577b1cd61f0d29b6bbc13eb7c1d7bf6",
+   "cc": "gcc",
+   "checks": 2391,
+   "elf_bytes": 21264,
+   "emit_ns": 7957790,
+   "generated": [
+    "cc04f616751391afbfe52118cb00f5cc9df4311ff27c6fbaf1d3f0935b70e38f"
+   ],
+   "host": "32db5260047a3121786b42fe1955adbf0bc0c549a4f30c94010114f80d647416",
+   "layout": "Birth",
+   "mode": "birth",
+   "object_ns": 207651189,
+   "sources": [
+    "11105399ad57e4d2ce9df53ff2749701f005dec6bcb212e1996e67bb7e73a630"
+   ],
+   "task": "queue",
+   "text_bytes": 9205,
+   "total_ns": 269451934
+  },
+  {
+   "binary": "0b87524cbf54b75db71e9f62e19e5afbf09fb5b96e7d2a6f08d5581f8f792446",
+   "cc": "gcc",
+   "checks": 2391,
+   "elf_bytes": 21272,
+   "emit_ns": 7462812,
+   "generated": [
+    "9bdca2ff2679691282e4652f70903c5d06cf8603f76a1af91becbd740cccf7a7"
+   ],
+   "host": "32db5260047a3121786b42fe1955adbf0bc0c549a4f30c94010114f80d647416",
+   "layout": "Birth48",
+   "mode": "packed",
+   "object_ns": 226577825,
+   "sources": [
+    "11105399ad57e4d2ce9df53ff2749701f005dec6bcb212e1996e67bb7e73a630"
+   ],
+   "task": "queue",
+   "text_bytes": 9706,
+   "total_ns": 293734469
+  },
+  {
+   "binary": "2e4859147cf6cd6c3628b692a082824ee5e20caacaf6e2a9efb2033900355205",
+   "cc": "gcc",
+   "checks": 2391,
+   "elf_bytes": 16984,
+   "emit_ns": 4207424,
+   "generated": [
+    "400c33d86a3e555488f04463f1901c86c6f1201300d3ce1318423702415f183a"
+   ],
+   "host": "32db5260047a3121786b42fe1955adbf0bc0c549a4f30c94010114f80d647416",
+   "layout": "",
+   "mode": "array",
+   "object_ns": 95349526,
+   "sources": [
+    "efb3626aa9021ee8c0ba721b3a98df86118861d8a10caa5c31927cff4f391ef1"
+   ],
+   "task": "queue",
+   "text_bytes": 6108,
+   "total_ns": 153509321
+  },
+  {
+   "binary": "fbd1f8ca314a01aef2f6115cb009df473db8f3ba5b46ad67b0ffe753f8f932e8",
+   "cc": "gcc",
+   "checks": 2391,
+   "elf_bytes": 21264,
+   "emit_ns": 6742163,
+   "generated": [
+    "000a379e9550d2905c6e4f3b8df71683fe06a804f1bb55222dafe3d99f7f2800"
+   ],
+   "host": "32db5260047a3121786b42fe1955adbf0bc0c549a4f30c94010114f80d647416",
+   "layout": "",
+   "mode": "pool",
+   "object_ns": 171054842,
+   "sources": [
+    "d1509adc4c65b8739e8565fcace3b4567369ffab02c410e51e63a7c315d69dd9"
+   ],
+   "task": "queue",
+   "text_bytes": 9223,
+   "total_ns": 226061966
+  },
+  {
+   "binary": "e3bb12fa65c7df484b37b5ac97fd44e86ed3319d2b624584a1b267c52b470af9",
+   "cc": "gcc",
+   "checks": 2380,
+   "divisions": {},
+   "elf_bytes": 21576,
+   "emit_ns": 0,
+   "generated": [],
+   "mode": "cpp",
+   "object_ns": 300445206,
+   "sources": [
+    "1093346374e26aa82d196e47097cc1eccc76230f08ddcde3c412a3bd7e98ee57"
+   ],
+   "task": "queue",
+   "text_bytes": 8626,
+   "total_ns": 399382226
+  },
+  {
+   "binary": "439030c1f5527c9d12bcbf9584597ae5a8a5603588178940c97e88971b747c9c",
+   "cc": "gcc",
+   "checks": 2380,
+   "divisions": {},
+   "elf_bytes": 12353056,
+   "emit_ns": 0,
+   "generated": [],
+   "mode": "rust",
+   "object_ns": 480435083,
+   "sources": [
+    "6d19bbc627138387e7ccb96c7a31642dd27d445ef771423ade2d5c6db534bd6d"
+   ],
+   "task": "queue",
+   "text_bytes": 990575,
+   "total_ns": 721221280
+  },
+  {
+   "binary": "a1893180ea4a87e815ef02fe4488815af0c314ab585ecf09ed48116fc8e9c077",
+   "cc": "gcc",
+   "checks": 2380,
+   "divisions": {},
+   "elf_bytes": 23328,
+   "emit_ns": 0,
+   "generated": [
+    "47f5e4395ec22042510629007a3c6d5632f1ab03420816dcfc384cdb76441fae",
+    "864eafaf4f3907bf43280860d0237a3ee9e91df3c9d5eb2937c8a663574cd98d"
+   ],
+   "mode": "goose",
+   "object_ns": 245584574,
+   "sources": [
+    "2e66851080db5ec9d0b89e03026a051c35e6ddebc9a1f71cea755fd1b931ac65"
+   ],
+   "task": "queue",
+   "text_bytes": 12953,
+   "total_ns": 304356684
+  },
+  {
+   "binary": "340550b6c8687ef20dd173f25fadbbfc61ee64cc04e426aaaa694410d62c59cc",
+   "cc": "gcc",
+   "checks": 2380,
+   "divisions": {},
+   "elf_bytes": 458328,
+   "emit_ns": 0,
+   "generated": [],
+   "mode": "safe",
+   "object_ns": 7821869740,
+   "sources": [
+    "1626ece9e22340ed19968dc2924fe1a448bcc2d18061f6d1f1c7d1f19fdacffb"
+   ],
+   "task": "queue",
+   "text_bytes": 406218,
+   "total_ns": 7897302323
+  },
+  {
+   "binary": "8f3984e1fb365b7e3f99d8938d69be7d214b72cc701bdfcb882e577b0a5b56e1",
+   "cc": "gcc",
+   "checks": 2380,
+   "divisions": {},
+   "elf_bytes": 405080,
+   "emit_ns": 0,
+   "generated": [],
+   "mode": "fast",
+   "object_ns": 6734508719,
+   "sources": [
+    "1626ece9e22340ed19968dc2924fe1a448bcc2d18061f6d1f1c7d1f19fdacffb"
+   ],
+   "task": "queue",
+   "text_bytes": 357801,
+   "total_ns": 6808538763
+  },
+  {
+   "binary": "d279b5915a29e1123994743b42ea1001cb4bc625b2f1a7bbfb139722177a7856",
+   "cc": "gcc",
+   "checks": 2380,
+   "divisions": {},
+   "elf_bytes": 328112,
+   "emit_ns": 0,
+   "generated": [
+    "d1d9a15c3a37b9661269ce1572aae9053192131bc17071be09da3794e35cecd6"
+   ],
+   "mode": "blood",
+   "object_ns": 3983368554,
+   "sources": [
+    "8d5f2b9fe42600e97736a31e57fa4db76c7c59974ab0813678c9f9a5b6b9cf2b"
+   ],
+   "task": "queue",
+   "text_bytes": 195387,
+   "total_ns": 4080875752
+  },
+  {
+   "binary": "72fc0857ce7006323e48399e491324fea9c16f0c5d2d395eb80a00e4a592b262",
+   "cc": "gcc",
+   "checks": 1980,
+   "divisions": {},
+   "elf_bytes": 5489944,
+   "emit_ns": 0,
+   "generated": [
+    "13d4658ea55bc9ab63720cb0ed373fc059b9784a949cc42cd1c3e6e91a8eb900"
+   ],
+   "mode": "zed",
+   "object_ns": 373635044,
+   "sources": [
+    "d6c0bdbdee05c40d59efe48d1730b3bdb7bada4b49c7db1eb4c6ec65ebdfa905"
+   ],
+   "task": "queue",
+   "text_bytes": 2387071,
+   "total_ns": 580372008
+  },
+  {
+   "binary": "6582d3127881d7f2b73fdd5d64b7995ba017592dff456e4782f0b7ff8a3de632",
+   "cc": "clang",
+   "checks": 2391,
+   "elf_bytes": 16848,
+   "emit_ns": 0,
+   "generated": [
+    "9238be864e9dbbe036705b15d405ad0aa047c4aaceab9c3603dcb446e9ea99fa"
+   ],
+   "host": "32db5260047a3121786b42fe1955adbf0bc0c549a4f30c94010114f80d647416",
+   "layout": "",
+   "mode": "c",
+   "object_ns": 91910800,
+   "sources": [
+    "9238be864e9dbbe036705b15d405ad0aa047c4aaceab9c3603dcb446e9ea99fa"
+   ],
+   "task": "queue",
+   "text_bytes": 4476,
+   "total_ns": 206863406
+  },
+  {
+   "binary": "a9b24edb52b7a8178bafe5bd76cba177b7c0e3e242d0992eb2f3e68e7873a580",
+   "cc": "clang",
+   "checks": 2391,
+   "elf_bytes": 21248,
+   "emit_ns": 4089007,
+   "generated": [
+    "c338df86d7a8f8b195c2521547a35cd5b1a2d8cdbdbc70a5945a2a0393a685ff"
+   ],
+   "host": "32db5260047a3121786b42fe1955adbf0bc0c549a4f30c94010114f80d647416",
+   "layout": "",
+   "mode": "regular",
+   "object_ns": 129245389,
+   "sources": [
+    "11105399ad57e4d2ce9df53ff2749701f005dec6bcb212e1996e67bb7e73a630"
+   ],
+   "task": "queue",
+   "text_bytes": 7198,
+   "total_ns": 248372300
+  },
+  {
+   "binary": "b8e75cb18b6025828a0cb121c94d872b99c0cfd659382d35a4d52db622bc0421",
+   "cc": "clang",
+   "checks": 2391,
+   "elf_bytes": 21376,
+   "emit_ns": 10108729,
+   "generated": [
+    "38d631377b189efa2e45a4c8ca09d6aa3d61ff7717feaf49a4d2de929f3141e4"
+   ],
+   "host": "32db5260047a3121786b42fe1955adbf0bc0c549a4f30c94010114f80d647416",
+   "layout": "Local",
+   "mode": "local",
+   "object_ns": 221190877,
+   "sources": [
+    "11105399ad57e4d2ce9df53ff2749701f005dec6bcb212e1996e67bb7e73a630"
+   ],
+   "task": "queue",
+   "text_bytes": 9543,
+   "total_ns": 397236444
+  },
+  {
+   "binary": "5df05ecffc4a7218a85294de49563986191edb148d6180c3bc9c9d9b9835d01f",
+   "cc": "clang",
+   "checks": 2391,
+   "elf_bytes": 21376,
+   "emit_ns": 13205008,
+   "generated": [
+    "cc04f616751391afbfe52118cb00f5cc9df4311ff27c6fbaf1d3f0935b70e38f"
+   ],
+   "host": "32db5260047a3121786b42fe1955adbf0bc0c549a4f30c94010114f80d647416",
+   "layout": "Birth",
+   "mode": "birth",
+   "object_ns": 233920292,
+   "sources": [
+    "11105399ad57e4d2ce9df53ff2749701f005dec6bcb212e1996e67bb7e73a630"
+   ],
+   "task": "queue",
+   "text_bytes": 9434,
+   "total_ns": 347465416
+  },
+  {
+   "binary": "54f4f8f7088c78abede3934eebe0168a01fcb23725e05ae9b03d1d0751298310",
+   "cc": "clang",
+   "checks": 2391,
+   "elf_bytes": 21384,
+   "emit_ns": 11487287,
+   "generated": [
+    "9bdca2ff2679691282e4652f70903c5d06cf8603f76a1af91becbd740cccf7a7"
+   ],
+   "host": "32db5260047a3121786b42fe1955adbf0bc0c549a4f30c94010114f80d647416",
+   "layout": "Birth48",
+   "mode": "packed",
+   "object_ns": 225705402,
+   "sources": [
+    "11105399ad57e4d2ce9df53ff2749701f005dec6bcb212e1996e67bb7e73a630"
+   ],
+   "task": "queue",
+   "text_bytes": 9142,
+   "total_ns": 329192103
+  },
+  {
+   "binary": "dec1f7420c461f9f1c93e300fed4eff1fc38085c29ef19aace08939855eacf8c",
+   "cc": "clang",
+   "checks": 2391,
+   "elf_bytes": 17072,
+   "emit_ns": 5417762,
+   "generated": [
+    "400c33d86a3e555488f04463f1901c86c6f1201300d3ce1318423702415f183a"
+   ],
+   "host": "32db5260047a3121786b42fe1955adbf0bc0c549a4f30c94010114f80d647416",
+   "layout": "",
+   "mode": "array",
+   "object_ns": 120095143,
+   "sources": [
+    "efb3626aa9021ee8c0ba721b3a98df86118861d8a10caa5c31927cff4f391ef1"
+   ],
+   "task": "queue",
+   "text_bytes": 5977,
+   "total_ns": 236250828
+  },
+  {
+   "binary": "e73d1c2640d76cb629a6a0c4336e6a5860fdae56cb934953767bbe6e40e9b489",
+   "cc": "clang",
+   "checks": 2391,
+   "elf_bytes": 21192,
+   "emit_ns": 5344341,
+   "generated": [
+    "000a379e9550d2905c6e4f3b8df71683fe06a804f1bb55222dafe3d99f7f2800"
+   ],
+   "host": "32db5260047a3121786b42fe1955adbf0bc0c549a4f30c94010114f80d647416",
+   "layout": "",
+   "mode": "pool",
+   "object_ns": 168021171,
+   "sources": [
+    "d1509adc4c65b8739e8565fcace3b4567369ffab02c410e51e63a7c315d69dd9"
+   ],
+   "task": "queue",
+   "text_bytes": 8521,
+   "total_ns": 286198693
+  }
+ ],
+ "env": {
+  "cpu": [
+   "model name\t: AMD EPYC 9V74 80-Core Processor",
+   "flags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext cpuid_fault vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr arat npt nrip_save tsc_scale vmcb_clean flushbyasid pausefilter pfthreshold v_vmsave_vmload avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm arch_capabilities"
+  ],
+  "cpus": [
+   0
+  ],
+  "flags": [
+   "-O3",
+   "-march=native"
+  ],
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "runtime": "68e671be90b8c96d81122e7fe2576dee54762dcc43ad90b7869bf80127d1046c",
+  "sources": {
+   "../../compiler01.py": "ba119414517ffde52cb5150c25121b496ffee03fe335dfc0761704ae52261370",
+   "../common.h": "25ea51e9775d9821e9efef6b483a0e77357bf3aaaa0957ec3d66803b75444f2b",
+   "../divcall/lower.py": "cb9151cc6f97831946ec216e0daa1b27e4ce945c67240fe9ac9af6dd0e190539",
+   "../links.h": "7279b60530088fb4c707224c7c81985a82301155ba0f83b19e10ae733021b1bd",
+   "build.py": "d6fa6d3068c08f7eb84c7bcc2f7937821cf3e16e5e95d91b31c328045921fbdc",
+   "check_zb.py": "abc223bcd6d4cea08d72f2dce41401ee173e7f67f7730361b4200e5da3d12271",
+   "driver.c": "1f38d2e06284a0362a979e592fa548c13daa65c057f5d489b7defaa37fa2e606",
+   "inputs.py": "14c87011d568aaedf1d2d2ec84fe97a487e28a5c0bf2a53dd3ca534db72d40fe",
+   "measure.py": "34ca5fff2091a6b6da688aa11477b6cc3585d03ae38ae64aa8c78c9070fad479",
+   "prepare.py": "ffe0ed344e61f5297f6807bd6b901803ac797904b6fce550a18e7a3e52eddeec",
+   "zb.c": "0d2fd12c16e58260888ec44b1c118b5c9124f3353afce8835a97fb553b243c10"
+  },
+  "tools": {
+   "blood": "blood 0.0.25 (store vintage #e480e909)",
+   "clang": "Debian clang version 19.1.7 (3+b1)",
+   "g++": "g++ (Debian 14.2.0-19) 14.2.0",
+   "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+   "goose": "goose v2026.6 (runtime 7dae532b125a)",
+   "rustc": "rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)",
+   "zedc": "zedc 0.9.0",
+   "zig": "0.17.1"
+  }
+ },
+ "scripts": [
+  "84d4ffb447be35327b0875a7e4b1438577a8ec8582963de99dab17e3d7e405ea",
+  "0ecc60c69dbd6b91a9f9d7e715bf0910e24e8ed1695e4e0d971d6843ee16b740"
+ ],
+ "seed": 28195
+}
