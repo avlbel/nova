@@ -43,6 +43,8 @@ def screen(groups):
 def report(directories, details=False):
     results = defaultdict(list)
     costs = defaultdict(list)
+    by_key = defaultdict(list)
+    candidate_peak = 0
     measurements, peak = 0,0
     for directory,seed in zip(directories,SEEDS,strict=True):
         groups = replay(directory,seed)
@@ -52,6 +54,10 @@ def report(directories, details=False):
             peak = max(peak,*memory,*control)
             measurements += len(ratios)
             q1,cent,q3 = quantiles(ratios,method="inclusive")
+            if right=="scale":
+                candidate_peak = max(candidate_peak,*memory)
+            if (left,right)==("fallback","goose"):
+                by_key[key].append(cent)
             by_flip = [median(r for r,_,flag,_,_,_ in entries if flag==i) for i in (0,1)]
             if details:
                 print(seed,cc,t,key,left,right,
@@ -61,7 +67,9 @@ def report(directories, details=False):
         for row in native.read(directory/"builds.csv"):
             costs[row["cc"],row["mode"]].append((int(row["size"]),int(row["ns"])/1e6,
                                                  int(row["child_ns"])/1e6))
-    print("pairs",measurements,"peak KiB",peak)
+    print("pairs",measurements,"peak KiB",peak,"scale",candidate_peak)
+    for k,v in sorted(by_key.items()):
+        print("goose/fallback",k,limits(v))
     for k,entries in sorted(results.items()):
         r,u,v,a,b=zip(*entries)
         print(*k,len(r),limits(r),"AB/BA",limits(u+v),"<=.95",sum(x<=.95 for x in r),

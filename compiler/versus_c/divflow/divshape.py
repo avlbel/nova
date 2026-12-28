@@ -95,13 +95,15 @@ def check(folder, task):
     for i in range(8):
         body = source.split(f"static gs_i64 client{i}_g(void *xs_g_data,")[1].split("\n}")[0]
         assert body.count("gs_divu_gen(") == 1 and body.count("gs_divu_q(") == 3
+        assert body.index("t4[0] = prev_g;") < body.index("gs_divu_gen(") < body.index("for (;;)")
         if not i:
             print(*(s for s in body.splitlines() if "gs_divu_" in s or "for (;;)" in s), sep="\n")
     (folder/"probe.c").write_text(PROBE)
     gcc("-std=gnu11", "probe.c", *foreign.LIBS, "-o", "probe")
-    table = sp.check_output([folder/"probe", "127", "128", "130"], text=True)
+    table = sp.check_output([folder/"probe", "127", "128", "130", "65520"], text=True)
     print("divisor magic more\n"+table, end="")
-    assert table.splitlines()[-1] == "130 0xfc0fc0fc0fc0fc10 7"
+    assert [int(r.split()[-1]) for r in table.splitlines()] == [70,7,7,79]
+    assert table.splitlines()[2] == "130 0xfc0fc0fc0fc0fc10 7"
     assert app("goose", args) == direct
     gcc("-std=gnu11", "-U__SIZEOF_INT128__", "-c", "work.c", "-o", "plain.o")
     assert app("fallback", ["plain.o" if a == "work.o" else a for a in args]) == direct
