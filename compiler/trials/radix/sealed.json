@@ -1,0 +1,608 @@
+{
+  "seed": 201750,
+  "files": {
+    "cases.py": "559c5ad22194fc287d75a8e4fc00d461d23d2d8d604e82fd0c17bf9eb87b39a5",
+    "contract.py": "2b9d3bdf3fcaa4d62f0d43c716ae4b9f8c2004fac687d37d84635430b86f208f",
+    "terminal.py": "4512aaef8e0243aaa9f840a893ee194b2bf50e735dff4512b30623c15d2f830a",
+    "judge.py": "4f3e50da5cdd5fe2450c59ff9fe67f4e145c87a11cca3445330ab393664b2090",
+    "observe.c": "2fede3139200a72c064468d42e16d519da4613ab064f8faab8d9a10643122717",
+    "native.py": "286ce728b0900d0c0f1a0898e8ffa8ab237b1d27b0ca330d75f7d9f5ee44dc7e",
+    "foreign.py": "dcf37559034e24c370d45b514b0210c3ca9848543437641271cd031c86c7bb7a",
+    "driver.c": "01704b58102872afef8dc7473f72053ff6a1faa8f94e1e456192adfe21121a4f",
+    "PLAN.md": "4730e073ee201d8a3efdc74b2aedb611c84f07e91d16148f87733a5d95dc2457",
+    "PROMPT.md": "5f8dfd6f8179f6661c723681aa1a6e3873f99a69edddf50ae4d0a97ec52ad72b",
+    "lock.py": "96f2e1a93ee9d40c58fcdc000ee0559e2dd9b355ad74cd798ae1cc2618019d1c",
+    "score.py": "49f449b51fe4ef2c81e666394d9f94def12e26761c3cb4a979440dc1f380f7bd",
+    "cost.py": "31f83d0d40b0ecd98cd819b344e950c3c1b1e5ebac1024dbed508c0bbfa3ae39",
+    "PROTOCOL.md": "8a09bc9bb0ec538370f70eaf975b0bb56b3bfd14104d36c434487cd88812c78f",
+    "controls.py": "1aa596bdd2d1fd213d21f347a871eb4699e25ba48d491f87650d0543e71ed2e9",
+    "check_score.py": "904d9d3dc9f1a30d44784a03abc6eefcd0a161580d894df93bc0f4e08838a7d4",
+    "check_native.py": "9028daf9b401325665f0a0997daafc10cb8310bb710fb174ae721d9ac385f7cb",
+    "check_foreign.py": "a27086db8c184094057dd29715a2410e80420c83419f08bf253c3a71ddbd4f0f"
+  },
+  "contracts": {
+    "S": "c1befd7f163203e4ebabc99631d68355e2c8f5be387ba2c5fc4f594da172523f",
+    "T": "c129047d97a1a084e5530dc302326ecb877731ccb282ca5ff1cfad60e89270b5"
+  },
+  "seats": {
+    "s00": {
+      "pair": 5,
+      "order": "TS",
+      "positions": false
+    },
+    "s01": {
+      "pair": 0,
+      "order": "ST",
+      "positions": false
+    },
+    "s02": {
+      "pair": 4,
+      "order": "ST",
+      "positions": false
+    },
+    "s03": {
+      "pair": 0,
+      "order": "ST",
+      "positions": true
+    },
+    "s04": {
+      "pair": 1,
+      "order": "TS",
+      "positions": true
+    },
+    "s05": {
+      "pair": 3,
+      "order": "TS",
+      "positions": false
+    },
+    "s06": {
+      "pair": 3,
+      "order": "TS",
+      "positions": true
+    },
+    "s07": {
+      "pair": 4,
+      "order": "ST",
+      "positions": true
+    },
+    "s08": {
+      "pair": 2,
+      "order": "ST",
+      "positions": false
+    },
+    "s09": {
+      "pair": 5,
+      "order": "TS",
+      "positions": true
+    },
+    "s10": {
+      "pair": 1,
+      "order": "TS",
+      "positions": false
+    },
+    "s11": {
+      "pair": 2,
+      "order": "ST",
+      "positions": true
+    },
+    "r00": {
+      "pair": 5,
+      "order": "TS",
+      "positions": false
+    },
+    "r01": {
+      "pair": 0,
+      "order": "ST",
+      "positions": false
+    },
+    "r02": {
+      "pair": 4,
+      "order": "ST",
+      "positions": false
+    },
+    "r03": {
+      "pair": 0,
+      "order": "ST",
+      "positions": true
+    },
+    "r04": {
+      "pair": 1,
+      "order": "TS",
+      "positions": true
+    },
+    "r05": {
+      "pair": 3,
+      "order": "TS",
+      "positions": false
+    },
+    "r06": {
+      "pair": 3,
+      "order": "TS",
+      "positions": true
+    },
+    "r07": {
+      "pair": 4,
+      "order": "ST",
+      "positions": true
+    },
+    "r08": {
+      "pair": 2,
+      "order": "ST",
+      "positions": false
+    },
+    "r09": {
+      "pair": 5,
+      "order": "TS",
+      "positions": true
+    },
+    "r10": {
+      "pair": 1,
+      "order": "TS",
+      "positions": false
+    },
+    "r11": {
+      "pair": 2,
+      "order": "ST",
+      "positions": true
+    }
+  },
+  "drafts": {
+    "407d7aa852463d0b97f5b8d2896ed75bc102106413ede32bce79179487ba6ebf": {
+      "applied": false,
+      "reason": "same radix",
+      "operands": [
+        [
+          "22:42",
+          1048576
+        ],
+        [
+          "23:42",
+          524288
+        ],
+        [
+          "24:40",
+          1048576
+        ],
+        [
+          "25:31",
+          1048576
+        ]
+      ]
+    },
+    "f6862671a0b45b8a781d4d5ea15159999847be0e7795f7d5f95c22478349ee1c": {
+      "applied": false,
+      "reason": "same radix",
+      "operands": [
+        [
+          "28:43",
+          262144
+        ],
+        [
+          "29:44",
+          null
+        ],
+        [
+          "30:40",
+          262144
+        ],
+        [
+          "31:31",
+          524288
+        ]
+      ]
+    },
+    "3a446da896121260df37f9c8c9200d044dbf1ceb83be729373301a4e81abd71c": {
+      "applied": false,
+      "reason": "same radix",
+      "operands": [
+        [
+          "23:46",
+          1048576
+        ],
+        [
+          "24:46",
+          1048576
+        ],
+        [
+          "25:43",
+          524288
+        ],
+        [
+          "26:33",
+          1048576
+        ]
+      ]
+    },
+    "3e3d1a7bb4f43850bd73e320d226dbd7e29a7118dcf19f6203870c1e56b4f6a5": {
+      "applied": false,
+      "reason": "same radix",
+      "operands": [
+        [
+          "29:47",
+          262144
+        ],
+        [
+          "30:48",
+          null
+        ],
+        [
+          "31:43",
+          262144
+        ],
+        [
+          "32:33",
+          524288
+        ]
+      ]
+    },
+    "68504db21b5f5530f2019a74090fed3098a78efc68e847751a74d5616f773a62": {
+      "applied": false,
+      "reason": "same radix",
+      "operands": [
+        [
+          "24:42",
+          1048576
+        ],
+        [
+          "25:42",
+          1048576
+        ],
+        [
+          "26:40",
+          1048576
+        ],
+        [
+          "27:31",
+          524288
+        ]
+      ]
+    },
+    "4f25b5cfb9309451f76de8ba79753896d635636a912a590253a9e786897f9ed6": {
+      "applied": false,
+      "reason": "same radix",
+      "operands": [
+        [
+          "30:44",
+          null
+        ],
+        [
+          "31:43",
+          262144
+        ],
+        [
+          "32:40",
+          262144
+        ],
+        [
+          "33:31",
+          524288
+        ]
+      ]
+    },
+    "8ba8cd26f21ca6b4a5d62668d59aaefadd2eb8d7afc5f57ed14cc640e24b7d21": {
+      "applied": false,
+      "reason": "same radix",
+      "operands": [
+        [
+          "22:47",
+          524288
+        ],
+        [
+          "23:47",
+          1048576
+        ],
+        [
+          "24:43",
+          1048576
+        ],
+        [
+          "25:33",
+          1048576
+        ]
+      ]
+    },
+    "40f0e6447baf386ab257b1f6fc41da216701c4990690543b46786f923ad5152c": {
+      "applied": false,
+      "reason": "same radix",
+      "operands": [
+        [
+          "28:48",
+          524288
+        ],
+        [
+          "29:48",
+          262144
+        ],
+        [
+          "30:43",
+          262144
+        ],
+        [
+          "31:34",
+          null
+        ]
+      ]
+    },
+    "f035822b8ccc57eb93ea3b65063ea4017f8e5f3cc57d9ceaf7e4160cf0c66e64": {
+      "applied": false,
+      "reason": "same radix",
+      "operands": [
+        [
+          "23:39",
+          1048576
+        ],
+        [
+          "24:39",
+          524288
+        ],
+        [
+          "25:37",
+          1048576
+        ],
+        [
+          "26:29",
+          1048576
+        ]
+      ]
+    },
+    "790f60bd47564e770cfdd1e35466d19cb61cbeaa27ac1eae394f956e1cac5da9": {
+      "applied": false,
+      "reason": "same radix",
+      "operands": [
+        [
+          "29:40",
+          524288
+        ],
+        [
+          "30:41",
+          null
+        ],
+        [
+          "31:37",
+          262144
+        ],
+        [
+          "32:29",
+          262144
+        ]
+      ]
+    },
+    "4c4ce558ee632a2b9b771ddf17a321f25ac8f371b1c617e17f632f7ac8c0f094": {
+      "applied": false,
+      "reason": "same radix",
+      "operands": [
+        [
+          "24:49",
+          1048576
+        ],
+        [
+          "25:49",
+          1048576
+        ],
+        [
+          "26:49",
+          524288
+        ],
+        [
+          "27:37",
+          1048576
+        ]
+      ]
+    },
+    "b17eb4291ca8b420c5cba4a6d42a5e57beadd4726349fdf711836d8b031c22ae": {
+      "applied": false,
+      "reason": "same radix",
+      "operands": [
+        [
+          "30:50",
+          262144
+        ],
+        [
+          "31:50",
+          524288
+        ],
+        [
+          "32:49",
+          262144
+        ],
+        [
+          "33:38",
+          null
+        ]
+      ]
+    }
+  },
+  "correct": {
+    "S0": "6947895c6cea47de0a26054975a7ce75b770b00355c0a5dc113d420ec852b806",
+    "T0": "024c35143df48e2d190c16350247a9cab378fc8cef906fdcbcaf242c0064d7f5",
+    "S1": "6dac5fa45ba2505e6c64d852b9dacd81ced6b68ed9fbc737fcb335a7fb9508f7",
+    "T1": "b942059ac5fdf83f86921c251a341cec48a8561fc78705ef9c34b56fd7f52751",
+    "S2": "0dcbbbbfafdaec0c80e2ca087557a0df864636c49d5c9923594bce3db1073df5",
+    "T2": "5167aae2d0bbb57e6493077ea0e6451f2330988aff80b2ee8b9fef8f61b03f1d",
+    "S3": "1baf2ec264b37ebfb57d52d6d2818c34c0933583be237d5374bc7b8bc4ce0486",
+    "T3": "a8118d2310a10cfa9821bf6c059b2af87a3f0d414210459ac8ac7138ca1e6b24",
+    "S4": "641487564a7427fdaf9eabfeddc68c92a757395fb9faf5a6e3500971cea25eea",
+    "T4": "79656877248ff36c22c8170823ade9f7c726e1713ce1c527ba1e7c672396ddc8",
+    "S5": "39851baa2bc393cd1087c3a82caa7226bb8520a937876303f58e426bace2d37b",
+    "T5": "24bc16881e7da7cd179282e18c2e5a36431e96eb97faf50b6337dde59a4cedf8"
+  },
+  "cards": {
+    "s00S": "2e5e6467f0d79a741c7f2e286d8a3746578f23fb0bc52cbf613cb24e489472f3",
+    "s00T": "e5ec779cce89f44cd49b68bdc400d482494b884a06fbe3010890cb523c8ec746",
+    "s01S": "ce4f8141a120847fa6a12ff81f5f3135a7dcf8ae84f12f1ca9719788dd16dad8",
+    "s01T": "c7c00ecf7a9cd266e06195a4e913a2aa6757c2ea59b9385944c56f5ab828068f",
+    "s02S": "ce4f8141a120847fa6a12ff81f5f3135a7dcf8ae84f12f1ca9719788dd16dad8",
+    "s02T": "21213e5f7baa93a9bdce97a99eab3b4540a84f728d481dbaee2e8576fd75ecbe",
+    "s03S": "50d1e689b71e13dc94d4caeda76e2060924db903394ba8ee9cabd096b3559470",
+    "s03T": "fdfb54dcecd544705467a45273c4c9cb615fd2570348325fd346ab40d0500905",
+    "s04S": "9ef834cefdafba9969137818794e2f90e545e9bc94ecd9672eda4275efd5d4f0",
+    "s04T": "8ec031fcb2211d042015b90f6054703f308de394662e4392648a56386cde64ba",
+    "s05S": "610f12bddc5dc8c33e6ff53dcaacd0b4b959cf0c58e897d94a5b1a931595de4f",
+    "s05T": "1e17a1c5d2588ec4bdca897506c1e2d31db036629b0a39cd64943f6dbb795576",
+    "s06S": "a56baf83da27b274bc59a3e6287322f49fe2593b293031757d228d4bc053e682",
+    "s06T": "63bba9783db71508953ac65502620aa38aa7ee7a429b5d0d4e243d70cf334a6a",
+    "s07S": "d6ce7003c1f0cc439e1d82c04d4e99fd3bc5db66312bc3e354a6ce58ddf5e88f",
+    "s07T": "f30ba68474092682cb6aeeefbe4535995f73d0f1d3441b83913a83716d8a9b90",
+    "s08S": "fa76c53a05b78459a6aa61e1920e97c5ee1e9f3ef8282999a1bbc628f7ef842e",
+    "s08T": "a7ab7b9cd50095886dcee6a30d29eefdae131336486b8a73cca24b10b4e940da",
+    "s09S": "0b74f1c6bee6bfbb9f299b03a35f6784e356abfc3a05a4385281df243ca3152e",
+    "s09T": "1aa79cbc74e685f9bd2ca66c8e9b72f02f29dd460db1ceb7efd3cf6763a82eaf",
+    "s10S": "2e5e6467f0d79a741c7f2e286d8a3746578f23fb0bc52cbf613cb24e489472f3",
+    "s10T": "c7c00ecf7a9cd266e06195a4e913a2aa6757c2ea59b9385944c56f5ab828068f",
+    "s11S": "356d0cc8a8c3f2cc545801679dfab9875067a3478cfa449a27e8132a65fa69d3",
+    "s11T": "9cf4a86d4e6a62b8ed37e245146a5722e0ea57f9aa9a1a96f6338c7a4dd650c7"
+  },
+  "inputs": {
+    "201751": [
+      {
+        "task": "S",
+        "order": "random",
+        "n": 131072,
+        "count": 65536,
+        "h1": -982744,
+        "l1": -103910,
+        "h2": 0,
+        "l2": 0,
+        "inputs": "40b4602dffd65e68f912eddfb61e2027d431df825714d4d4668d3132d932a3db",
+        "outputs": "a5216753b0fdfb8f66e4eb5e576768159f9b0b4c710ac391c951ba37b0bc987c"
+      },
+      {
+        "task": "S",
+        "order": "grouped",
+        "n": 131072,
+        "count": 65536,
+        "h1": -982744,
+        "l1": -103910,
+        "h2": 0,
+        "l2": 0,
+        "inputs": "f79d8a1fb7bee3b16aedf3d4368f85e8c9eea8831dc302dd7589028b3ee2927e",
+        "outputs": "a5216753b0fdfb8f66e4eb5e576768159f9b0b4c710ac391c951ba37b0bc987c"
+      },
+      {
+        "task": "T",
+        "order": "random",
+        "n": 131072,
+        "count": 65536,
+        "h1": -1965489,
+        "l1": 158234,
+        "h2": 882305,
+        "l2": -93162,
+        "inputs": "4afbcddb15643ba999979bd2c68e48ad6102f1f2bbf19a864ad55bedda9c1e6b",
+        "outputs": "307095396f43085bf888735895288d2d173dec8422b1c736368efac06574fcd4"
+      },
+      {
+        "task": "T",
+        "order": "grouped",
+        "n": 131072,
+        "count": 65536,
+        "h1": -1965489,
+        "l1": 158234,
+        "h2": 882305,
+        "l2": -93162,
+        "inputs": "dcea3bf9d4836ddf835ebf32d10a107ee3f7425a3f516a7a40a2891d137ac4c4",
+        "outputs": "307095396f43085bf888735895288d2d173dec8422b1c736368efac06574fcd4"
+      }
+    ],
+    "201752": [
+      {
+        "task": "S",
+        "order": "random",
+        "n": 131072,
+        "count": 65536,
+        "h1": -446971,
+        "l1": 452015,
+        "h2": 0,
+        "l2": 0,
+        "inputs": "418b717cd5a18544648732d18004da4f5c7016fb5c8bd6e601924aa586aa8f2f",
+        "outputs": "344423c0c471aa06521a28a36ae640b105959d8dd71de05a7a71abfa0b3a7ef2"
+      },
+      {
+        "task": "S",
+        "order": "grouped",
+        "n": 131072,
+        "count": 65536,
+        "h1": -446971,
+        "l1": 452015,
+        "h2": 0,
+        "l2": 0,
+        "inputs": "97587cc496a1a2de0fedfa313a5bf79c72af3e854e1ab492a1d2a889781ea286",
+        "outputs": "344423c0c471aa06521a28a36ae640b105959d8dd71de05a7a71abfa0b3a7ef2"
+      },
+      {
+        "task": "T",
+        "order": "random",
+        "n": 131072,
+        "count": 65536,
+        "h1": -893941,
+        "l1": 189871,
+        "h2": -87629,
+        "l2": 105126,
+        "inputs": "54b542b2ea4de01eb5e2355bdf8f46913802843b97bd8131cc3c7b9a6c47f795",
+        "outputs": "24d5e8f0d1421ecc678523a20c3645a34674f4272b0f52702530a886aedc8a19"
+      },
+      {
+        "task": "T",
+        "order": "grouped",
+        "n": 131072,
+        "count": 65536,
+        "h1": -893941,
+        "l1": 189871,
+        "h2": -87629,
+        "l2": 105126,
+        "inputs": "7cbcab3586a3b4a034a95f14924a4b9cf2f6d151a8b6f5ed267ab8df39898859",
+        "outputs": "24d5e8f0d1421ecc678523a20c3645a34674f4272b0f52702530a886aedc8a19"
+      }
+    ],
+    "201753": [
+      {
+        "task": "S",
+        "order": "random",
+        "n": 131072,
+        "count": 65536,
+        "h1": 478337,
+        "l1": 141417,
+        "h2": 0,
+        "l2": 0,
+        "inputs": "615abf82f7a2c01f50782e2b8847f7cd7cbfdfc45bf9ce287842712ab15cac47",
+        "outputs": "13622bb700f16e85993088892aeaccdf94c6ebe11cb3ad4a84e54122e5884423"
+      },
+      {
+        "task": "S",
+        "order": "grouped",
+        "n": 131072,
+        "count": 65536,
+        "h1": 478337,
+        "l1": 141417,
+        "h2": 0,
+        "l2": 0,
+        "inputs": "eb82f14730bbe76296826b6c2e1687da196435c1bcc47216040a3a25319f6118",
+        "outputs": "13622bb700f16e85993088892aeaccdf94c6ebe11cb3ad4a84e54122e5884423"
+      },
+      {
+        "task": "T",
+        "order": "random",
+        "n": 131072,
+        "count": 65536,
+        "h1": 956675,
+        "l1": -120727,
+        "h2": -949192,
+        "l2": 2363,
+        "inputs": "254bdbce758dd076f376fda64a315e7327d770b260523e1ed8d4d803bf01fb81",
+        "outputs": "3a6d38fa834a0678fec31328e2874429a37b64d051b026104782d77329de0e56"
+      },
+      {
+        "task": "T",
+        "order": "grouped",
+        "n": 131072,
+        "count": 65536,
+        "h1": 956675,
+        "l1": -120727,
+        "h2": -949192,
+        "l2": 2363,
+        "inputs": "532130bd25bd6c09bcac833be065d252e9f8d994b70d9678f26ef6e5f1d9475d",
+        "outputs": "3a6d38fa834a0678fec31328e2874429a37b64d051b026104782d77329de0e56"
+      }
+    ]
+  },
+  "pilot": "e2ad4f9dc2ccf0174fab729e7274fecf75e8c2d27e5c0669ee475956a4099988"
+}
