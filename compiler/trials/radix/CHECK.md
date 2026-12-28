@@ -1,5 +1,21 @@
 # Скрытая проверка D134
 
+Исторический судья закреплён в sealed.json. Один искусственный контроль
+требует прежний отказ на 0524288. [С 82a5ceb5](../../versus_c/decimal/README.md)
+текущий компилятор распознаёт такое основание. Для этих двух команд
+судьи извлечь нужные файлы 238da392 отдельно. Из корня клона
+
+```sh
+out=$(mktemp -d)
+git archive 238da392 ':(glob)compiler/*.py' ':(glob)compiler/*.h' compiler/trials/radix | tar -xf - -C "$out"
+cd "$out/compiler/trials/radix"
+ulimit -c 0
+```
+
+В полном актуальном клоне для новой проверки использовать
+python3 -BS verify_gate.py --live value из compiler/versus_c/decimal.
+У фактических 24 сдач поведение не изменилось.
+
 Для воспроизведения из `compiler/trials/radix` на Linux x86-64 с Python 3.10+
 и GCC выполнить обе команды. Во второй сборке GCC инструментирует и код Nova,
 и драйвер через ASan/UBSan с запретом продолжения после ошибки.

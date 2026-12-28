@@ -69,9 +69,13 @@ def digits(ir, row, body):
         )
     require(x.tag == y.tag, "same summand")
     operands = (a, b, c, d)
-    if not all(i.op == "literal" and i.tag == a.tag for i in operands):
+    # The checked i32 operands retain their original decimal spelling in IR.
+    # Match the values used by C emission without folding any expressions.
+    if a.op != "literal":
         raise RadixMismatch(operands)
     radix = int(a.tag)
+    if not all(i.op == "literal" and int(i.tag) == radix for i in (b, c, d)):
+        raise RadixMismatch(operands)
     require(2 <= radix <= 2**30 and radix & (radix - 1) == 0, "power of two")
     return Digits(hi.tag, lo.tag, x.tag, radix), (hi.id, lo.id)
 

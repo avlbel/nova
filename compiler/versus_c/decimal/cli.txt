@@ -1,0 +1,20 @@
+base 863c7961f8e9458036c39cc39752934b22c97f81 new 82a5ceb57f36956ef2ef7cde73e64a84b2c336b4
+S canonical window []
+S uniform window []
+S mixed window []
+S 100 window []
+S unequal same radix [['22:42', 524288], ['23:42', 524288], ['24:40', 524288], ['25:31', 262144]]
+S expression same radix [['22:42', 524288], ['24:3', None], ['26:40', 524288], ['27:31', 524288]]
+S odd power of two []
+S 101 E_TYPE 23:42
+T canonical window []
+T uniform window []
+T mixed window []
+T 100 window []
+T unequal same radix [['28:43', 262144], ['29:43', 262144], ['30:40', 262144], ['31:31', 131072]]
+T expression same radix [['28:43', 262144], ['30:3', None], ['32:40', 262144], ['33:31', 262144]]
+T odd power of two []
+T second same radix [['32:42', 524288], ['33:42', 524288], ['34:40', 16], ['35:31', 524288]]
+T next same radix [['32:42', 524288], ['33:42', 524288], ['34:40', 16], ['35:31', 524288]]
+T 101 E_TYPE 29:43
+D134 {'error': 107, 'same': 133, 'window': 2}

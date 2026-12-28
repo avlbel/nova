@@ -1,0 +1,6 @@
+powers 30, later refusal 1 {'refusal': 93, 'invalid': 24, 'drafts': 12, 'D130': 26, 'earlier': 3}
+masks {'both': 42, 'new': 1862}
+gcc plain per mode {'S': 418, 'S traps': 8, 'T': 774, 'T traps': 22, 'zero divisor': 1, 'close': 204, 'direct': 204}
+gcc ASan/UBSan per mode {'S': 418, 'S traps': 8, 'T': 774, 'T traps': 22, 'zero divisor': 1, 'close': 204, 'direct': 204}
+clang plain per mode {'S': 418, 'S traps': 8, 'T': 774, 'T traps': 22, 'zero divisor': 1, 'close': 204, 'direct': 204}
+clang ASan/UBSan per mode {'S': 418, 'S traps': 8, 'T': 774, 'T traps': 22, 'zero divisor': 1, 'close': 204, 'direct': 204}
