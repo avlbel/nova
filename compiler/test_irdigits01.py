@@ -171,7 +171,7 @@ int main(void) {
             ("(-1)", "21:36", None),
             ("row.stock", "21:35", None),
             ("0", "21:35", 0),
-            ("02097152", "21:35", 2097152),
+            ("02097153", "21:35", 2097153),
         ):
             with self.subTest(word=word):
                 src = ONE.read_text().replace("2097152", word, 1)
@@ -179,6 +179,61 @@ int main(void) {
                 self.assertEqual(info["reason"], "same radix")
                 self.assertEqual(info["operands"][0], [site, value])
                 self.assertEqual([x[1] for x in info["operands"][1:]], [2097152] * 3)
+
+    def test_equal_radix_values(self):
+        for path, number in ((ONE, "2097152"), (TWO, "1048576")):
+            canonical = path.read_text()
+            normal = optimize(canonical, digits=True)[0]
+            for length in (len(number) + 1, 100):
+                with self.subTest(path=path, length=length):
+                    text = canonical.replace(number, number.zfill(length), 1)
+                    padded = optimize(text, digits=True)[0]
+                    self.assertTrue(padded.trace["work"]["digits"]["applied"])
+                    self.assertEqual(
+                        padded.trace["work"]["digits"], normal.trace["work"]["digits"]
+                    )
+                    self.assertEqual(padded.build(True), normal.build(True))
+                    self.assertEqual(
+                        optimize(text)[0].build(True), optimize(canonical)[0].build(True)
+                    )
+
+    def test_mismatch_after_equal_values(self):
+        parts = TWO.read_text().split("1048576")
+        self.assertEqual(len(parts), 9)
+        text = parts[0]
+        operands = []
+        replacements = {0: "01048576", 5: "01048576", 7: "032"}
+        for i, tail in enumerate(parts[1:]):
+            site = f"{text.count(chr(10)) + 1}:{len(text) - text.rfind(chr(10))}"
+            token = replacements.get(i, "1048576")
+            operands.append([site, int(token)])
+            text += token + tail
+        comp = optimize(text, digits=True)[0]
+        self.assertEqual(
+            comp.trace["work"]["digits"],
+            dict(applied=False, reason="same radix", operands=operands[4:]),
+        )
+        self.assertEqual(comp.build(True), optimize(text)[0].build(True))
+
+    def test_padded_nonpower(self):
+        for word in ("0", "1", "3", "2147483647"):
+            src = ONE.read_text().replace("2097152", "0" + word, 1)
+            src = src.replace("2097152", word)
+            self.assertEqual(
+                optimize(src, digits=True)[0].trace["work"]["digits"],
+                dict(applied=False, reason="power of two"),
+            )
+
+    def test_checked_decimal_spellings(self):
+        canonical = ONE.read_text().replace("2097152", "2")
+        expected = optimize(canonical, digits=True)[0].trace["work"]["digits"]
+        for token in ("002", "٢", "２", "(\n  002 // ok\n  )"):
+            with self.subTest(token=token):
+                text = ONE.read_text().replace("2097152", token, 1)
+                comp = optimize(text.replace("2097152", "2"), digits=True)[0]
+                self.assertEqual(comp.trace["work"]["digits"], expected)
+                self.assertEqual(expected["radices"], [2])
+                self.assertIn("nv_pairs < 2", comp.build(True))
 
     def test_mixed_and_compact(self):
         src = ONE.read_text() + "\nfn plain(k: i32) -> i32 { return k }"
