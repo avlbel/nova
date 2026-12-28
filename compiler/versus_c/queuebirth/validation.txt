@@ -1,0 +1,17 @@
+gcc native regular ok
+gcc native local ok
+gcc native birth ok
+gcc native packed ok
+gcc asan+ubsan regular ok
+gcc asan+ubsan local ok
+gcc asan+ubsan birth ok
+gcc asan+ubsan packed ok
+clang native regular ok
+clang native local ok
+clang native birth ok
+clang native packed ok
+clang asan+ubsan regular ok
+clang asan+ubsan local ok
+clang asan+ubsan birth ok
+clang asan+ubsan packed ok
+{'queue': 153216, 'order': 384, 'capacity': 192, 'small': 128, 'lifetime': 1056}
