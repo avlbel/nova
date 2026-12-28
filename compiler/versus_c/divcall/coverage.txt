@@ -1,0 +1,17 @@
+compiler/bootstrap/names.nova index_names invalid {('22:5', 'buckets'): 1}
+compiler/generalization/tree.nova run profile {('19:5', 'width'): 1, ('19:5', 'a'): 1}
+compiler/generalization/world.nova run profile {('14:5', 'width'): 2}
+compiler/pilot/peak.nova peak shared_divisor {('7:5', 'width'): 1}
+compiler/queue/base/queue.nova run divisor {('22:5', 'width'): 2}
+compiler/queue/control/queue.nova run loop {('36:5', 'width'): 2}
+compiler/queue/entity/access/bind1.nova run profile {('20:5', 'width'): 2}
+compiler/queue/entity/access/bind2.nova run profile {('20:5', 'width'): 2}
+compiler/queue/entity/access/optional1.nova 49:34: E_SYNTAX: expected '\n', got '?'
+compiler/queue/entity/access/optional2.nova 48:30: E_SYNTAX: expected '\n', got '?'
+compiler/queue/entity/trial1/queue.nova run profile {('20:5', 'width'): 2}
+compiler/queue/entity/trial2/queue.nova run profile {('20:5', 'width'): 2}
+compiler/queue/solutions/nova1/queue.nova run loop {('25:5', 'width'): 2}
+compiler/queue/solutions/nova2/queue.nova run loop {('27:5', 'width'): 2}
+files {'files': 143, 'ok': 80, 'copies': 0, 'remainders': 197, 'E_UNKNOWN': 11, 'E_TYPE': 50, 'loops_ge2': 9, 'parse_error': 2} unique 143
+{('literal', True): 129, ('literal', False): 41, ('id', True): 22, ('binary', True): 1, ('id', False): 4} {'loop': 68, 'profile': 198, 'divisor': 18, 'shared_divisor': 1}
+packages {'files': 200, 'copies': 200} unique 97
