@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import subprocess as sp
+import sys
 import tempfile
 from unittest import TestCase
 
@@ -34,6 +35,12 @@ class InstallSeries(TestCase):
             self.assertEqual(len(reply), 3)
             self.assertEqual((reply[0], reply[2]), (b"0", b"0"))
             self.assertIn(b'"B4_PROFILE"', reply[1])
+            # Use this same owner kit to check both the first overlap and clean expressions.
+            for script in ("nested_borrow.py", "nested_errors.py", "historical_borrow.py"):
+                with self.subTest(script=script):
+                    run = sp.run([sys.executable, "-BS", LIB / script, kit], cwd=root,
+                                 capture_output=True, timeout=90)
+                    self.assertEqual(run.returncode, 0, (run.stdout, run.stderr))
 
     def test_invalid(self):
         with tempfile.TemporaryDirectory() as work:

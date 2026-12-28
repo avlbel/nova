@@ -87,7 +87,7 @@
 | `python3 -S emit_host.py "$out/forward" --forward` | [Передача общих ссылок в смешанной сборке](FORWARD_CYCLE.md), 35 из 87 и 27 из 47 |
 | `python3 -S emit_host.py "$out/stores" --stores` | [Смешанная сборка с записью в массив](STORE_CYCLE.md), 37 из 87 и 29 из 47 |
 | `python3 -S emit_host.py "$out/push" --push` | [Смешанная сборка с процедурами и push](PUSH_CYCLE.md), 78 из 90 и 42 из 47 |
-| `python3 -S emit_host.py "$out/places" --places` | [Повторный выпуск всех тел функций](WHOLE.md), 90 из 90 и 47 из 47, [последовательное чтение узлов](PACKED.md) |
+| `python3 -S emit_host.py "$out/places" --places` | [Повторный выпуск всех тел функций](WHOLE.md), [после правки](NESTED.md) 91 из 91 и 47 из 47, [последовательное чтение узлов](PACKED.md) |
 | `python3 -S emit_host.py "$out/guards" --guards` | [Условные привязки](INSTALL.md) вместе с последовательным чтением, номерами объявлений и порядком функций |
 | `python3 -S emit_host.py "$out/snapshots" --snapshots` | [Тип снимка Store](SNAPSHOT_INSTALL.md) по связи с объявлением, включая все возможности --guards |
 | `python3 -S emit_host.py "$out/members" --members` | [Прямые поля снимка](MEMBER_INSTALL.md) по связи с объявлением поля, включая все возможности --snapshots |
