@@ -1,4 +1,5 @@
 """Call D130 twice from a Nova owner, then compare every field and the first trap."""
+from argparse import ArgumentParser
 from collections import Counter
 import os
 from pathlib import Path
@@ -170,7 +171,7 @@ def suite(task, src, small):
     return [(bytes(good), (0, bytes(output), b"")), *stops], count
 
 
-def check(app, code, tests, task, cc, san):
+def check(app, code, tests, task, cc, san, objdump):
     opts = ["-DTWO_SUMS"] if task == "T" else []
     if san:
         opts += [*judge.SAN, "-fno-omit-frame-pointer"]
@@ -178,13 +179,18 @@ def check(app, code, tests, task, cc, san):
             opts += ["-resource-dir", os.environ["CLANG_SAN_RESOURCE"]]
     sp.run([cc, "-O2", "-std=c11", f"-DNOVA_CAP={CAP}", *opts, "-x", "c", "-", "-o", app],
            input=code.encode(), check=True, timeout=60)
+    if objdump:
+        body = sp.check_output(["objdump", "--disassemble=fn_work", app], timeout=30)
+        assert b"<fn_work>:" in body
+        for marker in (b"__asan_report_", b"__ubsan_handle_"):
+            assert (marker in body) == san, (app.name, cc, san, marker)
     for i, (data, want) in enumerate(tests):
         p = sp.run([app], input=data, capture_output=True, timeout=30)
         assert (p.returncode, p.stdout, p.stderr) == want, (
             app.name, cc, san, i, p.returncode, p.stderr[:500], p.stdout[-100:])
 
 
-def run(tmp):
+def run(tmp, objdump):
     host = Path(__file__).with_suffix(".c").read_text()
     for task in "ST":
         for small in (False, True):
@@ -195,12 +201,15 @@ def run(tmp):
             for mode, code in variants(src, bases):
                 for cc in ("gcc", "clang"):
                     for san in (False, True):
-                        check(tmp / mode, code+"\n"+host, tests, task, cc, san)
+                        check(tmp / mode, code+"\n"+host, tests, task, cc, san, objdump)
                 print(task, bases, mode, "gcc clang plain ASan/UBSan per build", dict(count), flush=True)
 
 
 if __name__ == "__main__":
+    parser = ArgumentParser()
+    parser.add_argument("--objdump", action="store_true", help="check sanitizer calls in fn_work")
+    args = parser.parse_args()
     if not __debug__:
-        raise SystemExit("use Python without -O")
+        parser.error("use Python without -O")
     with TemporaryDirectory() as work:
-        run(Path(work))
+        run(Path(work), args.objdump)

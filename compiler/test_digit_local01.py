@@ -96,3 +96,6 @@ for task, bases in SMALL.items():
 
     def test_saved_local(self):
         self.probe("local_report.py")
+
+    def test_external_replay(self):
+        self.probe("languages.py")
