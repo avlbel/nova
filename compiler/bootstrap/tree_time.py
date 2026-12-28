@@ -58,7 +58,7 @@ DIGEST = "7d37cba96e37ac61bd1db163b2c60cd3c0bc02eb6045cd87af3591c4b5134030"
 ROUNDS = 32
 
 
-def inputs(keys=KEYS):
+def inputs(keys=KEYS, *, emitter=None):
     cases = dict(linear.sources())
     cases["program"] = program_check.program()
     docs = {
@@ -87,7 +87,7 @@ def inputs(keys=KEYS):
     if keys in MIXED:
         import emit_check
 
-        docs["emit"] = emit_check.program()
+        docs["emit"] = emit_check.program() if emitter is None else emitter
     return docs
 
 
@@ -269,14 +269,14 @@ def run(root, save, rounds, keys=KEYS):
             writer.writerow((stage, order, r, name, k, *row))
 
 
-def historical_emitter(revision):
+def historical_emitter(revision, *, locals_only=False):
     # The emitter contains the changing B4 type checker. Replay the exact
     # concatenation used for the recorded build, independent of later passes.
     if len(revision) != 40 or any(c not in "0123456789abcdef" for c in revision):
         raise ValueError("invalid emitter revision")
     parts = (
         "lexer names fields headers literals expr program bind order "
-        "signature projection locals scalar emit"
+        "signature projection locals scalar"
     )
     def source(part):
         return sp.check_output(
@@ -284,6 +284,9 @@ def historical_emitter(revision):
         ).decode()
 
     text = "".join(map(source, parts.split()))
+    if locals_only:
+        return text
+    text += source("emit")
     # The file existed for the earlier standalone probe too. Only a
     # reference in emit.nova made it part of the measured input.
     if "ordered_c(" in text:

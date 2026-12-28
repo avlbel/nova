@@ -3,6 +3,7 @@
 from argparse import ArgumentParser
 from collections import Counter
 import csv
+from functools import cache
 from hashlib import sha256
 import json
 import os
@@ -30,15 +31,24 @@ SEED = 2721
 HEADER = "order round key command ns".split()
 OLD = "@dataclass\nclass Node:\n"
 NEW = "@dataclass(slots=True)\nclass Node:\n"
+B4_SOURCE = "8f308e73aca5901fa4474157d26d6c111a52604f"
 
 
 def digest(data):
     return sha256(data).hexdigest()
 
 
+@cache
+def measured_generator(*, locals_only=False):
+    # Reuse the same input bytes across the latency studies, including
+    # the shorter local_check module added in the direct-copies series.
+    return tree.historical_emitter(B4_SOURCE, locals_only=locals_only)
+
+
 def sources():
     original = json.loads((HERE / "installed-results/host.json").read_text())["docs"]
-    texts = {k: v.encode() for k, v in tree.inputs(tree.WITH_INSTALLED).items()}
+    samples = tree.inputs(tree.WITH_INSTALLED, emitter=measured_generator())
+    texts = {k: v.encode() for k, v in samples.items()}
     assert list(texts) == list(original) and len(texts) == 12
     for name, data in texts.items():
         doc = original[name]
