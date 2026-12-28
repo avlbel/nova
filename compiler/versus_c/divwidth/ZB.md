@@ -1,5 +1,7 @@
 # Zig и Blood на world и полной очереди
 
+Проверка того же риска в Nova и постоянный регрессионный тест описаны в [соседнем стенде](../snapshot/README.md).
+
 28 декабря 2026 года по UTC. Nova d384dffa, [план](PLAN.md).
 Вручную перенесены [world](../world.c) и [очередь](../queue.c)
 без MATCHED. Варианты на Zig — [world](world.zig), [queue](queue.zig).

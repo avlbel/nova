@@ -1,0 +1,34 @@
+struct Row {
+    id: usize
+    leader: usize
+}
+
+fn alias(p: &mut Array<Row>, a: usize, b: usize) -> usize {
+    p[a] = Row { id: 2, leader: p[b].id }
+    return p[a].leader
+}
+fn touch(p: &mut Array<Row>) -> usize {
+    p[0].id = 91
+    return 17
+}
+fn change(p: &mut Array<Row>, a: usize, b: usize) -> usize {
+    p[a] = Row { leader: p[b].id, id: touch(&mut p) }
+    return p[a].leader
+}
+fn probe() -> usize {
+    var p = Row { id: 1, leader: 0 }
+    p = Row { id: 2, leader: p.id }
+    return p.leader
+}
+fn other(p: &mut Array<Row>, a: usize, b: usize) -> usize {
+    p[a] = Row { id: touch(&mut p), leader: p[b].id }
+    return p[a].leader
+}
+fn two(p: &mut Array<Row>, a: usize, b: usize) -> usize {
+    p[a] = Row { id: 2, leader: 100 / b }
+    return p[a].leader
+}
+fn swap(p: &mut Array<Row>, a: usize, b: usize) -> usize {
+    p[a] = Row { id: p[b].leader, leader: p[b].id }
+    return p[a].leader
+}
