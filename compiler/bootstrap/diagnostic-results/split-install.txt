@@ -1,0 +1,21 @@
+match owner-gcc 709b1698a29ac65b81c946a2c34ac47156537d70c414ce2a1f700e55286ae500 b9b1d21cee533b6b2c5d46af714e4dd857d8f657ebde3c30852f507a1de222ab python-series
+match owner-clang f492eb10185dbeea64da616d2bef6e6273e411be4a693db074b1ae9c58345781 d03adb76fd3137f90816bddc71cd3c6d13bd43667278525e1b48fe9b87f2536f self-single
+match counter-gcc 0b2d0e6675018a151fb0146a761e31ec1206024e3e1e11a3b34c15bbd7e74784 b1caeed798eb3dbf20078a4356e1fe6ce6e00d8ee2f9ce39b4f47ca58fd8aa8c self-single
+match counter-clang cc867a48f7d11715bf1454dccd48ee28736825463d4d87d1b3704c87c4e2eb14 433667f3b47d3c8d0c4795363ece9a1d15a7fb36d7bbf7cf8dfc17b9e270a7e1 python-series
+refused implicit 2
+refused base 2
+refused discard 2
+refused unified 2
+refused repeated 2
+refused value 2
+refused repeated-series 2
+refused empty 1
+refused failed 1
+refused occupied 2
+refused dangling 2
+refused native_check.nova 2
+refused emit_driver.c 2
+refused split_body.c 2
+ordinary owner-gcc unchanged
+refused late 23
+verified

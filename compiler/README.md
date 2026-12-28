@@ -40,6 +40,12 @@
 
 В [сборщике автономного B4](bootstrap/B4_PROFILES.md) из bootstrap выполните `bash build_b4.sh --profile owner "$out/owner"` или `bash build_b4.sh --profile counter "$out/counter"`. Оба расширения включают check. Для повторной установки с доверенным emit того же профиля добавьте --seed FILE. Без выбора профиля сохраняется прежний базовый комплект.
 
+В профилях owner и counter при установке можно добавить
+[--split-steps](bootstrap/SPLIT_INSTALL.md). Тогда генератор
+использует порядок проверок из исходника на Nova и откладывает
+выделение выходного буфера до допуска. Ключ можно сочетать с
+--with-series. Установка без этого ключа не меняется.
+
 Из расширенной установки B4 можно [собрать команду для нескольких библиотек](bootstrap/SERIES_CHECK.md) через `bash build_series_check.sh --cc gcc KIT DEST`. Передайте 1–16 путей полученному приложению и проверьте status в каждой строке. Нужен тот же C-компилятор, что и у KIT.
 
 [Конструкторы записей](bootstrap/RECORD.md) довели покрытие проверки тел до 12 из 63 функций. Из bootstrap выполнить `python3 -S record_check.py --smoke`.
