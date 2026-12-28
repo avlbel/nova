@@ -1,0 +1,82 @@
+{
+  "canonical": {
+    "count": 2,
+    "applied": true,
+    "source": "b5e9812dd5de49528e1fc3fb17ac5d0dddcd9ca10545ec85b0038591316803de",
+    "opt": "ff0fb6ed1f4f664708ec3abe823b2a413f4bd9cd22dd6541e158514d66fb97f4",
+    "window": "730b865a25d4993876d72364359d65a52f8b88875baa20a64ee2815723092493",
+    "mask": "85ba670e2c7e761067ed55ef64aaf336e6b4c695dd3b144fcd84a2996ad4db51",
+    "local": "3fcca5329d585950e1902f211d60daba272716b50e2016ab7726ee16e0dcca96",
+    "branch": "8e9f1e898a3b3e3e9089516f6002c31b516162585dc256d579ebfcde6e25ce6b"
+  },
+  "padded": {
+    "count": 2,
+    "applied": true,
+    "source": "4365c379c582875b7e7229eb7479ae03697a5da508e4917e63baaab1801e7a83",
+    "opt": "ff0fb6ed1f4f664708ec3abe823b2a413f4bd9cd22dd6541e158514d66fb97f4",
+    "window": "730b865a25d4993876d72364359d65a52f8b88875baa20a64ee2815723092493",
+    "mask": "85ba670e2c7e761067ed55ef64aaf336e6b4c695dd3b144fcd84a2996ad4db51",
+    "local": "3fcca5329d585950e1902f211d60daba272716b50e2016ab7726ee16e0dcca96",
+    "branch": "8e9f1e898a3b3e3e9089516f6002c31b516162585dc256d579ebfcde6e25ce6b"
+  },
+  "submitted": {
+    "count": 12,
+    "applied": true,
+    "source": "a31a4f04228bbfee35f3173b5007218ada0514b416c56e60c74977095844103d",
+    "opt": "09c939429af53035525cf8bf646ff70faa90b33407cf61278393160655cbbb63",
+    "window": "520c300ad145a7e050f185d1ae4f35b9e8fed557ed5ec2e7850ad409447cf7eb",
+    "mask": "127f665ef023a0ffe4208be396d16140d00a2c781acfc845705452145f590bfb",
+    "local": "df07d28d15c85ccec673209abb3caafb14c6aa40dd3e2d4dc25e369e29cfa8b9",
+    "branch": "3c117d10a194773197ec53e299f2ef01f09bdde982c886293b75d1f9ec2ff9d5"
+  },
+  "caller": {
+    "count": 2,
+    "applied": true,
+    "source": "ab3a7e2c53b4a5efa0513b2699ad021a3e8aa1e7bf2906036cad32e5683d10e3",
+    "opt": "6ee8fd1260ca5a5bdeb954e01ac20e9dabb09ac330e07d1c974df201f2f5048c",
+    "window": "33591875db0ba34e92a054ab35ce1c468a7bd5da856f8105c4573d2edd45b393",
+    "mask": "730b15aeaf5ebabc8ed81bafd189c051ab147d309b3dc5464f5ef0467cf27a2e",
+    "local": "eb8909315b8b33df8f0dbc86d0687d8a45232bf6c5418bf84bcf78741ed4b266",
+    "branch": "51ac51dcb798c0ed7e5f8b44c885566e5c30882ac87edbca6819cad0c91c7ec5"
+  },
+  "predicates": {
+    "count": 8,
+    "applied": true,
+    "source": "45cbe9302c80c9cd25d5995f6f88c79cbff0a5c2a7ec885f17b5b93c809606d2",
+    "opt": "96851f5dc1a9c5f7cf8282b14b485ca2d41a5657d859c22723b45e9d1ef73e94",
+    "window": "bba5806e15dfd32a30bc067d4965edd4d896a461197e6859e5ef516b17117fc9",
+    "mask": "5f8642764e7b6a6bf36bdf399b86eed84cc7c2e59ec181765209a19f29c7ff1b",
+    "local": "097659fb9c85b092f0a2a234faf750fe7901ccc4e0c580764194748ffb753298",
+    "branch": "6b42d3dfa0f8c4146e2e3bd918d5b0d2e9ccc326eeaf8d78d62dea3b8a5e02f0"
+  },
+  "drafts": {
+    "count": 12,
+    "applied": false,
+    "source": "c88bcbc57016b9b297c42c7dacb5d6a5ed56e25251e6a92cb902f2c721a13b8b",
+    "opt": "f652f061acc34560bb493db0ae685dd000f9edeb56673a2c486d053a2ac7f348",
+    "window": "e8a10b8d4bfc5708f1928d00d4f30e49ff6912c853d2f9a72a8c93a994002132",
+    "mask": "e8a10b8d4bfc5708f1928d00d4f30e49ff6912c853d2f9a72a8c93a994002132",
+    "local": "e8a10b8d4bfc5708f1928d00d4f30e49ff6912c853d2f9a72a8c93a994002132",
+    "branch": "e8a10b8d4bfc5708f1928d00d4f30e49ff6912c853d2f9a72a8c93a994002132"
+  },
+  "mutations": {
+    "count": 26,
+    "applied": false,
+    "source": "7bc557740524b447cda3476d10992f1e4331c0794251594ecfab22626cb8e471",
+    "opt": "18a78e3e372f5b0cce83b17a1814329b5b2c19bf53f236336f1736bf019d3278",
+    "window": "b0ddb43a38eb585ea954400ad393d8efe2720e26ff7cad4d04e732f743f4fcfb",
+    "mask": "b0ddb43a38eb585ea954400ad393d8efe2720e26ff7cad4d04e732f743f4fcfb",
+    "local": "b0ddb43a38eb585ea954400ad393d8efe2720e26ff7cad4d04e732f743f4fcfb",
+    "branch": "b0ddb43a38eb585ea954400ad393d8efe2720e26ff7cad4d04e732f743f4fcfb"
+  },
+  "radix3": {
+    "count": 2,
+    "applied": false,
+    "source": "5bae01d2a8e2d265e3960b31c20a7bae02c58e1db85dd553bffc311e28578f8b",
+    "opt": "8e4795ddbd463d8e015760610416df67367ddec0c999a496caca2b90cafcd519",
+    "window": "224c3810c178beaf7bc1cc6a1c25923e04f3642eddc54bd20aab37b2f1092f12",
+    "mask": "224c3810c178beaf7bc1cc6a1c25923e04f3642eddc54bd20aab37b2f1092f12",
+    "local": "224c3810c178beaf7bc1cc6a1c25923e04f3642eddc54bd20aab37b2f1092f12",
+    "branch": "224c3810c178beaf7bc1cc6a1c25923e04f3642eddc54bd20aab37b2f1092f12"
+  }
+}

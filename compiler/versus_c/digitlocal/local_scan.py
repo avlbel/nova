@@ -3,12 +3,11 @@ from contextlib import contextmanager
 from functools import partial
 from pathlib import Path
 import sys
-from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent / "digitmask"))
 import candidate
-from candidate import compare, digits01
+from candidate import compare
 
 MODES = ("window", "mask", "local", "branch")
 
@@ -48,5 +47,5 @@ def compiler(mode):
     if mode not in ("local", "branch"):
         raise ValueError(mode)
     scan = partial(narrow, masked=mode == "local")
-    with patch.object(digits01, "lower", partial(candidate.lower, closed_scan=scan)):
+    with candidate.closed_prefix(scan):
         yield

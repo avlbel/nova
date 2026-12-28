@@ -42,6 +42,40 @@ for task,src in compare.sources().items():
                 assert code.index("if (nv_pairs < ") < code.index("nv_hits=0;")
 """)
 
+    def test_shared_lowering(self):
+        self.probe("-c", """
+from local_scan import candidate, compare
+import ir01
+original = candidate.digits01.lower
+src = compare.sources()["T"]
+
+def emit(text, digits=True):
+    comp, _ = ir01.optimize(text, compact=True, library=True, digits=digits)
+    return comp.build(library=True)
+
+wanted = emit(src)
+calls = []
+def observe(data, predicate, count, groups):
+    calls.append((data, predicate, count, tuple(g.radix for g in groups)))
+    raise RuntimeError("observed closed prefix")
+
+try:
+    with candidate.closed_prefix(observe):
+        emit(src, digits=False)
+        emit(src.replace("524288", "3"))
+        assert not calls
+        emit(src)
+except RuntimeError as err:
+    assert str(err) == "observed closed prefix"
+else:
+    raise AssertionError("emitter not reached")
+assert len(calls) == 1
+data, predicate, count, radices = calls[0]
+assert data.endswith("->data") and data in predicate and count == "v_count"
+assert radices == (262144, 524288)
+assert candidate.digits01.lower is original and emit(src) == wanted
+""")
+
     def test_schedule_and_gates(self):
         self.probe("-c", """
 from collections import Counter

@@ -140,7 +140,8 @@ def match(ir):
     return source, count, loop, predicate, groups
 
 
-def lower(ir, f):
+def lower(ir, f, *, _closed_scan=None):
+    """Keep the recognizer, guard, open scan and fallback common to C experiments."""
     source, count, loop, (lhs, op, rhs), groups = match(ir)
     # With k < R pairs the absolute sum is at most k * 2**31.
     # After k hits |high| <= ceil(abs(sum)/R) <= k*(2**31/R).
@@ -218,7 +219,12 @@ def lower(ir, f):
         "}",
         "}",
     ]
-    second = [f"if ({open_digit}) {{", *scan(partial), "} else {", *scan([]), "}"]
+    # Only the closed prefix can omit the exact low-digit recurrence.
+    # Standalone experiments receive C operands and immutable group descriptions.
+    closed = scan([]) if _closed_scan is None else _closed_scan(
+        data, take, f"v_{count.tag}", tuple(groups)
+    )
+    second = [f"if ({open_digit}) {{", *scan(partial), "} else {", *closed, "}"]
     code = [
         *f.lines[:start],
         *prefix,
