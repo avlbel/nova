@@ -1,0 +1,79 @@
+"""Private closed-prefix variants must keep all checked paths unchanged."""
+from pathlib import Path
+import subprocess as sp
+import sys
+import unittest
+
+HERE = Path(__file__).resolve().parent / "versus_c" / "digitlocal"
+
+
+class LocalCount(unittest.TestCase):
+    def probe(self, *args):
+        p = sp.run([sys.executable, "-BS", *args], cwd=HERE, capture_output=True,
+                   text=True, timeout=60)
+        self.assertEqual(p.returncode, 0, p.stderr + p.stdout)
+
+    def test_isolation(self):
+        self.probe("-c", """
+from local_scan import compiler, candidate, compare
+import ir01
+original = candidate.digits01.lower
+for task,src in compare.sources().items():
+    for text,ok in ((src,True),(compare.padded(src),True),
+                    (src.replace("524288","1",1),False)):
+        emitted = {}
+        traces = []
+        for mode in ("window","mask","local","branch"):
+            with compiler(mode):
+                c,_ = ir01.optimize(text, compact=True, library=True, digits=True)
+                emitted[mode] = c.build(library=True)
+                traces.append(c.trace["work"]["digits"])
+            assert original is candidate.digits01.lower
+        assert all(t==traces[0] and t["applied"]==ok for t in traces)
+        assert len(set(emitted.values()))==(4 if ok else 1)
+        for mode,code in emitted.items():
+            narrow = ok and mode in ("local","branch")
+            masked = ok and mode in ("local","mask")
+            assert code.count("int32_t nv_hits=0;")==int(narrow)
+            assert code.count("v_count+=(size_t)nv_hits;")==int(narrow)
+            assert code.count("const int32_t nv_take=")==int(masked)
+            if narrow:
+                assert "if (nv_pairs < " in code
+                assert code.index("if (nv_pairs < ") < code.index("nv_hits=0;")
+""")
+
+    def test_schedule_and_gates(self):
+        self.probe("-c", """
+from collections import Counter
+from itertools import product
+import local_report as report
+from local_time import rt, experiment
+with experiment():
+    assert len(rt.PAIRS)==11
+    refs = {(cc,t,o,a,b) for cc,t,o in product(rt.CC,rt.TASKS,rt.native.ORDERS)
+            for a,b in rt.PAIRS}
+    for seed in rt.SEEDS:
+        runs = Counter(tuple(row[k] for k in ("cc","task","order","app","ref","flip"))
+                       for row in rt.schedule(seed))
+        assert runs=={(*key,i):16 for key in refs for i in (0,1)}
+    old = {key:(.90 if key[3]!=key[4] else 1., 32768, 1) for key in refs}
+    bad = old.copy()
+    for cc,t,ref,target in (("gcc","S","mask","pass_mask"), ("clang","T","window","pass_window")):
+        key = cc,t,"grouped","local",ref
+        result = report.gates(cc,t,[old,old])
+        assert not result["noisy"] and result[target] and result["pass_peak"]
+        bad[key] = .901, 32769, 1
+        bad[cc,t,"random","c","c"] = 1.051, 5, 5
+        result = report.gates(cc,t,[old,bad])
+        assert result["noisy"]==1 and not result[target] and not result["pass_peak"]
+""")
+
+    def test_shape(self):
+        self.probe("-c", """
+from verify_local import experiment, previous, local_scan
+for mode in ("local","branch","mask"):
+    with experiment(mode):
+        for text in local_scan.compare.sources().values():
+            previous.pair(text)
+            previous.pair(text.replace("524288","1",1))
+""")
