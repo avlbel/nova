@@ -140,8 +140,44 @@ def match(ir):
     return source, count, loop, predicate, groups
 
 
+@dataclass(frozen=True)
+class _Prefix:
+    """C operands after matching. The suffix and the checked fallback stay in lower."""
+
+    data: str
+    take: str
+    count: str
+    groups: tuple[Digits, ...]
+    open_digit: str
+    totals: tuple[str, ...]
+    partial: tuple[str, ...]
+
+    def scan(self, extra=()):
+        return [
+            "for (size_t nv_i=0;nv_i<nv_stop;++nv_i) {",
+            f"if ({self.take}) {{",
+            *self.totals,
+            *extra,
+            "}",
+            "}",
+        ]
+
+    def emit(self, closed_scan):
+        # The standard open arm still needs the exact low-digit recurrence.
+        closed = self.scan() if closed_scan is None else closed_scan(
+            self.data, self.take, self.count, self.groups
+        )
+        return [
+            f"if ({self.open_digit}) {{",
+            *self.scan(self.partial),
+            "} else {",
+            *closed,
+            "}",
+        ]
+
+
 def lower(ir, f, *, _closed_scan=None):
-    """Keep the recognizer, guard, open scan and fallback common to C experiments."""
+    """Keep the recognizer, guard, suffix, finalization and fallback common to C experiments."""
     source, count, loop, (lhs, op, rhs), groups = match(ir)
     # With k < R pairs the absolute sum is at most k * 2**31.
     # After k hits |high| <= ceil(abs(sum)/R) <= k*(2**31/R).
@@ -195,16 +231,6 @@ def lower(ir, f, *, _closed_scan=None):
             ]
         )
 
-    def scan(extra):
-        return [
-            "for (size_t nv_i=0;nv_i<nv_stop;++nv_i) {",
-            f"if ({take}) {{",
-            *totals,
-            *extra,
-            "}",
-            "}",
-        ]
-
     # For 0 < r = S mod R < R, a < r < b means the choice between
     # r and r-R inherits the sign from the as-yet unvisited prefix.
     # That prefix needs exact low digits only if the window ends early.
@@ -219,12 +245,10 @@ def lower(ir, f, *, _closed_scan=None):
         "}",
         "}",
     ]
-    # Only the closed prefix can omit the exact low-digit recurrence.
-    # Standalone experiments receive C operands and immutable group descriptions.
-    closed = scan([]) if _closed_scan is None else _closed_scan(
-        data, take, f"v_{count.tag}", tuple(groups)
+    forward = _Prefix(
+        data, take, f"v_{count.tag}", tuple(groups), open_digit, tuple(totals), tuple(partial)
     )
-    second = [f"if ({open_digit}) {{", *scan(partial), "} else {", *closed, "}"]
+    second = forward.emit(_closed_scan)
     code = [
         *f.lines[:start],
         *prefix,
