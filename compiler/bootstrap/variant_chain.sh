@@ -21,6 +21,9 @@ b4_stage_variant() (
     if [[ ${7:-} == unified ]]; then
         source ./unify_sources.sh
         unify_sources "$work"
+    elif [[ ${7:-} == split ]]; then
+        source ./split_sources.sh
+        split_sources "$work"
     fi
     cd "$work"
     last=$((first+2))

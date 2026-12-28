@@ -7,38 +7,42 @@ import subprocess as sp
 import sys
 from tempfile import TemporaryDirectory, TemporaryFile
 
-from unify_check import HERE, FLAG, collect, invoke
+from unify_check import HERE, FLAG, collect, invoke, phase_names
 from unify_cost import CC, PROFILES, inputs, validate
 
 
-def build(d, args, docs, unified):
+def build(d, args, docs, unified, *, split=False):
     d.mkdir()
     kit = args.kit
     if unified:
-        collect(d, kit, args.profile, args.cc, smoke=True)
+        collect(d, kit, args.profile, args.cc, smoke=True, split=split)
         source = (d/"generator.nova").read_bytes()
-        assert source==docs[args.profile+"_unified"][0]
+        assert source==docs[args.profile+("_split" if split else "_unified")][0]
     else:
         copyfile(HERE/"emit_driver.c", d/"emit_driver.c")
         source = docs[args.profile+"_src"][0]
     for name in ("probe_arrays.h", "emit_diagnostics.h", "bridge.c", "unify_alloc.c"):
         copyfile(HERE/name, d/name)
     code, body, _ = invoke(kit/"emit", source, FLAG)
-    assert code==0 and (b"fn_profile_steps(" in body)==unified
+    assert code==0 and all((s.encode() in body)==unified for s in phase_names(split))
     (d/"lexer.c").write_bytes((kit/"prefix.h").read_bytes()+body)
     sp.run([args.cc, "-std=c11", "-O2", "-fPIC", "-DEMIT_MODE=13", "-DEMIT_RECORDS=1",
             "unify_alloc.c", "-o", "emit"], cwd=d, check=True, timeout=180)
     return d/"emit"
 
 
-def point(exe, raw, expected):
+def point(exe, raw, expected, *limits, detail=False):
     with TemporaryFile() as log:
         fd = log.fileno()
-        p = sp.run([exe, FLAG], input=raw, capture_output=True, timeout=30,
-                   pass_fds=(fd,), env={"PATH":"", "ALLOC_FD":str(fd)})
+        p = sp.run([exe, FLAG, *limits], input=raw, capture_output=True, timeout=30,
+                   pass_fds=(fd,), env={"PATH":"", "ALLOC_FD":str(fd), "SHAPES":str(int(detail))})
         assert (p.returncode, p.stdout, p.stderr)==expected, (exe, raw[:32], p.stderr[:240])
         log.seek(0)
-        tokens, calls, total, peak = map(int, log.read().split())
+        tokens, calls, total, peak, *sizes = map(int, log.read().split())
+    if detail:
+        assert len(sizes) == calls and sum(sizes) == total
+        return tokens, peak, sizes
+    assert not sizes
     return tokens, calls, total, peak
 
 
