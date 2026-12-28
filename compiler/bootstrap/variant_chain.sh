@@ -27,8 +27,6 @@ b4_stage_variant() (
     fi
     if [[ ${8:-} == columns ]]; then
         source ./column_pack.sh
-        mv "$work/generator.nova" "$work/unaligned.nova"
-        column_pack "$seed" "$work/unaligned.nova" "$work/columns" > "$work/generator.nova" || exit $?
     fi
     cd "$work"
     last=$((first+2))
@@ -40,8 +38,16 @@ b4_stage_variant() (
             seed="./step$step"
         fi
         for module in check generator; do
+            # Keep the original error order. Never pack check or a user module.
+            if [[ $step == 1 && $module == generator && ${8:-} == columns ]]; then
+                mv generator.nova unaligned.nova
+                column_pack "$seed" "$work/unaligned.nova" "$work/columns" > generator.nova || exit $?
+            fi
             "$seed" --diagnostics=json < "$module.nova" > "$module-$step.c"
             test -s "$module-$step.c"
+            if [[ $step == 1 && $module == generator && ${8:-} == columns ]]; then
+                cmp columns/packed.c generator-1.c >&2
+            fi
             if ((step>first)); then cmp "$module-$first.c" "$module-$step.c"; fi
         done
     done

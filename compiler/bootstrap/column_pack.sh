@@ -13,9 +13,15 @@ column_pack() (
     test -s "$d/probe.c" || return $?
     # arithmetic.nova emits ,"line:column"). The source string encoder uses
     # octal byte escapes. Restore entire lines of indentation, not C text.
-    awk -v final="$d/packed" '
+    # ENVIRON keeps literal backslashes in installation paths (awk -v unescapes).
+    STAGE="$d" awk '
+        BEGIN {
+            final=ENVIRON["STAGE"] "/packed"
+            audit=ENVIRON["STAGE"] "/audit"
+        }
         NR == FNR {
             raw[NR]=$0
+            bytes+=length($0)+1
             width[NR]=match($0,/[^ \t]/)-1
             count=NR
             next
@@ -39,12 +45,21 @@ column_pack() (
         END {
             for (i=1; i<=count; i++) {
                 s=raw[i]
-                if (!(i in keep)) sub(/^[ \t]+/, "", s)
-                print s > final
+                sub(/^[ \t]+/, "", s)
+                print ((i in keep) ? raw[i] : s) > final
+                # Independently detect a new location format missed by match().
+                # If full input cannot fit, vary only unmarked probe lines.
+                if (bytes<=131072) print raw[i] > audit
+                else print ((!(i in keep) && width[i]>0) ? " " s : s) > audit
             }
+            print (bytes<=131072 ? "packed.c" : "probe.c") > (ENVIRON["STAGE"] "/reference")
         }
     ' "$d/lines" "$d/probe.c" > "$d/expected.c" || return $?
     "$seed" --diagnostics=json < "$d/packed" > "$d/packed.c" || return $?
     cmp "$d/expected.c" "$d/packed.c" >&2 || return $?
+    "$seed" --diagnostics=json < "$d/audit" > "$d/audit.c" || return $?
+    local reference
+    read -r reference < "$d/reference" || return $?
+    cmp "$d/$reference" "$d/audit.c" >&2 || return $?
     cat "$d/packed"
 )
