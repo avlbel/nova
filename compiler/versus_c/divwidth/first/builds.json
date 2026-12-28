@@ -1,0 +1,968 @@
+{
+ "builds": [
+  {
+   "binary": "c5d9e84d0c92b930fa19406aee0566a3d47a3bebd2734f6a8421dfc2cc958600",
+   "cc": "gcc",
+   "checks": 2381,
+   "divisions": {
+    "fn_run": 4
+   },
+   "elf_bytes": 17088,
+   "emit_ns": 6676437,
+   "generated": [
+    "c3c78e25d47e6d72418f1a435d7904bec529061f07955265ede751fb5158fb30"
+   ],
+   "mode": "base",
+   "object_ns": 111083228,
+   "sources": [
+    "3cb396ff96be34f1b170b0242eb4fc6d362042e105ca535940f5326618818045"
+   ],
+   "task": "world",
+   "text_bytes": 6074,
+   "total_ns": 188881748
+  },
+  {
+   "binary": "4117056785b6fe8db66e00bcb458bf100837b30ba067c0b100db598ba69214c5",
+   "cc": "gcc",
+   "checks": 2381,
+   "divisions": {
+    "fn_run": 2
+   },
+   "elf_bytes": 21184,
+   "emit_ns": 13363259,
+   "generated": [
+    "9fb88005db6c0978df8d97ce5ac826c1258748286a6e3adc685bd2561ae9da2c"
+   ],
+   "mode": "guarded",
+   "object_ns": 189546222,
+   "sources": [
+    "3cb396ff96be34f1b170b0242eb4fc6d362042e105ca535940f5326618818045"
+   ],
+   "task": "world",
+   "text_bytes": 7550,
+   "total_ns": 273543417
+  },
+  {
+   "binary": "561647198505f796f958479a476564ce12ec5d86d322161e7a8ddd4939796918",
+   "cc": "gcc",
+   "checks": 2381,
+   "divisions": {
+    "fn_run": 2
+   },
+   "elf_bytes": 21184,
+   "emit_ns": 5197162,
+   "generated": [
+    "b84d8febae610b319dae959ace933b9ce20ca85eea044a0e931432f6f91780eb"
+   ],
+   "mode": "lazy",
+   "object_ns": 199957792,
+   "sources": [
+    "3cb396ff96be34f1b170b0242eb4fc6d362042e105ca535940f5326618818045"
+   ],
+   "task": "world",
+   "text_bytes": 7380,
+   "total_ns": 273180188
+  },
+  {
+   "binary": "2597929f561da7543ac6e33f79738baba8900863b76fa5022d98b136a9badf46",
+   "cc": "gcc",
+   "checks": 2381,
+   "divisions": {
+    "fn_run": 2
+   },
+   "elf_bytes": 21264,
+   "emit_ns": 12119171,
+   "generated": [
+    "000a379e9550d2905c6e4f3b8df71683fe06a804f1bb55222dafe3d99f7f2800"
+   ],
+   "mode": "base",
+   "object_ns": 205848191,
+   "sources": [
+    "d1509adc4c65b8739e8565fcace3b4567369ffab02c410e51e63a7c315d69dd9"
+   ],
+   "task": "pool",
+   "text_bytes": 9191,
+   "total_ns": 263488476
+  },
+  {
+   "binary": "a4b8f5b4a79120879099e37397e1bf4ab62aeabb254cf0b15b4f26282da9d51e",
+   "cc": "gcc",
+   "checks": 2381,
+   "divisions": {
+    "fn_run": 1
+   },
+   "elf_bytes": 21264,
+   "emit_ns": 8792038,
+   "generated": [
+    "68071b1e8a74bea8ba3840d245c3e36e037bb5e6abf1d1ce40e93e70da74913f"
+   ],
+   "mode": "guarded",
+   "object_ns": 241200453,
+   "sources": [
+    "d1509adc4c65b8739e8565fcace3b4567369ffab02c410e51e63a7c315d69dd9"
+   ],
+   "task": "pool",
+   "text_bytes": 9566,
+   "total_ns": 307864359
+  },
+  {
+   "binary": "a38e8aeaac572bc31355e82bedc4fa2c44a8645012d48249346ebb341b405dde",
+   "cc": "gcc",
+   "checks": 2381,
+   "divisions": {
+    "fn_run": 1
+   },
+   "elf_bytes": 21264,
+   "emit_ns": 7888002,
+   "generated": [
+    "2142d398fa581aef04e567fdab8bbbef78d9a56aafe64faaccd7de2207362253"
+   ],
+   "mode": "lazy",
+   "object_ns": 353902552,
+   "sources": [
+    "d1509adc4c65b8739e8565fcace3b4567369ffab02c410e51e63a7c315d69dd9"
+   ],
+   "task": "pool",
+   "text_bytes": 9226,
+   "total_ns": 437276736
+  },
+  {
+   "binary": "d7c076d3162d51113d22cbf7c9ba25d7103794408d9a170a0f2227341469964f",
+   "cc": "gcc",
+   "checks": 2381,
+   "divisions": {
+    "fn_run": 2
+   },
+   "elf_bytes": 16984,
+   "emit_ns": 5041404,
+   "generated": [
+    "400c33d86a3e555488f04463f1901c86c6f1201300d3ce1318423702415f183a"
+   ],
+   "mode": "base",
+   "object_ns": 180134653,
+   "sources": [
+    "efb3626aa9021ee8c0ba721b3a98df86118861d8a10caa5c31927cff4f391ef1"
+   ],
+   "task": "array",
+   "text_bytes": 6076,
+   "total_ns": 246317384
+  },
+  {
+   "binary": "aa4e936d174c1c69f7db4ed43261debc07aa9bb201cca8dbc0ed79ab504345b8",
+   "cc": "gcc",
+   "checks": 2381,
+   "divisions": {
+    "fn_run": 1
+   },
+   "elf_bytes": 16984,
+   "emit_ns": 9512276,
+   "generated": [
+    "40bb4e483434932fba2bc828aca0730eb10ce485d9f61fa92c08301b9d167afa"
+   ],
+   "mode": "guarded",
+   "object_ns": 251053337,
+   "sources": [
+    "efb3626aa9021ee8c0ba721b3a98df86118861d8a10caa5c31927cff4f391ef1"
+   ],
+   "task": "array",
+   "text_bytes": 6172,
+   "total_ns": 334398086
+  },
+  {
+   "binary": "112d3150253ae21815bc8aa544844f6dab125dbf2aa0691b093d014a5132e85a",
+   "cc": "gcc",
+   "checks": 2381,
+   "divisions": {
+    "fn_run": 1
+   },
+   "elf_bytes": 16984,
+   "emit_ns": 6801231,
+   "generated": [
+    "07d725f1e7583cc85c7e0646809fa9431857528062d6f9f257b65b092d67d53a"
+   ],
+   "mode": "lazy",
+   "object_ns": 121156183,
+   "sources": [
+    "efb3626aa9021ee8c0ba721b3a98df86118861d8a10caa5c31927cff4f391ef1"
+   ],
+   "task": "array",
+   "text_bytes": 6185,
+   "total_ns": 192047063
+  },
+  {
+   "binary": "b86fcb62748dad2920ba9e5901ae498b62489752591fae68ac470a75f90225fe",
+   "cc": "gcc",
+   "checks": 2381,
+   "divisions": {
+    "fn_run": 2
+   },
+   "elf_bytes": 16976,
+   "emit_ns": 4122756,
+   "generated": [
+    "07cd6f82e9b9611463a3960e289377673f1dc732928bd38bd535520234bb34c0"
+   ],
+   "mode": "base",
+   "object_ns": 82691602,
+   "sources": [
+    "ef76afdd8d4a707bbfbf6a3401e6ae9ece6ab6da37cf53688f6a785c3f9acc6c"
+   ],
+   "task": "legacy",
+   "text_bytes": 5306,
+   "total_ns": 145186634
+  },
+  {
+   "binary": "d2264e1b7f68ee67118bce7f1333549f6effd6b8a5304363885a4262c386a089",
+   "cc": "gcc",
+   "checks": 2381,
+   "divisions": {
+    "fn_run": 1
+   },
+   "elf_bytes": 16976,
+   "emit_ns": 3190891,
+   "generated": [
+    "c0b7d516a98d1c2ed7b2c1501285fc3783ad0559752c797d5098876ef688eb13"
+   ],
+   "mode": "guarded",
+   "object_ns": 100019468,
+   "sources": [
+    "ef76afdd8d4a707bbfbf6a3401e6ae9ece6ab6da37cf53688f6a785c3f9acc6c"
+   ],
+   "task": "legacy",
+   "text_bytes": 5386,
+   "total_ns": 174481767
+  },
+  {
+   "binary": "6ec517912761592ec5cfae6098f36e838648b9066f8bbff905341f85c2d9e40e",
+   "cc": "gcc",
+   "checks": 2381,
+   "divisions": {
+    "fn_run": 1
+   },
+   "elf_bytes": 16976,
+   "emit_ns": 2616824,
+   "generated": [
+    "0a8207f7be2c3244893a146a4d40d5ee391c93f430178aab07a20323719ac39f"
+   ],
+   "mode": "lazy",
+   "object_ns": 92172069,
+   "sources": [
+    "ef76afdd8d4a707bbfbf6a3401e6ae9ece6ab6da37cf53688f6a785c3f9acc6c"
+   ],
+   "task": "legacy",
+   "text_bytes": 5281,
+   "total_ns": 158708627
+  },
+  {
+   "binary": "de1bdf422b12d6f01535a6a842bca8b9b9babcaf2b4708a3dfd1ac03c2d393e6",
+   "cc": "gcc",
+   "checks": 2380,
+   "divisions": {
+    "fn_run": 2
+   },
+   "elf_bytes": 16936,
+   "emit_ns": 0,
+   "generated": [
+    "9238be864e9dbbe036705b15d405ad0aa047c4aaceab9c3603dcb446e9ea99fa"
+   ],
+   "mode": "c",
+   "object_ns": 78680654,
+   "sources": [
+    "9238be864e9dbbe036705b15d405ad0aa047c4aaceab9c3603dcb446e9ea99fa"
+   ],
+   "task": "queue",
+   "text_bytes": 4854,
+   "total_ns": 152866154
+  },
+  {
+   "binary": "084c24fd480b3f3812cb4aa7b3b04ebe4bc2c935b294392041c6fc675d1d4b0c",
+   "cc": "gcc",
+   "checks": 2380,
+   "divisions": {
+    "fn_run": 1
+   },
+   "elf_bytes": 16936,
+   "emit_ns": 0,
+   "generated": [
+    "a03aab1e54626a821469b95541289a68efa64947c2f13f9f453632cef0e702f7"
+   ],
+   "mode": "ready",
+   "object_ns": 98555296,
+   "sources": [
+    "9238be864e9dbbe036705b15d405ad0aa047c4aaceab9c3603dcb446e9ea99fa"
+   ],
+   "task": "queue",
+   "text_bytes": 4937,
+   "total_ns": 169804910
+  },
+  {
+   "binary": "e3bb12fa65c7df484b37b5ac97fd44e86ed3319d2b624584a1b267c52b470af9",
+   "cc": "gcc",
+   "checks": 2380,
+   "divisions": {},
+   "elf_bytes": 21576,
+   "emit_ns": 0,
+   "generated": [],
+   "mode": "cpp",
+   "object_ns": 430015661,
+   "sources": [
+    "1093346374e26aa82d196e47097cc1eccc76230f08ddcde3c412a3bd7e98ee57"
+   ],
+   "task": "queue",
+   "text_bytes": 8626,
+   "total_ns": 542540856
+  },
+  {
+   "binary": "439030c1f5527c9d12bcbf9584597ae5a8a5603588178940c97e88971b747c9c",
+   "cc": "gcc",
+   "checks": 2380,
+   "divisions": {},
+   "elf_bytes": 12353056,
+   "emit_ns": 0,
+   "generated": [],
+   "mode": "rust",
+   "object_ns": 444303327,
+   "sources": [
+    "6d19bbc627138387e7ccb96c7a31642dd27d445ef771423ade2d5c6db534bd6d"
+   ],
+   "task": "queue",
+   "text_bytes": 990575,
+   "total_ns": 663883085
+  },
+  {
+   "binary": "a1893180ea4a87e815ef02fe4488815af0c314ab585ecf09ed48116fc8e9c077",
+   "cc": "gcc",
+   "checks": 2380,
+   "divisions": {},
+   "elf_bytes": 23328,
+   "emit_ns": 0,
+   "generated": [
+    "47f5e4395ec22042510629007a3c6d5632f1ab03420816dcfc384cdb76441fae",
+    "864eafaf4f3907bf43280860d0237a3ee9e91df3c9d5eb2937c8a663574cd98d"
+   ],
+   "mode": "goose",
+   "object_ns": 490717866,
+   "sources": [
+    "2e66851080db5ec9d0b89e03026a051c35e6ddebc9a1f71cea755fd1b931ac65"
+   ],
+   "task": "queue",
+   "text_bytes": 12953,
+   "total_ns": 562981597
+  },
+  {
+   "binary": "340550b6c8687ef20dd173f25fadbbfc61ee64cc04e426aaaa694410d62c59cc",
+   "cc": "gcc",
+   "checks": 2380,
+   "divisions": {},
+   "elf_bytes": 458328,
+   "emit_ns": 0,
+   "generated": [],
+   "mode": "safe",
+   "object_ns": 8642767415,
+   "sources": [
+    "1626ece9e22340ed19968dc2924fe1a448bcc2d18061f6d1f1c7d1f19fdacffb"
+   ],
+   "task": "queue",
+   "text_bytes": 406218,
+   "total_ns": 8715249753
+  },
+  {
+   "binary": "8f3984e1fb365b7e3f99d8938d69be7d214b72cc701bdfcb882e577b0a5b56e1",
+   "cc": "gcc",
+   "checks": 2380,
+   "divisions": {},
+   "elf_bytes": 405080,
+   "emit_ns": 0,
+   "generated": [],
+   "mode": "fast",
+   "object_ns": 7244406352,
+   "sources": [
+    "1626ece9e22340ed19968dc2924fe1a448bcc2d18061f6d1f1c7d1f19fdacffb"
+   ],
+   "task": "queue",
+   "text_bytes": 357801,
+   "total_ns": 7324445812
+  },
+  {
+   "binary": "d279b5915a29e1123994743b42ea1001cb4bc625b2f1a7bbfb139722177a7856",
+   "cc": "gcc",
+   "checks": 2380,
+   "divisions": {},
+   "elf_bytes": 328112,
+   "emit_ns": 0,
+   "generated": [
+    "d1d9a15c3a37b9661269ce1572aae9053192131bc17071be09da3794e35cecd6"
+   ],
+   "mode": "blood",
+   "object_ns": 4292716209,
+   "sources": [
+    "8d5f2b9fe42600e97736a31e57fa4db76c7c59974ab0813678c9f9a5b6b9cf2b"
+   ],
+   "task": "queue",
+   "text_bytes": 195387,
+   "total_ns": 4371966584
+  },
+  {
+   "binary": "72fc0857ce7006323e48399e491324fea9c16f0c5d2d395eb80a00e4a592b262",
+   "cc": "gcc",
+   "checks": 1980,
+   "divisions": {},
+   "elf_bytes": 5489944,
+   "emit_ns": 0,
+   "generated": [
+    "13d4658ea55bc9ab63720cb0ed373fc059b9784a949cc42cd1c3e6e91a8eb900"
+   ],
+   "mode": "zed",
+   "object_ns": 289427824,
+   "sources": [
+    "d6c0bdbdee05c40d59efe48d1730b3bdb7bada4b49c7db1eb4c6ec65ebdfa905"
+   ],
+   "task": "queue",
+   "text_bytes": 2387071,
+   "total_ns": 441429535
+  },
+  {
+   "binary": "b830c4602615eabde867502ad661d26a6053d532568a12cbebf3e6e99edb8a07",
+   "cc": "gcc",
+   "checks": 2380,
+   "divisions": {
+    "fn_run": 2
+   },
+   "elf_bytes": 16904,
+   "emit_ns": 0,
+   "generated": [
+    "2ea448251e48dcf34bebf90652d0a81d8837e80f6dfe84c5502b47f03210509f"
+   ],
+   "mode": "c",
+   "object_ns": 58628077,
+   "sources": [
+    "2ea448251e48dcf34bebf90652d0a81d8837e80f6dfe84c5502b47f03210509f"
+   ],
+   "task": "world",
+   "text_bytes": 4066,
+   "total_ns": 131404622
+  },
+  {
+   "binary": "05015ecfa0e08f76b986f4a1bf37697770f21956a7a2243efc98f166de729fb2",
+   "cc": "gcc",
+   "checks": 2380,
+   "divisions": {
+    "fn_run": 1
+   },
+   "elf_bytes": 16904,
+   "emit_ns": 0,
+   "generated": [
+    "2371abe0e445ae7cf61c23f0bdbf6c5c7988180c1366dac610a7c6d053b7ccf6"
+   ],
+   "mode": "ready",
+   "object_ns": 55155341,
+   "sources": [
+    "2ea448251e48dcf34bebf90652d0a81d8837e80f6dfe84c5502b47f03210509f"
+   ],
+   "task": "world",
+   "text_bytes": 4171,
+   "total_ns": 123949936
+  },
+  {
+   "binary": "f9dbc736ddfa9a83f14502a265a32b1370bbc56761b1fcd1cc3a07b4729774a7",
+   "cc": "gcc",
+   "checks": 2380,
+   "divisions": {},
+   "elf_bytes": 21632,
+   "emit_ns": 0,
+   "generated": [],
+   "mode": "cpp",
+   "object_ns": 253882299,
+   "sources": [
+    "e2da8b35c8a11afbe81ff03ca24a1880e4d629c266db8d4ad21e265e1b9e5c96"
+   ],
+   "task": "world",
+   "text_bytes": 6938,
+   "total_ns": 348657559
+  },
+  {
+   "binary": "fca9f13b1446beb4ead8b7b0de8a6360dce7735d98e5a60ad2bb4c47e69099e9",
+   "cc": "gcc",
+   "checks": 2380,
+   "divisions": {},
+   "elf_bytes": 12354312,
+   "emit_ns": 0,
+   "generated": [],
+   "mode": "rust",
+   "object_ns": 487723135,
+   "sources": [
+    "9524c0fe2788e654269114db141fa7ae0326ad2ed24cfc9e66fa0f03a5d6476c"
+   ],
+   "task": "world",
+   "text_bytes": 992007,
+   "total_ns": 715918031
+  },
+  {
+   "binary": "758f96d6c3342508fa16142be5b3f87716e5b163c74d4d461d2df53762da854c",
+   "cc": "gcc",
+   "checks": 2380,
+   "divisions": {},
+   "elf_bytes": 27496,
+   "emit_ns": 0,
+   "generated": [
+    "7d74862bc6faf2882362a37bc2a91ffa8a006457498aef7a5c9aa7ad45250df3",
+    "cbea3e761efa12d61f56ed4fd1f043c48efa28e429c766583b718964b894370c"
+   ],
+   "mode": "goose",
+   "object_ns": 299697687,
+   "sources": [
+    "b0c10048de5cac7189abd71ba625eff1fae88fd28f40d0d33c27b66d090ce099"
+   ],
+   "task": "world",
+   "text_bytes": 14835,
+   "total_ns": 363196427
+  },
+  {
+   "binary": "6ebb8b52ee6659eb9e29c9e11291f533d935295b395f133b6889a99fccae82ec",
+   "cc": "gcc",
+   "checks": 2380,
+   "divisions": {},
+   "elf_bytes": 458296,
+   "emit_ns": 0,
+   "generated": [],
+   "mode": "safe",
+   "object_ns": 7703170006,
+   "sources": [
+    "5c80aef6bfbced2ff962b3a309450f19dc12b35d6b27ad14de1d374db4e07f84"
+   ],
+   "task": "world",
+   "text_bytes": 405586,
+   "total_ns": 7780583240
+  },
+  {
+   "binary": "98372d3553b1b673ff2329713f466f6c00056b923544d0e6828c139ab2ee35c0",
+   "cc": "gcc",
+   "checks": 2380,
+   "divisions": {},
+   "elf_bytes": 405048,
+   "emit_ns": 0,
+   "generated": [],
+   "mode": "fast",
+   "object_ns": 6500452545,
+   "sources": [
+    "5c80aef6bfbced2ff962b3a309450f19dc12b35d6b27ad14de1d374db4e07f84"
+   ],
+   "task": "world",
+   "text_bytes": 357221,
+   "total_ns": 6561427883
+  },
+  {
+   "binary": "44605d62936b6b4bd2c9b64c41e5920adf8ea40165f319b27efdb4331c48f537",
+   "cc": "gcc",
+   "checks": 2380,
+   "divisions": {},
+   "elf_bytes": 326760,
+   "emit_ns": 0,
+   "generated": [
+    "991b0bcfb1aff4f756d1e425610f80758e7708e539ba24749a6abf06e2d1f345"
+   ],
+   "mode": "blood",
+   "object_ns": 3547925039,
+   "sources": [
+    "c5cb0d5ff133085e1c5729fd6067b03ab7565729203944039506a1e7640b3800"
+   ],
+   "task": "world",
+   "text_bytes": 193969,
+   "total_ns": 3621414702
+  },
+  {
+   "binary": "ecb48d2f2893a23826b29d20db429163e104db90a104f556c3843d157e95d9a3",
+   "cc": "gcc",
+   "checks": 1980,
+   "divisions": {},
+   "elf_bytes": 5452936,
+   "emit_ns": 0,
+   "generated": [
+    "13d4658ea55bc9ab63720cb0ed373fc059b9784a949cc42cd1c3e6e91a8eb900"
+   ],
+   "mode": "zed",
+   "object_ns": 197341414,
+   "sources": [
+    "68caa8ce559bcd150e56f3f731a96cf6aa73a0c77211a6b68153d613a8c2cc5b"
+   ],
+   "task": "world",
+   "text_bytes": 2349375,
+   "total_ns": 465657079
+  },
+  {
+   "binary": "e715237b940ad870bcc10e99ad70c628f553f215ad6da96f756418dcf78a8b48",
+   "cc": "clang",
+   "checks": 2381,
+   "divisions": {
+    "fn_run": 4
+   },
+   "elf_bytes": 16872,
+   "emit_ns": 4872231,
+   "generated": [
+    "c3c78e25d47e6d72418f1a435d7904bec529061f07955265ede751fb5158fb30"
+   ],
+   "mode": "base",
+   "object_ns": 123228505,
+   "sources": [
+    "3cb396ff96be34f1b170b0242eb4fc6d362042e105ca535940f5326618818045"
+   ],
+   "task": "world",
+   "text_bytes": 6026,
+   "total_ns": 235641034
+  },
+  {
+   "binary": "3e625222651dc50866fa88c8c29cd5b0c12e4a6c9eb83c108d20d5c4c815a919",
+   "cc": "clang",
+   "checks": 2381,
+   "divisions": {
+    "fn_run": 2
+   },
+   "elf_bytes": 16872,
+   "emit_ns": 4175919,
+   "generated": [
+    "9fb88005db6c0978df8d97ce5ac826c1258748286a6e3adc685bd2561ae9da2c"
+   ],
+   "mode": "guarded",
+   "object_ns": 120518851,
+   "sources": [
+    "3cb396ff96be34f1b170b0242eb4fc6d362042e105ca535940f5326618818045"
+   ],
+   "task": "world",
+   "text_bytes": 6332,
+   "total_ns": 218173620
+  },
+  {
+   "binary": "d5c1c42887a1f79ac8cf9202bc382ba70b6e3f8b898b5f3b6c6d2c56e4b01098",
+   "cc": "clang",
+   "checks": 2381,
+   "divisions": {
+    "fn_run": 4
+   },
+   "elf_bytes": 20968,
+   "emit_ns": 4122237,
+   "generated": [
+    "b84d8febae610b319dae959ace933b9ce20ca85eea044a0e931432f6f91780eb"
+   ],
+   "mode": "lazy",
+   "object_ns": 165627788,
+   "sources": [
+    "3cb396ff96be34f1b170b0242eb4fc6d362042e105ca535940f5326618818045"
+   ],
+   "task": "world",
+   "text_bytes": 6464,
+   "total_ns": 263819219
+  },
+  {
+   "binary": "de053e5795387b6715ca9241dfcbb3dc7bcfa813d3898860491b34b0e1a64e34",
+   "cc": "clang",
+   "checks": 2381,
+   "divisions": {
+    "fn_run": 2
+   },
+   "elf_bytes": 21192,
+   "emit_ns": 7375193,
+   "generated": [
+    "000a379e9550d2905c6e4f3b8df71683fe06a804f1bb55222dafe3d99f7f2800"
+   ],
+   "mode": "base",
+   "object_ns": 140667405,
+   "sources": [
+    "d1509adc4c65b8739e8565fcace3b4567369ffab02c410e51e63a7c315d69dd9"
+   ],
+   "task": "pool",
+   "text_bytes": 8505,
+   "total_ns": 240890164
+  },
+  {
+   "binary": "849e0e4ff868c2326523993e1db2a31a5bd6c68b3840c4353a29e99cdbe84a1e",
+   "cc": "clang",
+   "checks": 2381,
+   "divisions": {
+    "fn_run": 1
+   },
+   "elf_bytes": 21192,
+   "emit_ns": 5482242,
+   "generated": [
+    "68071b1e8a74bea8ba3840d245c3e36e037bb5e6abf1d1ce40e93e70da74913f"
+   ],
+   "mode": "guarded",
+   "object_ns": 136000450,
+   "sources": [
+    "d1509adc4c65b8739e8565fcace3b4567369ffab02c410e51e63a7c315d69dd9"
+   ],
+   "task": "pool",
+   "text_bytes": 8665,
+   "total_ns": 233018127
+  },
+  {
+   "binary": "c4673c087c6d5ea3a60e6b2c2f0d81dada9119f84286f8b5473fa2d854d505cf",
+   "cc": "clang",
+   "checks": 2381,
+   "divisions": {
+    "fn_run": 2
+   },
+   "elf_bytes": 21192,
+   "emit_ns": 6491296,
+   "generated": [
+    "2142d398fa581aef04e567fdab8bbbef78d9a56aafe64faaccd7de2207362253"
+   ],
+   "mode": "lazy",
+   "object_ns": 161492295,
+   "sources": [
+    "d1509adc4c65b8739e8565fcace3b4567369ffab02c410e51e63a7c315d69dd9"
+   ],
+   "task": "pool",
+   "text_bytes": 8713,
+   "total_ns": 316323131
+  },
+  {
+   "binary": "e8ea1978462c73d12d83c058bef3331381d0ac80462973eb6ddadfb9ac2a6f1d",
+   "cc": "clang",
+   "checks": 2381,
+   "divisions": {
+    "fn_run": 2
+   },
+   "elf_bytes": 17072,
+   "emit_ns": 4354979,
+   "generated": [
+    "400c33d86a3e555488f04463f1901c86c6f1201300d3ce1318423702415f183a"
+   ],
+   "mode": "base",
+   "object_ns": 218000634,
+   "sources": [
+    "efb3626aa9021ee8c0ba721b3a98df86118861d8a10caa5c31927cff4f391ef1"
+   ],
+   "task": "array",
+   "text_bytes": 5961,
+   "total_ns": 341862009
+  },
+  {
+   "binary": "69ea3cc60b8bdef15cd62dbaa362cf6b1123b7fb26998b98ac1f3f7914ba9982",
+   "cc": "clang",
+   "checks": 2381,
+   "divisions": {
+    "fn_run": 1
+   },
+   "elf_bytes": 17072,
+   "emit_ns": 5005231,
+   "generated": [
+    "40bb4e483434932fba2bc828aca0730eb10ce485d9f61fa92c08301b9d167afa"
+   ],
+   "mode": "guarded",
+   "object_ns": 97568890,
+   "sources": [
+    "efb3626aa9021ee8c0ba721b3a98df86118861d8a10caa5c31927cff4f391ef1"
+   ],
+   "task": "array",
+   "text_bytes": 5978,
+   "total_ns": 203460182
+  },
+  {
+   "binary": "6f403971ab60f193a5f31c2dc93ac70c54044ac6fd7190bd1153b8789c795f84",
+   "cc": "clang",
+   "checks": 2381,
+   "divisions": {
+    "fn_run": 2
+   },
+   "elf_bytes": 17072,
+   "emit_ns": 5344634,
+   "generated": [
+    "07d725f1e7583cc85c7e0646809fa9431857528062d6f9f257b65b092d67d53a"
+   ],
+   "mode": "lazy",
+   "object_ns": 109117276,
+   "sources": [
+    "efb3626aa9021ee8c0ba721b3a98df86118861d8a10caa5c31927cff4f391ef1"
+   ],
+   "task": "array",
+   "text_bytes": 6095,
+   "total_ns": 210178261
+  },
+  {
+   "binary": "c88307f45dffdf1c11de0a2cae854843bbbf7d85b5ef3bfe305ae1d344850fd0",
+   "cc": "clang",
+   "checks": 2381,
+   "divisions": {
+    "fn_run": 1
+   },
+   "elf_bytes": 16960,
+   "emit_ns": 4072408,
+   "generated": [
+    "07cd6f82e9b9611463a3960e289377673f1dc732928bd38bd535520234bb34c0"
+   ],
+   "mode": "base",
+   "object_ns": 91825951,
+   "sources": [
+    "ef76afdd8d4a707bbfbf6a3401e6ae9ece6ab6da37cf53688f6a785c3f9acc6c"
+   ],
+   "task": "legacy",
+   "text_bytes": 4924,
+   "total_ns": 213935042
+  },
+  {
+   "binary": "851b9555a5bff70faf9b326e8005091aeb4a6b20109f436163c6de1f7490653e",
+   "cc": "clang",
+   "checks": 2381,
+   "divisions": {
+    "fn_run": 1
+   },
+   "elf_bytes": 16960,
+   "emit_ns": 3352806,
+   "generated": [
+    "c0b7d516a98d1c2ed7b2c1501285fc3783ad0559752c797d5098876ef688eb13"
+   ],
+   "mode": "guarded",
+   "object_ns": 84251704,
+   "sources": [
+    "ef76afdd8d4a707bbfbf6a3401e6ae9ece6ab6da37cf53688f6a785c3f9acc6c"
+   ],
+   "task": "legacy",
+   "text_bytes": 5012,
+   "total_ns": 179854186
+  },
+  {
+   "binary": "5b06319f8487f9f7ddca684cb09950325c8229a004aae430a3e24f8ae5f5b2c7",
+   "cc": "clang",
+   "checks": 2381,
+   "divisions": {
+    "fn_run": 2
+   },
+   "elf_bytes": 16960,
+   "emit_ns": 3827462,
+   "generated": [
+    "0a8207f7be2c3244893a146a4d40d5ee391c93f430178aab07a20323719ac39f"
+   ],
+   "mode": "lazy",
+   "object_ns": 84915196,
+   "sources": [
+    "ef76afdd8d4a707bbfbf6a3401e6ae9ece6ab6da37cf53688f6a785c3f9acc6c"
+   ],
+   "task": "legacy",
+   "text_bytes": 5030,
+   "total_ns": 175373015
+  },
+  {
+   "binary": "58092279e586302af0f7cd369a27340d337ad30d3cc5ec8b0781aa9aae4d6519",
+   "cc": "clang",
+   "checks": 2380,
+   "divisions": {
+    "fn_run": 2
+   },
+   "elf_bytes": 16848,
+   "emit_ns": 0,
+   "generated": [
+    "9238be864e9dbbe036705b15d405ad0aa047c4aaceab9c3603dcb446e9ea99fa"
+   ],
+   "mode": "c",
+   "object_ns": 67345961,
+   "sources": [
+    "9238be864e9dbbe036705b15d405ad0aa047c4aaceab9c3603dcb446e9ea99fa"
+   ],
+   "task": "queue",
+   "text_bytes": 4476,
+   "total_ns": 161767764
+  },
+  {
+   "binary": "ed857ab0a4804b26824c7d326f67ca610dba29e145edd8866520cf5369a16036",
+   "cc": "clang",
+   "checks": 2380,
+   "divisions": {
+    "fn_run": 1
+   },
+   "elf_bytes": 16848,
+   "emit_ns": 0,
+   "generated": [
+    "a03aab1e54626a821469b95541289a68efa64947c2f13f9f453632cef0e702f7"
+   ],
+   "mode": "ready",
+   "object_ns": 68974812,
+   "sources": [
+    "9238be864e9dbbe036705b15d405ad0aa047c4aaceab9c3603dcb446e9ea99fa"
+   ],
+   "task": "queue",
+   "text_bytes": 4440,
+   "total_ns": 190552540
+  },
+  {
+   "binary": "6d995fa817d92b6314abc7448bef985330d09531d2b7accd6f2f07ed6a889376",
+   "cc": "clang",
+   "checks": 2380,
+   "divisions": {
+    "fn_run": 2
+   },
+   "elf_bytes": 16784,
+   "emit_ns": 0,
+   "generated": [
+    "2ea448251e48dcf34bebf90652d0a81d8837e80f6dfe84c5502b47f03210509f"
+   ],
+   "mode": "c",
+   "object_ns": 59899821,
+   "sources": [
+    "2ea448251e48dcf34bebf90652d0a81d8837e80f6dfe84c5502b47f03210509f"
+   ],
+   "task": "world",
+   "text_bytes": 3853,
+   "total_ns": 156972314
+  },
+  {
+   "binary": "8d4605b4156b7cd79e4de4922d9ffc8ef21568ac3fd7e257f0d2674ae365bce4",
+   "cc": "clang",
+   "checks": 2380,
+   "divisions": {
+    "fn_run": 1
+   },
+   "elf_bytes": 16784,
+   "emit_ns": 0,
+   "generated": [
+    "2371abe0e445ae7cf61c23f0bdbf6c5c7988180c1366dac610a7c6d053b7ccf6"
+   ],
+   "mode": "ready",
+   "object_ns": 128044588,
+   "sources": [
+    "2ea448251e48dcf34bebf90652d0a81d8837e80f6dfe84c5502b47f03210509f"
+   ],
+   "task": "world",
+   "text_bytes": 3923,
+   "total_ns": 241957214
+  }
+ ],
+ "env": {
+  "cpu": [
+   "model name\t: AMD EPYC 9V74 80-Core Processor",
+   "flags\t\t: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext cpuid_fault vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr arat npt nrip_save tsc_scale vmcb_clean flushbyasid pausefilter pfthreshold v_vmsave_vmload avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm arch_capabilities"
+  ],
+  "cpus": [
+   0
+  ],
+  "flags": [
+   "-O3",
+   "-march=native"
+  ],
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.12.14",
+  "runtime": "68e671be90b8c96d81122e7fe2576dee54762dcc43ad90b7869bf80127d1046c",
+  "sources": {
+   "../../compiler01.py": "ba119414517ffde52cb5150c25121b496ffee03fe335dfc0761704ae52261370",
+   "../common.h": "25ea51e9775d9821e9efef6b483a0e77357bf3aaaa0957ec3d66803b75444f2b",
+   "../divcall/lower.py": "cb9151cc6f97831946ec216e0daa1b27e4ce945c67240fe9ac9af6dd0e190539",
+   "../links.h": "7279b60530088fb4c707224c7c81985a82301155ba0f83b19e10ae733021b1bd",
+   "build.py": "d6fa6d3068c08f7eb84c7bcc2f7937821cf3e16e5e95d91b31c328045921fbdc",
+   "check_zb.py": "abc223bcd6d4cea08d72f2dce41401ee173e7f67f7730361b4200e5da3d12271",
+   "driver.c": "1f38d2e06284a0362a979e592fa548c13daa65c057f5d489b7defaa37fa2e606",
+   "inputs.py": "14c87011d568aaedf1d2d2ec84fe97a487e28a5c0bf2a53dd3ca534db72d40fe",
+   "measure.py": "34ca5fff2091a6b6da688aa11477b6cc3585d03ae38ae64aa8c78c9070fad479",
+   "prepare.py": "ffe0ed344e61f5297f6807bd6b901803ac797904b6fce550a18e7a3e52eddeec",
+   "zb.c": "0d2fd12c16e58260888ec44b1c118b5c9124f3353afce8835a97fb553b243c10"
+  },
+  "tools": {
+   "blood": "blood 0.0.25 (store vintage #e480e909)",
+   "clang": "Debian clang version 19.1.7 (3+b1)",
+   "g++": "g++ (Debian 14.2.0-19) 14.2.0",
+   "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+   "goose": "goose v2026.6 (runtime 7dae532b125a)",
+   "rustc": "rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)",
+   "zedc": "zedc 0.9.0",
+   "zig": "0.17.1"
+  }
+ },
+ "seed": 28017
+}
