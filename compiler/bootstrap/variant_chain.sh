@@ -18,6 +18,10 @@ b4_stage_variant() (
         cp series_check.c "$work/"
         extra=(check-series)
     fi
+    if [[ ${7:-} == unified ]]; then
+        source ./unify_sources.sh
+        unify_sources "$work"
+    fi
     cd "$work"
     last=$((first+2))
     for ((step=1;step<=last;step++)); do
