@@ -117,7 +117,7 @@ def exercise(tmp, exe, task):
     return passed, stopped
 
 
-def run(tmp, san):
+def run(tmp, san, short=False):
     main, unit, exe = tmp/"probe.c", tmp/"unit.c", tmp/"probe"
     main.write_text(PROBE)
     builds = good = bad = 0
@@ -125,7 +125,11 @@ def run(tmp, san):
         text = formula(expr) + engine.RUN
         base, trial = engine.emit(text, "base"), engine.emit(text, "map")
         assert (base == trial) == (task in ("large", "divisor")), task
-        for mode, code in (("base", base), ("map", trial)):
+        variants = {"base": base, "map": trial}
+        if short:
+            variants = {mode: engine.emit(text, mode) for mode in ("early", "shared")}
+        for mode, code in variants.items():
+            assert (code == base) == (mode == "base" or task in ("large", "divisor"))
             unit.write_text(code + bc.ASSERTS)
             for cc in ("gcc", "clang"):
                 for target in ([], ["-O3", "-march=haswell"]):
@@ -141,8 +145,9 @@ def run(tmp, san):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--sanitize", action="store_true")
+    parser.add_argument("--short", action="store_true")
     args = parser.parse_args()
     if not __debug__:
         parser.error("keep assertions")
     with tempfile.TemporaryDirectory() as work:
-        run(Path(work), args.sanitize)
+        run(Path(work), args.sanitize, args.short)

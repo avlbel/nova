@@ -1,4 +1,10 @@
 # Исследования Nova — передача в Codex
+## 28 декабря 2026 года по UTC. Пустой вход и одна копия векторного цикла
+
+После [#337](https://github.com/avlbel/nova/pull/337) на `086da66`. [План](compiler/versus_c/consumer/SHORT_PLAN.md) `08afd31`, [прототип](compiler/versus_c/consumer/short_output.py) `0125389`. Цена сборки `f383d62`, `92529e4`, [исполнение](compiler/versus_c/consumer/SHORT.md) `cf7abb1`, `8f8d0f3`. На `8f8d0f3` прошёл 1041 тест. В 323 328 парах на двух компиляторах решена проблема пустого входа в Haswell, но перенос отклонён по коротким длинам и сборке. С 23 по 65 и на 1024, 8191 в Haswell ранний вариант по времени проходит. Это наблюдение одной машины. Вынесение цикла экономит размер, добавочный вызов часто дороже. CLI не меняется.
+
+Из compiler/versus_c/consumer выполнить `python3 -BS short_results.py --cells`, `python3 -BS short_bounds.py` и `python3 -BS short_asm.py --compare short1/builds.csv short2/builds.csv`. Дальше приоритет B4 и P3 — опыт исправления нескольких библиотек целиком через установленный owner с --with-series.
+
 ## 27 декабря 2026 года по UTC. Внутренний вызов и влияние ожидания на цену сборки
 
 После [#336](https://github.com/avlbel/nova/pull/336) на `681ad0c`. [Планы](compiler/versus_c/consumer/PLAN.md) `ab76058`, [измеритель](compiler/versus_c/consumer/timed.py) `8757177`. [Сборка](compiler/versus_c/consumer/WAIT.md) `d61f704`. На прежних объектах GCC Haswell отношение времени при блокирующем ожидании 1,3310…1,5242. Опрос CPython с timeout завышал разницу. Для нового модуля с внутренним потребителем фаза C в объект у GCC Haswell 1,4742…1,7246, при отключении векторизации циклов близка к 1. Контроль 3840 пар, сборка 4320 пар.

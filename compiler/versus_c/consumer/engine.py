@@ -12,7 +12,7 @@ from ir01 import optimize
 from syntax01 import Error
 
 TASKS = ("level", "hours", "invoice", "rgb", "branch")
-NOVA = ("base", "map", "width", "shape")
+NOVA = ("base", "map", "width", "shape", "early", "shared")
 
 RUN = """
 fn run(src:&mut Array<usize>, dst:&mut Array<usize>, reps:usize)->usize {
@@ -90,6 +90,12 @@ def emit(source, mode):
         return reference(source)
     if mode == "map":
         return lower(source)[0]
+    if mode in ("early", "shared"):
+        from short_output import Early, Shared
+        output, _ = optimize(source, compact=True, library=True,
+                             _output=Early if mode == "early" else Shared)
+        return output.build(True)
+
     backend = {"shape": Shape, "width": Width}[mode]
     output, _ = optimize(source, compact=True, library=True, _output=backend)
     return output.build(True)
