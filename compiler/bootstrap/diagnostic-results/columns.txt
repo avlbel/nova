@@ -1,0 +1,75 @@
+controls owner
+split-add 66 46 54 54 1 1 True True
+split-index 85 65 73 73 1 1 True True
+split-byte 83 63 71 71 1 1 True True
+split-slice 129 105 121 117 2 2 True True
+indexed-store 80 76 80 80 4 1 True False
+owner-push 103 91 103 103 4 3 True False
+unary 43 39 43 43 1 1 True False
+increment 123 99 111 107 1 1 True False
+short-circuit 72 68 72 72 1 1 True False
+repeated 71 67 71 71 2 1 True False
+tabs 116 109 116 115 2 2 True False
+unicode 83 75 79 79 1 1 True False
+literal 110 102 110 102 0 0 False False
+fixed-site 59 55 59 55 1 1 False False
+unterminated E_SYNTAX changed True
+unknown B4_CHECK changed True
+cycle B4_CYCLE changed False
+two-owners B4_PROFILE changed False
+chained-byte B4_PROFILE changed False
+limits ok
+controls counter
+split-add 66 46 54 54 1 1 True True
+split-index 85 65 73 73 1 1 True True
+split-byte 83 63 71 71 1 1 True True
+split-slice 129 105 121 117 2 2 True True
+indexed-store 80 76 80 80 4 1 True False
+owner-push 103 91 103 103 4 3 True False
+unary 43 39 43 43 1 1 True False
+increment 123 99 111 107 1 1 True False
+short-circuit 72 68 72 72 1 1 True False
+repeated 71 67 71 71 2 1 True False
+tabs 116 109 116 115 2 2 True False
+unicode 83 75 79 79 1 1 True False
+literal 110 102 110 102 0 0 False False
+fixed-site 59 55 59 55 1 1 False False
+unterminated E_SYNTAX changed True
+unknown B4_CHECK changed True
+cycle B4_CYCLE changed False
+two-owners B4_PROFILE changed False
+chained-byte B4_PROFILE changed False
+limits ok
+diagnostics 242 {'E_SYNTAX': 11, 'E_RANGE_TYPE': 3, 'B4_PROFILE': 8, 'B4_CYCLE': 1, 'B4_CHECK': 2, 'B4_EMIT': 1, 'B4_INPUT': 2, 'ok': 85, 'B4_BORROW': 129} 8561feec5cc759a5c16b3f686288db29fbe072badec8caebe739e858913044b7
+module owner gcc 0 base 116575 86218 104296 96101 1243 856 True False
+chain owner gcc 0 base 96101 b5f2f2dc29aabc73854ee306df6d8d2ca38de7929ba66138c5072aadadd36aa4 242
+module owner gcc 0 owner 116575 86218 104296 96101 1243 856 True False
+chain owner gcc 0 owner 96101 b5f2f2dc29aabc73854ee306df6d8d2ca38de7929ba66138c5072aadadd36aa4 242
+module owner clang 0 base 116575 86218 104296 96101 1243 856 True False
+chain owner clang 0 base 96101 0d45e2ce029ce53bff71b99225e640eb871ae5072f83c3f5337e0522bb92fdd0 242
+module owner clang 0 owner 116575 86218 104296 96101 1243 856 True False
+chain owner clang 0 owner 96101 0d45e2ce029ce53bff71b99225e640eb871ae5072f83c3f5337e0522bb92fdd0 242
+module owner gcc 1 base 119579 88774 107199 98677 1246 859 True False
+chain owner gcc 1 base 98677 709b1698a29ac65b81c946a2c34ac47156537d70c414ce2a1f700e55286ae500 242
+module owner gcc 1 owner 119579 88774 107199 98677 1246 859 True False
+chain owner gcc 1 owner 98677 709b1698a29ac65b81c946a2c34ac47156537d70c414ce2a1f700e55286ae500 242
+module owner clang 1 base 119579 88774 107199 98677 1246 859 True False
+chain owner clang 1 base 98677 f492eb10185dbeea64da616d2bef6e6273e411be4a693db074b1ae9c58345781 242
+module owner clang 1 owner 119579 88774 107199 98677 1246 859 True False
+chain owner clang 1 owner 98677 f492eb10185dbeea64da616d2bef6e6273e411be4a693db074b1ae9c58345781 242
+module counter gcc 0 base 118282 87692 105935 97663 1269 869 True False
+chain counter gcc 0 base 97663 88e2ff02fa048851b2877a83eb255587f91c1e3cede6bf3929d5fc562bfd1a5d 242
+module counter gcc 0 counter 118282 87692 105935 97663 1269 869 True False
+chain counter gcc 0 counter 97663 88e2ff02fa048851b2877a83eb255587f91c1e3cede6bf3929d5fc562bfd1a5d 242
+module counter clang 0 base 118282 87692 105935 97663 1269 869 True False
+chain counter clang 0 base 97663 1f63ba78f7675b9d351dc1d46ecd19d4d29dae542a923a027def6f448ce2f0aa 242
+module counter clang 0 counter 118282 87692 105935 97663 1269 869 True False
+chain counter clang 0 counter 97663 1f63ba78f7675b9d351dc1d46ecd19d4d29dae542a923a027def6f448ce2f0aa 242
+module counter gcc 1 base 121286 90248 108838 100239 1272 872 True False
+chain counter gcc 1 base 100239 0b2d0e6675018a151fb0146a761e31ec1206024e3e1e11a3b34c15bbd7e74784 242
+module counter gcc 1 counter 121286 90248 108838 100239 1272 872 True False
+chain counter gcc 1 counter 100239 0b2d0e6675018a151fb0146a761e31ec1206024e3e1e11a3b34c15bbd7e74784 242
+module counter clang 1 base 121286 90248 108838 100239 1272 872 True False
+chain counter clang 1 base 100239 cc867a48f7d11715bf1454dccd48ee28736825463d4d87d1b3704c87c4e2eb14 242
+module counter clang 1 counter 121286 90248 108838 100239 1272 872 True False
+chain counter clang 1 counter 100239 cc867a48f7d11715bf1454dccd48ee28736825463d4d87d1b3704c87c4e2eb14 242
