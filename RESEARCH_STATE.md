@@ -3,7 +3,8 @@
 
 После #346 (29322e69). На 3bfa0560 [цена и сетка](compiler/versus_c/digitlocal/BOUNDS.md),
 [зачёт P3](compiler/versus_c/digitlocal/REPLAY.md), данные 69577df3,
-проверка машин 5efc4c0a. Из compiler/versus_c/digitlocal выполнить
+проверка машин 5efc4c0a. На этой ревизии прошли обе команды CLI
+из AGENTS.md и 1077 тестов. Из compiler/versus_c/digitlocal выполнить
 python3 -BS local_cost.py, python3 -BS grid_time.py и python3 -BS replay.py.
 На прежних текстах при 1,10 к C и 32 МиБ window 0/12 и local 12/12
 в каждой группе на обоих профилях. Новых действий агентов нет.
