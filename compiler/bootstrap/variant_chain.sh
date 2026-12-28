@@ -25,6 +25,11 @@ b4_stage_variant() (
         source ./split_sources.sh
         split_sources "$work"
     fi
+    if [[ ${8:-} == columns ]]; then
+        source ./column_pack.sh
+        mv "$work/generator.nova" "$work/unaligned.nova"
+        column_pack "$seed" "$work/unaligned.nova" "$work/columns" > "$work/generator.nova" || exit $?
+    fi
     cd "$work"
     last=$((first+2))
     for ((step=1;step<=last;step++)); do
