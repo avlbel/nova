@@ -1,0 +1,471 @@
+{
+  "seed": 201810,
+  "files": {
+    "PLAN.md": "577c3a6b8ddcfbe2da2d6fe1ce6341cf2e17444ddd17a10651fddf79a7def8ca",
+    "PROMPT.md": "879dfff7edb4eab6c51828f24121bea79a8a953458e595e63f1ab1c34e565cd6",
+    "pack.py": "afcf7d80cbf9117f322c551abccce8d199de8e425bb9cea56f780792d34c5c1f",
+    "present.py": "acfeff055ea863a16d5283ed9b008f2b3b4f8a593045283527a73035635b6c63",
+    "screen.py": "e7d272d04a8911476224f7d1b5741a8e1046dd7023a9a55706686d3296673f99",
+    "runpacks.py": "f09b952dc250e6ec5e3c3e7b57a1175e540431618c4fadfc5948e6ca57191566",
+    "grade.py": "17f5b9d2b65fac16eeea3b466a5f3f5811ee798839e5af251ec69d761f0c44cb",
+    "sealed.json": "b509682a4f66e109e68ff41291881b178af76780faafa2d0a45d52470c4a880c",
+    "../borrowlines/conditions.json": "822a4fe4dc864f70ae77908c278536872b0f7f4378a88051ee71dd781b6eeb47",
+    "../borrowlines/charge.py": "a20eabd879213a045b12d8435e78d7bc0c83e612cbfe13b38cfb867f3b122a9e",
+    "../borrowlines/assess.py": "9297bb8f58ff68f53f7e3b1f5445be9108c1f582d34c806ba551892e7e30ac7c",
+    "../borrowlines/report.py": "a449b5afd5233b91506afe2da7766998a8abb9cf708ecbf6ef78f1ff76251c53",
+    "../../versus_c/divflow/kernels.py": "ae0ae7c2f36d38f2946b608d4f1fb2fbc7e2edca05f9e4da69dffb1c42a913a9",
+    "../../versus_c/divflow/scale.h": "0c28334d98ade62e27a04cb237c137aa89bcc7be130319cbbce38ed068795c53"
+  },
+  "terms": {
+    "E": "647ebcaaa564e3178d27ef0bdc7ba4a0bc860de0d4bef2aea165dfd4621a4fd0",
+    "R": "4c84d1c07d2dca57f61b41c6794b2dbf196aaf5e747a7e6a3bec821522c7d8e2"
+  },
+  "assignments": {
+    "p00": {
+      "pair": 1,
+      "order": "RE",
+      "packed": false,
+      "keys": {
+        "E": [
+          0,
+          3,
+          7,
+          4,
+          5,
+          2,
+          6,
+          1
+        ],
+        "R": [
+          7,
+          6,
+          3,
+          1,
+          0,
+          4,
+          5,
+          2
+        ]
+      }
+    },
+    "p01": {
+      "pair": 0,
+      "order": "ER",
+      "packed": true,
+      "keys": {
+        "E": [
+          4,
+          6,
+          5,
+          1,
+          2,
+          7,
+          0,
+          3
+        ],
+        "R": [
+          3,
+          4,
+          6,
+          1,
+          2,
+          7,
+          0,
+          5
+        ]
+      }
+    },
+    "p02": {
+      "pair": 4,
+      "order": "ER",
+      "packed": true,
+      "keys": {
+        "E": [
+          5,
+          1,
+          4,
+          7,
+          0,
+          2,
+          3,
+          6
+        ],
+        "R": [
+          0,
+          1,
+          5,
+          3,
+          2,
+          6,
+          4,
+          7
+        ]
+      }
+    },
+    "p03": {
+      "pair": 1,
+      "order": "RE",
+      "packed": true,
+      "keys": {
+        "E": [
+          0,
+          3,
+          7,
+          4,
+          5,
+          2,
+          6,
+          1
+        ],
+        "R": [
+          7,
+          6,
+          3,
+          1,
+          0,
+          4,
+          5,
+          2
+        ]
+      }
+    },
+    "p04": {
+      "pair": 5,
+      "order": "RE",
+      "packed": false,
+      "keys": {
+        "E": [
+          5,
+          0,
+          2,
+          4,
+          1,
+          7,
+          3,
+          6
+        ],
+        "R": [
+          1,
+          4,
+          5,
+          2,
+          0,
+          7,
+          3,
+          6
+        ]
+      }
+    },
+    "p05": {
+      "pair": 0,
+      "order": "ER",
+      "packed": false,
+      "keys": {
+        "E": [
+          4,
+          6,
+          5,
+          1,
+          2,
+          7,
+          0,
+          3
+        ],
+        "R": [
+          3,
+          4,
+          6,
+          1,
+          2,
+          7,
+          0,
+          5
+        ]
+      }
+    },
+    "p06": {
+      "pair": 2,
+      "order": "ER",
+      "packed": true,
+      "keys": {
+        "E": [
+          5,
+          6,
+          1,
+          2,
+          7,
+          0,
+          4,
+          3
+        ],
+        "R": [
+          6,
+          0,
+          1,
+          2,
+          3,
+          7,
+          5,
+          4
+        ]
+      }
+    },
+    "p07": {
+      "pair": 2,
+      "order": "ER",
+      "packed": false,
+      "keys": {
+        "E": [
+          5,
+          6,
+          1,
+          2,
+          7,
+          0,
+          4,
+          3
+        ],
+        "R": [
+          6,
+          0,
+          1,
+          2,
+          3,
+          7,
+          5,
+          4
+        ]
+      }
+    },
+    "p08": {
+      "pair": 3,
+      "order": "RE",
+      "packed": true,
+      "keys": {
+        "E": [
+          0,
+          4,
+          3,
+          2,
+          7,
+          6,
+          1,
+          5
+        ],
+        "R": [
+          1,
+          0,
+          6,
+          2,
+          4,
+          5,
+          3,
+          7
+        ]
+      }
+    },
+    "p09": {
+      "pair": 3,
+      "order": "RE",
+      "packed": false,
+      "keys": {
+        "E": [
+          0,
+          4,
+          3,
+          2,
+          7,
+          6,
+          1,
+          5
+        ],
+        "R": [
+          1,
+          0,
+          6,
+          2,
+          4,
+          5,
+          3,
+          7
+        ]
+      }
+    },
+    "p10": {
+      "pair": 4,
+      "order": "ER",
+      "packed": false,
+      "keys": {
+        "E": [
+          5,
+          1,
+          4,
+          7,
+          0,
+          2,
+          3,
+          6
+        ],
+        "R": [
+          0,
+          1,
+          5,
+          3,
+          2,
+          6,
+          4,
+          7
+        ]
+      }
+    },
+    "p11": {
+      "pair": 5,
+      "order": "RE",
+      "packed": true,
+      "keys": {
+        "E": [
+          5,
+          0,
+          2,
+          4,
+          1,
+          7,
+          3,
+          6
+        ],
+        "R": [
+          1,
+          4,
+          5,
+          2,
+          0,
+          7,
+          3,
+          6
+        ]
+      }
+    }
+  },
+  "cards": {
+    "Ep00": "870e28b402e616cec90e2b9ccde4e5d7e77fac17c9c14bab926e1bcfd05901d0",
+    "Ep01": "11959b4d83c6f8318eb5bf26f88890296d99d81e9146159985b20cbebf8e115a",
+    "Ep02": "103eb6a66c610badad8c44927035854f81354d60e535c71cb2d7db679cc37a23",
+    "Ep03": "e7912a0d36053db152428e1a01f1a96dabb53007ea7955787e102b89738cb028",
+    "Ep04": "55e23322caa79868c60483874c2c58d55457ae0f28bf765b6a9b443dd565dbe9",
+    "Ep05": "ac4799f42654a56c29b857a22f0f89ee2537d904c43fcdca8cd89508b1c79e52",
+    "Ep06": "d325c4e3c43e7337a698c27e16cc88fe3bfcd3d6be677559a6d0ff48c3f1c514",
+    "Ep07": "4c9147961393ead42a28e2a53d674376494a5a29260c937a80281aec535f787d",
+    "Ep08": "5e98d06c19b51b67f407834fea8b35e7b0a3c4aed84b30df0b4e66e1c4bfa694",
+    "Ep09": "770d11e4e5a911c8956ca63688c24fa7d5043bcf722fcd06194d4d251447ffc1",
+    "Ep10": "3711df74c393e62151f749a906a695ab42bd0b6422a7a3cb60608d9e0199067d",
+    "Ep11": "8e243376bfa94fe05c1111890f0f1dbd5400243e07250ff9b09c2cafb762c8b1",
+    "Rp00": "94fecad67da7443dc726e67f2672ea28e27239826d0f6acc7035737415e6b662",
+    "Rp01": "8dbc9e4b811fa6b97e4c6f58f2aa1ddba8b47d615c2578843b63a2306bfdab8a",
+    "Rp02": "30346e93f3f151049993366cd4084dc27602b628fb3e832303703e5ed496702c",
+    "Rp03": "cb3e1db4f624e27623d6b47ffe1e47981ac631e2b413213a8a49d9dec082ed1d",
+    "Rp04": "c4f50f1203cf843d00544c4d2e75724d39062e651bf6d39cf401c74da3489dbe",
+    "Rp05": "9284cf147387c00a1e876d0ef82cc1698dd15ea39a679825e113992497cd3dce",
+    "Rp06": "4e423fadc1f938811ad69481a4053afc2de2d5b7f628701315735c6561995363",
+    "Rp07": "e01a0f5cda9efda7a5c2a62562ca24e75b23a30ca46bc8cb098baea903bb9547",
+    "Rp08": "c0649a08cf07aa19d819bbc7ec2ce227c78a1492f0750e6c7e6f46de169a671d",
+    "Rp09": "9e1fdc46c759cadb5b36a2db840dac8ebabf28c661458add44d433f228c7c9d7",
+    "Rp10": "6109ec0a30c572679ba78b479f238c5af49ca38c6b4a54b0d07d2cc0aca43c0a",
+    "Rp11": "88c9bb5c6f0b078b5fff900cc89afca3d97b9621bfa297fb440db36c1966b797"
+  },
+  "standard_reads": {
+    "Ep00": "c84a8db300df88ad3a73a28b3456799c6712a2c16035e978eb7147d8dc99c8e7",
+    "Ep01": "a72bfc774bcc9410421f94a177bb1e3715596f6524a56c7f4fd7aea288ff10ca",
+    "Ep02": "d9e99b2559577033820270b465530881823524e7ffce206c24ee28a80f569806",
+    "Ep03": "e19fa43a60619c99574e23d3eab5c43808b7d67dff72eb07c21677a800de39b0",
+    "Ep04": "62d30c2a74a67de9709a122e4de8c5a5d678b0a0e852347c90b52a0333c61bd7",
+    "Ep05": "435183d0a14271f55943ed208ed46f5e119c2f3ae468f19da5497ed711730c85",
+    "Ep06": "7304bd8e6daaa3e7034c43c65f97323beeda78ade3f6a921cbe0352791b65561",
+    "Ep07": "79e6725719347e7a8d01131adec1799e1279cbde4d956b501a8339a2de90d789",
+    "Ep08": "a6dea978d55a281ab1e79c402505b406b6a3c2cce6f81841ab8453c28b758d1e",
+    "Ep09": "2a12917dafd6fac4942a6f814a3c9f8b983a360c3aaf20c8d25c7cb39e1232a0",
+    "Ep10": "ea31acd373dc34e4bbadee1e427411cab2ea3ab16885d1f5c637ed8bd53d36e5",
+    "Ep11": "1c0a1f3ea20e31ef86d74a9bc1f90d1edf813c92ccf8bae55084eb7725d70f0c",
+    "Rp00": "3967d6c90f3b4c0010e6f624d0c295afcd67fed889cf53f6dee85ea7a55b13b1",
+    "Rp01": "e95e2bc7c1f66a80a1a0e03be434b436c3a078c12fd64f7c96652bcb7bf65ce9",
+    "Rp02": "d793a2d9dea783f7155935d2d80f4bcf9c309b88d2c3b4fe7b0744d5dc90deeb",
+    "Rp03": "7771ab4f980d3534ede5a8b3a24eeadd2102f6cc66f6d59cfa0811597dfed570",
+    "Rp04": "2d13e0d3dae975883d42628116cee631799bd17d3986192d940dd724aec09053",
+    "Rp05": "00c2db9678bd235cb321d4354886fbf54bb94238c495a96009b52b82af6b6bac",
+    "Rp06": "941358531208da8b6bcedc629dc02bbca281117d3a39cefb7b4d7c53543e0d77",
+    "Rp07": "c8292385704ae250f41e155e683cb70beb88fb9614cb2bc97c29180aba9618c8",
+    "Rp08": "e0a98acac213c008fd064c788469f73a47749ab00186f59c5d64c42581b5e108",
+    "Rp09": "9a219dd8923b8ee73aca37c179d6e1ca036365d55a14f1f77729b8fb9c469587",
+    "Rp10": "85d3571446e15e4eb15938d93577ea272dfd1cae671b25533c983e597f1e8ea6",
+    "Rp11": "577ca37d3ab2737c640f73179f04e228be936e2775ccab814ce0578b055f05f7"
+  },
+  "inputs": {
+    "201811": [
+      {
+        "task": "E",
+        "order": "random",
+        "count": 4096,
+        "limit": 128,
+        "inputs": "2645eab8bf43182edccab726a38871bec94360aaf338aa0dbe141cac15efc65b",
+        "outputs": "c29688bea4c1e355c2296a056ced08dc11a7c59f23302d002d0a90eec7fcfc40"
+      },
+      {
+        "task": "E",
+        "order": "grouped",
+        "count": 4096,
+        "limit": 128,
+        "inputs": "0cc4626f6fc7bd327a9245e535c5fe3e77919c58b2b74d297cbd143de369f02f",
+        "outputs": "25a57203c1fbc3fa2476fe944843c4f8491adfb2b7c38bcb9e34423ef0a869e9"
+      },
+      {
+        "task": "R",
+        "order": "random",
+        "count": 4096,
+        "limit": 128,
+        "inputs": "2645eab8bf43182edccab726a38871bec94360aaf338aa0dbe141cac15efc65b",
+        "outputs": "19a158ad8ee4ebe48d38440052d6ee6492acb9d51ee530005f9461025113e923"
+      },
+      {
+        "task": "R",
+        "order": "grouped",
+        "count": 4096,
+        "limit": 128,
+        "inputs": "0cc4626f6fc7bd327a9245e535c5fe3e77919c58b2b74d297cbd143de369f02f",
+        "outputs": "5fa6fdb611e29995cf2c35dff8e192d29cf68dcb14eff5cafc7623f62404087c"
+      }
+    ],
+    "201812": [
+      {
+        "task": "E",
+        "order": "random",
+        "count": 4096,
+        "limit": 128,
+        "inputs": "2c78c74c54200c43405d38ba3b0396a2b32218637f510090111b7652aa487fa7",
+        "outputs": "43eade4c70c2fff76b561093a94cd12f57bc8d1022540d5241a791126eae3c67"
+      },
+      {
+        "task": "E",
+        "order": "grouped",
+        "count": 4096,
+        "limit": 128,
+        "inputs": "0cc4626f6fc7bd327a9245e535c5fe3e77919c58b2b74d297cbd143de369f02f",
+        "outputs": "25a57203c1fbc3fa2476fe944843c4f8491adfb2b7c38bcb9e34423ef0a869e9"
+      },
+      {
+        "task": "R",
+        "order": "random",
+        "count": 4096,
+        "limit": 128,
+        "inputs": "2c78c74c54200c43405d38ba3b0396a2b32218637f510090111b7652aa487fa7",
+        "outputs": "1cd02a5733e6a08473124799f399309deeb5838bf66e3b30aae9e8ed47d48392"
+      },
+      {
+        "task": "R",
+        "order": "grouped",
+        "count": 4096,
+        "limit": 128,
+        "inputs": "0cc4626f6fc7bd327a9245e535c5fe3e77919c58b2b74d297cbd143de369f02f",
+        "outputs": "5fa6fdb611e29995cf2c35dff8e192d29cf68dcb14eff5cafc7623f62404087c"
+      }
+    ]
+  }
+}
