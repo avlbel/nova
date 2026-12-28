@@ -1,0 +1,963 @@
+{
+  "frozen": {
+    "seed": 28221,
+    "seats": {
+      "s00": [
+        4,
+        "ER",
+        "full"
+      ],
+      "s01": [
+        2,
+        "ER",
+        "seen"
+      ],
+      "s02": [
+        6,
+        "ER",
+        "full"
+      ],
+      "s03": [
+        7,
+        "RE",
+        "full"
+      ],
+      "s04": [
+        1,
+        "RE",
+        "full"
+      ],
+      "s05": [
+        0,
+        "ER",
+        "seen"
+      ],
+      "s06": [
+        5,
+        "RE",
+        "diff"
+      ],
+      "s07": [
+        4,
+        "ER",
+        "seen"
+      ],
+      "s08": [
+        7,
+        "RE",
+        "seen"
+      ],
+      "s09": [
+        0,
+        "ER",
+        "full"
+      ],
+      "s10": [
+        2,
+        "ER",
+        "diff"
+      ],
+      "s11": [
+        7,
+        "RE",
+        "diff"
+      ],
+      "s12": [
+        3,
+        "RE",
+        "full"
+      ],
+      "s13": [
+        6,
+        "ER",
+        "diff"
+      ],
+      "s14": [
+        1,
+        "RE",
+        "diff"
+      ],
+      "s15": [
+        2,
+        "ER",
+        "full"
+      ],
+      "s16": [
+        1,
+        "RE",
+        "seen"
+      ],
+      "s17": [
+        3,
+        "RE",
+        "diff"
+      ],
+      "s18": [
+        3,
+        "RE",
+        "seen"
+      ],
+      "s19": [
+        0,
+        "ER",
+        "diff"
+      ],
+      "s20": [
+        5,
+        "RE",
+        "full"
+      ],
+      "s21": [
+        4,
+        "ER",
+        "diff"
+      ],
+      "s22": [
+        6,
+        "ER",
+        "seen"
+      ],
+      "s23": [
+        5,
+        "RE",
+        "seen"
+      ]
+    },
+    "instructions": {
+      "s00": "Вы независимый участник эксперимента программирования. Выполните обе задачи только через команду python3 -BS nova/compiler/trials/readpacks/revise/task_cli.py work/r28221 s00 card с помощью functions.exec и tools.exec_command. Читайте весь output через text. Затем заменяйте card только действием из задания. Каждый вызов отдельно. Другие команды, инструменты, просмотр файлов и обработка скриптами запрещены. После первого «записано» вызовите card для следующей задачи. После второго «записано» ответьте только «готово».",
+      "s01": "Вы независимый участник эксперимента программирования. Выполните обе задачи только через команду python3 -BS nova/compiler/trials/readpacks/revise/task_cli.py work/r28221 s01 card с помощью functions.exec и tools.exec_command. Читайте весь output через text. Затем заменяйте card только действием из задания. Каждый вызов отдельно. Другие команды, инструменты, просмотр файлов и обработка скриптами запрещены. После первого «записано» вызовите card для следующей задачи. После второго «записано» ответьте только «готово».",
+      "s02": "Вы независимый участник эксперимента программирования. Выполните обе задачи только через команду python3 -BS nova/compiler/trials/readpacks/revise/task_cli.py work/r28221 s02 card с помощью functions.exec и tools.exec_command. Читайте весь output через text. Затем заменяйте card только действием из задания. Каждый вызов отдельно. Другие команды, инструменты, просмотр файлов и обработка скриптами запрещены. После первого «записано» вызовите card для следующей задачи. После второго «записано» ответьте только «готово».",
+      "s03": "Вы независимый участник эксперимента программирования. Выполните обе задачи только через команду python3 -BS nova/compiler/trials/readpacks/revise/task_cli.py work/r28221 s03 card с помощью functions.exec и tools.exec_command. Читайте весь output через text. Затем заменяйте card только действием из задания. Каждый вызов отдельно. Другие команды, инструменты, просмотр файлов и обработка скриптами запрещены. После первого «записано» вызовите card для следующей задачи. После второго «записано» ответьте только «готово».",
+      "s04": "Вы независимый участник эксперимента программирования. Выполните обе задачи только через команду python3 -BS nova/compiler/trials/readpacks/revise/task_cli.py work/r28221 s04 card с помощью functions.exec и tools.exec_command. Читайте весь output через text. Затем заменяйте card только действием из задания. Каждый вызов отдельно. Другие команды, инструменты, просмотр файлов и обработка скриптами запрещены. После первого «записано» вызовите card для следующей задачи. После второго «записано» ответьте только «готово».",
+      "s05": "Вы независимый участник эксперимента программирования. Выполните обе задачи только через команду python3 -BS nova/compiler/trials/readpacks/revise/task_cli.py work/r28221 s05 card с помощью functions.exec и tools.exec_command. Читайте весь output через text. Затем заменяйте card только действием из задания. Каждый вызов отдельно. Другие команды, инструменты, просмотр файлов и обработка скриптами запрещены. После первого «записано» вызовите card для следующей задачи. После второго «записано» ответьте только «готово».",
+      "s06": "Вы независимый участник эксперимента программирования. Выполните обе задачи только через команду python3 -BS nova/compiler/trials/readpacks/revise/task_cli.py work/r28221 s06 card с помощью functions.exec и tools.exec_command. Читайте весь output через text. Затем заменяйте card только действием из задания. Каждый вызов отдельно. Другие команды, инструменты, просмотр файлов и обработка скриптами запрещены. После первого «записано» вызовите card для следующей задачи. После второго «записано» ответьте только «готово».",
+      "s07": "Вы независимый участник эксперимента программирования. Выполните обе задачи только через команду python3 -BS nova/compiler/trials/readpacks/revise/task_cli.py work/r28221 s07 card с помощью functions.exec и tools.exec_command. Читайте весь output через text. Затем заменяйте card только действием из задания. Каждый вызов отдельно. Другие команды, инструменты, просмотр файлов и обработка скриптами запрещены. После первого «записано» вызовите card для следующей задачи. После второго «записано» ответьте только «готово».",
+      "s08": "Вы независимый участник эксперимента программирования. Выполните обе задачи только через команду python3 -BS nova/compiler/trials/readpacks/revise/task_cli.py work/r28221 s08 card с помощью functions.exec и tools.exec_command. Читайте весь output через text. Затем заменяйте card только действием из задания. Каждый вызов отдельно. Другие команды, инструменты, просмотр файлов и обработка скриптами запрещены. После первого «записано» вызовите card для следующей задачи. После второго «записано» ответьте только «готово».",
+      "s09": "Вы независимый участник эксперимента программирования. Выполните обе задачи только через команду python3 -BS nova/compiler/trials/readpacks/revise/task_cli.py work/r28221 s09 card с помощью functions.exec и tools.exec_command. Читайте весь output через text. Затем заменяйте card только действием из задания. Каждый вызов отдельно. Другие команды, инструменты, просмотр файлов и обработка скриптами запрещены. После первого «записано» вызовите card для следующей задачи. После второго «записано» ответьте только «готово».",
+      "s10": "Вы независимый участник эксперимента программирования. Выполните обе задачи только через команду python3 -BS nova/compiler/trials/readpacks/revise/task_cli.py work/r28221 s10 card с помощью functions.exec и tools.exec_command. Читайте весь output через text. Затем заменяйте card только действием из задания. Каждый вызов отдельно. Другие команды, инструменты, просмотр файлов и обработка скриптами запрещены. После первого «записано» вызовите card для следующей задачи. После второго «записано» ответьте только «готово».",
+      "s11": "Вы независимый участник эксперимента программирования. Выполните обе задачи только через команду python3 -BS nova/compiler/trials/readpacks/revise/task_cli.py work/r28221 s11 card с помощью functions.exec и tools.exec_command. Читайте весь output через text. Затем заменяйте card только действием из задания. Каждый вызов отдельно. Другие команды, инструменты, просмотр файлов и обработка скриптами запрещены. После первого «записано» вызовите card для следующей задачи. После второго «записано» ответьте только «готово».",
+      "s12": "Вы независимый участник эксперимента программирования. Выполните обе задачи только через команду python3 -BS nova/compiler/trials/readpacks/revise/task_cli.py work/r28221 s12 card с помощью functions.exec и tools.exec_command. Читайте весь output через text. Затем заменяйте card только действием из задания. Каждый вызов отдельно. Другие команды, инструменты, просмотр файлов и обработка скриптами запрещены. После первого «записано» вызовите card для следующей задачи. После второго «записано» ответьте только «готово».",
+      "s13": "Вы независимый участник эксперимента программирования. Выполните обе задачи только через команду python3 -BS nova/compiler/trials/readpacks/revise/task_cli.py work/r28221 s13 card с помощью functions.exec и tools.exec_command. Читайте весь output через text. Затем заменяйте card только действием из задания. Каждый вызов отдельно. Другие команды, инструменты, просмотр файлов и обработка скриптами запрещены. После первого «записано» вызовите card для следующей задачи. После второго «записано» ответьте только «готово».",
+      "s14": "Вы независимый участник эксперимента программирования. Выполните обе задачи только через команду python3 -BS nova/compiler/trials/readpacks/revise/task_cli.py work/r28221 s14 card с помощью functions.exec и tools.exec_command. Читайте весь output через text. Затем заменяйте card только действием из задания. Каждый вызов отдельно. Другие команды, инструменты, просмотр файлов и обработка скриптами запрещены. После первого «записано» вызовите card для следующей задачи. После второго «записано» ответьте только «готово».",
+      "s15": "Вы независимый участник эксперимента программирования. Выполните обе задачи только через команду python3 -BS nova/compiler/trials/readpacks/revise/task_cli.py work/r28221 s15 card с помощью functions.exec и tools.exec_command. Читайте весь output через text. Затем заменяйте card только действием из задания. Каждый вызов отдельно. Другие команды, инструменты, просмотр файлов и обработка скриптами запрещены. После первого «записано» вызовите card для следующей задачи. После второго «записано» ответьте только «готово».",
+      "s16": "Вы независимый участник эксперимента программирования. Выполните обе задачи только через команду python3 -BS nova/compiler/trials/readpacks/revise/task_cli.py work/r28221 s16 card с помощью functions.exec и tools.exec_command. Читайте весь output через text. Затем заменяйте card только действием из задания. Каждый вызов отдельно. Другие команды, инструменты, просмотр файлов и обработка скриптами запрещены. После первого «записано» вызовите card для следующей задачи. После второго «записано» ответьте только «готово».",
+      "s17": "Вы независимый участник эксперимента программирования. Выполните обе задачи только через команду python3 -BS nova/compiler/trials/readpacks/revise/task_cli.py work/r28221 s17 card с помощью functions.exec и tools.exec_command. Читайте весь output через text. Затем заменяйте card только действием из задания. Каждый вызов отдельно. Другие команды, инструменты, просмотр файлов и обработка скриптами запрещены. После первого «записано» вызовите card для следующей задачи. После второго «записано» ответьте только «готово».",
+      "s18": "Вы независимый участник эксперимента программирования. Выполните обе задачи только через команду python3 -BS nova/compiler/trials/readpacks/revise/task_cli.py work/r28221 s18 card с помощью functions.exec и tools.exec_command. Читайте весь output через text. Затем заменяйте card только действием из задания. Каждый вызов отдельно. Другие команды, инструменты, просмотр файлов и обработка скриптами запрещены. После первого «записано» вызовите card для следующей задачи. После второго «записано» ответьте только «готово».",
+      "s19": "Вы независимый участник эксперимента программирования. Выполните обе задачи только через команду python3 -BS nova/compiler/trials/readpacks/revise/task_cli.py work/r28221 s19 card с помощью functions.exec и tools.exec_command. Читайте весь output через text. Затем заменяйте card только действием из задания. Каждый вызов отдельно. Другие команды, инструменты, просмотр файлов и обработка скриптами запрещены. После первого «записано» вызовите card для следующей задачи. После второго «записано» ответьте только «готово».",
+      "s20": "Вы независимый участник эксперимента программирования. Выполните обе задачи только через команду python3 -BS nova/compiler/trials/readpacks/revise/task_cli.py work/r28221 s20 card с помощью functions.exec и tools.exec_command. Читайте весь output через text. Затем заменяйте card только действием из задания. Каждый вызов отдельно. Другие команды, инструменты, просмотр файлов и обработка скриптами запрещены. После первого «записано» вызовите card для следующей задачи. После второго «записано» ответьте только «готово».",
+      "s21": "Вы независимый участник эксперимента программирования. Выполните обе задачи только через команду python3 -BS nova/compiler/trials/readpacks/revise/task_cli.py work/r28221 s21 card с помощью functions.exec и tools.exec_command. Читайте весь output через text. Затем заменяйте card только действием из задания. Каждый вызов отдельно. Другие команды, инструменты, просмотр файлов и обработка скриптами запрещены. После первого «записано» вызовите card для следующей задачи. После второго «записано» ответьте только «готово».",
+      "s22": "Вы независимый участник эксперимента программирования. Выполните обе задачи только через команду python3 -BS nova/compiler/trials/readpacks/revise/task_cli.py work/r28221 s22 card с помощью functions.exec и tools.exec_command. Читайте весь output через text. Затем заменяйте card только действием из задания. Каждый вызов отдельно. Другие команды, инструменты, просмотр файлов и обработка скриптами запрещены. После первого «записано» вызовите card для следующей задачи. После второго «записано» ответьте только «готово».",
+      "s23": "Вы независимый участник эксперимента программирования. Выполните обе задачи только через команду python3 -BS nova/compiler/trials/readpacks/revise/task_cli.py work/r28221 s23 card с помощью functions.exec и tools.exec_command. Читайте весь output через text. Затем заменяйте card только действием из задания. Каждый вызов отдельно. Другие команды, инструменты, просмотр файлов и обработка скриптами запрещены. После первого «записано» вызовите card для следующей задачи. После второго «записано» ответьте только «готово»."
+    },
+    "cards": {
+      "s00-E": [
+        "8f104feddcbc8feadca0f9ad79ffe6659ca315e66f520505d0c3966205597d23",
+        "e560900150f480d9cfde3cf1dfb6aea3b3ee60765aa9f737fe97bbc8c523c3ce"
+      ],
+      "s00-R": [
+        "27b2ca6df390b35e6b2c574ac3116a672b204538edc7c8ae7626103fc226e95d",
+        "39408b49fc02e57cd2aaf33dfb943818ad0f199c5dbe28ddd3bd387fab764ed3"
+      ],
+      "s01-E": [
+        "4ae80f565c4572f2515ac03ad4b8a3ad7691e8bc2ab207729ca71c410515ec1b",
+        "c19f5f4b15fcf1fe4d75cc63f80423a3ef6e291a9e0eb191e59714d224076a17"
+      ],
+      "s01-R": [
+        "956cba2be35964177b510ee8c61e5b933600163cf2915fd5cc21e04c4c01b2fa",
+        "c830a16e077d264f843dfa3bc746bb0bad32aaf1ff3635628e1bf37cbd349bb4"
+      ],
+      "s02-E": [
+        "50a5778cecea7ee11108861e912b829cfdaafafd7789857b0479e9261dae67bc",
+        "b27cfef2279ebfd9583714740b77566c94c7d107d4d553f1bf32f69433984b56"
+      ],
+      "s02-R": [
+        "9defe8ed05b7d0c83409e9f6d2ed6119c3fb7df683a32b4f11a09c5be4f3db64",
+        "10bbf552d7f3dd1b257cfb202cf1904b425bcbe5ba34b11e9f03a97038fd7555"
+      ],
+      "s03-R": [
+        "17f1272b4a257bd12e01f3b8654dedefdcc31757ddd8644c50240485b6b2c7b1",
+        "2b6a7e22551624715d675941c64ae80ac2d6330fe85da9b0497761c58a4a794f"
+      ],
+      "s03-E": [
+        "4ff1576e49e57b5925b75e06e8a76bc95c543c26b81f179607706b3fc7d9b14d",
+        "15c84d7ea00d497acf47ff4e31d5acfe63ad3b71bd32384c325297d17b53c3b3"
+      ],
+      "s04-R": [
+        "62b59237aeaed3cffac5b29f34e8c4701e58222689c40b2eb6c78b2678726749",
+        "cbd6a707fa79b67f05e1b09b176a974e25578989ab36c96d48330c42333644d6"
+      ],
+      "s04-E": [
+        "1bced1c8870632db2b501f65ccc6f16f19243693c07a185f89fece2e2ba28932",
+        "6e3a8a16ed9f797a1711608228cc47864178b0319c7d0c8804948921acb096c8"
+      ],
+      "s05-E": [
+        "2ad027dbfd5ce5026519b7a804355902237c2abe6095f0a676ca60a977e1d34e",
+        "ceda0f9b86e618d725005088b658e1a9a9263423be686d0197730bd46a82dac7"
+      ],
+      "s05-R": [
+        "33e274759dedf324b7a6ad3b4491654afb7bba5d64882299452582d2b727d961",
+        "d1437ac64c728ded5f3a8e46c97e7589079ef8092746a12c4ae69a8709cd1095"
+      ],
+      "s06-R": [
+        "d42f5224c5b02da28eb891a7073db9b290f07f531f3624da587a76435b0d0b93",
+        "e85c5a0db9132749dbb11f3b3ec1e23417bd4eab69a86caca39b8b93fd9dec5e"
+      ],
+      "s06-E": [
+        "da4f97bffdb65f75ed42e7e7abbef1e85a11bc1c03d4458b0c47968bdac3791a",
+        "e85c5a0db9132749dbb11f3b3ec1e23417bd4eab69a86caca39b8b93fd9dec5e"
+      ],
+      "s07-E": [
+        "0a6d19b3e9ce76c9c8a218a7dcb6d41b41029c8f3cc1aadfb5738ef93a00cf1c",
+        "dd3e735b641a05b9c52f6ccb1485dc5e3b05a2ae71ca7e91263ad4f01b033e92"
+      ],
+      "s07-R": [
+        "85dfeb67235ebdfa1f061fde4994283ee90ed244504565f8e22a7084e1b2d4f2",
+        "a61be1e862514a8f7c27d0ee728e51494f631ab5ce085e9c2d71353ca6203865"
+      ],
+      "s08-R": [
+        "6da994ebf0fdad8de6dee38421922a348986dac5c0681155c3a0e7c9557a7a7f",
+        "9f935101cb05825a34ff55a0374e88e7969ac08fa84d49cd1a6f2383c2045f9d"
+      ],
+      "s08-E": [
+        "0c79c6721f99742953761f531f29d371cd61e699fafc915847beb555fc77342c",
+        "b88c141d7b8754682a7a06764935f6c36b345d2e3793f6e60b6b911ec4529157"
+      ],
+      "s09-E": [
+        "4893042a6bcfb97c7e99ab321862d6a8de3740b6837268f9cad1e708a52f384f",
+        "ba6e41307addd7a3df330590f40d5556583bc043351ca15084086f613d1a9de7"
+      ],
+      "s09-R": [
+        "f7c194cf797af5437213b4ee55362f8842997354fe6cff33add671ed58539c89",
+        "a3a78b037d74daeedd2a140f8367cf0c8f79cfb83ea734aca9b553985865f597"
+      ],
+      "s10-E": [
+        "2172b654c8133c4c9ff3f5769c62accb96860871a9f86cb3d62e62a86811335c",
+        "554a53a4ef6144a2076a4263410dd7391e610c3a0eec375855af1638ead0570b"
+      ],
+      "s10-R": [
+        "efaa27a78f7fe81ace347421affef7826e495184ce9b833c03844f2ae4360a97",
+        "e85c5a0db9132749dbb11f3b3ec1e23417bd4eab69a86caca39b8b93fd9dec5e"
+      ],
+      "s11-R": [
+        "fb4c9264cc97834d3573f10dad30d3a3b7d6fb936a49163e03ffacd0ab36be7a",
+        "23128e95974a600c54a9663c7319762a9ffa4b99793465dfb49f63b3f309a633"
+      ],
+      "s11-E": [
+        "ef5c60d37baf64f0409ebe597241da7c79a5ed96cbbab5cc29753d0a1360e428",
+        "e85c5a0db9132749dbb11f3b3ec1e23417bd4eab69a86caca39b8b93fd9dec5e"
+      ],
+      "s12-R": [
+        "680107b61c32a3e8f5f1d1511509071c28c6782b9719f790c25d45188f60401c",
+        "71e5e955299c55f66eaaeb675afdbf93676f2f30a737789092ca55c85ffdce93"
+      ],
+      "s12-E": [
+        "d94bfb92223ed533182405de4c7647b366ddcf83825441196ea816039b1556fd",
+        "07e76f4b3e6932f1fa0afbaafba35b086d29780eb0824ca57c87f9bb90cb0fa1"
+      ],
+      "s13-E": [
+        "f9da31436ecd6e58eae6209a90f9db396bd8bee269b5b017605358f7e21070e4",
+        "e85c5a0db9132749dbb11f3b3ec1e23417bd4eab69a86caca39b8b93fd9dec5e"
+      ],
+      "s13-R": [
+        "0ba63be11ad194d2365e4ecec48fb515ad7f4d15eb4f1a4874acb4de55064c32",
+        "e85c5a0db9132749dbb11f3b3ec1e23417bd4eab69a86caca39b8b93fd9dec5e"
+      ],
+      "s14-R": [
+        "242d9e3277ebd9d20f449a2403ee2e6991cdb1c70ecf9c61df3e729f7a81a412",
+        "e85c5a0db9132749dbb11f3b3ec1e23417bd4eab69a86caca39b8b93fd9dec5e"
+      ],
+      "s14-E": [
+        "f08987f22af6af1e6258e8834674ac2770b2d6edbafe1a1c69ec30dcf2dec497",
+        "e85c5a0db9132749dbb11f3b3ec1e23417bd4eab69a86caca39b8b93fd9dec5e"
+      ],
+      "s15-E": [
+        "769dc3aafc8888dd816e8eb4a51c0ce1c7ae4aade1fe8d79788b5a499912c551",
+        "d0e62e8074c05bfb5c6ca6d8870413990bde1bc8925880e1d253599e171efeb8"
+      ],
+      "s15-R": [
+        "693d3176ae8efaaa6c2f0eb5ac22bdda40096e765619a86f13f41176792f6b87",
+        "0057952f81eeb6ef89411d6f7711d05ae0bbdc7a6ff717483137839ed0109426"
+      ],
+      "s16-R": [
+        "18fc57cbde01f282f3dd2d2a294bc7726be170af632448549eb066805ad2c6bf",
+        "2110648d81bd0269043c159ab03ec13c134852c07978d65cb364532feb800175"
+      ],
+      "s16-E": [
+        "a08de188e1a355583eb92c7b8ae322256c0d4b210282d3785d818695edf4048c",
+        "a08fa727b40b847d796795f7e5d7f244c90d8eee5db055ae58b0ea2b421dc5ad"
+      ],
+      "s17-R": [
+        "229f00c0f4abbdfab30dce5103bbe555115824fb6990e6145cb2fffe0f92d424",
+        "e85c5a0db9132749dbb11f3b3ec1e23417bd4eab69a86caca39b8b93fd9dec5e"
+      ],
+      "s17-E": [
+        "af7b7e7395b0d8a29eb65fe00f01e5397bd290cfb81c073788f8619370e7a0c1",
+        "04277b0c0325128a9e908c923739057f06d389e746510aa26991867276b0fee3"
+      ],
+      "s18-R": [
+        "46259336170fdfbd7ffc134976c848cc04659caa5a2b2ffea7f850f5f5e50fa6",
+        "9ec0a040d7f0ccac43b6ea7e29fa7bb1a197d44f01245501e3ea09f1ca4cd840"
+      ],
+      "s18-E": [
+        "6ef7e666eb652d762c640eb7be42bb6d006981a13a24af8ed67702b3fc91511a",
+        "31081d2b101ae4cef4a5af43ed193790ae80baf133ba43b82f2686a1422d8dc2"
+      ],
+      "s19-E": [
+        "8a722a5d6c5c2031debb07901e30d57624222629ba1de3a786ec943ce0734886",
+        "e85c5a0db9132749dbb11f3b3ec1e23417bd4eab69a86caca39b8b93fd9dec5e"
+      ],
+      "s19-R": [
+        "6ffa5a1c150305a071c31f992c657b5791ac31c91ebebaa1eb595a49499196fa",
+        "e85c5a0db9132749dbb11f3b3ec1e23417bd4eab69a86caca39b8b93fd9dec5e"
+      ],
+      "s20-R": [
+        "8dc0b8ed5a8d14dd85bc1fb293db8a5939ac0d3d5bc5dd525cb8d37a4ac2c2de",
+        "7fc05d22c7e3a406c817ce68cc6e8ca3860aba528b36d72b38c1bdd2da9afe73"
+      ],
+      "s20-E": [
+        "2412d13b7f9d57b921d10fae22e24f58f6b5d61fbab436dc356abd8c16a1630e",
+        "65f1e967a2fe624307b00d608c5480d53ee8ba1bad27be3355b29469b41ecd2d"
+      ],
+      "s21-E": [
+        "64bbd1faa6bb549ee058cae0a91bc177b2e99d2c776196735a6c686df0305d62",
+        "e85c5a0db9132749dbb11f3b3ec1e23417bd4eab69a86caca39b8b93fd9dec5e"
+      ],
+      "s21-R": [
+        "faead95a943d2c8650f439682650f525842acdcdbd08e8407766f5ec92eca34a",
+        "c78d0077ef7e784c0fa4e136e7320a3fc439e2c0c1325be9361d33afda811b63"
+      ],
+      "s22-E": [
+        "e429eba476f56dc638a7c0412946e111d036a5af8bfa2dafde722847d5c46b5b",
+        "015d6fa9e2467075941212de1ceac2c6a467a3218f89ced3b6546d3e680d1486"
+      ],
+      "s22-R": [
+        "b4c53bf2890e026dac4d4f580d7b6591b6bc767cfff3b9051f3c24b7996a78bc",
+        "e6e5313cc62278ec1c60303192fd98794e2f6933f5b157e28030ebe651e9094b"
+      ],
+      "s23-R": [
+        "25153d10667804618e48a2b52a4a7acf2eaec87982555ca2b89468df58e774f0",
+        "89825791b0beb59ea39c9116ef9b424c6fc91dd1223afc7d6a4e8ef2d9d2ea57"
+      ],
+      "s23-E": [
+        "4ca48d69af5d222e0d6a52db3c3a21c78d4ea82f6fc122c344a3c96660c6e9c2",
+        "5cfe6987e02fdde078991da5c82a73fbaf53870171811f47aab4db114af8c2da"
+      ]
+    },
+    "tasks": {
+      "0-E": {
+        "library": 1,
+        "order": [
+          "old",
+          "cur",
+          "x"
+        ],
+        "next": [
+          "old",
+          "cur",
+          "x"
+        ],
+        "stale": 0,
+        "changed": 0,
+        "versions": [
+          "7358853001cd6765be66cb6df59835366ad2fd14782b26bd0e21e90336b59ec5",
+          "7358853001cd6765be66cb6df59835366ad2fd14782b26bd0e21e90336b59ec5",
+          "2061978bbb40015097d3469610e2ad2c0e2c9a1f4c872121e5c08466cfe729a4"
+        ],
+        "script": "68aedbae2263fff84a12fb37599ab5fa288529d6d08bfd6a126ce25002abed55",
+        "wire": "9467ffc47309ac22f525a455ae7235e97fe50f0a53581742af5bf2ae79fafcec",
+        "naive": "2061978bbb40015097d3469610e2ad2c0e2c9a1f4c872121e5c08466cfe729a4"
+      },
+      "0-R": {
+        "library": 3,
+        "order": [
+          "cur",
+          "x",
+          "old"
+        ],
+        "next": [
+          "cur",
+          "x",
+          "old"
+        ],
+        "stale": 0,
+        "changed": 0,
+        "versions": [
+          "56b64ac34711d1031dcb95e23a41a4000c078dcb66125fc6e6bb068eb6ffa74a",
+          "56b64ac34711d1031dcb95e23a41a4000c078dcb66125fc6e6bb068eb6ffa74a",
+          "2a4bdfff201a5568d94802e121fdd9acca45f636b0395dc46bfb53765970ef7e"
+        ],
+        "script": "68aedbae2263fff84a12fb37599ab5fa288529d6d08bfd6a126ce25002abed55",
+        "wire": "2b2969e37721e118777f7a3c560b350c212e602f778eaa34c03ed65d870e9923",
+        "naive": "2a4bdfff201a5568d94802e121fdd9acca45f636b0395dc46bfb53765970ef7e"
+      },
+      "1-E": {
+        "library": 3,
+        "order": [
+          "old",
+          "x",
+          "cur"
+        ],
+        "next": [
+          "old",
+          "x",
+          "cur"
+        ],
+        "stale": 0,
+        "changed": 0,
+        "versions": [
+          "429ad50280a978f0754e28dc226e4135a14ad0171193b66127430c2b6f4aff21",
+          "429ad50280a978f0754e28dc226e4135a14ad0171193b66127430c2b6f4aff21",
+          "975fb36b2c687910a29696088ea4a03bc3417f5782a7cd325c17ab2724106901"
+        ],
+        "script": "68aedbae2263fff84a12fb37599ab5fa288529d6d08bfd6a126ce25002abed55",
+        "wire": "2868912d8ae17f172ec10603b1bc4ca4147389a0f30ac1fd5380d6f56bf1c3e2",
+        "naive": "975fb36b2c687910a29696088ea4a03bc3417f5782a7cd325c17ab2724106901"
+      },
+      "1-R": {
+        "library": 7,
+        "order": [
+          "old",
+          "cur",
+          "x"
+        ],
+        "next": [
+          "cur",
+          "x",
+          "old"
+        ],
+        "stale": 1,
+        "changed": 1,
+        "versions": [
+          "f83cb3d94f0179eb0e1fed38145c373fe4204ce81a99f371bb8a7dd8ad6b58fd",
+          "48ed1f702d19ecd8cd8916d3bcf7706fd8e5869546967493ec7874deb5b719fa",
+          "4bebaa6af6190b81d9dfe97a56d563087623c8c8d410290cf7cbfef22977e8b8"
+        ],
+        "script": "68aedbae2263fff84a12fb37599ab5fa288529d6d08bfd6a126ce25002abed55",
+        "wire": "f982563127a137feeb1e6a8f6905c8a81911626ddf4b6f4834f4dae8f8ff6bd7",
+        "naive": "8073213d4c614761f6b8dc457fcf4018ee4c2a10237ee647786ed150916e3930"
+      },
+      "2-E": {
+        "library": 5,
+        "order": [
+          "cur",
+          "x",
+          "old"
+        ],
+        "next": [
+          "x",
+          "old",
+          "cur"
+        ],
+        "stale": 0,
+        "changed": 1,
+        "versions": [
+          "5ce639ba221c7a93e71a05a9cb0bb9e01ee1b6a449de3f08908a0c16c7cf79d0",
+          "5ce639ba221c7a93e71a05a9cb0bb9e01ee1b6a449de3f08908a0c16c7cf79d0",
+          "152859b5f17110622f37fe98701295d486d4b5489308f087985f105ef03e3467"
+        ],
+        "script": "126c88dd9c0fba33d7a3c853fc3c05e22c4582f908a1409d162885b837322130",
+        "wire": "890372af43deb9368226ae2e0bf9e81217cb605e38ed525a0b753b1643242a70",
+        "naive": "152859b5f17110622f37fe98701295d486d4b5489308f087985f105ef03e3467"
+      },
+      "2-R": {
+        "library": 6,
+        "order": [
+          "cur",
+          "x",
+          "old"
+        ],
+        "next": [
+          "old",
+          "cur",
+          "x"
+        ],
+        "stale": 1,
+        "changed": 1,
+        "versions": [
+          "8a129be02e9d1eb74b5958cfc348d993f953c2ee917b840c706ecb94ec22244f",
+          "8ee274fc7c6bf55d3c91b1560fb3a60b30da92cc09415e8a3949c7241b769c52",
+          "c1ebfd37c13141247043ca60af1a59f3357eb86065f58d12b64ac6661130682d"
+        ],
+        "script": "68aedbae2263fff84a12fb37599ab5fa288529d6d08bfd6a126ce25002abed55",
+        "wire": "51e1f9299201b6aca49b3accc4b6df31f32b1efa538988ae4e6c5b35cdef7503",
+        "naive": "ec19b1380d1c7551dab9ef78162da66a4c2b3e8154afe92b6a67e160740fd855"
+      },
+      "3-E": {
+        "library": 4,
+        "order": [
+          "cur",
+          "old",
+          "x"
+        ],
+        "next": [
+          "x",
+          "cur",
+          "old"
+        ],
+        "stale": 0,
+        "changed": 1,
+        "versions": [
+          "c0a36854ed9b5b69560488f82c078be554f0f90bbab78e9d619e31ee7fd84920",
+          "c0a36854ed9b5b69560488f82c078be554f0f90bbab78e9d619e31ee7fd84920",
+          "7ca191047ff0b739f8ede3ce31cf981d14aa1ff8e79e2ad02bd6332913ff22c7"
+        ],
+        "script": "7f0d50dcc2ead6ece0dd3bf47d61975176b4c65ad8b3eab5962ce587cc11a8a8",
+        "wire": "9eadaf23ea351761bfc54d69980bbf4e376111565141f787cc04faa6f627da94",
+        "naive": "7ca191047ff0b739f8ede3ce31cf981d14aa1ff8e79e2ad02bd6332913ff22c7"
+      },
+      "3-R": {
+        "library": 0,
+        "order": [
+          "old",
+          "x",
+          "cur"
+        ],
+        "next": [
+          "old",
+          "x",
+          "cur"
+        ],
+        "stale": 0,
+        "changed": 0,
+        "versions": [
+          "3e15fadaf985003595b0fe34467d984bb6049f5262a58ca47873a2089b52c62f",
+          "3e15fadaf985003595b0fe34467d984bb6049f5262a58ca47873a2089b52c62f",
+          "60ad8ca3dd824a2b53fcfc40e41dbdb3c3b517d49b8f51d5362ebaca6230955a"
+        ],
+        "script": "68aedbae2263fff84a12fb37599ab5fa288529d6d08bfd6a126ce25002abed55",
+        "wire": "0820c26c56ab1dc615bdb34a4813eccc810bb285a41e9094b110395f5fea1ede",
+        "naive": "60ad8ca3dd824a2b53fcfc40e41dbdb3c3b517d49b8f51d5362ebaca6230955a"
+      },
+      "4-E": {
+        "library": 0,
+        "order": [
+          "cur",
+          "x",
+          "old"
+        ],
+        "next": [
+          "cur",
+          "x",
+          "old"
+        ],
+        "stale": 1,
+        "changed": 0,
+        "versions": [
+          "88bf1e2daed548c3e0d59302c0895d486f614fd6a5dd13e79934f8d0569f0390",
+          "6cecbf323334ee50267f970470e52335b9cdb69b4c48f2121f9f761c3e9cb1fa",
+          "115369f0f923135c95c0002da33006d6e7750d5870bb06e80591d16aafae9ee6"
+        ],
+        "script": "68aedbae2263fff84a12fb37599ab5fa288529d6d08bfd6a126ce25002abed55",
+        "wire": "965126dec3f16756392850fc05208eea4963e4f3eafc9ea410c02d65fe8b70a7",
+        "naive": "115369f0f923135c95c0002da33006d6e7750d5870bb06e80591d16aafae9ee6"
+      },
+      "4-R": {
+        "library": 5,
+        "order": [
+          "x",
+          "old",
+          "cur"
+        ],
+        "next": [
+          "old",
+          "cur",
+          "x"
+        ],
+        "stale": 0,
+        "changed": 1,
+        "versions": [
+          "6f2b105d30f78529b8284c520a858f6f5269028ff80fba45b592c777df1cf641",
+          "6f2b105d30f78529b8284c520a858f6f5269028ff80fba45b592c777df1cf641",
+          "4d871868e4a0228b19217c05c57302e0ce8b6a2da9ce9acb8d059619bb0d8d0b"
+        ],
+        "script": "d0f8f1e21ea981047d3b9e84e141bf0fe4f4bfabb817f6ec16c6a30c2aba5466",
+        "wire": "f17c7d9c31888c8d3d2cda48e1a336f58bb664064f746c87eead272c000fb5e8",
+        "naive": "4d871868e4a0228b19217c05c57302e0ce8b6a2da9ce9acb8d059619bb0d8d0b"
+      },
+      "5-E": {
+        "library": 2,
+        "order": [
+          "cur",
+          "old",
+          "x"
+        ],
+        "next": [
+          "cur",
+          "old",
+          "x"
+        ],
+        "stale": 1,
+        "changed": 0,
+        "versions": [
+          "db49c593a0fc41ba4df6742da87a377b069ef97d6b1f68c38f1399140e5d9c8d",
+          "c6c7d7764413520da09f7c7c09ad4f21df247e1cceffdbb39f4842d38abb8466",
+          "f8936303fc17ead81bb6014dee44380c26240b70a90e5912f5ae99b398baa39f"
+        ],
+        "script": "68aedbae2263fff84a12fb37599ab5fa288529d6d08bfd6a126ce25002abed55",
+        "wire": "34b74b831f96e1f0586fb25b0163ba95997c611624213cbfe388e00f10c78ec8",
+        "naive": "f8936303fc17ead81bb6014dee44380c26240b70a90e5912f5ae99b398baa39f"
+      },
+      "5-R": {
+        "library": 1,
+        "order": [
+          "old",
+          "cur",
+          "x"
+        ],
+        "next": [
+          "old",
+          "cur",
+          "x"
+        ],
+        "stale": 1,
+        "changed": 0,
+        "versions": [
+          "93fd8170ff0733bd641af0b69764a5ef1a858447b4d799122eac8c3c4be61e78",
+          "baa77eacf67189dbf5d79d242dae46d5006cc189d74a7839d8d566d8792e729e",
+          "b3faebea68b02ddd10ca7d78a3d4b082ec56ac77c6aed4d14ec98fca13267e78"
+        ],
+        "script": "68aedbae2263fff84a12fb37599ab5fa288529d6d08bfd6a126ce25002abed55",
+        "wire": "8b78276a94519c3914a77d94d0b44155a9adfc060fa3ab36fba684cb9a7de86e",
+        "naive": "b3faebea68b02ddd10ca7d78a3d4b082ec56ac77c6aed4d14ec98fca13267e78"
+      },
+      "6-E": {
+        "library": 7,
+        "order": [
+          "cur",
+          "old",
+          "x"
+        ],
+        "next": [
+          "x",
+          "cur",
+          "old"
+        ],
+        "stale": 1,
+        "changed": 1,
+        "versions": [
+          "a49a6fcde8bfbb8411763d0afa830b1b7b99babd27b9b3f7688b776326a36f9b",
+          "526a339a0ff04009fd3a0e8bbd0d168cacfb264f21fbde8bdbc77111f4c0e464",
+          "a2f3882191c197f46e1d962e3eb2738c65965bdbaf6c6e9a6f471228d8273d67"
+        ],
+        "script": "68aedbae2263fff84a12fb37599ab5fa288529d6d08bfd6a126ce25002abed55",
+        "wire": "c3ec8f6a4345eee96069032888eac2258bc6c3f9fb8c0f4e83375837c7661fb6",
+        "naive": "cb785b9ba78c645cf1d7d0228bccbdfb4adec90db47b85e2069af7471b47791f"
+      },
+      "6-R": {
+        "library": 4,
+        "order": [
+          "old",
+          "x",
+          "cur"
+        ],
+        "next": [
+          "old",
+          "x",
+          "cur"
+        ],
+        "stale": 1,
+        "changed": 0,
+        "versions": [
+          "77e476137b8202fe870aa60efca15427872c5d4f13d55a9085015e9e1bb7dd23",
+          "3df9376c1f2c2ec0af65d37233b0f535b007c9973595c2f6b5978541bcfe358d",
+          "a732a6cecff3b7a9972837abd4c8385e9e45d749e0f655abc6560c9d31459452"
+        ],
+        "script": "68aedbae2263fff84a12fb37599ab5fa288529d6d08bfd6a126ce25002abed55",
+        "wire": "2cce93456800ad8511de44fc3321545d0de7c882fd51241d3471e78f5507f1a9",
+        "naive": "a732a6cecff3b7a9972837abd4c8385e9e45d749e0f655abc6560c9d31459452"
+      },
+      "7-E": {
+        "library": 6,
+        "order": [
+          "cur",
+          "old",
+          "x"
+        ],
+        "next": [
+          "old",
+          "x",
+          "cur"
+        ],
+        "stale": 1,
+        "changed": 1,
+        "versions": [
+          "71ad811f2141cffc5a733761c7c3c8f1d0576f6a44bd82192231f235761e0b92",
+          "36343a140e4d9fbcbd7a9a43f406b91df8f31a53aec0d2bed0246782cae145d2",
+          "93fc057bca244a31ec07423bf08126f0530131249457a3f82f045496259a0735"
+        ],
+        "script": "68aedbae2263fff84a12fb37599ab5fa288529d6d08bfd6a126ce25002abed55",
+        "wire": "7aa8db8989787c12f0da63baa0f3c484f1e4d6eb9dd83155cc3be49ae0687c01",
+        "naive": "aef64540c25c5c4ee238c36670dffe2b9fe523109e24327527d26b41c53e0f5e"
+      },
+      "7-R": {
+        "library": 2,
+        "order": [
+          "old",
+          "cur",
+          "x"
+        ],
+        "next": [
+          "x",
+          "old",
+          "cur"
+        ],
+        "stale": 0,
+        "changed": 1,
+        "versions": [
+          "55f76f8616e7c6fb10afa79b2ecca67fd0c288b5a1998eb12426e3f0402a1814",
+          "55f76f8616e7c6fb10afa79b2ecca67fd0c288b5a1998eb12426e3f0402a1814",
+          "0b4b581244dfbb7bee10858303d2ef8d2bc9f16a902a51857a31a91032294cf7"
+        ],
+        "script": "7843334be28d323e58ff49d79ce865fd043b22c886e4ac592e96ae9332f7f228",
+        "wire": "8eb3d12bf50c0a30dedd5c58e6fbdef240025f48259e35378f3087dafdb6f0c6",
+        "naive": "0b4b581244dfbb7bee10858303d2ef8d2bc9f16a902a51857a31a91032294cf7"
+      }
+    },
+    "kit": "946f00c6d8ca6d9603da857a2540f160b3ce9d38b3f20d94c6ce6fd46eab4b04",
+    "files": {
+      "PLAN.md": "d94261c21b814c61dcd3291520ff83a1e9b86dcbdc3eeac9335d21fffa8d6e19",
+      "revision.py": "a4dd21c39a1388e35a93c567910a94db04ebbf6636f3a221f3283ddf09dedfad",
+      "seal.py": "97b8676b3fd6dbfa048885b5ed6c7571f07300651cfdb30ceab64d4eca27ae97",
+      "task_cli.py": "4c9d9750b7fad4f6bd4e554cf6e25bf6e37dfdf81c361fc5eeea64d8c662abeb",
+      "../seen.py": "a0813a64645ac3426624b6746782c68353918077c67f6f588a5e2ffa3f92d858",
+      "../rcs_packet.py": "a8325f4303584e5237a061753a4a920799054c170f0ae095ead2a42fc7542e5a",
+      "../edit/assignment.py": "2e9cc0f12ce25978faf30c47c519239ba3a0653b6adcfb3ded232bcb4912399d",
+      "../edit/speed.py": "ab0d74922ec1c79a212798e38a8cacb11c1affc4794a1828efe978c47e02eb9a",
+      "../runpacks.py": "f09b952dc250e6ec5e3c3e7b57a1175e540431618c4fadfc5948e6ca57191566"
+    },
+    "packets": {
+      "E0": "cdbad8fb9f2645ef78492dfdf99f72ad6b1f5fab701bae79c51678c7eb2d3b6a",
+      "R0": "314c954069a6e1beba6fb625531f78781ee31ef5aa8ab44a172b2451a90fb1cf",
+      "E1": "0aa06650a4540571671780f0f4b43fde77d9f09feb988a235705c025ff8f65dc",
+      "R1": "15f3612a06a242a0e4285a5b8f6ddeb772333ad3b75c943e907ebafe5c097432",
+      "E2": "9199ffe221fdf271faaa98edea4897321ad1270807cf09627f7f9bd6ca0dee56",
+      "R2": "64805146cfc1ace1293859c3af010762667bec5e492f2286316c0af7c85769ee",
+      "E3": "6a46b8a0fba8ab320550c34748ea570b5a834c97dfb87b595de222e27c1d75b8",
+      "R3": "1348ae0d959ecdc44ca1ea7c8e032c69cd155cfbd6e78325034a69c27981e7a6",
+      "E4": "7615df88b4dbfc918ba5026769e8add1ec0bbf24a12be5ea75d8918dae0a58c8",
+      "R4": "a687fc32b0303a4329242139461b08889715439d9c592a3c5d05992527d7774e",
+      "E5": "b92f9612375c1c670781e2c31963e10da22d7dd4e8de473a90b10aa0fa3260ed",
+      "R5": "92224059b7d611561e0dd1f7c482a215bde6be3e772cb91a2e3a16f7c048f145",
+      "E6": "7f917174a9a09ba09036b19ff02306c9dfd817a3f0b20302c14c4ccba851e8fe",
+      "R6": "d7cc5efb1a1031251722308fde2691e1ee88d445e48321165e52b46636d94045",
+      "E7": "bb2ea910ad427a209fef40ab92a815fa112c439210bbf2e85c2cc47b647d09d9",
+      "R7": "d51cce00e5f0da968a9933ef37770e4625dd3944047d7529d30dcb64bf4323e7"
+    },
+    "inputs": {
+      "28222": [
+        {
+          "task": "E",
+          "order": "random",
+          "count": 4096,
+          "limit": 128,
+          "inputs": "81b5cba01c64b7122adf2af8abdb4e286f08f356f45bb0de5156084d15c6f73b",
+          "outputs": "fd59478e4556d699c863891c376e6830d1b36d34fc5ba2a0f622438835b3babf"
+        },
+        {
+          "task": "E",
+          "order": "grouped",
+          "count": 4096,
+          "limit": 128,
+          "inputs": "0cc4626f6fc7bd327a9245e535c5fe3e77919c58b2b74d297cbd143de369f02f",
+          "outputs": "25a57203c1fbc3fa2476fe944843c4f8491adfb2b7c38bcb9e34423ef0a869e9"
+        },
+        {
+          "task": "R",
+          "order": "random",
+          "count": 4096,
+          "limit": 128,
+          "inputs": "81b5cba01c64b7122adf2af8abdb4e286f08f356f45bb0de5156084d15c6f73b",
+          "outputs": "96b0e97988bccee25acf71967bbd631b829a9598c20c26b215478053f09a77e6"
+        },
+        {
+          "task": "R",
+          "order": "grouped",
+          "count": 4096,
+          "limit": 128,
+          "inputs": "0cc4626f6fc7bd327a9245e535c5fe3e77919c58b2b74d297cbd143de369f02f",
+          "outputs": "5fa6fdb611e29995cf2c35dff8e192d29cf68dcb14eff5cafc7623f62404087c"
+        }
+      ],
+      "28223": [
+        {
+          "task": "E",
+          "order": "random",
+          "count": 4096,
+          "limit": 128,
+          "inputs": "d40b1652a631d6553c3cf87dcc5803e51c0afe8235e6ea003b3e776dfb246aae",
+          "outputs": "d0e986913e0942ec0233cf698a038ed08c2f789f40edafadec18018f1316348f"
+        },
+        {
+          "task": "E",
+          "order": "grouped",
+          "count": 4096,
+          "limit": 128,
+          "inputs": "0cc4626f6fc7bd327a9245e535c5fe3e77919c58b2b74d297cbd143de369f02f",
+          "outputs": "25a57203c1fbc3fa2476fe944843c4f8491adfb2b7c38bcb9e34423ef0a869e9"
+        },
+        {
+          "task": "R",
+          "order": "random",
+          "count": 4096,
+          "limit": 128,
+          "inputs": "d40b1652a631d6553c3cf87dcc5803e51c0afe8235e6ea003b3e776dfb246aae",
+          "outputs": "5e5f069fbb861a04ae6830c8eed9dfceb6bc807a9e7031c24d1f04cd5463b156"
+        },
+        {
+          "task": "R",
+          "order": "grouped",
+          "count": 4096,
+          "limit": 128,
+          "inputs": "0cc4626f6fc7bd327a9245e535c5fe3e77919c58b2b74d297cbd143de369f02f",
+          "outputs": "5fa6fdb611e29995cf2c35dff8e192d29cf68dcb14eff5cafc7623f62404087c"
+        }
+      ]
+    }
+  },
+  "probes": {
+    "0-E": {
+      "a": 1,
+      "b": 1,
+      "c": 0,
+      "target": 8938,
+      "copied": 8938,
+      "order": 0,
+      "weight": 0
+    },
+    "0-R": {
+      "a": 1,
+      "b": 1,
+      "c": 0,
+      "target": 8938,
+      "copied": 8938,
+      "order": 0,
+      "weight": 0
+    },
+    "1-E": {
+      "a": 1,
+      "b": 1,
+      "c": 0,
+      "target": 8938,
+      "copied": 8938,
+      "order": 0,
+      "weight": 0
+    },
+    "1-R": {
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "target": 8938,
+      "copied": 0,
+      "order": 0,
+      "weight": 0
+    },
+    "2-E": {
+      "a": 1,
+      "b": 1,
+      "c": 0,
+      "target": 8938,
+      "copied": 0,
+      "order": 0,
+      "weight": 0
+    },
+    "2-R": {
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "target": 8938,
+      "copied": 0,
+      "order": 0,
+      "weight": 0
+    },
+    "3-E": {
+      "a": 1,
+      "b": 1,
+      "c": 0,
+      "target": 8938,
+      "copied": 0,
+      "order": 0,
+      "weight": 0
+    },
+    "3-R": {
+      "a": 1,
+      "b": 1,
+      "c": 0,
+      "target": 8938,
+      "copied": 8938,
+      "order": 0,
+      "weight": 0
+    },
+    "4-E": {
+      "a": 1,
+      "b": 1,
+      "c": 0,
+      "target": 8938,
+      "copied": 8938,
+      "order": 0,
+      "weight": 0
+    },
+    "4-R": {
+      "a": 1,
+      "b": 1,
+      "c": 0,
+      "target": 8938,
+      "copied": 0,
+      "order": 0,
+      "weight": 0
+    },
+    "5-E": {
+      "a": 1,
+      "b": 1,
+      "c": 0,
+      "target": 8938,
+      "copied": 8938,
+      "order": 0,
+      "weight": 0
+    },
+    "5-R": {
+      "a": 1,
+      "b": 1,
+      "c": 0,
+      "target": 8938,
+      "copied": 8938,
+      "order": 0,
+      "weight": 0
+    },
+    "6-E": {
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "target": 8938,
+      "copied": 0,
+      "order": 0,
+      "weight": 0
+    },
+    "6-R": {
+      "a": 1,
+      "b": 1,
+      "c": 0,
+      "target": 8938,
+      "copied": 8938,
+      "order": 0,
+      "weight": 0
+    },
+    "7-E": {
+      "a": 1,
+      "b": 0,
+      "c": 0,
+      "target": 8938,
+      "copied": 0,
+      "order": 0,
+      "weight": 0
+    },
+    "7-R": {
+      "a": 1,
+      "b": 1,
+      "c": 0,
+      "target": 8938,
+      "copied": 0,
+      "order": 0,
+      "weight": 0
+    }
+  }
+}
