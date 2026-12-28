@@ -2,6 +2,7 @@
 from argparse import ArgumentParser
 from hashlib import sha256
 from pathlib import Path
+import re
 import tempfile
 
 import driver_check as dc
@@ -29,10 +30,11 @@ def compare(root, initial, reset):
         for raw in samples():
             exe = kit/"emit"
             valid = dc.invoke(exe, raw, dc.FLAG)
-            assert valid[0] == 0 and valid[1].count(b"=nv_unsigned(t") == 1
+            sites = list(re.finditer(rb"^v[0-9]+=nv_unsigned\(t[0-9]+\?", valid[1], re.M))
+            assert valid[0] == 0 and len(sites) == 1
             n = len(valid[1])
             assert dc.invoke(exe, raw, dc.FLAG, str(n)) == valid
-            begin = valid[1].index(b"=nv_unsigned(t")
+            begin = sites[0].start()
             for cap in (0, begin+3, begin+17, n-1):
                 assert dc.refusal(exe, raw, str(cap))["code"] == "B4_EMIT"
     corpus = [*samples(), *(text.encode() for _,text,_ in counter_compare.examples()),
