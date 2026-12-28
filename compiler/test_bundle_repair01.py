@@ -21,6 +21,7 @@ class BundleRepair(unittest.TestCase):
         self.replay("check_native.py")
 
     def test_archive(self):
+        self.replay("rereads.py")
         self.replay("-c", """
 import json
 from cases import ROOT
