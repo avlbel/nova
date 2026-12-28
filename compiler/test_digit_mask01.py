@@ -34,3 +34,18 @@ for task,source in compare.sources().items():
     old,new = pair(bad)
     assert old==new and old[2]["reason"]=="same radix"
 """)
+
+    def test_reference_width(self):
+        self.check("-c", """
+import wide
+old = wide.timing.expected_builds(wide.timing.sources())
+with wide.experiment():
+    sources = wide.sources()
+    new = wide.expected(sources)
+    assert len(list(wide.rt.schedule(201781)))==1024
+    for task in wide.rt.TASKS:
+        assert sources[task,"wide"]==sources[task,"c"].replace("int32_t count","size_t count")
+        assert new[task,"wide"]["unit"]!=new[task,"c"]["unit"]
+        for mode in ("c","mask"):
+            assert new[task,mode]["unit"]==old[task,mode]["unit"]
+""")
