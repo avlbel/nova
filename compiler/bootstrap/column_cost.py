@@ -11,7 +11,8 @@ from tempfile import TemporaryDirectory
 from time import perf_counter_ns
 
 HERE = Path(__file__).resolve().parent
-SEEDS = (28205,28206)
+POLL = (28205,28206)
+SEEDS = (28207,28208)
 MODES = ("owner","counter")
 CC = ("gcc","clang")
 FIELDS = "seed round profile cc split ba size packed base_ns new_ns".split()
@@ -41,7 +42,7 @@ def write(seed,raw,d,packed):
     target = d/"out"
     start = perf_counter_ns()
     sp.run(["bash","-euo","pipefail","-c",command,"copy",seed,raw,d/"stage",target],
-           cwd=HERE,check=True,timeout=15)
+           cwd=HERE,check=True)
     return perf_counter_ns()-start,target.read_bytes()
 
 
@@ -84,12 +85,12 @@ def run(kits,writer):
                 writer.writerow((*event,len(old),len(new),*times))
 
 
-def review(path):
+def review(path,seeds=SEEDS):
     sizes = {}
     with path.open(newline="") as stream:
         r = csv.reader(stream)
         assert next(r)==FIELDS
-        for seed in SEEDS:
+        for seed in seeds:
             series = {}
             for event in plan(seed):
                 row = next(r)
@@ -121,4 +122,6 @@ if __name__=="__main__":
     if args.new:
         with args.new.open("x",newline="") as out:
             run(args.kits.resolve(),csv.writer(out,lineterminator="\n"))
+    if not args.new:
+        review(HERE/"column-poll.csv",POLL)
     review(args.new or HERE/"column-cost.csv")
