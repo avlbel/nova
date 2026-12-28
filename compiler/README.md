@@ -40,7 +40,7 @@
 
 [Вариант с передачей записей по значению](bootstrap/EMIT_RECORD.md) создаётся из bootstrap через `out=$(mktemp -d)` и `python3 -S emit_host.py "$out/compiler" --records`. При повторной сборке генератора на Nova получены определения 12 функций, в расширении парсера используются 11.
 
-В [сборке --places](bootstrap/WHOLE.md) на Nova выпущены тела 90 из 90 функций собственного генератора и 47 из 47 функций для расширения разбора. Из bootstrap выполнить `out=$(mktemp -d)` и `python3 -S emit_host.py "$out/compiler" --places`. Компилятор Python остаётся необходимым. Все варианты сравниваются в [руководстве по самохостингу](bootstrap/README.md).
+В [сборке --places](bootstrap/WHOLE.md) [после правки вложенных заёмов](bootstrap/NESTED.md) на Nova выпущены тела 91 из 91 функции собственного генератора и 47 из 47 функций для расширения разбора. Из bootstrap выполнить `out=$(mktemp -d)` и `python3 -S emit_host.py "$out/compiler" --places`. Компилятор Python остаётся необходимым. Все варианты сравниваются в [руководстве по самохостингу](bootstrap/README.md).
 
 Для библиотеки в [профиле B4](bootstrap/KIT.md) из bootstrap выполните `bash build_b4.sh "$out/b4"`, затем `bash "$out/b4/c11.sh" --diagnostics=json < module.nova > library.c`. Полученный комплект можно повторно собрать из исходников через `bash build_b4.sh --seed "$out/b4/emit" "$out/again"`. Вторая команда сборки использует доверенный генератор и системный компилятор C11 без запуска Python.
 
