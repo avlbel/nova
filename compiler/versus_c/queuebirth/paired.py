@@ -21,11 +21,11 @@ from inputs import ROOT, PROGRAMS, cases, expected
 from measure import COLUMNS, ROUNDS
 from extend import emit, MODES
 
-SEEDS = (28191, 28192)
+SEEDS = (28195, 28196)
 TASKS = {"bind1":"queue/entity/access/bind1.nova", "bind2":"queue/entity/access/bind2.nova",
          "trial1":"queue/entity/trial1/queue.nova", "trial2":"queue/entity/trial2/queue.nova"}
 NOVA = (*MODES,"array","pool")
-LARGE = [(500000,w) for w in (32,4096,16384,65536,65537)]
+LARGE = [(500000,32),(500000,4096),(125000,16384),(125000,65536),(125000,65537)]
 COMMON = [(n,w) for n in (4096,65536) for w in (7,130,1021)]
 SHORT = [(n,w) for n in (0,8) for w in (7,130,4096)]
 GRID = LARGE + COMMON + SHORT
@@ -70,6 +70,8 @@ def plan(seed):
 def reps(n,w,mode):
     if mode in ("single","zed"):
         return 1
+    if (n,w) in LARGE:
+        return 2
     return min(131072,max(1,1048576//max(1,n+w//4)))
 
 

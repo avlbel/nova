@@ -82,7 +82,7 @@ def review(root,details=False):
             if l==r:
                 controls+=1
                 bad+=int(not v["trusted"])
-            group = ("edge" if w==65537 else "target" if n==500000 and w>=4096
+            group = ("edge" if w==65537 else "target" if n in (125000,500000) and w>=4096
                      else "short" if n<=8 else "common")
             totals[cc,group,l,r].append(v)
             if details:
@@ -92,7 +92,7 @@ def review(root,details=False):
                 rows = [(n,w,data[cc,n,w,"local",m]) for n,w in GRID]
                 assert len(rows)==17
                 def passes(n,w,row):
-                    limit = .95 if n==500000 and 4096<=w<=65536 else 1.05
+                    limit = .95 if n in (125000,500000) and 4096<=w<=65536 else 1.05
                     orders = max(row["ab"],row["ba"]) if n>8 else 0
                     return row["trusted"] and row["mid"]<=limit and orders<=1.05
                 print(seed,cc,m,"speed gates",sum(passes(*row) for row in rows),"/",len(rows),
