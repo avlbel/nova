@@ -1,0 +1,518 @@
+{
+  "seed": 201721,
+  "kit": "967603698ccc075c45aed29bc84cf895bfbe7513d1283c91f99bfcb5077aed85",
+  "files": {
+    "cases.py": "47c00250b45dfe7fbbd5c7bde3dab201d30ffb3e70058bb6b35e422e92c3aad4",
+    "contract.py": "a3a8a641758d8ac8d6076b37b8aacad341e71c3959066ab20374d8d15fecfc17",
+    "terminal.py": "36cb5c7e825e8dafc5ce5c8c0be4549ad84ca19b5da7245eba7dd45a6f5f81ab",
+    "judge.py": "6be0bb1259c4686fea77b0130cd6d728fb282b75be714b0458c2c275949ff159",
+    "observe.c": "1f84db6a5c04f0a25f1447a814ee829caa03b0bbd8d34d68302d4c2a497901fb",
+    "native.py": "5aeb0b646b5baf7674fab7eed72cbe8d9db6ed2309fa3789f2a4795d8ce1c102",
+    "driver.c": "3f1dfb1465fb1c699b257ed275a836c69b1d804e87907fe6c02c48728a8a5db2",
+    "foreign.py": "3314de3eccd6514f2c913ee6b17a27397777e56c4847278f6951db79b2d4a244"
+  },
+  "seats": {
+    "s00": {
+      "pair": 3,
+      "order": "RE",
+      "series": true,
+      "keys": {
+        "E": [
+          2,
+          4,
+          3,
+          7,
+          5,
+          6,
+          0,
+          1
+        ],
+        "R": [
+          2,
+          0,
+          3,
+          7,
+          1,
+          6,
+          5,
+          4
+        ]
+      }
+    },
+    "s01": {
+      "pair": 0,
+      "order": "ER",
+      "series": false,
+      "keys": {
+        "E": [
+          7,
+          1,
+          3,
+          4,
+          6,
+          5,
+          0,
+          2
+        ],
+        "R": [
+          2,
+          6,
+          5,
+          0,
+          4,
+          3,
+          7,
+          1
+        ]
+      }
+    },
+    "s02": {
+      "pair": 5,
+      "order": "RE",
+      "series": false,
+      "keys": {
+        "E": [
+          1,
+          0,
+          4,
+          3,
+          6,
+          5,
+          7,
+          2
+        ],
+        "R": [
+          3,
+          5,
+          6,
+          1,
+          0,
+          7,
+          4,
+          2
+        ]
+      }
+    },
+    "s03": {
+      "pair": 1,
+      "order": "RE",
+      "series": true,
+      "keys": {
+        "E": [
+          6,
+          3,
+          0,
+          7,
+          1,
+          2,
+          4,
+          5
+        ],
+        "R": [
+          3,
+          5,
+          0,
+          6,
+          1,
+          2,
+          4,
+          7
+        ]
+      }
+    },
+    "s04": {
+      "pair": 1,
+      "order": "RE",
+      "series": false,
+      "keys": {
+        "E": [
+          6,
+          3,
+          0,
+          7,
+          1,
+          2,
+          4,
+          5
+        ],
+        "R": [
+          3,
+          5,
+          0,
+          6,
+          1,
+          2,
+          4,
+          7
+        ]
+      }
+    },
+    "s05": {
+      "pair": 0,
+      "order": "ER",
+      "series": true,
+      "keys": {
+        "E": [
+          7,
+          1,
+          3,
+          4,
+          6,
+          5,
+          0,
+          2
+        ],
+        "R": [
+          2,
+          6,
+          5,
+          0,
+          4,
+          3,
+          7,
+          1
+        ]
+      }
+    },
+    "s06": {
+      "pair": 4,
+      "order": "ER",
+      "series": false,
+      "keys": {
+        "E": [
+          0,
+          3,
+          5,
+          7,
+          4,
+          6,
+          2,
+          1
+        ],
+        "R": [
+          5,
+          1,
+          4,
+          7,
+          3,
+          2,
+          0,
+          6
+        ]
+      }
+    },
+    "s07": {
+      "pair": 2,
+      "order": "ER",
+      "series": true,
+      "keys": {
+        "E": [
+          0,
+          1,
+          3,
+          6,
+          4,
+          5,
+          2,
+          7
+        ],
+        "R": [
+          6,
+          1,
+          5,
+          3,
+          2,
+          7,
+          4,
+          0
+        ]
+      }
+    },
+    "s08": {
+      "pair": 4,
+      "order": "ER",
+      "series": true,
+      "keys": {
+        "E": [
+          0,
+          3,
+          5,
+          7,
+          4,
+          6,
+          2,
+          1
+        ],
+        "R": [
+          5,
+          1,
+          4,
+          7,
+          3,
+          2,
+          0,
+          6
+        ]
+      }
+    },
+    "s09": {
+      "pair": 3,
+      "order": "RE",
+      "series": false,
+      "keys": {
+        "E": [
+          2,
+          4,
+          3,
+          7,
+          5,
+          6,
+          0,
+          1
+        ],
+        "R": [
+          2,
+          0,
+          3,
+          7,
+          1,
+          6,
+          5,
+          4
+        ]
+      }
+    },
+    "s10": {
+      "pair": 2,
+      "order": "ER",
+      "series": false,
+      "keys": {
+        "E": [
+          0,
+          1,
+          3,
+          6,
+          4,
+          5,
+          2,
+          7
+        ],
+        "R": [
+          6,
+          1,
+          5,
+          3,
+          2,
+          7,
+          4,
+          0
+        ]
+      }
+    },
+    "s11": {
+      "pair": 5,
+      "order": "RE",
+      "series": true,
+      "keys": {
+        "E": [
+          1,
+          0,
+          4,
+          3,
+          6,
+          5,
+          7,
+          2
+        ],
+        "R": [
+          3,
+          5,
+          6,
+          1,
+          0,
+          7,
+          4,
+          2
+        ]
+      }
+    }
+  },
+  "requirements": {
+    "E": {
+      "picks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "hash": "6a362a8eb7fdef5272bf9c951e3c49ef9d8cafd7454cbb47479642042d261abb"
+    },
+    "R": {
+      "picks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "hash": "903df0f291ee172c7196efc818194f2886757bf6803f9636c6cd8b77ec9c3788"
+    }
+  },
+  "before": {
+    "E": "b43b29237d778120806aab24314d91bbc13733d5ffb05967bfeb5f313e65281f",
+    "R": "9f3c4a6be9e4fa3648d07127373f2909404f153b445b792dc713210defb33079"
+  },
+  "expected": {
+    "E": "c606c17570df3aa1f2c88bc10c75977568ce8d7b76ad6ad1027bba550d98d0d4",
+    "R": "9c181aaa930ae49e4db141bd04875d710616c3401e2c5dd55aca8e1ca4b8c3e4"
+  },
+  "cards": {
+    "s00": {
+      "E": "b35ca5bde6c947578ff0cde412566c080eaaa47218f0a295088268313be2671e",
+      "R": "c6ef51bf638230038c73d45b15752cca6702d7e196d4723af8c197446064413b"
+    },
+    "s01": {
+      "E": "0a2e185f908c45c180930194bc2610c7e7134b0efb4d711a95376ff6e547889f",
+      "R": "5cf1956d7b7d4d58d81aed5c199304be32ab908dc3547687dce9d8d5808e5749"
+    },
+    "s02": {
+      "E": "fe81a75d8fed16bb3007287496014284b4b15462f25b854fe675bcca7927906d",
+      "R": "8352c27d8c1ea5bb1ce24a3a48be904f870de44491645bdeb5243a9a32646364"
+    },
+    "s03": {
+      "E": "be653489ea3866936ceb82b05c62f9fc7fa263621d1d3e9ba4437df56c150387",
+      "R": "3188df1abced14b64dd090e3b34e33fad84380e386fdd924e4591c2140dd30c1"
+    },
+    "s04": {
+      "E": "2416a85e4fe0b1706b162bfe979d501149d0628490c604f4a09b6f65da02aba3",
+      "R": "2a941143a2b2d342c26005cf5fffd68899ea8ef9efa28f26c1ce682b26982407"
+    },
+    "s05": {
+      "E": "5c2253b6a33dd0f91f48626b4177476b112c3ef57807de4a5924ba2bfe80305d",
+      "R": "861695304a2189330f1f52e8d837a85d20cbd5c0633797c221cb7862473befd0"
+    },
+    "s06": {
+      "E": "76c4c5e70822a65673da0c94c73b437d80ae702ac0c3ce79958eb2126b5c7681",
+      "R": "32f4df40c771c787d6e451cd7c3a8c2333fdc4dcbbeb7a1488b2646c85f8d56f"
+    },
+    "s07": {
+      "E": "c725ffdf1e02bbca99302d69bbea4187de5c03a16e223a95ba55d156ebb753c6",
+      "R": "0c28e5a317fb65f4d61c78f6330b5074fb9640af848d669cd8ced0506e6846e3"
+    },
+    "s08": {
+      "E": "e5e5cc4821a28797c4be342f33232438e8f1014c6c9260ccab21303227569c44",
+      "R": "750b6178fc4f20c919b05922307111d705a4e5e8a95a4c6fcac727ad2921259a"
+    },
+    "s09": {
+      "E": "f69f65c784634a96ed7ef2d25086e342800294892186183454b94618f9f4467d",
+      "R": "c5eca6fd5834c243a20ec7b0dd1d557ef030f89800476c38ba789c090505542e"
+    },
+    "s10": {
+      "E": "cfbb5766fe4b0d7283b2c07cea28755e9a9093af61d3147243972bb16c666644",
+      "R": "d3d96f98dcdae00c27923ebba046759126a5b5c092fa5b78d34fa6ce1d1a656b"
+    },
+    "s11": {
+      "E": "30585830bdbcae4d81f1eaa2bb5a8e2c8ec77068555377464fd747108a95e902",
+      "R": "138407ef1dad66a908e43b239d044f1f1de8de0ac3400712223e70d2ad4b54ac"
+    }
+  },
+  "observations": {
+    "E": [
+      "5f279e39481ad1c49679c508ee3ad9a5433f39b8859687b961f28f503d70549a",
+      "f66b7f489fd16110f37e7b3557ba39323a61588cd8e7b8606d87b1e0698b9302",
+      "76e0c069b12276512a77237f2910c2b84e1c5c88f3842f97a9b583804f12d0f0",
+      "42761c5d27cb7c284730865d77fbde337436dc0f76646fa7598406b3d6cb1b9f",
+      "d35f7fc585e12b1d1b8acef4ba579185fe137252240ccf9f72c09258070d482a",
+      "2fb9680b5b9cd7e812d0e1fb35239508d66fd87272a1a321cac480665aa1aa69",
+      "312dffcb44f1064ac7e69aaa03de6df6b5001c022e433c675b44f9194eddd215",
+      "edc5956a3da92cd6230c6e5efcc6d29b794d97285a7f422121110d5839e8bb1e"
+    ],
+    "R": [
+      "affe8ee5b600ae32411afeba3c45ec47fd9c17a190801525a7c544d3ec28c64a",
+      "4d22132a8cdb6dcdbf1899f73f480fcd9826f1665ff8e8f559ba4d1b989ef391",
+      "7e15435052229c3f4216ef3316d57b293064346fd230c64b0fc7f7a90204db23",
+      "0e6b7ea872c4ac2a8cc6db4f5fe2db3149aed2e70f832aca9705a408f2c284cb",
+      "c107f6156176513670cd4c53bc1f57eb5cb9b3455111573fbdd2ad8ad10afc1d",
+      "0b871a40f9d0cd0fbff719f3f099618922856fa0c83043f899e549811d875135",
+      "c0f5f8be8863e01d02483628a2f7c3448f7d2ef7853362613b2f1ae536fb576a",
+      "ff8d577a64606dbddfee70190d7267d4d4683fec92c040957693b9441aa4efd5"
+    ]
+  },
+  "performance": {
+    "201722": [
+      {
+        "task": "E",
+        "order": "random",
+        "count": 4096,
+        "limit": 128,
+        "inputs": "b0741a1b678f76533a1a939e00792f7217525e2e8984a74265aacd0ebd0e9a3a",
+        "outputs": "86cd7bffb7927f41dca534c22124dd0bade6a67b375ef1074f9da0a0fc2ebfa4"
+      },
+      {
+        "task": "E",
+        "order": "grouped",
+        "count": 4096,
+        "limit": 128,
+        "inputs": "0cc4626f6fc7bd327a9245e535c5fe3e77919c58b2b74d297cbd143de369f02f",
+        "outputs": "4f881540b1a23effbe8283344c107be0ab5bda2faa6d57d2fc13071f00c892f1"
+      },
+      {
+        "task": "R",
+        "order": "random",
+        "count": 4096,
+        "limit": 128,
+        "inputs": "b0741a1b678f76533a1a939e00792f7217525e2e8984a74265aacd0ebd0e9a3a",
+        "outputs": "6d8e54b0380ba56970221a74b8036fd26c38988f19f20cd3cabee09e79d76c21"
+      },
+      {
+        "task": "R",
+        "order": "grouped",
+        "count": 4096,
+        "limit": 128,
+        "inputs": "0cc4626f6fc7bd327a9245e535c5fe3e77919c58b2b74d297cbd143de369f02f",
+        "outputs": "c12848144bf4d57346e0830fc863ea5a440d4f1a22fa11348c146094c202b438"
+      }
+    ],
+    "201723": [
+      {
+        "task": "E",
+        "order": "random",
+        "count": 4096,
+        "limit": 128,
+        "inputs": "7333baaef4b8fd7194399f990e167f23d3240a3ea73c35138e61c6a57726ca18",
+        "outputs": "8e47fd79faeabc0453829f8a12a58a674d24e438852b9b5560d918bb066989d6"
+      },
+      {
+        "task": "E",
+        "order": "grouped",
+        "count": 4096,
+        "limit": 128,
+        "inputs": "0cc4626f6fc7bd327a9245e535c5fe3e77919c58b2b74d297cbd143de369f02f",
+        "outputs": "4f881540b1a23effbe8283344c107be0ab5bda2faa6d57d2fc13071f00c892f1"
+      },
+      {
+        "task": "R",
+        "order": "random",
+        "count": 4096,
+        "limit": 128,
+        "inputs": "7333baaef4b8fd7194399f990e167f23d3240a3ea73c35138e61c6a57726ca18",
+        "outputs": "f40a4555ccf908f340c2ebb118f2374f05d27430ca57159945fc76782f782054"
+      },
+      {
+        "task": "R",
+        "order": "grouped",
+        "count": 4096,
+        "limit": 128,
+        "inputs": "0cc4626f6fc7bd327a9245e535c5fe3e77919c58b2b74d297cbd143de369f02f",
+        "outputs": "c12848144bf4d57346e0830fc863ea5a440d4f1a22fa11348c146094c202b438"
+      }
+    ]
+  }
+}
