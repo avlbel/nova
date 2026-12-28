@@ -1,0 +1,48 @@
+local struct Actor { id: int, link: int, owner: int, x: int, energy: int }
+
+local empty() -> Actor = Actor(id: 0, link: 0, owner: 0, x: 0, energy: 0);
+
+local init(w: int) -> [Actor] = loop i {
+    initial .items: [Actor] = [];
+    while i < w;
+    items' = items.push(empty());
+}.items;
+
+local read(xs: [Actor], i: int) -> Actor = if i >= 0 && i < xs.len { xs[i] } else { empty() };
+
+@export("c")
+fn_run(n: u64, seed: u64, w: u64) -> u64 {
+    if w == 0 {
+        if n == 0 { 0 } else { 1000000007 }
+    } else {
+        loop i {
+            initial actors = init(w);
+            initial r: int = seed;
+            initial .h: u64 = 0;
+            while i < n;
+            value = (r * 48271 + 1) mod 2147483647;
+            a = value mod w;
+            b = (value div 32768) mod w;
+            old = read(actors, a);
+            (next, score) = if old.energy == 0 {
+                leader = read(actors, b);
+                (Actor(id: i + 1, link: b, owner: leader.id, x: b mod 4096, energy: 7), 0)
+            } else {
+                guide = read(actors, old.link);
+                valid = old.owner != 0 && guide.id == old.owner;
+                step = if valid { guide.energy mod 5 + 2 } else { 1 };
+                x = (old.x + step) mod 4096;
+                points = old.id + x + old.energy * 4096;
+                updated = if old.energy == 1 { empty() } else {
+                    key = if valid { old.link } else { b };
+                    owner = if valid { old.owner } else { read(actors, b).id };
+                    Actor(id: old.id, link: key, owner:, x:, energy: old.energy - 1)
+                };
+                (updated, points)
+            };
+            actors' = if a >= 0 && a < actors.len { actors.set(a, next) } else { actors };
+            r' = value;
+            h' = (h * 65537 + score) mod 1000000007;
+        }.h
+    }
+}

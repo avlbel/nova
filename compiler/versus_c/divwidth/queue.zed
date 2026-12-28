@@ -1,0 +1,81 @@
+local struct Job { id: int, dep: int, ticket: int, prev: int, next: int }
+local struct Mark { key: int, id: int }
+
+local empty(w: int) -> Job = Job(id: 0, dep: w, ticket: 0, prev: w, next: w);
+
+local init(w: int) -> [Job] = loop i {
+    initial .items: [Job] = [];
+    while i <= w;
+    items' = items.push(empty(w));
+}.items;
+
+local bookmarks(w: int) -> [Mark] = loop i {
+    initial .items: [Mark] = [];
+    while i < w;
+    items' = items.push(Mark(key: w, id: 0));
+}.items;
+
+local read(q: [Job], i: int) -> Job = if i >= 0 && i < q.len { q[i] } else { empty(0) };
+local put(q: [Job], i: int, entry: Job) -> [Job] = if i >= 0 && i < q.len { q.set(i, entry) } else { q };
+
+local link(q: [Job], left: int, right: int) -> [Job] {
+    l = read(q, left);
+    q1 = put(q, left, l with { next = right });
+    r = read(q1, right);
+    put(q1, right, r with { prev = left })
+}
+
+local first(q: [Job], w: int) -> int = loop {
+    initial .key = read(q, w).next;
+    while key != w;
+    v = read(q, key);
+    if v.ticket == 0 || read(q, v.dep).id != v.ticket { break; };
+    key' = v.next;
+}.key;
+
+@export("c")
+fn_run(n: u64, seed: u64, w: u64) -> u64 {
+    if w == 0 {
+        if n == 0 { 0 } else { 1000000007 }
+    } else {
+        loop i {
+            initial q = init(w);
+            initial marks = bookmarks(w);
+            initial r: int = seed;
+            initial .h: u64 = 0;
+            while i < n;
+            value = (r * 48271 + 1) mod 2147483647;
+            op = value mod 8;
+            a = (value div 8) mod w;
+            b = (value div 65536) mod w;
+            live = read(q, a).id;
+            old = if b >= 0 && b < marks.len { marks[b] } else { Mark(key: w, id: 0) };
+            saved = if (op == 5 || op == 7) && old.id == read(q, old.key).id { old.id } else { 0 };
+            victim = if op == 1 || op == 2 { a } else if op == 3 { first(q, w) } else if op == 5 && saved != 0 { old.key } else { w };
+            dead = read(q, victim);
+            q1 = if dead.id != 0 {
+                cut = link(q, dead.prev, dead.next);
+                put(cut, victim, empty(w))
+            } else { q };
+            add = op == 1 || (op == 0 && live == 0);
+            q' = if add {
+                ticket = if op == 1 { read(q1, b).id } else { 0 };
+                right = if op == 1 && i mod 2 == 0 { read(q1, w).next } else { w };
+                left = read(q1, right).prev;
+                new = Job(id: i + 1, dep: b, ticket:, prev: left, next: right);
+                q2 = put(q1, a, new);
+                before = read(q2, left);
+                q3 = put(q2, left, before with { next = a });
+                after = read(q3, right);
+                put(q3, right, after with { prev = a })
+            } else { q1 };
+            marks' = if (op == 4 || op == 5) && b >= 0 && b < marks.len {
+                m = if op == 4 { Mark(key: a, id: live) } else { Mark(key: w, id: 0) };
+                marks.set(b, m)
+            } else { marks };
+            result = if add { i + 1 } else if op == 4 || op == 6 { live } else if op == 7 { saved } else { dead.id };
+            r' = value;
+            h' = (h * 65537 + result) mod 1000000007;
+        }.h
+    }
+}

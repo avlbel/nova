@@ -1,0 +1,51 @@
+namespace rows
+
+@repr(C) @derive(Copy)
+pub struct Ticket { key: u32, version: u32 }
+
+@repr(C) @derive(Copy)
+pub struct Row { id: u32, x: u16, energy: u16, leader: Ticket }
+
+fn ticket(p: [Row], k: u64) -> Ticket {
+    Ticket { key: k.to_u32(), version: p[k].id }
+}
+
+fn valid(p: [Row], h: Ticket) -> bool {
+    h.key < p.len() && h.version != 0 && p[h.key.to_u64()].id == h.version
+}
+
+// Input checks and fresh, zeroed storage are provided by the shared C harness.
+@export("fn_width")
+pub fn work(n: u64, seed: u64, mut p: [Row]) -> u64 {
+    let w = p.len()
+    let hash = 0u64
+    let r = seed
+    for i in 0..n {
+        r = (r * 48271 + 1) % 2147483647
+        let a = r % w
+        let b = (r >> 15) % w
+        let score = 0u64
+        if p[a].id != 0 {
+            let leader = p[a].leader
+            let step = 1u16
+            if valid(p, leader) {
+                step = p[leader.key.to_u64()].energy % 5 + 2
+            } else {
+                p[a].leader = ticket(p, b)
+            }
+            p[a].x = (p[a].x + step) % 4096
+            score = p[a].id.to_u64() + p[a].x.to_u64() + p[a].energy.to_u64() * 4096
+            p[a].energy -= 1
+            if p[a].energy == 0 { p[a].id = 0 }
+        } else {
+            let guide = ticket(p, b)
+            p[a] = Row { id: (i + 1).to_u32(), x: (b % 4096).to_u16(), energy: 7, leader: guide }
+        }
+        hash = (hash * 65537 + score) % 1000000007
+    }
+    hash
+}
+
+test "C layout" {
+    assert std.mem.size_of<Row>() == 16 && std.mem.size_of<Ticket>() == 8
+}

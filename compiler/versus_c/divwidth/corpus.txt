@@ -1,0 +1,10 @@
+compiler/generalization/world.nova 2 ['16:17', '17:17']
+compiler/queue/base/queue.nova 1 ['25:17', '26:17']
+compiler/queue/control/queue.nova 1 ['39:17', '40:17']
+compiler/queue/entity/access/bind1.nova 2 ['23:17', '24:17']
+compiler/queue/entity/access/bind2.nova 2 ['23:17', '24:17']
+compiler/queue/entity/trial1/queue.nova 2 ['23:17', '24:17']
+compiler/queue/entity/trial2/queue.nova 2 ['23:17', '24:17']
+compiler/queue/solutions/nova1/queue.nova 1 ['28:17', '29:17']
+compiler/queue/solutions/nova2/queue.nova 1 ['30:17', '31:17']
+{'ok': 280, 'error': 63, 'guarded': 9, 'guarded-bodies': 14, 'lazy': 9, 'lazy-bodies': 14}

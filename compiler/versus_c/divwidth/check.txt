@@ -1,0 +1,21 @@
+base wide gcc native ok
+base wide gcc asan+ubsan ok
+base wide clang native ok
+base wide clang asan+ubsan ok
+guarded wide gcc native ok
+guarded wide gcc asan+ubsan ok
+guarded wide clang native ok
+guarded wide clang asan+ubsan ok
+guarded ['-U__SIZEOF_INT128__'] gcc native ok
+guarded ['-U__SIZEOF_INT128__'] gcc asan+ubsan ok
+guarded ['-U__SIZEOF_INT128__'] clang native ok
+guarded ['-U__SIZEOF_INT128__'] clang asan+ubsan ok
+lazy wide gcc native ok
+lazy wide gcc asan+ubsan ok
+lazy wide clang native ok
+lazy wide clang asan+ubsan ok
+lazy ['-U__SIZEOF_INT128__'] gcc native ok
+lazy ['-U__SIZEOF_INT128__'] gcc asan+ubsan ok
+lazy ['-U__SIZEOF_INT128__'] clang native ok
+lazy ['-U__SIZEOF_INT128__'] clang asan+ubsan ok
+{'arithmetic batches': 4, 'scalar': 160, 'fn_run': 190560, 'abort': 280, 'capacity': 80, 'slow_run': 47640}
