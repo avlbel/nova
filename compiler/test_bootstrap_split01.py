@@ -43,3 +43,39 @@ class PhaseBoundary(TestCase):
                     self.assertEqual(p.returncode,2)
                     self.assertEqual((target/"generator.nova").read_bytes(),b"untouched")
                     (d/name).write_text(source)
+
+    def test_explicit_installation(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            cmd = ["bash", LIB/"build_b4.sh","--profile","counter","--with-series"]
+            base, phased = root/"old", root/"split steps"
+            sp.run([*cmd,base], cwd=root, capture_output=True, check=True, timeout=240)
+            sp.run([*cmd,"--split-steps","--seed",base/"emit",phased],
+                   cwd=root, capture_output=True, check=True, timeout=240)
+            self.assertNotEqual((phased/"emit").read_bytes(),(base/"emit").read_bytes())
+            for name in ("check","check-series","prefix.h","c11.sh"):
+                self.assertEqual((phased/name).read_bytes(),(base/name).read_bytes())
+            for raw in (b"fn f()->usize{return 42}",b"fn f()->bool{return false && f()}"):
+                outputs = [sp.run([kit/"emit","--diagnostics=json"],input=raw,
+                                  capture_output=True,timeout=10) for kit in (base,phased)]
+                a,b = [(v.returncode,v.stdout,v.stderr) for v in outputs]
+                self.assertEqual(a,b)
+                if b"42" in raw:
+                    self.assertEqual((a[0],a[2]),(0,b""))
+                    self.assertTrue(a[1])
+                else:
+                    self.assertEqual(a[:2],(2,b""))
+                    self.assertIn(b"B4_CYCLE",a[2])
+
+    def test_install_rejects_bad_options(self):
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            opt = "--split-steps"
+            for flags in ([opt],[opt,"--profile","base"],[opt,"--profile","owner",opt],
+                          ["--profile","counter",opt+"=1"]):
+                with self.subTest(flags=flags):
+                    p = sp.run(["bash",LIB/"build_b4.sh",*flags,root/"out"],cwd=root,
+                               capture_output=True,timeout=10)
+                    self.assertEqual((p.returncode,p.stdout),(2,b""))
+                    self.assertIn(opt.encode(),p.stderr)
+                    self.assertEqual(list(root.iterdir()),[])
