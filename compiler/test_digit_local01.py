@@ -77,3 +77,22 @@ for mode in ("local","branch","mask"):
             previous.pair(text)
             previous.pair(text.replace("524288","1",1))
 """)
+
+    def test_external_controls(self):
+        self.probe("check_languages.py")
+
+    def test_local_owner(self):
+        self.probe("-c", """
+from caller import program, variants, SMALL, judge, suite, patch
+for task, bases in SMALL.items():
+    text = program(task, bases)
+    emitted = dict(variants(text, bases))
+    assert len(set(emitted.values())) == 5
+    with patch.dict(judge.BASES, {task:bases}):
+        probes, counts = suite(task, text, True)
+    assert len(probes)==2+4*len(bases)
+    assert counts["first"]==counts["second"] and counts["stack"]==1
+""")
+
+    def test_saved_local(self):
+        self.probe("local_report.py")
