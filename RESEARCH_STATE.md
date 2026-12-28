@@ -1,7 +1,7 @@
 # Исследования Nova — передача в Codex
 ## 28 декабря 2026 года по UTC. Цена проверки пакета через B4
 
-После [#338](https://github.com/avlbel/nova/pull/338) от `f34b48a`. [План](compiler/trials/bundle/PLAN.md) `ce7a625`, [условия](compiler/trials/bundle/sealed.json) `3e60fbb`, все журналы `db793a7`, [оценки](compiler/trials/bundle/README.md) `1a49c40`, замеры `cc64773`, [разложение расходов](compiler/trials/bundle/REREADS.md) `3ff8f89`. Все 24 задачи решены сразу без обрывов. Экономия по одной корректности 12,24% зависит от повторных чтений. На B4 и штатном Python по 0 зачётов при 1,10. Новых обязательных команд нет.
+После [#338](https://github.com/avlbel/nova/pull/338) от `f34b48a`. [План](compiler/trials/bundle/PLAN.md) `ce7a625`, [условия](compiler/trials/bundle/sealed.json) `3e60fbb`, все журналы `db793a7`, [оценки](compiler/trials/bundle/README.md) `1a49c40`, замеры `cc64773`, [разложение расходов](compiler/trials/bundle/REREADS.md) `3ff8f89`. На `3ff8f89` прошли 1044 теста. Все 24 задачи решены сразу без обрывов. Экономия по одной корректности 12,24% зависит от повторных чтений. На B4 и штатном Python по 0 зачётов при 1,10. Новых обязательных команд нет.
 
 Из compiler/trials/bundle выполнить `python3 -B score.py --runtime` с tiktoken, `python3 -BS native.py` и `python3 -BS rereads.py`. Дальше отдельно проверить на этих программах вынос первой итерации у E и доказательство счётчика со сбросом у R. Учесть шум C/C при коротком интервале E.
 
