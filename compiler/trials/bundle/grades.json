@@ -1,0 +1,266 @@
+{
+  "50afaed9f6830cc31697470c3286a5c380724b47dc81cc826cb2a5da467c64d9": {
+    "task": "R",
+    "index": 0,
+    "reply": "{\"code\":\"B4_CHECK\",\"reason\":\"unknown_variable\",\"pos\":\"6:19\",\"span\":[202,211]}",
+    "result": {
+      "status": "rejected",
+      "diagnostic": {
+        "code": "B4_CHECK",
+        "reason": "unknown_variable",
+        "pos": "6:19",
+        "span": [
+          202,
+          211
+        ]
+      }
+    }
+  },
+  "ef2637e61dc21716826c48c0962d497f54b4ff1eabf326e115084602a5342a88": {
+    "task": "R",
+    "index": 1,
+    "reply": "0",
+    "result": {
+      "status": "ok",
+      "index": 8402
+    }
+  },
+  "b00e6450958444301457dc2dafc83310dfe50251d9cc2c379b7de6a1c2bb368c": {
+    "task": "R",
+    "index": 2,
+    "reply": "{\"code\":\"B4_CHECK\",\"reason\":\"type_mismatch\",\"pos\":\"7:21\",\"span\":[229,232]}",
+    "result": {
+      "status": "rejected",
+      "diagnostic": {
+        "code": "B4_CHECK",
+        "reason": "type_mismatch",
+        "pos": "7:21",
+        "span": [
+          229,
+          232
+        ]
+      }
+    }
+  },
+  "5371773f05ae8986d3024710daf656b5d123ddd7e584a67191876fb6d62fd45b": {
+    "task": "R",
+    "index": 3,
+    "reply": "0",
+    "result": {
+      "status": "ok",
+      "index": 8402
+    }
+  },
+  "cb8c10d0061ba1d9f1902ce19dd80ca08dc7a0c8db286b339c891d4d50670683": {
+    "task": "R",
+    "index": 4,
+    "reply": "{\"code\":\"B4_CHECK\",\"reason\":\"unknown_variable\",\"pos\":\"4:29\",\"span\":[150,153]}",
+    "result": {
+      "status": "rejected",
+      "diagnostic": {
+        "code": "B4_CHECK",
+        "reason": "unknown_variable",
+        "pos": "4:29",
+        "span": [
+          150,
+          153
+        ]
+      }
+    }
+  },
+  "7ff759509ad33c8471ddbd15b4c27414f89595f42fd04ab178b843ecc72ac70a": {
+    "task": "R",
+    "index": 5,
+    "reply": "0",
+    "result": {
+      "status": "trap",
+      "reason": "11:9: Nova trap: index out of range"
+    }
+  },
+  "f23d994e7b43cd5e4733e549658f0f181e21fbbcbab511c4211cf6e5e15d66b1": {
+    "task": "R",
+    "index": 6,
+    "reply": "0",
+    "result": {
+      "status": "ok",
+      "index": 8402
+    }
+  },
+  "245a2363746e3f9169ae28d57219e02cda5b5c15691e230e170ba040bb57ecc8": {
+    "task": "R",
+    "index": 7,
+    "reply": "{\"code\":\"B4_CHECK\",\"reason\":\"unknown_variable\",\"pos\":\"6:12\",\"span\":[195,196]}",
+    "result": {
+      "status": "rejected",
+      "diagnostic": {
+        "code": "B4_CHECK",
+        "reason": "unknown_variable",
+        "pos": "6:12",
+        "span": [
+          195,
+          196
+        ]
+      }
+    }
+  },
+  "bf6f906c676110ea7b54f5dd6edee950e69584ce61f3a809df2e94ecced32cc0": {
+    "task": "R",
+    "index": 0,
+    "reply": "0",
+    "result": {
+      "status": "ok",
+      "index": 8402
+    }
+  },
+  "a0d0c208dc096da195d5df61bbdd734f1af0165a4da280c3594b12947f0d208e": {
+    "task": "R",
+    "index": 2,
+    "reply": "0",
+    "result": {
+      "status": "ok",
+      "index": 8402
+    }
+  },
+  "714521396614a44bda06e4d3e757cf0df98bc4fcd33393d61354a682f86b030e": {
+    "task": "R",
+    "index": 4,
+    "reply": "0",
+    "result": {
+      "status": "ok",
+      "index": 8402
+    }
+  },
+  "a39dff4c4a12062e139e26f9661861d71ab49363278f6b5eb92f000c3dc08fda": {
+    "task": "R",
+    "index": 5,
+    "reply": "0",
+    "result": {
+      "status": "ok",
+      "index": 8402
+    }
+  },
+  "3fd22dc5c9b7a2972ac4dd3239f4e4d201673a0cc03bf0b0390657d1f1d3ba24": {
+    "task": "R",
+    "index": 7,
+    "reply": "0",
+    "result": {
+      "status": "ok",
+      "index": 8402
+    }
+  },
+  "0605cbb8dc2681451fa2df533a9ccf785d33e1e86ea26cf66f3b2e5e888af972": {
+    "task": "E",
+    "index": 0,
+    "reply": "0",
+    "result": {
+      "status": "ok",
+      "index": 8402
+    }
+  },
+  "d11019f345c34d6092a6ee75034fd24f8ee10ff3e76e8ca2d864abea6b35856e": {
+    "task": "E",
+    "index": 1,
+    "reply": "0",
+    "result": {
+      "status": "ok",
+      "index": 8402
+    }
+  },
+  "a436b35f91fda063ad1d03e5dc6b0fd4d9c48545d6c6f7809b24b00b6dd22142": {
+    "task": "E",
+    "index": 2,
+    "reply": "{\"code\":\"B4_CHECK\",\"reason\":\"unknown_variable\",\"pos\":\"4:29\",\"span\":[150,153]}",
+    "result": {
+      "status": "rejected",
+      "diagnostic": {
+        "code": "B4_CHECK",
+        "reason": "unknown_variable",
+        "pos": "4:29",
+        "span": [
+          150,
+          153
+        ]
+      }
+    }
+  },
+  "c5c14f6ca20f22d3ac94f053fc0aa8e2cb791e2848817fc75bd816f2885d37e8": {
+    "task": "E",
+    "index": 3,
+    "reply": "0",
+    "result": {
+      "status": "ok",
+      "index": 8402
+    }
+  },
+  "d9ea26072e3973c9bd1c947a7ee25320bcae7ad953f4ed248b7becfb67f46089": {
+    "task": "E",
+    "index": 4,
+    "reply": "0",
+    "result": {
+      "status": "ok",
+      "index": 8402
+    }
+  },
+  "bab30a3ba3170301d49dc3c39aa0771eae95fb64c89d953da913d4712c04d9c6": {
+    "task": "E",
+    "index": 5,
+    "reply": "0",
+    "result": {
+      "status": "wrong",
+      "index": 0
+    }
+  },
+  "7b1a415cc48f92b5708c3f3734c1b306334c522adbdce0841a462dff0a466a56": {
+    "task": "E",
+    "index": 6,
+    "reply": "0",
+    "result": {
+      "status": "ok",
+      "index": 8402
+    }
+  },
+  "fe269f56a43f26d212a8d5d08895069ee58ee384236df96ab34609edc7899cae": {
+    "task": "E",
+    "index": 7,
+    "reply": "{\"code\":\"B4_CHECK\",\"reason\":\"type_mismatch\",\"pos\":\"7:22\",\"span\":[254,255]}",
+    "result": {
+      "status": "rejected",
+      "diagnostic": {
+        "code": "B4_CHECK",
+        "reason": "type_mismatch",
+        "pos": "7:22",
+        "span": [
+          254,
+          255
+        ]
+      }
+    }
+  },
+  "16987f55614a436fe59943a919dcab4f5538273d5244dfc8d4ea11aede370c3e": {
+    "task": "E",
+    "index": 2,
+    "reply": "0",
+    "result": {
+      "status": "ok",
+      "index": 8402
+    }
+  },
+  "6939c5a7954b89ae9141d1e08d7c516526ca909b6e713470cef2ae54a4bf2b91": {
+    "task": "E",
+    "index": 5,
+    "reply": "0",
+    "result": {
+      "status": "ok",
+      "index": 8402
+    }
+  },
+  "5ef88e7f38c0bb11b53848bc90b3a83b2f144f9404b7d0e7727a986ccbae06a6": {
+    "task": "E",
+    "index": 7,
+    "reply": "0",
+    "result": {
+      "status": "ok",
+      "index": 8402
+    }
+  }
+}
