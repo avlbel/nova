@@ -58,7 +58,7 @@ def compare(previous, files):
         row[name+"_reply"] = tokens(wire.decode())
         row[name] = row[name+"_cmd"]+row[name+"_reply"]
     for k in ("bytes_bytes", "bytes_hash", "bytes_cmd", "bytes_reply"):
-        assert str(row[k]) == previous[k]
+        assert str(row[k]) == str(previous[k])
     assert row["align_bytes"] <= row["bytes_bytes"]
     assert row["tokens_reply"] <= int(previous["tokens_reply"])
     return row
