@@ -2,6 +2,7 @@
 owner_sources() {
     local work=$1
     source ./discard_sources.sh
+    source ./pack_owner.sh
     discard_sources "$work"
     awk '
         /if targets\[s.at \+ 1\] != s.at \+ 2/ {
@@ -84,5 +85,7 @@ owner_sources() {
     cat "$work/parser.nova" signature.nova projection.nova "$work/locals.nova" \
         "$work/scalar.nova" discard_call.nova owner.nova > "$work/common.nova"
     cat "$work/common.nova" native_check.nova > "$work/check.nova"
-    cat "$work/common.nova" "$work/emit.nova" arithmetic.nova owner_emit.nova > "$work/generator.nova"
+    cat "$work/common.nova" "$work/emit.nova" arithmetic.nova owner_emit.nova > "$work/owner-raw.nova"
+    # Preserve code coordinates in the private seed input. The checker stays unmodified.
+    pack_owner "$work/owner-raw.nova" "$work/generator.nova"
 }

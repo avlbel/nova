@@ -2,7 +2,6 @@
 counter_sources() {
     local work=$1
     source ./owner_sources.sh
-    source ./pack_owner.sh
     owner_sources "$work"
     awk '
         /^            var wrap = true$/ {

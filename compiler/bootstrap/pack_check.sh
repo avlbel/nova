@@ -16,16 +16,40 @@ cp native_check_driver.c emit_driver.c bridge.c probe_arrays.h emit_diagnostics.
 (
     cd "$work"
     for module in check generator; do
-        pack_owner "$module.nova" "$module-short.nova"
-        original=$(wc -c < "$module.nova")
+        raw=$module.nova
+        if [[ $module == generator ]]; then raw=owner-raw.nova; fi
+        pack_owner "$raw" "$module-short.nova"
+        if [[ $module == generator ]]; then cmp generator.nova "$module-short.nova"; fi
+        original=$(wc -c < "$raw")
         packed=$(wc -c < "$module-short.nova")
         test "$packed" -lt "$original"
-        test "$(wc -l < "$module.nova")" = "$(wc -l < "$module-short.nova")"
+        test "$packed" -le 131072
+        test "$(wc -l < "$raw")" = "$(wc -l < "$module-short.nova")"
         echo "$module $original $packed"
         for cc in gcc clang; do
             seed=${cc}_seed
             owner=${cc}_owner
-            "${!seed}/emit" --diagnostics=json < "$module.nova" > "$module-$cc.c"
+            if ((original <= 131072)); then
+                "${!seed}/emit" --diagnostics=json < "$raw" > "$module-$cc.c"
+            else
+                # Beyond the input limit, compare against a second representation
+                # with comment lines preserved as // and any remaining bytes as padding.
+                status=0
+                "${!seed}/emit" --diagnostics=json < "$raw" > denied.c 2> reason || status=$?
+                test "$status" = 2 && test ! -s denied.c || exit 1
+                printf '%s\n' '{"code":"B4_INPUT","reason":"size","pos":null,"span":null}' | cmp - reason
+                awk -v room="$((131072 - packed))" '
+                    /^[[:blank:]]*\/\// {
+                        if (room >= 2) { print "//"; room -= 2 } else { print "" }
+                        next
+                    }
+                    {print}
+                ' "$raw" > probe.nova
+                free=$((131072 - $(wc -c < probe.nova)))
+                test "$free" -ge 0
+                printf '%*s' "$free" '' >> probe.nova
+                "${!seed}/emit" --diagnostics=json < probe.nova > "$module-$cc.c"
+            fi
             "${!seed}/emit" --diagnostics=json < "$module-short.nova" > short.c
             cmp "$module-$cc.c" short.c
             cmp "${!seed}/prefix.h" prefix.h
