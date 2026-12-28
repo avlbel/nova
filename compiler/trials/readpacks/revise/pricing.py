@@ -1,8 +1,9 @@
 """Price the complete protocol and report the change from first to final submission."""
 from collections import Counter
+from hashlib import sha256
 import shlex
 import sys
-from revision import BLOCKS, COMMAND, FORMS, HERE, reader, schedule
+from revision import BLOCKS, COMMAND, FORMS, HERE, reader, schedule, versions
 from task_cli import DENIED, instruction, read_log, position
 from replay import replay
 from measure import results
@@ -13,7 +14,7 @@ def expenses(seat):
     log = read_log(HERE/"logs",seat)
     counts = Counter(intro=tokens(instruction(seat)),done=tokens("готово"),
                      elapsed_ns=log[-1]["end"]-log[0]["start"])
-    order = schedule()[seat][1]
+    block,order,form = schedule()[seat]
     actions = {t:Counter() for t in order}
     for n,event in enumerate(log):
         _,k,_ = position(log[:n])
@@ -26,6 +27,9 @@ def expenses(seat):
         row["denied"]+=event["text"]==DENIED
         row["old"]+=action=="old" and event["text"]!=DENIED
         row["new"]+=action=="new" and event["text"]!=DENIED
+        if action=="update" and form=="seen" and event["text"]!=DENIED:
+            a = versions(block,order[k])[0]
+            row["matched"]+=args[1]==sha256(a.encode()).hexdigest()
         category = {"card":"card","update":"update","old":"more","new":"more"}.get(action,"reply")
         row[category]+=tokens(event["text"]+"\n")
     for item in actions.values():
