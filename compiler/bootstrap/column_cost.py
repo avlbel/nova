@@ -13,6 +13,7 @@ from time import perf_counter_ns
 HERE = Path(__file__).resolve().parent
 POLL = (28205,28206)
 SEEDS = (28207,28208)
+INSTALL = (28209,28210)
 MODES = ("owner","counter")
 CC = ("gcc","clang")
 FIELDS = "seed round profile cc split ba size packed base_ns new_ns".split()
@@ -56,10 +57,10 @@ def plan(seed):
             yield seed,i,*k,order[k][i]
 
 
-def run(kits,writer):
+def run(kits,writer,seeds):
     assert os.sched_getaffinity(0)=={0}
     writer.writerow(FIELDS)
-    for seed in SEEDS:
+    for seed in seeds:
         with TemporaryDirectory() as work:
             root = Path(work)
             data = {}
@@ -116,12 +117,18 @@ if __name__=="__main__":
     p = ArgumentParser(description=__doc__)
     p.add_argument("--kits",type=Path)
     p.add_argument("--new",type=Path)
+    p.add_argument("--install",action="store_true",
+                   help="review the additional audit or run the installed algorithm")
     args = p.parse_args()
     if not __debug__ or bool(args.kits)!=bool(args.new):
         p.error("keep assertions, pair --kits with --new")
     if args.new:
+        if not args.install:
+            p.error("use --install for new timings, historical algorithm at 47ae0087")
         with args.new.open("x",newline="") as out:
-            run(args.kits.resolve(),csv.writer(out,lineterminator="\n"))
-    if not args.new:
+            run(args.kits.resolve(),csv.writer(out,lineterminator="\n"),INSTALL)
+    if args.install:
+        review(args.new or HERE/"column-installed.csv",INSTALL)
+    else:
         review(HERE/"column-poll.csv",POLL)
-    review(args.new or HERE/"column-cost.csv")
+        review(HERE/"column-cost.csv")
