@@ -57,5 +57,10 @@ int main(int argc, char **argv) {
     const char *fd = getenv("ALLOC_FD");
     assert(fd && atoi(fd) > 2);
     assert(dprintf(atoi(fd), "%zu %zu %zu %zu\n", tokens_seen, requests, requested, high) > 0);
+    const char *shapes = getenv("SHAPES");
+    if (shapes && *shapes == '1') {
+        for (size_t i = 0; i < requests; ++i)
+            assert(dprintf(atoi(fd), "%zu\n", allocations[i].bytes) > 0);
+    }
     return rc;
 }

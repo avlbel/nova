@@ -26,25 +26,35 @@ def invoke(exe, raw, *args):
     return p.returncode, p.stdout, p.stderr
 
 
-def collect(d, kit, profile, cc, smoke):
+def phase_names(split):
+    return ("fn_profile_begin(", "fn_profile_finish(") if split else ("fn_profile_steps(",)
+
+
+def collect(d, kit, profile, cc, smoke, split=False):
     # The smoke check deliberately skips convergence and uses a single seed.
     if smoke:
         script = """
         source "./${1}_sources.sh"
         "${1}_sources" "$2"
-        source ./unify_sources.sh
-        unify_sources "$2"
+        if [[ $6 == split ]]; then
+            source ./split_sources.sh
+            split_sources "$2"
+        else
+            source ./unify_sources.sh
+            unify_sources "$2"
+        fi
         """
     else:
         script = """
         source ./variant_chain.sh
-        b4_stage_variant "$1" "$4" "$3/emit" "$2" "$3/prefix.h" "$5" unified
+        b4_stage_variant "$1" "$4" "$3/emit" "$2" "$3/prefix.h" "$5" "$6"
         """
     series = str(int((kit/"check-series").is_file()))
-    sp.run(["bash", "-euo", "pipefail", "-c", script, "unify", profile, d, kit, cc, series],
+    sp.run(["bash", "-euo", "pipefail", "-c", script, "unify", profile, d, kit, cc, series,
+            "split" if split else "unified"],
            cwd=HERE, check=True, timeout=240)
     driver = (d/"emit_driver.c").read_text()
-    assert "fn_profile_steps(" in driver and "fn_profile_accept(" in driver
+    assert all(s in driver for s in (*phase_names(split), "fn_profile_accept("))
     for old in ("fn_index_names(", "fn_parse_file(", "fn_signatures(", "fn_bind_names(",
                 "fn_call_ranges(", "fn_visit_plan(", "fn_check_profile("):
         assert old not in driver
@@ -55,9 +65,9 @@ def collect(d, kit, profile, cc, smoke):
             assert (d/"kit"/name).read_bytes() == (kit/name).read_bytes(), name
 
 
-def candidate(d, seed, cc, source, tag, sanitize=False):
+def candidate(d, seed, cc, source, tag, split, sanitize=False):
     status, body, _ = invoke(seed, source, FLAG)
-    assert not status and b"fn_profile_steps(" in body
+    assert not status and all(s.encode() in body for s in phase_names(split))
     (d/"lexer.c").write_bytes((d/"prefix.h").read_bytes()+body)
     exe = d/tag
     flags = ["-O0"]
@@ -77,17 +87,17 @@ def candidate(d, seed, cc, source, tag, sanitize=False):
 def audit(d, args):
     kit = args.kit.resolve(strict=True)
     seed = kit/"emit"
-    collect(d, kit, args.profile, args.cc, args.smoke)
+    collect(d, kit, args.profile, args.cc, args.smoke, args.split)
     source = (d/"generator.nova").read_bytes()
     assert len(source)<=131072
     check = (d/"check.nova").read_bytes()
     if args.smoke:
-        exe = candidate(d, seed, args.cc, source, "smoke")
+        exe = candidate(d, seed, args.cc, source, "smoke", args.split)
     else:
         exe = d/"kit"/"emit"
     programs = [exe]
     if args.sanitize:
-        programs.append(candidate(d, exe, args.cc, source, "instrumented", True))
+        programs.append(candidate(d, exe, args.cc, source, "instrumented", args.split, True))
 
     def compare(raw, *options, status=None, reason=None, oracle=None):
         expected = invoke(seed, raw, *options)
@@ -126,7 +136,7 @@ def audit(d, args):
     marker = b"return state(26, step.at)"
     assert source.count(marker)==1
     changed = source.replace(marker, b"return state(25, step.at)")
-    control = candidate(d, exe, args.cc, changed, "changed")
+    control = candidate(d, exe, args.cc, changed, "changed", args.split)
     before = json.loads(invoke(exe, CYCLE, FLAG)[2])
     after = json.loads(invoke(control, CYCLE, FLAG)[2])
     assert before["code"]=="B4_CYCLE" and after==dict(before, code="B4_PROFILE", reason="signature")
@@ -140,6 +150,7 @@ if __name__=="__main__":
     parser.add_argument("kit", type=Path)
     parser.add_argument("--cc", choices=("gcc","clang"), default="gcc")
     parser.add_argument("--profile", choices=("owner","counter"), default="owner")
+    parser.add_argument("--split", action="store_true")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--smoke", action="store_true")
     mode.add_argument("--sanitize", action="store_true")
