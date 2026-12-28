@@ -1,4 +1,4 @@
-"""Exercise the revision terminal without agents, compilers or recorded sessions."""
+"""Exercise the revision terminal and its records without live agents or compilers."""
 from pathlib import Path
 import shutil
 import subprocess as sp
@@ -135,4 +135,35 @@ for phase, previous in (("first", None), ("final", "v%m")):
 assert send("final", "(u+w)%m") == DONE
 assert position(history) == ("card", 1, None)
 assert len(checked) == 1
+""")
+
+    def test_records_and_corruption(self):
+        self.invoke(r"""
+from tempfile import TemporaryDirectory
+from pathlib import Path
+from unittest.mock import patch
+import json
+import shutil
+import replay
+from revision import HERE
+
+saved = replay.replay()
+assert len(saved) == 48
+with TemporaryDirectory() as work, patch.object(replay, "verify"):
+    logs = Path(work)/"logs"
+    shutil.copytree(HERE/"logs",logs)
+    original = (logs/"s00.jsonl").read_text().splitlines()
+    def refuse(lines):
+        (logs/"s00.jsonl").write_text("\n".join(lines)+"\n")
+        try:
+            replay.extract(logs,saved=saved)
+        except AssertionError:
+            return
+        raise AssertionError("altered log accepted")
+    refuse(original[:-1])
+    for key in ("card","first"):
+        rows = [json.loads(line) for line in original]
+        event = next(r for r in rows if r["args"][0] == key)
+        event["text"] += "!"
+        refuse([json.dumps(r) for r in rows])
 """)
