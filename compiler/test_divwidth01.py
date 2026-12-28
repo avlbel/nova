@@ -73,7 +73,7 @@ class DirectTests(unittest.TestCase):
 
     def test_diagnostics(self):
         for text in (TEXT.replace("i=i+1","d=i"), TEXT.replace("return y","return true"),
-                     "fn set(a:&mut usize) { *a=0 }\n"+TEXT.replace("i=i+1","set(&mut d)")):
+                     "fn set(a:&mut usize) {}\n"+TEXT.replace("i=i+1","set(&mut d)")):
             with self.assertRaises(Error) as original:
                 emit(text, "base")
             for mode in MODES:
