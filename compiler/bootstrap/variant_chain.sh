@@ -5,7 +5,7 @@ b4_stage_variant() (
     local -a extra=()
     case "$profile" in
         discard|owner) first=1 ;;
-        counter) first=2 ;;  # the new generator may transform its own source
+        counter|reset_count) first=2 ;;  # the new generator may transform its own source
         *) exit 2 ;;
     esac
     source "./${profile}_sources.sh"

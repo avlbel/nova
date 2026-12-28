@@ -3,7 +3,7 @@
 profile=$1
 shift
 case "$profile" in
-    discard|owner|counter) ;;
+    discard|owner|counter|reset_count) ;;
     *) exit 2 ;;
 esac
 set -euo pipefail

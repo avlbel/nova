@@ -1,0 +1,60 @@
+// Called only after checking a simple if with two assignments. The node
+// ranges for their left and right sides must account for the entire arm.
+// Return 1 for an increment, 2 for a reset, and 0 for an ordinary arm.
+fn reset_arm(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
+             info: &Array<Inference>, targets: &Array<usize>,
+             store: Stmt, begin: usize, slot: usize) -> usize {
+    if store.kind != 9 || store.one != begin + 1 { return 0 }
+    let place = nodes[begin]
+    if place.kind != 4 || targets[place.at] != slot { return 0 }
+    let value = nodes[begin + 1]
+    if store.two == begin + 2 {
+        if value.kind == 2 && spells(text, tokens[value.at], "0") { return 2 }
+        return 0
+    }
+    if store.two != begin + 4 || info[begin + 3].atom != 2 { return 0 }
+    let unit = nodes[begin + 2]
+    let sum = nodes[begin + 3]
+    if value.kind != 4 || targets[value.at] != slot || unit.kind != 2 || sum.kind != 12 {
+        return 0
+    }
+    if spells(text, tokens[sum.data], "+") && spells(text, tokens[unit.at], "1") {
+        return 1
+    }
+    return 0
+}
+
+// Return the one-based index of the actual addition for the trap position.
+fn reset_choice(text: String, tokens: &Array<Token>, stmts: &Array<Stmt>,
+                nodes: &Array<Expr>, info: &Array<Inference>, targets: &Array<usize>,
+                branch: Stmt, j: usize) -> usize {
+    if branch.kind != 5 || branch.other != j + 1 || branch.finish != j + 2 { return 0 }
+    let left = stmts[j]
+    let right = stmts[j + 1]
+    if left.kind != 9 || right.kind != 9 { return 0 }
+    let slot = targets[nodes[branch.one].at]
+    if slot == 0 { return 0 }
+    let a = reset_arm(text, &tokens, &nodes, &info, &targets, left, branch.one, slot)
+    if a == 0 { return 0 }
+    let b = reset_arm(text, &tokens, &nodes, &info, &targets, right, left.two, slot)
+    if a == 1 && b == 2 { return left.two }
+    if a == 2 && b == 1 { return right.two }
+    return 0
+}
+
+// The condition has already run, including any calls or traps it contained.
+// On reset, zero BOTH operands. Never compute and mask an overflowing sum.
+fn reset_c(variable: usize, condition: usize, site: Token, forward: bool,
+           out: &mut Array<usize>, cap: usize) -> bool {
+    if (!variable_c(&mut out, cap, variable) || !append_c(&mut out, cap, "=nv_unsigned(") ||
+       !tmp_c(&mut out, cap, condition)) { return false }
+    if forward {
+        if (!append_c(&mut out, cap, "?") || !variable_c(&mut out, cap, variable) ||
+           !append_c(&mut out, cap, ":0,'+',")) { return false }
+    } else {
+        if (!append_c(&mut out, cap, "?0:") || !variable_c(&mut out, cap, variable) ||
+           !append_c(&mut out, cap, ",'+',!")) { return false }
+    }
+    return (tmp_c(&mut out, cap, condition) && location_c(site, &mut out, cap) &&
+           append_c(&mut out, cap, ";\n"))
+}

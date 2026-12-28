@@ -1,0 +1,63 @@
+source direct fa184d9cd6345fabcf91c66cdf410d399c02013d0285166323188bff6706fe11
+unit direct counter ffbdb063196811d45ef89f28a31b0ffc382ef893bbcd65fce615775b201de923
+unit direct reset-gcc e5797af53fb04d9d85e4975ce9f8c9e4908094edaa163d0d59dc21be9b6210e5
+unit direct reset-clang e5797af53fb04d9d85e4975ce9f8c9e4908094edaa163d0d59dc21be9b6210e5
+unit direct python 25ee73004bf7c4fba8769d972bd46f6fd4a9c2e6a6f4844a712b209dae2fdb48
+unit direct ir 25ee73004bf7c4fba8769d972bd46f6fd4a9c2e6a6f4844a712b209dae2fdb48
+per build direct {'14:1: Nova trap: index out of range': 102, '3:8: Nova trap: index out of range': 112, '3:8: Nova trap: overflow': 28, '4:8: Nova trap: zero divisor': 28, '7:11: Nova trap: index out of range': 192, '9:7: Nova trap: overflow': 12, 'ok': 102} changed on trap 142
+direct counter gcc 0 576 5de53f0c4eac4b462b21983076903795800d12579c565809f07d99a4c8d71f9f
+direct reset-gcc gcc 0 576 5de53f0c4eac4b462b21983076903795800d12579c565809f07d99a4c8d71f9f
+direct reset-clang gcc 0 576 5de53f0c4eac4b462b21983076903795800d12579c565809f07d99a4c8d71f9f
+direct python gcc 0 576 5de53f0c4eac4b462b21983076903795800d12579c565809f07d99a4c8d71f9f
+direct ir gcc 0 576 5de53f0c4eac4b462b21983076903795800d12579c565809f07d99a4c8d71f9f
+controls direct gcc 0 lost write, wrapped add, false overflow
+direct counter gcc 1 576 5de53f0c4eac4b462b21983076903795800d12579c565809f07d99a4c8d71f9f
+direct reset-gcc gcc 1 576 5de53f0c4eac4b462b21983076903795800d12579c565809f07d99a4c8d71f9f
+direct reset-clang gcc 1 576 5de53f0c4eac4b462b21983076903795800d12579c565809f07d99a4c8d71f9f
+direct python gcc 1 576 5de53f0c4eac4b462b21983076903795800d12579c565809f07d99a4c8d71f9f
+direct ir gcc 1 576 5de53f0c4eac4b462b21983076903795800d12579c565809f07d99a4c8d71f9f
+controls direct gcc 1 lost write, wrapped add, false overflow
+direct counter clang 0 576 5de53f0c4eac4b462b21983076903795800d12579c565809f07d99a4c8d71f9f
+direct reset-gcc clang 0 576 5de53f0c4eac4b462b21983076903795800d12579c565809f07d99a4c8d71f9f
+direct reset-clang clang 0 576 5de53f0c4eac4b462b21983076903795800d12579c565809f07d99a4c8d71f9f
+direct python clang 0 576 5de53f0c4eac4b462b21983076903795800d12579c565809f07d99a4c8d71f9f
+direct ir clang 0 576 5de53f0c4eac4b462b21983076903795800d12579c565809f07d99a4c8d71f9f
+controls direct clang 0 lost write, wrapped add, false overflow
+direct counter clang 1 576 5de53f0c4eac4b462b21983076903795800d12579c565809f07d99a4c8d71f9f
+direct reset-gcc clang 1 576 5de53f0c4eac4b462b21983076903795800d12579c565809f07d99a4c8d71f9f
+direct reset-clang clang 1 576 5de53f0c4eac4b462b21983076903795800d12579c565809f07d99a4c8d71f9f
+direct python clang 1 576 5de53f0c4eac4b462b21983076903795800d12579c565809f07d99a4c8d71f9f
+direct ir clang 1 576 5de53f0c4eac4b462b21983076903795800d12579c565809f07d99a4c8d71f9f
+controls direct clang 1 lost write, wrapped add, false overflow
+source mirror f768f876c8a205f51499616c41ace113f76fc0eb01b5db622b64e70d5953be4f
+unit mirror counter 586a49097073da2803c90174a067d0e12e0682ed6285eec5f17d318a265f6548
+unit mirror reset-gcc ab2c3c691cae0ab2257762b0b386a01ddf287076c2c92fd36779d69962de8f3a
+unit mirror reset-clang ab2c3c691cae0ab2257762b0b386a01ddf287076c2c92fd36779d69962de8f3a
+unit mirror python cca5aba99317b4feaaf6fd0c67e33cba1d7a3e1673b5185fa84e85ad86c0afcf
+unit mirror ir cca5aba99317b4feaaf6fd0c67e33cba1d7a3e1673b5185fa84e85ad86c0afcf
+per build mirror {'11:7: Nova trap: overflow': 12, '14:1: Nova trap: index out of range': 102, '3:8: Nova trap: index out of range': 112, '3:8: Nova trap: overflow': 28, '4:8: Nova trap: zero divisor': 28, '7:11: Nova trap: index out of range': 192, 'ok': 102} changed on trap 142
+mirror counter gcc 0 576 10b64eb8236007c6d1644f16b5dcf7ac6f458a32a948be48ddd18cf784a14581
+mirror reset-gcc gcc 0 576 10b64eb8236007c6d1644f16b5dcf7ac6f458a32a948be48ddd18cf784a14581
+mirror reset-clang gcc 0 576 10b64eb8236007c6d1644f16b5dcf7ac6f458a32a948be48ddd18cf784a14581
+mirror python gcc 0 576 10b64eb8236007c6d1644f16b5dcf7ac6f458a32a948be48ddd18cf784a14581
+mirror ir gcc 0 576 10b64eb8236007c6d1644f16b5dcf7ac6f458a32a948be48ddd18cf784a14581
+controls mirror gcc 0 lost write, wrapped add, false overflow
+mirror counter gcc 1 576 10b64eb8236007c6d1644f16b5dcf7ac6f458a32a948be48ddd18cf784a14581
+mirror reset-gcc gcc 1 576 10b64eb8236007c6d1644f16b5dcf7ac6f458a32a948be48ddd18cf784a14581
+mirror reset-clang gcc 1 576 10b64eb8236007c6d1644f16b5dcf7ac6f458a32a948be48ddd18cf784a14581
+mirror python gcc 1 576 10b64eb8236007c6d1644f16b5dcf7ac6f458a32a948be48ddd18cf784a14581
+mirror ir gcc 1 576 10b64eb8236007c6d1644f16b5dcf7ac6f458a32a948be48ddd18cf784a14581
+controls mirror gcc 1 lost write, wrapped add, false overflow
+mirror counter clang 0 576 10b64eb8236007c6d1644f16b5dcf7ac6f458a32a948be48ddd18cf784a14581
+mirror reset-gcc clang 0 576 10b64eb8236007c6d1644f16b5dcf7ac6f458a32a948be48ddd18cf784a14581
+mirror reset-clang clang 0 576 10b64eb8236007c6d1644f16b5dcf7ac6f458a32a948be48ddd18cf784a14581
+mirror python clang 0 576 10b64eb8236007c6d1644f16b5dcf7ac6f458a32a948be48ddd18cf784a14581
+mirror ir clang 0 576 10b64eb8236007c6d1644f16b5dcf7ac6f458a32a948be48ddd18cf784a14581
+controls mirror clang 0 lost write, wrapped add, false overflow
+mirror counter clang 1 576 10b64eb8236007c6d1644f16b5dcf7ac6f458a32a948be48ddd18cf784a14581
+mirror reset-gcc clang 1 576 10b64eb8236007c6d1644f16b5dcf7ac6f458a32a948be48ddd18cf784a14581
+mirror reset-clang clang 1 576 10b64eb8236007c6d1644f16b5dcf7ac6f458a32a948be48ddd18cf784a14581
+mirror python clang 1 576 10b64eb8236007c6d1644f16b5dcf7ac6f458a32a948be48ddd18cf784a14581
+mirror ir clang 1 576 10b64eb8236007c6d1644f16b5dcf7ac6f458a32a948be48ddd18cf784a14581
+controls mirror clang 1 lost write, wrapped add, false overflow
+verified 23040 runs excluding controls
