@@ -1,4 +1,4 @@
-"""No native compilers or archived timings required for the open sign controls."""
+"""Open sign controls and offline verification of all three paired series."""
 from pathlib import Path
 import subprocess as sp
 import sys
@@ -24,3 +24,12 @@ class OpenDigits(unittest.TestCase):
 
     def test_caller(self):
         self.probe("verify_open.py", "--caller-static")
+
+    def test_runtime_series(self):
+        self.probe("open_time.py")
+
+    def test_compilation_series(self):
+        self.probe("open_cost.py")
+
+    def test_common_inputs(self):
+        self.probe("open_languages.py")
