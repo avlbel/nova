@@ -19,7 +19,7 @@ def main():
         for row in native.read(base / "timing.csv"):
             events[row["name"], row["reference"], row["order"]].append(row)
         for (mode, task, i, ref, order), (ratio, peak) in verified.items():
-            group = events.pop((native.name((mode, task, i)), ref, order))
+            group = events.pop((native.name((mode, task, i)), native.name((ref, task, 0)), order))
             micros = median(int(r["ns_app"]) for r in group) / native.REPS / 1000
             halves = [median(int(r["ns_app"]) / int(r["ns_c"]) for r in group
                              if int(r["flip"]) == j) for j in (0, 1)]
