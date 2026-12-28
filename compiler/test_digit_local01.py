@@ -76,6 +76,51 @@ assert radices == (262144, 524288)
 assert candidate.digits01.lower is original and emit(src) == wanted
 """)
 
+    def test_prefix_operands(self):
+        self.probe("-c", """
+from dataclasses import FrozenInstanceError, fields
+from unittest.mock import patch
+from local_scan import candidate, compare
+import ir01
+prefix = candidate.digits01._Prefix
+normal = prefix.emit
+src = compare.sources()["T"]
+
+def build(text, enabled=True):
+    comp, _ = ir01.optimize(text, compact=True, library=True, digits=enabled)
+    return comp.build(library=True)
+
+expected = build(src)
+calls = []
+def replace(scan, closed_scan):
+    calls.append(scan)
+    assert closed_scan is None
+    assert {f.name for f in fields(scan)} == {
+        "data", "take", "count", "groups", "open_digit", "totals", "partial"
+    }
+    assert isinstance(scan.groups, tuple) and len(scan.groups) == 2
+    assert isinstance(scan.totals, tuple) and isinstance(scan.partial, tuple)
+    assert all(isinstance(s, str) for s in (*scan.totals, *scan.partial))
+    assert scan.totals[0] == "++" + scan.count + ";"
+    try:
+        scan.data = "other"
+    except FrozenInstanceError:
+        raise RuntimeError("stopped by test")
+    raise AssertionError("mutable prefix")
+
+try:
+    with patch.object(prefix, "emit", replace):
+        build(src, False)
+        build(src.replace("524288", "3"))
+        assert not calls
+        build(src)
+except RuntimeError as err:
+    assert str(err) == "stopped by test"
+else:
+    raise AssertionError("missing call")
+assert len(calls) == 1 and prefix.emit is normal and build(src) == expected
+""")
+
     def test_schedule_and_gates(self):
         self.probe("-c", """
 from collections import Counter
