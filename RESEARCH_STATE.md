@@ -1,4 +1,18 @@
 # Исследования Nova — передача в Codex
+## 28 декабря 2026 года по UTC. Цена выдачи, границы D130 и повторная оценка D134
+
+После #346 (29322e69). На 3bfa0560 [цена и сетка](compiler/versus_c/digitlocal/BOUNDS.md),
+[зачёт P3](compiler/versus_c/digitlocal/REPLAY.md), данные 69577df3,
+проверка машин 5efc4c0a. Из compiler/versus_c/digitlocal выполнить
+python3 -BS local_cost.py, python3 -BS grid_time.py и python3 -BS replay.py.
+На прежних текстах при 1,10 к C и 32 МиБ window 0/12 и local 12/12
+в каждой группе на обоих профилях. Новых действий агентов нет.
+У local превышен лимит 1,05 к window на 29 из 72 коротких входов,
+на длинных 0 из 48. У открытого пути на GCC S до 4,301 к C. Профиль
+не переносить. Далее [общая выдача D130](compiler/versus_c/digitlocal/SHARED_PLAN.md)
+без изменения C, решений и CLI. Затем [пропуски и записи в C](compiler/versus_c/digitlocal/MISS_PLAN.md).
+Отдельно остаются последовательный открытый цикл и малые размеры.
+
 ## 28 декабря 2026 года по UTC. Локальный счётчик в закрытом префиксе
 
 После #345 (13bd3d68). [Опыт D130](compiler/versus_c/digitlocal/README.md)
