@@ -66,17 +66,24 @@ def report(grouped):
 
 def audit(target, root):
     objects = None
+    previous = None
     for folder, seed, runtime_seed in zip(("first", "repeat"), SEEDS, trial.SEEDS, strict=True):
         with costs():
             env, grouped = price.replay(target / folder, seed)
         with trial.experiment():
             machine, builds, _ = trial.rt.replay(root / folder, runtime_seed)
         assert env["machine"] == machine
+        assert previous is None or machine == previous, "machine mismatch"
+        previous = machine
         expected = {f"{cc}:{task}:{v}": builds[cc, task, mode]["object_hash"]
                     for cc in trial.rt.CC for task in trial.rt.TASKS for v, mode in MODES.items()}
         assert env["objects_sha"] == expected and (objects is None or objects == expected)
         objects = expected
         print("seed", seed)
+        for cc in trial.rt.CC:
+            for task in trial.rt.TASKS:
+                print("object_text", cc, task,
+                      *(f"{mode}={builds[cc, task, mode]['object_text']}" for mode in MODES.values()))
         report(grouped)
 
 

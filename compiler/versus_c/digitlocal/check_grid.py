@@ -58,6 +58,23 @@ class Grid(unittest.TestCase):
             self.assertEqual(rt.native.DRIVER, run.DRIVER)
             self.assertEqual(len(run.expected(run.sources())), 10)
 
+    def test_machine_mismatch(self):
+        # Both sessions match their own control. Retain the same object hashes
+        # and change only the CPU in the second session.
+        builds = {(c,t,m): {"object_hash":"x", "object_text":"99"}
+                  for c,t,m in product(rt.CC,rt.TASKS,cost.MODES.values())}
+        hashes = {f"{c}:{t}:{v}": "x"
+                  for c,t,v in product(rt.CC,rt.TASKS,cost.MODES)}
+        machines = [{"model name":cpu} for cpu in ("A","B")]
+        sessions = [(machine,builds,{}) for machine in machines]
+        costs = [(dict(machine=machine, objects_sha=hashes), {}) for machine in machines]
+        with redirect_stdout(StringIO()), patch.object(rt, "replay", side_effect=sessions), \
+                patch.object(cost.price, "replay", side_effect=costs):
+            with self.assertRaisesRegex(AssertionError, "machine"):
+                cost.audit(Path("."), Path("."))
+        with self.assertRaisesRegex(AssertionError, "machine"):
+            run.report(sessions)
+
     def test_costs(self):
         with cost.costs(), patch.object(rt.sp, "run", side_effect=AssertionError):
             p = cost.price

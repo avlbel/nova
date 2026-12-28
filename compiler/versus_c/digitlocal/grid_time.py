@@ -108,14 +108,16 @@ def compare(folder, original, seed):
         sides = (median(r for r, f, *_ in samples if f == s) for s in (0, 1))
         print("cell", seed, *key, "ns", f"{median(apps):.3f}", f"{median(refs):.3f}",
               "q", *(f"{v:.5f}" for v in (q1, mid, q3)), "AB BA", *(f"{x:.5f}" for x in sides),
-              "KiB", *stats[key][1:])
-    return builds, stats
+              "KiB", *stats[key][1:],
+              *(["noise"] if key[-2] == key[-1] and not .95 <= mid <= 1.05 else []))
+    return machine, builds, stats
 
 
 def report(runs):
-    assert len(runs) == 2
-    for key, row in runs[0][0].items():
-        other = runs[1][0][key]
+    (first, original, _), (second, repeated, _) = runs
+    assert first == second, "machine mismatch"
+    for key, row in original.items():
+        other = repeated[key]
         for field in ("unit", "binary", "object_hash", "text", "object_text", "size"):
             assert row[field] == other[field]
     for cc, task, label in product(rt.CC, rt.TASKS, grid.ORDERS):
@@ -124,7 +126,7 @@ def report(runs):
         noise = 0
         for app, ref in PAIRS:
             key = cc, task, label, app, ref
-            pair = [s[key] for _, s in runs]
+            pair = [s[key] for _, _, s in runs]
             for r, pa, pr in pair:
                 if app == ref:
                     noise += not .95 <= r <= 1.05
