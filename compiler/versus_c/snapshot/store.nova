@@ -1,0 +1,16 @@
+entity Row {
+    key: usize
+    id: usize
+    leader: Row?
+}
+fn probe(n: usize, a: usize, b: usize) -> usize {
+    var world = Store<Row>(2)
+    var i: usize = 0
+    while i < n {
+        let h = world.create(Row { key: a, id: i + 1, leader: world.find(b) })
+        if world.has(world.read(h).leader) { return 77 }
+        world.delete(h)
+        i = i + 1
+    }
+    return 0
+}
