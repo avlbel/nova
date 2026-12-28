@@ -1,6 +1,7 @@
 """Read-only prices for the original successful texts under other execution paths."""
 import argparse
 from dataclasses import dataclass
+from pathlib import Path
 from statistics import median
 
 import timing
@@ -94,14 +95,19 @@ def result(first, repeat):
               base["text"], second["text"], base["lib_text"], second["lib_text"],
               int(base["binary"] == second["binary"]),
               int(p.candidate) if mode in ("safe","carry","peel","reload") else "-")
+    print("cc task mode random1_us grouped1_us random2_us grouped2_us")
+    for key in panels:
+        samples = [median(p.ns_app for p in r.pairs[(*key,o)])/timing.REPS/1000
+                   for r in runs for o in timing.ORDERS]
+        print(*key, *(f"{v:.2f}" for v in samples))
     prices(original(), panels)
     return panels
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("--first", type=timing.Path, default=timing.HERE/"first")
-    parser.add_argument("--repeat", type=timing.Path, default=timing.HERE/"repeat")
+    parser.add_argument("--first", type=Path, default=timing.HERE/"first")
+    parser.add_argument("--repeat", type=Path, default=timing.HERE/"repeat")
     args = parser.parse_args()
     if not __debug__:
         parser.error("keep assertions")
