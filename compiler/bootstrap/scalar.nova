@@ -293,6 +293,23 @@ fn prepare_scalar(text: String, tokens: &Array<Token>, codes: &Array<usize>,
     }
 }
 
+// Only called for a proven overlap. A nested call or index in the
+// same postorder subtree can have an earlier conflicting access.
+// Rank on other node kinds can be an unrelated type or field tag.
+fn first_overlap(nodes: &Array<Expr>, info: &Array<Inference>, root: usize) -> usize {
+    var best = info[root].rank
+    var i = info[root].start
+    while i < root {
+        let kind = nodes[i].kind
+        if kind == 10 || kind == 11 {
+            let item = info[i]
+            if item.atom == 0 && item.rank > 8 && item.rank < best { best = item.rank }
+        }
+        i = i + 1
+    }
+    return best - 9
+}
+
 // Explicit depth-first traversal. The type of a checked left operand,
 // rather than its tentative hint, is required on the right. Every child
 // that is actually visited gets its final atom on successful exit.
@@ -317,10 +334,10 @@ fn scalar_expr(text: String, tokens: &Array<Token>, codes: &Array<usize>,
         // conflicting use. Never reinterpret the element tag of an id.
         if mode >= 13 && atom == 0 {
             if (x.kind == 10 || x.kind == 11) && p.rank > 8 {
-                return verdict(15, p.rank - 9, 0, 0)
+                return verdict(15, first_overlap(&nodes, &info, i), 0, 0)
             }
             if x.kind == 9 && nodes[i - 1].kind == 10 && info[i - 1].rank > 8 {
-                return verdict(15, info[i - 1].rank - 9, 0, 0)
+                return verdict(15, first_overlap(&nodes, &info, i - 1), 0, 0)
             }
         }
         let temporary = x.kind == 9 && nodes[i - 1].kind == 11

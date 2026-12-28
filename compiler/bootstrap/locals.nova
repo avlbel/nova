@@ -169,17 +169,15 @@ fn local_body(text: String, tokens: &Array<Token>, codes: &Array<usize>,
             end = s.two
         }
         if s.kind == 3 || s.kind == 5 { want = 3 }
+        var push_site: usize = 0
         if s.kind == 10 {
             want = tokens.len + 5
             if mode >= 12 && push_shape(text, &tokens, &nodes, ni, end) {
                 let link = targets[nodes[ni].at]
                 let marker = 2 * (tokens.len + 5)
                 if link == 0 || local[link - 1] <= marker { return verdict(5, 0, 0, 0) }
-                let site = overlap_site(&nodes, &targets, link, ni + 2, end - 1, false)
-                if site != 0 {
-                    if mode >= 13 { return verdict(15, site - 1, 0, 0) }
-                    return verdict(5, 0, 0, 0)
-                }
+                push_site = overlap_site(&nodes, &targets, link, ni + 2, end - 1, false)
+                if push_site != 0 && mode < 13 { return verdict(5, 0, 0, 0) }
                 want = local[link - 1] - marker
                 end = end - 1
                 info[end] = Inference { start: ni, atom: 0, missing: 0, parent: s.one, need: 0, rank: 6 }
@@ -203,6 +201,10 @@ fn local_body(text: String, tokens: &Array<Token>, codes: &Array<usize>,
             } else {
                 decision = local_expr(text, &tokens, &codes, &heads, &fields,
                                       &types, &targets, &local, &nodes, ni, end, want, infer)
+            }
+            // Keep a pending push conflict unless its argument has an earlier one.
+            if push_site != 0 && (decision.kind != 15 || decision.at >= push_site - 1) {
+                return verdict(15, push_site - 1, 0, 0)
             }
             if decision.kind != 1 { return decision }
             ni = end

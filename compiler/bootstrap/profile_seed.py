@@ -63,13 +63,13 @@ def measure(study, folder, text, cc):
     ref = study.fields.Reference(text)
     counts, _, _ = result_sites.observed(ref, events)
     kinds, _ = member_coverage.initializers(ref)
-    assert counts["requests"] == 1501 and counts["sites"] == 943
+    assert counts["requests"] == 1511 and counts["sites"] == 950
     if study is not method_cli.study:
-        assert counts["new"] == 943
+        assert counts["new"] == 950
         if study.previous is method_cli.study:
-            assert counts["old"] == 883 and counts["literal"] == 54 and counts["element"] == 6
+            assert counts["old"] == 890 and counts["literal"] == 54 and counts["element"] == 6
         else:
-            assert counts["old"] == 943 and not counts["touched"]
+            assert counts["old"] == 950 and not counts["touched"]
         control = folder.parent / ("control-" + cc)
         study.control.build(control, cc)
         (old, prior), = member_coverage.execute(control, data, "origins")
