@@ -40,6 +40,11 @@
 
 В [сборщике автономного B4](bootstrap/B4_PROFILES.md) из bootstrap выполните `bash build_b4.sh --profile owner "$out/owner"` или `bash build_b4.sh --profile counter "$out/counter"`. Оба расширения включают check. Для повторной установки с доверенным emit того же профиля добавьте --seed FILE. Без выбора профиля сохраняется прежний базовый комплект.
 
+Для сборки собственного генератора B4 близко к пределу 131072 байта
+установщик owner и counter поддерживает [--pack-columns](bootstrap/COLUMN_INSTALL.md).
+Ключ сжимает только временный generator.nova, сверяет координаты
+и оставляет прежний предел пользовательских программ.
+
 В профилях owner и counter при установке можно добавить
 [--split-steps](bootstrap/SPLIT_INSTALL.md). Тогда генератор
 использует порядок проверок из исходника на Nova и откладывает

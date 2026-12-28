@@ -127,8 +127,10 @@ for cc in gcc clang; do
 done
 python3 -BS column_check.py "$kits"
 taskset -c 1 python3 -BS column_check.py --chains "$kits"
-timeout 240s taskset -c 0 python3 -BS column_cost.py --kits "$kits" --new "$d/cost.csv"
+timeout 240s taskset -c 0 python3 -BS column_cost.py --install --kits "$kits" --new "$d/cost.csv"
 ```
 
-Далее проверить отдельную установку, обработку отказов и возможность
-сохранить прежние команды. Общая сборка и синтаксис не изменены.
+Для прежних замеров двух запусков использовать ревизию 7ea32617
+и команду с --new без --install. После [интеграции](COLUMN_INSTALL.md)
+новый замер включает третий контрольный запуск. У старых таблиц
+по-прежнему отдельная команда без аргументов.
