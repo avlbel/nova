@@ -1,0 +1,9 @@
+compiler/generalization/world.nova original 0 []
+compiler/generalization/world.nova b=0 25 [(2, 1, 2, 28675, 28674)]
+compiler/queue/base/queue.nova original 0 []
+compiler/queue/base/queue.nova b=0 0 []
+compiler/queue/control/queue.nova original 0 []
+compiler/queue/control/queue.nova b=0 10 [(7, 42, 2, 915174343, 915174342)]
+compiler/queue/solutions/nova1/queue.nova original 0 []
+compiler/queue/solutions/nova1/queue.nova b=0 10 [(7, 42, 2, 915174343, 915174342)]
+checked 2048
