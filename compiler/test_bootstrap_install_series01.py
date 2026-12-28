@@ -24,6 +24,16 @@ class InstallSeries(TestCase):
             self.assertEqual(app.read_bytes(), separate.read_bytes())
             paths = [LIB.parent / f"versus_c/{k}" for k in ("integration/sensor.nova", "stream/work.nova")]
             self.assertEqual(sp.check_output([app, *paths], cwd=root, timeout=30), b"0\n0\n")
+            cases = []
+            for index, suffix in enumerate((b"byte_len", b"byte(0)", b"len")):
+                path = root / f"view{index}.nova"
+                path.write_bytes(b"fn f(s:String,l:usize,h:usize)->usize{return s.slice_bytes(l,h)."
+                                 + suffix + b"}")
+                cases.append(path)
+            reply = sp.check_output([app, *cases], cwd=root, timeout=30).splitlines()
+            self.assertEqual(len(reply), 3)
+            self.assertEqual((reply[0], reply[2]), (b"0", b"0"))
+            self.assertIn(b'"B4_PROFILE"', reply[1])
 
     def test_invalid(self):
         with tempfile.TemporaryDirectory() as work:

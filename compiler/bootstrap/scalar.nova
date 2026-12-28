@@ -192,7 +192,7 @@ fn prepare_scalar(text: String, tokens: &Array<Token>, codes: &Array<usize>,
             p.start = info[head].start
             // A method head is the field of a single bound String variable.
             // Neither the receiver nor the field is a free function name.
-            if views && nodes[head].kind == 9 && info[head - 1].atom == 4 {
+            if views && nodes[head].kind == 9 && nodes[head - 1].kind == 4 && info[head - 1].atom == 4 {
                 let name = tokens[nodes[head].data]
                 if x.count == 2 && spells(text, name, "byte") {
                     p.rank = 1
