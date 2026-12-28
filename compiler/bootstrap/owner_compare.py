@@ -20,7 +20,7 @@ import verify as v
 
 
 def build(root, kits, profile="owner"):
-    assert profile in ("owner", "counter")
+    assert profile in ("owner", "counter", "reset_count")
     tools = root / "tools"
     tools.mkdir()
     for name in (*CC, "as", "ld", "bash", "realpath", "dirname", "basename", "mktemp",
@@ -54,7 +54,7 @@ def build(root, kits, profile="owner"):
         raw = (source / (module + ".nova")).read_bytes()
         assert len(raw) <= 131072
         # Instrument the stabilized generator, including self-applied increments.
-        compiler = root / "gcc-gcc" if profile == "counter" else kits[0]
+        compiler = root / "gcc-gcc" if profile in ("counter", "reset_count") else kits[0]
         code = sp.check_output(["bash", compiler / "c11.sh", dc.FLAG], input=raw, env=env, timeout=30)
         (source / "lexer.c").write_bytes(code)
         print(module, len(raw), sha256(raw).hexdigest(), len(code), sha256(code).hexdigest(), flush=True)
