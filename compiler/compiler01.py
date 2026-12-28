@@ -866,6 +866,14 @@ class Function:
         """Evaluated usize operands with a strictly positive divisor."""
         return f"{a} {x.args[0]} {b}"
 
+    def checked_remainder(self, x, a, b, lhs, rhs):
+        """Evaluated usize operands after checking for a zero divisor."""
+        return f"{a} % {b}"
+
+    def direct_call(self, x, name, actual):
+        """Arguments are evaluated in source order. No additional evaluation here."""
+        return "fn_" + name + "(" + ",".join(actual) + ")"
+
     def binary(self, x, want):
         p = x.pos
         op, l, r = x.args
@@ -916,6 +924,8 @@ class Function:
                 # The guard above always traps. Keep a typed placeholder for
                 # later lowering, without spelling a division by zero in C.
                 return self.temp(t, "0")
+            if t == "usize" and op == "%":
+                return self.temp(t, self.checked_remainder(x, a, b, lhs, rhs))
             if t == "i32":
                 self.guard(f"!({a}==INT32_MIN && {b} == -1)", "overflow", p)
         elif t == "i32":
@@ -976,7 +986,7 @@ class Function:
         for group, key in [(self.reads, "reads"), (self.writes, "writes")]:
             for k in info[key]:
                 group.update(values[k].roots & self.params.keys())
-        c = "fn_" + name + "(" + ",".join(v.c for v in values.values()) + ")"
+        c = self.direct_call(x, name, tuple(v.c for v in values.values()))
         if owner(t):
             # A previous invocation's result may still occupy a lane.
             # At most one extra live result per syntactic call site:
