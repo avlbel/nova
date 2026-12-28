@@ -1,0 +1,31 @@
+{
+  "task": "E",
+  "cc": "gcc",
+  "seed": 201762,
+  "rounds": 48,
+  "reps": 1024,
+  "cpu": 0,
+  "flags": [
+    "-O3",
+    "-march=native"
+  ],
+  "programs": "c85f84ed60e0ea251bf168f80eb0883657aba34f9cae3f2afd8334ba5dc5fdea",
+  "original": "3f1dfb1465fb1c699b257ed275a836c69b1d804e87907fe6c02c48728a8a5db2",
+  "driver": "70bd494baab19f2a7c2b5fc74b0c3aed4306e0fb599983b2aaec308fea28170d",
+  "bridge": "5fea4a6ad3b3d00c4376ab5a2471a6c286f38f8116534b7a0a1f6466f51f056a",
+  "machine": {
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "python": "3.12.14",
+    "versions": {
+      "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+      "size": "GNU size (GNU Binutils for Debian) 2.44"
+    },
+    "model name": "AMD EPYC 9V74 80-Core Processor",
+    "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext cpuid_fault vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr arat npt nrip_save tsc_scale vmcb_clean flushbyasid pausefilter pfthreshold v_vmsave_vmload avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm arch_capabilities"
+  },
+  "hashes": {
+    "inputs.csv": "86e24189bae8ef79fca2d993f1df5d79f2eb22f47e83815c42dffc99f320455d",
+    "builds.csv": "e18df2f05f8d2f5e82d8bb5891bb63fef6498203fafcf63c5fe73d611a60b604",
+    "timing.csv": "81fc739025aee0cc3616bca5709f08e54dfab75aa3e59864289175d5f6b3d0ed"
+  }
+}
