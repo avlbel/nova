@@ -1,0 +1,16 @@
+0-E copied 744 747 wrong 0
+0-E target 744 747 ok 8938
+0-R copied 745 746 wrong 0
+0-R target 745 746 ok 8938
+1-E copied 749 752 wrong 0
+1-E target 749 752 ok 8938
+1-R copied 740 741 wrong 0
+1-R target 740 741 ok 8938
+2-E copied 739 742 wrong 0
+2-E target 739 742 ok 8938
+2-R copied 740 741 wrong 0
+2-R target 740 741 ok 8938
+3-E copied 749 752 wrong 0
+3-E target 749 752 ok 8938
+3-R copied 740 741 wrong 0
+3-R target 740 741 ok 8938
