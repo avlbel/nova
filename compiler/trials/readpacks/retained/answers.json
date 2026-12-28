@@ -1,0 +1,14 @@
+{
+  "p00": "[\"let t = types[j]\",\"var atom = t.atom\",\"if t.form != 0 || (!extended && atom == 4) { atom = 0 }\",\"let s = stmts[si]\",\"if extended {\",\"if !scalar_shape(text, &tokens, s, &nodes, ni) { ok = false }\"]",
+  "p01": "[\"let x = nodes[i]\",\"let p = info[i]\",\"if x.kind == 4 && p.rank == 1 {\",\"if !calculate_c(text, &tokens, &nodes, &info, i, &mut out, cap) { return false }\",\"} else {\",\"if x.kind == 11 {\"]",
+  "p02": "[\"let x = nodes[i]\",\"let p = info[i]\",\"if x.kind == 4 && p.rank == 1 {\",\"if !calculate_c(text, &tokens, &nodes, &info, i, &mut out, cap) { return false }\",\"} else {\",\"if x.kind == 11 {\"]",
+  "p03": "[\"let x = nodes[i]\",\"let p = info[i]\",\"if x.kind == 4 && p.rank == 1 {\",\"if !calculate_c(text, &tokens, &nodes, &info, i, &mut out, cap) { return false }\",\"} else {\",\"if x.kind == 11 {\"]",
+  "p04": "[\"let t = types[j]\",\"var atom = t.atom\",\"if t.form != 0 || (!extended && atom == 4) { atom = 0 }\",\"let s = stmts[si]\",\"if extended {\",\"if !scalar_shape(text, &tokens, s, &nodes, ni) { ok = false }\"]",
+  "p05": "[\"let x = nodes[i]\",\"let p = info[i]\",\"if x.kind == 4 && p.rank == 1 {\",\"if !calculate_c(text, &tokens, &nodes, &info, i, &mut out, cap) { return false }\",\"} else {\",\"if x.kind == 11 {\"]",
+  "p06": "[\"let x = nodes[i]\",\"let p = info[i]\",\"if x.kind == 4 && p.rank == 1 {\",\"if !calculate_c(text, &tokens, &nodes, &info, i, &mut out, cap) { return false }\",\"} else {\",\"if x.kind == 11 {\"]",
+  "p07": "[\"let x = nodes[i]\",\"let p = info[i]\",\"if x.kind == 4 && p.rank == 1 {\",\"if !calculate_c(text, &tokens, &nodes, &info, i, &mut out, cap) { return false }\",\"} else {\",\"if x.kind == 11 {\"]",
+  "p08": "[\"let t = types[j]\",\"var atom = t.atom\",\"if t.form != 0 || (!extended && atom == 4) { atom = 0 }\",\"let s = stmts[si]\",\"if extended {\",\"if !scalar_shape(text, &tokens, s, &nodes, ni) { ok = false }\"]",
+  "p09": "[\"let t = types[j]\",\"var atom = t.atom\",\"if t.form != 0 || (!extended && atom == 4) { atom = 0 }\",\"let s = stmts[si]\",\"if extended {\",\"if !scalar_shape(text, &tokens, s, &nodes, ni) { ok = false }\"]",
+  "p10": "[\"let t = types[j]\",\"var atom = t.atom\",\"if t.form != 0 || (!extended && atom == 4) { atom = 0 }\",\"let s = stmts[si]\",\"if extended {\",\"if !scalar_shape(text, &tokens, s, &nodes, ni) { ok = false }\"]",
+  "p11": "[\"let t = types[j]\",\"var atom = t.atom\",\"if t.form != 0 || (!extended && atom == 4) { atom = 0 }\",\"let s = stmts[si]\",\"if extended {\",\"if !scalar_shape(text, &tokens, s, &nodes, ni) { ok = false }\"]"
+}
