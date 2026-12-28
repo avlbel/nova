@@ -119,3 +119,42 @@ python3 -BS column_install.py "$kits"
 python3 -BS column_check.py --chains "$kits"
 timeout 240s taskset -c 0 python3 -BS column_cost.py --install --kits "$kits" --new "$d/cost.csv"
 ```
+
+## Смена компилятора C без Python при повторной сборке
+
+Дополнительная проверка 28 декабря на 1dc922e9 после #372.
+Из Git выгружены 134 файла верхнего уровня compiler/bootstrap
+с расширениями nova, sh, c и h, runtime01.h и две тестовые программы.
+Дальше установка шла в этом отдельном дереве с ограниченным PATH,
+без Git и Python. Исходный доверенный emit — base, собранный Clang.
+У owner с Clang повтор из собственного emit воспроизвёл весь
+комплект. В обоих приложениях совпал C с обычной установкой owner,
+его приняли GCC и Clang в режиме C11 с -pedantic-errors.
+
+У counter проверена последовательность от базового Clang через
+GCC, Clang и снова GCC. Для каждого системного компилятора отдельно
+совпали SHA-256 генератора и манифеста из [таблицы](diagnostic-results/column-install.txt).
+Обе установки проверили sensor и stream, оба ответа равны 0.
+После возврата к GCC совпали все файлы первого комплекта GCC.
+Это сравнение внутри одного окружения Linux x86-64. Системные
+компиляторы и доверенный стартовый генератор по-прежнему нужны.
+
+Для повторения из compiler/bootstrap с переменной kits из предыдущего
+раздела и свежим каталогом назначения. В распакованном архиве заранее
+указать абсолютный путь к доверенным комплектам вне дерева.
+
+```bash
+set -euo pipefail
+out=$(mktemp -d)
+seed="$kits/base-clang/emit"
+for name in first middle last; do
+    cc=gcc
+    if [[ $name == middle ]]; then cc=clang; fi
+    bash build_b4.sh --cc "$cc" --profile counter --split-steps --pack-columns \
+        --with-series --seed "$seed" "$out/$name"
+    seed="$out/$name/emit"
+    (cd "$out/$name" && sha256sum --strict -c SHA256SUMS)
+    "$out/$name/check-series" ../versus_c/integration/sensor.nova ../versus_c/stream/work.nova
+done
+diff -qr "$out/first" "$out/last"
+```
