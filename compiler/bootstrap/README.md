@@ -1,9 +1,14 @@
 # Самохостинг Nova
 
-[Граница проверки зависимостей в owner и counter](FRONT_INSTALL.md)
-после пересборки. В этой папке при доступных gcc и clang выполнить
-`python3 -BS front_install.py` и
+[Второй локальный массив в одной области](PAIR_INSTALL.md) доступен
+после пересборки owner и counter. Из этой папки проверить
+`python3 -BS candidate_inputs.py` и
+`python3 -BS candidate_accept.py --verify pair-install/reissue.json`.
+
+[Граница проверки зависимостей](FRONT_INSTALL.md) сохранена.
+Проверить её архив через
 `python3 -BS front_install.py --verify front-install/matrix.json`.
+Для исторической приёмки живых исходников использовать 23592e2a.
 
 [Уточнение места конфликта во вложенных методах](RECEIVER_PATH.md)
 проверено только в отдельной копии. В установку не перенесено.

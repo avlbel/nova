@@ -41,6 +41,10 @@ def baseline(folder):
     before = (HERE / "dual-shell/before.sh").read_bytes()
     assert sha256(before).hexdigest() == "48a7a3a7311a6e8b858b605082884af9e5676c8f930e6489d7c0e1d64e6a6bf7"
     (target/"owner_sources.sh").write_bytes(before)
+    # This historical collector expects the single-owner emitter interface.
+    emitter = (HERE / "pair-stage/before.txt").read_bytes()
+    assert sha256(emitter).hexdigest()=="f4d0d281be47551d22ec0214efcbb2b2eb7ab1a81c22f1c50a6fa762699e2b48"
+    (target/"owner_emit.nova").write_bytes(emitter)
     return target
 
 
