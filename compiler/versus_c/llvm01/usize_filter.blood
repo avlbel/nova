@@ -1,0 +1,16 @@
+namespace filters
+
+@export("filter_words")
+pub fn filter_words(mut data: [u64]) -> u64 {
+    let read = 0u64
+    let write = 0u64
+    while read < data.len() {
+        let item = data[read]
+        if item != 0 {
+            data[write] = item
+            write += 1
+        }
+        read += 1
+    }
+    write
+}
