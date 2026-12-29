@@ -1,11 +1,13 @@
-"""Check the frozen replay without compiling, including the independent corpus."""
+"""Check the frozen replay without any B4 binaries, including the independent corpus."""
 
+from collections import Counter
 from hashlib import sha256
 from itertools import product
 import json
 from pathlib import Path
 
-from receiver_audit import samples
+from array_front import Compiler, Error
+from receiver_audit import samples, changed_token
 from series_install import TAGS
 
 HERE = Path(__file__).resolve().parent
@@ -55,23 +57,48 @@ def builds():
 
 def scores():
     obj = json.loads((ROOT / "result.json").read_text())
+    seen = set()
+    changed = 0
+    assert set(obj) == {"mixed", "search", "independent"}
     for name, rows in samples():
         record = obj[name]
         counts = record["total"]
+        assert not seen.intersection(raw for _, raw in rows)
+        seen.update(raw for _, raw in rows)
         assert counts["cases"] == len(rows) == len({raw for _, raw in rows})
+        assert counts["cases"] == sum(counts.get(k, 0) for k in ("ok", "B4_BORROW", "B4_PROFILE", "B4_CHECK"))
+        assert counts["B4_BORROW"] == sum(v for k, v in counts.items() if k.startswith("E_"))
+        assert len(set(record["hashes"])) == len(record["hashes"]) == 2
         assert counts["fixed"] == counts["after"] - counts["before"] == len(record["edits"])
         assert counts["after"] <= counts["E_BORROW"] <= counts["B4_BORROW"]
         assert all(len(bytes.fromhex(h)) == 32 for h in record["hashes"])
         keys = set()
+        fixes = Counter()
         for i, old, new, start, end in record["edits"]:
-            raw = rows[i][1]
+            assert type(i) is int and 0 <= i < len(rows)
+            key, raw = rows[i]
+            fixes[key] += 1
+            changed += 1
             assert i not in keys and old != new and 0 <= start < end <= len(raw)
             keys.add(i)
+            assert changed_token(raw, start, end)
+            try:
+                Compiler(raw.decode()).build(library=True)
+            except Error as err:
+                assert err.code == "E_BORROW" and err.pos == new
+            else:
+                raise AssertionError(("expected E_BORROW", name, i))
             before = raw[:start].decode()
             assert new == f"{before.count(chr(10))+1}:{len(before)-before.rfind(chr(10))}"
+        sizes = Counter(group for group, _ in rows)
+        assert sizes.keys() == record["groups"].keys()
+        for key, group in record["groups"].items():
+            assert group["cases"] == sizes[key] and fixes[key] == group.get("fixed", 0)
         for k, n in counts.items():
             assert sum(r.get(k, 0) for r in record["groups"].values()) == n
         print(name, counts)
+    assert len(seen) == 8817 and changed == 176
+    print("different inputs", len(seen), "verified changes", changed)
 
 
 if __name__ == "__main__":

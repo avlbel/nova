@@ -34,6 +34,11 @@ def site(raw, item):
     return item["pos"]
 
 
+def changed_token(raw, start, end):
+    token = re.compile(rb"[A-Za-z_][A-Za-z_0-9]*|[&(]").match(raw, start)
+    return token is not None and token.end() == end
+
+
 def compare(name, raw, a, b, old, new, counts):
     counts["cases"] += 1
     if a == b"0\n":
@@ -70,8 +75,7 @@ def compare(name, raw, a, b, old, new, counts):
     assert code == "E_BORROW" and first != pos and last == pos, (code, pos, a, b, raw)
     # This candidate moves only to an explicit borrow, an id or its length.
     start, end = y["span"]
-    token = re.compile(rb"[A-Za-z_][A-Za-z_0-9]*|[&(]").match(raw, start)
-    assert token and token.end() == end, (raw, y)
+    assert changed_token(raw, start, end), (raw, y)
     assert not check_one(old, raw, a) and not check_one(new, raw, b)
     counts["fixed"] += 1
     return b"", (first, last, start, end)
