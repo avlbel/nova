@@ -1,0 +1,30 @@
+{
+ "batch": {
+  "all_pass": false,
+  "both_c": false,
+  "build": true,
+  "controls": 3,
+  "direct": false,
+  "half": true,
+  "hypothesis": false,
+  "peak": 7168,
+  "rss": true,
+  "self_high": 1.0465567222818775,
+  "self_low": 0.9368802434486306,
+  "size": true
+ },
+ "generate": {
+  "all_pass": false,
+  "both_c": false,
+  "build": true,
+  "controls": 1,
+  "direct": false,
+  "half": true,
+  "hypothesis": false,
+  "peak": 7168,
+  "rss": true,
+  "self_high": 1.0589436181793306,
+  "self_low": 0.9655010326772505,
+  "size": true
+ }
+}
