@@ -1,0 +1,58 @@
+{
+ "batch-clang-direct": {
+  "always_lower": true,
+  "build": true,
+  "size": false,
+  "worst_to_stock": 1.6822465363225363,
+  "worst_to_targeted": 0.7660876307212849
+ },
+ "batch-clang-root": {
+  "always_lower": true,
+  "build": true,
+  "size": true,
+  "worst_to_stock": 1.1085397657149523,
+  "worst_to_targeted": 0.5016567367060968
+ },
+ "batch-gcc-direct": {
+  "always_lower": true,
+  "build": true,
+  "size": true,
+  "worst_to_stock": 1.8190929593402205,
+  "worst_to_targeted": 0.6311329627438255
+ },
+ "batch-gcc-root": {
+  "always_lower": true,
+  "build": true,
+  "size": true,
+  "worst_to_stock": 1.2390779526132312,
+  "worst_to_targeted": 0.44684715269983855
+ },
+ "generate-clang-direct": {
+  "always_lower": true,
+  "build": true,
+  "size": false,
+  "worst_to_stock": 1.7682286888457976,
+  "worst_to_targeted": 0.7708400548147083
+ },
+ "generate-clang-root": {
+  "always_lower": true,
+  "build": true,
+  "size": true,
+  "worst_to_stock": 1.1232870020129186,
+  "worst_to_targeted": 0.5424363635249058
+ },
+ "generate-gcc-direct": {
+  "always_lower": true,
+  "build": true,
+  "size": true,
+  "worst_to_stock": 1.6916093986538585,
+  "worst_to_targeted": 0.6494369096197823
+ },
+ "generate-gcc-root": {
+  "always_lower": true,
+  "build": true,
+  "size": true,
+  "worst_to_stock": 1.11383488825747,
+  "worst_to_targeted": 0.40162796898370134
+ }
+}
