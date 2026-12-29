@@ -70,7 +70,7 @@ python3 -BS usize_time.py --data "$out/first" "$out/second" --details
 | rust | Rust, изменяемый срез с проверкой записи, `repr(C)` |
 | goose | Срез `u64[:]`, экспорт `apply` и C-адаптер с усечением внутри замера |
 | c11 | Штатный `Compiler` в режиме библиотеки без дополнительных оптимизаций IR |
-| owner и counter | Два частных комплекта [B4](../../bootstrap/ARRAY_CHANGE.md), `bash c11.sh` |
+| owner и counter | Две установки [B4](../../bootstrap/ARRAY_INSTALL.md), `bash c11.sh` |
 | llvm | Штатный `--backend llvm --library --object` через API, `default<O2>` и PIC |
 
 У каждого варианта проверяются граница усечения, уровень и вместимость
