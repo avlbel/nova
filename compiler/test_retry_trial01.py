@@ -42,3 +42,39 @@ for t in "WQ":
     reply = oracle(t, 3, rows)
     assert manifest[t+"-probe-3.out"] == [len(reply), digest(reply)]
 """)
+
+    def test_denominators_and_separate_bases(self):
+        self.invoke("""
+from price import certify, joins, passes, LIMIT
+assert not passes((100, 0), (10, 4))
+assert not passes((100, 2), (10, 0))
+assert not passes((100, 2), (10, 1))
+assert passes((100, 2), (95, 2)) and not passes((100, 2), (96, 2))
+assert passes((100, 2), (190, 4))
+actions = [dict(seat="p", task="W", block=0)]
+details = [dict(seat="p", task="W", initial=0, correct=1, sha="1234")]
+base = dict(task="W", block=0, name="n1234", peak=LIMIT, worst=1.1, orders=1.11)
+gates = [dict(base, base="inplace"), dict(base, base="value", worst=1.15, orders=1.17)]
+r, = joins(actions, details, gates)
+assert r["correct"] and not r["both_correct"]
+assert r["first_worst_110"] and not r["both_worst_110"] and r["both_worst_125"]
+assert not r["first_orders_110"] and r["first_orders_125"]
+gates[0]["peak"] += 1
+r, = joins(actions, details, gates)
+assert not r["first_worst_150"]
+assert not any(any(r.values()) for r in certify([], {"builds":True}).values())
+""")
+
+    def test_order_and_median_of_paired_ratios(self):
+        self.invoke("""
+from collections import Counter
+from wq_measure import schedule, SEEDS
+from scoring import summarize
+rows = list(schedule([("Q", 2, "n123")], SEEDS[0]))
+assert len(rows) == 120
+assert set(Counter((r[4],r[5],r[7]) for r in rows).values()) == {15}
+items = [(100, 100, 200, 200, 1, 2, "AB"), (1, 2, 200, 200, 1, 2, "BA")] * 15
+s = summarize(items)
+assert s["ratio"] == 1.5 and s["ab"] == 1 and s["ba"] == 2 and s["peak"] == 2
+assert summarize(items*2)["ratio"] == s["ratio"]
+""")
