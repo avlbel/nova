@@ -1,0 +1,562 @@
+{
+ "python-gcc": [
+  [
+   [
+    "0",
+    "0"
+   ],
+   -6,
+   "",
+   "2:13: Nova trap: zero divisor\n"
+  ],
+  [
+   [
+    "0",
+    "2"
+   ],
+   -6,
+   "",
+   "2:7: Nova trap: zero divisor\n"
+  ],
+  [
+   [
+    "1",
+    "0"
+   ],
+   -6,
+   "",
+   "2:13: Nova trap: zero divisor\n"
+  ],
+  [
+   [
+    "1",
+    "2"
+   ],
+   -6,
+   "",
+   "2:5: Nova trap: index out of range\n"
+  ],
+  [
+   [
+    "10",
+    "4"
+   ],
+   0,
+   "23 25\n",
+   ""
+  ],
+  [
+   [
+    "11",
+    "5"
+   ],
+   0,
+   "20 35\n",
+   ""
+  ]
+ ],
+ "python-clang": [
+  [
+   [
+    "0",
+    "0"
+   ],
+   -6,
+   "",
+   "2:13: Nova trap: zero divisor\n"
+  ],
+  [
+   [
+    "0",
+    "2"
+   ],
+   -6,
+   "",
+   "2:7: Nova trap: zero divisor\n"
+  ],
+  [
+   [
+    "1",
+    "0"
+   ],
+   -6,
+   "",
+   "2:13: Nova trap: zero divisor\n"
+  ],
+  [
+   [
+    "1",
+    "2"
+   ],
+   -6,
+   "",
+   "2:5: Nova trap: index out of range\n"
+  ],
+  [
+   [
+    "10",
+    "4"
+   ],
+   0,
+   "23 25\n",
+   ""
+  ],
+  [
+   [
+    "11",
+    "5"
+   ],
+   0,
+   "20 35\n",
+   ""
+  ]
+ ],
+ "B/owner-gcc": [
+  [
+   [
+    "0",
+    "0"
+   ],
+   -6,
+   "",
+   "2:13: Nova trap: zero divisor\n"
+  ],
+  [
+   [
+    "0",
+    "2"
+   ],
+   -6,
+   "",
+   "2:7: Nova trap: zero divisor\n"
+  ],
+  [
+   [
+    "1",
+    "0"
+   ],
+   -6,
+   "",
+   "2:13: Nova trap: zero divisor\n"
+  ],
+  [
+   [
+    "1",
+    "2"
+   ],
+   -6,
+   "",
+   "2:5: Nova trap: index out of range\n"
+  ],
+  [
+   [
+    "10",
+    "4"
+   ],
+   0,
+   "23 25\n",
+   ""
+  ],
+  [
+   [
+    "11",
+    "5"
+   ],
+   0,
+   "20 35\n",
+   ""
+  ]
+ ],
+ "B/owner-clang": [
+  [
+   [
+    "0",
+    "0"
+   ],
+   -6,
+   "",
+   "2:13: Nova trap: zero divisor\n"
+  ],
+  [
+   [
+    "0",
+    "2"
+   ],
+   -6,
+   "",
+   "2:7: Nova trap: zero divisor\n"
+  ],
+  [
+   [
+    "1",
+    "0"
+   ],
+   -6,
+   "",
+   "2:13: Nova trap: zero divisor\n"
+  ],
+  [
+   [
+    "1",
+    "2"
+   ],
+   -6,
+   "",
+   "2:5: Nova trap: index out of range\n"
+  ],
+  [
+   [
+    "10",
+    "4"
+   ],
+   0,
+   "23 25\n",
+   ""
+  ],
+  [
+   [
+    "11",
+    "5"
+   ],
+   0,
+   "20 35\n",
+   ""
+  ]
+ ],
+ "B/counter-gcc": [
+  [
+   [
+    "0",
+    "0"
+   ],
+   -6,
+   "",
+   "2:13: Nova trap: zero divisor\n"
+  ],
+  [
+   [
+    "0",
+    "2"
+   ],
+   -6,
+   "",
+   "2:7: Nova trap: zero divisor\n"
+  ],
+  [
+   [
+    "1",
+    "0"
+   ],
+   -6,
+   "",
+   "2:13: Nova trap: zero divisor\n"
+  ],
+  [
+   [
+    "1",
+    "2"
+   ],
+   -6,
+   "",
+   "2:5: Nova trap: index out of range\n"
+  ],
+  [
+   [
+    "10",
+    "4"
+   ],
+   0,
+   "23 25\n",
+   ""
+  ],
+  [
+   [
+    "11",
+    "5"
+   ],
+   0,
+   "20 35\n",
+   ""
+  ]
+ ],
+ "B/counter-clang": [
+  [
+   [
+    "0",
+    "0"
+   ],
+   -6,
+   "",
+   "2:13: Nova trap: zero divisor\n"
+  ],
+  [
+   [
+    "0",
+    "2"
+   ],
+   -6,
+   "",
+   "2:7: Nova trap: zero divisor\n"
+  ],
+  [
+   [
+    "1",
+    "0"
+   ],
+   -6,
+   "",
+   "2:13: Nova trap: zero divisor\n"
+  ],
+  [
+   [
+    "1",
+    "2"
+   ],
+   -6,
+   "",
+   "2:5: Nova trap: index out of range\n"
+  ],
+  [
+   [
+    "10",
+    "4"
+   ],
+   0,
+   "23 25\n",
+   ""
+  ],
+  [
+   [
+    "11",
+    "5"
+   ],
+   0,
+   "20 35\n",
+   ""
+  ]
+ ],
+ "B-plain/owner-gcc": [
+  [
+   [
+    "0",
+    "0"
+   ],
+   -6,
+   "",
+   "2:13: Nova trap: zero divisor\n"
+  ],
+  [
+   [
+    "0",
+    "2"
+   ],
+   -6,
+   "",
+   "2:7: Nova trap: zero divisor\n"
+  ],
+  [
+   [
+    "1",
+    "0"
+   ],
+   -6,
+   "",
+   "2:13: Nova trap: zero divisor\n"
+  ],
+  [
+   [
+    "1",
+    "2"
+   ],
+   -6,
+   "",
+   "2:5: Nova trap: index out of range\n"
+  ],
+  [
+   [
+    "10",
+    "4"
+   ],
+   0,
+   "23 25\n",
+   ""
+  ],
+  [
+   [
+    "11",
+    "5"
+   ],
+   0,
+   "20 35\n",
+   ""
+  ]
+ ],
+ "B-plain/owner-clang": [
+  [
+   [
+    "0",
+    "0"
+   ],
+   -6,
+   "",
+   "2:13: Nova trap: zero divisor\n"
+  ],
+  [
+   [
+    "0",
+    "2"
+   ],
+   -6,
+   "",
+   "2:7: Nova trap: zero divisor\n"
+  ],
+  [
+   [
+    "1",
+    "0"
+   ],
+   -6,
+   "",
+   "2:13: Nova trap: zero divisor\n"
+  ],
+  [
+   [
+    "1",
+    "2"
+   ],
+   -6,
+   "",
+   "2:5: Nova trap: index out of range\n"
+  ],
+  [
+   [
+    "10",
+    "4"
+   ],
+   0,
+   "23 25\n",
+   ""
+  ],
+  [
+   [
+    "11",
+    "5"
+   ],
+   0,
+   "20 35\n",
+   ""
+  ]
+ ],
+ "B-plain/counter-gcc": [
+  [
+   [
+    "0",
+    "0"
+   ],
+   -6,
+   "",
+   "2:13: Nova trap: zero divisor\n"
+  ],
+  [
+   [
+    "0",
+    "2"
+   ],
+   -6,
+   "",
+   "2:7: Nova trap: zero divisor\n"
+  ],
+  [
+   [
+    "1",
+    "0"
+   ],
+   -6,
+   "",
+   "2:13: Nova trap: zero divisor\n"
+  ],
+  [
+   [
+    "1",
+    "2"
+   ],
+   -6,
+   "",
+   "2:5: Nova trap: index out of range\n"
+  ],
+  [
+   [
+    "10",
+    "4"
+   ],
+   0,
+   "23 25\n",
+   ""
+  ],
+  [
+   [
+    "11",
+    "5"
+   ],
+   0,
+   "20 35\n",
+   ""
+  ]
+ ],
+ "B-plain/counter-clang": [
+  [
+   [
+    "0",
+    "0"
+   ],
+   -6,
+   "",
+   "2:13: Nova trap: zero divisor\n"
+  ],
+  [
+   [
+    "0",
+    "2"
+   ],
+   -6,
+   "",
+   "2:7: Nova trap: zero divisor\n"
+  ],
+  [
+   [
+    "1",
+    "0"
+   ],
+   -6,
+   "",
+   "2:13: Nova trap: zero divisor\n"
+  ],
+  [
+   [
+    "1",
+    "2"
+   ],
+   -6,
+   "",
+   "2:5: Nova trap: index out of range\n"
+  ],
+  [
+   [
+    "10",
+    "4"
+   ],
+   0,
+   "23 25\n",
+   ""
+  ],
+  [
+   [
+    "11",
+    "5"
+   ],
+   0,
+   "20 35\n",
+   ""
+  ]
+ ]
+}
