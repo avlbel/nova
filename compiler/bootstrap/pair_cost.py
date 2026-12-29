@@ -30,9 +30,10 @@ def extra():
     return items
 
 
-def identity(revision):
+def identity(revision, *, bounded=False):
     refs = original_identity(revision)
-    stages = json.loads((HERE/"pair-results/kits.json").read_bytes())
+    name = "bounded" if bounded else "kits"
+    stages = json.loads((HERE/"pair-results"/(name+".json")).read_bytes())
     for tag in bench.TAGS:
         row, = [r for r in stages if r["tag"]==tag and r["shrink"]]
         assert row["old"]==known(True,tag)
@@ -46,17 +47,22 @@ def main():
     p.add_argument("--kits",type=Path,nargs=2)
     p.add_argument("--parent",type=Path)
     p.add_argument("--details",action="store_true")
+    p.add_argument("--bounded",action="store_true")
     args = p.parse_args()
     if not __debug__ or bool(args.new)!=bool(args.kits) or args.new and args.parent:
         p.error("keep assertions, pair --new with --kits OLD NEW, or specify --parent alone")
-    with patch.multiple(bench,BASE=BASE,SEEDS=SEEDS,extra=extra,identity=identity):
+    seeds = {"first":29233,"repeat":29234} if args.bounded else SEEDS
+    default = "pair-bounded-cost" if args.bounded else "pair-cost"
+    def reference(revision):
+        return identity(revision,bounded=args.bounded)
+    with patch.multiple(bench,BASE=BASE,SEEDS=seeds,extra=extra,identity=reference):
         if args.new:
             if args.new.resolve().is_relative_to(bench.HERE.parents[1]):
                 p.error("choose a fresh destination outside the checkout")
             args.new.mkdir()
-            for label,seed in SEEDS.items():
+            for label,seed in seeds.items():
                 bench.collect(args.new/label,args.kits,seed)
-        bench.report(args.new or args.parent or HERE/"pair-cost",args.details)
+        bench.report(args.new or args.parent or HERE/default,args.details)
 
 
 if __name__=="__main__":
