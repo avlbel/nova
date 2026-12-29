@@ -75,7 +75,7 @@ def proof(c):
     return data,count,k,step,indices,arith
 
 
-def specialize(c, code, mode):
+def specialize(c, code, mode, plain):
     owner = c.focus
     data,count,k,step,indices,arith = proof(c)
     f = c.trace
@@ -93,7 +93,8 @@ def specialize(c, code, mode):
     elif mode=="targeted":
         body = redirect(original,{step})
     need(code.count(body)==1 and "stride_slow_" not in code)
-    slow = "static "+body.replace(" fn_"+owner+"(", " stride_slow_"+owner+"(",1)
+    slow_body = original if plain else body
+    slow = "static "+slow_body.replace(" fn_"+owner+"(", " stride_slow_"+owner+"(",1)
     fast = body
     for i in sorted(sites):
         old = "\n"+f.lines[i]+"\n"
@@ -107,7 +108,7 @@ def specialize(c, code, mode):
                                               index=len(indices),arithmetic=len(arith))
 
 
-def emit(text, owner, mode, guard=True):
+def emit(text, owner, mode, guard=True, *, plain=False):
     assert mode in ("stock","carry","targeted")
     c = Capture(text, opt_ranges=True)
     c.focus = owner
@@ -121,7 +122,7 @@ def emit(text, owner, mode, guard=True):
             return code,{}
     if guard:
         try:
-            return specialize(c,code,mode)
+            return specialize(c,code,mode,plain)
         except (Unknown, passing.Skip):
             pass
     return code,{}
