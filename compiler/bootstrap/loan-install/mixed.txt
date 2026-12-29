@@ -1,0 +1,6 @@
+assign {'B4_BORROW': 81, 'B4_CHECK': 17, 'B4_PROFILE': 51, 'E_BORROW': 61, 'E_TYPE': 15, 'E_UNKNOWN': 5, 'cases': 169, 'matched_A': 28, 'matched_B': 41, 'moved_E_BORROW': 17, 'moved_E_TYPE': 3, 'moved_E_UNKNOWN': 1, 'ok': 20}
+index {'B4_BORROW': 234, 'E_BORROW': 198, 'E_TYPE': 18, 'E_UNKNOWN': 18, 'cases': 234, 'matched_A': 12, 'matched_B': 180, 'moved_E_BORROW': 180, 'moved_E_TYPE': 12, 'moved_E_UNKNOWN': 12}
+method {'B4_BORROW': 234, 'E_BORROW': 198, 'E_TYPE': 18, 'E_UNKNOWN': 18, 'cases': 234, 'matched_A': 12, 'matched_B': 36, 'moved_E_BORROW': 132, 'moved_E_TYPE': 12, 'moved_E_UNKNOWN': 12}
+total {'B4_BORROW': 549, 'B4_CHECK': 17, 'B4_PROFILE': 51, 'E_BORROW': 457, 'E_TYPE': 51, 'E_UNKNOWN': 41, 'cases': 637, 'matched_A': 52, 'matched_B': 257, 'moved_E_BORROW': 329, 'moved_E_TYPE': 27, 'moved_E_UNKNOWN': 25, 'ok': 20}
+A source, check-series, admitted C 07ec859bbe212944a86036d12a12508a1bbf0d67c5dc075bed6c2a23faa7729d
+B source, check-series, admitted C 872bd3e77f3356eda6c36c302fc05ce901ff8b3b79a08e92cd653fdbebc2eaff
