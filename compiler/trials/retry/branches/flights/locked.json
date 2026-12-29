@@ -1,0 +1,306 @@
+{
+ "assignments": {
+  "f00": [
+   0,
+   "base"
+  ],
+  "f01": [
+   0,
+   "hint"
+  ],
+  "f02": [
+   0,
+   "elseif"
+  ],
+  "f03": [
+   1,
+   "elseif"
+  ],
+  "f04": [
+   1,
+   "base"
+  ],
+  "f05": [
+   1,
+   "hint"
+  ],
+  "f06": [
+   2,
+   "elseif"
+  ],
+  "f07": [
+   2,
+   "base"
+  ],
+  "f08": [
+   2,
+   "hint"
+  ],
+  "f09": [
+   3,
+   "base"
+  ],
+  "f10": [
+   3,
+   "hint"
+  ],
+  "f11": [
+   3,
+   "elseif"
+  ],
+  "f12": [
+   4,
+   "base"
+  ],
+  "f13": [
+   4,
+   "hint"
+  ],
+  "f14": [
+   4,
+   "elseif"
+  ],
+  "f15": [
+   5,
+   "hint"
+  ],
+  "f16": [
+   5,
+   "elseif"
+  ],
+  "f17": [
+   5,
+   "base"
+  ],
+  "f18": [
+   6,
+   "base"
+  ],
+  "f19": [
+   6,
+   "hint"
+  ],
+  "f20": [
+   6,
+   "elseif"
+  ],
+  "f21": [
+   7,
+   "elseif"
+  ],
+  "f22": [
+   7,
+   "hint"
+  ],
+  "f23": [
+   7,
+   "base"
+  ],
+  "f24": [
+   8,
+   "elseif"
+  ],
+  "f25": [
+   8,
+   "hint"
+  ],
+  "f26": [
+   8,
+   "base"
+  ],
+  "f27": [
+   9,
+   "hint"
+  ],
+  "f28": [
+   9,
+   "elseif"
+  ],
+  "f29": [
+   9,
+   "base"
+  ],
+  "f30": [
+   10,
+   "hint"
+  ],
+  "f31": [
+   10,
+   "elseif"
+  ],
+  "f32": [
+   10,
+   "base"
+  ],
+  "f33": [
+   11,
+   "elseif"
+  ],
+  "f34": [
+   11,
+   "hint"
+  ],
+  "f35": [
+   11,
+   "base"
+  ],
+  "f36": [
+   12,
+   "base"
+  ],
+  "f37": [
+   12,
+   "elseif"
+  ],
+  "f38": [
+   12,
+   "hint"
+  ],
+  "f39": [
+   13,
+   "hint"
+  ],
+  "f40": [
+   13,
+   "elseif"
+  ],
+  "f41": [
+   13,
+   "base"
+  ],
+  "f42": [
+   14,
+   "elseif"
+  ],
+  "f43": [
+   14,
+   "hint"
+  ],
+  "f44": [
+   14,
+   "base"
+  ],
+  "f45": [
+   15,
+   "hint"
+  ],
+  "f46": [
+   15,
+   "elseif"
+  ],
+  "f47": [
+   15,
+   "base"
+  ],
+  "f48": [
+   16,
+   "elseif"
+  ],
+  "f49": [
+   16,
+   "base"
+  ],
+  "f50": [
+   16,
+   "hint"
+  ],
+  "f51": [
+   17,
+   "hint"
+  ],
+  "f52": [
+   17,
+   "elseif"
+  ],
+  "f53": [
+   17,
+   "base"
+  ]
+ },
+ "files": {
+  "../../cards.py": "0fba0e805f8cf308ed689def61667c95d1c0e3284726b3636e094c0d51aaf43e",
+  "../../desk.py": "9e64cf414ca80fb8fbc86f741db4fd2d880611ae4f505f2adff9fc0bc2ca8cc3",
+  "../hint/hint.py": "e986ce91a1eb89d11b6ecf706c6667c47bcd9d373a5f0d1791789c03de14fc0b",
+  "../round.py": "6e028f2ce75d568d35650f42de308742373430e5724f6f2d5d37fbf41236528f",
+  "../variant.py": "f94f9b9fa24bd93bf0b1ee4daa4eb1b519b476eaf5e643d9c3bd4ff0949ad7c3",
+  "AGENTS_PLAN.md": "d63010638f98047cbc16a682bd4bb9b395bc78b5cbde3e7dcaf2f54c3bbaef9f",
+  "audit.py": "00b4c5831cf8e4ed5626be0ac716ac9cfe80ef9cca927cf7387abe78ed972a09",
+  "bench.py": "4a2bdf60017347383847c9b9da733f8072f2955c52dc65ca42e3e603c60ad570",
+  "experiment.py": "01e435c5570c7c247bba2f2bd13b415bcdeaf5c6c43c6891a7a56b456dacd671",
+  "measure.py": "df219b7a32f33d9c5ccb8d3144e83ca9b771d571e6b00cf2f4d49aae32314fd6",
+  "native/fingerprints.json": "9dd2affde9f5defbf6e1178245ad4a1cba474a3ad881af889bf12dbd3107b49c",
+  "oracle.py": "98e73270902a9e5cc90be1d0e6a1373f4c365aed7eada6c9abaeed351f8ed6d9",
+  "original.nova": "1f958164211e5fa095d2a1324b78cd5caef59d8f9231dd4ba19ed454fbf4d719",
+  "start.py": "03e9217825eb79ada2de78e8d0f2b4f4f3f74fed0e9e80c3472bd89bcf99343d"
+ },
+ "inputs": [
+  "1f958164211e5fa095d2a1324b78cd5caef59d8f9231dd4ba19ed454fbf4d719",
+  "0da31668ec24f9bbb0eef6a70356c32bfeea4fc7d38c17a74c0f6e762c2cc80a"
+ ],
+ "invite_tokens": [
+  151
+ ],
+ "invites": {
+  "f00": "8b9323b09ca1d356c9ba60f541d8e226d3600f759554da1e73895e5525949935",
+  "f01": "384afea82e42accba43622b02808b17fa9121a1ff3b6221be28843810590442d",
+  "f02": "4b985bdd316e70b8e5213e4abfdb08b14cb7ec5485c2551adb3d088fd8138c45",
+  "f03": "dddf523b96a7ded5d0e6e62f264f094df0a7efc2da9bd44d9a79f57ba71f4360",
+  "f04": "afb0132afb0eb6b17ff7d9fba335b12166d711b8246e128fa6a8d8109426597d",
+  "f05": "7fe216b5e350b9cbb6a9bb3b923d299fe63c7c03ba8e1461d9154899b9a076f1",
+  "f06": "71927ae7aad8b7b024c66ea71c130b9e7f7f31f1829fc552ca9ce4af60732793",
+  "f07": "22cf96740121f597aeda473cb65da540d11ec3617fa866d0abdcf489d8314f22",
+  "f08": "a946bb7e142b225e6b6fae91f139cc0c39107cf39ad1d85fa2f0e949d6e35e6b",
+  "f09": "230a2f5c8e2acfc2af22882fe1e77e61c25548e668b0b5271c900cc2c8439d16",
+  "f10": "cd04d26d0c52664a752a796ed5a610bbe7c92e75448bffd1516b71ab06d581c7",
+  "f11": "1d5e13237d688e20f6a6a99d218718e7dac5eb7be4f78e102b7f14c0bdc922dd",
+  "f12": "3919cbc726b0174c55255bc586ed90f5708a922b879e79615b3bdf0728bed84b",
+  "f13": "2cd9d82fce945040bd74012ab447ce0eead7fdc100a85fba2a744aba726cb241",
+  "f14": "6bcd01649cd4c5cf4803d165572bed44fc5f4184efd544a258a5eeba661f34b4",
+  "f15": "f1eb3ecf41154d9d121ef3c07ea59c7957165ea6f4be5a2d14adedf7bd009dc8",
+  "f16": "93342b67fcf61beb62feb2bf983404c560791efb2002610ef0753213287d91f9",
+  "f17": "c9d9c1145973d983e35fb009df9b13f2c1c004c16e63516fd6758a819acfe8e1",
+  "f18": "3d79e34a644805d0e68bad6de899e0d49502b8c53da98d947262f518f7c0b1bc",
+  "f19": "1e8215f23e0d36ac809657c22c477278aff6401d8b302bdfc215e27526f1174b",
+  "f20": "6fb76e15bfb34a8d189c6fed91871f978cedb160d74142f8034e3129df0eae9c",
+  "f21": "49fc4543887c9498f720d0fb2bed955b91f2fccb63f4926a0e1728f24a11b9c9",
+  "f22": "53ba4259c752d73f6e61d8757f923018c775ab90ce3c31af24f250b09d4a9d31",
+  "f23": "db3289aab6c5cb7b2002e5b5bb151b5a9bb7c1b1bd7ddfb1880c6d92072f7bbb",
+  "f24": "9e9003e3539e93687fb4332486f7d0155eb46ead5c37e93fc5a026e8bb8542ad",
+  "f25": "b4cfa9ccebfed21024f9b3c57835f729931eb5d24c10caf043ab16b614340a02",
+  "f26": "c803be130dfc037d5240ac9e034815cebfe90ba8c079013d5afb6abb786585cd",
+  "f27": "553c227b6030fab64366c0ad260d924d82bfad2c6f4f09dc71c635b3a715b393",
+  "f28": "88583c33936125d524a498756b72adc3ee4aaf1fc136119386d06b07dbb832e0",
+  "f29": "f65014ecc00a44f38815a6629724760816f26ea9c0c770f4dfc3fd0a05562fff",
+  "f30": "42f5d21ec96e175a731507c3cf86d71eed06c8b59d40ab06b36514de4bcb0d95",
+  "f31": "4e0fbc961ac929b8bd7bf6bc1fa303d3fd65b2d93d163ba9bba0136f13fa8fa1",
+  "f32": "35d1d7acf1bb67478eb1b696cbd33635fd70d014ff9267ab6b066cdfcffd4064",
+  "f33": "e575db8aee1f50ef051def9fb41bbc460fc753e637d0e86c74433df4cd03799a",
+  "f34": "cc516735e2255521921d2799cdb8596b6b107924d8c61faf34629a1e83abf2bf",
+  "f35": "a1d1a98ff87365b7b975f807088627356f44694b2ee14ad188d5901a9dd3b86c",
+  "f36": "4e808de56b73d8a72d2587cca6f6761b16163ff2d6a5bd11417926f6a7ad120a",
+  "f37": "07cdbfee9f35486af1c87999d13a4bc53744d667bc2ca5284d6d61c71179923c",
+  "f38": "2c1d8aa44c4e5a8046eccf54a54df9bfd5aa594d0a2461f2cf94f9a80be8a1f7",
+  "f39": "ede1d97fbbe63cf54c3cd5f1537c7d1d6dcdd29abd6a9b2e2d249946d3841030",
+  "f40": "d1b362d0e31c1c68c82dfe89c9cf48d30b0a3b9478ee2cc9ee08b39e93530be8",
+  "f41": "5053a68d3386d317459d6ba677644af2759566c1b0238d1cddfcc9a2d19ba674",
+  "f42": "c3f96e6b2e8d13ab735c15ab886e066b311929b9bb4fca4fc1644b340db72fc4",
+  "f43": "600c830b9899818ea621a20ca16d0aeee3a7529abe6e52c129177563f1715a80",
+  "f44": "a44ae288c1e3d000e42c5b2b8884bfc683a736e1c89159aa17c16478d2a4a99b",
+  "f45": "af5926c74a2b5e17ddbae46028064948727a816761443cb268026f930acde842",
+  "f46": "e0011019185a75e8d503be8f6d28ed96f2a0201a0c0fc779a1e6ea74f6cf6c2d",
+  "f47": "630005a3017b0ac11a6065f11dd256d3e7591864110873a08178e5bd61a8d6a2",
+  "f48": "90170dbfbed75aa209eceaaf9efc66c5d8d21b618da3e40b16c64d297c540349",
+  "f49": "139c5ac4022df50aa30e16dafe794a680f3703ddd98e3ee476d09b864391ead7",
+  "f50": "df32c34703b67c92ad97dc839861e73499c188be7a4f283a6b613d1d61a41a60",
+  "f51": "c48f81187c88721d051926b429a441607129866cf3e0e5d01067022d873e053e",
+  "f52": "3ffa85ec1a81fa33326cf912f5825570acd68b60cb0a738ba772369e5540e5cd",
+  "f53": "621b3960813dbbd8a365b185c2571cc3b3a42783ff1ac2d78743fd601b8f7757"
+ },
+ "sizes": {
+  "card": 625,
+  "source": 116,
+  "task": 263,
+  "terminal": 246,
+  "update": 31
+ }
+}
