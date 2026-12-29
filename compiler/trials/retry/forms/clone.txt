@@ -1,0 +1,2 @@
+gcc {'run': {'move': (23, 2)}} [(0, b'16\n', b''), (0, b'6\n', b''), (-6, b'', b'8:11: Nova trap: zero divisor\n'), (-6, b'', b'9:11: Nova trap: overflow\n'), (-6, b'', b'9:11: Nova trap: overflow\n')]
+clang {'run': {'move': (23, 2)}} [(0, b'16\n', b''), (0, b'6\n', b''), (-6, b'', b'8:11: Nova trap: zero divisor\n'), (-6, b'', b'9:11: Nova trap: overflow\n'), (-6, b'', b'9:11: Nova trap: overflow\n')]
