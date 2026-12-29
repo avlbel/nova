@@ -1,0 +1,2 @@
+gcc [(0, b'', b''), (-6, b'', b'36:9: Nova trap: overflow\n'), (-6, b'', b'40:26: Nova trap: zero divisor\n')]
+clang [(0, b'', b''), (-6, b'', b'36:9: Nova trap: overflow\n'), (-6, b'', b'40:26: Nova trap: zero divisor\n')]

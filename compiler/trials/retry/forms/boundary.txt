@@ -1,0 +1,50 @@
+0 stock 33812 ab7cbd280b4e36bd0b7f64ed76cd7e694186e3c1a088c636ca81408f71eb5fd8 {}
+gcc trial ['fn_apply_event']
+gcc fn_simulate ['fn_apply_event', 'fn_consistent', 'fn_report']
+clang trial ['fn_dispatch']
+clang fn_simulate ['fn_consistent', 'fn_dispatch', 'fn_report']
+0 bridge 33837 ab7cbd280b4e36bd0b7f64ed76cd7e694186e3c1a088c636ca81408f71eb5fd8 {'<bridge>': {'apply_event': (3619, 5)}}
+gcc trial []
+gcc fn_simulate ['fn_apply_event', 'fn_consistent', 'fn_report']
+clang trial ['fn_dispatch']
+clang fn_simulate ['fn_consistent', 'fn_dispatch', 'fn_report']
+0 clone 54395 ab7cbd280b4e36bd0b7f64ed76cd7e694186e3c1a088c636ca81408f71eb5fd8 {'simulate': {'apply_event': (3619, 5)}, '<bridge>': {'apply_event': (3619, 5)}}
+gcc trial []
+gcc fn_simulate ['fn_consistent', 'fn_report']
+clang trial []
+clang fn_simulate ['fn_consistent', 'fn_report']
+0 slot 33705 ab7cbd280b4e36bd0b7f64ed76cd7e694186e3c1a088c636ca81408f71eb5fd8 22 private / 1 snapshot
+gcc trial []
+gcc fn_simulate []
+clang trial []
+clang fn_simulate ['fn_consistent', 'fn_report']
+0 slot_inline 34541 ab7cbd280b4e36bd0b7f64ed76cd7e694186e3c1a088c636ca81408f71eb5fd8 22 private / 1 snapshot
+gcc trial ['fn_apply_event']
+gcc fn_simulate ['fn_apply_event', 'fn_consistent', 'fn_report']
+clang trial ['fn_apply_event']
+clang fn_simulate ['fn_apply_event', 'fn_consistent', 'fn_report']
+1 stock 33812 ab7cbd280b4e36bd0b7f64ed76cd7e694186e3c1a088c636ca81408f71eb5fd8 {}
+1 bridge 33837 ab7cbd280b4e36bd0b7f64ed76cd7e694186e3c1a088c636ca81408f71eb5fd8 {'<bridge>': {'apply_event': (3619, 5)}}
+1 clone 54395 ab7cbd280b4e36bd0b7f64ed76cd7e694186e3c1a088c636ca81408f71eb5fd8 {'simulate': {'apply_event': (3619, 5)}, '<bridge>': {'apply_event': (3619, 5)}}
+1 slot 33705 ab7cbd280b4e36bd0b7f64ed76cd7e694186e3c1a088c636ca81408f71eb5fd8 22 private / 1 snapshot
+1 slot_inline 34541 ab7cbd280b4e36bd0b7f64ed76cd7e694186e3c1a088c636ca81408f71eb5fd8 22 private / 1 snapshot
+2 stock 33812 ab7cbd280b4e36bd0b7f64ed76cd7e694186e3c1a088c636ca81408f71eb5fd8 {}
+2 bridge 33837 ab7cbd280b4e36bd0b7f64ed76cd7e694186e3c1a088c636ca81408f71eb5fd8 {'<bridge>': {'apply_event': (3619, 5)}}
+2 clone 54395 ab7cbd280b4e36bd0b7f64ed76cd7e694186e3c1a088c636ca81408f71eb5fd8 {'simulate': {'apply_event': (3619, 5)}, '<bridge>': {'apply_event': (3619, 5)}}
+2 slot 33705 ab7cbd280b4e36bd0b7f64ed76cd7e694186e3c1a088c636ca81408f71eb5fd8 22 private / 1 snapshot
+2 slot_inline 34541 ab7cbd280b4e36bd0b7f64ed76cd7e694186e3c1a088c636ca81408f71eb5fd8 22 private / 1 snapshot
+3 stock 33812 ab7cbd280b4e36bd0b7f64ed76cd7e694186e3c1a088c636ca81408f71eb5fd8 {}
+3 bridge 33837 ab7cbd280b4e36bd0b7f64ed76cd7e694186e3c1a088c636ca81408f71eb5fd8 {'<bridge>': {'apply_event': (3619, 5)}}
+3 clone 54395 ab7cbd280b4e36bd0b7f64ed76cd7e694186e3c1a088c636ca81408f71eb5fd8 {'simulate': {'apply_event': (3619, 5)}, '<bridge>': {'apply_event': (3619, 5)}}
+3 slot 33705 ab7cbd280b4e36bd0b7f64ed76cd7e694186e3c1a088c636ca81408f71eb5fd8 22 private / 1 snapshot
+3 slot_inline 34541 ab7cbd280b4e36bd0b7f64ed76cd7e694186e3c1a088c636ca81408f71eb5fd8 22 private / 1 snapshot
+4 stock 33812 ab7cbd280b4e36bd0b7f64ed76cd7e694186e3c1a088c636ca81408f71eb5fd8 {}
+4 bridge 33837 ab7cbd280b4e36bd0b7f64ed76cd7e694186e3c1a088c636ca81408f71eb5fd8 {'<bridge>': {'apply_event': (3619, 5)}}
+4 clone 54395 ab7cbd280b4e36bd0b7f64ed76cd7e694186e3c1a088c636ca81408f71eb5fd8 {'simulate': {'apply_event': (3619, 5)}, '<bridge>': {'apply_event': (3619, 5)}}
+4 slot 33705 ab7cbd280b4e36bd0b7f64ed76cd7e694186e3c1a088c636ca81408f71eb5fd8 22 private / 1 snapshot
+4 slot_inline 34541 ab7cbd280b4e36bd0b7f64ed76cd7e694186e3c1a088c636ca81408f71eb5fd8 22 private / 1 snapshot
+5 stock 33812 ab7cbd280b4e36bd0b7f64ed76cd7e694186e3c1a088c636ca81408f71eb5fd8 {}
+5 bridge 33837 ab7cbd280b4e36bd0b7f64ed76cd7e694186e3c1a088c636ca81408f71eb5fd8 {'<bridge>': {'apply_event': (3619, 5)}}
+5 clone 54395 ab7cbd280b4e36bd0b7f64ed76cd7e694186e3c1a088c636ca81408f71eb5fd8 {'simulate': {'apply_event': (3619, 5)}, '<bridge>': {'apply_event': (3619, 5)}}
+5 slot 33705 ab7cbd280b4e36bd0b7f64ed76cd7e694186e3c1a088c636ca81408f71eb5fd8 22 private / 1 snapshot
+5 slot_inline 34541 ab7cbd280b4e36bd0b7f64ed76cd7e694186e3c1a088c636ca81408f71eb5fd8 22 private / 1 snapshot
