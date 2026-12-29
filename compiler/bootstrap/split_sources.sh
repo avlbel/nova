@@ -1,8 +1,7 @@
 # Private owner/counter builds only. Run after the ordinary source collector.
-split_sources() {
+split_phase_pair() {
     local work=$1
-    [[ -f $work/generator.nova && ! $work -ef . && ! -L $work/emit_driver.c ]] || return 2
-
+    [[ -d $work && ! $work -ef . && ! -L $work/phase-pair.nova ]] || return 2
     # Derive both signatures and bodies from the checked source. Only the
     # mutable result of call_ranges needs a fresh local in the second part.
     awk '
@@ -46,7 +45,13 @@ split_sources() {
                 cuts != 1 || graphs != 1 || checks != 1 || accepts != 1) exit 2
         }
     ' native_check.nova > "$work/phase-pair.nova" || return 2
+}
 
+split_sources() {
+    local work=$1
+    [[ -f $work/generator.nova && ! $work -ef . && ! -L $work/emit_driver.c ]] || return 2
+
+    split_phase_pair "$work" || return 2
     # Replace compile() alone. Keep the emitter preamble and main byte for byte.
     awk '
         FNR == NR {

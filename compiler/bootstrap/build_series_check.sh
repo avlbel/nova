@@ -2,11 +2,16 @@
 # Standalone experiment. KIT is a trusted owner or counter installation.
 set -euo pipefail
 usage() {
-    echo 'usage: bash build_series_check.sh [--local] [--brief] [--cc gcc|clang] KIT DEST' >&2
+    echo 'usage: bash build_series_check.sh [--split-check] [--local] [--brief] [--cc gcc|clang] KIT DEST' >&2
     exit 2
 }
 cc=gcc
 flags=()
+checker=
+if [[ $# -gt 2 && $1 == --split-check ]]; then
+    checker=split
+    shift
+fi
 if [[ $# -gt 2 && $1 == --local ]]; then
     flags=(-DB4_LOCAL_SCRATCH)
     shift
@@ -19,7 +24,7 @@ if [[ $# == 4 && $1 == --cc ]]; then
     cc=$2
     shift 2
 fi
-[[ $# == 2 && -n $2 && $2 != -* ]] || usage
+[[ $# == 2 && $1 != --split-check && -n $2 && $2 != -* ]] || usage
 [[ $cc == gcc || $cc == clang ]] || usage
 kit=$(realpath -e -- "$1")
 [[ -x $kit/emit && -x $kit/check && -f $kit/prefix.h ]] || usage
@@ -35,6 +40,10 @@ source ./owner_sources.sh
 owner_sources "$work"
 cmp "$kit/prefix.h" "$work/prefix.h" >&2
 cp native_check_driver.c series_check.c bridge.c probe_arrays.h emit_diagnostics.h "$work/"
+if [[ $checker == split ]]; then
+    source ./check_split_sources.sh
+    check_split_sources "$work"
+fi
 (
     cd "$work"
     "$kit/emit" --diagnostics=json < check.nova > body.c

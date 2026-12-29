@@ -51,6 +51,12 @@
 выделение выходного буфера до допуска. Ключ можно сочетать с
 --with-series. Установка без этого ключа не меняется.
 
+Для самих проверяющих есть независимый
+[--split-check](bootstrap/CHECK_SPLIT_INSTALL.md). Из bootstrap выполните
+`bash build_b4.sh --profile owner --split-check --with-series "$out/owner-split"`.
+При отдельной пересборке пакетной команды из такого комплекта укажите
+--split-check перед --local и --brief. Оба режима сохраняют диагностику.
+
 Из расширенной установки B4 можно [собрать команду для нескольких библиотек](bootstrap/SERIES_CHECK.md) через `bash build_series_check.sh --cc gcc KIT DEST`. Передайте 1–16 путей полученному приложению и проверьте status в каждой строке. Нужен тот же C-компилятор, что и у KIT.
 
 [Конструкторы записей](bootstrap/RECORD.md) довели покрытие проверки тел до 12 из 63 функций. Из bootstrap выполнить `python3 -S record_check.py --smoke`.

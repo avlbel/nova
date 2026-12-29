@@ -2,13 +2,14 @@
 # Build the bounded B4 library compiler. The optional executable must be trusted.
 set -euo pipefail
 usage() {
-    echo 'usage: bash build_b4.sh [--profile base|owner|counter] [--with-series] [--split-steps] [--pack-columns] [--cc gcc|clang] [--seed FILE] DEST' >&2
+    echo 'usage: bash build_b4.sh [--profile base|owner|counter] [--with-series] [--split-steps] [--split-check] [--pack-columns] [--cc gcc|clang] [--seed FILE] DEST' >&2
     exit 2
 }
 cc=gcc
 profile=
 with_series=0
 steps=
+checker=
 columns=
 seed=
 while (( $# > 1 )); do
@@ -16,6 +17,12 @@ while (( $# > 1 )); do
         --pack-columns)
             [[ -z $columns ]] || usage
             columns=columns
+            shift
+            continue
+            ;;
+        --split-check)
+            [[ -z $checker ]] || usage
+            checker=split
             shift
             continue
             ;;
@@ -49,7 +56,7 @@ while (( $# > 1 )); do
 done
 [[ $# == 1 && -n $1 && $1 != -* ]] || usage
 [[ $cc == gcc || $cc == clang ]] || usage
-[[ ( $with_series == 0 && -z $steps && -z $columns ) || $profile == owner || $profile == counter ]] || usage
+[[ ( $with_series == 0 && -z $steps && -z $checker && -z $columns ) || $profile == owner || $profile == counter ]] || usage
 parent=$(realpath -e -- "$(dirname -- "$1")")
 name=$(basename -- "$1")
 dest="$parent/$name"
@@ -63,9 +70,9 @@ if [[ ${profile:-base} != base ]]; then
     if [[ -z $seed ]]; then
         # The base install is private until the requested profile converges.
         bash ./build_b4.sh --cc "$cc" "$work/base"
-        b4_stage_variant "$profile" "$cc" "$work/base/emit" "$work" "$work/base/prefix.h" "$with_series" "$steps" "$columns"
+        b4_stage_variant "$profile" "$cc" "$work/base/emit" "$work" "$work/base/prefix.h" "$with_series" "$steps" "$columns" "$checker"
     else
-        b4_stage_variant "$profile" "$cc" "$seed" "$work" "" "$with_series" "$steps" "$columns"
+        b4_stage_variant "$profile" "$cc" "$seed" "$work" "" "$with_series" "$steps" "$columns" "$checker"
     fi
     mv -Tn -- "$work/kit" "$dest"
     test ! -d "$work/kit"
