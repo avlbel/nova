@@ -7,7 +7,6 @@ import json
 from pathlib import Path
 import subprocess as sp
 import sys
-from tempfile import TemporaryDirectory
 
 from series_install import HERE, TAGS, contents
 
@@ -45,7 +44,7 @@ def build_all(plain, shrink, root, jobs, reuse):
         profile, cc = tag.split("-")
         if not reuse:
             p = sp.run(["bash", "build_b4.sh", "--profile", profile, "--cc", cc, *flags,
-                        "--seed", a / "emit", b], cwd=stage, capture_output=True, timeout=360)
+                        "--seed", a / "emit", b], cwd=HERE, capture_output=True, timeout=360)
             assert (p.returncode, p.stdout, p.stderr) == (0, b"", b""), (tag, mode, p)
         known_b = manifest(b)
         for key in ("prefix.h", "c11.sh"):
@@ -57,12 +56,8 @@ def build_all(plain, shrink, root, jobs, reuse):
         print("kit", tag, mode, known_b["SHA256SUMS"], file=sys.stderr, flush=True)
         return dict(tag=tag, shrink=mode, a=known_a, b=known_b)
 
-    with TemporaryDirectory() as work:
-        stage = Path(work) / "trial" / "bootstrap"
-        if not reuse:
-            sp.run(["bash", "stage_loan.sh", stage.parent], cwd=HERE, check=True, timeout=30)
-        with ThreadPoolExecutor(max_workers=jobs) as pool:
-            result = list(pool.map(issue, records))
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        result = list(pool.map(issue, records))
     return records, result
 
 

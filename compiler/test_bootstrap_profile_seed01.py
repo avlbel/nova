@@ -20,16 +20,16 @@ class ProfileSeed(TestCase):
         p = sp.run([sys.executable, "-S", LIB / "profile_seed.py", "--records", "--smoke"],
                    text=True, capture_output=True, timeout=300)
         self.assertEqual(p.returncode, 0, p.stderr)
-        self.assertIn("gcc matched 1511", p.stdout)
+        self.assertIn("gcc matched 1528", p.stdout)
         self.assertIn("gcc added 54 6", p.stdout)
-        self.assertIn("gcc generator 1511 950 950", p.stdout)
+        self.assertIn("gcc generator 1528 960 960", p.stdout)
         self.assertIn("gcc verified initial C", p.stdout)
 
     def test_direct_seed(self):
         p = sp.run([sys.executable, "-S", LIB / "profile_seed.py", "--direct-copies", "--smoke"],
                    text=True, capture_output=True, timeout=300)
         self.assertEqual(p.returncode, 0, p.stderr)
-        self.assertIn("gcc matched 1511", p.stdout)
+        self.assertIn("gcc matched 1528", p.stdout)
         self.assertIn("gcc added 0 0", p.stdout)
-        self.assertIn("gcc generator 1511 950 950", p.stdout)
+        self.assertIn("gcc generator 1528 960 960", p.stdout)
         self.assertIn("gcc verified initial C", p.stdout)

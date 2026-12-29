@@ -1,7 +1,8 @@
-"""Compile a private B4 checker with the Python front end, without rebuilding a kit."""
+"""Compile the shared B4 checker with the Python front end, without rebuilding a kit."""
 
 import json
 from pathlib import Path
+import shutil
 import subprocess as sp
 from tempfile import TemporaryDirectory
 from unittest import TestCase
@@ -14,20 +15,19 @@ class LoanAction(TestCase):
     def test_action_order(self):
         with TemporaryDirectory() as work:
             folder = Path(work)
-            staged = folder / "test sources"
-            sp.run(["bash", "stage_loan.sh", staged], cwd=LIB, check=True, timeout=30)
-            source = staged / "bootstrap"
             script = """
                 source ./owner_sources.sh
                 owner_sources "$1"
                 source ./array_sources.sh
                 array_sources "$1" owner
             """
-            sp.run(["bash", "-euc", script, "stage", folder], cwd=source, check=True, timeout=30)
+            sp.run(["bash", "-euc", script, "stage", folder], cwd=LIB, check=True, timeout=30)
             raw = (folder / "check.nova").read_text()
-            (source / "lexer.c").write_text(Compiler(raw).build(library=True))
+            for name in ("native_check_driver.c", "probe_arrays.h", "emit_diagnostics.h", "bridge.c"):
+                shutil.copyfile(LIB / name, folder / name)
+            (folder / "lexer.c").write_text(Compiler(raw).build(library=True))
             sp.run(["cc", "-std=c11", "-O0", "-pedantic-errors", "native_check_driver.c",
-                    "-o", "check"], cwd=source, check=True, timeout=60)
+                    "-o", "check"], cwd=folder, check=True, timeout=60)
             prefix = ("// Заём\r\n"
                       "fn take(a:&mut Array<usize>,v:usize)->usize{return v}\r\n"
                       "fn bump(a:&mut Array<usize>)->usize{a.push(0)\r\nreturn a.len}\r\n"
@@ -42,7 +42,7 @@ class LoanAction(TestCase):
             ):
                 with self.subTest(marked=marked):
                     text = prefix + marked.replace("@", "") + "\r\n}\r\n"
-                    p = sp.run([source / "check"], input=text.encode(), capture_output=True, timeout=10)
+                    p = sp.run([folder / "check"], input=text.encode(), capture_output=True, timeout=10)
                     self.assertFalse(p.stdout)
                     if "@" not in marked:
                         Compiler(text).build(library=True)
