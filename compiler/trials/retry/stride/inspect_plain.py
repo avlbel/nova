@@ -10,7 +10,7 @@ from plain import HERE, NAME, augmented, p, refs
 import trace as tr
 
 
-def collect(root, raw, known, cc, b, name):
+def collect(root, raw, known, cc, b, name, *, detail=False):
     data = raw[b,name].encode()
     obj, _ = p.build_cost.compile_object(root,cc,data)
     record = known["batch",cc,b,name]
@@ -42,10 +42,15 @@ def collect(root, raw, known, cc, b, name):
     assert prefix
     edges = list(sites("fn_batch"))
     calls = Counter(label for _,op,label in edges if op in tr.CALL)
-    return dict(block=b,cc=cc,name=name,object=obj,adapter=adapter,
+    result = dict(block=b,cc=cc,name=name,object=obj,adapter=adapter,
                 owner_bytes=sizes[owner],entry=prefix,edges=edges,calls=calls,
                 separate_slow=[(label,sizes[names[label]]) for label in sorted(names)
                                if label.startswith("stride_slow_")])
+    if detail:
+        ops = [op for _,op,_ in groups[owner]]
+        result.update(mnemonics=p.speed.digest(" ".join(ops).encode()),
+                      instructions=len(ops),text=record["text"])
+    return result
 
 
 if __name__=="__main__":
