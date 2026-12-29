@@ -78,3 +78,42 @@ class ReceiverPath(TestCase):
                     self.assertEqual((p.returncode, p.stdout), (2, b""))
                     self.assertEqual(json.loads(p.stderr), dict(code="B4_BORROW", reason="overlap",
                                                                pos="3:30", span=[147, 148]))
+
+    def test_pair_positions(self):
+        import sys
+        sp.run([sys.executable, "-BS", "-c", """
+import receiver_path_order as trial
+from unittest.mock import patch
+
+def simulate(b, second=80, peak=100):
+    # All second launches are faster by the same fraction in both variants.
+    t = {"A": 100, "B": b}
+    raw = {"A": 100, "B": peak}
+    pairs = {x+y: (t[x], t[y]*second//100, raw[x], raw[y]) for x, y in trial.ORDERS}
+    with patch.object(trial, "ROUNDS", 4):
+        rows = [trial.FIELDS] + [list(map(str, (*k, *pairs[k[-1]]))) for k in trial.schedule(12)]
+        data = trial.decode(iter(rows), 12)
+        for corrupt in (rows[:-1], [rows[0], rows[2], rows[1], *rows[3:]]):
+            try:
+                trial.decode(iter(corrupt), 12)
+            except (ValueError, AssertionError):
+                pass
+            else:
+                raise AssertionError("corrupt schedule")
+    return trial.stats(data["check", "owner-clang"])
+
+s = simulate(100)
+assert s["AB"] == s["AA"] == s["BB"] == 0.8 and s["BA"] == 1.25
+assert s["matched1"] == s["matched2"] == s["self1"] == s["self2"] == 1
+assert s["A_ns"] == s["B_ns"] == 90 and s["ratio_below1"] == 4
+assert trial.repeated([s, s]) == ("-", "lower")
+slow = simulate(120, 110)
+assert trial.repeated([slow, slow]) == ("1,2", "higher")
+assert trial.repeated([slow, s]) == ("-", "-")
+edge = simulate(110, 100, 110)
+assert trial.flags(edge) == "-"
+assert trial.repeated([edge, slow]) == ("-", "-")
+assert trial.flags(simulate(100, 100, 111)) == "RSS"
+assert trial.flags(simulate(100, 100, 0)) == "RSS"
+assert trial.response("sixteen", "B")[1] == trial.response("emit", "B")[2]*16
+"""], cwd=Path(__file__).parent / "bootstrap", check=True, timeout=30)
