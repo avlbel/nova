@@ -1,0 +1,5 @@
+cc build fast_ok fast_trap slow_ok slow_trap
+gcc O3 3 7 1 18
+gcc ASan+UBSan 3 7 1 18
+clang O3 3 7 1 18
+clang ASan+UBSan 3 7 1 18

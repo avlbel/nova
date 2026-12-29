@@ -73,6 +73,54 @@ class Prefix(unittest.TestCase):
         self.assertIsNone(q.duplicate(text.replace("i = i + 1","i = i + 2"),"scan"))
 
 
+class Evidence(unittest.TestCase):
+    def test_paired_names(self):
+        from prefix_probe import paired
+        self.assertEqual(paired("cold_slot_m"),"cold_slot_m")
+        self.assertEqual(paired("slot_m|cold_slot_m"),"slot_m")
+        self.assertEqual(paired("cold_slot_m.part.2|fn_m|slot_m.part.2"),"fn_m|slot_m.part.2")
+        self.assertEqual(paired("cold_slot_m.part.2|slot_m.part.1"),"cold_slot_m.part.2|slot_m.part.1")
+
+    def test_gates(self):
+        import prefix_probe as report
+        body = dict(entry=["push"],edges=[],mnemonics="hash",owner_bytes=1)
+        rows = {k:dict(**body,stock=100,text=150,cold=body) for k in report.schedule()}
+        def decision():
+            return list(report.summary(rows))[-1]["proceed"]
+        self.assertTrue(decision())
+        key = ("clang",5,"prefix")
+        row = rows[key]
+        row["text"] = 151
+        self.assertFalse(decision())
+        row["text"] = 150
+        row["edges"] = [(1,"call","cold_slot_a")]
+        rows["clang",5,"plain"]["edges"] = [(1,"call","slot_a")]
+        verdict = list(report.summary(rows))[-1]
+        self.assertEqual(verdict["matches"]["plain"],12)
+        self.assertEqual(verdict["matches"]["strict"],11)
+        self.assertFalse(verdict["proceed"])
+        del rows[key]
+        with self.assertRaises(AssertionError):
+            decision()
+
+    def test_damage(self):
+        from copy import deepcopy
+        import json
+        import prefix_probe as report
+        root = report.HERE
+        raw = json.loads((root/"prefix-results"/"objects.jsonl").read_text().splitlines()[0])
+        report.validate(raw,raw)
+        for key,value in (("adapter",[]),("calls",{}),("edges",[]),("object","x"),
+                          ("separate_slow",[["not-slow",4]]),("mnemonics","x")):
+            with self.subTest(key=key),self.assertRaises(AssertionError):
+                report.validate(dict(raw,**{key:value}),raw)
+        for key,value in (("entry",[]),("instructions",0),("edges",[[0,"call","?bad"]])):
+            changed = deepcopy(raw)
+            changed["cold"][key] = value
+            with self.assertRaises(AssertionError):
+                report.validate(changed,raw)
+
+
 if __name__=="__main__":
     if not __debug__:
         raise SystemExit("keep assertions")
