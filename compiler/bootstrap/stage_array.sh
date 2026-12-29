@@ -8,12 +8,13 @@ cd "$(dirname -- "$0")"
 mkdir "$out/bootstrap"
 cp ../runtime01.h "$out/"
 cp ./*.sh ./*.nova ./*.c ./*.h "$out/bootstrap/"
+# Reproduce the original private choice with the same collector.
 awk '
-    { print }
-    /^    "\$\{profile\}_sources" "\$work"$/ {
-        print "    source ./array_sources.sh"
-        print "    array_sources \"$work\" \"$profile\""
+    /^    local shrink=\$\{10:-\}$/ {
+        print "    local shrink=on"
         seen++
+        next
     }
+    { print }
     END { if (seen!=1) exit 2 }
 ' variant_chain.sh > "$out/bootstrap/variant_chain.sh"

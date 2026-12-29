@@ -57,10 +57,12 @@
 При отдельной пересборке пакетной команды из такого комплекта укажите
 --split-check перед --local и --brief. Оба режима сохраняют диагностику.
 
-В [частной сборке для Array<usize>](bootstrap/ARRAY_CHANGE.md)
-доступны операторы remove и truncate. Пример сборки с уже полученным
-base, входным scores и ограничением ёмкости приведён в отчёте.
-Штатный путь B4 в этом опыте не менялся.
+Для remove и truncate изменяемого `Array<usize>` в B4 укажите
+[--array-shrink](bootstrap/ARRAY_INSTALL.md) при установке owner или
+counter. Из bootstrap выполните
+`bash build_b4.sh --profile owner --array-shrink --with-series "$out/owner-array"`.
+При отдельной пересборке серии поставьте --array-shrink первым,
+в том числе перед --split-check. Без флага сохраняется прежний профиль.
 
 Из расширенной установки B4 можно [собрать команду для нескольких библиотек](bootstrap/SERIES_CHECK.md) через `bash build_series_check.sh --cc gcc KIT DEST`. Передайте 1–16 путей полученному приложению и проверьте status в каждой строке. Нужен тот же C-компилятор, что и у KIT.
 

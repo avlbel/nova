@@ -2,12 +2,17 @@
 # Standalone experiment. KIT is a trusted owner or counter installation.
 set -euo pipefail
 usage() {
-    echo 'usage: bash build_series_check.sh [--split-check] [--local] [--brief] [--cc gcc|clang] KIT DEST' >&2
+    echo 'usage: bash build_series_check.sh [--array-shrink] [--split-check] [--local] [--brief] [--cc gcc|clang] KIT DEST' >&2
     exit 2
 }
 cc=gcc
 flags=()
 checker=
+shrink=
+if [[ $# -gt 2 && $1 == --array-shrink ]]; then
+    shrink=on
+    shift
+fi
 if [[ $# -gt 2 && $1 == --split-check ]]; then
     checker=split
     shift
@@ -24,7 +29,7 @@ if [[ $# == 4 && $1 == --cc ]]; then
     cc=$2
     shift 2
 fi
-[[ $# == 2 && $1 != --split-check && -n $2 && $2 != -* ]] || usage
+[[ $# == 2 && $1 != --split-check && $1 != --array-shrink && -n $2 && $2 != -* ]] || usage
 [[ $cc == gcc || $cc == clang ]] || usage
 kit=$(realpath -e -- "$1")
 [[ -x $kit/emit && -x $kit/check && -f $kit/prefix.h ]] || usage
@@ -38,6 +43,10 @@ trap 'rm -rf -- "$work"' EXIT
 source ./owner_sources.sh
 # Both profiles share the checker source. The chosen emit compiles it.
 owner_sources "$work"
+if [[ $shrink == on ]]; then
+    source ./array_sources.sh
+    array_sources "$work" owner
+fi
 cmp "$kit/prefix.h" "$work/prefix.h" >&2
 cp native_check_driver.c series_check.c bridge.c probe_arrays.h emit_diagnostics.h "$work/"
 if [[ $checker == split ]]; then

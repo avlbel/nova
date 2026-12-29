@@ -9,10 +9,15 @@
 
 ## Что можно запустить
 
+[--array-shrink](ARRAY_INSTALL.md) добавляет операторы remove и truncate
+у изменяемого `Array<usize>`. Устанавливается с owner или counter.
+У build_series_check.sh для такого комплекта укажите --array-shrink
+первым. Если нужен --split-check, укажите его следующим.
+
 [--split-check](CHECK_SPLIT_INSTALL.md) выбирает две фазы для check
 и для запрошенного через --with-series check-series. Совместим с
 --pack-columns и --split-steps. При самостоятельной сборке
-build_series_check.sh указывать --split-check первым для такого комплекта.
+build_series_check.sh указывать --split-check перед --local и --brief.
 Вариант emit и выбор фаз проверяющего независимы.
 
 При нехватке места в исходнике самого генератора у owner и counter
