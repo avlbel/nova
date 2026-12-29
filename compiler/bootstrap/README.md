@@ -8,6 +8,12 @@
 
 Для списка из 1–16 библиотек — `python3 -S series.py check ../examples/v01/choose.nova ../generalization/tree.nova` или тот же список с inspect. Проверить status в каждой строке. [Установка --guards](INSTALL.md) переносит разрешение имён из if let и while let в парсер на Nova.
 
+Для операторов remove и truncate изменяемого `Array<usize>` доступна
+[установка --array-shrink](ARRAY_INSTALL.md). Из этой папки выполните
+`bash build_b4.sh --profile owner --array-shrink DEST`.
+Для counter замените имя профиля. При отдельной сборке серии укажите
+--array-shrink первым, в том числе перед --split-check.
+
 В owner и counter [--split-check](CHECK_SPLIT_INSTALL.md) при установке
 откладывает запрос графа в check и check-series. Ключ --split-steps
 отдельно управляет emit. Для пакетной команды в комплекте нужен
