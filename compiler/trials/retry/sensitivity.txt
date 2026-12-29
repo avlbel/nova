@@ -1,0 +1,13 @@
+full seconds & in commands 43.149 0.243 pairs 6 errors 1
+rcs seconds & in commands 43.548 0.283 pairs 6 errors 2
+zero seconds & in commands 43.485 0.374 pairs 6 errors 1
+lines seconds & in commands 42.502 0.264 pairs 6 errors 0
+usual rcs all W Q min 35.73 41.33 24.76 24.76
+usual zero all W Q min 36.14 41.52 25.60 25.60
+usual lines all W Q min 29.98 32.67 24.70 24.70
+first rcs all W Q min 35.73 41.25 24.87 24.87
+first zero all W Q min 36.14 42.00 24.61 24.61
+first lines all W Q min 29.98 32.47 25.06 25.06
+skip rcs all W Q min 35.82 41.40 24.87 24.87
+skip zero all W Q min 36.57 41.85 26.20 26.20
+skip lines all W Q min 30.23 32.87 25.06 25.06

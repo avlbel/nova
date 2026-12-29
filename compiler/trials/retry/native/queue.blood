@@ -1,0 +1,122 @@
+namespace fixture
+
+// The sentinel is at key width <= 4096. Job ids never exceed 5000000.
+// A ticket names a particular generation of the job occupying its key.
+@derive(Copy)
+struct Ticket { key: u16 = 0, id: u32 = 0 }
+
+@derive(Copy)
+struct Job {
+    id: u32 = 0
+    prev: u16 = 0
+    next: u16 = 0
+    parent: Ticket = Ticket {}
+}
+
+fn live(q: Vec<Job>, mark: Ticket) -> bool {
+    mark.id != 0 && q[mark.key.to_u64()].id == mark.id
+}
+
+fn detach(mut q: Vec<Job>, key: u64) {
+    let left = q[key].prev
+    let right = q[key].next
+    q[left.to_u64()].next = right
+    q[right.to_u64()].prev = left
+}
+
+fn insert_after(mut q: Vec<Job>, left: u64, key: u64) {
+    let right = q[left].next
+    q[key].prev = left.to_u16()
+    q[key].next = right
+    q[left].next = key.to_u16()
+    q[right.to_u64()].prev = key.to_u16()
+}
+
+fn erase(mut q: Vec<Job>, key: u64) -> u32 {
+    let id = q[key].id
+    if id != 0 {
+        detach(mut q, key)
+        q[key].id = 0
+    }
+    id
+}
+
+fn retry_key(a: u64, b: u64, width: u64) -> u64 {
+    let selector: u64 = SELECTOR
+    if selector == 0 { return a }
+    if selector == 1 { return b }
+    let sum = if selector == 2 { a + b } else { a + 1 }
+    if sum >= width { sum - width } else { sum }
+}
+
+@export("run_trial")
+pub fn run_trial(n: u64, seed: u64, width: u64) -> u64 {
+    let q = Vec.filled(width + 1, Job {})
+    let marks = Vec.filled(width, Ticket {})
+    q[width].prev = width.to_u16()
+    q[width].next = width.to_u16()
+    let hash = 0u64
+    let r = seed
+    for i in 0..n {
+        r = (r * 48271 + 1) % 2147483647
+        let a = ((r.to_u32() >> 3) % width.to_u32()).to_u64()
+        let b = ((r.to_u32() >> 16) % width.to_u32()).to_u64()
+        let op = r % 8
+        let result = 0u32
+        match op {
+            0 | 1 => {
+                if op == 1 || q[a].id == 0 {
+                    let parent = Ticket {}
+                    let left = width
+                    if op == 1 {
+                        let _ = erase(mut q, a)
+                        parent = Ticket { key: b.to_u16(), id: q[b].id }
+                    }
+                    if op == 0 || i % 2 != 0 { left = q[width].prev.to_u64() }
+                    result = (i + 1).to_u32()
+                    q[a].id = result
+                    q[a].parent = parent
+                    insert_after(mut q, left, a)
+                }
+            }
+            2 => { result = erase(mut q, a) }
+            3 => {
+                let key = q[width].next.to_u64()
+                while key != width && live(q, q[key].parent) {
+                    key = q[key].next.to_u64()
+                }
+                if key != width { result = erase(mut q, key) }
+            }
+            4 => {
+                result = q[a].id
+                marks[b] = Ticket { key: a.to_u16(), id: result }
+            }
+            5 | 7 => {
+                let mark = marks[b]
+                if live(q, mark) {
+                    let key = mark.key.to_u64()
+                    if op == 5 {
+                        result = erase(mut q, key)
+                    } else if !live(q, q[key].parent) {
+                        result = mark.id
+                    }
+                }
+                if op == 5 { marks[b] = Ticket {} }
+            }
+            6 => {
+                let key = retry_key(a, b, width)
+                if q[key].id != 0 && !live(q, q[key].parent) {
+                    result = q[key].id
+                    if q[key].next.to_u64() != width {
+                        detach(mut q, key)
+                        let tail = q[width].prev.to_u64()
+                        insert_after(mut q, tail, key)
+                    }
+                }
+            }
+            _ => {}
+        }
+        hash = (hash * MULT + result.to_u64()) % 1000000007
+    }
+    hash
+}

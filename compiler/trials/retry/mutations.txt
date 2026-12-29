@@ -1,0 +1,12 @@
+W 0 7870 7654 {'short': 152, 'strict': 152, 'frozen': 372, 'reset': 1016, 'old_base': 150, 'old_limit': 0}
+W 1 7870 7654 {'short': 152, 'strict': 152, 'frozen': 372, 'reset': 1016, 'old_base': 150, 'old_limit': 0}
+W 2 7870 7654 {'short': 152, 'strict': 152, 'frozen': 372, 'reset': 1016, 'old_base': 150, 'old_limit': 0}
+W 3 7870 7654 {'short': 152, 'strict': 152, 'frozen': 372, 'reset': 1016, 'old_base': 150, 'old_limit': 0}
+W 4 7870 7654 {'short': 152, 'strict': 152, 'frozen': 372, 'reset': 1016, 'old_base': 150, 'old_limit': 0}
+W 5 7870 7654 {'short': 152, 'strict': 152, 'frozen': 372, 'reset': 1016, 'old_base': 150, 'old_limit': 0}
+Q 0 2703 2703 {'no_move': 291, 'blocked5': 2067, 'blocked6': 472, 'blocked7': 2431, 'rebind': 582, 'old_key': 105, 'old_hash': 60}
+Q 1 2703 2703 {'no_move': 189, 'blocked5': 2067, 'blocked6': 770, 'blocked7': 2431, 'rebind': 582, 'old_key': 103, 'old_hash': 60}
+Q 2 2703 2703 {'no_move': 290, 'blocked5': 2067, 'blocked6': 1827, 'blocked7': 2431, 'rebind': 582, 'old_key': 103, 'old_hash': 60}
+Q 3 2703 2703 {'no_move': 291, 'blocked5': 2067, 'blocked6': 472, 'blocked7': 2431, 'rebind': 582, 'old_key': 105, 'old_hash': 60}
+Q 4 2703 2703 {'no_move': 189, 'blocked5': 2067, 'blocked6': 770, 'blocked7': 2431, 'rebind': 582, 'old_key': 103, 'old_hash': 60}
+Q 5 2703 2703 {'no_move': 290, 'blocked5': 2067, 'blocked6': 1827, 'blocked7': 2431, 'rebind': 582, 'old_key': 103, 'old_hash': 60}
