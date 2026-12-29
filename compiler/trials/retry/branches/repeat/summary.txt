@@ -1,0 +1,23 @@
+mode first pre updated correct actions edits errors error_tokens input output tokens extra fixed_base fixed_elseif first_c_110 both_c_110 orders_110 both_c_125 both_c_150 s desk_s without_extra groups_with_extra
+base 16 18 18 18 74 38 2 672 28439 13221 41660 987 16 18 18 18 15 18 18 23.523 1.081 40673 11
+elseif 17 18 18 18 73 37 1 284 28113 12132 40245 369 15 17 18 18 16 18 18 22.866 1.057 39876 4
+all saved 1415 3.3965 without_extra 797 1.9595
+0 saved -133 -1.9547 without_extra -290 -4.4268
+1 saved 1068 13.8828 without_extra 800 10.7744
+2 saved -10 -0.1498 without_extra -17 -0.2584
+3 saved 248 3.654 without_extra 345 5.0832
+4 saved 102 1.4936 without_extra 14 0.2077
+5 saved 140 2.0378 without_extra -55 -0.8347
+first with C 35 changed 4 unique 3
+name base cells pairs min median max worst_order KiB files elf med_bytes med_build_ms
+blood direct 24 720 0.9403 1.0597 1.2183 1.2296 928 6 6 330296.0 3503.84
+cpp direct 24 720 0.8870 0.9806 1.0247 1.0455 1664 6 6 17136.0 403.33
+direct direct 24 720 0.9570 0.9995 1.0293 1.0688 640 6 6 16872.0 144.73
+goose direct 24 720 0.9620 0.9952 1.0132 1.0469 768 6 6 23288.0 355.87
+nova direct 144 4320 0.9234 0.9910 1.0563 1.1313 768 36 36 21200.0 384.75
+nova slots 144 4320 0.8861 0.9916 1.0793 1.1164 768 36 36 21200.0 384.75
+rust direct 24 720 0.9439 0.9772 1.0465 1.0759 1192 6 6 12352592.0 560.19
+slots direct 24 720 0.9388 0.9898 1.0512 1.0849 640 6 6 16872.0 143.81
+zed direct 24 720 3.0804 4.0307 5.0305 5.1163 2236 6 6 5477664.0 517.39
+zigFast direct 24 720 0.9354 0.9805 1.0260 1.0500 640 6 6 16760.0 171.04
+zigSafe direct 24 720 0.9498 1.0166 1.0451 1.0862 640 6 6 16760.0 187.45

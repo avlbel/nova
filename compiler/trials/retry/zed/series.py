@@ -57,7 +57,7 @@ def old():
     return result
 
 
-def zed(exe, task, b):
+def zed(exe, task, b, *, timings=None):
     with TemporaryDirectory() as work:
         root=Path(work)
         flags=["-std=c11","-O3","-march=native"]
@@ -102,6 +102,8 @@ def zed(exe, task, b):
                 (root/"libput.so").rename(dest)
         run("gcc","driver.o","adapter.o","libtmp.a","-o","check","-lm","-ldl","-pthread",*extra)
         (root/"check").rename(exe)
+        if timings is not None:
+            timings.extend(times)
         return dict(sha=digest(exe.read_bytes()), bytes=exe.stat().st_size, build_ns=sum(times),
                     unit_ns=times[0], lib=library)
 

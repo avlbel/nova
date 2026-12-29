@@ -71,7 +71,7 @@ def cells(folder, accepted):
             controls.append(s["ratio"])
         for name in names:
             indexed[task,b,name,a][seed,part] = s
-    assert len(controls) == 48
+    assert len(controls) == len(BASE)*6*len(PARTS)*len(SEEDS)
     # An ELF group also shares its worst RSS observation, including warm-ups.
     shared = defaultdict(int)
     for (task, b, name), elf in builds.items():
