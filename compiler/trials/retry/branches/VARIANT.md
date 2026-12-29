@@ -1,7 +1,7 @@
 # Проверка разбора `else if` в отдельном стенде
 
 [План](PLAN_VARIANT.md) на базе `eca4ba08`. Для повтора в каталоге
-`compiler/trials/retry/elseif` достаточно Python 3.10+.
+`compiler/trials/retry/branches` достаточно Python 3.10+.
 
 ```sh
 python3 -BS verify_variant.py -v

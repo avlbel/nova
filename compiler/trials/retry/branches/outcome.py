@@ -109,7 +109,7 @@ if __name__ == "__main__":
     p = ArgumentParser()
     for key in ("checks","runs","out"):
         p.add_argument(key,type=Path)
-    p.add_argument("--unblinded", nargs="+", default=[], choices=seats())
+    p.add_argument("--unblinded", nargs="+", default=["q13"], choices=seats())
     opt = p.parse_args()
     if not __debug__:
         p.error("keep assertions")
