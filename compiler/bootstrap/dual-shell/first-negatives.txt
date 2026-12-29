@@ -1,0 +1,10 @@
+updates x0 rejected by owner and counter
+updates x2 rejected by owner and counter
+lhs x0 rejected by owner and counter
+lhs x2 rejected by owner and counter
+position x0 rejected by owner and counter
+position x2 rejected by owner and counter
+delimiter x0 rejected by owner and counter
+delimiter x2 rejected by owner and counter
+guard x0 rejected by owner and counter
+guard x2 rejected by owner and counter
