@@ -1,0 +1,21 @@
+usage 2: 7 main, 23 wrong orders and 7 other standalone arguments
+both builders preserved file, directory and dangling link, rejected empty destination
+scalar.nova 2 markers removed and doubled in both builders: 2 before GCC
+locals.nova 4 markers removed and doubled in both builders: 2 before GCC
+emit.nova 4 markers removed and doubled in both builders: 2 before GCC
+3 missing sources in both builders: 1 before GCC
+seed inputs 2 stop 93 and empty 1 at each call
+seed inputs 5 stop 93 and empty 1 at each call
+changed restored, audit and repeat C: 1
+changed check-2.c refused at check-4.c 1
+changed generator-2.c refused at generator-4.c 1
+changed step3 refused at step4 1
+standalone: 3 wrong array modes and 2 wrong check phases refused after single
+standalone: changed prefix.h refused after 0 GCC calls
+standalone: changed check refused after 1 GCC calls
+standalone: refused after emit returned 93
+build_b4.sh late collision preserved, partial GCC outputs discarded: step2 step3 step4 kit/check kit/check-series
+build_series_check.sh late collision preserved, partial GCC outputs discarded: single series
+without array sources: old kit and standalone series recovered edb785673d6b538e6dfdae8fd618abccf8a633d3d3cbde56177d980851c5ba2d
+recovered full kit and standalone series 13a1cf9546eb1c90465ad642b0d3fd6b6e7a963e70c7445ca31daeef8ab50668
+refused 128 recovered 4 statuses [(0, 4), (1, 28), (2, 85), (23, 7), (93, 8)]
