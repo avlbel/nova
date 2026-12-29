@@ -41,7 +41,14 @@ def stage(folder):
     anchor = "    let updates = mode >= 3"
     assert text.count(anchor)==text.count(SITE)==text.count(POSITION)==1
     text = text.replace(anchor,"    var ordered = false\n    var examined = false\n"+anchor)
-    body.write_text(text.replace(SITE,CANDIDATE).replace(POSITION,FINAL))
+    # Base and discard collect locals.nova directly and have no owner helpers.
+    # Only the owner transform (also used by counter) reads the private input.
+    (target/"owner-locals.input").write_text(text.replace(SITE,CANDIDATE).replace(POSITION,FINAL))
+    collector = target/"owner_sources.sh"
+    script = collector.read_text()
+    source = ' locals.nova > "$work/locals.nova"'
+    assert script.count(source) == 1
+    collector.write_text(script.replace(source, ' owner-locals.input > "$work/locals.nova"'))
     # Only the dependency-order guard is shared with the separate receiver study.
     prior = (HERE / "receiver_path.nova").read_text().split("// The prefix consists")[0]
     assert prior.count("fn ")==1 and "fn receiver_order(" in prior
