@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 import array_san
 from receiver_audit import audit, samples
+from receiver_boundary import check_limits
 from receiver_forward import audit as forward
 from receiver_stage import HERE, stage
 
@@ -25,6 +26,7 @@ def run(old, new, tag, split):
             array_san.compile_kit(kit, new, tag, split)
         array_san.exercise(kit)
         forward(old, kit, False)
+        check_limits(old, kit)
         for name, rows in samples():
             if name == "search":
                 continue
