@@ -7,7 +7,7 @@ import subprocess as sp
 from tempfile import TemporaryDirectory
 
 from dual_order import digest, manifests
-from dual_stage import HERE, stage
+from dual_stage import HERE, baseline, stage
 
 
 def sizes(folder, dest):
@@ -16,15 +16,16 @@ def sizes(folder, dest):
 
 
 def collect(root, kit):
+    original = baseline(root/"base")
     current = stage(root/"private")
     previous = current.parent/"shared"
     shutil.copytree(current, previous)
     # Before isolation the transformed file was also used by base/discard.
     (previous/"owner-locals.input").replace(previous/"locals.nova")
-    shutil.copyfile(HERE/"owner_sources.sh", previous/"owner_sources.sh")
+    shutil.copyfile(original/"owner_sources.sh", previous/"owner_sources.sh")
     a, b, c = root/"installed", root/"prior", root/"now"
     before, broken, after = [sizes(path, dest) for path,dest in
-                             ((HERE,a), (previous,b), (current,c))]
+                             ((original,a), (previous,b), (current,c))]
     assert before.splitlines()[:2] == after.splitlines()[:2]
     assert broken.splitlines()[2:] == after.splitlines()[2:]
     for name in ("owner","counter"):

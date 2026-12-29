@@ -43,6 +43,7 @@ if __name__ == "__main__":
     action = p.add_mutually_exclusive_group(required=True)
     action.add_argument("--release", type=Path, nargs=2, metavar=("PREVIOUS","OUT"))
     action.add_argument("--reissue", type=Path, metavar="OUT")
+    action.add_argument("--verify", type=Path, metavar="MATRIX")
     p.add_argument("--jobs", type=int, choices=range(1,5), default=1)
     args = p.parse_args()
     if not __debug__:
@@ -53,5 +54,7 @@ if __name__ == "__main__":
             p.error("use a fresh directory outside the checkout")
         new.mkdir()
         release((old,new),args.jobs)
+    elif args.verify:
+        loan_install.validate(matrices(DATA)[1], json.loads(args.verify.read_bytes()))
     else:
         reissue(args.reissue.resolve(strict=True),args.jobs)

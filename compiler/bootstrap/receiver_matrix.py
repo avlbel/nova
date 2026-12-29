@@ -8,7 +8,7 @@ from tempfile import TemporaryDirectory
 
 from array_build import TAGS, TOOLS, build
 from loan_kits import manifest
-from receiver_stage import HERE, stage
+from receiver_stage import HERE, baseline as original, stage
 
 
 def baseline(kits):
@@ -20,12 +20,14 @@ def baseline(kits):
         assert ref["manifest"] == files["SHA256SUMS"] and ref["emit"] == files["emit"]
 
 
-def run(kits, root, jobs, *, unchanged=False):
+def run(kits, root, jobs, *, unchanged=False, historical=False):
     baseline(kits)
     root.mkdir()
     with TemporaryDirectory() as work:
         tmp = Path(work)
-        staged = HERE if unchanged else stage(tmp / "private tree")
+        assert not (historical and unchanged)
+        transform = original if historical else stage
+        staged = HERE if unchanged else transform(tmp / "private tree")
         tools = tmp / "bin"
         tools.mkdir()
         for name in TOOLS.split():
@@ -56,5 +58,5 @@ if __name__ == "__main__":
     args = p.parse_args()
     if not __debug__:
         p.error("keep assertions")
-    data = run(args.kits.resolve(), args.out.resolve(), args.jobs, unchanged=args.base)
+    data = run(args.kits.resolve(), args.out.resolve(), args.jobs, historical=args.base)
     print(json.dumps(data, sort_keys=True, indent=1))

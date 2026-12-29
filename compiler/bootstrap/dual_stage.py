@@ -1,5 +1,6 @@
 """Stage the private assignment diagnostic in a separate directory. Keep source files intact."""
 from argparse import ArgumentParser
+from hashlib import sha256
 from pathlib import Path
 import shutil
 
@@ -28,7 +29,7 @@ FINAL = """                if row.kind == 15 {
                 }"""
 
 
-def stage(folder):
+def baseline(folder):
     folder.mkdir()
     target = folder / "bootstrap"
     target.mkdir()
@@ -36,6 +37,15 @@ def stage(folder):
     for suffix in ("*.sh","*.c","*.h","*.nova"):
         for path in HERE.glob(suffix):
             shutil.copyfile(path,target/path.name)
+    # Preserve the input of the two historical transforms after installation.
+    before = (HERE / "dual-shell/before.sh").read_bytes()
+    assert sha256(before).hexdigest() == "48a7a3a7311a6e8b858b605082884af9e5676c8f930e6489d7c0e1d64e6a6bf7"
+    (target/"owner_sources.sh").write_bytes(before)
+    return target
+
+
+def stage(folder):
+    target = baseline(folder)
     body = target/"locals.nova"
     text = body.read_text()
     anchor = "    let updates = mode >= 3"

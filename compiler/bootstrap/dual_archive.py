@@ -1,6 +1,8 @@
 """Apply the private stage to an extracted tree and rerun the installed acceptance."""
 from argparse import ArgumentParser
+from hashlib import sha256
 from itertools import product
+import runpy
 from pathlib import Path
 import shutil
 from tempfile import TemporaryDirectory
@@ -10,7 +12,6 @@ from check_install_archive import extract, snapshot
 from dual_check import matrices, DATA
 from dual_cases import cases, L
 from dual_cost import extra
-import dual_stage
 import loan_install_archive as installed
 from loan_kits import manifest
 from loan_order_oracle import message
@@ -27,10 +28,10 @@ def private_tree(revision, dest, patterns):
     boot = dest/"compiler/bootstrap"
     with TemporaryDirectory() as work:
         tmp = Path(work)
-        extract(revision, tmp, ["bootstrap/dual_stage.py"])
-        assert (tmp/"compiler/bootstrap/dual_stage.py").read_bytes() == Path(dual_stage.__file__).read_bytes()
-        with patch.object(dual_stage, "HERE", boot):
-            staged = dual_stage.stage(tmp/"changed")
+        extract(revision, tmp, [*patterns, "bootstrap/dual_stage.py"])
+        script = tmp/"compiler/bootstrap/dual_stage.py"
+        assert sha256(script.read_bytes()).hexdigest() == "215ebe61ebe61c1b43aad64ef59221d991cfd5915dcc14e5c7fc5036b2eab67d"
+        staged = runpy.run_path(str(script))["stage"](tmp/"changed")
         for path in staged.iterdir():
             if not (boot/path.name).exists() or (boot/path.name).read_bytes() != path.read_bytes():
                 assert path.name in ("owner-locals.input","owner.nova","owner_sources.sh")
@@ -80,9 +81,11 @@ def groups(root, source, data, costs):
 if __name__ == "__main__":
     p = ArgumentParser(description=__doc__)
     p.add_argument("kits", type=Path)
+    p.add_argument("--installed", metavar="REV", help="use an unmodified trusted checkout archive")
     args = p.parse_args()
     if not __debug__:
         p.error("keep assertions")
     with TemporaryDirectory() as work:
-        with patch.multiple(installed, extract=private_tree, references=references, groups=groups):
-            installed.verify(Path(work), args.kits.resolve(strict=True), REV)
+        options = {} if args.installed else {"extract": private_tree}
+        with patch.multiple(installed, references=references, groups=groups, **options):
+            installed.verify(Path(work), args.kits.resolve(strict=True), args.installed or REV)
