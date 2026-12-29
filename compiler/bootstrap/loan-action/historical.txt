@@ -1,0 +1,9 @@
+diagnostics 242 {'E_SYNTAX': 11, 'E_RANGE_TYPE': 3, 'B4_PROFILE': 8, 'B4_CYCLE': 1, 'B4_CHECK': 2, 'B4_EMIT': 1, 'B4_INPUT': 2, 'ok': 85, 'B4_BORROW': 129} 8561feec5cc759a5c16b3f686288db29fbe072badec8caebe739e858913044b7
+verified 242 including overlaps 129 series groups per kit 16 compared C True
+ordered C hashes 2402a9653b1944fb01a63e85924753cc2f083b0ba390b53f1f5cfc25355dfe3b
+ordered 764 {('inner0', False): 153, ('outer0', False): 153, ('inner1', True): 174, ('outer1', True): 174, ('inner2', True): 48, ('outer2', True): 48, ('nested', True): 5, ('nested', False): 1, ('field', True): 6, ('field', False): 2}
+previous mismatches 0
+source, expectation, C a334e99f810a804345354fb8d1b08cffd4292259d02327878f6ed49103fb90cf
+mixed 31 {'ordered': 12, 'borrow then type': 5, 'different priorities': 8, 'type first': 3, 'name first': 1, 'profile': 2} changed {'ordered': 9, 'borrow then type': 5, 'different priorities': 2}
+71 {'ok': 30, 'body': 31, 'type_mismatch': 5, 'unknown_variable': 2, 'string_field': 1, 'signature': 2} outside B0 3 E_TYPE 27
+C and diagnostics b4eac0aa9ca3dc2727d7d8f61cfea6354e985a78c94efaf5a9c45b9f8d556a27

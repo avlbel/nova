@@ -1,0 +1,8 @@
+base 126664	base 127557
+discard 127293	discard 128186
+owner 116575	owner 117351
+owner-shrink 119395 99151	owner-shrink 120171 100044
+owner-shrink-split 122399 99603	owner-shrink-split 123175 100496
+counter 118282	counter 119058
+counter-shrink 121102 99151	counter-shrink 121878 100044
+counter-shrink-split 124106 99603	counter-shrink-split 124882 100496
