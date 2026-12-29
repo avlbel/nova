@@ -1,0 +1,6 @@
+fn f(){
+let x=false+1
+var a=Array<usize>()
+var b=Array<usize>()
+var c=Array<usize>()
+}

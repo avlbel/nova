@@ -1,0 +1,6 @@
+fn f(x:bool){
+if x {
+var a=Array<usize>()
+}
+var b=Array<usize>()
+}

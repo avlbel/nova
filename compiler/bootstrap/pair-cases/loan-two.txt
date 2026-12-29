@@ -1,0 +1,6 @@
+fn t(a:&mut Array<usize>,v:usize)->usize{return v}
+fn f(){
+var a=Array<usize>()
+var b=Array<usize>()
+a[t(&mut a,0)]=t(&mut b,b.len)
+}

@@ -1,0 +1,18 @@
+source pair bcdbee3f18071b8eb7be23e015d1daccd532137a40af81c008bfa930174dcb19
+unit pair b4 4937c0550cf85722d972dfd554ec75bb00230740570465e318a73f98de2a8e63
+unit pair python 17697902b5ab5b7d8ba68c86b056b3d27baa7b18156789eda66ac7e29591c2f2
+unit pair ir d98c069a8f4bf21b3cb532cc14d456fc9e4baa0f4feae7c362ca4dca29c351c4
+per build pair 1 {'6:17: Nova trap: overflow': 2, '6:9: Nova trap: stack capacity': 3, 'ok': 4}
+per build pair 4 {'6:17: Nova trap: overflow': 2, '6:9: Nova trap: stack capacity': 3, 'ok': 4}
+per build pair 251 {'6:17: Nova trap: overflow': 2, '6:9: Nova trap: stack capacity': 3, 'ok': 4}
+verified pair 72 builds 648 runs 360 traps
+source lines 3bdf9300c45cc338556ac30747aba8d823e50873e4528e15aa2bcc0964546e1e
+unit lines b4 9aa01e570c5fc1f7f80de1e33451a403bc98ee4cdfc3c5d08b0d45cec77d3831
+unit lines python 00684b7e8498381f6ad238441888e245161b3daeca350fb780fe3ac81d552187
+unit lines ir e5f513877be149bf01ca3f7b775341f75924ede9620a190ec0d49e17dbb7272e
+per build lines 1 {'12:17: Nova trap: stack capacity': 9, '12:33: Nova trap: overflow': 1, '15:13: Nova trap: stack capacity': 1, '9:25: Nova trap: overflow': 2, 'ok': 1}
+per build lines 11 {'12:17: Nova trap: stack capacity': 10, '12:33: Nova trap: overflow': 1, '9:25: Nova trap: overflow': 2, 'ok': 1}
+per build lines 12 {'12:17: Nova trap: stack capacity': 5, '12:33: Nova trap: overflow': 2, '9:25: Nova trap: overflow': 2, 'ok': 5}
+per build lines 19 {'12:17: Nova trap: stack capacity': 5, '12:33: Nova trap: overflow': 2, '9:25: Nova trap: overflow': 2, 'ok': 5}
+per build lines 20 {'12:17: Nova trap: stack capacity': 2, '12:33: Nova trap: overflow': 2, '9:25: Nova trap: overflow': 2, 'ok': 8}
+verified lines 120 builds 1680 runs 1200 traps

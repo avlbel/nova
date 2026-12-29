@@ -1,0 +1,7 @@
+fn branch(x:bool)->usize{
+if x {return 1} else {
+var a=Array<usize>()
+var b=Array<usize>()
+return a.len+b.len
+}
+}

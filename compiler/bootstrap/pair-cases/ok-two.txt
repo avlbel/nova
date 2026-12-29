@@ -1,0 +1,8 @@
+fn pair(x:usize)->usize{
+var a=Array<usize>()
+a.push(x)
+if x==0 {return a[0]}
+var b=Array<usize>()
+b.push(a[0])
+return a.len+b[0]
+}

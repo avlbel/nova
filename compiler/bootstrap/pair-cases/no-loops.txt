@@ -1,0 +1,10 @@
+fn f(){
+loop {
+var a=Array<usize>()
+break
+}
+loop {
+var b=Array<usize>()
+break
+}
+}

@@ -1,0 +1,5 @@
+fn prior()->usize{
+var a=Array<usize>()
+a.push(7)
+return a[0]
+}

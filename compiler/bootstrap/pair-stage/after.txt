@@ -1,0 +1,48 @@
+// No recursion, no callbacks, one live iteration per site. Keep a distinct
+// bounded data stack per declaration. Re-enter only after leaving its frame.
+fn owner_storage(nodes: &Array<Expr>, local: &Array<usize>,
+                 out: &mut Array<usize>, cap: usize) -> bool {
+    var count: usize = 0
+    var i: usize = 0
+    while i < nodes.len {
+        if nodes[i].kind == 7 { count = count + 1 }
+        i = i + 1
+    }
+    if count == 0 { return true }
+    if local[1] == 0 {
+        if !append_c(&mut out, cap, "typedef struct {NFrame frame;size_t len;size_t *data;} Array_0_usize;\n") { return false }
+    }
+    return (append_c(&mut out, cap, "_Static_assert(NOVA_LIMIT(size_t)>0 && NOVA_LIMIT(size_t)<=UINT32_MAX,\"invalid data stack capacity\");\nstatic NStack lanes_Array_0_usize[") &&
+        decimal_c(&mut out, cap, count) &&
+        append_c(&mut out, cap, "];\nstatic Array_0_usize open_owner(size_t i,const char *site){\nNOVA_STORAGE(size_t,") &&
+        decimal_c(&mut out, cap, count) &&
+        append_c(&mut out, cap, ",NOVA_LIMIT(size_t))\nNStack *s=&lanes_Array_0_usize[i];\nreserve_stack(s,NOVA_BASE(i),NOVA_LIMIT(size_t),sizeof(size_t),site);\ncheck(!s->depth && !s->top,\"covered stack frame\",site);\nArray_0_usize a={enter_frame(s),0,s->data};\nreturn a;\n}\n"))
+}
+
+fn owner_open(index: usize, variable: usize, site: Token, paired: bool,
+              out: &mut Array<usize>, cap: usize) -> bool {
+    return (append_c(&mut out, cap, "Array_0_usize owner") &&
+        (!paired || append_c(&mut out, cap, "2")) && append_c(&mut out, cap, "=open_owner(") &&
+        decimal_c(&mut out, cap, index) && location_c(site, &mut out, cap) &&
+        append_c(&mut out, cap, ";\nArray_0_usize *") && variable_c(&mut out, cap, variable) &&
+        append_c(&mut out, cap, "=&owner") && (!paired || append_c(&mut out, cap, "2")) &&
+        append_c(&mut out, cap, ";\n"))
+}
+
+fn owner_close(paired: bool, out: &mut Array<usize>, cap: usize) -> bool {
+    if paired && !append_c(&mut out, cap, "leave_frame(&owner2.frame);\n") { return false }
+    return append_c(&mut out, cap, "leave_frame(&owner.frame);\n")
+}
+
+// A loop exit crosses any intervening if scopes and the loop itself. The
+// owner's scope is encoded as parent+1 (1 for function scope, 0 for absent).
+fn owner_exits(stmts: &Array<Stmt>, local: &Array<usize>, parent: usize, scope: usize) -> bool {
+    var p = parent
+    while p != 0 {
+        if p + 1 == scope { return true }
+        let s = stmts[p - 1]
+        if s.kind != 5 { return false }
+        p = local[s.at]
+    }
+    return false
+}
