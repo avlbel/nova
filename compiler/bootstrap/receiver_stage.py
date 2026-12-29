@@ -11,11 +11,25 @@ DELAYED = """                decision = verdict(15, push_site - 1, 0, 0)
             }
             if decision.kind == 15 && mode == 13 && extended && s.kind == 10 && end + 1 == s.one {
                 if end - ni <= 256 && nodes[end - 1].kind != 8 {
-                    decision.at = receiver_site(text, &tokens, &nodes, &targets, &local, &heads,
-                                                &types, &info, ni - 2, end, decision.at)
+                    decision.detail = receiver_site(text, &tokens, &nodes, &targets, &local, &heads,
+                                                &types, &info, ni - 2, end, decision.at) + 1
                 }
             }
             if decision.kind != 1 { return decision }"""
+
+
+POSITION = "                if row.kind == 15 { row.at = nodes[row.at].at }"
+ORDERED = """                if row.kind == 15 {
+                    if row.detail != 0 && row.detail != row.at + 1 {
+                        if !examined {
+                            ordered = receiver_order(&targets)
+                            examined = true
+                        }
+                        if ordered { row.at = row.detail - 1 }
+                    }
+                    row.detail = 0
+                    row.at = nodes[row.at].at
+                }"""
 
 
 def stage(folder):
@@ -30,7 +44,10 @@ def stage(folder):
     body = target / "locals.nova"
     text = body.read_text()
     assert text.count(SITE) == 1
-    body.write_text(text.replace(SITE, DELAYED))
+    anchor = "    let updates = mode >= 3"
+    assert text.count(anchor) == text.count(POSITION) == 1
+    text = text.replace(anchor, "    var ordered = false\n    var examined = false\n" + anchor)
+    body.write_text(text.replace(SITE, DELAYED).replace(POSITION, ORDERED))
     with (target / "array_method.nova").open("a") as out:
         out.write("\n" + (HERE / "receiver_path.nova").read_text())
     return target

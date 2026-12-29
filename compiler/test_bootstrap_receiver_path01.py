@@ -65,3 +65,16 @@ class ReceiverPath(TestCase):
                     self.assertEqual(p.returncode, 2)
                     self.assertEqual(json.loads(p.stderr), dict(code="B4_BORROW", reason="overlap",
                                                                pos=pos, span=[start, start + 1]))
+
+            # A later callee can fail first in Python. Preserve the earlier B4
+            # coordinate even if the callee is changed back to a valid one.
+            from bootstrap.receiver_forward import cases
+            for name, raw, expected in cases():
+                with self.subTest(dependency=name, expected=expected):
+                    with self.assertRaises(Error) as err:
+                        Compiler(raw.decode()).build(library=True)
+                    self.assertEqual(err.exception.code, expected)
+                    p = sp.run([folder / "check"], input=raw, capture_output=True, timeout=10)
+                    self.assertEqual((p.returncode, p.stdout), (2, b""))
+                    self.assertEqual(json.loads(p.stderr), dict(code="B4_BORROW", reason="overlap",
+                                                               pos="3:30", span=[147, 148]))

@@ -5,10 +5,6 @@ from argparse import ArgumentParser
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-from array_front import Compiler, Error
-from loan_mixed import series
-from loan_search import check_one
-
 
 def cases():
     common = ("fn t(a:&mut Array<usize>,v:usize)->usize{return v}\n"
@@ -23,6 +19,9 @@ def cases():
 
 
 def audit(old, new, first):
+    from array_front import Compiler, Error
+    from loan_mixed import series
+    from loan_search import check_one
     with TemporaryDirectory() as work:
         paths = []
         grid = list(cases())
