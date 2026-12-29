@@ -84,16 +84,21 @@ check_split_sources "$1" split
     return [check, probe, packed, raw, packed]
 
 
-def verify(root, a, b, refs=None):
+def verify(root, a, b, refs=None, *, dual=False):
+    assert refs is None or not dual
     old, plain, split = a / TAG, b / TAG, b / (TAG + "-e1c1p1")
     before = {kit: contents(kit) for kit in (old, plain, split)}
-    if refs is None:
+    if refs is None and not dual:
         previous = json.loads((HERE / "check-install-results/matrix.json").read_text())
         manifest, = [r["manifest"] for r in previous if r["tag"] == TAG and r["options"] == [SERIES]]
         matrix = json.loads((HERE / "array-change/matrix.json").read_text())[TAG]
     else:
-        from loan_install import references
-        data = references(refs)
+        if dual:
+            from dual_check import DATA, matrices
+            data = matrices(DATA)[1]
+        else:
+            from loan_install import references
+            data = references(refs)
         manifest = data["B-plain"][TAG]["e0c0p0"]["SHA256SUMS"][1]
         matrix = data["B"][TAG]
     assert before[old]["SHA256SUMS"][0] == manifest
@@ -263,9 +268,11 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("a", type=Path)
     parser.add_argument("b", type=Path)
-    parser.add_argument("--loan-refs", type=Path, help="use independent post-integration refs.json")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--dual", action="store_true", help="use dual-site manifests")
+    group.add_argument("--loan-refs", type=Path, help="use independent post-integration refs.json")
     args = parser.parse_args()
     if not __debug__:
         parser.error("keep assertions")
     with TemporaryDirectory() as work:
-        verify(Path(work), args.a.resolve(strict=True), args.b.resolve(strict=True), args.loan_refs)
+        verify(Path(work), args.a.resolve(strict=True), args.b.resolve(strict=True), args.loan_refs, dual=args.dual)
