@@ -1,0 +1,3 @@
+batch {'batch': {'apply_event': (3619, 5)}} 34600 55174
+generate {'generate': {'apply_event': (3619, 5)}} 34746 55320
+exports 26 cases 325 words 13650
