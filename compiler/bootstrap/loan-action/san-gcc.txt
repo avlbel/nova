@@ -1,0 +1,7 @@
+remove bytes 39 body 299 default 1504
+remove bytes 96027 body 1504036 default 3073120
+truncate bytes 41 body 239 default 1568
+truncate bytes 112027 body 965590 default 3585120
+array-shrink True cases 271 {'success': 65, 'aligned': 72, 'corrected': 18, 'other': 116}
+source, A error/C, B error/C 1ab2fe50b9aaefbaddf9a8d7538668da9f7fac56e74ea98cc73e3a1a8bd9e977
+owner gcc split False instrumented commands 3 leaks on

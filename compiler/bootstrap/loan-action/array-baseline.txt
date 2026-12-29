@@ -1,0 +1,5 @@
+cases 271 {'argument': 26, 'parentheses': 12, 'field': 2, 'names': 4, 'local': 4, 'loop': 2, 'reborrow': 2, 'released': 8, 'ordered': 52, 'overlap': 18, 'base-site': 4, 'index-site': 8, 'type': 24, 'form': 30, 'call': 12, 'syntax': 4, 'scope': 10, 'unsupported': 8, 'outside': 16, 'mixed': 14, 'control': 5, 'push-site': 6}
+Python {'ok': 81, 'E_BORROW': 102, 'E_TYPE': 64, 'E_UNKNOWN': 14, 'E_SYNTAX': 4, 'E_MUT': 4, 'E_MOVE': 2}
+A {'body': 252, 'name': 2, 'right_paren': 2, 'shadow': 2, 'signature': 2, 'ok': 5, 'overlap': 6}
+B {'ok': 65, 'overlap': 96, 'type_mismatch': 20, 'integer_literal': 2, 'unknown_variable': 4, 'body': 76, 'name': 2, 'right_paren': 2, 'shadow': 2, 'signature': 2}
+source, A error/C, B error/C e4e2c5b8ff6dd9f9e3376334a88049fc52f23c77b7a3f922369e9d5ab59ff691

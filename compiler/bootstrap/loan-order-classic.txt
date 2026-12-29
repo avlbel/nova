@@ -1,0 +1,14 @@
+pair {'cases': 288, 'ok': 78, 'multiple': 132, 'borrow': 210, 'changed': 57}
+push {'cases': 44, 'ok': 8, 'multiple': 24, 'borrow': 36, 'changed': 10}
+field {'cases': 160, 'ok': 40, 'multiple': 60, 'borrow': 120, 'changed': 95}
+unary {'cases': 4, 'ok': 0, 'multiple': 0, 'borrow': 4, 'changed': 4}
+both-sides {'cases': 1, 'ok': 0, 'multiple': 1, 'borrow': 1, 'changed': 0}
+nodes-255 {'cases': 2, 'ok': 1, 'multiple': 0, 'borrow': 1, 'changed': 1}
+nodes-256 {'cases': 2, 'ok': 1, 'multiple': 0, 'borrow': 1, 'changed': 1}
+nodes-257 {'cases': 2, 'ok': 0, 'multiple': 0, 'borrow': 0, 'changed': 0}
+bytes {'cases': 6, 'ok': 2, 'multiple': 3, 'borrow': 2, 'changed': 2}
+total {'cases': 509, 'ok': 130, 'multiple': 220, 'borrow': 375, 'changed': 170} kits 2
+sources 694955930ec9adc74351fb0fe936b645cce40006bdfada9f21c04935413180df
+expected A b14f15a4c0352ebcccb77ba964dc54ce99cfeb248db48ac1e0d50dfc4b3815c3
+expected B 59256eddb809f9571903b1458af3c6926a484c35a870d2e74bca789fb67a816c
+body 40c2f10b3d7cfc0f9521c50d10d7cbc27f2bc52df89bb7f33ce5d74d2b278fb0

@@ -1,0 +1,2 @@
+array-shrink True cases 271 {'success': 65, 'aligned': 72, 'corrected': 18, 'other': 116}
+source, A error/C, B error/C 1ab2fe50b9aaefbaddf9a8d7538668da9f7fac56e74ea98cc73e3a1a8bd9e977
