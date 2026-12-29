@@ -51,6 +51,25 @@ class Shape(unittest.TestCase):
         self.accepted(MINI.replace("pos","cursor").replace("digits","buffer"))
         self.accepted(MINI.replace("3 * pos","pos * 3"))
 
+    def test_constant_limits(self):
+        for k in (3,17,65535):
+            text = MINI.replace("3 * pos",str(k)+" * pos").replace("+ 2]",f"+ {k-1}]")
+            code, plan = emit(text,"loop_r","stock")
+            self.assertEqual((plan["stride"],plan["index"]),(k,2))
+            self.assertIn(f"v_digits->len / {k})",code)
+
+    def test_other_body(self):
+        # Even a syntactically valid update cannot establish an invariant about a different array.
+        text = MINI.replace("digits: &", "extra: &Array<usize>, digits: &").replace(
+               "let z = digits[","let z = extra[")
+        old,_ = emit(text,"loop_r","stock",guard=False)
+        self.assertEqual((old,{}),emit(text,"loop_r","stock"))
+
+    def test_unknown_owner(self):
+        stock,_ = emit(MINI, "loop_r","stock",guard=False)
+        self.assertEqual((stock, {}),emit(MINI, "absent","stock"))
+        self.assertEqual((stock, {}),emit(MINI, "open_r","stock"))
+
     def test_refusals(self):
         for before,after in (("3 * pos + 2","3 * pos + 3"),("3 * pos + 2","3 * pos + first"),
                              ("[3 * pos]","[2 * pos]"),("[3 * pos]","[pos]"),
