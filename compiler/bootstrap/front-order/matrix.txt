@@ -1,0 +1,16 @@
+source base 127557 => 127557
+source discard 128186 => 128186
+source owner 120372 => 120382
+source owner-shrink 123192 103489 => 123202 103457
+source owner-shrink-split 126196 103941 => 126206 103909
+source counter 122079 => 122089
+source counter-shrink 124899 103489 => 124909 103457
+source counter-shrink-split 127903 103941 => 127913 103909
+minimum free {'check.nova': 27163, 'generator.nova': 3159}
+check.nova delta -32 -32
+generator.nova delta 10 10
+check.c delta 72 72
+generator.c delta 74 80
+check delta -8 0
+emit delta -8 0
+check-series delta -8 0
