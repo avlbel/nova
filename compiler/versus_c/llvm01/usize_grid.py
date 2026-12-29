@@ -228,6 +228,8 @@ class Grid(Study):
     def metadata(self, cpu):
         env = old.Offset.metadata(self, cpu)
         env.update(text_base=TEXT_BASE, main=MAIN, entry=ENTRY)
+        if self.long:
+            env["repeat_factor"] = 16
         return env
 
     def programs(self):
@@ -249,10 +251,15 @@ class Grid(Study):
                            a=a, b=b, flip=flips[s, a, b][i])
 
 
-def study(seed):
+def study(seed, long=False):
     kernels = {mode: Module(mode) for mode in MODES}
-    case = Case(kernels, inputs(seed), tuple(COMPARISONS), f.verify)
-    return Grid({"fixed": case}, seed, 32, DRIVER)
+    samples = inputs(seed)
+    if long:
+        samples = {k: (xs, ys, reps * 16) for k, (xs, ys, reps) in samples.items()}
+    case = Case(kernels, samples, tuple(COMPARISONS), f.verify)
+    run = Grid({"fixed": case}, seed, 32, DRIVER)
+    run.long = long
+    return run
 
 
 def verify_inputs(run):
@@ -264,7 +271,8 @@ def verify_inputs(run):
         if order.endswith("-reverse"):
             continue
         key = ("low" if order.endswith("-prefix") else "half", order)
-        assert all(str(row[k]) == archived[key][k] for k in ("count", "reps", "inputs", "outputs"))
+        assert all(str(row[k]) == archived[key][k] for k in ("count", "inputs", "outputs"))
+        assert row["reps"] == int(archived[key]["reps"]) * (16 if run.long else 1)
         count += 1
     assert count == 5
 
@@ -275,7 +283,7 @@ def report(run, root, verbose):
     audit(rows)
     env = json.loads((root / "env.json").read_text())
     assert (env["text_base"], env["main"], env["entry"]) == (TEXT_BASE, MAIN, ENTRY)
-    assert env["cpu"] == 0
+    assert env["cpu"] == 0 and env.get("repeat_factor", 1) == (16 if run.long else 1)
     assert env["owner"] == f.STAMP and env["flags"] == f.runtime.FLAGS and env["host"] == "gcc"
     verify_inputs(run)
     groups = run.replay(root)
@@ -309,15 +317,29 @@ def report(run, root, verbose):
         passed[order, name] = ok
         print(order, name, f"pooled {min(mids):.6f} {max(mids):.6f}",
               f"with_orders {low:.6f} {high:.6f}", ok)
-    return passed, [{k: v for k, v in r.items() if k != "ns"} for r in rows]
+    noisy = sum(not .95 <= v[0] <= 1.05 for (_, name), vs in stats.items()
+                if name == "self" for v in vs)
+    print("noisy", noisy, "/ 28")
+    stable = [{k: v for k, v in r.items() if k != "ns"} for r in rows]
+    if run.long:
+        sub = ("first", "repeat")[f.t.SEEDS.index(run.seed)]
+        assert (ROOT / sub / "SHA256SUMS").read_text() == f.manifest(ROOT / sub)
+        assert stable == [{k: v for k, v in r.items() if k != "ns"}
+                          for r in read(ROOT / sub / "builds.csv")]
+    return passed, stable, noisy
 
 
-def results(parent, verbose=False):
-    first, second = [report(study(seed), parent / sub, verbose)
+def results(parent, verbose=False, long=False):
+    first, second = [report(study(seed, long), parent / sub, verbose)
                      for sub, seed in zip(("first", "repeat"), f.t.SEEDS, strict=True)]
     assert first[1] == second[1]
     for name in PAIRS:
         print("primary", name, all(result[0][PRIMARY, name] for result in (first, second)))
+    if long:
+        # Counts and primary verdict locked by the two short series at 271b94d.
+        recommend = (first[2] + second[2] <= 9 and first[2] <= 7 and second[2] <= 11
+                     and all(r[0][PRIMARY, "loop"] for r in (first, second)))
+        print("recommend long", recommend)
     return first, second
 
 
@@ -327,12 +349,15 @@ def main():
     action.add_argument("--check", action="store_true")
     action.add_argument("--sanitize", action="store_true")
     action.add_argument("--new", type=Path)
-    action.add_argument("--parent", type=Path, default=ROOT)
+    action.add_argument("--parent", type=Path)
+    parser.add_argument("--long", action="store_true", help="16 times more calls per process")
     parser.add_argument("--kit", type=Path, help="owner GCC --array-shrink --with-series from #385")
     parser.add_argument("--details", action="store_true")
     args = parser.parse_args()
     if not __debug__ or bool(args.kit) != bool(args.check or args.sanitize or args.new):
         parser.error("keep assertions, pair --kit with --check, --sanitize or --new")
+    if args.long and (args.check or args.sanitize):
+        parser.error("--long affects only timing and replay")
     f.presuppositions()
     if args.kit:
         resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
@@ -349,9 +374,10 @@ def main():
             args.new.mkdir()
             for sub, seed in zip(("first", "repeat"), f.t.SEEDS, strict=True):
                 root = args.new / sub
-                study(seed).run(root, paths, rows)
+                study(seed, args.long).run(root, paths, rows)
                 (root / "SHA256SUMS").write_text(f.manifest(root))
-    results(args.new or args.parent, args.details)
+    default = HERE / "usize-grid-long" if args.long else ROOT
+    results(args.new or args.parent or default, args.details, args.long)
 
 
 if __name__ == "__main__":
