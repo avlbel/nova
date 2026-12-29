@@ -1,5 +1,10 @@
 # Самохостинг Nova
 
+[Уточнение места конфликта во вложенных методах](RECEIVER_PATH.md)
+проверено только в отдельной копии. В установку не перенесено.
+Для сверки из этой папки — `python3 -BS receiver_path_replay.py`,
+`python3 -BS receiver_path_cost.py` и `python3 -BS receiver_path_order.py`.
+
 [Общий выбор места конфликта B4](LOAN_INSTALL.md) доступен
 после пересборки без новых ключей. Из этой папки проверить
 `python3 -BS loan_install.py` и [цену команд](LOAN_COST.md) через
