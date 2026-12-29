@@ -60,6 +60,8 @@ def clients():
                     print(cc,san,*layout,*result,flush=True)
                 text,_ = source("batch",files,0,NAME)
                 res = edge.run(Path(work),text,cc,san)
+                control,_ = source("batch",files,0,"stock")
+                assert res == edge.run(Path(work),control,cc,san)
                 assert original.setdefault("client",res)==res
                 print(cc,san,*res[1:3],flush=True)
 
