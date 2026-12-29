@@ -1,0 +1,13 @@
+mode cc build cases traps traced_finish_calls
+stock gcc O3 36 24 35
+stock gcc ASan+UBSan 36 24 35
+stock clang O3 36 24 35
+stock clang ASan+UBSan 36 24 35
+base gcc O3 36 24 35
+base gcc ASan+UBSan 36 24 35
+base clang O3 36 24 35
+base clang ASan+UBSan 36 24 35
+join gcc O3 36 24 35
+join gcc ASan+UBSan 36 24 35
+join clang O3 36 24 35
+join clang ASan+UBSan 36 24 35
