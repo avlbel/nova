@@ -140,6 +140,10 @@ def change(c,unit,root,info,joined):
 
 def emit(text,owner,*,guard=False,route=True):
     c = join.Capture(text,opt_ranges=True)
+    return prepare(c,owner,guard=guard,route=route)
+
+
+def prepare(c,owner,*,guard=False,route=True):
     c.focus = owner
     stock = c.build(library=True)
     unit,plan = passing.choose(c,stock,owner)

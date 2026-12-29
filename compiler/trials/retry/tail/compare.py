@@ -11,7 +11,7 @@ ARMS = ("inplace","value","base","join",*x.other.OTHERS)
 SEEDS = 29215,29216
 
 
-def sources(refs):
+def sources(refs,*,control="base"):
     known = {}
     seen = set()
     for line in (x.HERE/"checked.jsonl").read_text().splitlines():
@@ -19,7 +19,7 @@ def sources(refs):
         key = t,cc,b,n
         assert (key,san) not in seen and isinstance(san,bool)
         seen.add((key,san))
-        assert refs[t,cc,b,"base"]["replies"]==replies
+        assert refs[t,cc,b,control]["replies"]==replies
         assert known.setdefault(key,sha)==sha
     assert seen=={(k,s) for k in x.keys() if k[-1] in x.other.OTHERS
                   for s in ((False,True) if k[-1] in x.other.INSTRUMENTED else (False,))}

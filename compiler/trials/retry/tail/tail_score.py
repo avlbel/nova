@@ -13,6 +13,7 @@ from tail_meter import (tasks, CC, ARMS, COMPILE, SEEDS, keys, schedule, orders,
                         reference, table, save_csv, prior)
 
 C, NOVA = ARMS[:2], ARMS[2:]
+COUNT, BASE = 24, "base"
 BLOCKS, PARTS = range(6), ("short", "wide")
 PAIRS = (("inplace", "inplace"), ("inplace", "value"), *product(C, NOVA), ("base", "join"))
 COST = "seed round group task cc block name position ns object".split()
@@ -66,9 +67,9 @@ def costs(folder, refs):
                 rows.append(dict(task=t, cc=cc, block=b, seed=seed, name=name,
                                  ns=median(g[name] for g in square),
                                  ratio=median(Fraction(g[name], g["stock"]) for g in square),
-                                 to_base=median(Fraction(g[name], g["base"]) for g in square),
+                                 to_base=median(Fraction(g[name], g[BASE]) for g in square),
                                  text=text, size=Fraction(text, refs[t, cc, b, "stock"]["text"]),
-                                 size_to_base=Fraction(text, refs[t, cc, b, "base"]["text"])))
+                                 size_to_base=Fraction(text, refs[t, cc, b, BASE]["text"])))
     for k in product(tasks, CC, NOVA):
         t, cc, name = k
         times = samples[k]
@@ -120,8 +121,8 @@ def execution(folder, refs, history, *, candidate="join"):
     for k in expected:
         t, cc, b, part, seed, a, n = k
         samples = series[k]
-        assert [x[0] for x in samples] == list(range(24))
-        assert Counter(x[1] for x in samples) == {"AB": 12, "BA": 12}
+        assert [x[0] for x in samples] == list(range(COUNT))
+        assert Counter(x[1] for x in samples) == {"AB": COUNT//2, "BA": COUNT//2}
         q25, mid, q75 = quantiles([x[4] for x in samples], method="inclusive")
         usage = rss[seed, part, (t, cc, b, n)]
         unit = builds[seed, (t, cc, b, n)]
@@ -160,7 +161,7 @@ def summarize(rows, direct):
         yield summary
 
 
-def decision(rows, overview, direct, build, *, candidate="join"):
+def decision(rows, overview, direct, build, *, candidate="join", gain_at=None):
     result = {}
     for t in tasks:
         controls = [r["ratio"] for r in rows if r["task"] == t and r["base"] == r["name"]]
@@ -172,7 +173,8 @@ def decision(rows, overview, direct, build, *, candidate="join"):
         pairs, times, prices = ([r for r in data if r["task"] == t and r["name"] == candidate]
                                 for data in (direct, overview, build))
         assert all(Counter(r["cc"] for r in group) == Counter(CC) for group in (pairs, times, prices))
-        effect = all(r["mid"] <= LOW and r["worst"] <= HIGH for r in pairs)
+        effect = all((gain_at is not None and (t,r["cc"])!=gain_at or r["mid"] <= LOW)
+                     and r["worst"] <= HIGH for r in pairs)
         hypothesis = effect and rss and not bad
         gates = dict(both_c=all(r["worst"] <= LIMIT for r in times),
                      half=all(r["to_stock"] <= Fraction(1, 2) for r in times),
