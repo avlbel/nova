@@ -58,10 +58,10 @@ def probe(kit,series,shrink,root):
         assert (p.returncode,p.stdout,p.stderr)==(0,b"".join(lines),b"")
 
 
-def install(index, task, kits, env):
+def install(index, task, kits, env, *, lookup=expected, extra=None):
     tag,steps,series,pack,split,shrink=task
     profile,cc=tag.split("-")
-    reference=expected(kits,*task)
+    reference=lookup(kits,*task)
     opts=options(steps,series,pack,split)
     if shrink:
         opts.insert((index//2)%(len(opts)+1),SWITCH)
@@ -75,6 +75,8 @@ def install(index, task, kits, env):
         assert not list(root.glob(".nova-b4.*"))
         emit,manifest=compare(dest,kit,reference)
         probe(kit,series,shrink,root)
+        if extra is not None:
+            extra(kit,series,shrink,root)
         # One separate checker for each command choice and profile/tool pair.
         if not steps and series and not pack:
             single=[SWITCH] if shrink else []
@@ -88,7 +90,7 @@ def install(index, task, kits, env):
     return dict(tag=tag,options=opts,emit=emit,manifest=manifest)
 
 
-def audit(kits,jobs):
+def audit(kits,jobs, *, lookup=expected, extra=None):
     tasks=list(product(TAGS,*([(False,True)]*5)))
     assert len(tasks)==128
     with TemporaryDirectory() as temp:
@@ -96,8 +98,11 @@ def audit(kits,jobs):
         for t in [*TOOLS.split(),"ln"]:
             (tools/t).symlink_to(shutil.which(t))
         env=dict(PATH=str(tools),LC_ALL="C")
+        assert not any(shutil.which(x,path=env["PATH"]) for x in ("git","python3","python"))
+        def run(item):
+            return install(*item,kits,env,lookup=lookup,extra=extra)
         with ThreadPoolExecutor(jobs) as pool:
-            rows=list(pool.map(lambda item:install(*item,kits,env),enumerate(tasks)))
+            rows=list(pool.map(run,enumerate(tasks)))
     assert len({r["manifest"] for r in rows})==64
     print(json.dumps(rows,indent=1))
 

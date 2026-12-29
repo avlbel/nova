@@ -32,16 +32,30 @@ class LoanAction(TestCase):
                       "fn take(a:&mut Array<usize>,v:usize)->usize{return v}\r\n"
                       "fn bump(a:&mut Array<usize>)->usize{a.push(0)\r\nreturn a.len}\r\n"
                       "fn f(x:&mut Array<usize>,y:&mut Array<usize>,z:&mut Array<usize>){\r\n\t")
-            for marked in (
+            # @ marks the B4 conflict. # marks the first Python error only
+            # when it differs: B4 checks the left place before the RHS.
+            cases = [(expr, "E_BORROW") for expr in (
                 "x.remove(take(&mut y,@(y).len))",
                 "x.truncate(take(&mut y,@((y))[0]))",
                 "x.push(take(&mut y,y[@y.len]))",
                 "x.remove(take(&mut y,y[bump(@&mut x)]))",
                 "x.truncate(take(&mut y,take(&mut z,y[@z.len])))",
                 "x.push(take(&mut y,z[0])+bump(&mut y))",
-            ):
+                "x[take(&mut y,@(y).len)]=0",
+                "x[0]=take(&mut y,@(y).len)",
+                "x[take(&mut y,@(y).len)]=take(&mut x,#x.len)",
+            )]
+            cases.extend([
+                ("x[take(&mut y,@(y).len)]=#false", "E_TYPE"),
+                ("x[take(&mut y,@(y).len)]=#missing()", "E_UNKNOWN"),
+            ])
+
+            def position(before):
+                return f"{before.count(chr(10)) + 1}:{len(before) - before.rfind(chr(10))}"
+
+            for marked, code in cases:
                 with self.subTest(marked=marked):
-                    text = prefix + marked.replace("@", "") + "\r\n}\r\n"
+                    text = prefix + marked.replace("@", "").replace("#", "") + "\r\n}\r\n"
                     p = sp.run([folder / "check"], input=text.encode(), capture_output=True, timeout=10)
                     self.assertFalse(p.stdout)
                     if "@" not in marked:
@@ -49,11 +63,12 @@ class LoanAction(TestCase):
                         self.assertEqual((p.returncode, p.stderr), (0, b""))
                         continue
                     before = prefix + marked.split("@")[0]
-                    pos = f"{before.count(chr(10)) + 1}:{len(before) - before.rfind(chr(10))}"
+                    pos = position(before)
+                    python = position(prefix + marked.split("#")[0].replace("@", "")) if "#" in marked else pos
                     start = len(before.encode())
                     with self.assertRaises(Error) as err:
                         Compiler(text).build(library=True)
-                    self.assertEqual((err.exception.code, err.exception.pos), ("E_BORROW", pos))
+                    self.assertEqual((err.exception.code, err.exception.pos), (code, python))
                     self.assertEqual(p.returncode, 2)
                     self.assertEqual(json.loads(p.stderr), dict(code="B4_BORROW", reason="overlap",
                                                                pos=pos, span=[start, start + 1]))
