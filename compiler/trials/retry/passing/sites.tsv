@@ -1,0 +1,17 @@
+task	cc	arm	owner_value	owner_slot	value_call	slot_call	slot_jmp	value_clone	slot_clone	alias	indirect
+batch	clang	carry	0	2	0	2	1	0	0	0	1
+batch	clang	carry_root	0	1	0	1	17	0	0	0	1
+batch	clang	stock	1	0	14	0	0	0	0	0	1
+batch	clang	targeted	0	0	0	0	0	0	0	0	2
+batch	gcc	carry	0	7	0	7	0	0	5	3	2
+batch	gcc	carry_root	0	0	0	0	2	0	3	2	1
+batch	gcc	stock	1	0	21	0	0	3	0	0	1
+batch	gcc	targeted	0	0	0	0	0	0	0	0	2
+generate	clang	carry	0	2	0	2	1	0	0	0	1
+generate	clang	carry_root	0	1	0	1	17	0	0	0	1
+generate	clang	stock	1	0	14	0	0	0	0	0	1
+generate	clang	targeted	0	0	0	0	0	0	0	0	2
+generate	gcc	carry	0	8	0	8	0	0	5	3	2
+generate	gcc	carry_root	0	8	0	8	0	0	5	3	2
+generate	gcc	stock	1	0	21	0	0	3	0	0	1
+generate	gcc	targeted	0	0	0	0	0	0	0	0	2
