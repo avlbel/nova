@@ -1,0 +1,116 @@
+// One public call per batch. Only the six final field groups use the C bridge.
+@foreign("libput.so", "out_data")
+outData: (dst: Ptr(u64), idx: u64, a: u64, b: u64, c: u64, d: u64) -> u64 | #lost;
+
+read_at(xs: [int], i: int) -> int = xs[i] else #outOfBounds -> @sentinel 0;
+
+word(x: int) -> u64 = if x >= 0 && x <= 640000 { x } else { 640001 };
+
+@export("c")
+run_trial(dst: Ptr(u64), initialcash: u64, count: u64, PARAMETERS) -> u64 {
+    xs = [WORDS];
+    s = loop i {
+        initial .cash = initialcash;
+        initial .spent = 0;
+        initial .credited = 0;
+        initial .refunded = 0;
+        initial .fees = 0;
+        initial .today = 0;
+        initial .daily = DAILY;
+        initial .days = 0;
+        initial .high = initialcash;
+        initial .low = initialcash;
+        initial .accepted = 0;
+        initial .errors = 0;
+        initial .streak = 0;
+        initial .longest = 0;
+        initial .last = 0;
+        initial .frozen = 0;
+        initial .closed = 0;
+        initial .held = 0;
+        initial .ticket = 0;
+        initial .issued = 0;
+        initial .remaining = 0;
+        initial .expirations = 0;
+        while i < count;
+        op = read_at(xs, 2 * i);
+        amount = read_at(xs, 2 * i + 1);
+        timed = ticket != 0 && remaining == 0;
+        reserved = if timed { 0 } else { held };
+        active = if timed { 0 } else { ticket };
+        room = if daily > today { daily - today } else { 0 };
+        free_cash = cash - reserved;
+        reason = if closed != 0 { 1 }
+            else if op == 0 {
+                if amount == 0 { 2 } else if amount > 10000 - cash { 3 } else { 0 }
+            } else if op == 1 || op == 8 {
+                if op == 8 && active != 0 { 11 }
+                else if frozen != 0 { 4 }
+                else if amount == 0 { 2 }
+                else if amount > free_cash { 5 }
+                else if amount > room { 6 }
+                else { 0 }
+            } else if op == 2 {
+                if amount == 0 { 2 }
+                else if amount > spent - refunded { 7 }
+                else if amount > 10000 - cash { 3 }
+                else { 0 }
+            } else if op == 3 {
+                if amount == 0 { 2 } else if amount > free_cash { 5 } else { 0 }
+            } else if op == 4 {
+                if amount > 10000 { 8 } else { 0 }
+            } else if op == 5 || op == 6 { 0 }
+            else if op == 7 {
+                if cash != 0 { 9 } else { 0 }
+            } else if op == 9 || op == 10 {
+                if active == 0 || amount != active { 12 }
+                else if op == 9 && frozen != 0 { 4 }
+                else if op == 9 && reserved > room { 6 }
+                else { 0 }
+            } else if op == 11 {
+                if active == 0 { 12 }
+                else if amount == 0 { 2 }
+                else if amount > reserved { 13 }
+                else { 0 }
+            } else { 10 };
+
+        ok = reason == 0;
+        action = if ok { op } else { 12 };
+        deposit = if action == 0 { amount } else { 0 };
+        purchase = if action == 1 { amount } else if action == 9 { reserved } else { 0 };
+        refund = if action == 2 { amount } else { 0 };
+        fee = if action == 3 { amount } else { 0 };
+        balance = cash + deposit + refund - purchase - fee;
+        run = if ok { streak + 1 } else { 0 };
+        left = if action == 8 { amount }
+            else if action == 9 || action == 10 { 0 }
+            else if action == 11 { reserved - amount }
+            else { reserved };
+
+        cash' = balance;
+        spent' = spent + purchase;
+        credited' = credited + deposit;
+        refunded' = refunded + refund;
+        fees' = fees + fee;
+        today' = if action == 5 { 0 } else { today + purchase };
+        daily' = if action == 4 { amount } else { daily };
+        days' = if action == 5 { days + 1 } else { days };
+        high' = if balance > high { balance } else { high };
+        low' = if balance < low { balance } else { low };
+        accepted' = if ok { accepted + 1 } else { accepted };
+        errors' = if ok { errors } else { errors + 1 };
+        streak' = run;
+        longest' = if run > longest { run } else { longest };
+        last' = reason;
+        frozen' = if action == 6 { 1 - frozen } else { frozen };
+        closed' = if action == 7 { 1 } else { closed };
+        held' = left;
+        ticket' = if action == 8 { issued + 1 } else if left == 0 { 0 } else { active };
+        issued' = if action == 8 { issued + 1 } else { issued };
+        remaining' = if action == 8 { TTL + (if amount >= 100 { 2 } else { 0 }) }
+            else if left == 0 { 0 } else { remaining - 1 };
+        expirations' = if timed { expirations + 1 } else { expirations };
+    };
+    OUTPUTS
+    (n0 + n4 + n8 + n12 + n16 + n20) mod 1000000007
+}

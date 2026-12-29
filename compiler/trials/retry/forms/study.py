@@ -14,7 +14,7 @@ from wallet_lab import (ARMS, CC, CHECK_ENV, N, PARTS, RETRY, build, command, di
                         inputs, native_sources, nova_source, originals, read)
 from records import save_csv
 from wq_measure import meter, sample
-from seal import verify
+from wq_seal import verify
 
 SEEDS = 29201,29202
 COUNT = 24
