@@ -8,6 +8,7 @@ from statistics import median
 from tempfile import TemporaryDirectory
 
 from measure import CC, MANUAL, SEEDS, cells
+from regroup import regroup
 from audit import checked
 from experiment import HERE, MODES
 from oracle import PARTS, digest
@@ -63,6 +64,11 @@ def performance(rows, units, timing):
     for name,data in (("summary",raw),("groups",groups)):
         assert table(timing/(name+".csv")) == [{k:str(v) for k,v in row.items()} for row in data]
     assert quality["builds"] and quality["rss"]
+    assign(rows, raw)
+    return quality
+
+
+def assign(rows, raw):
     measurements = {(r["cc"],r["name"],r["base"]):r for r in raw}
     for r in rows:
         seat = r["seat"]
@@ -75,7 +81,16 @@ def performance(rows, units, timing):
             r[view+"_peak"] = peak
             for limit in THRESHOLDS:
                 r[view+f"_{limit:.2f}"] = int(bool(tests) and peak<=32768 and worst<=limit)
-    return quality
+
+
+def subset(rows, timing, skip):
+    kept = [dict(r) for r in rows if r["triad"] not in skip]
+    seats = {r["seat"] for r in kept if r["correct"]}
+    if seats:
+        _, raw, quality = regroup(timing, only=seats)
+        assert quality["builds"] and quality["rss"]
+        assign(kept, raw)
+    return kept
 
 
 def ratio(a,b):
@@ -136,7 +151,7 @@ def comparisons(rows):
         yield from data
 
 
-def summaries(rows, unsafe):
+def summaries(rows, unsafe, timing):
     result = []
     drop = {r["triad"] for r in rows if r["seat"] in unsafe}
     for view,skip,extras in (("all",set(),True),("no_extra",set(),False),
@@ -144,13 +159,18 @@ def summaries(rows, unsafe):
         for mode in MODES:
             group = [r for r in rows if r["mode"]==mode and r["triad"] not in skip]
             result.append(dict(view=view,mode=mode,**aggregate(group,extra=extras)))
+    if drop and any(r["triad"] not in drop for r in rows):
+        kept = subset(rows, timing, drop)
+        for mode in MODES:
+            group = [r for r in kept if r["mode"]==mode]
+            result.append(dict(view="regrouped",mode=mode,**aggregate(group)))
     return result
 
 
-def stability(rows):
+def stability(rows, timing):
     for drop in (None,*sorted(set(r["triad"] for r in rows))):
-        d = {mode:aggregate([r for r in rows if r["triad"] != drop and r["mode"]==mode])
-             for mode in MODES}
+        kept = rows if drop is None else subset(rows, timing, {drop})
+        d = {mode:aggregate([r for r in kept if r["mode"]==mode]) for mode in MODES}
         for a,b in combinations(MODES,2):
             for key in ("correct","branches_1.10","both_1.10"):
                 x,y = d[a]["cost_"+key],d[b]["cost_"+key]
@@ -171,8 +191,8 @@ def calculate(timing):
     for r in rows:
         r["other_commands"] = unsafe.get(r["seat"],0)
     quality = performance(rows, units, timing)
-    data = {"participants":rows,"totals":summaries(rows, unsafe),
-            "exact":list(comparisons(rows)), "stability":list(stability(rows))}
+    data = {"participants":rows,"totals":summaries(rows, unsafe, timing),
+            "exact":list(comparisons(rows)), "stability":list(stability(rows, timing))}
     return data, quality
 
 

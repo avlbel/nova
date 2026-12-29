@@ -7,6 +7,7 @@ from unittest.mock import patch
 
 from bench import assess, controls, verify
 import measure
+from regroup import regroup
 from oracle import EXAMPLE, OUTPUT, PARTS, frame
 
 
@@ -71,6 +72,25 @@ class Schedule(unittest.TestCase):
             for r in rows:
                 self.assertEqual((r["peak"],r["worst"],r["orders"]), (4096,1,1))
             file = out / f"pairs-{measure.SEEDS[-1]}.csv"
+            saved = measure.table(file)
+            for item in saved:
+                if item["name"] == "n1":
+                    item["b_kib"] = "64000"
+                    item["b_ns"] = "20"
+            file.unlink()
+            measure.save_csv(file, saved)
+            _, full, _ = measure.cells(out)
+            self.assertTrue(all(r["peak"] == 64000 and r["worst"] > 1
+                                for r in full if r["name"] == "n0"))
+            groups, reduced, quality = regroup(out, only={"n0", "n2"})
+            self.assertTrue(all(quality.values()))
+            self.assertEqual(len(reduced), 12)
+            self.assertEqual(len(groups), 48)
+            self.assertTrue(all(r["pairs"] == 30 for r in groups))
+            self.assertTrue(all(r["name"] != "n1" and r["peak"] == 4096 and r["worst"] == 1
+                                for r in reduced))
+            with self.assertRaises(AssertionError):
+                regroup(out, only={"unknown"})
             lines = file.read_text().splitlines()
             file.write_text("\n".join(lines[:-1])+"\n")
             with self.assertRaises(ValueError):
