@@ -1,0 +1,29 @@
+// ordered_c has already evaluated the argument, including any effects.
+// A bad index leaves the descriptor alone. A covered-frame trap observes
+// the changed length and the moved tail, as in the Python compiler.
+fn shrink_c(site: Token, receiver: usize, arg: usize, rank: usize,
+            out: &mut Array<usize>, cap: usize) -> bool {
+    if !append_c(&mut out, cap, "check(") || !tmp_c(&mut out, cap, arg) { return false }
+    if rank == 7 {
+        if !append_c(&mut out, cap, "<") || !variable_c(&mut out, cap, receiver) { return false }
+        if !append_c(&mut out, cap, "->len,\"remove\"") || !location_c(site, &mut out, cap) { return false }
+        if !append_c(&mut out, cap, ";\n--") || !variable_c(&mut out, cap, receiver) { return false }
+        if !append_c(&mut out, cap, "->len;\nmemmove(") || !variable_c(&mut out, cap, receiver) { return false }
+        if !append_c(&mut out, cap, "->data+") || !tmp_c(&mut out, cap, arg) { return false }
+        if !append_c(&mut out, cap, ",") || !variable_c(&mut out, cap, receiver) { return false }
+        if !append_c(&mut out, cap, "->data+") || !tmp_c(&mut out, cap, arg) { return false }
+        if !append_c(&mut out, cap, "+1,(") || !variable_c(&mut out, cap, receiver) { return false }
+        if !append_c(&mut out, cap, "->len-") || !tmp_c(&mut out, cap, arg) { return false }
+        if !append_c(&mut out, cap, ")*sizeof(size_t))") { return false }
+    } else {
+        if rank != 8 { return false }
+        if !append_c(&mut out, cap, "<=") || !variable_c(&mut out, cap, receiver) { return false }
+        if !append_c(&mut out, cap, "->len,\"truncate\"") || !location_c(site, &mut out, cap) { return false }
+        if !append_c(&mut out, cap, ";\n") || !variable_c(&mut out, cap, receiver) { return false }
+        if !append_c(&mut out, cap, "->len=") || !tmp_c(&mut out, cap, arg) { return false }
+    }
+    if !append_c(&mut out, cap, ";\nresize_frame(") || !variable_c(&mut out, cap, receiver) { return false }
+    if !append_c(&mut out, cap, "->frame,") || !variable_c(&mut out, cap, receiver) { return false }
+    if !append_c(&mut out, cap, "->len") || !location_c(site, &mut out, cap) { return false }
+    return append_c(&mut out, cap, ";\n")
+}
