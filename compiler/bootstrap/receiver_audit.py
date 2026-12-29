@@ -3,6 +3,7 @@ from argparse import ArgumentParser
 from collections import Counter
 from hashlib import sha256
 import json
+import re
 from pathlib import Path
 import subprocess as sp
 from tempfile import TemporaryDirectory
@@ -69,7 +70,8 @@ def compare(name, raw, a, b, old, new, counts):
     assert code == "E_BORROW" and first != pos and last == pos, (code, pos, a, b, raw)
     # This candidate moves only to an explicit borrow, an id or its length.
     start, end = y["span"]
-    assert raw[start:end] in (b"&", b"(") or raw[start:end].decode().isidentifier()
+    token = re.compile(rb"[A-Za-z_][A-Za-z_0-9]*|[&(]").match(raw, start)
+    assert token and token.end() == end, (raw, y)
     assert not check_one(old, raw, a) and not check_one(new, raw, b)
     counts["fixed"] += 1
     return b"", (first, last, start, end)
@@ -116,6 +118,7 @@ def compare_kits(old, new):
     assert not grid["groups"]["assign"]["fixed"] and not grid["groups"]["index"]["fixed"]
     for name, count in (("search", 7620), ("independent", 560)):
         assert result[name]["total"]["cases"] == count and result[name]["total"]["fixed"] > 0
+    assert result == json.loads((Path(__file__).parent / "receiver-path/result.json").read_text())
     return result
 
 

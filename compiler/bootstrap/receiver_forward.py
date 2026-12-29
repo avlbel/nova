@@ -43,6 +43,8 @@ def audit(old, new, first):
             assert x["code"] == y["code"] == "B4_BORROW"
             assert x["reason"] == y["reason"] == "overlap"
             assert x["pos"] == "3:30" and y["pos"] == ("3:21" if first else "3:30")
+            assert x["span"] == [147, 148]
+            assert y["span"] == ([138, 139] if first else [147, 148])
             assert (a == b) == (not first)
 
 
