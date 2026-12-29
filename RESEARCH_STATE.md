@@ -3,7 +3,8 @@
 
 После #398, 40a32a27. [Два независимых набора](compiler/trials/retry/branches/README.md)
 собраны на eca4ba08, планы c1277869 и 4b0c2439, данные до нативной
-проверки 0947f81a, четыре замера 5d8ec093. В compiler/trials/retry/branches
+проверки 0947f81a, четыре замера 5d8ec093. После объединения с #398 на f2155313 прошли
+1 223 теста, повторены оба расчёта и 54 эталона. В compiler/trials/retry/branches
 проверить `python3 -BS lock.py`, `python3 -BS replica.py verify`, с tiktoken
 выполнить [пересчёт](compiler/trials/retry/branches/BUILD.md).
 Первая серия, 17 и 18 верных первых сдач из 18. При исключении пары
