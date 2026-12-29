@@ -91,3 +91,20 @@ taskset -c 0 python3 -BS speed.py measure "$tmp/vectors" "$tmp/checks" "$tmp/tim
 python3 -BS speed.py report "$tmp/checks" "$tmp/timings" "$tmp/performance"
 python3 -BS gates.py "$tmp/checks" "$tmp/runs" "$tmp/timings"
 ```
+
+## Объекты и короткий ввод
+
+Нужны также GNU objdump на x86-64 и те же сборщики C для совпадения
+SHA-256. В trace.jsonl отдельно указаны варианты, списки параметров
+по значению и цели вызовов для обоих символов. Сводку из готового
+журнала можно проверить без objdump последней командой.
+
+```bash
+set -eo pipefail
+tmp=$(mktemp -d)
+ulimit -c 0
+python3 -BS build_cost.py restore "$tmp/c" checks
+python3 -BS edge.py | cmp edge.txt -
+python3 -BS trace_calls.py "$tmp/c" checks | cmp trace.jsonl -
+python3 -BS trace_count.py checks trace.jsonl | cmp sites.txt -
+```
