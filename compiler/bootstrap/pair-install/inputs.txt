@@ -1,0 +1,3 @@
+5 profiles, 41 files equal; 9 lower-profile files retained from #402
+32 source hashes equal after optional array and phase transformations
+rejected before seed 202 anchor mutations, 26 missing files; seed controls 26
