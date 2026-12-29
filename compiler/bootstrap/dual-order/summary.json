@@ -1,0 +1,155 @@
+{
+ "counts": {
+  "old": 169,
+  "mini": 36,
+  "edge": 34,
+  "counter": 30,
+  "cross": 432,
+  "limits": 15
+ },
+ "distinct": 711,
+ "cross": {
+  "ok": 50,
+  "R": 130,
+  "L": 70,
+  "both": 182
+ },
+ "old": [
+  [
+   "B4_BORROW",
+   "E_BORROW",
+   "L",
+   "L",
+   true,
+   25
+  ],
+  [
+   "B4_BORROW",
+   "E_BORROW",
+   "L",
+   "R",
+   false,
+   20
+  ],
+  [
+   "B4_BORROW",
+   "E_BORROW",
+   "R",
+   "R",
+   true,
+   16
+  ],
+  [
+   "B4_BORROW",
+   "E_TYPE",
+   "L",
+   "R",
+   false,
+   15
+  ],
+  [
+   "B4_BORROW",
+   "E_UNKNOWN",
+   "L",
+   "R",
+   false,
+   5
+  ],
+  [
+   "B4_CHECK",
+   "E_BORROW",
+   "L",
+   "R",
+   false,
+   4
+  ],
+  [
+   "B4_CHECK",
+   "E_TYPE",
+   "L",
+   "L",
+   true,
+   5
+  ],
+  [
+   "B4_CHECK",
+   "E_TYPE",
+   "L",
+   "R",
+   false,
+   3
+  ],
+  [
+   "B4_CHECK",
+   "E_TYPE",
+   "R",
+   "R",
+   true,
+   4
+  ],
+  [
+   "B4_CHECK",
+   "E_UNKNOWN",
+   "L",
+   "R",
+   false,
+   1
+  ],
+  [
+   "B4_PROFILE",
+   "E_BORROW",
+   "*",
+   "L",
+   false,
+   5
+  ],
+  [
+   "B4_PROFILE",
+   "E_BORROW",
+   "*",
+   "R",
+   false,
+   12
+  ],
+  [
+   "B4_PROFILE",
+   "E_TYPE",
+   "*",
+   "L",
+   false,
+   5
+  ],
+  [
+   "B4_PROFILE",
+   "E_TYPE",
+   "*",
+   "R",
+   false,
+   17
+  ],
+  [
+   "B4_PROFILE",
+   "E_UNKNOWN",
+   "*",
+   "L",
+   false,
+   5
+  ],
+  [
+   "B4_PROFILE",
+   "E_UNKNOWN",
+   "*",
+   "R",
+   false,
+   7
+  ],
+  [
+   "ok",
+   "ok",
+   "-",
+   "-",
+   true,
+   20
+  ]
+ ]
+}

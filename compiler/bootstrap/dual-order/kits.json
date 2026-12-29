@@ -1,0 +1,50 @@
+{
+ "B-plain/counter-clang": {
+  "check": "6fa3ab9e0fea8bccb4059f160a2853dd3a3014a6148bfea82a9009b829ef1e99",
+  "check-series": "2793f6672411d6081278c5afd27fc7894481c1a0f558d5df7decbd1125b58113",
+  "emit": "13591075e6ef7f5b92018cf8f8178bad47dbce1c5699cc13e01032dad4a60bcc",
+  "prefix.h": "fb42030153d4a41f45b418aefdef11e99e92afb368d1bd6221e0b3a839897e0a"
+ },
+ "B-plain/counter-gcc": {
+  "check": "9b9f68e1392f03d6c7bfc8d8ede851c01a79fdcb76b24f1706f696d1a6aae6d8",
+  "check-series": "3123d9b691d5202fca6381395aae4777628f41f95cad681571cc82a139c7abef",
+  "emit": "81c2fd764e7c7aa340577558e5ee22e70d0678999857167571938b14c283fd95",
+  "prefix.h": "fb42030153d4a41f45b418aefdef11e99e92afb368d1bd6221e0b3a839897e0a"
+ },
+ "B-plain/owner-clang": {
+  "check": "d50895993c6e210a75a7fa64cdaed0166a5c8bff85aaa4a4aaf5b03937f41a62",
+  "check-series": "044c1f47990de1fa977d48c8033aba2eac0b18cc6bd2d9dcfad45ad8c5d6cbb5",
+  "emit": "554e29cb75078ef150b412e0d0ec271e6ba143c27efb22679a4308fe5a2725d9",
+  "prefix.h": "fb42030153d4a41f45b418aefdef11e99e92afb368d1bd6221e0b3a839897e0a"
+ },
+ "B-plain/owner-gcc": {
+  "check": "0a3a63c16bed10b5eb54ae48a2e585968bb62cfe2018f01f5f85938680b74b8c",
+  "check-series": "988bd8fb1f2ecbf3f1b0d0312dce81cb87e2e2310ffd8c5938a1521a16dd3e24",
+  "emit": "cdac3409775f274ee3dba0362200bb2836859e563a9abbff481e8b66da1d0208",
+  "prefix.h": "fb42030153d4a41f45b418aefdef11e99e92afb368d1bd6221e0b3a839897e0a"
+ },
+ "B/counter-clang": {
+  "check": "b3c735173ac5797253949cd5aa7803335f44e7727cdab10f88bf25c655ca8a95",
+  "check-series": "c3457b4791f1dfe3eeddca7b80b13f2daf6298a6584c742936a8a97ad36e38f3",
+  "emit": "2964af11944f79454ed52bb4af95e195554549024105b68c4a4dc858ad2bdbd7",
+  "prefix.h": "fb42030153d4a41f45b418aefdef11e99e92afb368d1bd6221e0b3a839897e0a"
+ },
+ "B/counter-gcc": {
+  "check": "63d0c73e421fda232d79476dbbfef6c9281b53c807632414a3ae258854954190",
+  "check-series": "b01e1f9eb763f1be574230a3ffbea80b65b2de9079568f68f91e30f820a3323c",
+  "emit": "7889b1ec82cd86e42c8e8a6a47e04f094f2523b0bc2e703aba7af57e0b590b81",
+  "prefix.h": "fb42030153d4a41f45b418aefdef11e99e92afb368d1bd6221e0b3a839897e0a"
+ },
+ "B/owner-clang": {
+  "check": "5d4cf82aaeb5f1ad16fd47e8f3e7e3b603d23e17af301616b7516b5e321cc343",
+  "check-series": "6925ae64b5957f520f9ecd1a755c1111b3e833759439a1176236a9c100f736e9",
+  "emit": "e5827be6b1f34289b70e12012d31a48769632e14877b8c910936704551942185",
+  "prefix.h": "fb42030153d4a41f45b418aefdef11e99e92afb368d1bd6221e0b3a839897e0a"
+ },
+ "B/owner-gcc": {
+  "check": "6a95065db19dab9e5fbd6fcb784823e7256c4090f44846b4ff531650c8ec850e",
+  "check-series": "34f596f438b6e4f99f516d6687d1ee9c99cd3dcd16e7f4f25366d4b032d61ffb",
+  "emit": "7689ebb4af92b80a5f2d9fa9a05f8c1349db371fec3eb69ebcd3ebfdc94d509c",
+  "prefix.h": "fb42030153d4a41f45b418aefdef11e99e92afb368d1bd6221e0b3a839897e0a"
+ }
+}
