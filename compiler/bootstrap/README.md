@@ -1,14 +1,10 @@
 # Самохостинг Nova
 
-[Цена уточнения места конфликта](LOAN_COST.md) проверена на восьми
-парах обычных команд. Для пересчёта из этой папки выполните
-`python3 -BS loan_cost.py --parent loan-cost --details`. Само уточнение
-пока доступно только через stage_loan.sh.
-
-[Порядок обращений при диагностике займов](LOAN_ACTION.md) проверен
-в отдельной копии. Для быстрой проверки на размеченных программах
-выполнить из compiler `python3 -m unittest -v test_bootstrap_loan_action01 test_bootstrap_loan_oracle01`.
-Выбор места в обычной установке остаётся прежним.
+[Общий выбор места конфликта B4](LOAN_INSTALL.md) доступен
+после пересборки без новых ключей. Из этой папки проверить
+`python3 -BS loan_install.py` и [цену команд](LOAN_COST.md) через
+`python3 -BS loan_cost.py --parent loan-cost --details`.
+Быстрая проверка из compiler — `python3 -m unittest -v test_bootstrap_loan_action01 test_bootstrap_loan_oracle01`.
 
 Состояние на 27 декабря 2026 года по UTC. Задача — постепенно собрать достаточный компилятор на самой Nova и сохранить проверяемую цепочку от исходного Python. Текущие приоритеты в [дорожной карте](../../ROADMAP.md#самохостинг-bootstrap), последняя проверенная ревизия в [журнале](../../RESEARCH_STATE.md).
 
