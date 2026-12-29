@@ -1,0 +1,21 @@
+{
+ "tasks": {
+  "batch": {
+   "self": false,
+   "rss": true,
+   "bases": false,
+   "half": true,
+   "size": false,
+   "build": false
+  },
+  "generate": {
+   "self": false,
+   "rss": true,
+   "bases": true,
+   "half": true,
+   "size": true,
+   "build": false
+  }
+ },
+ "candidate": false
+}
