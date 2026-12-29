@@ -1,0 +1,13 @@
+{"block": 0, "cc": "gcc", "owner": 5077, "plain": [false, false, false], "shared": [true, false, false], "size": 1.5904859909256748, "slow": 4910}
+{"block": 1, "cc": "gcc", "owner": 5077, "plain": [false, false, false], "shared": [true, false, false], "size": 1.5904859909256748, "slow": 4910}
+{"block": 2, "cc": "gcc", "owner": 5077, "plain": [false, false, false], "shared": [true, false, false], "size": 1.5904859909256748, "slow": 4910}
+{"block": 3, "cc": "gcc", "owner": 5077, "plain": [false, false, false], "shared": [true, false, false], "size": 1.5904859909256748, "slow": 4910}
+{"block": 4, "cc": "gcc", "owner": 5077, "plain": [false, false, false], "shared": [true, false, false], "size": 1.5904859909256748, "slow": 4910}
+{"block": 5, "cc": "gcc", "owner": 5077, "plain": [false, false, false], "shared": [true, false, false], "size": 1.5904859909256748, "slow": 4910}
+{"block": 0, "cc": "clang", "owner": 2302, "plain": [true, true, true], "shared": [true, false, false], "size": 1.3809406952965235, "slow": 2407}
+{"block": 1, "cc": "clang", "owner": 2302, "plain": [true, true, true], "shared": [true, false, false], "size": 1.3809406952965235, "slow": 2407}
+{"block": 2, "cc": "clang", "owner": 2302, "plain": [true, true, true], "shared": [true, false, false], "size": 1.3809406952965235, "slow": 2407}
+{"block": 3, "cc": "clang", "owner": 2302, "plain": [true, true, true], "shared": [true, false, false], "size": 1.3809406952965235, "slow": 2407}
+{"block": 4, "cc": "clang", "owner": 2302, "plain": [true, true, true], "shared": [true, false, false], "size": 1.3809406952965235, "slow": 2407}
+{"block": 5, "cc": "clang", "owner": 2302, "plain": [true, true, true], "shared": [true, false, false], "size": 1.3809406952965235, "slow": 2407}
+{"plain": 6, "proceed": false, "shared": 0, "worst": 1.5904859909256748}
