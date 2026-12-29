@@ -1,0 +1,73 @@
+{
+ "accepted": 72,
+ "cases": 810,
+ "deltas": {
+  "SHA256SUMS": [
+   0,
+   0
+  ],
+  "c11.sh": [
+   0,
+   0
+  ],
+  "check": [
+   80,
+   4176
+  ],
+  "check-series": [
+   4136,
+   4176
+  ],
+  "check.c": [
+   11989,
+   12023
+  ],
+  "check.nova": [
+   3445,
+   3445
+  ],
+  "emit": [
+   80,
+   4176
+  ],
+  "generator.c": [
+   12429,
+   12437
+  ],
+  "generator.nova": [
+   2594,
+   3021
+  ],
+  "prefix.h": [
+   0,
+   0
+  ]
+ },
+ "diagnoses": {
+  "B4_BORROW": 615,
+  "B4_CHECK": 52,
+  "B4_INPUT": 1,
+  "B4_PROFILE": 69,
+  "E_SYNTAX": 1,
+  "ok": 72
+ },
+ "distinct": 805,
+ "free": {
+  "check.nova": 27131,
+  "generator.nova": 3169
+ },
+ "moves": {
+  "counter": 2,
+  "cross": 60,
+  "edge": 1,
+  "guard": 2,
+  "limits": 4,
+  "mini": 2,
+  "old": 15,
+  "rename": 60
+ },
+ "standalone": [
+  32,
+  32
+ ]
+}

@@ -81,3 +81,18 @@ for seed in c.SEEDS.values():
         n = 64 if name in (*c.prior.LARGE,"large","tail") else 256
         assert pairing[cmd,name,tag,kind,order] == n
 """)
+
+    def test_paired_archive(self):
+        report = self.run_script("dual_check.py")
+        self.assertIn(b'"distinct": 805', report)
+        self.assertIn(b'"accepted": 72', report)
+        self.assertIn(b'"cross": 60', report)
+        self.run_script("-c", r"""
+from dual_cost import extra, SINGLE
+items = extra()
+assert set(items) == set(SINGLE)
+for name,(raw, before, after) in items.items():
+    assert (name == "tail") == (len(raw)>1024)
+    assert (before==after) == (name in ("write","later"))
+    assert (before==b"0\n") == (name=="write")
+""")

@@ -18,7 +18,7 @@ HERE = Path(__file__).resolve().parent
 DATA = HERE / "dual-site"
 FAMILIES = {"B":"shrink.json", "B-plain":"plain.json"}
 MODES = tuple("e%dc%dp%d" % tup for tup in product(range(2), repeat=3))
-SEAL = ""
+SEAL = "4d6affe7a459c5aab8c3fb062dca27861c67961896b9b6e699654c3c072a3941"
 
 
 def matrices(folder):
