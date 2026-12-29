@@ -1,0 +1,5 @@
+Package {
+    name: "filters"
+    version: "0.1.0"
+    ffi: Ffi { symbols: ["filter_words"] }
+}

@@ -1,0 +1,16 @@
+fn work(items: &mut Array<usize>) -> usize {
+    var read: usize = 0
+    var write: usize = 0
+
+    while read < items.len {
+        let item = items[read]
+        if item > 0 {
+            items[write] = item
+            write = write + 1
+        }
+        read = read + 1
+    }
+
+    items.truncate(write)
+    return write
+}
