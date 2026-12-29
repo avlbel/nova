@@ -1,12 +1,12 @@
 """Single workload. Keep controls, native calls and planned pair order identical on replay."""
 from argparse import ArgumentParser
-import csv
 from functools import lru_cache
 import json
 import os
 from pathlib import Path
 from random import Random
 import subprocess as sp
+import sys
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
@@ -15,7 +15,7 @@ from run import study, speed, build_cost
 from records import save_csv, table
 import wallet_lab
 from forge import CHECK_ENV, SAN
-import sys
+
 sys.path.insert(0,str(Path(__file__).resolve().parent.parent/"passing"/"external"))
 from other import without_clock
 from native_loop import vector
@@ -169,6 +169,10 @@ def reference(folder):
                 assert str(r[f])==history[key][f]
         refs[key] = r
     assert set(refs)==set(keys())
+    simulate = {b:speed.digest(build_cost.old.sim_expected(b)) for b in range(6)}
+    previous = [json.loads(l) for l in (HERE/"simulate.jsonl").read_text().splitlines()]
+    assert previous == [[cc,b,n,refs["batch",cc,b,n]["object"],simulate[b]]
+                        for cc in CC for b in range(6) for n in FAST]
     return refs
 
 

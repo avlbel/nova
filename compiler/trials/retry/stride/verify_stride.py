@@ -70,6 +70,18 @@ class Shape(unittest.TestCase):
         self.assertEqual((stock, {}),emit(MINI, "absent","stock"))
         self.assertEqual((stock, {}),emit(MINI, "open_r","stock"))
 
+    def test_keep_separate_range(self):
+        for mode in ("stock","carry","targeted"):
+            text = MINI.replace("w = digits","w: int[0..1] = digits")
+            code,plan = emit(text,"loop_r",mode)
+            self.assertTrue(plan)
+            checks = [line for line in code.splitlines() if "range int[0..1]" in line]
+            self.assertEqual(len(checks),2)
+            self.assertEqual(checks[0],checks[1])
+            text = MINI.replace("pos: usize","pos: int[0..2]")
+            old,_ = emit(text,"loop_r",mode,guard=False)
+            self.assertEqual((old,{}),emit(text,"loop_r",mode))
+
     def test_refusals(self):
         for before,after in (("3 * pos + 2","3 * pos + 3"),("3 * pos + 2","3 * pos + first"),
                              ("[3 * pos]","[2 * pos]"),("[3 * pos]","[pos]"),

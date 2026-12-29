@@ -140,8 +140,7 @@ def decision(rows, overview, direct, build):
         effect = all(r["mid"]<=.95 and r["worst"]<=1.05 for r in pair)
         gates = dict(both_c=all(r["worst"]<=1.10 for r in runtime),
                      build=all(r["worst"]<=2 for r in price),size=all(r["size"]<=1.5 for r in price))
-        if n!="stock_fast":
-            gates["half"] = all(r["to_stock"]<=.5 for r in runtime)
+        gates["half"] = all(r["to_stock"]<=.5 for r in runtime)
         result[n] = dict(**gates,direct=effect,hypothesis=valid and effect,
                          all_pass=valid and effect and all(gates.values()))
     return result

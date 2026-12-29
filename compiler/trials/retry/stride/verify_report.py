@@ -66,7 +66,7 @@ class Report(unittest.TestCase):
             self.assertFalse(result["carry_fast"]["direct"])
             self.assertTrue(result["carry_fast"]["half"])
             self.assertTrue(result["stock_fast"]["hypothesis"])
-            self.assertNotIn("half",result["stock_fast"])
+            self.assertIn("half",result["stock_fast"])
             direct = r.table(out/"direct.csv")
             self.assertEqual(len(direct),6)
             for x in direct:
