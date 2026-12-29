@@ -2,6 +2,7 @@
 b4_stage_variant() (
     local profile=$1 cc=$2 seed=$3 work=$4 prefix=${5:-}
     local first with_series=${6:-0}
+    local shrink=${10:-}
     local -a extra=()
     case "$profile" in
         discard|owner) first=1 ;;
@@ -10,6 +11,10 @@ b4_stage_variant() (
     esac
     source "./${profile}_sources.sh"
     "${profile}_sources" "$work"
+    if [[ $shrink == on ]]; then
+        source ./array_sources.sh
+        array_sources "$work" "$profile"
+    fi
     if [[ -n $prefix ]]; then
         cmp "$prefix" "$work/prefix.h"
     fi
