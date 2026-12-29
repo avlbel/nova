@@ -1,0 +1,16 @@
+usage 2 before seed: 5 invalid options, empty path, file, directory, dangling link
+native_check.nova 1 markers removed and doubled: 2 before seed
+split_body.c 5 markers removed and doubled: 2 before seed
+native_check_driver.c 4 markers removed and doubled: 2 before seed
+missing and empty shared phase pair: 2 before seed
+seed inputs 2 stop 93 and empty 1 at each call
+seed inputs 5 stop 93 and empty 1 at each call
+changed restored, audit and repeat C: 1
+probe +1 and restored +1: 2 at calls 2 and 3
+generator +1 plain 2, packed recovered 0b2d0e6675018a151fb0146a761e31ec1206024e3e1e11a3b34c15bbd7e74784 c93c8b685036ab524be6be9eaaed8f835bd14f96d54019fd8a205ecee91232cc
+check +1 with packing, both emit variants: 2, unchanged input and no probe
+changed check-2.c refused at check-4.c 1
+changed generator-2.c refused at generator-4.c 1
+changed step3 refused at step4 1
+late check 23
+late check-series 23

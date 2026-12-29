@@ -1,0 +1,15 @@
+match base-gcc d8dd9ad1642986d60800ff5614b836f96c35c34db61c38d0ea8b3b842518ab83
+match owner-gcc 98684f380b7cb61a8a346add19d435c7c30cd781628d306de58c203ac8b03a92
+match counter-gcc d49fac6080359c61d01c553447569e7512a569e6ace739b2b29350902bc54846
+match base-clang 6acacac78b707da7d29e8e6eb67777b77e9458a87415657892017af113ab3953
+match owner-clang 98dd6da0764d4090394e62719588767e212a5e51c2e1f5ffe446b99fb018fc6c
+match counter-clang f893be6737e0f959e6dd9e49caca0aa67b2004e39017ddf56287b12987d413f3
+refused unknown
+refused repeated
+refused missing
+refused empty
+refused failed
+refused different
+refused prefix
+refused late
+verified

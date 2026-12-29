@@ -4,6 +4,12 @@
 
 ## Что можно запустить
 
+[--split-check](CHECK_SPLIT_INSTALL.md) выбирает две фазы для check
+и для запрошенного через --with-series check-series. Совместим с
+--pack-columns и --split-steps. При самостоятельной сборке
+build_series_check.sh указывать --split-check первым для такого комплекта.
+Вариант emit и выбор фаз проверяющего независимы.
+
 При нехватке места в исходнике самого генератора у owner и counter
 есть [--pack-columns](COLUMN_INSTALL.md). Для check.nova и программ
 пользователя сохраняется исходный текст. Ключ совместим с обоими

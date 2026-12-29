@@ -8,6 +8,12 @@
 
 Для списка из 1–16 библиотек — `python3 -S series.py check ../examples/v01/choose.nova ../generalization/tree.nova` или тот же список с inspect. Проверить status в каждой строке. [Установка --guards](INSTALL.md) переносит разрешение имён из if let и while let в парсер на Nova.
 
+В owner и counter [--split-check](CHECK_SPLIT_INSTALL.md) при установке
+откладывает запрос графа в check и check-series. Ключ --split-steps
+отдельно управляет emit. Для пакетной команды в комплекте нужен
+--with-series. В build_series_check.sh укажите --split-check перед
+--local и --brief, если установили такой проверяющий.
+
 Для [автономной проверки B4](SERIES_CHECK.md) через расширенную установку — `bash build_series_check.sh --cc gcc KIT DEST`. Команда DEST принимает 1–16 путей, каждый модуль проверяется независимо. Вывод содержит по одной строке JSON с полями status и error. Нужны код процесса 0 и status 0 на каждом входе. Успех процесса допускает отказы отдельных модулей.
 
 Для [установки пакетной проверки вместе с компилятором](SERIES_INSTALL.md) — `bash build_b4.sh --profile owner --with-series DEST`. Также доступно для counter. В DEST/check-series формат короткий. Общий успех требует код 0 и ровно по одной строке 0 на каждый путь.
