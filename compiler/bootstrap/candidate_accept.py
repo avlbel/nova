@@ -8,7 +8,8 @@ from unittest.mock import patch
 
 import array_install_fail
 import dual_check
-from dual_order import checks, dumps
+from dual_order import checks
+from candidate_archive import profile
 from front_audit import SAVED,samples,row_bytes
 from front_cost import extra
 from dual_cost import extra as original
@@ -65,7 +66,7 @@ def reissue(kits,data,jobs):
     table = {r["name"]:r["after"] for r in map(json.loads,rows[1:])}
     for name in ("ok-two","ok-else","type-two","no-three","no-branches","order-two"):
         diag = table[name]
-        reply = (dumps(diag)+"\n").encode() if diag else b""
+        reply = profile(diag) if diag else b""
         errors.append(((MINI/(name+".txt")).read_bytes(),reply,[]))
 
     def probes(shrink):
