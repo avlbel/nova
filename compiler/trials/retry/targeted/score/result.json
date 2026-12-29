@@ -1,0 +1,30 @@
+{
+ "batch-clang": {
+  "always_lower": true,
+  "build": false,
+  "size": true,
+  "worst_to_owner": 0.9510665714579414,
+  "worst_to_stock": 2.592961592914863
+ },
+ "batch-gcc": {
+  "always_lower": true,
+  "build": false,
+  "size": true,
+  "worst_to_owner": 0.8002636078035772,
+  "worst_to_stock": 2.787336357084322
+ },
+ "generate-clang": {
+  "always_lower": true,
+  "build": false,
+  "size": true,
+  "worst_to_owner": 0.8708986178563435,
+  "worst_to_stock": 2.6320247604505598
+ },
+ "generate-gcc": {
+  "always_lower": true,
+  "build": false,
+  "size": true,
+  "worst_to_owner": 0.9481159095937899,
+  "worst_to_stock": 3.1706963448202186
+ }
+}

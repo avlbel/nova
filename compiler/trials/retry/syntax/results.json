@@ -1,0 +1,158 @@
+{
+ "module_order": [
+  "rejected",
+  "expanded_in_memory",
+  "actual_retry"
+ ],
+ "c_order": [
+  "expanded_in_memory",
+  "actual_retry"
+ ],
+ "totals": {
+  "rejected_command": 1239,
+  "diagnostic": 84,
+  "rejected_pair": 1323,
+  "retry_command": 1250,
+  "affected": {
+   "tasks": 4,
+   "tokens": 10802.0,
+   "share_percent": 12.2477
+  },
+  "queue": {
+   "tasks": 24,
+   "tokens": 55543.5,
+   "share_percent": 2.3819
+  },
+  "all": {
+   "tasks": 48,
+   "tokens": 150863.0,
+   "share_percent": 0.877
+  }
+ },
+ "pairs": [
+  {
+   "seat": "p00",
+   "rejected_command": 311,
+   "diagnostic": 21,
+   "rejected_pair": 332,
+   "retry_command": 316,
+   "module_o200k": [
+    1005,
+    1009,
+    1010
+   ],
+   "module_lexemes": [
+    951,
+    955,
+    955
+   ],
+   "module_sha256": [
+    "37305e9ac8dd398b74c565620a5e55f1bb07351d3a23c2738d1afeec75170ed5",
+    "6524146ed738a78409c259daebebbcfe69515e7adaf9463194805c4de4212742",
+    "4a95d0954e41c0f24d9b2ce135727dc2c985b82a82ec4913d19e911a83178e9f"
+   ],
+   "generated_c_sha256": [
+    "faa7ef5b031dabd0af55e802354075997c93768c8064b2967701507dcd9f7930",
+    "f24bd9f1a3ec23028d29c9833075ea8a50fbeda74f4db5070397e133f655b7e7"
+   ],
+   "generated_c_bytes": [
+    20410,
+    20570
+   ],
+   "same_c_without_positions": false
+  },
+  {
+   "seat": "p15",
+   "rejected_command": 306,
+   "diagnostic": 21,
+   "rejected_pair": 327,
+   "retry_command": 311,
+   "module_o200k": [
+    1000,
+    1004,
+    1005
+   ],
+   "module_lexemes": [
+    946,
+    950,
+    950
+   ],
+   "module_sha256": [
+    "24f43517524eca3f9eb7ea0c384ef116627cf1dcb7cdade59e46227a7500d9c4",
+    "720c7fb48a8f5d6eaff3d6157a92913f0242c1cce897fb6d1a37545a508033a5",
+    "a4332b30567489f5c737177616bb3ab561601b99ed6bc9af8e7913f8497d55be"
+   ],
+   "generated_c_sha256": [
+    "d7b6aff2a622cead0f27ee0b1ffd40490ef0d2e75ec0cc85a285f9abf3a7df5f",
+    "1957282729a47a0bfbddb3c1f498058127854c1001a41a695add049f2ac06f63"
+   ],
+   "generated_c_bytes": [
+    20168,
+    20326
+   ],
+   "same_c_without_positions": false
+  },
+  {
+   "seat": "p16",
+   "rejected_command": 315,
+   "diagnostic": 21,
+   "rejected_pair": 336,
+   "retry_command": 311,
+   "module_o200k": [
+    1009,
+    1013,
+    1005
+   ],
+   "module_lexemes": [
+    955,
+    959,
+    950
+   ],
+   "module_sha256": [
+    "63e8f65e78ee8f4ea8f15b3dbc008bc3ed5cc41943d366129393f8eb48b75ebd",
+    "00f0236217f315bc422a8c4c6e28309fd4a3abe08149033e4d1496efd6851a08",
+    "a4332b30567489f5c737177616bb3ab561601b99ed6bc9af8e7913f8497d55be"
+   ],
+   "generated_c_sha256": [
+    "8ebbffbe75c75d5ee3d4ede22acb49d601de824d49b0bf4a8939fae261db3aed",
+    "1957282729a47a0bfbddb3c1f498058127854c1001a41a695add049f2ac06f63"
+   ],
+   "generated_c_bytes": [
+    20412,
+    20326
+   ],
+   "same_c_without_positions": false
+  },
+  {
+   "seat": "p17",
+   "rejected_command": 307,
+   "diagnostic": 21,
+   "rejected_pair": 328,
+   "retry_command": 312,
+   "module_o200k": [
+    1001,
+    1005,
+    1006
+   ],
+   "module_lexemes": [
+    946,
+    950,
+    950
+   ],
+   "module_sha256": [
+    "c664e9e5f4e651ccad9358e06b6011963256aaaefbe9d7240bd41278f22c1e14",
+    "721d5ebba963ad63860a0feb52d95febde0c72e0d4d2ad13ca452304c5f7ddfe",
+    "ae53a6c9a056b71428e00dd474e550fa0e7a4060d0f7c57d8824c80c0c6dd8e4"
+   ],
+   "generated_c_sha256": [
+    "f0f6ff8f34db63f71be12e90b5c44a71ebcd380c0a649e0d3d72e648cb65e7d9",
+    "3212721cadb80a55452040d090ac77bc7138fbe2cbfd9783bdc3d6fc82631f72"
+   ],
+   "generated_c_bytes": [
+    20329,
+    20489
+   ],
+   "same_c_without_positions": false
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+--- p00/attempt-1
++++ p00/attempt-2
+@@ -10,6 +10,7 @@
+                 let dep = q[mark].dependency
++                if op == 5 || dep == 0 || q[dep].id != q[mark].dependency_id {
++                    result = saved[b]
++                }
+                 if op == 5 {
+                     victim = mark
+-                } else if dep == 0 || q[dep].id != q[mark].dependency_id {
+-                    result = saved[b]
+                 }
+--- p15/attempt-1
++++ p15/attempt-2
+@@ -10,6 +10,7 @@
+                 let dep = q[mark].dependency
++                if op == 5 || dep == 0 || q[dep].id != q[mark].dependency_id {
++                    result = saved[b]
++                }
+                 if op == 5 {
+                     victim = mark
+-                } else if dep == 0 || q[dep].id != q[mark].dependency_id {
+-                    result = saved[b]
+                 }
+--- p16/attempt-1
++++ p16/attempt-2
+@@ -10,6 +10,7 @@
+                 let dep = q[mark].dependency
++                if op == 5 || dep == 0 || q[dep].id != q[mark].dependency_id {
++                    result = saved[b]
++                }
+                 if op == 5 {
+                     victim = mark
+-                } else if saved[b] != 0 && (dep == 0 || q[dep].id != q[mark].dependency_id) {
+-                    result = saved[b]
+                 }
+--- p17/attempt-1
++++ p17/attempt-2
+@@ -10,6 +10,7 @@
+                 let dep = q[mark].dependency
++                if op == 5 || dep == 0 || q[dep].id != q[mark].dependency_id {
++                    result = saved[b]
++                }
+                 if op == 5 {
+                     victim = mark
+-                } else if dep == 0 || q[dep].id != q[mark].dependency_id {
+-                    result = saved[b]
+                 }
