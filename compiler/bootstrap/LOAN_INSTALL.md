@@ -131,6 +131,27 @@ B4 сначала проверяет место слева, Python начина�
 Повторены также сборки discard. Инструменты прежних исследований
 остаются привязанными к их исходникам. Бинарные файлы в Git не входят.
 
+[Полные проверки начального компилятора](profile_seed.py) выполнены для
+[методов](loan-install/method-seed.txt), [литералов](loan-install/records-seed.txt)
+и [прямых копий](loan-install/direct-seed.txt). Во всех трёх вариантах
+повторно выпущены генератор и парсер, в том числе с ASan и UBSan.
+Для каждого варианта и каждого конечного компилятора C совпали файлы
+base при начале от обычного Python и от seed через GCC или Clang.
+При нулевой вместимости подтверждён B4_EMIT без частичного C.
+Суммарно 18 установок. Эти проверки включают отдельные шаги на Python.
+Они не означают, что весь компилятор Nova уже написан на Nova.
+
+Для повторения из compiler/bootstrap с теми же настройками
+инструментации
+
+```bash
+set -euo pipefail
+export ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 UBSAN_OPTIONS=halt_on_error=1
+python3 -BS profile_seed.py | cmp loan-install/method-seed.txt -
+python3 -BS profile_seed.py --records | cmp loan-install/records-seed.txt -
+python3 -BS profile_seed.py --direct-copies | cmp loan-install/direct-seed.txt -
+```
+
 ## Независимый пересчёт
 
 [Матрица](loan-install/matrix.json) сверена с эталонами
