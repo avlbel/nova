@@ -135,3 +135,6 @@ python3 -BS prefix_probe.py "$tmp/probe" --objects > "$tmp/probe/objects.jsonl"
 python3 -BS prefix_probe.py "$tmp/probe" > "$tmp/probe/summary.jsonl"
 diff -ru prefix-results "$tmp/probe"
 ```
+
+На ревизии 26fd599c из compiler проверены compact и choose. В полном
+прогоне 257 модулей прошли все 1 223 теста.
