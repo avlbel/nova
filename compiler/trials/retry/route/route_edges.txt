@@ -1,0 +1,13 @@
+mode cc build cases traps traced_mark traced_credit
+stock gcc O3 44 25 26 24
+stock gcc ASan+UBSan 44 25 26 24
+stock clang O3 44 25 26 24
+stock clang ASan+UBSan 44 25 26 24
+join gcc O3 44 25 26 24
+join gcc ASan+UBSan 44 25 26 24
+join clang O3 44 25 26 24
+join clang ASan+UBSan 44 25 26 24
+route gcc O3 44 25 26 24
+route gcc ASan+UBSan 44 25 26 24
+route clang O3 44 25 26 24
+route clang ASan+UBSan 44 25 26 24
