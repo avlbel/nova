@@ -1,0 +1,102 @@
+{
+ "clang-fast-blood": {
+  "cases": 338,
+  "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+  "ok": true
+ },
+ "clang-fast-cpp": {
+  "cases": 338,
+  "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+  "ok": true
+ },
+ "clang-fast-go": {
+  "cases": 338,
+  "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+  "ok": true
+ },
+ "clang-fast-goose": {
+  "cases": 338,
+  "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+  "ok": true
+ },
+ "clang-fast-rust": {
+  "cases": 338,
+  "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+  "ok": true
+ },
+ "clang-fast-zed": {
+  "cases": 338,
+  "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+  "ok": true
+ },
+ "clang-fast-zigFast": {
+  "cases": 338,
+  "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+  "ok": true
+ },
+ "clang-fast-zigSafe": {
+  "cases": 338,
+  "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+  "ok": true
+ },
+ "clang-san-cpp": {
+  "cases": 338,
+  "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+  "ok": true
+ },
+ "clang-san-goose": {
+  "cases": 338,
+  "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+  "ok": true
+ },
+ "gcc-fast-blood": {
+  "cases": 338,
+  "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+  "ok": true
+ },
+ "gcc-fast-cpp": {
+  "cases": 338,
+  "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+  "ok": true
+ },
+ "gcc-fast-go": {
+  "cases": 338,
+  "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+  "ok": true
+ },
+ "gcc-fast-goose": {
+  "cases": 338,
+  "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+  "ok": true
+ },
+ "gcc-fast-rust": {
+  "cases": 338,
+  "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+  "ok": true
+ },
+ "gcc-fast-zed": {
+  "cases": 338,
+  "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+  "ok": true
+ },
+ "gcc-fast-zigFast": {
+  "cases": 338,
+  "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+  "ok": true
+ },
+ "gcc-fast-zigSafe": {
+  "cases": 338,
+  "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+  "ok": true
+ },
+ "gcc-san-cpp": {
+  "cases": 338,
+  "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+  "ok": true
+ },
+ "gcc-san-goose": {
+  "cases": 338,
+  "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+  "ok": true
+ }
+}

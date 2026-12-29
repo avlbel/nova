@@ -1,0 +1,19 @@
+namespace fixture
+
+@export("report")
+pub fn report(rows: [u64], mut totals: [u64]) {
+    let i = 0u64
+    while i < rows.len() {
+        let h = (rows[i] + 5) % 24
+        let miles = rows[i + 1]
+        if miles < 500 {
+            totals[h + 24] += 1
+        } else if miles < 1000 {
+            totals[h + 48] += 1
+        } else {
+            totals[h + 72] += 1
+            totals[h] += miles
+        }
+        i += 2
+    }
+}

@@ -1,0 +1,123 @@
+{
+ "programs": {
+  "early-clang": {
+   "branches": 8,
+   "call": true,
+   "cmov": 2,
+   "conditional_adds": 1,
+   "elf": "765ee2a871751aafb20509e25cc938267831a72979464896dec9770c2296a5c5",
+   "source": "bdfb2bba69c35411fe3a83204cde97339d1581b75f9cdea0bb8f8eb655018b3a"
+  },
+  "early-gcc": {
+   "branches": 9,
+   "call": true,
+   "cmov": 0,
+   "conditional_adds": 2,
+   "elf": "7540eca686128eaf1310cba47a7b578e1667320f7e1281ad04299935471381c2",
+   "source": "bdfb2bba69c35411fe3a83204cde97339d1581b75f9cdea0bb8f8eb655018b3a"
+  },
+  "early_in-clang": {
+   "branches": 6,
+   "call": false,
+   "cmov": 2,
+   "conditional_adds": 2,
+   "elf": "826ee25a1638d6e068642baff47badf84db27949738a9d395f872c5ca3a74b45",
+   "source": "38e96ba4b05d1a1d71ffb79f37cc10e83f75fffe0109e9a740b05b21cbb43943"
+  },
+  "early_in-gcc": {
+   "branches": 10,
+   "call": false,
+   "cmov": 0,
+   "conditional_adds": 1,
+   "elf": "b026e16a5fe40ed123d6a0c80050aa29db9884215f0f41adeec483601008ebb5",
+   "source": "38e96ba4b05d1a1d71ffb79f37cc10e83f75fffe0109e9a740b05b21cbb43943"
+  },
+  "flags-clang": {
+   "branches": 8,
+   "call": true,
+   "cmov": 0,
+   "conditional_adds": 1,
+   "elf": "35ea702e4588761dcc275c948cb9405d330b77520dd621ba799d6db36246e6a3",
+   "source": "6ccaa691c67b7f78ff632a2fd161d61dd3746d0ea5dbf5f9814343545115e328"
+  },
+  "flags-gcc": {
+   "branches": 9,
+   "call": true,
+   "cmov": 0,
+   "conditional_adds": 2,
+   "elf": "5fd7cfd752ae1db91be2aa796bbac041b7f86eaf9db4e76ce9847b5aa9ca9132",
+   "source": "6ccaa691c67b7f78ff632a2fd161d61dd3746d0ea5dbf5f9814343545115e328"
+  },
+  "flags_in-clang": {
+   "branches": 6,
+   "call": false,
+   "cmov": 0,
+   "conditional_adds": 2,
+   "elf": "45307bf7600b9151befdf9f082a558a1860f21c59a22132ad1177dfbe1b4995f",
+   "source": "77906379b1a48ce8741afb6153844c4ee47ab0615179410b1bd8ba2e09f72963"
+  },
+  "flags_in-gcc": {
+   "branches": 9,
+   "call": false,
+   "cmov": 0,
+   "conditional_adds": 1,
+   "elf": "a89bbc4dbf66da722fd8b25e1b7f172538f26492f204c1b3945f1589341e8ca1",
+   "source": "77906379b1a48ce8741afb6153844c4ee47ab0615179410b1bd8ba2e09f72963"
+  },
+  "nested-clang": {
+   "branches": 13,
+   "call": true,
+   "cmov": 0,
+   "conditional_adds": 0,
+   "elf": "266c280034fcede4e74c0f6321ff76fc281421ad0fa30ce3b4cfdc7ad5898487",
+   "source": "e5b5e6d46541b32646582dddb3e8240c0203a8a3cd2c396b78d40c6d8f51b647"
+  },
+  "nested-gcc": {
+   "branches": 14,
+   "call": true,
+   "cmov": 0,
+   "conditional_adds": 2,
+   "elf": "6ea99b04176080dc34b2413f63adb58b70c197387e4af4d0196e4d3ead157b91",
+   "source": "e5b5e6d46541b32646582dddb3e8240c0203a8a3cd2c396b78d40c6d8f51b647"
+  },
+  "nested_in-clang": {
+   "branches": 9,
+   "call": false,
+   "cmov": 0,
+   "conditional_adds": 1,
+   "elf": "c47e46ac15641059e1b80f9f83a182bb9d63075d94342ffed6b13c21b37a44d2",
+   "source": "b38400b8bc1b34cbb59c5004f0910e2140d14afaf6d8f523e5ead15ccc7a5ad4"
+  },
+  "nested_in-gcc": {
+   "branches": 10,
+   "call": false,
+   "cmov": 0,
+   "conditional_adds": 1,
+   "elf": "798dcf8344f94173f0f553f2022f8f721e78d69ccc68fe186e4d454478aee0a0",
+   "source": "b38400b8bc1b34cbb59c5004f0910e2140d14afaf6d8f523e5ead15ccc7a5ad4"
+  }
+ },
+ "traps": {
+  "early": {
+   "amount": "18:25: Nova trap: overflow\n",
+   "clock": "7:13: Nova trap: overflow\n",
+   "large": "16:25: Nova trap: overflow\n",
+   "medium": "16:25: Nova trap: overflow\n",
+   "small": "16:25: Nova trap: overflow\n"
+  },
+  "flags": {
+   "amount": "18:25: Nova trap: overflow\n",
+   "clock": "7:13: Nova trap: overflow\n",
+   "large": "16:25: Nova trap: overflow\n",
+   "medium": "16:25: Nova trap: overflow\n",
+   "small": "16:25: Nova trap: overflow\n"
+  },
+  "nested": {
+   "amount": "22:29: Nova trap: overflow\n",
+   "clock": "7:13: Nova trap: overflow\n",
+   "large": "21:34: Nova trap: overflow\n",
+   "medium": "19:34: Nova trap: overflow\n",
+   "small": "16:30: Nova trap: overflow\n"
+  }
+ }
+}

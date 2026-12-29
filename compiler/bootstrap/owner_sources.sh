@@ -6,7 +6,7 @@ owner_sources() {
     discard_sources "$work"
     awk '
         $0 == "    let updates = mode >= 3" {
-            print "    var ordered = false"
+            print "    var bound: usize = 0"
             print "    var examined = false"
             updates++
         }
@@ -25,10 +25,10 @@ owner_sources() {
             print "                if row.kind == 15 {"
             print "                    if row.detail != 0 {"
             print "                        if !examined {"
-            print "                            ordered = receiver_order(&targets)"
+            print "                            bound = first_forward(&targets)"
             print "                            examined = true"
             print "                        }"
-            print "                        if ordered { row.at = row.detail - 1 }"
+            print "                        if head.end <= bound { row.at = row.detail - 1 }"
             print "                    }"
             print "                    row.detail = 0"
             print "                    row.at = nodes[row.at].at"
@@ -119,7 +119,7 @@ owner_sources() {
     # Keep the source coordinates of the accepted B4 self-inputs stable.
     {
         printf '\n'
-        cat owner_order.nova || return
+        cat first_forward.nova || return
         printf '\n'
         cat dual_site.nova || return
     } >> "$work/common.nova" || return

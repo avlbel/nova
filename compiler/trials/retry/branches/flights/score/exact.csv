@@ -1,0 +1,7 @@
+metric,a,b,n,delta,numerator,p,holm
+tokens,base,hint,18,1025,135692,0.5176239013671875,1.0
+tokens,base,elseif,18,1006,179200,0.68359375,1.0
+tokens,hint,elseif,18,-19,261040,0.99578857421875,1.0
+first,base,hint,18,-2,131072,0.5,1.0
+first,base,elseif,18,0,262144,1.0,1.0
+first,hint,elseif,18,2,131072,0.5,1.0

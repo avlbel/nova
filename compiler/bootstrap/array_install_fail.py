@@ -84,18 +84,18 @@ check_split_sources "$1" split
     return [check, probe, packed, raw, packed]
 
 
-def verify(root, a, b, refs=None, *, dual=False):
-    assert refs is None or not dual
+def verify(root, a, b, refs=None, *, dual=False, front=False):
+    assert sum((refs is not None, dual, front)) <= 1
     old, plain, split = a / TAG, b / TAG, b / (TAG + "-e1c1p1")
     before = {kit: contents(kit) for kit in (old, plain, split)}
-    if refs is None and not dual:
+    if refs is None and not dual and not front:
         previous = json.loads((HERE / "check-install-results/matrix.json").read_text())
         manifest, = [r["manifest"] for r in previous if r["tag"] == TAG and r["options"] == [SERIES]]
         matrix = json.loads((HERE / "array-change/matrix.json").read_text())[TAG]
     else:
-        if dual:
+        if dual or front:
             from dual_check import DATA, matrices
-            data = matrices(DATA)[1]
+            data = matrices(HERE / "front-order" if front else DATA)[1]
         else:
             from loan_install import references
             data = references(refs)

@@ -14,7 +14,7 @@ from front_stage import stage
 from loan_kits import manifest
 
 
-def run(kits, tag, split):
+def run(kits, tag, split, installed=False):
     os.environ.update(ASAN_OPTIONS="detect_leaks=1:halt_on_error=1",
                       UBSAN_OPTIONS="halt_on_error=1")
     rows = samples()
@@ -25,7 +25,8 @@ def run(kits, tag, split):
     with TemporaryDirectory() as work:
         root = Path(work)
         kit = root/"instrumented"
-        with patch.object(array_san, "HERE", stage(root/"private")):
+        source = array_san.HERE if installed else stage(root/"private")
+        with patch.object(array_san, "HERE", source):
             array_san.compile_kit(kit,control,tag,split)
         array_san.exercise(kit)
         lines = checks(kit,rows,root)
@@ -51,8 +52,9 @@ def run(kits, tag, split):
 if __name__=="__main__":
     p=ArgumentParser()
     p.add_argument("kits",type=Path)
+    p.add_argument("--installed",action="store_true")
     opt=p.parse_args()
     if not __debug__:
         p.error("keep assertions")
     for tag in TAGS:
-        run(opt.kits.resolve(),tag,tag in ("counter-gcc","owner-clang"))
+        run(opt.kits.resolve(),tag,tag in ("counter-gcc","owner-clang"),opt.installed)
