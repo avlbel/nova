@@ -1,0 +1,27 @@
+blood 0.0.25 (store vintage #e480e909)
+callers of charges.charge (3 direct):
+  charges.invoice  lib.blood:13
+  charges.exact discount  lib.blood:38
+  charges.rounded charge  lib.blood:42
+initial 3 0 0
+same 0 3 0
+changed 2 1 1
+forced 3 0 1
+restored 0 3 0
+relay sibling 0 0
+relay conflict 1 1
+relay ended 0 0
+edit sibling 0 0
+edit conflict 1 1
+edit ended 0 0
+checked 20
+ok: check
+ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0
+ok: built rows -> librows.a
+world blood gcc ok 240
+world blood clang ok 240
+ok: check
+ok listed=0 picked=1 executed=1 passed=1 failed=0 skipped=0 refused=0
+ok: built rows -> librows.a
+queue blood gcc ok 240
+queue blood clang ok 240
