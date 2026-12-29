@@ -90,8 +90,8 @@ def measurement(row, prefix, rss):
     return ns
 
 
-def execution(folder, refs, history):
-    assert set(history) == {k for k in refs if k[-1] != "join"}
+def execution(folder, refs, history, *, candidate="join"):
+    assert set(history) == {k for k in refs if k[-1] != candidate}
     series, rss, binaries, builds = defaultdict(list), defaultdict(list), {}, {}
     for seed in SEEDS:
         for k, r in zip(keys(), table(folder/f"builds-{seed}.csv"), strict=True):
@@ -160,7 +160,7 @@ def summarize(rows, direct):
         yield summary
 
 
-def decision(rows, overview, direct, build):
+def decision(rows, overview, direct, build, *, candidate="join"):
     result = {}
     for t in tasks:
         controls = [r["ratio"] for r in rows if r["task"] == t and r["base"] == r["name"]]
@@ -169,7 +169,7 @@ def decision(rows, overview, direct, build):
         bad = sum(not LOW <= x <= HIGH for x in controls)
         peak = max(r["peak"] for r in arms)
         rss = peak <= 32768 and not any(r["missing"] for r in arms)
-        pairs, times, prices = ([r for r in data if r["task"] == t and r["name"] == "join"]
+        pairs, times, prices = ([r for r in data if r["task"] == t and r["name"] == candidate]
                                 for data in (direct, overview, build))
         assert all(Counter(r["cc"] for r in group) == Counter(CC) for group in (pairs, times, prices))
         effect = all(r["mid"] <= LOW and r["worst"] <= HIGH for r in pairs)
