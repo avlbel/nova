@@ -1,0 +1,41 @@
+// Only refine an existing reject. Return a one-based node index, zero on doubt.
+// LHS is a direct mutable usize array projection. The RHS has exactly the
+// postorder nodes of F(&mut a, a.len) or F(&mut a, a[unsigned literal]).
+fn dual_site(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
+             targets: &Array<usize>, local: &Array<usize>, heads: &Array<Header>,
+             fields: &Array<Field>, types: &Array<Declared>, h: usize,
+             ni: usize, begin: usize, end: usize) -> usize {
+    if end != begin + 6 && end != begin + 7 { return 0 }
+    if nodes[ni].kind != 4 || nodes[begin - 1].kind != 10 { return 0 }
+    let marker = 2 * (tokens.len + 5) + 2
+    let dest = targets[nodes[ni].at]
+    if dest == 0 || local[dest - 1] != marker { return 0 }
+    let call = nodes[end - 1]
+    if call.kind != 11 || call.count != 3 || nodes[begin].kind != 4 { return 0 }
+    let decl = targets[nodes[begin].at]
+    if decl == 0 { return 0 }
+    let callee = local[decl - 1]
+    if callee >= h { return 0 }
+    let f = heads[callee]
+    if f.name + 1 != decl || f.body == 0 || f.first + 2 != f.after { return 0 }
+    if types[fields.len + callee].atom != 2 { return 0 }
+    let a = types[f.first]
+    let b = types[f.first + 1]
+    if a.form != 2 || a.atom != 2 || b.form != 0 || b.atom != 2 { return 0 }
+    let ref = nodes[begin + 2]
+    if ref.kind != 5 || ref.data != ref.at + 2 || !spells(text, tokens[ref.at], "&") { return 0 }
+    if nodes[begin + 1].kind != 4 || nodes[begin + 3].kind != 4 { return 0 }
+    let binding = targets[nodes[begin + 1].at]
+    if binding == 0 || local[binding - 1] != marker { return 0 }
+    if targets[nodes[begin + 3].at] != binding { return 0 }
+    let action = nodes[end - 2]
+    if end == begin + 6 {
+        if action.kind != 9 || !spells(text, tokens[action.data], "len") { return 0 }
+    } else {
+        let index = nodes[begin + 4]
+        if action.kind != 10 || index.kind != 2 || !number_token(text, tokens[index.at]) { return 0 }
+        let literal = range_bound(text, tokens[index.at])
+        if !literal.valid { return 0 }
+    }
+    return end - 1
+}
