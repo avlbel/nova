@@ -1,0 +1,15 @@
+base generator.nova 127557 875efea43a590016e7efc9a649a1aa3af7fbeb02f20369373a8ba8630b5bb69b
+  retained C 348934 0b990e86a4f5ed0c1925fcabd37db946dcc27bcfb26c5a11f0d338b34c75a117
+discard check.nova 98384 635e4e6bf12c03b1a963cbcb70126fe9ed96e96da72a0838d91a1fcb4ae3ec01
+  retained C 262902 15b6bac9ee5fdf1d1c4fa766d9c2615c9b0d537806eb089c175f4300a42f0a67
+discard generator.nova 128186 dd0c165343f9d5e59d0f8cd8da2fe0282d2886274220621d5fdd04ec36c6681f
+  retained C 350629 602f1239c766abbc9e2af141f98740e219b1358cb181674bffb68abe04193598
+profile installed, prior, scoped
+base 127557 | base 128487 | base 127557
+discard 128186 | discard 129116 | discard 128186
+owner 117351 | owner 120372 | owner 120372
+owner-shrink 120171 100044 | owner-shrink 123192 103489 | owner-shrink 123192 103489
+owner-shrink-split 123175 100496 | owner-shrink-split 126196 103941 | owner-shrink-split 126196 103941
+counter 119058 | counter 122079 | counter 122079
+counter-shrink 121878 100044 | counter-shrink 124899 103489 | counter-shrink 124899 103489
+counter-shrink-split 124882 100496 | counter-shrink-split 127903 103941 | counter-shrink-split 127903 103941
