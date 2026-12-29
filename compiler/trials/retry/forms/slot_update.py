@@ -162,7 +162,7 @@ class SlotCompiler(Compiler):
             try:
                 f = Slot(self,name)
                 code = f.code()
-            except (Skip, Error):
+            except (Skip, Error, RecursionError):
                 continue
             self.done[name] = code
             self.slots[name] = f.record, f.update
