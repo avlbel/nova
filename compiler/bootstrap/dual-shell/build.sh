@@ -20,4 +20,9 @@ for group in "$parent/"*01; do
     cp -- "${modules[@]}" "$tmp/compiler/${group##*/}/"
 done
 cp -- "$here/owner_sources.sh" "$boot/"
+# Restore the emitter matching this historical collector before invoking the seed.
+emitter="$root/pair-stage/before.txt"
+digest=$(sha256sum -- "$emitter")
+[[ ${digest%% *} == f4d0d281be47551d22ec0214efcbb2b2eb7ab1a81c22f1c50a6fa762699e2b48 ]] || exit 2
+cp -- "$emitter" "$boot/owner_emit.nova"
 bash "$boot/build_b4.sh" "$@"

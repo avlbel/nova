@@ -19,15 +19,18 @@ fn owner_storage(nodes: &Array<Expr>, local: &Array<usize>,
         append_c(&mut out, cap, ",NOVA_LIMIT(size_t))\nNStack *s=&lanes_Array_0_usize[i];\nreserve_stack(s,NOVA_BASE(i),NOVA_LIMIT(size_t),sizeof(size_t),site);\ncheck(!s->depth && !s->top,\"covered stack frame\",site);\nArray_0_usize a={enter_frame(s),0,s->data};\nreturn a;\n}\n"))
 }
 
-fn owner_open(index: usize, variable: usize, site: Token,
+fn owner_open(index: usize, variable: usize, site: Token, paired: bool,
               out: &mut Array<usize>, cap: usize) -> bool {
-    return (append_c(&mut out, cap, "Array_0_usize owner=open_owner(") &&
+    return (append_c(&mut out, cap, "Array_0_usize owner") &&
+        (!paired || append_c(&mut out, cap, "2")) && append_c(&mut out, cap, "=open_owner(") &&
         decimal_c(&mut out, cap, index) && location_c(site, &mut out, cap) &&
         append_c(&mut out, cap, ";\nArray_0_usize *") && variable_c(&mut out, cap, variable) &&
-        append_c(&mut out, cap, "=&owner;\n"))
+        append_c(&mut out, cap, "=&owner") && (!paired || append_c(&mut out, cap, "2")) &&
+        append_c(&mut out, cap, ";\n"))
 }
 
-fn owner_close(out: &mut Array<usize>, cap: usize) -> bool {
+fn owner_close(paired: bool, out: &mut Array<usize>, cap: usize) -> bool {
+    if paired && !append_c(&mut out, cap, "leave_frame(&owner2.frame);\n") { return false }
     return append_c(&mut out, cap, "leave_frame(&owner.frame);\n")
 }
 

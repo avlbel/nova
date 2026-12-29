@@ -34,7 +34,8 @@ with TemporaryDirectory() as work:
     else:
         raise AssertionError("replaced existing destination")
     diff = {p.name for p in path.glob("*.nova") if before[p.name]!=p.read_bytes()}
-    assert diff == {"owner.nova"}
+    assert diff == {"owner.nova","owner_emit.nova"}
+    assert (path/"owner_emit.nova").read_bytes() == (HERE/"pair-stage/before.txt").read_bytes()
     assert (path/"locals.nova").read_bytes() == before["locals.nova"]
     assert ' owner-locals.input > "$work/locals.nova"' in (path/"owner_sources.sh").read_text()
     owner, body = [(path/name).read_text() for name in ("owner.nova","owner-locals.input")]
