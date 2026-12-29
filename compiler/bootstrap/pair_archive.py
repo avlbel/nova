@@ -131,6 +131,10 @@ def replay(root,work,kind):
                             assert python==("ok",None) and current[1]
                             assert current[1].count(b"owner2=open_owner(")>=1
                             assert raw.count(b"Array<usize>")>=2
+                            code = (new/"prefix.h").read_bytes()+current[1]
+                            for cc in ("gcc","clang"):
+                                sp.run([cc,"-std=c11","-pedantic-errors","-fsyntax-only","-x","c","-"],
+                                       input=code,check=True,timeout=30)
                         else:
                             # An unsupported later function can be ill-typed.
                             # Independently validate the accepted prefix before it.
@@ -151,6 +155,9 @@ def replay(root,work,kind):
         before += ok[0]
         after += ok[1]
     assert (total,before)==(200575,5829 if owner else 5649)
+    assert after==before+65
+    assert sum(json.loads(b)["status"]==0 for a,b in revisions.values())==14
+    assert len(revisions)==(91 if owner else 14)
     print("verified",total,before,after,len(seen),len(revisions))
 
 
