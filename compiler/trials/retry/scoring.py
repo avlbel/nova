@@ -83,7 +83,7 @@ def cells(folder, accepted):
         if name.startswith("n"):
             peak[k] = shared[task,b,builds[k]]
         for a in BASE[task] if name.startswith("n") else BASE[task][:1]:
-            stats = indexed[*k,a]
+            stats = indexed[task,b,name,a]
             assert len(stats) == 4
             rows.append(dict(task=task, block=b, name=name, base=a, peak=peak[k],
                              worst=max(x["ratio"] for x in stats.values()),
