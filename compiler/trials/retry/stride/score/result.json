@@ -1,0 +1,33 @@
+{
+ "carry_fast": {
+  "all_pass": false,
+  "both_c": false,
+  "build": false,
+  "direct": false,
+  "half": true,
+  "hypothesis": false,
+  "size": false
+ },
+ "controls": 1,
+ "rss": true,
+ "self_high": 1.0523850641144112,
+ "self_low": 0.9532394907184876,
+ "stock_fast": {
+  "all_pass": false,
+  "both_c": false,
+  "build": true,
+  "direct": false,
+  "half": false,
+  "hypothesis": false,
+  "size": true
+ },
+ "targeted_fast": {
+  "all_pass": false,
+  "both_c": false,
+  "build": false,
+  "direct": true,
+  "half": true,
+  "hypothesis": false,
+  "size": false
+ }
+}
