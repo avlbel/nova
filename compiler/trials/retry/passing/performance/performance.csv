@@ -1,0 +1,7 @@
+task,name,controls,rss,above,orders,above_half,oversize
+batch,targeted,1,True,67,73,0,0
+batch,carry,1,True,96,96,0,0
+batch,carry_root,1,True,96,96,0,0
+generate,targeted,0,True,0,1,0,0
+generate,carry,0,True,53,58,0,0
+generate,carry_root,0,True,53,64,0,0

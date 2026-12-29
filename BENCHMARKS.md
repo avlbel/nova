@@ -308,6 +308,20 @@ C++, Rust, Goose, Zig, Blood и Zed, Rattle не измерен. На други
 без пяти затронутых троек приведены отдельно. Сравнение C++, Rust,
 Goose, Zig, Blood, Go и Zed только в [предварительной серии](compiler/trials/retry/branches/flights/CALIBRATION.md).
 
+## P3. Крупное состояние через адрес локальной записи
+
+На [Wallet](compiler/trials/retry/passing/README.md) 768 компиляций,
+23 040 пар, обе формы быстрее stock по отношению к общему сопернику
+C и дешевле полного встраивания по времени компиляции. Порог 1,10
+к обоим C превышен у каждой в 149 из 192 групп. В batch нестабилен
+один контроль. [Отдельно](compiler/trials/retry/passing/external/score/summary.csv)
+7 680 пар на двух редакциях также с C++20, Rust, Goose, Zig и Blood.
+На [подсчёте статистики исходников](compiler/trials/retry/profile/README.md)
+3 120 пар со стабильным контролем. У carry в GCC время к обоим C
+0,830…0,882 на исходном тексте и 2,504…2,572 после перемешивания байтов.
+У Clang два C дали один и тот же ELF. При сравнении реализаций учитывать
+таблицы категорий в C и C++ и выбор через условия в Nova, Rust и Goose.
+
 ## Самохостинг
 
 При [установке границы по концу функции B4](compiler/bootstrap/FRONT_INSTALL.md)

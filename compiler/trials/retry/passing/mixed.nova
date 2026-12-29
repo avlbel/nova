@@ -1,0 +1,58 @@
+struct R {
+    a: usize
+    b: usize
+    c: usize
+    m: i32
+    e: bool
+}
+fn toggle(x: R, d: usize) -> R {
+    var y = x
+    y.a = y.a / d
+    y.b = y.b - 1
+    y.e = !y.e
+    y.m = -y.m
+    y.c = y.c + 1
+    return y
+}
+fn pack(x: R, a: usize, b: usize, m: i32, e: bool) -> R {
+    var y = x
+    y.a = a
+    y.b = b
+    y.m = m
+    y.e = e
+    return y
+}
+fn checkrow(x: R, k: usize) -> usize {
+    if x.e || x.a / k == 0 { return x.c }
+    return x.b
+}
+fn step(x: R, d: usize, k: usize) -> R {
+    var z = x
+    z.b = z.b + 1
+    let h = z.a
+    if k == 1 {
+        var y = z
+        y = pack(toggle(y, d), y.b, y.c, y.m, y.e)
+        if !y.e { return y }
+        return pack(pack(toggle(y, d), h, y.a, -y.m, y.e), y.a, y.b, y.m, y.e)
+    }
+    return pack(
+        pack(
+            pack(toggle(z, d), z.b, z.a, z.m, z.e),
+            checkrow(z, k), z.c, -z.m, z.e
+        ),
+        z.c, z.b / z.c, z.m + 1, !z.e
+    )
+}
+fn run(n: usize, a: usize, b: usize, c: usize, m: i32, e: bool, d: usize, k: usize) -> R {
+    var r = R { a: a, b: b, c: c, m: m, e: e }
+    var i: usize = 0
+    loop {
+        if i >= n { break }
+        r = step(r, d, k)
+        i = i + 1
+        if !r.e { continue }
+        r.a = r.b
+    }
+    return r
+}

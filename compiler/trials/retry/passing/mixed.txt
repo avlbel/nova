@@ -1,0 +1,12 @@
+stock gcc O3 66 cases 48 traps
+stock gcc ASan+UBSan 66 cases 48 traps
+stock clang O3 66 cases 48 traps
+stock clang ASan+UBSan 66 cases 48 traps
+carry gcc O3 66 cases 48 traps
+carry gcc ASan+UBSan 66 cases 48 traps
+carry clang O3 66 cases 48 traps
+carry clang ASan+UBSan 66 cases 48 traps
+carry_root gcc O3 66 cases 48 traps
+carry_root gcc ASan+UBSan 66 cases 48 traps
+carry_root clang O3 66 cases 48 traps
+carry_root clang ASan+UBSan 66 cases 48 traps
