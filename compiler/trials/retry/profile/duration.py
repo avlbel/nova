@@ -10,7 +10,7 @@ from shutil import which
 from statistics import median
 from tempfile import TemporaryDirectory
 
-from model import HERE, inputs, frame, digest, PARTS, fingerprints
+from model import HERE, inputs, frame, digest, PARTS, fingerprints, probes
 from prepare import (ALL, CC, MANUAL, NOVA, build, compile_nova, meter, run, sample,
                      save_csv, sources, stamp, table)
 
@@ -23,7 +23,8 @@ def checked():
     assert [(r["cc"],r["name"],r["san"]) for r in rows] == [
         (cc,n,san) for cc in CC for n in ALL for san in ((False,True) if n!="rust" else (False,))]
     raw, plans, exports = sources()
-    assert len({r["reply"] for r in rows})==1
+    reply = b"".join((1).to_bytes(8,"little")+frame(t)[1] for t in (*probes(),*inputs().values()))
+    assert {r["reply"] for r in rows} == {digest(reply)}
     for row in rows:
         n = row["name"]
         assert row["source"] == digest(raw[n].encode()) and row["cases"] == 70

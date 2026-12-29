@@ -104,7 +104,7 @@ def classify(key, sig):
     return "helper"
 
 
-def analyze(symbols, dump, sig, owner):
+def analyze(symbols, dump, sig, owner, *, adapter="trial"):
     sizes, labels, names = sections(symbols)
     groups = instructions(dump, sizes)
     bodies = {}
@@ -118,13 +118,13 @@ def analyze(symbols, dump, sig, owner):
                 edges.append((offset, op, classify(dst, sig), dst))
         bodies[labels[k]] = edges
     # Visit a body once, including tail jumps. Do not follow indirect sites.
-    seen, todo = {}, ["trial", owner]
+    seen, todo = {}, [adapter, owner]
     while todo:
         key = todo.pop()
         if key not in seen and key in bodies:
             seen[key] = bodies[key]
             todo.extend(e[-1] for e in bodies[key])
-    assert owner in seen and "trial" in seen
+    assert owner in seen and adapter in seen
     return seen
 
 
