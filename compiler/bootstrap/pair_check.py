@@ -14,7 +14,7 @@ from pair_values import targets
 from series_replay import batch,encoded,TAGS
 
 HERE = Path(__file__).resolve().parent
-MINI = HERE/"mini"
+MINI = HERE/"pair-cases"
 CONFLICT = {
     "type-two": ("E_TYPE","4:12","B4_CHECK","type_mismatch","4:3"),
     "order-two": ("E_TYPE","5:12","B4_BORROW","overlap","5:19"),
@@ -117,6 +117,7 @@ def validate(name,raw,admit,rows):
 
 def run(root,work):
     cases = list(samples())
+    assert len(cases)==136
     paths = []
     for i,(_,raw,_) in enumerate(cases):
         path = work/str(i)
