@@ -93,6 +93,15 @@ def controls():
     assert old != changed
     bad.done = {**c.done, "run": changed}
     rejected(bad, stock.replace(old, changed))
+    # A future producer might keep either removed temporary alive.
+    # The unmodified module must survive if an extra use is present.
+    result, saved = re.search(r"S_Row (t\d+) = fn_step\((t\d+),", old).groups()
+    store = f"v_r={result};\n"
+    assert old.count(store) == 1
+    for tmp in (result, saved):
+        changed = old.replace(store, store + f"(void){tmp};\n")
+        bad.done = {**c.done, "run": changed}
+        rejected(bad, stock.replace(old, changed))
     site = "r = step(r, d, k)"
     declaration = "    var r = Row { a: 64, b: 2, c: c }\n"
     separate = PROGRAM.replace(declaration, "").replace(

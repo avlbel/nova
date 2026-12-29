@@ -88,6 +88,11 @@ def lower_owner(c, owner, key, args):
     expected = [f"{ctype(t)} {tmp} = v_{arg};"
                 for t, tmp, arg in zip(params.values(), temps, args)]
     require(lines[start:i] == expected and lines[i+1] == f"v_{args[0]}={match[1]};")
+    # Both temporaries must be dead outside this exact copy/call/store.
+    # Generated identifiers contain only ASCII letters, digits and underscores.
+    removed = {temps[0], match[1]}
+    outside = "\n".join(lines[:start] + lines[i+2:])
+    require(removed.isdisjoint(re.findall(r"\bt[0-9]+\b", outside, re.ASCII)))
     actuals = ",".join(["&v_" + args[0], *temps[1:]])
     call = f"slot_{key}({actuals});"
     return "\n".join(lines[:start] + lines[start+1:i] + [call] + lines[i+2:])
