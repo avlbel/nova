@@ -56,9 +56,24 @@ class LoanAction(TestCase):
             def position(before):
                 return f"{before.count(chr(10)) + 1}:{len(before) - before.rfind(chr(10))}"
 
-            for marked, code in cases:
+            close = "\r\n}\r\n"
+            suffix = "fn a()->usize{return b()}\r\nfn b()->usize{return false}\r\n"
+            items = [(expr + close, code) for expr, code in cases]
+            # Forward calls in later functions are irrelevant. A later call
+            # inside f can still make Python visit b before the assignment.
+            for read in ("x.len", "x[0]"):
+                lhs = "x[take(&mut y,(y).len)]=take(&mut x,"
+                items.extend([
+                    (lhs + "@" + read + ")" + close + suffix, "E_BORROW"),
+                    (lhs + "@" + read + ")" + close + "".join(
+                        reversed(suffix.replace("false", "0").splitlines(True))), "E_BORROW"),
+                    (lhs.replace("(y)", "@(y)") + read + ")\r\nb()" + close
+                     + suffix.replace("false", "#false"), "E_TYPE"),
+                ])
+
+            for marked, code in items:
                 with self.subTest(marked=marked):
-                    text = prefix + marked.replace("@", "").replace("#", "") + "\r\n}\r\n"
+                    text = prefix + marked.replace("@", "").replace("#", "")
                     p = sp.run([folder / "check"], input=text.encode(), capture_output=True, timeout=10)
                     self.assertFalse(p.stdout)
                     if "@" not in marked:

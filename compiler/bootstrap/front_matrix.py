@@ -9,7 +9,7 @@ from dual_check import matrices, DATA, FAMILIES, TAGS, MODES
 from dual_order import checks
 from dual_profiles import sizes
 from front_audit import SAVED, samples, row_bytes
-from front_stage import HERE, stage
+from front_stage import original as stock, stage
 from loan_kits import manifest
 import receiver_matrix
 
@@ -19,7 +19,7 @@ def scope():
         tmp=Path(work)
         staged = stage(tmp/"private")
         old, new = tmp/"old", tmp/"new"
-        installed = sizes(HERE,old)
+        installed = sizes(stock(tmp/"original"),old)
         trial = sizes(staged,new)
         for profile in ("base","discard"):
             assert {p.name:p.read_bytes() for p in (old/profile).iterdir()} == {
@@ -39,7 +39,7 @@ def baseline(kits):
         assert files=={name:ref[name][1] for name in files}
 
 
-def build(kits, root, jobs):
+def build(kits, root, jobs, *, installed=False):
     root.mkdir()
     original=receiver_matrix.build
     for family,name in FAMILIES.items():
@@ -47,8 +47,10 @@ def build(kits, root, jobs):
             assert installed_shrink
             return original(*args,installed_shrink=family=="B")
         with patch.multiple(receiver_matrix,baseline=baseline,stage=stage,build=issue):
-            result=receiver_matrix.run(kits,root/family,jobs)
+            result=receiver_matrix.run(kits,root/family,jobs,unchanged=installed)
         (root/name).write_text(json.dumps(result,sort_keys=True,indent=1)+"\n")
+        if installed:
+            assert (root/name).read_bytes() == (SAVED/name).read_bytes(), family
         print("built",family,flush=True)
 
 
@@ -87,10 +89,13 @@ if __name__=="__main__":
     p.add_argument("--new",type=Path)
     p.add_argument("--replay",type=Path)
     p.add_argument("--jobs",type=int,choices=range(1,5),default=1)
+    p.add_argument("--installed",action="store_true",help="build and verify from the actual collectors")
     opt=p.parse_args()
+    if opt.installed and not opt.new:
+        p.error("--installed requires --stock and --new")
     if not __debug__ or bool(opt.stock)!=bool(opt.new) or opt.new and opt.replay:
         p.error("keep assertions, pair --new with --stock or use --replay")
     scope()
     if opt.new:
-        build(opt.stock.resolve(),opt.new.resolve(),opt.jobs)
+        build(opt.stock.resolve(),opt.new.resolve(),opt.jobs,installed=opt.installed)
     validate(opt.new or opt.replay or SAVED, bool(opt.new or opt.replay))
