@@ -2,6 +2,7 @@
 from argparse import ArgumentParser
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+from hashlib import sha256
 import shutil
 import subprocess as sp
 from tempfile import TemporaryDirectory
@@ -24,10 +25,21 @@ b4_stage_variant "$1" "$2" "$3" "$4" "" 1 "" "" "" on
 """
 
 
-def stage(folder):
+def original(folder):
+    """Keep #397 as the independent input for both sides of #400."""
     root = baseline(folder)
+    script = (HERE / "front-install/before.sh").read_bytes()
+    assert sha256(script).hexdigest() == "3b10d79bd8a06e36e83abefce6de90a8511d5eefd14784891f02f72c3bfd7c5d"
+    helper = (root / "owner_order.nova").read_bytes()
+    assert sha256(helper).hexdigest() == "615390472cb26507df3b7b5a1e0c7512c10ff0c94c9d3b641afdf76f46b9debe"
+    (root / "owner_sources.sh").write_bytes(script)
+    return root
+
+
+def stage(folder):
+    root = original(folder)
     collector = root/"owner_sources.sh"
-    text = (HERE/collector.name).read_text()
+    text = collector.read_text()
     for before, after in (
             ("var ordered = false", "var bound: usize = 0"),
             ("ordered = receiver_order(&targets)", "bound = first_forward(&targets)"),
@@ -69,7 +81,7 @@ def issue(seed, out, mode, jobs):
     assert digest(seed.read_bytes()) == ref["owner-gcc"]["e0c0p0"]["emit"][1]
     out.mkdir()
     with TemporaryDirectory() as tmp:
-        root = HERE if mode=="stock" else stage(Path(tmp)/"source")
+        root = (original if mode=="stock" else stage)(Path(tmp)/"source")
         with ThreadPoolExecutor(max_workers=jobs) as pool:
             futures = [pool.submit(build,root,out,seed,tag,
                                    ref[tag]["e0c0p0"] if mode=="stock" else None) for tag in TAGS]

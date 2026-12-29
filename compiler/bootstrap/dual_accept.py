@@ -9,9 +9,12 @@ from dual_stage import HERE, stage
 from series_install import TOOLS
 
 
-def run(root):
+def run(root, *, front=False):
+    from front_stage import original as stock, stage as prefix
+    candidate = HERE if front else stock(root/"stock")
+    order_file = "first_forward.nova" if front else "owner_order.nova"
     # This independent reference is the pre-installation Python transformation.
-    reference = stage(root/"historical")
+    reference = (prefix if front else stage)(root/"historical")
     tools = root/"tools"
     tools.mkdir()
     for name in TOOLS.split():
@@ -19,17 +22,26 @@ def run(root):
     env = {"LC_ALL":"C", "PATH":str(tools)}
     prior = HERE/"dual-shell"
     for script, args, expected in (
-        ("compare.sh", [reference, HERE, root/"match"], "first-test.txt"),
-        ("matrix.sh", [HERE, root/"matrix"], "matrix.txt"),
+        ("compare.sh", [reference, candidate, root/"match"], "first-test.txt"),
+        ("matrix.sh", [candidate, root/"matrix"], "matrix.txt"),
     ):
         result = sp.check_output(["bash", prior/script, *args], env=env, timeout=30)
-        assert result == (prior/expected).read_bytes()
-        print(script, expected, "ok")
+        if front:
+            if script == "compare.sh":
+                # Both lower profiles must also retain the #397 fingerprints.
+                assert result.splitlines()[:5] == (prior/expected).read_bytes().splitlines()[:5]
+            else:
+                target = root/"matrix-trial"
+                assert result == sp.check_output(["bash", prior/script, reference, target],
+                                                 env=env, timeout=30)
+        else:
+            assert result == (prior/expected).read_bytes()
+        print(script, "prefix" if front else expected, "ok")
 
     source = root/"bootstrap"
     source.mkdir()
     for suffix in ("*.sh", "*.c", "*.h", "*.nova"):
-        for path in HERE.glob(suffix):
+        for path in candidate.glob(suffix):
             shutil.copyfile(path, source/path.name)
     shutil.copyfile(HERE.parent/"runtime01.h", root/"runtime01.h")
     seed = root/"seed"
@@ -68,12 +80,16 @@ def run(root):
             current.write_text(original.replace(line+"\n", (line+"\n")*keep))
             probe(commands, 2)
     current.write_text(original)
-    for name in ("owner_order.nova", "dual_site.nova", "receiver_path.nova"):
+    for name in (order_file, "dual_site.nova", "receiver_path.nova"):
         saved = (source/name).rename(root/name)
         probe(commands, 93 if name == "receiver_path.nova" else 1)
         probe(lower, 93)
         saved.rename(source/name)
-    assert counts == {93:16, 2:24, 1:8}
+    if front:
+        # The old dependency helper is present only for historical replays.
+        (source/"owner_order.nova").rename(root/"owner_order.nova")
+        probe(commands, 93)
+    assert counts == {93:20 if front else 16, 2:24, 1:8}
     print("seed controls", counts[93], "bad anchors", counts[2], "absent sources", counts[1])
 
 
