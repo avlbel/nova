@@ -45,6 +45,7 @@ class ReadSnapshot(TestCase):
         self.assertFalse(self.client.commit(*self.args))
         self.assertFalse(self.client.commit(*self.args))
         self.assertEqual(self.document.read().data, D)
+        self.assertEqual(self.client.retained(), 0)
         self.client.update(*self.args)
         self.assertFalse(self.client.commit(*self.args))
         self.client.stage(*self.args, lambda text: text + b"\n")
@@ -128,3 +129,91 @@ class ReadSnapshot(TestCase):
             wins = list(pool.map(writer, [B, C]))
         self.assertEqual(sum(wins), 1)
         self.assertEqual(self.document.read().data, (B, C)[wins.index(True)])
+
+    def test_retry_uses_the_delivered_base_only(self):
+        base = b"".join(f"let v{i} = {i}\n".encode() for i in range(80))
+        other = base.replace(b"v30 = 30", b"v30 = 42")
+        later = other.replace(b"v50 = 50", b"v50 = 53")
+        self.document.publish(base)
+        self.client.update(*self.args)
+        draft = self.client.stage(*self.args, lambda text: b"// draft\n" + text)
+        self.document.publish(other)
+        self.assertFalse(self.client.commit(*self.args, keep_on_conflict=True))
+        self.assertEqual(self.document.read().data, other)
+        self.assertEqual(self.client.retained(), len(base))
+        self.assertFalse(self.client.commit(*self.args))
+        with self.assertRaises(ValueError):
+            self.client.stage(*self.args, edit)
+        self.document.publish(later)
+        reply = self.client.update(*self.args)
+        self.assertEqual(reply, client.rcs.NOTE + client.rcs._diff(base, later))
+        for wrong in (draft, other):
+            self.assertNotEqual(reply, client.rcs.NOTE + client.rcs._diff(wrong, later))
+        self.assertFalse(self.client.commit(*self.args))
+        self.client.stage(*self.args, lambda data: data + b"// new\n")
+        self.assertTrue(self.client.commit(*self.args, keep_on_conflict=True))
+        self.assertEqual(self.document.read().data, later + b"// new\n")
+        self.assertEqual(self.client.retained(), 0)
+
+    def test_retry_twice_and_return_to_identical_bytes(self):
+        self.client.update(*self.args)
+        for old, new in ((A, B), (B, C), (C, C)):
+            self.client.stage(*self.args, lambda _: D)
+            self.document.publish(A)
+            self.document.publish(new)
+            self.assertFalse(self.client.commit(*self.args, keep_on_conflict=True))
+            self.assertEqual(self.client.update(*self.args), client.rcs.NOTE + client.rcs._diff(old, new))
+        self.client.stage(*self.args, edit)
+        self.assertTrue(self.client.commit(*self.args))
+        self.assertEqual(self.document.read().data, edit(C))
+
+    def test_retry_is_scoped_and_can_be_lost(self):
+        def stale():
+            self.document.publish(A)
+            self.client.update(*self.args)
+            self.client.stage(*self.args, lambda _: D)
+            self.document.publish(C)
+            self.assertFalse(self.client.commit(*self.args, keep_on_conflict=True))
+
+        for other in ((KEY, client.Document(C)), (("trial", 2), self.document)):
+            stale()
+            self.assertEqual(self.client.update(*other), client.FULL + C)
+        stale()
+        self.client.evict()
+        self.assertEqual(self.client.update(*self.args), client.FULL + C)
+        stale()
+        with patch.object(client.rcs, "_diff", return_value=b"bad"), self.assertRaises(ValueError):
+            self.client.update(*self.args)
+        self.assertEqual(self.client.retained(), 0)
+        self.assertFalse(self.client.commit(*self.args))
+        with self.assertRaises(ValueError):
+            self.client.stage(*self.args, edit)
+        self.assertEqual(self.document.read().data, C)
+        self.client.update(*self.args)
+        self.client.stage(*self.args, edit)
+        self.assertFalse(self.client.commit(KEY, client.Document(C), keep_on_conflict=True))
+        self.assertEqual(self.client.retained(), 0)
+
+    def test_concurrent_retry_preserves_first_edit(self):
+        gate = Barrier(2)
+        clients = [client.Client(), client.Client()]
+
+        def writer(i):
+            session = clients[i]
+            session.update(*self.args)
+            session.stage(*self.args, lambda raw: raw + bytes([65+i]))
+            gate.wait(timeout=10)
+            return session.commit(*self.args, keep_on_conflict=True)
+
+        with ThreadPoolExecutor(2) as pool:
+            wins = list(pool.map(writer, [0, 1]))
+        self.assertEqual(sum(wins), 1)
+        win, lose = wins.index(True), wins.index(False)
+        other = clients[lose]
+        self.assertEqual(clients[win].retained(), 0)
+        self.assertEqual(other.retained(), len(A))
+        target = A + bytes([65+win])
+        self.assertEqual(other.update(*self.args), client.render(A, target))
+        other.stage(*self.args, lambda text: text + bytes([65+lose]))
+        self.assertTrue(other.commit(*self.args, keep_on_conflict=True))
+        self.assertEqual(self.document.read().data, target + bytes([65+lose]))

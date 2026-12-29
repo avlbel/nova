@@ -98,7 +98,8 @@ class Client:
         self._pending = data
         return data
 
-    def commit(self, key, doc):
+    def commit(self, key, doc, *, keep_on_conflict=False):
+        """Optionally keep the last delivered base for a new read, never the draft."""
         if self._pending is None:
             return False
         if not self._matches(key, doc):
@@ -106,7 +107,11 @@ class Client:
             return False
         version, data = self._version, self._pending
         self.evict()
-        return doc.replace(version, data)
+        if doc.replace(version, data):
+            return True
+        if keep_on_conflict:
+            self._remember(key, doc, version, False)
+        return False
 
     def retained(self):
         """Count logical source bytes, excluding metadata and the document store."""
