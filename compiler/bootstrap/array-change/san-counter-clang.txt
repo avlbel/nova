@@ -1,0 +1,11 @@
+remove bytes 39 body 299 default 1504
+remove bytes 96027 body 1504036 default 3073120
+truncate bytes 41 body 239 default 1568
+truncate bytes 112027 body 965590 default 3585120
+71 {'ok': 30, 'body': 31, 'type_mismatch': 5, 'unknown_variable': 2, 'string_field': 1, 'signature': 2} outside B0 3 E_TYPE 27
+C and diagnostics b4eac0aa9ca3dc2727d7d8f61cfea6354e985a78c94efaf5a9c45b9f8d556a27
+diagnostics 242 {'E_SYNTAX': 11, 'E_RANGE_TYPE': 3, 'B4_PROFILE': 8, 'B4_CYCLE': 1, 'B4_CHECK': 2, 'B4_EMIT': 1, 'B4_INPUT': 2, 'ok': 85, 'B4_BORROW': 129} 8561feec5cc759a5c16b3f686288db29fbe072badec8caebe739e858913044b7
+fixed 242 admitted 85 overlap 129 8561feec5cc759a5c16b3f686288db29fbe072badec8caebe739e858913044b7
+ordered 764 admitted 309 overlap 455 19afc8452d027c15c0141406abdac845b47a4dea287a5d3f27a9fddb2131f964
+mixed 31 admitted 0 overlap 25 ba83856427b29545dfb91055f6999dee65f7c8b33da09b79deb41ed2df7cfab6
+verified counter-clang split False sanitized 3 diagnostics 1037 leaks on

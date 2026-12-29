@@ -1,0 +1,13 @@
+// The same postorder shape as push. Ranks 6..8 are reserved for these
+// successful outer calls only. A failed borrow records a value above 8.
+fn array_method(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
+                begin: usize, end: usize, mode: usize) -> usize {
+    if mode < 12 || !array_shape(&nodes, begin, end) { return 0 }
+    let method = tokens[nodes[begin + 1].data]
+    if spells(text, method, "push") { return 6 }
+    if mode == 13 {
+        if spells(text, method, "remove") { return 7 }
+        if spells(text, method, "truncate") { return 8 }
+    }
+    return 0
+}

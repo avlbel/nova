@@ -1,0 +1,6 @@
+delta project compiler/bench01/work.nova 985494dda57abca311c136a05b016f6059feb26a3868a67eb72cdb201cd03d9b ok {"code":"B4_PROFILE","reason":"body","pos":"17:4","span":[286,293]} {"code":"B4_PROFILE","reason":"body","pos":"44:4","span":[765,769]}
+delta project compiler/examples/v01/scores.nova bd26a69ea0b63669d3a59c6c8d356c38b4cee1ff7f0e84d59f15d03a26fa9a52 ok {"code":"B4_PROFILE","reason":"body","pos":"15:4","span":[282,286]} ok
+delta project compiler/versus_c/llvm01/owner.nova b1b6cf99fd73e2ca94a6ae9f8da3d7013b73cd9fa653990d8dc3ee78e776b118 ok {"code":"B4_PROFILE","reason":"body","pos":"16:4","span":[275,279]} ok
+delta project compiler/versus_c/llvm01/resize.nova 7f55543f0ee6849c3302d36ae98cdd3b92e7f40171d31cdb9d1a252107b30b63 ok {"code":"B4_PROFILE","reason":"body","pos":"5:4","span":[70,76]} ok
+delta project compiler/versus_c/llvm01/stack_loop.nova b92d1a930a64d69a5ab5f068cc3974f31222086018b25ea9012a900cdafefe2d ok {"code":"B4_PROFILE","reason":"body","pos":"15:4","span":[241,245]} ok
+summary project 145 43 47 5 43 925118a6bef5d21a1bdd574d0a36517136ff1070e834fd7f010672db694fcd35 49f7fbaf7cb1a647e32f7f0f18be600cf60607412da1cf0e7b96ecf50f8de848
