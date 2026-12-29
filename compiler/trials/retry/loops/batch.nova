@@ -1,0 +1,11 @@
+fn batch(initial: usize, count: usize, events: &Array<usize>) -> Wallet {
+    var state = start(initial)
+    var i: usize = 0
+    while i < count {
+        let op = events[2 * i]
+        let amount = events[2 * i + 1]
+        state = apply_event(state, op, amount)
+        i = i + 1
+    }
+    return state
+}

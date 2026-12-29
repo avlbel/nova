@@ -1,0 +1,13 @@
+fn generate(seed: usize, count: usize) -> Wallet {
+    var state = start(seed % 1001)
+    var i: usize = 0
+    var r = seed
+    while i < count {
+        r = (r * 48271 + 1) % 2147483647
+        let op = r % 12
+        let amount = (r / 12) % 501
+        state = apply_event(state, op, amount)
+        i = i + 1
+    }
+    return state
+}
