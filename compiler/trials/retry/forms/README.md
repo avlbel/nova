@@ -122,7 +122,11 @@
 блоков, имена экспортов объектных файлов, результаты [санитайзеров](controls.jsonl)
 для 42 сочетаний. Порядок первой из двух возможных ошибок и коды
 выхода проверены отдельными примерами [для clone](clone.txt)
-и [для slot](slot.txt) на GCC и Clang. Это конечные проверки. Нет
+и [для slot](slot.txt) на GCC и Clang. [Независимый клиент](external.py)
+скомпилирован один раз как caller.o, затем без LTO слинкован с каждой
+из 60 библиотек на уровне -O1. [По 5712 байт ответа](external.txt)
+на каждом запуске. Сверены состояние до и после 12 событий, вызовы
+simulate с 27 метриками на шести входах. Это конечные проверки. Нет
 доказательства эквивалентности во всех программах, общего анализа
 стека или выигрыша для внешнего вызова из другой единицы трансляции.
 В частности не проверена замена произвольного C через регулярные
@@ -154,6 +158,7 @@ tmp=$(mktemp -d)
 python3 -BS analyze.py runs "$tmp/score"
 diff -ru score "$tmp/score"
 python3 -BS boundary.py | cmp boundary.txt -
+python3 -BS external.py | cmp external.txt -
 PYTHONPATH="$PWD/../../.." python3 -B regress.py | cmp clone.txt -
 PYTHONPATH="$PWD/../../.." python3 -B slot_tests.py | cmp slot.txt -
 python3 -BS ../vectors.py --new "$tmp/vectors" | cmp ../vectors.json -
