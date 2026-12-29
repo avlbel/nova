@@ -1,0 +1,21 @@
+{
+ "affinity": [
+  0
+ ],
+ "cpu": ": AMD EPYC 9V74 80-Core Processor",
+ "end": "2026-12-29T11:35:12.887861+00:00",
+ "flags": [
+  "-std=c11",
+  "-O3",
+  "-march=native",
+  "-DNOVA_CAP=16384"
+ ],
+ "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+ "python": "3.12.14",
+ "revision": "c054b42d5501335d72f6db458757df8ba0e298e4",
+ "start": "2026-12-29T11:31:06.437496+00:00",
+ "tools": {
+  "clang": "Debian clang version 19.1.7 (3+b1)",
+  "gcc": "gcc (Debian 14.2.0-19) 14.2.0"
+ }
+}
