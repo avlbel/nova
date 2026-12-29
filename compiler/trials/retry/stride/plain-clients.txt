@@ -1,0 +1,16 @@
+gcc False 3 2 1 6 6 0 16
+gcc False 3 1 2 6 6 0 16
+gcc False 5 0 3 6 6 1 19
+gcc False 435:18: Nova trap: index out of range 436:22: Nova trap: index out of range
+gcc True 3 2 1 6 6 0 16
+gcc True 3 1 2 6 6 0 16
+gcc True 5 0 3 6 6 1 19
+gcc True 435:18: Nova trap: index out of range 436:22: Nova trap: index out of range
+clang False 3 2 1 6 6 0 16
+clang False 3 1 2 6 6 0 16
+clang False 5 0 3 6 6 1 19
+clang False 435:18: Nova trap: index out of range 436:22: Nova trap: index out of range
+clang True 3 2 1 6 6 0 16
+clang True 3 1 2 6 6 0 16
+clang True 5 0 3 6 6 1 19
+clang True 435:18: Nova trap: index out of range 436:22: Nova trap: index out of range
