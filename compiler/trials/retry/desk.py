@@ -9,7 +9,7 @@ from unittest.mock import patch as substitute
 
 START = time.monotonic_ns()
 
-from cards import (BUDGET, COMMAND, COMPILER, HERE, TASK, WINDOW, digest, edit,
+from cards import (BUDGET, COMMAND, COMPILER, GUIDE, HERE, TASK, WINDOW, digest, edit,
                    excerpt, schedule, source)
 
 sys.path[:0] = [str(COMPILER), str(HERE.parent/"readpacks"), str(HERE.parent/"readpacks/revise")]
@@ -54,7 +54,8 @@ class Session:
         self.base = self.doc.read().data
         self.phase, self.tries = "first", 0
         assert self.client.update(self.key, self.doc) == FULL + self.base
-        return TASK[task] + "\n\n" + self.base.decode()
+        intro = GUIDE + "\n\n" if not self.index else ""
+        return intro + TASK[task] + "\n\n" + self.base.decode()
 
     def refresh(self, task):
         current = self.doc.read().data
@@ -160,7 +161,9 @@ def replay(seat, events, *, cached=False):
     return s
 
 
-def terminal(folder, seat, args):
+def terminal(folder, seat, args, start=None):
+    if start is None:
+        start = time.monotonic_ns()
     assert seat in schedule()
     if args == ["edit"]:
         args.append(sys.stdin.read())
@@ -176,7 +179,7 @@ def terminal(folder, seat, args):
 
         reply = s.send(args, judge)
         event = dict(index=len(events), args=args, text=reply, verdict=judgments[0] if judgments else None,
-                     start=START, end=time.monotonic_ns())
+                     start=start, end=time.monotonic_ns())
         print(json.dumps(event, ensure_ascii=False), file=out, flush=True)
     print(reply)
 
@@ -184,4 +187,4 @@ def terminal(folder, seat, args):
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("keep assertions")
-    terminal(Path(sys.argv[1]).resolve(), sys.argv[2], sys.argv[3:])
+    terminal(Path(sys.argv[1]).resolve(), sys.argv[2], sys.argv[3:], START)

@@ -1,0 +1,172 @@
+namespace fixture
+
+struct Wallet {
+    balance: u64
+    ceiling: u64 = 10000
+    spent: u64 = 0
+    credited: u64 = 0
+    refunded: u64 = 0
+    fees: u64 = 0
+    day_spent: u64 = 0
+    daily: u64 = DAILY
+    days: u64 = 0
+    high: u64
+    low: u64
+    accepted: u64 = 0
+    errors: u64 = 0
+    streak: u64 = 0
+    longest: u64 = 0
+    last: u64 = 0
+    frozen: u64 = 0
+    closed: u64 = 0
+    held: u64 = 0
+    ticket: u64 = 0
+    issued: u64 = 0
+    remaining: u64 = 0
+    expirations: u64 = 0
+}
+
+fn clear_hold(mut s: Wallet) {
+    s.held = 0
+    s.ticket = 0
+    s.remaining = 0
+}
+
+fn allowance(s: Wallet) -> u64 {
+    if s.day_spent < s.daily { s.daily - s.day_spent } else { 0 }
+}
+
+fn spend(mut s: Wallet, amount: u64) {
+    s.balance -= amount
+    s.spent += amount
+    s.day_spent += amount
+}
+
+fn dispatch(mut s: Wallet, op: u64, x: u64) -> u64 {
+    if s.closed == 1 { return 1 }
+    match op {
+        0 => {
+            if x == 0 { return 2 }
+            if x > s.ceiling - s.balance { return 3 }
+            s.balance += x
+            s.credited += x
+        }
+        1 | 8 => {
+            if op == 8 && s.ticket != 0 { return 11 }
+            if s.frozen == 1 { return 4 }
+            if x == 0 { return 2 }
+            if x > s.balance - s.held { return 5 }
+            if x > allowance(s) { return 6 }
+            if op == 1 {
+                spend(mut s, x)
+            } else {
+                s.held = x
+                s.issued += 1
+                s.ticket = s.issued
+                s.remaining = TTL
+                if x >= 100 { s.remaining += 2 }
+            }
+        }
+        2 => {
+            if x == 0 { return 2 }
+            if x > s.spent - s.refunded { return 7 }
+            if x > s.ceiling - s.balance { return 3 }
+            s.balance += x
+            s.refunded += x
+        }
+        3 => {
+            if x == 0 { return 2 }
+            if x > s.balance - s.held { return 5 }
+            s.balance -= x
+            s.fees += x
+        }
+        4 => {
+            if x > 10000 { return 8 }
+            s.daily = x
+        }
+        5 => {
+            s.day_spent = 0
+            s.days += 1
+        }
+        6 => { s.frozen = 1 - s.frozen }
+        7 => {
+            if s.balance != 0 { return 9 }
+            s.closed = 1
+        }
+        9 | 10 => {
+            if s.ticket == 0 || s.ticket != x { return 12 }
+            if op == 9 {
+                if s.frozen == 1 { return 4 }
+                if s.held > allowance(s) { return 6 }
+                let amount = s.held
+                spend(mut s, amount)
+            }
+            clear_hold(mut s)
+        }
+        11 => {
+            if s.ticket == 0 { return 12 }
+            if x == 0 { return 2 }
+            if x > s.held { return 13 }
+            s.held -= x
+            if s.held == 0 { clear_hold(mut s) }
+        }
+        _ => { return 10 }
+    }
+    0
+}
+
+fn event(mut s: Wallet, op: u64, x: u64) {
+    if s.ticket != 0 {
+        if s.remaining == 0 {
+            clear_hold(mut s)
+            s.expirations += 1
+        } else {
+            s.remaining -= 1
+        }
+    }
+    let code = dispatch(mut s, op, x)
+    s.last = code
+    if code != 0 {
+        s.errors += 1
+        s.streak = 0
+        return
+    }
+    s.accepted += 1
+    s.streak += 1
+    if s.streak > s.longest { s.longest = s.streak }
+    if s.balance > s.high { s.high = s.balance }
+    if s.balance < s.low { s.low = s.balance }
+}
+
+@export("run_trial")
+pub fn run_trial(initial: u64, ops: [u64], mut dst: [u64]) {
+    let s = Wallet { balance: initial, high: initial, low: initial }
+    let i = 0u64
+    while i < ops.len() {
+        event(mut s, ops[i], ops[i + 1])
+        i += 2
+    }
+    dst[0] = s.balance
+    dst[1] = s.ceiling
+    dst[2] = s.spent
+    dst[3] = s.credited
+    dst[4] = s.refunded
+    dst[5] = s.fees
+    dst[6] = s.day_spent
+    dst[7] = s.daily
+    dst[8] = s.days
+    dst[9] = s.high
+    dst[10] = s.low
+    dst[11] = s.accepted
+    dst[12] = s.errors
+    dst[13] = s.streak
+    dst[14] = s.longest
+    dst[15] = s.last
+    dst[16] = s.frozen
+    dst[17] = s.closed
+    dst[18] = s.held
+    dst[19] = s.ticket
+    dst[20] = s.issued
+    dst[21] = s.remaining
+    dst[22] = s.expirations
+}
