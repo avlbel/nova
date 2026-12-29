@@ -1,0 +1,16 @@
+stock gcc False 435:18: Nova trap: index out of range 436:22: Nova trap: index out of range
+stock gcc True 435:18: Nova trap: index out of range 436:22: Nova trap: index out of range
+stock clang False 435:18: Nova trap: index out of range 436:22: Nova trap: index out of range
+stock clang True 435:18: Nova trap: index out of range 436:22: Nova trap: index out of range
+targeted gcc False 435:18: Nova trap: index out of range 436:22: Nova trap: index out of range
+targeted gcc True 435:18: Nova trap: index out of range 436:22: Nova trap: index out of range
+targeted clang False 435:18: Nova trap: index out of range 436:22: Nova trap: index out of range
+targeted clang True 435:18: Nova trap: index out of range 436:22: Nova trap: index out of range
+root gcc False 435:18: Nova trap: index out of range 436:22: Nova trap: index out of range
+root gcc True 435:18: Nova trap: index out of range 436:22: Nova trap: index out of range
+root clang False 435:18: Nova trap: index out of range 436:22: Nova trap: index out of range
+root clang True 435:18: Nova trap: index out of range 436:22: Nova trap: index out of range
+direct gcc False 435:18: Nova trap: index out of range 436:22: Nova trap: index out of range
+direct gcc True 435:18: Nova trap: index out of range 436:22: Nova trap: index out of range
+direct clang False 435:18: Nova trap: index out of range 436:22: Nova trap: index out of range
+direct clang True 435:18: Nova trap: index out of range 436:22: Nova trap: index out of range
