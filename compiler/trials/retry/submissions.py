@@ -8,7 +8,7 @@ from cards import digest, schedule
 from forge import build
 from qualify import judge
 from records import capture, count, save_csv
-from seal import verify
+from wq_seal import verify
 
 
 def check(vectors, output):

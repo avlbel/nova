@@ -8,7 +8,7 @@ from wq_corpus import transcript
 from forge import BASE
 from records import count, save_csv, table
 from scoring import cells
-from seal import verify
+from wq_seal import verify
 
 LIMIT = 32768
 THRESHOLDS = (110,125,150)

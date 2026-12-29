@@ -16,7 +16,7 @@ from cards import digest, COMPILER
 from wq_corpus import transcript
 from forge import BASE, OTHERS, build
 from records import save_csv
-from seal import verify
+from wq_seal import verify
 from vectors import read
 
 SEEDS = 29102, 29103

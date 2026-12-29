@@ -36,3 +36,16 @@ for seed in SEEDS:
     items=Counter(r[2:] for r in schedule(seed))
     assert len(items)==144 and set(items.values())=={12}
 """)
+
+    def test_trial_seal_after_loading_earlier_clients(self):
+        self.invoke("""
+from series import TRIAL
+from pathlib import Path
+import sys
+import submissions, wq_price, wq_measure
+sys.path.insert(0,str(TRIAL/"forms"))
+import study
+for tool in (submissions,wq_measure,wq_price,study):
+    assert Path(tool.verify.__code__.co_filename).resolve()==(TRIAL/"seal.py").resolve()
+study.verify()
+""")
