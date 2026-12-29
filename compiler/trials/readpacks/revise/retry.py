@@ -13,7 +13,8 @@ HERE = Path(__file__).resolve().parent
 COMPILER = HERE.parents[2]
 sys.path[:0] = [str(COMPILER), str(HERE.parent)]
 from compiler01 import Compiler
-from snapshot_client import Client, Document, FULL, rcs
+from retry_client import RetryClient as Client
+from snapshot_client import Document, FULL, rcs
 from reader import tokens
 
 FILES = {"wallet": ("edit/solutions/nova1/wallet.nova", 185, 215),

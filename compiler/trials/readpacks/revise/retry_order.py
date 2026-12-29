@@ -7,7 +7,8 @@ import sys
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from snapshot_client import Client, Document, FULL, Version, rcs
+from retry_client import RetryClient as Client
+from snapshot_client import Document, FULL, Version, rcs
 
 BASE = b"".join(f"// line {i}\n".encode() for i in range(50))
 KEY = "library"

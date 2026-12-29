@@ -5,6 +5,7 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from trials.readpacks import snapshot_client as client
+from trials.readpacks.retry_client import RetryClient
 
 
 A = ("// начало\r\n" + "    let x = 1\n" * 75 + "one").encode()
@@ -130,6 +131,13 @@ class ReadSnapshot(TestCase):
         self.assertEqual(sum(wins), 1)
         self.assertEqual(self.document.read().data, (B, C)[wins.index(True)])
 
+
+class RetrySnapshot(TestCase):
+    def setUp(self):
+        self.document = client.Document(A)
+        self.client = RetryClient()
+        self.args = (KEY, self.document)
+
     def test_retry_uses_the_delivered_base_only(self):
         base = b"".join(f"let v{i} = {i}\n".encode() for i in range(80))
         other = base.replace(b"v30 = 30", b"v30 = 42")
@@ -196,7 +204,7 @@ class ReadSnapshot(TestCase):
 
     def test_concurrent_retry_preserves_first_edit(self):
         gate = Barrier(2)
-        clients = [client.Client(), client.Client()]
+        clients = [RetryClient(), RetryClient()]
 
         def writer(i):
             session = clients[i]
