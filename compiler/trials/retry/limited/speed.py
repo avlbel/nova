@@ -34,11 +34,15 @@ def unit(task, files, block, name):
 
 
 def checked(objects):
-    earlier, expected, seen = {}, {}, set()
+    earlier, expected, seen, original = {}, {}, set(), set()
     for line in (bench.HOME/"checked.jsonl").read_text().splitlines():
         b,t,n,cc,san,sha,plan,replies = json.loads(line)
         if n in ALL[:3]:
-            earlier[t,b,n] = sha, replies
+            assert (t,b,n,cc,san) not in original
+            original.add((t,b,n,cc,san))
+            assert earlier.setdefault((t,b,n), (sha,replies)) == (sha,replies)
+    assert original == {(t,b,n,cc,s) for t,cc,b,n in bench.keys() if n in ALL[:3]
+                        for s in ((False,True) if cc=="gcc" else (False,))}
     for line in (HOME/"verified.jsonl").read_text().splitlines():
         b,t,n,cc,san,sha,plan,replies = json.loads(line)
         k = t,cc,b,n
@@ -107,6 +111,15 @@ def report(checks, runs, out):
                     assert r["object"] == ref["object"]
                     assert all(r[k] == str(ref[k]) for k in ("exports","public","text"))
         rows = list(assess.overview(cells,comp))
+    decisions = classify(cells, valid)
+    out.mkdir()
+    save_csv(out/"cells.csv",cells)
+    save_csv(out/"overview.csv",rows)
+    save_csv(out/"performance.csv",decisions)
+    return decisions
+
+
+def classify(cells, valid):
     decisions = []
     for task in bench.TASKS:
         controls = [r for r in cells if r["task"] == task and r["name"] == "inplace"]
@@ -117,16 +130,12 @@ def report(checks, runs, out):
             assert len(group) == 96
             decisions.append(dict(task=task,name=name,
                                   controls=sum(not .95<=r["ratio"]<=1.05 for r in controls),
-                                  rss=valid[task] and max(r["peak"] for r in sample)<=32768,
+                                  rss=valid[task] and all(0<r["peak"]<=32768 for r in sample),
                                   above=sum(r["ratio"]>1.10 for r in group),
                                   orders=sum(max(r["AB"],r["BA"])>1.10 for r in group),
                                   above_half=sum(r["to_stock"]>.5 for r in group),
                                   oversize=sum(r["size"]>1.5 for r in group)))
-    out.mkdir()
-    save_csv(out/"cells.csv",cells)
-    save_csv(out/"overview.csv",rows)
-    save_csv(out/"performance.csv",decisions)
-    print((out/"performance.csv").read_text(),end="")
+    return decisions
 
 
 if __name__ == "__main__":
@@ -148,3 +157,4 @@ if __name__ == "__main__":
         measure(opt.vectors,opt.checks,opt.out)
     else:
         report(opt.checks,opt.runs,opt.out)
+        print((opt.out/"performance.csv").read_text(),end="")

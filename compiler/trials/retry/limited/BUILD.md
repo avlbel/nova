@@ -60,3 +60,34 @@ cost — отношение медиан к stock, paired и to_targeted — м�
 В result.json build и size проверяют пороги сборки C и размера,
 always_lower проверяет устойчивость снижения к targeted. Решения
 даны по каждой задаче, сборщику и кандидату отдельно.
+
+## Исполнение и совместное решение
+
+Проверка из архива, без программных агентов и компиляции. Сохранить
+tmp того же сеанса либо создать новую пустую папку. Для решения
+[gates.py](gates.py) ещё раз вычисляет обе таблицы из исходных рядов,
+не полагаясь на сохранённые сводки.
+
+```bash
+set -eo pipefail
+tmp=$(mktemp -d)
+python3 -BS check_gates.py
+python3 -BS speed.py report checks timings "$tmp/performance"
+diff -ru performance "$tmp/performance"
+python3 -BS gates.py checks runs timings | cmp decision.json -
+```
+
+Для новой серии из предыдущего раздела нужны также [проверки](verified.jsonl)
+и [протокол](TIME_PLAN.md). Журнал проверок — вход измерителя. Перед
+первым измерением для нового выпуска сверить все 216 строк. При
+несовпадении изучить расхождение, пропускать сверку нельзя.
+Здесь tmp тот же, что в «Новая серия», с уже готовыми vectors, checks и runs.
+
+```bash
+set -eo pipefail
+python3 -BS check_gates.py
+python3 -BS speed.py check "$tmp/vectors" | cmp verified.jsonl -
+taskset -c 0 python3 -BS speed.py measure "$tmp/vectors" "$tmp/checks" "$tmp/timings"
+python3 -BS speed.py report "$tmp/checks" "$tmp/timings" "$tmp/performance"
+python3 -BS gates.py "$tmp/checks" "$tmp/runs" "$tmp/timings"
+```
