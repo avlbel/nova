@@ -20,12 +20,12 @@ def baseline(kits):
         assert ref["manifest"] == files["SHA256SUMS"] and ref["emit"] == files["emit"]
 
 
-def run(kits, root, jobs):
+def run(kits, root, jobs, *, unchanged=False):
     baseline(kits)
     root.mkdir()
     with TemporaryDirectory() as work:
         tmp = Path(work)
-        staged = stage(tmp / "private tree")
+        staged = HERE if unchanged else stage(tmp / "private tree")
         tools = tmp / "bin"
         tools.mkdir()
         for name in TOOLS.split():
@@ -51,8 +51,10 @@ if __name__ == "__main__":
     p = ArgumentParser(description=__doc__)
     p.add_argument("kits", type=Path)
     p.add_argument("out", type=Path)
+    p.add_argument("--base", action="store_true", help="rebuild the unmodified matrix")
     p.add_argument("--jobs", type=int, choices=range(1, 5), default=1)
     args = p.parse_args()
     if not __debug__:
         p.error("keep assertions")
-    print(json.dumps(run(args.kits.resolve(), args.out.resolve(), args.jobs), sort_keys=True, indent=1))
+    data = run(args.kits.resolve(), args.out.resolve(), args.jobs, unchanged=args.base)
+    print(json.dumps(data, sort_keys=True, indent=1))
