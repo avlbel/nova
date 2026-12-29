@@ -23,9 +23,13 @@ check_split_driver() {
     ' split_body.c native_check_driver.c
 }
 
-# After split_sources. Keep the two Nova procedures byte-identical across commands.
+# Reuse the fragment from split emit when both options are enabled.
 check_split_sources() {
     local work=$1
+    if [[ ${2:-} != split ]]; then
+        source ./split_sources.sh
+        split_phase_pair "$work" || return 2
+    fi
     [[ -s $work/common.nova && -s $work/phase-pair.nova && ! $work -ef . &&
        ! -L $work/native_check_driver.c && ! -L $work/check.nova ]] || return 2
     check_split_driver > "$work/native_check_driver.c" || return 2

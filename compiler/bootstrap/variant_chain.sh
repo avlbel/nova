@@ -25,6 +25,10 @@ b4_stage_variant() (
         source ./split_sources.sh
         split_sources "$work"
     fi
+    if [[ ${9:-} == split ]]; then
+        source ./check_split_sources.sh
+        check_split_sources "$work" "${7:-}" || return 2
+    fi
     if [[ ${8:-} == columns ]]; then
         source ./column_pack.sh
     fi
