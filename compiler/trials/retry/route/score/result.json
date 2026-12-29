@@ -1,0 +1,36 @@
+{
+ "batch": {
+  "all_pass": false,
+  "base_max": true,
+  "both_c": false,
+  "build": true,
+  "controls": 1,
+  "direct": false,
+  "half": true,
+  "hypothesis": false,
+  "join_max": false,
+  "join_median": false,
+  "peak": 7168,
+  "rss": true,
+  "self_high": 1.0753144930316767,
+  "self_low": 0.9551371910447393,
+  "size": true
+ },
+ "generate": {
+  "all_pass": false,
+  "base_max": true,
+  "both_c": true,
+  "build": true,
+  "controls": 3,
+  "direct": false,
+  "half": true,
+  "hypothesis": false,
+  "join_max": true,
+  "join_median": false,
+  "peak": 7168,
+  "rss": true,
+  "self_high": 1.0418237891615132,
+  "self_low": 0.9283650298657685,
+  "size": true
+ }
+}

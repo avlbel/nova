@@ -22,6 +22,9 @@ CC = "gcc", "clang"
 ARMS = "inplace", "value", "stock", "base", "join", "targeted"
 COMPILE = 29211,29212
 SEEDS = 29213,29214
+TRACK = "base","join"
+DIRECT = ("base",)
+CANDIDATE = "join"
 FIELDS = "object source public exports text".split()
 
 
@@ -36,8 +39,9 @@ def schedule(seed):
         for part in bench.PARTS:
             for a in ARMS[:1 if n in ARMS[:2] else 2]:
                 groups.append((t,cc,b,part,a,n))
-            if n=="join":
-                groups.append((t,cc,b,part,"base",n))
+            if n==CANDIDATE:
+                for a in DIRECT:
+                    groups.append((t,cc,b,part,a,n))
     directions = {}
     for k in groups:
         directions[k] = ["AB","BA"]*12
@@ -158,7 +162,7 @@ def verify_one(item):
                             sim = old.tool(root,"./simulate")
                             assert sim==old.sim_expected(b)
                             row["simulate"] = p.speed.digest(sim)
-                        if n in ("base","join"):
+                        if n in TRACK:
                             row.update(sites(root,t))
                     run(root,examples)
                 print(json.dumps(row,sort_keys=True),file=out,flush=True)
@@ -166,7 +170,7 @@ def verify_one(item):
         if t=="batch":
             for san in (False,True):
                 control = edge.run(root,raw[t,0,"stock"],cc,san)
-                for n in ("base","join"):
+                for n in TRACK:
                     assert edge.run(root,raw[t,0,n],cc,san)==control
                 print(cc,san,*control[1:3],flush=True)
 
@@ -190,7 +194,7 @@ def reference(folder):
                 assert r["exports"]==history[t,cc,b,"inplace" if c else "stock"]["exports"]
                 if not c:
                     assert r["simulate"]==simulate[b]
-                if n in ("base","join"):
+                if n in TRACK:
                     assert r["owner_bytes"]>0 and all(v>0 for v in r["edges"].values())
                 if k in history:
                     for f in FIELDS:
@@ -227,7 +231,7 @@ def runtime(folder,refs,vectors):
         p.runtime(folder,refs,vectors)
 
 
-def main():
+def main(*, worker=verify_one):
     parser = ArgumentParser()
     parser.add_argument("checks",type=Path)
     opt = parser.add_mutually_exclusive_group()
@@ -240,10 +244,10 @@ def main():
     if args.check:
         args.checks.mkdir()
         with ProcessPoolExecutor(max_workers=4) as pool:
-            list(pool.map(verify_one,[(args.check,args.checks,t,cc) for t in tasks for cc in CC]))
+            list(pool.map(worker,[(args.check,args.checks,t,cc) for t in tasks for cc in CC]))
     refs = reference(args.checks)
-    different = sum(r["object"]!=refs[t,cc,b,"base"]["object"]
-                    for (t,cc,b,n),r in refs.items() if n=="join")
+    different = sum(r["object"]!=refs[t,cc,b,DIRECT[0]]["object"]
+                    for (t,cc,b,n),r in refs.items() if n==CANDIDATE)
     print(len(refs),"objects,",different,"changed",flush=True)
     if not (args.cost or args.time):
         return
