@@ -1,0 +1,25 @@
+{
+ "quality": {
+  "stable": true,
+  "rss": true,
+  "self": false
+ },
+ "decisions": {
+  "bridge": {
+   "half": false,
+   "candidate": false
+  },
+  "clone": {
+   "half": true,
+   "candidate": false
+  },
+  "slot": {
+   "half": false,
+   "candidate": false
+  },
+  "slot_inline": {
+   "half": false,
+   "candidate": false
+  }
+ }
+}
