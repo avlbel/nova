@@ -1,0 +1,32 @@
+{
+ "grouped": {
+  "cases": 1,
+  "expected": "0ef99489e64498c96b683be7814a4fd38d3e77f98240e49aa9020efe782de2e6",
+  "input": "9abf1687aa73bb19a3d9fcaacaa10e656c29b93e3bfdb719a1aae313808f1fdc"
+ },
+ "hidden0": {
+  "cases": 338,
+  "expected": "ff33749b95ee2f546fc7d04e885b052892c0529062d6893d54964793905efe56",
+  "input": "e5665356166682e78fa32f250214fc8163f0de9912b0964187bffec93480f5f2"
+ },
+ "hidden5": {
+  "cases": 338,
+  "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+  "input": "e5665356166682e78fa32f250214fc8163f0de9912b0964187bffec93480f5f2"
+ },
+ "mixed": {
+  "cases": 1,
+  "expected": "0ef99489e64498c96b683be7814a4fd38d3e77f98240e49aa9020efe782de2e6",
+  "input": "bd0b34e060ce7aac1a6686e7994a7c4330f30990d81645c99f3cb91573f7d65c"
+ },
+ "public0": {
+  "cases": 1,
+  "expected": "13b88b5668a87422a4771ef5f134a193ecf7ff0e5ca5b8f510eea3988308261f",
+  "input": "335f1f2aae60aff303ca09dbdff033d9f64c65eb333c4aa777335222e7a1dde3"
+ },
+ "public5": {
+  "cases": 1,
+  "expected": "34d48bdaebd8f5e59c6216c7d77aaedcf44db6848d9f80f473349ed7a7766275",
+  "input": "335f1f2aae60aff303ca09dbdff033d9f64c65eb333c4aa777335222e7a1dde3"
+ }
+}

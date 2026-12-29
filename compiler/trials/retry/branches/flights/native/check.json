@@ -1,0 +1,219 @@
+{
+ "rejected": {
+  "bands-24-72-48": {
+   "cases": 338,
+   "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+   "ok": false,
+   "reason": "case 0 word 54",
+   "sha": "659078574cc09c1f3af5ff0b588c4f79e4490be0a422f5cc9974cca74084c8f8"
+  },
+  "bands-48-24-72": {
+   "cases": 338,
+   "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+   "ok": false,
+   "reason": "case 0 word 28",
+   "sha": "3f6994bdaf2a9d6410298dbf70db661b8be307404d2b2bb33fcc249d66e257f9"
+  },
+  "bands-48-72-24": {
+   "cases": 338,
+   "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+   "ok": false,
+   "reason": "case 0 word 28",
+   "sha": "56ffc539306dc118150365c256aacdd2069fd1f92ed05c4355d5fc65502cc9ba"
+  },
+  "bands-72-24-48": {
+   "cases": 338,
+   "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+   "ok": false,
+   "reason": "case 0 word 28",
+   "sha": "6fccd014214b335110a1416f5e4cb3d261ab13987e65f90349f84ee11185773b"
+  },
+  "bands-72-48-24": {
+   "cases": 338,
+   "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+   "ok": false,
+   "reason": "case 0 word 28",
+   "sha": "51cafef167796361f20f12888c9abdc4e9f48e3fab18ffa9596bdd1fbb5a8425"
+  },
+  "high-left": {
+   "cases": 338,
+   "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+   "ok": false,
+   "reason": "case 9 word 5",
+   "sha": "061802dc31e042b4cea27d5c9c6a2514005a02b29290b39c58decfceb04b30c6"
+  },
+  "high-right": {
+   "cases": 338,
+   "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+   "ok": false,
+   "reason": "case 0 word 6",
+   "sha": "a5d49fc633e89af292b3c030c2518886669796769b114fc55fb197201364f1cf"
+  },
+  "hours-sum": {
+   "cases": 338,
+   "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+   "ok": false,
+   "reason": "case 0 word 0",
+   "sha": "ff5c8e005014bfc96ff46c3f79425f7e5d7dca100e2df9d384847fe23698b010"
+  },
+  "low-left": {
+   "cases": 338,
+   "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+   "ok": false,
+   "reason": "case 0 word 28",
+   "sha": "154e31e18cb91593f24502b14501c1e23677545549eaab0496d24ad3a0c76bc9"
+  },
+  "low-right": {
+   "cases": 338,
+   "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+   "ok": false,
+   "reason": "case 0 word 29",
+   "sha": "e3e23c9c51e8ec71713a0fc7518ed0ea02f140ec63442605088b573148c2bd15"
+  },
+  "overwrite": {
+   "cases": 338,
+   "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+   "ok": false,
+   "reason": "case 10 word 5",
+   "sha": "b477c39a51b49a3214f261fc914d7c07b9445791936e9626359a7f1260d01869"
+  }
+ },
+ "valid": {
+  "clang-fast-branches": {
+   "cases": 338,
+   "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+   "ok": true
+  },
+  "clang-fast-early-0": {
+   "cases": 338,
+   "expected": "ff33749b95ee2f546fc7d04e885b052892c0529062d6893d54964793905efe56",
+   "ok": true,
+   "sha": "56c3af80b5ebed26fbd8c728f33352603ebfeaabf64d4a28d6fc652319b97929"
+  },
+  "clang-fast-early-5": {
+   "cases": 338,
+   "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+   "ok": true,
+   "sha": "bdfb2bba69c35411fe3a83204cde97339d1581b75f9cdea0bb8f8eb655018b3a"
+  },
+  "clang-fast-index": {
+   "cases": 338,
+   "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+   "ok": true
+  },
+  "clang-fast-nested-0": {
+   "cases": 338,
+   "expected": "ff33749b95ee2f546fc7d04e885b052892c0529062d6893d54964793905efe56",
+   "ok": true,
+   "sha": "757e2d8c9a37aa2611337e04571ba0c2a5f62dc784823fc6c792d65259ce5786"
+  },
+  "clang-fast-nested-5": {
+   "cases": 338,
+   "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+   "ok": true,
+   "sha": "e5b5e6d46541b32646582dddb3e8240c0203a8a3cd2c396b78d40c6d8f51b647"
+  },
+  "clang-san-branches": {
+   "cases": 338,
+   "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+   "ok": true
+  },
+  "clang-san-early-0": {
+   "cases": 338,
+   "expected": "ff33749b95ee2f546fc7d04e885b052892c0529062d6893d54964793905efe56",
+   "ok": true,
+   "sha": "56c3af80b5ebed26fbd8c728f33352603ebfeaabf64d4a28d6fc652319b97929"
+  },
+  "clang-san-early-5": {
+   "cases": 338,
+   "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+   "ok": true,
+   "sha": "bdfb2bba69c35411fe3a83204cde97339d1581b75f9cdea0bb8f8eb655018b3a"
+  },
+  "clang-san-index": {
+   "cases": 338,
+   "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+   "ok": true
+  },
+  "clang-san-nested-0": {
+   "cases": 338,
+   "expected": "ff33749b95ee2f546fc7d04e885b052892c0529062d6893d54964793905efe56",
+   "ok": true,
+   "sha": "757e2d8c9a37aa2611337e04571ba0c2a5f62dc784823fc6c792d65259ce5786"
+  },
+  "clang-san-nested-5": {
+   "cases": 338,
+   "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+   "ok": true,
+   "sha": "e5b5e6d46541b32646582dddb3e8240c0203a8a3cd2c396b78d40c6d8f51b647"
+  },
+  "gcc-fast-branches": {
+   "cases": 338,
+   "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+   "ok": true
+  },
+  "gcc-fast-early-0": {
+   "cases": 338,
+   "expected": "ff33749b95ee2f546fc7d04e885b052892c0529062d6893d54964793905efe56",
+   "ok": true,
+   "sha": "56c3af80b5ebed26fbd8c728f33352603ebfeaabf64d4a28d6fc652319b97929"
+  },
+  "gcc-fast-early-5": {
+   "cases": 338,
+   "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+   "ok": true,
+   "sha": "bdfb2bba69c35411fe3a83204cde97339d1581b75f9cdea0bb8f8eb655018b3a"
+  },
+  "gcc-fast-index": {
+   "cases": 338,
+   "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+   "ok": true
+  },
+  "gcc-fast-nested-0": {
+   "cases": 338,
+   "expected": "ff33749b95ee2f546fc7d04e885b052892c0529062d6893d54964793905efe56",
+   "ok": true,
+   "sha": "757e2d8c9a37aa2611337e04571ba0c2a5f62dc784823fc6c792d65259ce5786"
+  },
+  "gcc-fast-nested-5": {
+   "cases": 338,
+   "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+   "ok": true,
+   "sha": "e5b5e6d46541b32646582dddb3e8240c0203a8a3cd2c396b78d40c6d8f51b647"
+  },
+  "gcc-san-branches": {
+   "cases": 338,
+   "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+   "ok": true
+  },
+  "gcc-san-early-0": {
+   "cases": 338,
+   "expected": "ff33749b95ee2f546fc7d04e885b052892c0529062d6893d54964793905efe56",
+   "ok": true,
+   "sha": "56c3af80b5ebed26fbd8c728f33352603ebfeaabf64d4a28d6fc652319b97929"
+  },
+  "gcc-san-early-5": {
+   "cases": 338,
+   "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+   "ok": true,
+   "sha": "bdfb2bba69c35411fe3a83204cde97339d1581b75f9cdea0bb8f8eb655018b3a"
+  },
+  "gcc-san-index": {
+   "cases": 338,
+   "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+   "ok": true
+  },
+  "gcc-san-nested-0": {
+   "cases": 338,
+   "expected": "ff33749b95ee2f546fc7d04e885b052892c0529062d6893d54964793905efe56",
+   "ok": true,
+   "sha": "757e2d8c9a37aa2611337e04571ba0c2a5f62dc784823fc6c792d65259ce5786"
+  },
+  "gcc-san-nested-5": {
+   "cases": 338,
+   "expected": "4d6b6fb05f5f7368273d44380022808e264e0a1235c9b49c6b98915d29bcbefc",
+   "ok": true,
+   "sha": "e5b5e6d46541b32646582dddb3e8240c0203a8a3cd2c396b78d40c6d8f51b647"
+  }
+ }
+}
