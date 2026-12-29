@@ -84,13 +84,19 @@ check_split_sources "$1" split
     return [check, probe, packed, raw, packed]
 
 
-def verify(root, a, b):
+def verify(root, a, b, refs=None):
     old, plain, split = a / TAG, b / TAG, b / (TAG + "-e1c1p1")
     before = {kit: contents(kit) for kit in (old, plain, split)}
-    previous = json.loads((HERE / "check-install-results/matrix.json").read_text())
-    manifest, = [r["manifest"] for r in previous if r["tag"] == TAG and r["options"] == [SERIES]]
+    if refs is None:
+        previous = json.loads((HERE / "check-install-results/matrix.json").read_text())
+        manifest, = [r["manifest"] for r in previous if r["tag"] == TAG and r["options"] == [SERIES]]
+        matrix = json.loads((HERE / "array-change/matrix.json").read_text())[TAG]
+    else:
+        from loan_install import references
+        data = references(refs)
+        manifest = data["B-plain"][TAG]["e0c0p0"]["SHA256SUMS"][1]
+        matrix = data["B"][TAG]
     assert before[old]["SHA256SUMS"][0] == manifest
-    matrix = json.loads((HERE / "array-change/matrix.json").read_text())[TAG]
     for kit, mode in ((plain, "e0c0p0"), (split, "e1c1p1")):
         assert before[kit].keys() == before[old].keys()
         for name in before[kit]:
@@ -257,8 +263,9 @@ if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("a", type=Path)
     parser.add_argument("b", type=Path)
+    parser.add_argument("--loan-refs", type=Path, help="use independent post-integration refs.json")
     args = parser.parse_args()
     if not __debug__:
         parser.error("keep assertions")
     with TemporaryDirectory() as work:
-        verify(Path(work), args.a.resolve(strict=True), args.b.resolve(strict=True))
+        verify(Path(work), args.a.resolve(strict=True), args.b.resolve(strict=True), args.loan_refs)

@@ -176,7 +176,7 @@ fn local_body(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                 let link = targets[nodes[ni].at]
                 let marker = 2 * (tokens.len + 5)
                 if link == 0 || local[link - 1] <= marker { return verdict(5, 0, 0, 0) }
-                push_site = overlap_site(&nodes, &targets, link, ni + 2, end - 1, false)
+                push_site = overlap_site(&nodes, &targets, &info, link, ni + 2, end - 1, false)
                 if push_site != 0 && mode < 13 { return verdict(5, 0, 0, 0) }
                 want = local[link - 1] - marker
                 end = end - 1
@@ -343,9 +343,10 @@ fn check_profile(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                 si = si + 1
             }
             if ok {
-                let row = local_body(text, &tokens, &codes, &globals, &heads, &fields,
+                var row = local_body(text, &tokens, &codes, &globals, &heads, &fields,
                                      &stmts, &nodes, &targets, &types, &mut local,
                                      h, start, si, first, extended, mode, &mut info)
+                if row.kind == 15 { row.at = nodes[row.at].at }
                 answers.push(row)
             } else {
                 answers.push(verdict(5, 0, 0, 0))

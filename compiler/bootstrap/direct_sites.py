@@ -11,7 +11,7 @@ import result_sites
 
 # (requests, unique sites, newly linked from call, newly linked from literal)
 KNOWN = {
-    "local_check": (1205, 759, 0, 0),
+    "local_check": (1222, 769, 0, 0),
     "flow_check": (634, 414, 9, 0),
     "path_check": (913, 591, 29, 0),
     "unit_check": (1086, 706, 29, 0),
@@ -52,7 +52,7 @@ def main():
     with tempfile.TemporaryDirectory() as work:
         totals = result_sites.compare(Path(work), inputs, study.control, study.candidate,
                                       study.fields.Reference, detail)
-    for name, size, requests in (("generator", 950, 1511), ("prior", 468, 716), ("files", 549, 910)):
+    for name, size, requests in (("generator", 960, 1528), ("prior", 468, 716), ("files", 549, 910)):
         row = totals[name]
         assert row["requests"] == requests and row["sites"] == row["old"] == row["new"] == size
     assert totals["current"]["accepted"] == 1

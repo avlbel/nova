@@ -1,5 +1,9 @@
 # Компилятор Nova 0.1
 
+В автономном [B4 на Nova](bootstrap/LOAN_INSTALL.md) после пересборки
+позиция конфликта учитывает порядок вычисления индекса и чтения
+элемента. Ключей для выбора места не требуется. Формат JSON прежний.
+
 Для чтения похожих файлов и двух версий доступен [отдельный клиент](trials/readpacks/CLIENT.md).
 Из compiler запустить `python3 -BS trials/readpacks/reader.py -- generalization/cache.nova generalization/tree.nova generalization/world.nova`.
 Для обычных файлов из разных задач экономии относительно cat не показано.

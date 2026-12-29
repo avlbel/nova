@@ -32,9 +32,15 @@ def sources(revision):
     # Include the entire compiler tree (also imports and source assemblers).
     assert len(revision) == 40 and all(c in "0123456789abcdef" for c in revision)
     sp.run(["git", "merge-base", "--is-ancestor", BASE, revision], check=True, cwd=HERE)
-    refs = [revision + ":compiler", *(f"{revision}:./{name}" for name in SOURCES)]
+    # Older series fingerprinted the staged variant. Resolve names in the
+    # measured tree, so the archived manifest remains verifiable after integration.
+    names = SOURCES.copy()
+    if not sp.check_output(["git", "ls-tree", revision, "--", "stage_loan.sh"], cwd=HERE):
+        names[names.index("stage_loan.sh")] = "scalar.nova"
+        names[names.index("loan_action.nova")] = "locals.nova"
+    refs = [revision + ":compiler", *(f"{revision}:./{name}" for name in names)]
     ids = sp.check_output(["git", "rev-parse", *refs], cwd=HERE, text=True).splitlines()
-    return dict(zip(["compiler_tree", *SOURCES], ids, strict=True))
+    return dict(zip(["compiler_tree", *names], ids, strict=True))
 
 
 def clean():

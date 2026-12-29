@@ -90,25 +90,40 @@ fn member_type(codes: &Array<usize>, heads: &Array<Header>, fields: &Array<Field
 // with an explicit exclusive reborrow. The profile forbids local
 // aliases, moves and escaping references. The range ends at the call
 // or index node, so a completed nested call releases its borrows.
-// Return the conflicting token plus one, or zero. The expression is
-// postorder, so the borrow operator follows its id in the node array.
-fn overlap_site(nodes: &Array<Expr>, targets: &Array<usize>, link: usize,
-            begin: usize, end: usize, exclusive: bool) -> usize {
+// The overlap predicate and subtree window stay unchanged. Return an
+// action node + 1 in postorder, or zero. A projected read happens after
+// checking the index. The receiver scan runs before prepare_scalar, so
+// the shared branch must not consult info.
+fn overlap_site(nodes: &Array<Expr>, targets: &Array<usize>, info: &Array<Inference>,
+                link: usize, begin: usize, end: usize, exclusive: bool) -> usize {
     var k = begin
-    while k < end {
+    var best = end
+    while k < best {
         let x = nodes[k]
         if x.kind == 4 && targets[x.at] == link {
-            if k + 1 < end {
-                let next = nodes[k + 1]
-                if next.kind == 5 && (exclusive || next.data == next.at + 2) {
-                    return next.at + 1
+            if exclusive {
+                var action = k
+                let parent = info[k].parent
+                if k < parent && parent < end && nodes[parent].kind == 10 && info[parent].start == k {
+                    action = parent
+                } else {
+                    if k + 1 < end && nodes[k + 1].kind == 5 && info[k + 1].rank == 1 {
+                        action = k + 1
+                    }
+                }
+                if action + 1 < end && nodes[action + 1].kind == 9 { action = action + 1 }
+                if action < best { best = action }
+            } else {
+                if k + 1 < end {
+                    let next = nodes[k + 1]
+                    if next.kind == 5 && next.data == next.at + 2 { return k + 2 }
                 }
             }
-            if exclusive { return x.at + 1 }
         }
         k = k + 1
     }
-    return 0
+    if best == end { return 0 }
+    return best + 1
 }
 
 // Compute potential hints. An unresolved id is deferred until the check
@@ -141,10 +156,11 @@ fn prepare_scalar(text: String, tokens: &Array<Token>, codes: &Array<usize>,
         if x.kind == 10 {
             let base = info[i - 1].start - 1
             p.start = info[base].start
+            if mode >= 13 && nodes[base].kind == 4 { info[base].parent = i }
             if nodes[base].kind == 4 && info[base].rank > 1 {
                 p.atom = info[base].rank - 1
                 if mode >= 10 {
-                    let site = overlap_site(&nodes, &targets, targets[nodes[base].at], base + 1, i, false)
+                    let site = overlap_site(&nodes, &targets, &info, targets[nodes[base].at], base + 1, i, false)
                     if site != 0 {
                         p.atom = 0
                         p.rank = 8 + site
@@ -251,7 +267,7 @@ fn prepare_scalar(text: String, tokens: &Array<Token>, codes: &Array<usize>,
                                             if mode < 10 || id == arg {
                                                 p.atom = 0
                                             } else {
-                                                let site = overlap_site(&nodes, &targets, link, end_arg, i, write)
+                                                let site = overlap_site(&nodes, &targets, &info, link, end_arg, i, write)
                                                 if site != 0 {
                                                     p.atom = 0
                                                     // Arguments are visited right to left.
