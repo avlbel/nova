@@ -1,0 +1,100 @@
+struct Stats {
+    bytes: usize
+    lines: usize
+    line_len: usize
+    max_line: usize
+    last_line: usize
+    empty_lines: usize
+    words: usize
+    word_len: usize
+    max_word: usize
+    last_word: usize
+    digits: usize
+    upper: usize
+    lower: usize
+    underscores: usize
+    blanks: usize
+    high: usize
+}
+
+fn start() -> Stats {
+    return Stats {
+        bytes: 0, lines: 0, line_len: 0, max_line: 0, last_line: 0, empty_lines: 0,
+        words: 0, word_len: 0, max_word: 0, last_word: 0,
+        digits: 0, upper: 0, lower: 0, underscores: 0, blanks: 0, high: 0
+    }
+}
+
+fn extend_word(old: Stats) -> Stats {
+    var s = old
+    if s.word_len == 0 { s.words = s.words + 1 }
+    s.word_len = s.word_len + 1
+    if s.word_len > s.max_word { s.max_word = s.word_len }
+    return s
+}
+
+fn clear_word(old: Stats) -> Stats {
+    var s = old
+    s.word_len = 0
+    return s
+}
+
+fn finish_word(old: Stats, length: usize) -> Stats {
+    var s = old
+    if length > 0 { s.last_word = length }
+    return s
+}
+
+fn clear_line(old: Stats) -> Stats {
+    var s = old
+    s.line_len = 0
+    return clear_word(s)
+}
+
+fn finish_line(old: Stats, width: usize, length: usize) -> Stats {
+    var s = old
+    s.lines = s.lines + 1
+    s.last_line = width
+    if width == 0 { s.empty_lines = s.empty_lines + 1 }
+    return finish_word(s, length)
+}
+
+fn step(old: Stats, byte: usize) -> Stats {
+    var s = old
+    s.bytes = s.bytes + 1
+    if byte == 10 {
+        return finish_line(clear_line(s), s.line_len, s.word_len)
+    }
+    s.line_len = s.line_len + 1
+    if s.line_len > s.max_line { s.max_line = s.line_len }
+    if byte >= 97 && byte <= 122 {
+        s.lower = s.lower + 1
+        return extend_word(s)
+    }
+    if byte >= 65 && byte <= 90 {
+        s.upper = s.upper + 1
+        return extend_word(s)
+    }
+    if byte >= 48 && byte <= 57 {
+        s.digits = s.digits + 1
+        return extend_word(s)
+    }
+    if byte == 95 {
+        s.underscores = s.underscores + 1
+        return extend_word(s)
+    }
+    if byte == 32 || byte == 9 { s.blanks = s.blanks + 1 }
+    if byte >= 128 { s.high = s.high + 1 }
+    return finish_word(clear_word(s), s.word_len)
+}
+
+fn scan(data: &Array<usize>) -> Stats {
+    var state = start()
+    var i: usize = 0
+    while i < data.len {
+        let byte = data[i]
+        state = step(state, byte)
+        i = i + 1
+    }
+    return state
+}
