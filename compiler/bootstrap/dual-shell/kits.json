@@ -1,0 +1,47 @@
+[
+ [
+  "B-plain",
+  "owner-gcc",
+  "e0c0p0",
+  "0346de4034c49c236c71c7ad4a7db0c4f7df1eb987c962cd5a91fc36636f8cb3",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "3:25",
+   "span": [
+    102,
+    103
+   ]
+  }
+ ],
+ [
+  "B",
+  "counter-clang",
+  "e1c1p1",
+  "58c955a1727f254d43aaf78467c3a811415ddf83f4f4ae696ca03d06111ea5cf",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "3:25",
+   "span": [
+    102,
+    103
+   ]
+  }
+ ],
+ [
+  "B",
+  "owner-clang",
+  "e0c1p0",
+  "832a88eba68738a5aade224a7a386a4655d9096358ae2556ae6413d9dd8ff2ec",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "3:25",
+   "span": [
+    102,
+    103
+   ]
+  }
+ ]
+]
