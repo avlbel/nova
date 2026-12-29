@@ -1,0 +1,16 @@
+fn loops(n:usize)->usize{
+var i:usize=0
+while i<n {
+var a=Array<usize>()
+i=i+1
+if i==1 {continue}
+var b=Array<usize>()
+loop {break}
+a.push(i)
+b.push(a[0])
+if i==2 {continue}
+if i==3 {break}
+return b[0]
+}
+return i
+}
