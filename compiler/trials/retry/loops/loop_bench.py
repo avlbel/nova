@@ -76,7 +76,7 @@ def series(folder,files,fixtures,seed,root):
         unit,plan=source(task,files,b,name)
         elapsed=monotonic_ns()-start
         assert digest(unit.encode())==known[k]
-        assert unit.endswith(wrapper(task,name in ("stock","owner")))
+        assert unit.endswith(wrapper(task,name not in ARMS[:2]))
         info=build(root,cc,name,unit)
         assert info["public"]==(1 if name in ARMS[:2] else 26)
         key=task,name in ARMS[:2]

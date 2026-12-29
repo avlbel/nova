@@ -177,12 +177,27 @@ def directed(kits):
     print("directed", dict(sorted(counts.items())), digest.hexdigest(), flush=True)
 
 
+def inputs(index):
+    """Match the historical bytes hashed by counter-replay.txt, including row 90."""
+    if index:
+        yield from dc.inputs(10000, index - 1)
+        return
+    from unittest.mock import patch
+    import emit_check
+    from node_study import measured_generator
+
+    text = measured_generator()
+    assert sha256(text.encode()).hexdigest() == "db70b0a56c8de2f8ce4fedfd26b176e324007ed1f65d166c8db5ff0220a3a98b"
+    with patch.object(emit_check, "program", return_value=text):
+        yield from dc.inputs(10000, None)
+
+
 def group(kits, index):
     old, gcc, clang = kits
     before, after, answers = sha256(), sha256(), sha256()
     total = ok = changed = forward = reverse = 0
     unique = {}
-    for i, text in enumerate(dc.inputs(10000, None if index == 0 else index - 1)):
+    for i, text in enumerate(inputs(index)):
         raw = text.encode()
         key = sha256(raw).digest()
         context = (index, i)

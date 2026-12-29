@@ -1,9 +1,11 @@
 """Private copy of the #385 compiler. No changes to the installation path."""
 from argparse import ArgumentParser
 from pathlib import Path
-import shutil
+if __package__:
+    from .dual_stage import HERE, baseline
+else:
+    from dual_stage import HERE, baseline
 
-HERE = Path(__file__).resolve().parent
 SITE = """                return verdict(15, push_site - 1, 0, 0)
             }
             if decision.kind != 1 { return decision }"""
@@ -33,13 +35,7 @@ ORDERED = """                if row.kind == 15 {
 
 
 def stage(folder):
-    folder.mkdir()
-    target = folder / "bootstrap"
-    target.mkdir()
-    shutil.copyfile(HERE.parent / "runtime01.h", folder / "runtime01.h")
-    for suffix in ("*.sh", "*.c", "*.h", "*.nova"):
-        for path in HERE.glob(suffix):
-            shutil.copyfile(path, target / path.name)
+    target = baseline(folder)
     # This file is used only with array_sources. Do not build a base profile here.
     body = target / "locals.nova"
     text = body.read_text()

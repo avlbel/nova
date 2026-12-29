@@ -33,7 +33,7 @@ class LoanAction(TestCase):
                       "fn bump(a:&mut Array<usize>)->usize{a.push(0)\r\nreturn a.len}\r\n"
                       "fn f(x:&mut Array<usize>,y:&mut Array<usize>,z:&mut Array<usize>){\r\n\t")
             # @ marks the B4 conflict. # marks the first Python error only
-            # when it differs: B4 checks the left place before the RHS.
+            # when it differs. Retain the LHS unless the RHS is proven.
             cases = [(expr, "E_BORROW") for expr in (
                 "x.remove(take(&mut y,@(y).len))",
                 "x.truncate(take(&mut y,@((y))[0]))",
@@ -43,7 +43,10 @@ class LoanAction(TestCase):
                 "x.push(take(&mut y,z[0])+bump(&mut y))",
                 "x[take(&mut y,@(y).len)]=0",
                 "x[0]=take(&mut y,@(y).len)",
-                "x[take(&mut y,@(y).len)]=take(&mut x,#x.len)",
+                "x[take(&mut y,(y).len)]=take(&mut x,@x.len)",
+                "x[take(&mut y,(y).len)]=take(&mut x,@(x)[0])",
+                "x[take(&mut y,@(y).len)]=take(&mut x,#x.len+0)",
+                "x[take(&mut y,@(y).len)]=take(&mut x,y.len)",
             )]
             cases.extend([
                 ("x[take(&mut y,@(y).len)]=#false", "E_TYPE"),

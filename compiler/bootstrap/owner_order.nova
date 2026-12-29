@@ -1,0 +1,11 @@
+// Python visits callees first. Do not move an error if dependency
+// order might differ. The binding table is indexed by token and
+// stores declaration indices plus one (including self references).
+fn receiver_order(targets: &Array<usize>) -> bool {
+    var i: usize = 0
+    while i < targets.len {
+        if targets[i] > i + 1 { return false }
+        i = i + 1
+    }
+    return true
+}
