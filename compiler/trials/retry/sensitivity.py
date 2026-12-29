@@ -5,7 +5,7 @@ from statistics import median
 
 from cards import FORMS, schedule
 from records import LIVE, read_log, table
-from price import compare
+from wq_price import compare
 
 
 def report(rows):

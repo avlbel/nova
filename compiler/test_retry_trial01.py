@@ -45,7 +45,7 @@ for t in "WQ":
 
     def test_denominators_and_separate_bases(self):
         self.invoke("""
-from price import certify, joins, passes, LIMIT
+from wq_price import certify, joins, passes, LIMIT
 assert not passes((100, 0), (10, 4))
 assert not passes((100, 2), (10, 0))
 assert not passes((100, 2), (10, 1))

@@ -1,0 +1,22 @@
+{
+ "quality": {
+  "builds_and_warm": true,
+  "rss": true,
+  "self": false,
+  "complete": true
+ },
+ "recommend": {
+  "rcs": {
+   "first": false,
+   "both": false
+  },
+  "zero": {
+   "first": false,
+   "both": false
+  },
+  "lines": {
+   "first": false,
+   "both": false
+  }
+ }
+}

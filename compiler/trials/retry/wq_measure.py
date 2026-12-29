@@ -13,7 +13,7 @@ import subprocess as sp
 from tempfile import TemporaryDirectory
 
 from cards import digest, COMPILER
-from corpus import transcript
+from wq_corpus import transcript
 from forge import BASE, OTHERS, build
 from records import save_csv
 from seal import verify

@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from cards import FORMS
-from corpus import transcript
+from wq_corpus import transcript
 from forge import BASE
 from records import count, save_csv, table
 from scoring import cells
