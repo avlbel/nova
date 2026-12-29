@@ -1,5 +1,10 @@
 # Самохостинг Nova
 
+[Граница проверки зависимостей в owner и counter](FRONT_INSTALL.md)
+после пересборки. В этой папке при доступных gcc и clang выполнить
+`python3 -BS front_install.py` и
+`python3 -BS front_install.py --verify front-install/matrix.json`.
+
 [Уточнение места конфликта во вложенных методах](RECEIVER_PATH.md)
 проверено только в отдельной копии. В установку не перенесено.
 Для сверки из этой папки — `python3 -BS receiver_path_replay.py`,
