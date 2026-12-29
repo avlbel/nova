@@ -1,0 +1,75 @@
+{
+  "queue_390": {
+    "pre_update": 8,
+    "post_update": 4,
+    "distinct_sources": 11,
+    "same_tree_and_c": 8,
+    "recorded_rejections_o200k": {
+      "p00": {
+        "base": 21,
+        "hint": 29,
+        "added": 8
+      },
+      "p15": {
+        "base": 21,
+        "hint": 29,
+        "added": 8
+      },
+      "p16": {
+        "base": 21,
+        "hint": 29,
+        "added": 8
+      },
+      "p17": {
+        "base": 21,
+        "hint": 29,
+        "added": 8
+      }
+    },
+    "rejections_only_in_replay": [],
+    "patch_errors": {}
+  },
+  "explicit_controls_390": 4,
+  "branches": {
+    "pre_update": 37,
+    "post_update": 36,
+    "distinct_sources": 56,
+    "same_tree_and_c": 71,
+    "recorded_rejections_o200k": {
+      "q24": {
+        "base": 21,
+        "hint": 29,
+        "added": 8
+      }
+    },
+    "rejections_only_in_replay": [
+      "q19"
+    ],
+    "patch_errors": {}
+  },
+  "repeat": {
+    "pre_update": 38,
+    "post_update": 36,
+    "distinct_sources": 63,
+    "same_tree_and_c": 70,
+    "recorded_rejections_o200k": {
+      "r17": {
+        "base": 21,
+        "hint": 29,
+        "added": 8
+      },
+      "r28": {
+        "base": 21,
+        "hint": 29,
+        "added": 8
+      }
+    },
+    "rejections_only_in_replay": [
+      "r30",
+      "r35"
+    ],
+    "patch_errors": {
+      "r27": "формат блок 2, совпадений 0"
+    }
+  }
+}
