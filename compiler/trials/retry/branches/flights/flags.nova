@@ -1,0 +1,27 @@
+struct Flight {
+    hour: usize
+    miles: usize
+}
+
+fn report_hour(hour: usize) -> usize {
+    return (hour + 5) % 24
+}
+
+fn report(rows: &Array<Flight>, totals: &mut Array<usize>) {
+    var i: usize = 0
+    while i < rows.len {
+        let flight = rows[i]
+        let h = report_hour(flight.hour)
+        let group = h + (1 + flag(flight.miles >= 500) + flag(flight.miles >= 1000)) * 24
+        totals[group] = totals[group] + 1
+        if flight.miles >= 1000 {
+            totals[h] = totals[h] + flight.miles
+        }
+        i = i + 1
+    }
+}
+
+fn flag(test: bool) -> usize {
+    if test { return 1 }
+    return 0
+}
