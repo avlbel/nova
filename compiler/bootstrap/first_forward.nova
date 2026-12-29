@@ -1,0 +1,10 @@
+// Each target is one plus the declaration token index. Zero has no target.
+// Only bodies ending before the first forward link are eligible for refinement.
+fn first_forward(targets: &Array<usize>) -> usize {
+    var i: usize = 0
+    while i < targets.len {
+        if targets[i] > i + 1 { return i }
+        i = i + 1
+    }
+    return targets.len
+}

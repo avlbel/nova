@@ -1,0 +1,794 @@
+[
+ [
+  "len-lf-two-move-keep",
+  "1d42721f05d0f3c0839f7ed5076c8d67e35e22001095e2b915d8272107510061",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "7:5",
+   "span": [
+    147,
+    148
+   ]
+  },
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "7:5",
+   "span": [
+    147,
+    148
+   ]
+  }
+ ],
+ [
+  "len-lf-two-move-keep-between",
+  "2962fb26a76876e8892848fdc7d8bf08b06a2ad1fd199d8cda30729a7f1463b4",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "8:5",
+   "span": [
+    173,
+    174
+   ]
+  },
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "8:5",
+   "span": [
+    173,
+    174
+   ]
+  }
+ ],
+ [
+  "len-lf-two-move-move",
+  "58a018bc623484637e5592dad1602cb5641c9179654420f5399385d3ce0fb51e",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "7:5",
+   "span": [
+    147,
+    148
+   ]
+  },
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "7:25",
+   "span": [
+    167,
+    168
+   ]
+  }
+ ],
+ [
+  "len-lf-two-keep-keep",
+  "0a1ea28b25c4186c3ef034b4bbaa4a86ec8044fe7243e894cc2f85fa9254b82c",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "8:5",
+   "span": [
+    157,
+    158
+   ]
+  },
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "8:5",
+   "span": [
+    157,
+    158
+   ]
+  }
+ ],
+ [
+  "index-lf-two-move-keep",
+  "eee3f7370e5351a4ada45c6c562ff9be040081bae7ed3bb0688975cd82329a18",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "7:5",
+   "span": [
+    147,
+    148
+   ]
+  },
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "7:5",
+   "span": [
+    147,
+    148
+   ]
+  }
+ ],
+ [
+  "index-lf-two-move-keep-between",
+  "6f6e1ac4fc994347d22af9d28a7f9cc83fc5b756b41436625a0e13a016b2a265",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "8:5",
+   "span": [
+    173,
+    174
+   ]
+  },
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "8:5",
+   "span": [
+    173,
+    174
+   ]
+  }
+ ],
+ [
+  "index-lf-two-move-move",
+  "fd103b5f117585e05e66911b0dec4015670bb9ae2970bea57b6d7857067fb520",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "7:5",
+   "span": [
+    147,
+    148
+   ]
+  },
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "7:25",
+   "span": [
+    167,
+    168
+   ]
+  }
+ ],
+ [
+  "index-lf-two-keep-keep",
+  "d51f9e8cc3d022f6e93f766e03baee4b68db4a92e4707e1c75ac5232fc4a355e",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "8:5",
+   "span": [
+    157,
+    158
+   ]
+  },
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "8:5",
+   "span": [
+    157,
+    158
+   ]
+  }
+ ],
+ [
+  "len-crlf-two-move-keep",
+  "a184687722ec3fa3d03e466ac950c1aaa27c4e173fdbb997b61a60d133ab2e17",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "8:6",
+   "span": [
+    217,
+    218
+   ]
+  },
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "8:6",
+   "span": [
+    217,
+    218
+   ]
+  }
+ ],
+ [
+  "len-crlf-two-move-keep-between",
+  "78c94f93f2fa4ae8dc9807bbc24bdb08fddf349e0c79ff67a11a0ec9def5178c",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "9:6",
+   "span": [
+    244,
+    245
+   ]
+  },
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "9:6",
+   "span": [
+    244,
+    245
+   ]
+  }
+ ],
+ [
+  "len-crlf-two-move-move",
+  "2d54cf3d53381b060f2bef2b18f7b22606b383dd73cb62c7bde18e0936da7751",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "8:6",
+   "span": [
+    217,
+    218
+   ]
+  },
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "8:26",
+   "span": [
+    237,
+    238
+   ]
+  }
+ ],
+ [
+  "len-crlf-two-keep-keep",
+  "ef8646fbda2cb1a39ae58fd3c78e7fcb06ce76ac6d80d92820913f90c7f94fe9",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "9:6",
+   "span": [
+    228,
+    229
+   ]
+  },
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "9:6",
+   "span": [
+    228,
+    229
+   ]
+  }
+ ],
+ [
+  "index-crlf-two-move-keep",
+  "3aff4a5c57b15ff91bb1b20e0645690ae00cf8e341135e30803023b27c10e3ec",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "8:6",
+   "span": [
+    217,
+    218
+   ]
+  },
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "8:6",
+   "span": [
+    217,
+    218
+   ]
+  }
+ ],
+ [
+  "index-crlf-two-move-keep-between",
+  "6732aa9a646d27604960caca3bf8537af503d69148bdb42cf7053d7d68bfc5cd",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "9:6",
+   "span": [
+    244,
+    245
+   ]
+  },
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "9:6",
+   "span": [
+    244,
+    245
+   ]
+  }
+ ],
+ [
+  "index-crlf-two-move-move",
+  "047c8b8338678c81e9faba0894ec59e053682c7d5985be69ff6826a8b96847dc",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "8:6",
+   "span": [
+    217,
+    218
+   ]
+  },
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "8:26",
+   "span": [
+    237,
+    238
+   ]
+  }
+ ],
+ [
+  "index-crlf-two-keep-keep",
+  "918a844aa4064742ab0ceb16eb2bc2baedc9b321ae09873f63a2c09e5ddb47ed",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "9:6",
+   "span": [
+    228,
+    229
+   ]
+  },
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "9:6",
+   "span": [
+    228,
+    229
+   ]
+  }
+ ],
+ [
+  "x.len-digits",
+  "7eccac4838524755f63f63438221369c542d7948a868f88aba0b85e681e6b58a",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "3:7",
+   "span": [
+    86,
+    87
+   ]
+  },
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "3:31",
+   "span": [
+    110,
+    113
+   ]
+  }
+ ],
+ [
+  "x.len-paren",
+  "fdf41aeb2b6a5c56ecf877ed0107a0725d0121e8b8e135e8d2692f59d52c3222",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "3:5",
+   "span": [
+    82,
+    83
+   ]
+  },
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "3:28",
+   "span": [
+    105,
+    106
+   ]
+  }
+ ],
+ [
+  "x.len-local",
+  "90d8abb2b2a4aac818bf2454b6bcd8b69a4846da7743184eb8ee8bd21920de61",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "4:5",
+   "span": [
+    84,
+    85
+   ]
+  },
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "4:25",
+   "span": [
+    104,
+    105
+   ]
+  }
+ ],
+ [
+  "x.len-unrelated",
+  "aa321a23cf5381504c94648b2147f9a01b2ded9f58b2c58f33e8d5e3326714ad",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "4:5",
+   "span": [
+    90,
+    91
+   ]
+  },
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "4:25",
+   "span": [
+    110,
+    111
+   ]
+  }
+ ],
+ [
+  "x.len-shadow",
+  "af4bafde4035be1c67c589fd32eea74d04b5df4865ef7b25c62245fe98338372",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "3:5",
+   "span": [
+    82,
+    83
+   ]
+  },
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "3:5",
+   "span": [
+    82,
+    83
+   ]
+  }
+ ],
+ [
+  "x.len-call-group",
+  "dc99a9010a4653718e1d8aeeb0f6626ab30bcd3b8163d4d6195070cbdb701c3e",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "3:5",
+   "span": [
+    82,
+    83
+   ]
+  },
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "3:5",
+   "span": [
+    82,
+    83
+   ]
+  }
+ ],
+ [
+  "x.len-forward-arg",
+  "b2c0f47f115347b6870f9c9c79e9d50e1913b3ca8081295555e30acaba941013",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "3:5",
+   "span": [
+    82,
+    83
+   ]
+  },
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "3:5",
+   "span": [
+    82,
+    83
+   ]
+  }
+ ],
+ [
+  "x.len-signature",
+  "59b54b592c12fa4cb38cb2407487fe2ccf71d8bea8ae61bc431a3b3995f3c990",
+  {
+   "code": "B4_PROFILE",
+   "reason": "signature",
+   "pos": "6:4",
+   "span": [
+    140,
+    141
+   ]
+  },
+  {
+   "code": "B4_PROFILE",
+   "reason": "signature",
+   "pos": "6:4",
+   "span": [
+    140,
+    141
+   ]
+  }
+ ],
+ [
+  "x.len-syntax",
+  "c7b88eba408af0fd7fafe915a56895337a53ca853c753f8aedbdfdc2c1a6ee13",
+  {
+   "code": "E_SYNTAX",
+   "reason": "name",
+   "pos": "6:25",
+   "span": [
+    161,
+    162
+   ]
+  },
+  {
+   "code": "E_SYNTAX",
+   "reason": "name",
+   "pos": "6:25",
+   "span": [
+    161,
+    162
+   ]
+  }
+ ],
+ [
+  "x.len-recursive",
+  "0ef26fdbc192853a7db5bbf5040a40f1f4e54e4adaae117ee7a332053629d345",
+  {
+   "code": "B4_CYCLE",
+   "reason": "recursive_call",
+   "pos": "5:4",
+   "span": [
+    114,
+    115
+   ]
+  },
+  {
+   "code": "B4_CYCLE",
+   "reason": "recursive_call",
+   "pos": "5:4",
+   "span": [
+    114,
+    115
+   ]
+  }
+ ],
+ [
+  "x[0]-digits",
+  "5a56b9ad1252ded766f099361d8f59d80000340cf09189bd321a64ac0fab1154",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "3:7",
+   "span": [
+    86,
+    87
+   ]
+  },
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "3:31",
+   "span": [
+    110,
+    113
+   ]
+  }
+ ],
+ [
+  "x[0]-paren",
+  "cc0e88b2a673a62279a0ad35bad7a4dd58bde1f0cb6be81e803297a8c6345482",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "3:5",
+   "span": [
+    82,
+    83
+   ]
+  },
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "3:28",
+   "span": [
+    105,
+    106
+   ]
+  }
+ ],
+ [
+  "x[0]-local",
+  "2f72a3dd0ab3a7f7b4a21392f3d94a90404846b104d50a97dc156b4cc878f379",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "4:5",
+   "span": [
+    84,
+    85
+   ]
+  },
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "4:25",
+   "span": [
+    104,
+    105
+   ]
+  }
+ ],
+ [
+  "x[0]-unrelated",
+  "ed3cbdbc50e7c45bcf4380cbf4f8f25a1f5906102f4de981c33741a8cbc06e1f",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "4:5",
+   "span": [
+    90,
+    91
+   ]
+  },
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "4:25",
+   "span": [
+    110,
+    111
+   ]
+  }
+ ],
+ [
+  "x[0]-shadow",
+  "c6e97544717ea56c251a0af2d46ff720e39b611797ae6f798469d4816b2cc8d1",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "3:5",
+   "span": [
+    82,
+    83
+   ]
+  },
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "3:5",
+   "span": [
+    82,
+    83
+   ]
+  }
+ ],
+ [
+  "x[0]-call-group",
+  "dee9178a9bdbfa3a94589140d49508c37991ffa124381dee4e71b962d18e39dc",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "3:5",
+   "span": [
+    82,
+    83
+   ]
+  },
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "3:5",
+   "span": [
+    82,
+    83
+   ]
+  }
+ ],
+ [
+  "x[0]-forward-arg",
+  "917192c3521ba1a0c0764d9e00f4a2856707823fe886d8e8fa950c92a76ee50b",
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "3:5",
+   "span": [
+    82,
+    83
+   ]
+  },
+  {
+   "code": "B4_BORROW",
+   "reason": "overlap",
+   "pos": "3:5",
+   "span": [
+    82,
+    83
+   ]
+  }
+ ],
+ [
+  "x[0]-signature",
+  "86c298dddb94c181d66cb936079d9690c75365b82f3a30c6ea7f746e996fb11e",
+  {
+   "code": "B4_PROFILE",
+   "reason": "signature",
+   "pos": "6:4",
+   "span": [
+    139,
+    140
+   ]
+  },
+  {
+   "code": "B4_PROFILE",
+   "reason": "signature",
+   "pos": "6:4",
+   "span": [
+    139,
+    140
+   ]
+  }
+ ],
+ [
+  "x[0]-syntax",
+  "2b2cbc21c56275e518bae7f51612372a5af091762d6f6a7a5d74dea31889274f",
+  {
+   "code": "E_SYNTAX",
+   "reason": "name",
+   "pos": "6:25",
+   "span": [
+    160,
+    161
+   ]
+  },
+  {
+   "code": "E_SYNTAX",
+   "reason": "name",
+   "pos": "6:25",
+   "span": [
+    160,
+    161
+   ]
+  }
+ ],
+ [
+  "x[0]-recursive",
+  "46da95d985833ccc05356699c2ce6983d1338a254eb78faca313f55d67866866",
+  {
+   "code": "B4_CYCLE",
+   "reason": "recursive_call",
+   "pos": "5:4",
+   "span": [
+    113,
+    114
+   ]
+  },
+  {
+   "code": "B4_CYCLE",
+   "reason": "recursive_call",
+   "pos": "5:4",
+   "span": [
+    113,
+    114
+   ]
+  }
+ ]
+]

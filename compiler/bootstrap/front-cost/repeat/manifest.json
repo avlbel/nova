@@ -1,0 +1,326 @@
+{
+ "cpu": [
+  0
+ ],
+ "model": "AMD EPYC 9V74 80-Core Processor",
+ "system": "Linux-6.18.64-x86_64-with-glibc2.41",
+ "python": "3.12.14",
+ "libc": [
+  "glibc",
+  "2.41"
+ ],
+ "cc": [
+  "gcc (Debian 14.2.0-19) 14.2.0",
+  "Debian clang version 19.1.7 (3+b1)"
+ ],
+ "seed": 29142,
+ "artifacts": {
+  "base": "cc874ae017f1c914a9135ff26127cbc7f3fecdd4",
+  "revision": "29150cb5915dfe7869ed2fe8818fd63b1f081244",
+  "compiler_tree": "4525400e461eeb4277c1139ff46aa42ed96532ba",
+  "inputs": {
+   "parser": [
+    48709,
+    "2e6a896f520cbd95f3af419a850ce5b9038d686ee22bf2bca50cfca0b6a37e81"
+   ],
+   "generator": [
+    125798,
+    "db70b0a56c8de2f8ce4fedfd26b176e324007ed1f65d166c8db5ff0220a3a98b"
+   ],
+   "checker": [
+    96862,
+    "9241afa8911ece4431efe1d14c0a3acec919d9f27886ebd48761939f581c8f8e"
+   ],
+   "owner_src": [
+    116575,
+    "39465a90ce6e6343f4d634661c8f77bab1623ad404fba24eecf858ca851adbf6"
+   ],
+   "counter_src": [
+    118282,
+    "b7e8dc270c99f32184ee4e7cebd42e3bc7381bb00003c4a48d8f6a38ee6562d6"
+   ],
+   "common_check": [
+    98535,
+    "48bccc52c45ee523632da2cc07d182716717f531bfbe2355edf81d731e4c9866"
+   ],
+   "write": [
+    87,
+    "76b3cc5f9b654937bbe367c90b36a2067c23b1ef9310b7b9b94fb03e7858d9cb"
+   ],
+   "length": [
+    161,
+    "a12449bdffd5e43f54c0971ea80661160acd5ee2c5e357e8231c3a2622e58200"
+   ],
+   "index": [
+    233,
+    "c230cb6a0919d3467134af3053284114e089efd40965c66a327f19ebaf2e8034"
+   ],
+   "later": [
+    149,
+    "e3416f14a3140f99905c6aa6e1e8392f213acc1e7721acf490acc4ba19971c64"
+   ],
+   "limit": [
+    204,
+    "aa1ca9fc7f19aececd5de249bfe0ad7c0197767e74241be9a0e26e184cf319ab"
+   ],
+   "tail": [
+    30881,
+    "75f69653a90696313a6ef41ad8d0b619ebba352dc950e02a79cc6233de2095ec"
+   ]
+  },
+  "accepted": {
+   "owner check parser": [
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   "owner check generator": [
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   "owner check checker": [
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   "owner check owner_src": [
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   "owner check counter_src": [
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   "owner check common_check": [
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   "owner emit parser": [
+    133281,
+    "2c5c3a7dd5f7ce2ccc17c7f3a32b6035388f1da938bfc9ded3eb38da1f1b3d4c"
+   ],
+   "owner emit generator": [
+    343538,
+    "cd4d1fb0125e422ca5848363efb0e53d986f69f0ca575eb2243c532e93e1bdf6"
+   ],
+   "owner emit checker": [
+    258275,
+    "17810df0b95295aab673424eb6a06f55f5c660f3c757601b5dba0806ab4f2ec0"
+   ],
+   "owner emit owner_src": [
+    360153,
+    "41c3c4ce667b5314a05a19e23845db53b7a533085c1a9f186815c1728b153290"
+   ],
+   "owner emit counter_src": [
+    366761,
+    "39a1998f3fbfe9783ce5d3912626074afc5965a842faf1fb3c9e25965c1ea46f"
+   ],
+   "owner emit common_check": [
+    262718,
+    "ed64fc797947cb7ab1b23c72c5a996a73d147ba15106b9d98cb2328592afa695"
+   ],
+   "owner check-series large": [
+    12,
+    "acb88cc45a983fc5559854d1193217b31aa4efbbd52b0bf154ab0873194cf7a9"
+   ],
+   "counter check parser": [
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   "counter check generator": [
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   "counter check checker": [
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   "counter check owner_src": [
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   "counter check counter_src": [
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   "counter check common_check": [
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   "counter emit parser": [
+    132651,
+    "2b9859f9a41577c658e384eeb402ddcea07c9b264fdc284ca3789d5f65f5a8ad"
+   ],
+   "counter emit generator": [
+    342836,
+    "3e5021fbb7217ed9b886c2d27110447f45cf0efb55bc344c83aa6243ced482b5"
+   ],
+   "counter emit checker": [
+    257573,
+    "6151eabc05b3191295bf092065296579d422244791b222b5a0e98982f1db1cad"
+   ],
+   "counter emit owner_src": [
+    359373,
+    "0fa0b68f0445d5bfb98e462f24649c961811eee8960f29f7d612e786796e4ea6"
+   ],
+   "counter emit counter_src": [
+    365981,
+    "ee2cce94520c2cd3e4b90334013518a9d612b1168b74dff3b696e23256b9a5f3"
+   ],
+   "counter emit common_check": [
+    262016,
+    "c6b42d5c82436fd272419440fb37da37e64ebdb95d3ffc2bc7c7395a9e4d6d8a"
+   ],
+   "counter check-series large": [
+    12,
+    "acb88cc45a983fc5559854d1193217b31aa4efbbd52b0bf154ab0873194cf7a9"
+   ]
+  },
+  "messages": {
+   "write": [
+    [
+     2,
+     "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    ],
+    [
+     2,
+     "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    ]
+   ],
+   "length": [
+    [
+     67,
+     "a1ba8559b3bd3b9df497e43d34523e17b6f778ca4165a8315a98b8789805931b"
+    ],
+    [
+     70,
+     "80e3c86e8ecf1398eaeb7d949a5f579a058c77ff2483dd4e7908792e7cc20059"
+    ]
+   ],
+   "index": [
+    [
+     69,
+     "89515a3ed1705812210ce9d81d261f044c214cb337694c7f31d39ec1d61a41eb"
+    ],
+    [
+     70,
+     "2e50b12652b0ea586916a0dc42593b8a07ddb6ddfdc06ac0b9d52dcf071ae8c7"
+    ]
+   ],
+   "later": [
+    [
+     67,
+     "a1ba8559b3bd3b9df497e43d34523e17b6f778ca4165a8315a98b8789805931b"
+    ],
+    [
+     67,
+     "a1ba8559b3bd3b9df497e43d34523e17b6f778ca4165a8315a98b8789805931b"
+    ]
+   ],
+   "limit": [
+    [
+     67,
+     "a1ba8559b3bd3b9df497e43d34523e17b6f778ca4165a8315a98b8789805931b"
+    ],
+    [
+     70,
+     "80e3c86e8ecf1398eaeb7d949a5f579a058c77ff2483dd4e7908792e7cc20059"
+    ]
+   ],
+   "tail": [
+    [
+     76,
+     "e9bcc8bfb26b3d430d944d250208a62fa67c30d1c58f97b5e3b951bbcfaf7137"
+    ],
+    [
+     77,
+     "e66798e327c16ea5c7982df41939edff41c469eed77a21ac10a0b2237f2ba77b"
+    ]
+   ]
+  },
+  "write": [
+   325,
+   "d6d2df6de1d868716e81e29e5ac73d24dc6d733eec0c2ed8a7799d6c5c320136"
+  ],
+  "builds": {
+   "owner-gcc": {
+    "A": {
+     "c11.sh": "4462454af6330730749709e870edce937306bdfa600320a036e2fee4fae6138f",
+     "prefix.h": "fb42030153d4a41f45b418aefdef11e99e92afb368d1bd6221e0b3a839897e0a",
+     "check": "b0636672a77f3c7725d7acd4bd569a1c88cc6bedc947c3158768492730a0c8c1",
+     "SHA256SUMS": "776f8ecf0a4beb72b4a9439bb02b3fcc0b5e70b75a3b9997a11c220334ffbe10",
+     "check-series": "2bb3f9d154841cf85493a2f9dde192b3ea8521e864fc370ea8215103cbf40357",
+     "emit": "b76866bfa64f3801325bd3d8f572998a505a442bf4a81d043516f06b6bba04cc"
+    },
+    "B": {
+     "c11.sh": "4462454af6330730749709e870edce937306bdfa600320a036e2fee4fae6138f",
+     "prefix.h": "fb42030153d4a41f45b418aefdef11e99e92afb368d1bd6221e0b3a839897e0a",
+     "check": "72c2aeb1e348d829075dbdd7ae19168b36719363b8ad121ad6bb2c288a870804",
+     "SHA256SUMS": "a8adc8c32070ec9ddafd72c949fbb46031180d73ef65149d80eecb54d3da6872",
+     "check-series": "3e73356ad3e3dda5fcc409c2215bfd0218e5aed02b34775b21fdc26fd640d97f",
+     "emit": "6887b142dc213977ec4f4ec37e62cffaf434f7671bbc72bceb4dc0ec8714f1cc"
+    }
+   },
+   "owner-clang": {
+    "A": {
+     "c11.sh": "4462454af6330730749709e870edce937306bdfa600320a036e2fee4fae6138f",
+     "prefix.h": "fb42030153d4a41f45b418aefdef11e99e92afb368d1bd6221e0b3a839897e0a",
+     "check": "10d2aa0b3fd8ab37696a7e8a3acab8ff783786ebef01f9490fba419e49f83ef9",
+     "SHA256SUMS": "0b1d5c8fe8b3eaad07fe559cab1e57b9aa7ff66cfc9892cf0ee2cf92ef3ca91f",
+     "check-series": "3feecb028b08e7721e0e2ac6e284dfefeb273d29650879b33a32986a8ba7ec08",
+     "emit": "716927daa4243a53c08f6a42ecc288a310679b7186ecc65cc624e91474536acc"
+    },
+    "B": {
+     "c11.sh": "4462454af6330730749709e870edce937306bdfa600320a036e2fee4fae6138f",
+     "prefix.h": "fb42030153d4a41f45b418aefdef11e99e92afb368d1bd6221e0b3a839897e0a",
+     "check": "b601b87f8b902f68bb661f2ed860bf24a3d9a36d3947007a5d82f4d667183831",
+     "SHA256SUMS": "f5d802e540b266631c80eecde384ea13a11f5d36ed50cfab9addff904deb2357",
+     "check-series": "02055aefce6dd94140ec04a7b6507305a3c768b1ef24baf8c76f4fa52d69f83d",
+     "emit": "be2d4c4fbf470f0790d139ff62c43f03274384672a79c0ef73b6a109d9c421ec"
+    }
+   },
+   "counter-gcc": {
+    "A": {
+     "c11.sh": "4462454af6330730749709e870edce937306bdfa600320a036e2fee4fae6138f",
+     "prefix.h": "fb42030153d4a41f45b418aefdef11e99e92afb368d1bd6221e0b3a839897e0a",
+     "check": "35cc1bc47cd96bb62c4a0e84fb56d4624124f680f3c580624afc0a3c5d278b93",
+     "SHA256SUMS": "9cfa739a671e03d94b0a56998f6c405563b7776de8544ea73b65fc727e209c34",
+     "check-series": "aece9fb5fec6e4c8ce461e39e1336d2d2e6cd9a242a9225a33246ddf945755c7",
+     "emit": "9831bdbc4f6d6e8ce8e8900f967dd8347c57a84d4c3e1fc93f5f1ded9fa908fb"
+    },
+    "B": {
+     "c11.sh": "4462454af6330730749709e870edce937306bdfa600320a036e2fee4fae6138f",
+     "prefix.h": "fb42030153d4a41f45b418aefdef11e99e92afb368d1bd6221e0b3a839897e0a",
+     "check": "8cf86185cdd02faae01c75e5d75465f30192dc9f1fb99326510daab4b513c637",
+     "SHA256SUMS": "4089150fa68ff1dd6df2f2d302cd11e51bcc13e552d901fdd09ab829a6d01770",
+     "check-series": "44bd78734ea16410aaa5a860e59888db9c6975cbe6da50fabce117dce7fe164d",
+     "emit": "6c3a718344c476a131459b6811209b5b7ca638ca9a84226eb8b1a686dce9846d"
+    }
+   },
+   "counter-clang": {
+    "A": {
+     "c11.sh": "4462454af6330730749709e870edce937306bdfa600320a036e2fee4fae6138f",
+     "prefix.h": "fb42030153d4a41f45b418aefdef11e99e92afb368d1bd6221e0b3a839897e0a",
+     "check": "d68d6793dd9589186a1004d2ae1d23590cdcd0382de1f9bba5de093ac547f235",
+     "SHA256SUMS": "f17f10b688b749ac65e55dbe05c6b38949aa47113249ccd45ccf08c7ace93ecf",
+     "check-series": "86f2b1f8d6f3ad4a0a902f780916086c3d29a2f0eef6b9d82ef424a50face62a",
+     "emit": "d5626504ff8e9225f58f21f583bcde5b76fe5de7ccbe0222dda7c97931b68e33"
+    },
+    "B": {
+     "c11.sh": "4462454af6330730749709e870edce937306bdfa600320a036e2fee4fae6138f",
+     "prefix.h": "fb42030153d4a41f45b418aefdef11e99e92afb368d1bd6221e0b3a839897e0a",
+     "check": "ea2032dc4af7d0dc775ef7d03903883be9897fb59d905e6df037302f60d271b9",
+     "SHA256SUMS": "b75e3cb68622d384ed43d54b12e14dd313e443228ef3818af5f3a7d02ee679d3",
+     "check-series": "fd1b0a6b52d156a31df8a83c4ca9df5f6a62eaa81db3c658910941597d732d81",
+     "emit": "beb42d9017d94342ce9362459ed9cfcf705e5435b3ac8ab46d519d81a4a36dd0"
+    }
+   }
+  }
+ },
+ "meter": [
+  16568,
+  "645d0870e1b0bf92d9e001c70150bd35bfd9ddf118ecb1d9bf4d04c9acb6db14"
+ ],
+ "raw": [
+  4191298,
+  "668fd086e3ac4a742efb70b33b2a641e6b8d1f0ab6a5d8f0a736adcf2fcbb41f"
+ ]
+}
