@@ -1,0 +1,74 @@
+// The prefix consists only of enclosing receivers (id, field) and
+// calls whose first argument is an explicit reborrow (id, id, &mut).
+// Both stay live while evaluating the next argument. Walk the prefix
+// rather than allocating another stack. At most 256 argument nodes.
+fn receiver_live(nodes: &Array<Expr>, targets: &Array<usize>, begin: usize,
+                 end: usize, link: usize, write: bool) -> bool {
+    var k = begin
+    while k < end {
+        if nodes[k + 1].kind == 9 {
+            if write && targets[nodes[k].at] == link { return true }
+            k = k + 2
+        } else {
+            if targets[nodes[k + 1].at] == link { return true }
+            k = k + 3
+        }
+    }
+    return false
+}
+
+// Only refine an existing rejection. Follow the first evaluated path.
+// Unknown calls, type guesses for binary expressions, completed calls
+// and unfinished subtrees must not introduce a new access here.
+fn receiver_site(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
+                 targets: &Array<usize>, local: &Array<usize>, heads: &Array<Header>,
+                 types: &Array<Declared>, info: &Array<Inference>, begin: usize,
+                 end: usize, fallback: usize) -> usize {
+    let tag = 2 * (tokens.len + 5) + 2
+    let outer = targets[nodes[begin].at]
+    if outer == 0 || local[outer - 1] != tag { return fallback }
+    var i = begin + 2
+    var j = end
+    var nested = false
+    while i < j && nodes[i].kind == 4 {
+        let link = targets[nodes[i].at]
+        if link == 0 { return fallback }
+        let root = nodes[j - 1]
+        if root.kind != 11 {
+            if !nested || local[link - 1] != tag { return fallback }
+            if i + 2 == j && root.kind == 9 && info[j - 1].rank == 4 {
+                if receiver_live(&nodes, &targets, begin, i, link, false) { return j - 1 }
+            }
+            if i + 1 == j && receiver_live(&nodes, &targets, begin, i, link, false) { return i }
+            return fallback
+        }
+        if array_method(text, &tokens, &nodes, i, j, 13) != 0 {
+            if local[link - 1] != tag { return fallback }
+            nested = true
+            i = i + 2
+            j = j - 1
+            continue
+        }
+        // Verify a free function, matching arity and the direct first
+        // parameter. Its borrow is evaluated before any later arguments.
+        if i + 3 >= j || nodes[i + 1].kind != 4 || nodes[i + 2].kind != 5 { return fallback }
+        let borrow = nodes[i + 2]
+        if borrow.data != borrow.at + 2 || info[i + 2].parent != j - 1 { return fallback }
+        if !spells(text, tokens[borrow.at], "&") || info[i].rank != 1 { return fallback }
+        let h = local[link - 1]
+        if h >= heads.len { return fallback }
+        let f = heads[h]
+        if f.body == 0 || f.first == f.after || f.after - f.first + 1 != root.count { return fallback }
+        if types[f.first].form != 2 || types[f.first].atom != 2 { return fallback }
+        let id = targets[nodes[i + 1].at]
+        if id == 0 || local[id - 1] != tag { return fallback }
+        if receiver_live(&nodes, &targets, begin, i, id, true) {
+            if nested { return i + 2 }
+            return fallback
+        }
+        if root.count != 3 { return fallback }
+        i = i + 3
+        j = j - 1
+    }
+    return fallback
+}
