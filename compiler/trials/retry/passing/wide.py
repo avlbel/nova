@@ -32,7 +32,8 @@ fn run(input: R, n: usize) -> R {{
 
 def probe(width, calls, level):
     from passing import emit
-    code, selection = emit(module(width, calls), "run", levels=level)
+    code, selection = emit(module(width, calls), "run", levels=level,
+                           snapshot_words=width*calls)
     row = selection["run"]["step"]
     copies = code.count("S_R copy")
     assert copies == row["copies"]

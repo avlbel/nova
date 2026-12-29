@@ -98,7 +98,8 @@ def lower_owner(c, owner, key, args):
     return "\n".join(lines[:start] + lines[start+1:i] + [call] + lines[i+2:])
 
 
-def choose(c, code, owner, *, levels=0, limit=8192, depth=16, budget=32768):
+def choose(c, code, owner, *, levels=0, limit=8192, depth=16, budget=32768,
+           snapshot_words=2048):
     """Choose one closed transition or return the entire original library unchanged."""
     try:
         require(levels in (0, 1) and owner in c.done and c.opt_ranges)
@@ -129,7 +130,13 @@ def choose(c, code, owner, *, levels=0, limit=8192, depth=16, budget=32768):
                 continue
             proc = Private(local, k)
             require(proc.record == c.fns[key][2])
+            layout = c.records[proc.record]
+            require(set(layout.values()) <= SCALAR)
             body = proc.definition(force=levels == 1 and k == key)
+            # Charge all declared snapshots, including mutually exclusive paths.
+            # This is a source budget, not an estimate of the final machine stack.
+            snapshot_words -= proc.saves * len(layout) + proc.fields
+            require(snapshot_words >= 0)
             spent += body.count("\n")
             require(spent <= budget)
             fields += proc.fields
