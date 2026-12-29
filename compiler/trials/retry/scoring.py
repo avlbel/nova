@@ -72,9 +72,16 @@ def cells(folder, accepted):
         for name in names:
             indexed[task,b,name,a][seed,part] = s
     assert len(controls) == 48
+    # An ELF group also shares its worst RSS observation, including warm-ups.
+    shared = defaultdict(int)
+    for (task, b, name), elf in builds.items():
+        if name.startswith("n"):
+            shared[task,b,elf] = max(shared[task,b,elf], peak[task,b,name])
     rows = []
     for k in builds:
         task, b, name = k
+        if name.startswith("n"):
+            peak[k] = shared[task,b,builds[k]]
         for a in BASE[task] if name.startswith("n") else BASE[task][:1]:
             stats = indexed[*k,a]
             assert len(stats) == 4
