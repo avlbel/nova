@@ -122,5 +122,5 @@ def emit(text,owner,*,guard=False,fold=True):
     (root,info), = plan[owner].items()
     try:
         return change(c,unit,root,info)
-    except passing.Skip:
+    except (passing.Skip,passing.Error,RecursionError):
         return unit,{}

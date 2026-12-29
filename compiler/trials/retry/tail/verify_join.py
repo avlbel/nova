@@ -60,6 +60,10 @@ class Admission(unittest.TestCase):
         with patch.object(join,"LABEL","slot_step"):
             self.refuse(PROGRAM)
 
+    def test_depth_refusal(self):
+        with patch.object(join,"change",side_effect=RecursionError):
+            self.refuse(PROGRAM)
+
     def test_single(self):
         self.refuse(PROGRAM.replace("            return "+CALL+"\n",""))
 
