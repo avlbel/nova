@@ -1,0 +1,6 @@
+direct E_TYPE 5:41 3:30 3:21
+chain E_TYPE 6:22 3:30 3:21
+direct E_UNKNOWN 5:41 3:30 3:21
+chain E_UNKNOWN 6:22 3:30 3:21
+direct E_BORROW 3:21 3:30 3:21
+chain E_BORROW 3:21 3:30 3:21
