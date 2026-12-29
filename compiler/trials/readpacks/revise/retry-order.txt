@@ -1,0 +1,5 @@
+schedules 12012 by accepted {1: 2820, 2: 7470, 3: 1692, 4: 30}
+events {'accepted': 22956, 'full': 35548, 'reread_delta': 12500, 'same_bytes': 9636, 'stale': 25092}
+detected wrong revision
+detected wrong retained size
+diff invocations 13
