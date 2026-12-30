@@ -1,0 +1,47 @@
+{
+ "edges": {
+  "cases": 832,
+  "public_traps": 432,
+  "scan_traps": 32,
+  "sequences": 15792
+ },
+ "paths": 14,
+ "sites": {
+  "blanks": [
+   "86:45"
+  ],
+  "bytes": [
+   "64:15"
+  ],
+  "digits": [
+   "79:20"
+  ],
+  "empty_lines": [
+   "58:37"
+  ],
+  "high": [
+   "87:31"
+  ],
+  "line_len": [
+   "68:18"
+  ],
+  "lines": [
+   "56:15"
+  ],
+  "lower": [
+   "71:19"
+  ],
+  "underscores": [
+   "83:25"
+  ],
+  "upper": [
+   "75:19"
+  ],
+  "word_len": [
+   "31:18"
+  ],
+  "words": [
+   "30:36"
+  ]
+ }
+}

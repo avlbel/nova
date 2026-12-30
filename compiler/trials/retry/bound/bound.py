@@ -41,8 +41,8 @@ def initial(c,record,x):
     return {f for f,value in x.args[1] if literal(value,0) and c.records[record][f]=="usize"}
 
 
-def owner_fields(c,root):
-    _,params,record,body = c.fns[c.focus]
+def owner_fields(c,root,*,owner=None,array=False):
+    _,params,record,body = c.fns[c.focus if owner is None else owner]
     need(record==c.fns[root][2] and set(params.values()) <= {"usize","&Array<usize>"})
     need(4<=len(body)<=16 and body[-1].op=="return" and body[-2].op=="while")
     declarations = body[:-2]
@@ -51,8 +51,15 @@ def owner_fields(c,root):
     cond,steps,other = body[-2].args
     need(not other and 2<=len(steps)<=32)
     need(cond.op=="binary" and cond.args[0]=="<")
-    cursor,limit = map(name,cond.args[1:])
-    need(params.get(limit)=="usize")
+    cursor = name(cond.args[1])
+    end = cond.args[2]
+    if array:
+        need(end.op=="field" and end.args[1]=="len")
+        limit = name(end.args[0])
+        need(params.get(limit)=="&Array<usize>")
+    else:
+        limit = name(end)
+        need(params.get(limit)=="usize")
     bindings = [*params,*(n.args[0] for n in passing.nodes(body) if n.op in ("let","var"))]
     need(len(bindings)==len(set(bindings)) and len({cursor,state,limit})==3)
     decl = {n.args[0]:n for n in declarations if n.op=="var"}
@@ -104,8 +111,9 @@ def maximum(body,sites,costs,after=0):
     return bound
 
 
-def proof(c,root):
-    zero = owner_fields(c,root)
+def node_proof(c,root,zero):
+    """Precondition: the tree has already passed closed private state lowering."""
+    zero = set(zero)
     known = passing.closed(c,8192,16)
     reached = {root}
     for key in reversed(known):
@@ -131,7 +139,7 @@ def proof(c,root):
             if f not in zero or literal(rhs,0):
                 continue
             if increments(rhs,name(obj),f):
-                hits[f][id(line)] = rhs.pos
+                hits[f][id(line)] = (key,rhs)
             else:
                 zero.discard(f)
         need(calls==Counter(known[key].children))
@@ -143,9 +151,14 @@ def proof(c,root):
             if k in reached:
                 costs[k] = maximum(c.fns[k][3],hits[f],costs)
         if costs[root]==1:
-            proven[f] = sorted(hits[f].values())
+            proven[f] = list(hits[f].values())
     need(proven)
     return proven
+
+
+def proof(c,root):
+    proven = node_proof(c,root,owner_fields(c,root))
+    return {f:sorted(expr.pos for _,expr in hits) for f,hits in proven.items()}
 
 
 UPDATE = re.compile(
