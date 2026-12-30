@@ -1,0 +1,74 @@
+namespace fixture
+
+@export("blood_profile")
+pub fn blood_profile(data: [u64], mut dst: [u64]) {
+    let lines = 0u64
+    let line_len = 0u64
+    let max_line = 0u64
+    let last_line = 0u64
+    let empty_lines = 0u64
+    let words = 0u64
+    let word_len = 0u64
+    let max_word = 0u64
+    let last_word = 0u64
+    let digits = 0u64
+    let upper = 0u64
+    let lower = 0u64
+    let underscores = 0u64
+    let blanks = 0u64
+    let high = 0u64
+
+    let i = 0u64
+    while i < data.len() {
+        let c = data[i]
+        if c == 10 {
+            lines += 1
+            if line_len == 0 { empty_lines += 1 }
+            if line_len > max_line { max_line = line_len }
+            last_line = line_len
+            line_len = 0
+        } else {
+            line_len += 1
+        }
+
+        let is_digit = c >= 48 && c <= 57
+        let is_upper = c >= 65 && c <= 90
+        let is_lower = c >= 97 && c <= 122
+        let is_under = c == 95
+        if is_digit { digits += 1 }
+        if is_upper { upper += 1 }
+        if is_lower { lower += 1 }
+        if is_under { underscores += 1 }
+        if c == 32 || c == 9 { blanks += 1 }
+        if c >= 128 { high += 1 }
+
+        if is_digit || is_upper || is_lower || is_under {
+            if word_len == 0 { words += 1 }
+            word_len += 1
+        } else if word_len != 0 {
+            if word_len > max_word { max_word = word_len }
+            last_word = word_len
+            word_len = 0
+        }
+        i += 1
+    }
+    if line_len > max_line { max_line = line_len }
+    if word_len > max_word { max_word = word_len }
+
+    dst[0] = i
+    dst[1] = lines
+    dst[2] = line_len
+    dst[3] = max_line
+    dst[4] = last_line
+    dst[5] = empty_lines
+    dst[6] = words
+    dst[7] = word_len
+    dst[8] = max_word
+    dst[9] = last_word
+    dst[10] = digits
+    dst[11] = upper
+    dst[12] = lower
+    dst[13] = underscores
+    dst[14] = blanks
+    dst[15] = high
+}
