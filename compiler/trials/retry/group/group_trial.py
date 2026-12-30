@@ -12,11 +12,16 @@ import count_trial as ct
 from count_trial import base, matrix, old, digest
 
 COUNTS = ct.HERE
+PRIOR_SEEDS = 30111,30112
+PRIOR_ALL = ct.ALL
 NOVA = ("stock","carry_root","count_root",*MODES)
 ALL = (*base.MANUAL,*NOVA,"cpp","rust","goose","zig","blood")
 SEEDS = 30131,30132
 DIRECT = (("count_root","table"),("table","fold"),("count_root","fold"),
           ("compute","fold"),("count_root","compute"))
+
+
+REQUIRE_CHANGE = DIRECT
 
 
 def sources():
@@ -65,15 +70,16 @@ def checked():
             if n in NOVA:
                 assert row["plan"]==plans.get(n,{}) and row["exports"]==exports
                 assert row["text"]>0 and row["rodata"]>=0 and len(row["object"])==64
-    for a,n in DIRECT:
+    for a,n in REQUIRE_CHANGE:
         assert any(refs[cc,n]["object"]!=refs[cc,a]["object"] for cc in base.CC)
     return raw,refs
 
 
 @contextmanager
 def study():
-    past = ct.builds(COUNTS/"runs",30111)
-    assert len(past)==28 and past==ct.builds(COUNTS/"runs",30112)
+    with patch.object(ct,"ALL",PRIOR_ALL):
+        past = ct.builds(COUNTS/"runs",PRIOR_SEEDS[0])
+        assert len(past)==28 and past==ct.builds(COUNTS/"runs",PRIOR_SEEDS[1])
     past = {k:v for k,v in past.items() if k[1] in ALL}
     assert len(past)==22
     def build(root,cc,n,unit):
