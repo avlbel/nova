@@ -26,18 +26,22 @@ def source(t,files,b,n):
 
 
 def prior():
+    return history(PREVIOUS,prev.SEEDS,ARMS,keys(),"word")
+
+
+def history(folder,seeds,arms,expected,candidate):
     result = {}
-    for seed in prev.SEEDS:
+    for seed in seeds:
         seen = set()
-        for row in table(PREVIOUS/"timings"/f"builds-{seed}.csv"):
+        for row in table(folder/"timings"/f"builds-{seed}.csv"):
             k = row["task"],row["cc"],int(row["block"]),row["name"]
-            if k[-1] not in ARMS:
+            if k[-1] not in arms:
                 continue
             assert k not in seen
             seen.add(k)
             record = {key:row[key] for key in (*m.FIELDS,"sha","bytes")}
             assert result.setdefault(k,record)==record
-        assert seen=={k for k in keys() if k[-1]!="word"}
+        assert seen=={k for k in expected if k[-1]!=candidate}
     return result
 
 

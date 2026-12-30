@@ -1,0 +1,13 @@
+batch 0 8 vectors {'accepted': 1, 'days': 1, 'errors': 1, 'expirations': 1, 'issued': 1, 'streak': 1}
+batch 1 8 vectors {'accepted': 1, 'days': 1, 'errors': 1, 'expirations': 1, 'issued': 1, 'streak': 1}
+batch 2 8 vectors {'accepted': 1, 'days': 1, 'errors': 1, 'expirations': 1, 'issued': 1, 'streak': 1}
+batch 3 8 vectors {'accepted': 1, 'days': 1, 'errors': 1, 'expirations': 1, 'issued': 1, 'streak': 1}
+batch 4 8 vectors {'accepted': 1, 'days': 1, 'errors': 1, 'expirations': 1, 'issued': 1, 'streak': 1}
+batch 5 8 vectors {'accepted': 1, 'days': 1, 'errors': 1, 'expirations': 1, 'issued': 1, 'streak': 1}
+generate 0 8 vectors {'accepted': 1, 'days': 1, 'errors': 1, 'expirations': 1, 'issued': 1, 'streak': 1}
+generate 1 8 vectors {'accepted': 1, 'days': 1, 'errors': 1, 'expirations': 1, 'issued': 1, 'streak': 1}
+generate 2 8 vectors {'accepted': 1, 'days': 1, 'errors': 1, 'expirations': 1, 'issued': 1, 'streak': 1}
+generate 3 8 vectors {'accepted': 1, 'days': 1, 'errors': 1, 'expirations': 1, 'issued': 1, 'streak': 1}
+generate 4 8 vectors {'accepted': 1, 'days': 1, 'errors': 1, 'expirations': 1, 'issued': 1, 'streak': 1}
+generate 5 8 vectors {'accepted': 1, 'days': 1, 'errors': 1, 'expirations': 1, 'issued': 1, 'streak': 1}
+run 6 vectors {'visits': 1, 'repeats': 2, 'offset': 1, 'ticks': 1}
