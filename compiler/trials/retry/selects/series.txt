@@ -1,0 +1,13 @@
+source bytes 524288 LF 12533 words 71382
+shuffle bytes 524288 LF 12533 words 130547
+study seed pairs outside_self cpp_below_one min_cpp max_cpp
+classify 29251 3360 0 4 0.750517 0.854114
+classify 29252 3360 1 4 0.727913 0.833243
+counts 30111 10752 0 4 0.724830 0.879169
+counts 30112 10752 1 4 0.731686 0.862281
+group 30131 11904 1 4 0.737663 0.865184
+group 30132 11904 0 4 0.750025 0.893483
+selects 30141 17856 0 4 0.741201 0.845252
+selects 30142 17856 0 4 0.720861 0.873797
+common 18 distinct ELF 17
+same clang object and ELF: inplace=value, fold=inner (selects)

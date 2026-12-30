@@ -1,0 +1,12 @@
+{
+ "controls": 3,
+ "inner": false,
+ "manual": false,
+ "memory": true,
+ "select": false,
+ "size": {
+  "clang": 1.8018377946464244,
+  "gcc": 1.245937637241985
+ },
+ "supported": false
+}

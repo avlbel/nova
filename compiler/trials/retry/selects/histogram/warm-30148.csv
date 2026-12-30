@@ -1,0 +1,17 @@
+cc,name,part,ns,wall,kib
+gcc,inplace,source,7067594,11264120,4480
+gcc,inplace,shuffle,8205413,13229493,4480
+gcc,value,source,6038381,10699947,4480
+gcc,value,shuffle,6793955,11354217,4480
+gcc,hist_inplace,source,4441500,8268640,4480
+gcc,hist_inplace,shuffle,4328046,8227707,4480
+gcc,hist_value,source,68944779,73087271,4480
+gcc,hist_value,shuffle,71910293,75669949,4480
+clang,inplace,source,4399536,8031457,4736
+clang,inplace,shuffle,4673915,8307369,4736
+clang,value,source,4976037,8476057,4608
+clang,value,shuffle,4725964,8876359,4608
+clang,hist_inplace,source,8182478,15607279,4608
+clang,hist_inplace,shuffle,8724697,15465251,4608
+clang,hist_value,source,41979493,49619156,4608
+clang,hist_value,shuffle,35006463,41962006,4608
