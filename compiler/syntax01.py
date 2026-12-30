@@ -86,6 +86,7 @@ class Parser:
         self.i = 0
         self.entities = set()
         self.records = {}
+        self.record_positions = {}
         self.functions = {}
 
     @property
@@ -195,6 +196,7 @@ class Parser:
                 if kind == "entity":
                     self.entities.add(name)
                 self.need("{")
+                self.record_positions[name] = p
                 self.records[name] = self.fields("}", True)
             elif kind == "fn":
                 self.need("(")

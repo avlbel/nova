@@ -102,9 +102,10 @@ def smoke(root):
     build(root)
     key = "python"
     # Smoke checks a plain copy of today's compiler against its sources.
-    # Retain the file list and reply oracle. Timed runs still pin all hashes.
-    current = {name: digest((HERE.parent / name).read_bytes())
-               for name in ref["builds"][key]}
+    # A2 adds the stream validator and host to the exact file list of a
+    # current installation. The timed study still pins its original files.
+    required = ref["builds"][key].keys() | {"stream01.py", "stream01.h"}
+    current = {name: digest((HERE.parent / name).read_bytes()) for name in required}
     smoke_ref = {**ref, "builds": {key: current}}
     answers = install(root, key, smoke_ref, cases, None, env)
     rows = [record(c, a) for c, a in zip(cases, answers, strict=True)]

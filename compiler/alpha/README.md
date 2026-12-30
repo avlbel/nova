@@ -2,7 +2,7 @@
 
 30 декабря 2026 года по UTC. После [#418](https://github.com/avlbel/nova/pull/418)
 на d32cf1a5. [План](PLAN.md) 0214ef8f и уточнение 866e2dea,
-[адаптер](host.h) и утилиты 37879fbd. Это проверка двух уже
+[адаптер](../stream01.h) и утилиты 37879fbd. Это проверка двух уже
 написанных библиотек. Ниже исторический путь до интеграции.
 
 ## Что удалось написать на Nova
@@ -31,7 +31,7 @@ tmp=$(mktemp -d)
 for name in wc crlf
 do
     python3 -BS ../nova01.py --library --emit-c "$name.nova" > "$tmp/$name.c"
-    cat "$tmp/$name.c" host.h |
+    cat "$tmp/$name.c" ../stream01.h |
         cc -std=c11 -O2 -pedantic-errors -x c - -o "$tmp/$name"
 done
 printf 'a b\r\nc' | "$tmp/wc"             # 1 3 6

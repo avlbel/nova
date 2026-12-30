@@ -110,6 +110,13 @@ python3 -S nova01.py --backend llvm --library --object --llvm-neighbor log.nova 
 
 ## Обычная сборка C11
 
+Для сборки утилиты над stdin и stdout есть отдельный
+[профиль --stream](alpha/CLI.md). Он проверяет типы трёх функций
+библиотеки и запускает их из общего C11. Весь алгоритм программы
+остаётся в файле Nova. Используйте --stream --check --diagnostics=json
+для проверки полного профиля и --library --inspect --partial --focus
+для адресного чтения библиотеки.
+
 ```sh
 python3 nova01.py examples/v01/compact.nova -o /tmp/nova-compact
 /tmp/nova-compact

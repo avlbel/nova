@@ -96,6 +96,7 @@ class Parser:
         nodes = e if PACKED else list(struct.iter_unpack("=5Q", e))
         bodies, _ = restore(items, heads, statements, nodes, literals.__getitem__)
         self.records = {}
+        self.record_positions = {}
         self.entities = set()
         self.functions = {}
         for name, lo, hi, result, body, _ in heads:
@@ -107,6 +108,7 @@ class Parser:
                 self.functions[key] = (pos, table, typ, bodies[key])
             else:
                 self.records[key] = table
+                self.record_positions[key] = pos
                 if kind == "entity":
                     self.entities.add(key)
         return self
