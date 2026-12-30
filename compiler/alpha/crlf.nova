@@ -1,0 +1,24 @@
+// Keep a trailing CR until the next byte or EOF.
+struct State { pending: bool }
+
+fn start() -> State {
+    return State { pending: false }
+}
+
+fn feed(previous: State, data: &Array<usize>, out: &mut Array<usize>) -> State {
+    var pending = previous.pending
+    var i: usize = 0
+    while i < data.len {
+        let c = data[i]
+        if pending && c != 10 { out.push(13) }
+        pending = c == 13
+        if !pending { out.push(c) }
+        i = i + 1
+    }
+    return State { pending: pending }
+}
+
+fn finish(s: State, out: &mut Array<usize>) -> usize {
+    if s.pending { out.push(13) }
+    return 0
+}
