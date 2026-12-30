@@ -69,3 +69,19 @@ static int explain(S_Step step, const Array_0_Token *tokens,
     /* The emitter has further restrictions beyond the output size. */
     return refusal("B4_EMIT", "generation", NULL);
 }
+
+/* The optional pass runs only on accepted declarations, before releasing
+   the checked type table. The other builds do not need fn_stream_check. */
+#ifdef B4_STREAM
+static int stream_result(S_Step step, const Array_0_Token *tokens) {
+    static const char *const reason[] = { NULL, "main", "State", "start", "feed", "finish" };
+    if (step.f_status >= sizeof reason / sizeof *reason || step.f_at >= tokens->len)
+        return refusal("B4_INTERNAL", "stream", NULL);
+    if (!step.f_status) return 0;
+    return refusal("E_STREAM", reason[step.f_status], &tokens->data[step.f_at]);
+}
+#define B4_CHECK_RESULT(text, ts, heads, count, types) \
+    stream_result(fn_stream_check(text, ts, heads, count, types), ts)
+#else
+#define B4_CHECK_RESULT(...) 0
+#endif
