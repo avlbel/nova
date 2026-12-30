@@ -33,7 +33,7 @@ static int check_input(NString text) {
                                    &local, &stmts, &nodes, &pending, &types, &targets,
                                    &work, &ranges, &calls, &events, &answers, &info);
     int status = fn_profile_accept(step, &heads, &answers)
-        ? 0 : explain(step, &tokens, &heads, &answers);
+        ? B4_CHECK_RESULT(text, &tokens, &heads, fields.len, &types) : explain(step, &tokens, &heads, &answers);
 
     RELEASE(info);
     RELEASE(answers);

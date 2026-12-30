@@ -1,0 +1,56 @@
+// Append after native_check.nova. All fields are flat scalars after
+// signatures in B3. See signature.nova for the three forms, atom 2 (usize),
+// nominal atoms (name token + 5), and slots following the parameter list.
+// Postcondition of profile_accept. Status 1 forbids main. 2 State,
+// 3 start, 4 feed, 5 finish. Missing names point to EOF.
+fn stream_param(p: Declared, form: usize, atom: usize) -> bool {
+    return p.form == form && p.atom == atom
+}
+
+fn stream_check(text: String, tokens: &Array<Token>, heads: &Array<Header>,
+                field_count: usize, types: &Array<Declared>) -> Step {
+    let absent = heads.len
+    let eof = tokens.len - 1
+    var first = absent
+    var feed = absent
+    var finish = absent
+    var atom: usize = 0
+    var i: usize = 0
+    while i < heads.len {
+        let h = heads[i]
+        let t = tokens[h.name]
+        if h.body == 0 {
+            if spells(text, t, "State") { atom = h.name + 5 }
+        } else {
+            if spells(text, t, "main") { return state(1, h.name - 1) }
+            if spells(text, t, "start") { first = i }
+            if spells(text, t, "feed") { feed = i }
+            if spells(text, t, "finish") { finish = i }
+        }
+        i = i + 1
+    }
+    if atom == 0 { return state(2, eof) }
+    if first == absent { return state(3, eof) }
+    let a = heads[first]
+    if a.first != a.after || !stream_param(types[field_count + first], 0, atom) {
+        return state(3, a.name - 1)
+    }
+    if feed == absent { return state(4, eof) }
+    let b = heads[feed]
+    if b.after - b.first != 3 { return state(4, b.name - 1) }
+    if !stream_param(types[b.first], 0, atom) { return state(4, b.name - 1) }
+    if !stream_param(types[b.first + 1], 1, 2) { return state(4, b.name - 1) }
+    if !stream_param(types[b.first + 2], 2, 2) { return state(4, b.name - 1) }
+    if !stream_param(types[field_count + feed], 0, atom) {
+        return state(4, b.name - 1)
+    }
+    if finish == absent { return state(5, eof) }
+    let c = heads[finish]
+    if c.after - c.first != 2 { return state(5, c.name - 1) }
+    if !stream_param(types[c.first], 0, atom) { return state(5, c.name - 1) }
+    if !stream_param(types[c.first + 1], 2, 2) { return state(5, c.name - 1) }
+    if !stream_param(types[field_count + finish], 0, 2) {
+        return state(5, c.name - 1)
+    }
+    return state(0, eof)
+}
