@@ -1,0 +1,5 @@
+cc,name,controls,memory,effect,tables,stock,build,size,passed
+gcc,lookup,True,True,False,False,True,True,True,False
+gcc,lookup_root,True,True,False,False,True,True,True,False
+clang,lookup,False,True,False,False,True,True,True,False
+clang,lookup_root,False,True,False,False,True,True,True,False
