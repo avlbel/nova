@@ -1,4 +1,22 @@
 # Исследования Nova — передача в Codex
+## 30 декабря 2026 года по UTC. Повтор Wallet по 96 пар на группу
+
+После [#413](https://github.com/avlbel/nova/pull/413) на fd2ad07c.
+[План](compiler/trials/retry/repeat/PLAN.md) f47df2a5, методика
+89b193fb, данные c32c8846. [Отчёт](compiler/trials/retry/repeat/README.md)
+и [сверка версий](compiler/trials/retry/repeat/UPSTREAM.md). Все 144 ELF
+совпадают с прежним опытом. В 110 592 основных парах время batch GCC
+к word 0,906. К двум C уложились в 1,10 во всех 192 группах.
+11 превышений 1,05 к word в других режимах. До основной серии 17
+из 192 контролей вне границы, в основной 11 из 96. Перенос закрыт.
+На c32c8846 прошли compact, choose и 1 223 теста 257 модулей.
+
+В compiler/trials/retry/repeat выполнить python3 -BS verify_repeat.py
+и python3 -BS repeat_score.py. Далее проверить на profile/profile.nova
+предел счётчиков в цикле по длине массива. Отделить вывод факта
+от формы передачи, сохранить проверки публичных вызовов. Для
+повторной приёмки Wallet нужна машина с устойчивыми самопарами.
+
 ## 30 декабря 2026 года по UTC. Предел счётчиков Wallet
 
 После [#412](https://github.com/avlbel/nova/pull/412) на f53ab471.
