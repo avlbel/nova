@@ -1,0 +1,5 @@
+cc,name,controls,memory,effect,tables,stock,build,size,passed
+gcc,count,True,True,False,False,True,True,True,False
+gcc,count_root,True,True,True,False,True,True,True,False
+clang,count,False,True,False,False,True,True,True,False
+clang,count_root,False,True,True,False,True,True,True,False
