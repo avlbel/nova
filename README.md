@@ -12,6 +12,24 @@
 
 ## Запуск Nova 0.1
 
+### Потоковые утилиты
+
+Для эксперимента Alpha на Linux x86-64 с Python 3.10+ и cc
+можно [собрать утилиту](compiler/alpha/CLI.md) без ручной дописки C.
+
+```bash
+cd compiler
+tmp=$(mktemp -d)
+python3 -BS nova01.py --stream alpha/wc.nova -o "$tmp/count"
+printf 'a b\r\nc' | "$tmp/count"  # 1 3 6
+```
+
+[Счётчик](compiler/alpha/wc.nova) и [фильтр](compiler/alpha/crlf.nova)
+используют один и тот же драйвер. Обычная программа по-прежнему
+начинается с функции main.
+
+### Обычная программа
+
 ```sh
 cd compiler
 python3 nova01.py examples/v01/compact.nova -o /tmp/nova-compact
