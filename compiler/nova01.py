@@ -53,6 +53,8 @@ def main():
         action="store_true",
         help="allow missing main for checking, inspection, source or object output",
     )
+    parser.add_argument("--stream", action="count", default=0,
+                        help="run a C11 library with start/feed/finish as a byte stream")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument(
         "--opt-ranges",
@@ -93,6 +95,10 @@ def main():
     if args.backend and len(args.backend) != 1:
         parser.error("choose only one --backend")
     native = args.backend == ["llvm"]
+    if args.stream:
+        if args.stream != 1 or args.library or native or args.partial:
+            parser.error("--stream requires C11 and excludes --library, --partial and repeated --stream")
+    as_library = args.library or bool(args.stream)
     if args.llvm_neighbor and (not native or not args.object or not args.library or args.stack_capacity):
         parser.error("--llvm-neighbor requires --backend llvm --library --object without --stack-capacity")
     if args.focus is not None:
@@ -167,7 +173,7 @@ def main():
         if args.opt_ir:
             from ir01 import optimize, report
             comp, graphs = optimize(
-                source, compact=not args.no_compact, library=args.library,
+                source, compact=not args.no_compact, library=as_library,
                 pack=not args.no_ir_pack, eliminate=not args.no_ir_eliminate,
                 fuse_lookup=fusion == "lookup", stream=fusion == "stream",
                 project=fusion == "project", select=fusion == "select",
@@ -176,7 +182,12 @@ def main():
             )
         else:
             comp = Compiler(source, args.opt_ranges, compact=not args.no_compact)
-        code = comp.build(args.library)
+        code = comp.build(as_library)
+        if args.stream:
+            import stream01
+            stream01.validate(comp.program)
+            if not (args.check or args.inspect):
+                code = stream01.executable(code)
         if args.check:
             return 0
         out = checked_output(parser, args)

@@ -124,31 +124,35 @@ def bounded(wc, cc, san):
     return 2
 
 
+def exercise(name, frontend, code):
+    for cc, san, block in product(("gcc","clang"),(False, True),(4096,17,1)):
+        with TemporaryDirectory() as work:
+            exe = Path(work)/"prog"
+            build(exe, code, cc, san, [] if block == 4096 else [f"-DNOVA_STREAM_BLOCK={block}"])
+            if name == "fault":
+                count = limits(exe,block)
+            else:
+                count = 0
+                for _,data in cases():
+                    expect(exe, data, expected(name,data))
+                    count += 1
+                if block == 4096:
+                    for _,data in long_cases():
+                        expect(exe, data, expected(name,data))
+                        count += 1
+            if name == "wc" and block == 4096:
+                count += bounded(code, cc, san)
+            yield dict(program=name, frontend=frontend, cc=cc, san=san,
+                       block=block, cases=count, unit=sha256(code).hexdigest())
+
+
 def verify(kits):
-    host = (HERE/"host.h").read_bytes()
+    host = (HERE.parent/"stream01.h").read_bytes()
     for name in ("wc","crlf","fault"):
         for frontend, library in sources(kits,name).items():
             code = library + b"\n" + host
-            for cc, san, block in product(("gcc","clang"),(False, True),(4096,17,1)):
-                with TemporaryDirectory() as work:
-                    exe = Path(work)/"prog"
-                    build(exe, code, cc, san, [] if block == 4096 else [f"-DNOVA_STREAM_BLOCK={block}"])
-                    if name == "fault":
-                        count = limits(exe,block)
-                    else:
-                        count = 0
-                        for _,data in cases():
-                            expect(exe, data, expected(name,data))
-                            count += 1
-                        if block == 4096:
-                            for _,data in long_cases():
-                                expect(exe, data, expected(name,data))
-                                count += 1
-                    if name == "wc" and block == 4096:
-                        count += bounded(code, cc, san)
-                    print(json.dumps(dict(program=name, frontend=frontend, cc=cc, san=san,
-                                          block=block, cases=count, unit=sha256(code).hexdigest()),
-                                     sort_keys=True), flush=True)
+            for row in exercise(name, frontend, code):
+                print(json.dumps(row, sort_keys=True), flush=True)
 
 
 if __name__ == "__main__":
