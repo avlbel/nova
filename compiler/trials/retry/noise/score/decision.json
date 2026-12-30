@@ -1,0 +1,11 @@
+{
+ "missing": 0,
+ "outside": {
+  "cpu": 6,
+  "inner": 6,
+  "wall": 5
+ },
+ "peak": 7168,
+ "reduced": 0,
+ "supported": false
+}
