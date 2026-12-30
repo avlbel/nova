@@ -99,7 +99,7 @@ def lower_owner(c, owner, key, args):
 
 
 def choose(c, code, owner, *, levels=0, limit=8192, depth=16, budget=32768,
-           snapshot_words=2048):
+           snapshot_words=2048, private=Private):
     """Choose one closed transition or return the entire original library unchanged."""
     try:
         require(levels in (0, 1) and owner in c.done and c.opt_ranges)
@@ -128,7 +128,7 @@ def choose(c, code, owner, *, levels=0, limit=8192, depth=16, budget=32768,
         for k in known:
             if k not in mark:
                 continue
-            proc = Private(local, k)
+            proc = private(local, k)
             require(proc.record == c.fns[key][2])
             layout = c.records[proc.record]
             require(set(layout.values()) <= SCALAR)
