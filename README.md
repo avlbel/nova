@@ -12,6 +12,23 @@
 
 ## Запуск Nova 0.1
 
+### Установка команды nova
+
+Из корня клона на Linux x86-64 с Python 3.10+ и cc можно
+[установить комплект Alpha](compiler/alpha/INSTALL.md) в новый
+каталог. Он включает примеры, инструкцию и компилятор на Python.
+
+```bash
+tmp=$(mktemp -d)
+python3 -EBS scripts/install_alpha.py "$tmp/nova-kit"
+export PATH="$tmp/nova-kit/bin:$PATH"
+nova --stream "$tmp/nova-kit/examples/wc.nova" -o "$tmp/count"
+printf 'a b\r\nc' | "$tmp/count"  # 1 3 6
+```
+
+Команда export действует в этой оболочке. Можно также запускать
+компилятор прямо из дерева.
+
 ### Потоковые утилиты
 
 Для эксперимента Alpha на Linux x86-64 с Python 3.10+ и cc
