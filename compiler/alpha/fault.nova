@@ -1,0 +1,37 @@
+// Test fixture. Each input byte selects one stream boundary case.
+struct State { status: usize }
+
+fn start() -> State {
+    return State { status: 0 }
+}
+
+fn feed(s: State, data: &Array<usize>, out: &mut Array<usize>) -> State {
+    let c = data[0]
+    if c == 1 || c == 2 {
+        var i: usize = 0
+        while i < 65535 + c {
+            out.push(120)
+            i = i + 1
+        }
+    }
+    if c == 3 {
+        out.push(111)
+        out.push(256)
+    }
+    if c == 4 {
+        out.push(257)
+        out.push(data[data.len])
+    }
+    if c == 5 { out.push(97) }
+    if c == 6 { return State { status: 126 } }
+    if c == 7 { return State { status: 125 } }
+    if c == 8 { return State { status: 1 } }
+    if c == 9 { return State { status: 9 } }
+    return s
+}
+
+fn finish(s: State, out: &mut Array<usize>) -> usize {
+    out.push(33)
+    if s.status == 9 { out.push(256) }
+    return s.status
+}
