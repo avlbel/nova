@@ -1,0 +1,3 @@
+cc,controls,memory,effect,inner,manual,stock,build,size,passed
+gcc,True,True,False,False,False,True,True,True,False
+clang,True,True,False,False,False,True,True,False,False
