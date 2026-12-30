@@ -109,7 +109,7 @@ def oracle(words):
                        len(runs),max(runs,default=0),prior)
 
 
-def check(emit):
+def check(emit,modes=("expanded","inner","select")):
     if not __debug__ or sys.byteorder!="little":
         raise RuntimeError("requires assertions and little endian")
     def base(text):
@@ -120,7 +120,7 @@ def check(emit):
     bad = [("span: 0","span: 1"), ("s.span + 1","s.span + 2"), ("s.span = 0","s.span = s.span - 1"),
            ("t.other + 1","t.other + 2"), ("keep(clear(t), t.span)","keep(t, t.span)"),
            ("keep(clear(t), t.span)","keep(clear(t), t.span + 1)")]
-    for mode in ("expanded","inner","select"):
+    for mode in modes:
         units[mode],plan = emit(PROGRAM,"walk",mode)
         assert plan and units[mode]!=units["fold"]
         for before,after in bad:
@@ -145,7 +145,7 @@ def check(emit):
             run(wd,cc,*opts,*(["-no-pie"] if san else []),"test.o","-o","test")
             p = sp.run([wd/"test"],input=feed,cwd=wd,capture_output=True,timeout=10,env=CHECK_ENV)
             assert (p.returncode,p.stdout,p.stderr)==(0,reply,b""),(name,cc,san,p.returncode,p.stderr[:200])
-    return dict(cases=len(cases),builds=len(units)*4,refusals=len(bad)*3,
+    return dict(cases=len(cases),builds=len(units)*4,refusals=len(bad)*len(modes),
                 feed=digest(feed),reply=digest(reply))
 
 

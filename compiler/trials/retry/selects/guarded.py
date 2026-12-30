@@ -48,6 +48,9 @@ class Suffix(g.Combined):
             a,b = (self.read(v,active,args) for v in (left,right))
         return f"({a} {op} {b})"
 
+    def conjunction(self,outer,cond):
+        return f"({outer}) && {cond}"
+
     def write(self,fn,line,active,args,outer):
         cond = None
         if line.op=="if":
@@ -64,7 +67,7 @@ class Suffix(g.Combined):
             if self.form=="expanded":
                 self.emit(f"if ({cond}) {{")
             else:
-                guard = self.temp("bool",f"({outer}) && {cond}" if outer else cond).c
+                guard = self.temp("bool",self.conjunction(outer,cond) if outer else cond).c
         if bound.increments(rhs,active,lhs.args[1]):
             site = fn,id(rhs)
             need(site in self.proof and not self.consumed[site])
@@ -134,7 +137,7 @@ class Suffix(g.Combined):
         return code
 
 
-def choose(c,code,owner,mode):
+def choose(c,code,owner,mode,*,suffix=Suffix):
     need(mode in MODES)
     base,plan = g.choose(c,code,owner,"fold")
     if not plan:
@@ -154,7 +157,7 @@ def choose(c,code,owner,mode):
         def factory(comp,name):
             ids = pending.pop(name,())
             if name==key:
-                proc = Suffix(comp,key,ids,group,mode,sites)
+                proc = suffix(comp,key,ids,group,mode,sites)
                 roots.append(proc)
                 return proc
             return g.t.Private(comp,name,ids)
