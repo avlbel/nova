@@ -1,5 +1,9 @@
 # Компилятор Nova 0.1
 
+Для общей с owner области [дополнительный проверяющий на Nova](alpha/PROFILE.md)
+распознаёт декларации --stream без Python после сборки owner.
+У него свой интерфейс через stdin и формат диагностики B4.
+
 Для [переносимого комплекта Alpha](alpha/INSTALL.md) выполните
 из корня клона `python3 -EBS scripts/install_alpha.py DEST`, где
 DEST — новый каталог. После добавления DEST/bin в PATH используйте
