@@ -1,0 +1,9 @@
+{
+ "builds": 16,
+ "cases": 1027,
+ "error": "2902c0b361776f3c90f9837e9190e01516e28687ff8504d1ca714e449dfcdfd3",
+ "feed": "643532e2f0e17d7159e47ca1b90aa607b60c97e673b077088ffaef62099ec59f",
+ "refusals": 21,
+ "reply": "caf506c5d0f90698879b07c379f455ee80f421b3859f0135eccfd3cbf83848c6",
+ "traps": 2
+}
