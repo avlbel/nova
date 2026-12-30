@@ -1,0 +1,5 @@
+name,cc,controls,memory,effect,vs_table,manual,stock,build,size,passed
+fold,gcc,False,True,False,True,False,True,True,True,False
+fold,clang,True,True,False,True,False,True,True,False,False
+compute,gcc,False,True,False,,False,True,True,True,False
+compute,clang,True,True,False,,False,True,True,True,False
