@@ -1,0 +1,13 @@
+mode cc build cases traps traced_step traced_scale traced_mark traced_credit
+stock gcc O3 41 30 52 44 13 26
+stock gcc ASan+UBSan 41 30 52 44 13 26
+stock clang O3 41 30 52 44 13 26
+stock clang ASan+UBSan 41 30 52 44 13 26
+route gcc O3 41 30 52 44 13 26
+route gcc ASan+UBSan 41 30 52 44 13 26
+route clang O3 41 30 52 44 13 26
+route clang ASan+UBSan 41 30 52 44 13 26
+word gcc O3 41 30 52 44 13 26
+word gcc ASan+UBSan 41 30 52 44 13 26
+word clang O3 41 30 52 44 13 26
+word clang ASan+UBSan 41 30 52 44 13 26

@@ -25,6 +25,7 @@ SEEDS = 29213,29214
 TRACK = "base","join"
 DIRECT = ("base",)
 CANDIDATE = "join"
+COUNT = 24
 FIELDS = "object source public exports text".split()
 
 
@@ -44,9 +45,9 @@ def schedule(seed):
                     groups.append((t,cc,b,part,a,n))
     directions = {}
     for k in groups:
-        directions[k] = ["AB","BA"]*12
+        directions[k] = ["AB","BA"]*(COUNT//2)
         rng.shuffle(directions[k])
-    for i in range(24):
+    for i in range(COUNT):
         rng.shuffle(groups)
         for k in groups:
             yield seed,i,*k,directions[k][i]

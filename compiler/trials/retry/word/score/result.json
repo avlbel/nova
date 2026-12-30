@@ -1,0 +1,40 @@
+{
+ "batch": {
+  "all_pass": false,
+  "both_c": false,
+  "build": true,
+  "controls": 1,
+  "direct": false,
+  "gcc_route_median": false,
+  "half": true,
+  "hypothesis": false,
+  "join_max": false,
+  "peak": 7168,
+  "route_max": true,
+  "rss": true,
+  "self_high": 1.055433289726598,
+  "self_low": 0.9557400448263437,
+  "size": true
+ },
+ "generate": {
+  "all_pass": true,
+  "both_c": true,
+  "build": true,
+  "controls": 0,
+  "direct": true,
+  "half": true,
+  "hypothesis": true,
+  "join_max": true,
+  "peak": 7168,
+  "route_max": true,
+  "rss": true,
+  "self_high": 1.0463613844424988,
+  "self_low": 0.9600835836316071,
+  "size": true
+ },
+ "overall": {
+  "all_pass": false,
+  "direct": false,
+  "hypothesis": false
+ }
+}
