@@ -18,6 +18,7 @@ NAMES = ("digits","upper","lower","underscores","blanks")
 BASE = old.MANUAL
 ALL = (*BASE,*("hist_"+n for n in BASE))
 SEEDS = 30147,30148
+CHECKS = HERE/"histogram.jsonl"
 
 
 def histogram(text):
@@ -130,7 +131,7 @@ def measure(folder):
     assert cpu==env["cpu"]
     folder.mkdir()
     meta = dict(start=old.stamp(),cpu=cpu,tools=tools,affinity=[0],
-                checks=digest((HERE/"histogram.jsonl").read_bytes()),
+                checks=digest(CHECKS.read_bytes()),
                 revision=old.run(HERE,"git","rev-parse","HEAD").strip())
     with patch.multiple(inc,ALL=ALL,schedule=schedule):
         for seed in SEEDS:
@@ -142,7 +143,7 @@ def measure(folder):
 def report(folder):
     _,refs,objects = checked()
     env,meta = (json.loads((d/"env.json").read_text()) for d in (HERE/"runs",folder))
-    assert meta["checks"]==digest((HERE/"histogram.jsonl").read_bytes())
+    assert meta["checks"]==digest(CHECKS.read_bytes())
     assert meta["start"]<meta["end"] and meta["cpu"]==env["cpu"] and meta["affinity"]==[0]
     assert meta["tools"]=={k:env["tools"][k] for k in ("gcc","clang","python3","ld")}
     hashes,rows = {},[]
