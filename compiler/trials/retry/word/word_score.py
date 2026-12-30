@@ -17,17 +17,17 @@ PAIRS = (("inplace", "inplace"), ("inplace", "value"), *product(C, NOVA),
          *((a, "word") for a in DIRECT))
 
 
-def decision(rows, overview, direct, build):
+def decision(rows, overview, direct, build, *, candidate="word", bases=DIRECT):
     pairs = {(r["task"], r["cc"], r["base"]): r for r in direct}
-    assert len(pairs) == len(direct) and set(pairs) == set(product(tasks, CC, DIRECT))
-    # Keep the word/route median. The maximum must cover both direct comparisons.
-    gates = [dict(pairs[t, cc, "route"], worst=max(pairs[t, cc, a]["worst"] for a in DIRECT))
+    assert len(pairs) == len(direct) and set(pairs) == set(product(tasks, CC, bases))
+    # Keep the first direct median. The maximum must cover both direct comparisons.
+    gates = [dict(pairs[t, cc, bases[0]], worst=max(pairs[t, cc, a]["worst"] for a in bases))
              for t, cc in product(tasks, CC)]
-    result = tail.decision(rows, overview, gates, build, candidate="word", gain_at=GAIN)
+    result = tail.decision(rows, overview, gates, build, candidate=candidate, gain_at=GAIN)
     for t in tasks:
-        for a in DIRECT:
+        for a in bases:
             result[t][a + "_max"] = all(pairs[t, cc, a]["worst"] <= tail.HIGH for cc in CC)
-    result["batch"]["gcc_route_median"] = pairs["batch", "gcc", "route"]["mid"] <= tail.LOW
+    result["batch"]["gcc_"+bases[0]+"_median"] = pairs["batch", "gcc", bases[0]]["mid"] <= tail.LOW
     result["overall"] = {field: all(result[t][field] for t in tasks)
                          for field in ("direct", "hypothesis", "all_pass")}
     return result
