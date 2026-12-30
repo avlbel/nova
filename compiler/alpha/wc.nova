@@ -1,0 +1,45 @@
+// Count LF, ASCII-whitespace-delimited words and bytes.
+struct State {
+    lines: usize
+    words: usize
+    bytes: usize
+    inside: bool
+}
+
+fn start() -> State {
+    return State { lines: 0, words: 0, bytes: 0, inside: false }
+}
+
+fn feed(previous: State, data: &Array<usize>, out: &mut Array<usize>) -> State {
+    var s = previous
+    var i: usize = 0
+    while i < data.len {
+        let c = data[i]
+        if c == 10 { s.lines = s.lines + 1 }
+        let space = c == 32 || (c >= 9 && c <= 13)
+        if !space && !s.inside { s.words = s.words + 1 }
+        s.inside = !space
+        i = i + 1
+    }
+    s.bytes = s.bytes + data.len
+    return s
+}
+
+fn decimal(n: usize, out: &mut Array<usize>) {
+    var place: usize = 1
+    while place <= n / 10 { place = place * 10 }
+    while place > 0 {
+        out.push(48 + n / place % 10)
+        place = place / 10
+    }
+}
+
+fn finish(s: State, out: &mut Array<usize>) -> usize {
+    decimal(s.lines, &mut out)
+    out.push(32)
+    decimal(s.words, &mut out)
+    out.push(32)
+    decimal(s.bytes, &mut out)
+    out.push(10)
+    return 0
+}
