@@ -1,4 +1,20 @@
 # Исследования Nova — передача в Codex
+## 30 декабря 2026 года по UTC. Общий обработчик группы инкрементов
+
+После [#416](https://github.com/avlbel/nova/pull/416) на f193410a.
+[План](compiler/trials/retry/group/PLAN.md) 401e6d96, код 64b348f4,
+результаты 2da71854. [Влияние таблицы и группировки](compiler/trials/retry/group/README.md)
+проверено раздельно, 23 808 пар. На перемешанных данных fold к
+count_root в Clang 0,881…0,924, в GCC 1,094…1,107. К обоим табличным
+C порог нарушен. Размер кода в Clang 1,653 к stock. Публичный
+компилятор и B4 без изменений. На 2da71854 прошли compact, choose
+и 1 223 теста 257 модулей.
+
+В compiler/trials/retry/group пересчитать python3 -BS verify_group.py
+и python3 -BS group_trial.py. Далее выделить стоимость выбора
+обновлений полей на границе слова. Сохранить старые длины до
+обнуления, первую ошибку, обе базы C, fold и count_root.
+
 ## 30 декабря 2026 года по UTC. Часы Wallet и вынужденные переключения
 
 После [#415](https://github.com/avlbel/nova/pull/415) на e4c84019.
