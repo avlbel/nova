@@ -81,6 +81,7 @@ def limits(exe, block):
         (b"\x07", b"", 125, b""),
         (b"\x08", b"", 1, b""),
         (b"\x05"*block+b"\x09", b"a", 9, b""),
+        (b"\x0a", b"", 1, b"Nova stream: expected byte in 0..255\n"),
     ]
     for row in tests:
         expect(exe,*row)
@@ -98,7 +99,29 @@ def limits(exe, block):
     with open("/dev/full","wb") as f:
         for data in (b"", b"\x05"*block+b"\x04"):
             expect(exe, data, None, 1, b"Nova stream: write failed\n", sink=f)
-    return len(tests)+3
+    # Same broken pipe, two inherited dispositions. Python ignores SIGPIPE.
+    assert signal.getsignal(signal.SIGPIPE) == signal.SIG_IGN
+    reader, writer = os.pipe()
+    os.close(reader)
+    try:
+        expect(exe, stdout=None, status=-signal.SIGPIPE, sink=writer)
+        expect(exe, stdout=None, status=1, stderr=b"Nova stream: write failed\n",
+               sink=writer, restore_signals=False)
+    finally:
+        os.close(writer)
+    return len(tests)+5
+
+
+def bounded(wc, cc, san):
+    with TemporaryDirectory() as work:
+        exe = Path(work)/"short"
+        for limit in (5, 6):
+            build(exe, wc, cc, san, [f"-DNOVA_CAP={limit}"])
+            if limit == 5:
+                expect(exe, b"abc def", b"", -signal.SIGABRT, b"43:5: Nova trap: stack capacity\n")
+            else:
+                expect(exe, b"abc def", b"0 2 7\n")
+    return 2
 
 
 def verify(kits):
@@ -121,6 +144,8 @@ def verify(kits):
                             for _,data in long_cases():
                                 expect(exe, data, expected(name,data))
                                 count += 1
+                    if name == "wc" and block == 4096:
+                        count += bounded(code, cc, san)
                     print(json.dumps(dict(program=name, frontend=frontend, cc=cc, san=san,
                                           block=block, cases=count, unit=sha256(code).hexdigest()),
                                      sort_keys=True), flush=True)
@@ -130,5 +155,5 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("keep assertions")
     args = ArgumentParser()
-    args.add_argument("kits", type=Path, nargs="*")
+    args.add_argument("kits", type=Path, nargs="+", help="installed B4 owner directories")
     verify(args.parse_args().kits)
