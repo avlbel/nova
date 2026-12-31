@@ -1,4 +1,4 @@
-"""Compare both historical owner digests using only the A15.2 emitter."""
+"""Compare matching emitters directly and check the frozen plain pair decisions."""
 from argparse import ArgumentParser
 from concurrent.futures import ProcessPoolExecutor
 from hashlib import sha256
@@ -11,11 +11,13 @@ import driver_check as dc
 
 
 def collect(item):
-    emitter, index = item
+    emitter, index, live = item
     digest, answers = sha256(), sha256()
     accepted = set()
     ok = n = 0
-    for text in dc.inputs(10000, None if index == 0 else index - 1):
+    from reset_count_replay import inputs
+    records = dc.inputs(10000, None) if live else inputs(index)
+    for text in records:
         raw = text.encode()
         status, body, error = dc.invoke(emitter, raw, dc.FLAG)
         key = sha256(raw).digest()
@@ -32,31 +34,43 @@ def collect(item):
     return index, n, ok, accepted, digest.hexdigest(), answers.hexdigest()
 
 
-def replay(emitter, jobs):
-    path = HERE / "diagnostic-results/owner-replay.txt"
-    expected = [line for line in path.read_text().splitlines() if line[:1].isdigit()]
+def replay(owner, variant, jobs, live):
+    archive = HERE / "pair-results/counter.txt"
+    expected = [s.split() for s in archive.read_text().splitlines() if s.startswith("group ")]
     assert len(expected) == 6
     accepted = set()
     n = ok = 0
+    tasks = [(kit/"emit", i, live) for i in range(1 if live else 6)
+             for kit in (owner, variant)]
     with ProcessPoolExecutor(max_workers=jobs) as pool:
-        groups = pool.map(collect, [(emitter, i) for i in range(6)])
-        for want, row in zip(expected, groups, strict=True):
-            i, size, passed, seen, digest, answers = row
-            line = f"{i} {size} {passed} {len(seen-accepted)} {digest} {answers}"
-            print(line, flush=True)
-            assert line == want, (i, want, line)
+        groups = iter(pool.map(collect, tasks))
+        for index in range(len(tasks)//2):
+            ordinary, changed = next(groups), next(groups)
+            i, size, passed, seen, digest, answers = ordinary
+            assert i == index
+            if ordinary != changed:
+                raise ValueError(f"group {i}: compare {ordinary[4:]} vs {changed[4:]}")
+            row = expected[i]
+            assert (i, size, passed) == tuple(int(row[j]) for j in (1, 2, 4))
+            if not live:
+                assert row[6] == "decisions" and answers == row[8], (i, answers)
+            print(i, size, passed, len(seen - accepted), digest, answers, flush=True)
             n += size
             ok += passed
             accepted.update(seen)
-    assert (n, ok, len(accepted)) == (200575, 5649, 2129)
-    print("verified", n, ok, len(accepted))
+    if live:
+        assert (n, ok, len(accepted)) == (31155, 852, 462)
+    else:
+        assert (n, ok) == (200575, 5714)
 
 
 if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("use Python without -O")
     opt = ArgumentParser()
-    opt.add_argument("kit", type=Path)
+    opt.add_argument("owner", type=Path)
+    opt.add_argument("candidate", type=Path)
     opt.add_argument("--jobs", type=int, default=2, choices=range(1, 7))
+    opt.add_argument("--live-first", action="store_true", help="only group zero with today's generator")
     args = opt.parse_args()
-    replay(args.kit.resolve() / "emit", args.jobs)
+    replay(args.owner.resolve(), args.candidate.resolve(), args.jobs, args.live_first)
