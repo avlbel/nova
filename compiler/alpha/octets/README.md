@@ -1,5 +1,7 @@
 # A12. Байтовый вход потокового профиля
 
+Повторение — [A12.2, два вида времени](TIMING.md).
+
 31 декабря 2026 года по UTC. После [A6](../clients/ACCEPT.md).
 [План](PLAN.md) edff0557, [кандидат](generate.py) b48cc270,
 [отказы](edges.jsonl), [версии](UPSTREAM.md) и [пары](compare.py)
