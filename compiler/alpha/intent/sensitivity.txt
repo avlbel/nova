@@ -1,0 +1,14 @@
+extra 14 D 6 body input 610 output 7
+population task n_body n_hint total_body total_hint per_body per_hint hint_saving_pct
+editor D 6 6 3474 3554 579.00 592.33 -2.30
+editor T 6 6 3474 3564 579.00 594.00 -2.59
+editor all 12 12 6948 7118 579.00 593.17 -2.45
+including_read D 6 6 4091 3554 681.83 592.33 13.13
+including_read T 6 6 3474 3564 579.00 594.00 -2.59
+including_read all 12 12 7565 7118 630.42 593.17 5.91
+without_seat D 5 6 2895 3554 579.00 592.33 -2.30
+without_seat T 6 6 3474 3564 579.00 594.00 -2.59
+without_seat all 11 12 6369 7118 579.00 593.17 -2.45
+without_block D 5 5 2895 2960 579.00 592.00 -2.25
+without_block T 6 6 3474 3564 579.00 594.00 -2.59
+without_block all 11 11 6369 6524 579.00 593.09 -2.43
