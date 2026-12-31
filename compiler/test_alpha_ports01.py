@@ -22,6 +22,22 @@ class PortTime(unittest.TestCase):
             self.assertEqual(p.returncode, 0, p.stderr)
             self.assertEqual(p.stdout, (LAB / file).read_bytes())
 
+    def test_rss_of_baseline_in_main_pairs(self):
+        with TemporaryDirectory() as work:
+            folder = Path(work) / "copy"
+            shutil.copytree(LAB / "acceptance", folder)
+            path = folder / "1/pairs.csv"
+            rows = path.read_text().splitlines()
+            fields = rows[1].split(",")
+            tag = fields[3]
+            fields[-2] = "65536"
+            rows[1] = ",".join(fields)
+            path.write_text("\n".join(rows) + "\n")
+            p = self.invoke(folder)
+            self.assertEqual(p.returncode, 0, p.stderr)
+            row, = [s for s in p.stdout.decode().splitlines() if s.startswith(tag + " ")]
+            self.assertEqual(row.split()[-1], "65536")
+
     def test_bad_evidence(self):
         with TemporaryDirectory() as work:
             folder = Path(work) / "copy"

@@ -48,10 +48,13 @@ def report(facts, stats):
     print("name runs_built median_build_ms min_text max_text min_size max_size peak_KiB")
     for tag in (*BASES, *OTHERS, "nova", "owner", "clients"):
         b, groups = builds[tag], by_name[tag]
+        peak = max(max(g["b_rss"], g["warm_rss"]) for g in groups)
+        if tag in BASES:
+            peak = max(peak, max(g["a_rss"] for g in stats if g["base"] == tag))
         print(tag, len(b), round(median(r["time_ns"] for r in b)/1e6, 3),
               min(r["text"] for r in b), max(r["text"] for r in b),
               min(r["size"] for r in b), max(r["size"] for r in b),
-              max(max(g["b_rss"], g["warm_rss"]) for g in groups))
+              peak)
     print("task variant kind groups median_ms median_byte low_byte high_byte median_wide high_wide")
     for task in TASKS:
         main = ("nova", "owner") if task in "WR" else ("clients",)
