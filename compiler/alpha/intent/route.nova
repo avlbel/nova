@@ -1,0 +1,26 @@
+struct State { byte: usize }
+fn start() -> State { return State { byte: 65 } }
+
+fn feed(s: State, data: &Array<usize>, out: &mut Array<usize>) -> State {
+    if data.len > 0 { return State { byte: data[data.len - 1] } }
+    return s
+}
+
+fn put(x: usize, dst: &mut Array<usize>) { dst.push(x) }
+
+fn route(s: State, dst: &mut Array<usize>, tmp: &mut Array<usize>) -> usize {
+    put(s.byte, dst)
+    dst.push(10)
+    return 0
+}
+
+fn finish(s: State, out: &mut Array<usize>) -> usize {
+    var extra = Array<usize>()
+    let status = route(s, &mut out, &mut extra)
+    var i: usize = 0
+    while i < extra.len {
+        out.push(extra[i])
+        i = i + 1
+    }
+    return status
+}
