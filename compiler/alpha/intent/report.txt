@@ -1,0 +1,12 @@
+peak KiB 640 stopped 0
+task mode n accept1 accept first final D T commands text offset bad input output total per_correct elapsed_s terminal_ms
+D body 6 6 6 6 6 6 0 12 6 0 0 3174 300 3474 579.00 2.745 72.019
+D hint 6 6 6 6 6 6 0 12 5 1 0 3264 290 3554 592.33 2.874 69.027
+D hint savings -2.30%
+T body 6 6 6 6 6 0 6 12 6 0 0 3174 300 3474 579.00 2.823 69.35
+T hint 6 6 6 6 6 0 6 12 6 0 0 3264 300 3564 594.00 2.852 53.028
+T hint savings -2.59%
+all body 12 12 12 12 12 6 6 24 12 0 0 6348 600 6948 579.00 2.745 71.261
+all hint 12 12 12 12 12 6 6 24 11 1 0 6528 590 7118 593.17 2.852 61.756
+all hint savings -2.45%
+advantage False
