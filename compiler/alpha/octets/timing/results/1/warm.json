@@ -1,0 +1,738 @@
+[
+  {
+    "cpu": 40804,
+    "kind": "text",
+    "ns": 41069987,
+    "rss": 640,
+    "task": "U",
+    "variant": "238e610d8bee-bytes"
+  },
+  {
+    "cpu": 47795,
+    "kind": "binary",
+    "ns": 48061851,
+    "rss": 640,
+    "task": "U",
+    "variant": "238e610d8bee-bytes"
+  },
+  {
+    "cpu": 30768,
+    "kind": "text",
+    "ns": 30850779,
+    "rss": 640,
+    "task": "S",
+    "variant": "48fa4ffed034-plain"
+  },
+  {
+    "cpu": 48316,
+    "kind": "binary",
+    "ns": 48402381,
+    "rss": 640,
+    "task": "S",
+    "variant": "48fa4ffed034-plain"
+  },
+  {
+    "cpu": 22209,
+    "kind": "text",
+    "ns": 22362656,
+    "rss": 640,
+    "task": "W",
+    "variant": "wc-plain"
+  },
+  {
+    "cpu": 38238,
+    "kind": "binary",
+    "ns": 38319728,
+    "rss": 640,
+    "task": "W",
+    "variant": "wc-plain"
+  },
+  {
+    "cpu": 29421,
+    "kind": "text",
+    "ns": 29506718,
+    "rss": 640,
+    "task": "S",
+    "variant": "dd8e45f5cd61-plain"
+  },
+  {
+    "cpu": 49861,
+    "kind": "binary",
+    "ns": 49947686,
+    "rss": 640,
+    "task": "S",
+    "variant": "dd8e45f5cd61-plain"
+  },
+  {
+    "cpu": 35523,
+    "kind": "text",
+    "ns": 35617855,
+    "rss": 640,
+    "task": "U",
+    "variant": "0775d7d421c6-bytes"
+  },
+  {
+    "cpu": 95794,
+    "kind": "binary",
+    "ns": 95890429,
+    "rss": 640,
+    "task": "U",
+    "variant": "0775d7d421c6-bytes"
+  },
+  {
+    "cpu": 40417,
+    "kind": "text",
+    "ns": 40521911,
+    "rss": 640,
+    "task": "U",
+    "variant": "957311815d57-plain"
+  },
+  {
+    "cpu": 44657,
+    "kind": "binary",
+    "ns": 44890240,
+    "rss": 640,
+    "task": "U",
+    "variant": "957311815d57-plain"
+  },
+  {
+    "cpu": 15815,
+    "kind": "text",
+    "ns": 15983317,
+    "rss": 512,
+    "task": "R",
+    "variant": "byte"
+  },
+  {
+    "cpu": 19853,
+    "kind": "binary",
+    "ns": 19987177,
+    "rss": 512,
+    "task": "R",
+    "variant": "byte"
+  },
+  {
+    "cpu": 25366,
+    "kind": "text",
+    "ns": 25451332,
+    "rss": 640,
+    "task": "S",
+    "variant": "dd8e45f5cd61-bytes"
+  },
+  {
+    "cpu": 41423,
+    "kind": "binary",
+    "ns": 41522471,
+    "rss": 640,
+    "task": "S",
+    "variant": "dd8e45f5cd61-bytes"
+  },
+  {
+    "cpu": 31158,
+    "kind": "text",
+    "ns": 31252546,
+    "rss": 640,
+    "task": "U",
+    "variant": "4d045fcc3ce6-bytes"
+  },
+  {
+    "cpu": 38446,
+    "kind": "binary",
+    "ns": 38529505,
+    "rss": 640,
+    "task": "U",
+    "variant": "4d045fcc3ce6-bytes"
+  },
+  {
+    "cpu": 29661,
+    "kind": "text",
+    "ns": 29752480,
+    "rss": 640,
+    "task": "U",
+    "variant": "bba15504905a-plain"
+  },
+  {
+    "cpu": 37739,
+    "kind": "binary",
+    "ns": 37842843,
+    "rss": 640,
+    "task": "U",
+    "variant": "bba15504905a-plain"
+  },
+  {
+    "cpu": 6972,
+    "kind": "text",
+    "ns": 7058073,
+    "rss": 640,
+    "task": "N",
+    "variant": "263d7a0df126-bytes"
+  },
+  {
+    "cpu": 16544,
+    "kind": "binary",
+    "ns": 16628267,
+    "rss": 512,
+    "task": "N",
+    "variant": "263d7a0df126-bytes"
+  },
+  {
+    "cpu": 37875,
+    "kind": "text",
+    "ns": 37983505,
+    "rss": 640,
+    "task": "S",
+    "variant": "80549ecab577-bytes"
+  },
+  {
+    "cpu": 68270,
+    "kind": "binary",
+    "ns": 69148318,
+    "rss": 640,
+    "task": "S",
+    "variant": "80549ecab577-bytes"
+  },
+  {
+    "cpu": 7386,
+    "kind": "text",
+    "ns": 7473271,
+    "rss": 512,
+    "task": "N",
+    "variant": "b006a7bd5e91-bytes"
+  },
+  {
+    "cpu": 12588,
+    "kind": "binary",
+    "ns": 12674609,
+    "rss": 512,
+    "task": "N",
+    "variant": "b006a7bd5e91-bytes"
+  },
+  {
+    "cpu": 17291,
+    "kind": "text",
+    "ns": 17374769,
+    "rss": 640,
+    "task": "N",
+    "variant": "733e654dab25-plain"
+  },
+  {
+    "cpu": 17479,
+    "kind": "binary",
+    "ns": 17597085,
+    "rss": 640,
+    "task": "N",
+    "variant": "733e654dab25-plain"
+  },
+  {
+    "cpu": 14724,
+    "kind": "text",
+    "ns": 14894382,
+    "rss": 640,
+    "task": "N",
+    "variant": "wide"
+  },
+  {
+    "cpu": 15295,
+    "kind": "binary",
+    "ns": 15390662,
+    "rss": 640,
+    "task": "N",
+    "variant": "wide"
+  },
+  {
+    "cpu": 20113,
+    "kind": "text",
+    "ns": 20216744,
+    "rss": 512,
+    "task": "W",
+    "variant": "byte"
+  },
+  {
+    "cpu": 18275,
+    "kind": "binary",
+    "ns": 18571397,
+    "rss": 512,
+    "task": "W",
+    "variant": "byte"
+  },
+  {
+    "cpu": 40024,
+    "kind": "text",
+    "ns": 40142948,
+    "rss": 640,
+    "task": "U",
+    "variant": "4d045fcc3ce6-plain"
+  },
+  {
+    "cpu": 47535,
+    "kind": "binary",
+    "ns": 47701137,
+    "rss": 640,
+    "task": "U",
+    "variant": "4d045fcc3ce6-plain"
+  },
+  {
+    "cpu": 10988,
+    "kind": "text",
+    "ns": 11350449,
+    "rss": 640,
+    "task": "N",
+    "variant": "b63e4ed5ce78-plain"
+  },
+  {
+    "cpu": 37905,
+    "kind": "binary",
+    "ns": 38006179,
+    "rss": 640,
+    "task": "N",
+    "variant": "b63e4ed5ce78-plain"
+  },
+  {
+    "cpu": 11247,
+    "kind": "text",
+    "ns": 11403518,
+    "rss": 640,
+    "task": "N",
+    "variant": "0135dff9e329-bytes"
+  },
+  {
+    "cpu": 15258,
+    "kind": "binary",
+    "ns": 15657515,
+    "rss": 640,
+    "task": "N",
+    "variant": "0135dff9e329-bytes"
+  },
+  {
+    "cpu": 20457,
+    "kind": "text",
+    "ns": 20680394,
+    "rss": 512,
+    "task": "U",
+    "variant": "byte"
+  },
+  {
+    "cpu": 30110,
+    "kind": "binary",
+    "ns": 30209160,
+    "rss": 512,
+    "task": "U",
+    "variant": "byte"
+  },
+  {
+    "cpu": 43647,
+    "kind": "text",
+    "ns": 43757007,
+    "rss": 640,
+    "task": "U",
+    "variant": "0775d7d421c6-plain"
+  },
+  {
+    "cpu": 53247,
+    "kind": "binary",
+    "ns": 53352779,
+    "rss": 640,
+    "task": "U",
+    "variant": "0775d7d421c6-plain"
+  },
+  {
+    "cpu": 39934,
+    "kind": "text",
+    "ns": 40050647,
+    "rss": 640,
+    "task": "U",
+    "variant": "238e610d8bee-plain"
+  },
+  {
+    "cpu": 237242,
+    "kind": "binary",
+    "ns": 336545078,
+    "rss": 640,
+    "task": "U",
+    "variant": "238e610d8bee-plain"
+  },
+  {
+    "cpu": 38550,
+    "kind": "text",
+    "ns": 39297315,
+    "rss": 640,
+    "task": "S",
+    "variant": "638278f5690b-bytes"
+  },
+  {
+    "cpu": 42275,
+    "kind": "binary",
+    "ns": 42379196,
+    "rss": 640,
+    "task": "S",
+    "variant": "638278f5690b-bytes"
+  },
+  {
+    "cpu": 28130,
+    "kind": "text",
+    "ns": 28236810,
+    "rss": 640,
+    "task": "S",
+    "variant": "48fa4ffed034-bytes"
+  },
+  {
+    "cpu": 43954,
+    "kind": "binary",
+    "ns": 44039889,
+    "rss": 640,
+    "task": "S",
+    "variant": "48fa4ffed034-bytes"
+  },
+  {
+    "cpu": 26317,
+    "kind": "text",
+    "ns": 26450591,
+    "rss": 640,
+    "task": "S",
+    "variant": "wide"
+  },
+  {
+    "cpu": 35646,
+    "kind": "binary",
+    "ns": 35861164,
+    "rss": 640,
+    "task": "S",
+    "variant": "wide"
+  },
+  {
+    "cpu": 15180,
+    "kind": "text",
+    "ns": 15268723,
+    "rss": 640,
+    "task": "N",
+    "variant": "1e9b79e16da6-plain"
+  },
+  {
+    "cpu": 17037,
+    "kind": "binary",
+    "ns": 17126064,
+    "rss": 640,
+    "task": "N",
+    "variant": "1e9b79e16da6-plain"
+  },
+  {
+    "cpu": 27780,
+    "kind": "text",
+    "ns": 27894974,
+    "rss": 640,
+    "task": "S",
+    "variant": "638278f5690b-plain"
+  },
+  {
+    "cpu": 45797,
+    "kind": "binary",
+    "ns": 45966340,
+    "rss": 640,
+    "task": "S",
+    "variant": "638278f5690b-plain"
+  },
+  {
+    "cpu": 19788,
+    "kind": "text",
+    "ns": 19883049,
+    "rss": 640,
+    "task": "W",
+    "variant": "wide"
+  },
+  {
+    "cpu": 18561,
+    "kind": "binary",
+    "ns": 18735555,
+    "rss": 640,
+    "task": "W",
+    "variant": "wide"
+  },
+  {
+    "cpu": 8960,
+    "kind": "text",
+    "ns": 9036833,
+    "rss": 512,
+    "task": "N",
+    "variant": "byte"
+  },
+  {
+    "cpu": 8652,
+    "kind": "binary",
+    "ns": 8736820,
+    "rss": 512,
+    "task": "N",
+    "variant": "byte"
+  },
+  {
+    "cpu": 11374,
+    "kind": "text",
+    "ns": 11467365,
+    "rss": 640,
+    "task": "N",
+    "variant": "b006a7bd5e91-plain"
+  },
+  {
+    "cpu": 15877,
+    "kind": "binary",
+    "ns": 16050087,
+    "rss": 640,
+    "task": "N",
+    "variant": "b006a7bd5e91-plain"
+  },
+  {
+    "cpu": 11626,
+    "kind": "text",
+    "ns": 11706336,
+    "rss": 640,
+    "task": "N",
+    "variant": "0135dff9e329-plain"
+  },
+  {
+    "cpu": 20170,
+    "kind": "binary",
+    "ns": 20334372,
+    "rss": 640,
+    "task": "N",
+    "variant": "0135dff9e329-plain"
+  },
+  {
+    "cpu": 21562,
+    "kind": "text",
+    "ns": 21747290,
+    "rss": 512,
+    "task": "W",
+    "variant": "wc-bytes"
+  },
+  {
+    "cpu": 33070,
+    "kind": "binary",
+    "ns": 33154985,
+    "rss": 640,
+    "task": "W",
+    "variant": "wc-bytes"
+  },
+  {
+    "cpu": 20181,
+    "kind": "text",
+    "ns": 20628105,
+    "rss": 640,
+    "task": "R",
+    "variant": "wide"
+  },
+  {
+    "cpu": 25749,
+    "kind": "binary",
+    "ns": 25908742,
+    "rss": 640,
+    "task": "R",
+    "variant": "wide"
+  },
+  {
+    "cpu": 31380,
+    "kind": "text",
+    "ns": 31537922,
+    "rss": 640,
+    "task": "U",
+    "variant": "ed452242e046-plain"
+  },
+  {
+    "cpu": 41259,
+    "kind": "binary",
+    "ns": 41557645,
+    "rss": 640,
+    "task": "U",
+    "variant": "ed452242e046-plain"
+  },
+  {
+    "cpu": 29122,
+    "kind": "text",
+    "ns": 29265915,
+    "rss": 640,
+    "task": "U",
+    "variant": "bba15504905a-bytes"
+  },
+  {
+    "cpu": 31285,
+    "kind": "binary",
+    "ns": 31442814,
+    "rss": 640,
+    "task": "U",
+    "variant": "bba15504905a-bytes"
+  },
+  {
+    "cpu": 24236,
+    "kind": "text",
+    "ns": 24367614,
+    "rss": 640,
+    "task": "U",
+    "variant": "ed452242e046-bytes"
+  },
+  {
+    "cpu": 32672,
+    "kind": "binary",
+    "ns": 32832713,
+    "rss": 640,
+    "task": "U",
+    "variant": "ed452242e046-bytes"
+  },
+  {
+    "cpu": 6954,
+    "kind": "text",
+    "ns": 7037302,
+    "rss": 512,
+    "task": "N",
+    "variant": "b63e4ed5ce78-bytes"
+  },
+  {
+    "cpu": 12978,
+    "kind": "binary",
+    "ns": 13055849,
+    "rss": 512,
+    "task": "N",
+    "variant": "b63e4ed5ce78-bytes"
+  },
+  {
+    "cpu": 20540,
+    "kind": "text",
+    "ns": 20630843,
+    "rss": 640,
+    "task": "U",
+    "variant": "wide"
+  },
+  {
+    "cpu": 33588,
+    "kind": "binary",
+    "ns": 33708356,
+    "rss": 640,
+    "task": "U",
+    "variant": "wide"
+  },
+  {
+    "cpu": 28369,
+    "kind": "text",
+    "ns": 28530264,
+    "rss": 640,
+    "task": "R",
+    "variant": "crlf-plain"
+  },
+  {
+    "cpu": 31337,
+    "kind": "binary",
+    "ns": 31421416,
+    "rss": 640,
+    "task": "R",
+    "variant": "crlf-plain"
+  },
+  {
+    "cpu": 9385,
+    "kind": "text",
+    "ns": 9474274,
+    "rss": 640,
+    "task": "N",
+    "variant": "263d7a0df126-plain"
+  },
+  {
+    "cpu": 15348,
+    "kind": "binary",
+    "ns": 15516411,
+    "rss": 640,
+    "task": "N",
+    "variant": "263d7a0df126-plain"
+  },
+  {
+    "cpu": 7923,
+    "kind": "text",
+    "ns": 8007548,
+    "rss": 512,
+    "task": "N",
+    "variant": "733e654dab25-bytes"
+  },
+  {
+    "cpu": 12982,
+    "kind": "binary",
+    "ns": 13092455,
+    "rss": 640,
+    "task": "N",
+    "variant": "733e654dab25-bytes"
+  },
+  {
+    "cpu": 26218,
+    "kind": "text",
+    "ns": 26298201,
+    "rss": 640,
+    "task": "R",
+    "variant": "crlf-bytes"
+  },
+  {
+    "cpu": 32650,
+    "kind": "binary",
+    "ns": 32756408,
+    "rss": 640,
+    "task": "R",
+    "variant": "crlf-bytes"
+  },
+  {
+    "cpu": 49432,
+    "kind": "text",
+    "ns": 49584757,
+    "rss": 640,
+    "task": "U",
+    "variant": "957311815d57-bytes"
+  },
+  {
+    "cpu": 39514,
+    "kind": "binary",
+    "ns": 39606026,
+    "rss": 640,
+    "task": "U",
+    "variant": "957311815d57-bytes"
+  },
+  {
+    "cpu": 10198,
+    "kind": "text",
+    "ns": 10956373,
+    "rss": 512,
+    "task": "N",
+    "variant": "1e9b79e16da6-bytes"
+  },
+  {
+    "cpu": 12636,
+    "kind": "binary",
+    "ns": 12881090,
+    "rss": 640,
+    "task": "N",
+    "variant": "1e9b79e16da6-bytes"
+  },
+  {
+    "cpu": 14850,
+    "kind": "text",
+    "ns": 14951548,
+    "rss": 512,
+    "task": "S",
+    "variant": "byte"
+  },
+  {
+    "cpu": 26000,
+    "kind": "binary",
+    "ns": 26081043,
+    "rss": 512,
+    "task": "S",
+    "variant": "byte"
+  },
+  {
+    "cpu": 32251,
+    "kind": "text",
+    "ns": 32335562,
+    "rss": 640,
+    "task": "S",
+    "variant": "80549ecab577-plain"
+  },
+  {
+    "cpu": 57317,
+    "kind": "binary",
+    "ns": 57406669,
+    "rss": 640,
+    "task": "S",
+    "variant": "80549ecab577-plain"
+  }
+]

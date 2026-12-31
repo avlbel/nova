@@ -1,0 +1,42 @@
+quartets 4096 processes 16384 peak_kib 640 memory_ok True
+method subset n failed median_abs_pct max_abs_pct
+wall_pair all 184 14 1.6722 11.2510
+wall_pair 1 92 5 1.7332 8.4480
+wall_pair 2 92 9 1.6327 11.2510
+wall_pair text 92 6 1.6494 11.2510
+wall_pair binary 92 8 1.6843 8.4480
+wall_pair improved False controls_ok False failed 1/N/binary/1e9b79e16da6-bytes,1/N/text/0135dff9e329-plain,1/R/binary/crlf-bytes,1/U/binary/957311815d57-plain,1/W/binary/wide,2/N/text/0135dff9e329-plain,2/N/text/b63e4ed5ce78-bytes,2/S/binary/dd8e45f5cd61-bytes,2/U/binary/4d045fcc3ce6-bytes,2/U/text/0775d7d421c6-bytes,2/U/text/wide,2/W/binary/byte,2/W/binary/wc-plain,2/W/text/wc-bytes
+wall_quad all 184 26 2.0179 11.0089
+wall_quad 1 92 14 2.2806 11.0089
+wall_quad 2 92 12 1.7643 10.7695
+wall_quad text 92 11 1.9892 10.7695
+wall_quad binary 92 15 2.0905 11.0089
+wall_quad improved False controls_ok False failed 1/N/binary/1e9b79e16da6-bytes,1/N/binary/byte,1/N/text/0135dff9e329-plain,1/N/text/b006a7bd5e91-bytes,1/R/binary/crlf-bytes,1/R/binary/wide,1/S/binary/80549ecab577-plain,1/S/binary/dd8e45f5cd61-bytes,1/S/text/dd8e45f5cd61-plain,1/U/binary/957311815d57-plain,1/U/binary/ed452242e046-bytes,1/U/text/0775d7d421c6-bytes,1/U/text/957311815d57-plain,1/W/binary/wide,2/N/binary/b006a7bd5e91-bytes,2/N/text/0135dff9e329-plain,2/N/text/b006a7bd5e91-plain,2/N/text/b63e4ed5ce78-bytes,2/N/text/b63e4ed5ce78-plain,2/R/binary/byte,2/S/binary/dd8e45f5cd61-bytes,2/U/binary/238e610d8bee-bytes,2/U/text/wide,2/W/binary/byte,2/W/binary/wc-plain,2/W/text/wc-bytes
+cpu_pair all 184 13 1.7235 11.3012
+cpu_pair 1 92 3 1.7463 8.8047
+cpu_pair 2 92 10 1.6757 11.3012
+cpu_pair text 92 5 1.7397 11.3012
+cpu_pair binary 92 8 1.6633 8.8047
+cpu_pair improved False controls_ok False failed 1/N/binary/1e9b79e16da6-bytes,1/U/binary/957311815d57-plain,1/W/binary/wide,2/N/text/0135dff9e329-plain,2/N/text/b63e4ed5ce78-bytes,2/S/binary/638278f5690b-plain,2/S/binary/dd8e45f5cd61-bytes,2/U/binary/4d045fcc3ce6-bytes,2/U/text/0775d7d421c6-bytes,2/U/text/wide,2/W/binary/byte,2/W/binary/wc-plain,2/W/text/wc-bytes
+cpu_quad all 184 25 1.9951 10.9865
+cpu_quad 1 92 12 2.4509 10.9865
+cpu_quad 2 92 13 1.6852 10.6216
+cpu_quad text 92 11 1.9257 10.6216
+cpu_quad binary 92 14 2.2152 10.9865
+cpu_quad improved False controls_ok False failed 1/N/binary/1e9b79e16da6-bytes,1/N/binary/byte,1/N/text/0135dff9e329-plain,1/N/text/1e9b79e16da6-bytes,1/N/text/b006a7bd5e91-bytes,1/R/binary/wide,1/S/binary/80549ecab577-plain,1/U/binary/957311815d57-plain,1/U/binary/ed452242e046-bytes,1/U/text/0775d7d421c6-bytes,1/U/text/957311815d57-plain,1/W/binary/wide,2/N/binary/b006a7bd5e91-bytes,2/N/binary/b63e4ed5ce78-plain,2/N/text/0135dff9e329-plain,2/N/text/b006a7bd5e91-plain,2/N/text/b63e4ed5ce78-bytes,2/N/text/b63e4ed5ce78-plain,2/R/binary/byte,2/S/binary/dd8e45f5cd61-bytes,2/U/binary/238e610d8bee-bytes,2/U/text/wide,2/W/binary/byte,2/W/binary/wc-plain,2/W/text/wc-bytes
+wall control medians B/A for AB BA 0.994539 1.00057
+cpu control medians B/A for AB BA 0.994815 1.000816
+method kind gain5 slower worst task module series
+wall_pair text 18 0 0.934148 U 238e610d8bee-bytes 2
+wall_pair binary 17 0 0.955419 U 0775d7d421c6-bytes 2
+wall_quad text 18 0 0.940487 U 238e610d8bee-bytes 2
+wall_quad binary 18 0 0.949039 S 48fa4ffed034-bytes 1
+cpu_pair text 18 0 0.933734 U 238e610d8bee-bytes 2
+cpu_pair binary 17 0 0.956574 U 0775d7d421c6-bytes 2
+cpu_quad text 18 0 0.939607 U 0775d7d421c6-bytes 2
+cpu_quad binary 18 0 0.949461 S dd8e45f5cd61-bytes 1
+4d045fcc3ce6 wall_pair wall_quad cpu_pair cpu_quad
+1 binary 0.93438 0.917602 0.935058 0.917023
+1 text 0.918182 0.882437 0.92007 0.881448
+2 binary 0.902607 0.916857 0.902704 0.916415
+2 text 0.906076 0.898236 0.905366 0.898277

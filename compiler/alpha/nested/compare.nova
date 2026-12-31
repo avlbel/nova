@@ -1,0 +1,72 @@
+// First difference against a common expected byte stream. 256 denotes EOF.
+struct Difference {
+    at: usize
+    expected: usize
+    actual: usize
+}
+
+struct State {
+    offset: usize
+    left: Difference
+    right: Difference
+}
+
+fn start() -> State {
+    let empty = Difference { at: 0, expected: 0, actual: 0 }
+    return State { offset: 0, left: empty, right: empty }
+}
+
+fn first(offset: usize, want: &Array<usize>, got: &Array<usize>) -> Difference {
+    var i: usize = 0
+    while i < want.len && i < got.len {
+        let w = want[i]
+        let g = got[i]
+        if w != g {
+            return Difference { at: offset + i, expected: w, actual: g }
+        }
+        i = i + 1
+    }
+    if i < want.len {
+        return Difference { at: offset + i, expected: want[i], actual: 256 }
+    }
+    if i < got.len {
+        return Difference { at: offset + i, expected: 256, actual: got[i] }
+    }
+    return Difference { at: 0, expected: 0, actual: 0 }
+}
+
+fn keep(d: Difference, offset: usize, want: &Array<usize>, got: &Array<usize>) -> Difference {
+    if d.expected != d.actual { return d }
+    return first(offset, want, got)
+}
+
+fn compare(s: State, expected: &Array<usize>, a: &Array<usize>, b: &Array<usize>) -> State {
+    let left = keep(s.left, s.offset, expected, a)
+    let right = keep(s.right, s.offset, expected, b)
+    return State { offset: s.offset + expected.len, left: left, right: right }
+}
+
+fn line(d: Difference, out: &mut Array<usize>) {
+    if d.expected != d.actual {
+        decimal(d.at, &mut out)
+        out.push(32)
+        decimal(d.expected, &mut out)
+        out.push(32)
+        decimal(d.actual, &mut out)
+    } else {
+        out.push(45)
+    }
+    out.push(10)
+}
+
+fn finish(s: State, out: &mut Array<usize>) {
+    let left = s.left
+    let right = s.right
+    var mask: usize = 0
+    if left.expected == left.actual { mask = mask + 1 }
+    if right.expected == right.actual { mask = mask + 2 }
+    out.push(48 + mask)
+    out.push(10)
+    line(left, &mut out)
+    line(right, &mut out)
+}
