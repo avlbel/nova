@@ -1,0 +1,134 @@
+namespace fixture
+
+fn spaces(mut s: [u64], src: [u8], mut dst: [u8]) -> u64 {
+    let was_space = s[0] != 0
+    let j = 0u64
+    for c in src {
+        let space = c == 32 || c == 9
+        if !space || !was_space {
+            dst[j] = if space { 32 } else { c }
+            j += 1
+        }
+        was_space = space
+    }
+    s[0] = if was_space { 1 } else { 0 }
+    j
+}
+
+fn unescape(mut s: [u64], src: [u8], mut dst: [u8]) -> u64 {
+    let pending = s[0] != 0
+    let j = 0u64
+    if src.len() == 0 && pending {
+        dst[0] = 92
+        return 1
+    }
+    for c in src {
+        if pending {
+            pending = false
+            if c == 110 {
+                dst[j] = 10
+            } else if c == 116 {
+                dst[j] = 9
+            } else {
+                if c != 92 {
+                    dst[j] = 92
+                    j += 1
+                }
+                dst[j] = c
+            }
+            j += 1
+        } else if c == 92 {
+            pending = true
+        } else {
+            dst[j] = c
+            j += 1
+        }
+    }
+    s[0] = if pending { 1 } else { 0 }
+    j
+}
+
+fn decimal(mut dst: [u8], at: u64, n: u64) -> u64 {
+    let place = 1u64
+    let j = at
+    while place <= n / 10 { place *= 10 }
+    while place != 0 {
+        dst[j] = 48 + (n / place % 10).to_u8()
+        j += 1
+        place /= 10
+    }
+    j
+}
+
+fn neighbors(mut s: [u64], src: [u8], mut dst: [u8]) -> u64 {
+    if src.len() == 0 {
+        let j = decimal(mut dst, 0, s[0])
+        dst[j] = 10
+        return j + 1
+    }
+    let count = s[0]
+    let prev = s[1].to_u8()
+    let seen = s[2] != 0
+    for c in src {
+        if seen && prev == c { count += 1 }
+        prev = c
+        seen = true
+    }
+    s[0] = count
+    s[1] = prev.to_u64()
+    s[2] = 1
+    0
+}
+
+fn words(mut s: [u64], src: [u8], mut dst: [u8]) -> u64 {
+    if src.len() == 0 {
+        let j = decimal(mut dst, 0, s[0])
+        dst[j] = 32
+        j = decimal(mut dst, j + 1, s[1])
+        dst[j] = 32
+        j = decimal(mut dst, j + 1, s[2])
+        dst[j] = 10
+        return j + 1
+    }
+    let lines = s[0]
+    let count = s[1]
+    let inside = s[3] != 0
+    for c in src {
+        if c == 10 { lines += 1 }
+        let space = c == 32 || (c >= 9 && c <= 13)
+        if !space && !inside { count += 1 }
+        inside = !space
+    }
+    s[0] = lines
+    s[1] = count
+    s[2] += src.len()
+    s[3] = if inside { 1 } else { 0 }
+    0
+}
+
+fn crlf(mut s: [u64], src: [u8], mut dst: [u8]) -> u64 {
+    let pending = s[0] != 0
+    let j = 0u64
+    if src.len() == 0 && pending {
+        dst[0] = 13
+        return 1
+    }
+    for c in src {
+        if pending && c != 10 {
+            dst[j] = 13
+            j += 1
+        }
+        pending = c == 13
+        if !pending {
+            dst[j] = c
+            j += 1
+        }
+    }
+    s[0] = if pending { 1 } else { 0 }
+    j
+}
+
+@export("blood_stream")
+pub fn blood_stream(mut s: [u64], src: [u8], mut dst: [u8]) -> u64 {
+    neighbors(mut s, src, mut dst)
+}

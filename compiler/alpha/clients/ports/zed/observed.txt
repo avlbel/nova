@@ -1,0 +1,16 @@
+zedc 0.9.0
+raw	[u8]	0	1	1	1	E_FFI_UNREPRESENTABLE_TYPE
+arena	[u8]	0	0	1	1	dynamic `[T]` array requires constant length
+raw	[u8; 4096]	0	0	0	1	unsupported C-library bridge parameter `xs`
+arena	[u8; 4096]	0	0	0	1	unsupported C-library bridge parameter `xs`
+raw	Ptr(u8)	xs[0] else #outOfBounds -> 0	1	1	1	E_INVALID_OPERATOR
+raw	Ptr(u8)	xs	0	0	0	C caller ok
+raw	[u64]	0	1	1	1	E_FFI_UNREPRESENTABLE_TYPE
+arena	[u64]	0	0	1	1	dynamic `[T]` array requires constant length
+raw	[u64; 4096]	0	0	0	1	unsupported C-library bridge parameter `xs`
+arena	[u64; 4096]	0	0	0	1	unsupported C-library bridge parameter `xs`
+raw	Ptr(u64)	xs[0] else #outOfBounds -> 0	1	1	1	E_INVALID_OPERATOR
+raw	Ptr(u64)	xs	0	0	0	C caller ok
+raw	Bytes	0	1	1	1	E_FFI_UNREPRESENTABLE_TYPE
+arena	Bytes	0	0	1	1	type `Bytes` is not a valid C ABI type
+arena	Utf8String	0	0	0	0	C caller ok

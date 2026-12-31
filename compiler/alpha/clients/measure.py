@@ -130,14 +130,15 @@ def clients():
     return result
 
 
-def compile_all(folder, ids, compile_one, seed, prior=None):
+def compile_all(folder, ids, compile_one, seed, prior=None, families=None):
     rng = random.Random(seed)
     folder.mkdir()
     keys = sorted(ids)
     assert len(set(keys)) == len(keys)
     done = set()
     for task, tag in keys:
-        command = (task, tag if tag in BASES else "nova")
+        family = families[tag] if families is not None else (tag if tag in BASES else "nova")
+        command = (task, family)
         if command in done:
             continue
         done.add(command)
@@ -203,7 +204,7 @@ def save(path, data):
         print(json.dumps(data, sort_keys=True, indent=2), file=f)
 
 
-def series(root, out, ids, compile_one, seeds=SEEDS, extra=None):
+def series(root, out, ids, compile_one, seeds=SEEDS, extra=None, families=None):
     out.mkdir()
     machine = system()
     meter, rss = runner(root / "sensor")
@@ -216,7 +217,7 @@ def series(root, out, ids, compile_one, seeds=SEEDS, extra=None):
             folder = out / str(index)
             folder.mkdir()
             assert system().items() <= machine.items()
-            programs, facts = compile_all(root / str(index), ids, compile_one, seed, previous)
+            programs, facts = compile_all(root / str(index), ids, compile_one, seed, previous, families)
             save(folder / "builds.json", facts)
             previous = programs
             for (task, tag), path in programs.items():
