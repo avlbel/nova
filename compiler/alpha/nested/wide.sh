@@ -4,11 +4,17 @@
 set -euo pipefail
 dir=$(dirname -- "$(realpath -e -- "$0")")
 script=$(awk -v code="$dir/chain.awk" -v wide="$dir/wide.awk" '
+    function include_part(path,    line, status, count) {
+        while ((status = getline line < path) > 0) {
+            if (line ~ /[^[:space:]]/) count++
+            print line
+        }
+        close(path)
+        if (status != 0 || !count) exit 2
+    }
     /^        \/\^fn signatures/ {
-        while ((getline line < code) > 0) print line
-        close(code)
-        while ((getline line < wide) > 0) print line
-        close(wide)
+        include_part(code)
+        include_part(wide)
         matches++
     }
     {print}

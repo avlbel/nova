@@ -1,7 +1,11 @@
         /^fn ordered_c\(/ {
             path = fragment
             if (!sub(/nested.nova$/, "wide.nova", path)) exit 2
-            while ((getline line < path)>0) print line
+            while ((status = getline line < path)>0) {
+                if (line ~ /[^[:space:]]/) content++
+                print line
+            }
+            if (status != 0 || !content) exit 2
             close(path)
             added++
         }
