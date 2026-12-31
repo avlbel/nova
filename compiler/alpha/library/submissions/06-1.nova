@@ -1,0 +1,32 @@
+struct State {
+    count: usize
+    last: usize
+}
+fn start()->State {
+    return State { count: 0, last: 256 }
+}
+fn feed(old: State, data: &Array<usize>, out: &mut Array<usize>)->State {
+    var s = old
+    var i: usize = 0
+    while i < data.len {
+        let c = data[i]
+        if c == s.last {
+            s.count = s.count + 1
+        }
+        s.last = c
+        i = i + 1
+    }
+    return s
+}
+fn finish(s: State, out: &mut Array<usize>)->usize {
+    var place: usize = 1
+    while place <= s.count / 10 {
+        place = place * 10
+    }
+    while place > 0 {
+        out.push((s.count / place) % 10 + 48)
+        place = place / 10
+    }
+    out.push(10)
+    return 0
+}

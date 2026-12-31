@@ -1,0 +1,47 @@
+struct State {
+    lines: usize
+    words: usize
+    bytes: usize
+    inside: bool
+}
+fn start()->State {
+    return State { lines: 0, words: 0, bytes: 0, inside: false }
+}
+fn feed(old: State, data: &Array<usize>, out: &mut Array<usize>)->State {
+    var s = old
+    s.bytes = s.bytes + data.len
+    var i: usize = 0
+    while i < data.len {
+        let c = data[i]
+        if c == 10 {
+            s.lines = s.lines + 1
+        }
+        let space = c == 32 || (c >= 9 && c <= 13)
+        if !space && !s.inside {
+            s.words = s.words + 1
+        }
+        s.inside = !space
+        i = i + 1
+    }
+    return s
+}
+fn decimal(n: usize, out: &mut Array<usize>)->usize {
+    var place: usize = 1
+    while n / place >= 10 {
+        place = place * 10
+    }
+    while place > 0 {
+        out.push(48 + (n / place) % 10)
+        place = place / 10
+    }
+    return 0
+}
+fn finish(s: State, out: &mut Array<usize>)->usize {
+    decimal(s.lines, out)
+    out.push(32)
+    decimal(s.words, out)
+    out.push(32)
+    decimal(s.bytes, out)
+    out.push(10)
+    return 0
+}

@@ -1,0 +1,36 @@
+struct State {
+    lines: usize
+    words: usize
+    bytes: usize
+    open: bool
+}
+fn start()->State {
+    return State { lines: 0, words: 0, bytes: 0, open: false }
+}
+fn feed(old: State, data: &Array<usize>, out: &mut Array<usize>)->State {
+    var s = old
+    s.bytes = s.bytes + data.len
+    var i: usize = 0
+    while i < data.len {
+        let c = data[i]
+        if c == 10 {
+            s.lines = s.lines + 1
+        }
+        let space = c == 32 || (c >= 9 && c <= 13)
+        if !space && !s.open {
+            s.words = s.words + 1
+        }
+        s.open = !space
+        i = i + 1
+    }
+    return s
+}
+fn finish(s: State, out: &mut Array<usize>)->usize {
+    decimal(s.lines, &mut out)
+    out.push(32)
+    decimal(s.words, &mut out)
+    out.push(32)
+    decimal(s.bytes, &mut out)
+    out.push(10)
+    return 0
+}
