@@ -1,4 +1,18 @@
 # Исследования Nova — передача в Codex
+## 31 декабря 2026 года по UTC. Alpha A13. Два приёмника
+
+[Назначения](compiler/alpha/intent/preflight.txt) 43b5d183,
+[проверки](compiler/alpha/intent/checked.jsonl) 339b47b7,
+[журнал](compiler/alpha/intent/log.jsonl) ff86b620,
+[анализ](compiler/alpha/intent/README.md) d00029da. 24/24 верных
+с первой правки. Дополнительное чтение одного участника учтено
+отдельно, никто не заменён. Нет экономии по всем задачам.
+В чистом архиве совпали 48 команд редактора, повторены 5 728 запусков
+эталонов, 32 с отказом, 16 с лимитами и восемь тестов.
+Из compiler/alpha/intent при set -o pipefail выполнить
+python3 -BS deviation.py | cmp sensitivity.txt -
+Далее проверить способ отделить два ответа по примеру и шум A12.
+
 ## 31 декабря 2026 года по UTC. Alpha A12.1. Область применения
 
 На c91a0516 в экспериментальном [генераторе](compiler/alpha/octets/README.md)

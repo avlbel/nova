@@ -1,5 +1,7 @@
 # A10. Установка nova-suggest
 
+Граница checked показана на [двух приёмниках A13](../intent/README.md).
+
 31 декабря 2026 года по UTC. После [A9](README.md) на 03eb1a14.
 [План](INSTALL_PLAN.md) ab5875d4, [установщик](../install_stream.sh)
 и [команда](nova-suggest.sh) cac104aa, [проверки](installed.py)
