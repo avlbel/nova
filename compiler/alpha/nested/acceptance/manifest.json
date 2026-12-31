@@ -1,0 +1,193 @@
+{
+ "answers": {
+  "check-bad": [
+   2,
+   [
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    75,
+    "f18ab8900c6c1b414751d479d9b5b9156a3bce83b7f743a5b59778e67a5f572b"
+   ]
+  ],
+  "check-flat": [
+   0,
+   [
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ]
+  ],
+  "check-generator": [
+   0,
+   [
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ]
+  ],
+  "check-large": [
+   0,
+   [
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ]
+  ],
+  "check-wc": [
+   0,
+   [
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ]
+  ],
+  "emit-bad": [
+   2,
+   [
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ],
+   [
+    75,
+    "f18ab8900c6c1b414751d479d9b5b9156a3bce83b7f743a5b59778e67a5f572b"
+   ]
+  ],
+  "emit-flat": [
+   0,
+   [
+    5698,
+    "abf9ba49096d61e22557f96a4cdb0cc48038ea5c66448ab62c74a429ed589dea"
+   ],
+   [
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ]
+  ],
+  "emit-generator": [
+   0,
+   [
+    395555,
+    "9cb89e954c8c5430737657557104896d766c14741a8cc47f39a3dc81841fe27c"
+   ],
+   [
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ]
+  ],
+  "emit-large": [
+   0,
+   [
+    9223,
+    "c46b695ecc19ccfc21f7af95839d8cb09a0bad4826aebeef5dcce4ccdc3de4b9"
+   ],
+   [
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ]
+  ],
+  "emit-wc": [
+   0,
+   [
+    2996,
+    "b89a99ec7bd77a641945e426aaf0d6ad36f9510824d25cd93bc3c766f51a731c"
+   ],
+   [
+    0,
+    "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+   ]
+  ]
+ },
+ "builds": {
+  "owner-clang/check": [
+   118000,
+   "b05087c720d2ba19b7c51d5e8a0aa6c306415c5eeabc0113a9dbb3985d5690ab"
+  ],
+  "owner-clang/emit": [
+   151960,
+   "8ffe8566675a0e5f5a91c7bc64dde88883ce58272aa990e84c44236005e6fd89"
+  ],
+  "owner-gcc/check": [
+   118560,
+   "79ab79bdc1ed6d56e3a09ea02248578111b6ea18ab6a8a4404a6d71c9f6285d3"
+  ],
+  "owner-gcc/emit": [
+   148248,
+   "6a52aa91f088bfb166e3bd88a669b8af281bdd401e2f42bcef62d21d586774ef"
+  ],
+  "wide-clang/check": [
+   118048,
+   "f182c6485713801c02df10f8d80206f88241a3708b4701e749f2f7d8ad65cd17"
+  ],
+  "wide-clang/emit": [
+   156136,
+   "b834b4871d33f6ced7f9f367ff616145d8d3c3cc6f75d056227e701b6308bc27"
+  ],
+  "wide-gcc/check": [
+   122664,
+   "44a96557cee458d48686fcb954791440b633bb338b08dbb6696072335ca53b07"
+  ],
+  "wide-gcc/emit": [
+   152424,
+   "22f900cbdd625834eea6d030327f18b111a29258bddafa0a2632aabb632f5f66"
+  ]
+ },
+ "cc": [
+  "gcc (Debian 14.2.0-19) 14.2.0",
+  "Debian clang version 19.1.7 (3+b1)"
+ ],
+ "cpu": [
+  0
+ ],
+ "inputs": {
+  "bad": [
+   16,
+   "9f0d4237a52a6c75f5eca7f00cc66a84515cfa89e1b9e564c657732fad25cb17"
+  ],
+  "flat": [
+   2347,
+   "456ff91c08934e1c11caf6103eb27d404af120bd5cca14692d087076fe025d55"
+  ],
+  "generator": [
+   125752,
+   "eb361f0c327927edd05259bb66768b4f993a0efc90c59937311fd9b9102dd95e"
+  ],
+  "large": [
+   6313,
+   "e50839f9b29af45798128651d17f87f6b5641000266eb6367e4c2d2c4244bb84"
+  ],
+  "wc": [
+   1088,
+   "71438c75b3ac1994329ede22d54ee58bf3524060015003f5d7488c9dbc586045"
+  ]
+ },
+ "libc": [
+  "glibc",
+  "2.41"
+ ],
+ "meter": [
+  16568,
+  "645d0870e1b0bf92d9e001c70150bd35bfd9ddf118ecb1d9bf4d04c9acb6db14"
+ ],
+ "model": "AMD EPYC 9V74 80-Core Processor",
+ "python": "3.12.14",
+ "raw": [
+  514627,
+  "323c22b45d2c629d8dc04911e95b26ae3edf65027555bdf3edfb65ac195ed326"
+ ],
+ "revision": "efd7bf9be04f97b15110ccf1ac486cd26e8c5f2c",
+ "system": "Linux-6.18.64-x86_64-with-glibc2.41"
+}
