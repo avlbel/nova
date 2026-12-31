@@ -1,0 +1,118 @@
+// A9. Called only after complete profile_steps, before discarding B3 tables.
+// A proposal is provisional. The entire edited file must be checked afresh.
+fn advice_parameter(head: Header, fields: &Array<Field>, index: &Array<usize>,
+                    link: usize) -> usize {
+    if link == 0 || link > index.len { return fields.len }
+    let i = index[link - 1]
+    if i < head.first || i >= head.after || fields[i].name + 1 != link { return fields.len }
+    return i
+}
+
+fn advice_pair(text: String, tokens: &Array<Token>, heads: &Array<Header>,
+               fields: &Array<Field>, types: &Array<Declared>, targets: &Array<usize>,
+               nodes: &Array<Expr>, index: &Array<usize>, h: usize,
+               first: usize, end: usize, after: usize) -> Step {
+    let bad = state(0, 0)
+    // Two plain statements: f(value, p) then p.push(literal). No nested calls.
+    if end < first + 4 || after != end + 4 { return bad }
+    if nodes[first].kind != 4 || nodes[first + 1].kind != 4 { return bad }
+    if nodes[end - 1].kind != 11 || nodes[end - 1].count != 3 { return bad }
+    if !push_shape(text, &tokens, &nodes, end, after) || nodes[end + 2].kind != 2 { return bad }
+    let receiver = nodes[end].at
+    if receiver + 1 >= tokens.len || !spells(text, tokens[receiver + 1], ".") { return bad }
+    if !number_token(text, tokens[nodes[end + 2].at]) { return bad }
+    let head = heads[h]
+    let value = advice_parameter(head, &fields, &index, targets[nodes[first + 1].at])
+    if value == fields.len || types[value].form != 0 { return bad }
+    var cursor = first + 2
+    if nodes[cursor].kind == 9 {
+        if types[value].atom < 5 { return bad }
+        cursor = cursor + 1
+    } else {
+        if types[value].atom > 3 { return bad }
+    }
+    if nodes[cursor].kind != 4 { return bad }
+    let token = nodes[cursor].at
+    let link = targets[token]
+    let p = advice_parameter(head, &fields, &index, link)
+    if p == fields.len || types[p].form != 2 || targets[nodes[end].at] != link { return bad }
+    // Require a direct, earlier declaration with a mutable last parameter.
+    let target = targets[nodes[first].at]
+    if target == 0 || target > index.len { return bad }
+    let f = index[target - 1]
+    if f >= h || heads[f].name + 1 != target { return bad }
+    let decl = heads[f]
+    if decl.body == 0 || decl.after != decl.first + 2 { return bad }
+    if types[decl.first].form != 0 || types[decl.first + 1].form != 2 { return bad }
+    if types[decl.first].atom > 3 { return bad }
+    if types[decl.first + 1].atom != types[p].atom { return bad }
+    // Preserve already explicit reborrows. Require the exact last argument.
+    if token == 0 || token + 1 >= tokens.len || !spells(text, tokens[token + 1], ")") {
+        return bad
+    }
+    if end == cursor + 2 && spells(text, tokens[token - 1], ",") {
+        return state(1, token)
+    }
+    if end == cursor + 3 && nodes[cursor + 1].kind == 5 && token >= 3 {
+        if spells(text, tokens[token - 3], ",") && spells(text, tokens[token - 2], "&") && spells(text, tokens[token - 1], "mut") {
+            return state(2, token)
+        }
+    }
+    return bad
+}
+
+fn advice_plan(text: String, tokens: &Array<Token>, heads: &Array<Header>,
+               fields: &Array<Field>, types: &Array<Declared>, targets: &Array<usize>,
+               stmts: &Array<Stmt>, nodes: &Array<Expr>, answers: &Array<Projection>,
+               index: &mut Array<usize>, edits: &mut Array<usize>, limit: usize) -> Step {
+    let bad = state(0, 0)
+    if edits.len != 0 || answers.len != heads.len || targets.len != tokens.len { return bad }
+    if types.len != fields.len + heads.len { return bad }
+    var h: usize = 0
+    while h < heads.len && answers[h].kind <= 1 { h = h + 1 }
+    if h == heads.len || answers[h].kind != 5 { return bad }
+    let head = heads[h]
+    if head.body == 0 || head.end > first_forward(&targets) { return bad }
+    // check_profile leaves local[header.name] = header index. Its other
+    // scratch slots are dead. Index this body's parameters by name token.
+    // Revalidate every lookup against the original declaration.
+    if index.len < tokens.len { return bad }
+    var j = head.first
+    while j < head.after {
+        index[fields[j].name] = j
+        j = j + 1
+    }
+    // Walk statement pairs once. Only proposed insertions consume the budget.
+    var i: usize = 0
+    var first: usize = 0
+    while i < stmts.len && stmts[i].at < head.body {
+        if stmts[i].one != 0 { first = stmts[i].one }
+        if stmts[i].two != 0 { first = stmts[i].two }
+        i = i + 1
+    }
+    var receiver: usize = 0
+    while i < stmts.len && stmts[i].at < head.end {
+        let s = stmts[i]
+        if s.kind == 6 {
+            if edits.len == 0 || s.one != first + 1 || nodes[first].kind != 2 { return bad }
+            if !number_token(text, tokens[nodes[first].at]) { return bad }
+            if i + 1 < stmts.len && stmts[i + 1].at < head.end { return bad }
+            return state(1, head.name)
+        }
+        if s.kind != 10 || i + 1 >= stmts.len { return bad }
+        let push = stmts[i + 1]
+        if push.at >= head.end || push.kind != 10 { return bad }
+        let pair = advice_pair(text, &tokens, &heads, &fields, &types, &targets,
+                               &nodes, &index, h, first, s.one, push.one)
+        if pair.status == 0 { return bad }
+        if receiver == 0 { receiver = targets[pair.at] }
+        if receiver != targets[pair.at] { return bad }
+        if pair.status == 1 {
+            if edits.len >= limit { return bad }
+            edits.push(tokens[pair.at].start)
+        }
+        first = push.one
+        i = i + 2
+    }
+    return bad
+}

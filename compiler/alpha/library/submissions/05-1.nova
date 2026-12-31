@@ -1,0 +1,27 @@
+struct State {
+    count: usize
+    prev: usize
+    seen: bool
+}
+fn start()->State {
+    return State { count: 0, prev: 0, seen: false }
+}
+fn feed(old: State, data: &Array<usize>, out: &mut Array<usize>)->State {
+    var s = old
+    var i: usize = 0
+    while i < data.len {
+        let c = data[i]
+        if s.seen && s.prev == c {
+            s.count = s.count + 1
+        }
+        s.prev = c
+        s.seen = true
+        i = i + 1
+    }
+    return s
+}
+fn finish(s: State, out: &mut Array<usize>)->usize {
+    decimal(s.count, &mut out)
+    out.push(10)
+    return 0
+}

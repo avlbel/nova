@@ -1,0 +1,8 @@
+fn decimal(n: usize, out: &mut Array<usize>) {
+    var place: usize = 1
+    while place <= n / 10 { place = place * 10 }
+    while place > 0 {
+        out.push(48 + n / place % 10)
+        place = place / 10
+    }
+}
