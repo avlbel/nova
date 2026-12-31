@@ -1,0 +1,7 @@
+{"accepted": 76, "advice": 50, "edits": 103, "groups": {"A4": 115, "A5": 19, "A8": 26, "argument": 17, "callee": 2, "competing": 13, "count": 7, "example": 1, "field": 3, "forward": 4, "layout": 5, "names": 3, "partial": 14, "receiver": 5, "scalar": 6, "shape": 30, "size": 9, "subset": 8, "transfer": 4}, "modules": 291, "unchanged": 241, "unique": 285}
+{"cases": 341, "cc": "gcc", "check": 122776, "generated": 316660, "nova": 111944, "suggest": 127040}
+{"cases": 341, "cc": "clang", "check": 118128, "generated": 316660, "nova": 111944, "suggest": 130728}
+{"name": "08-0", "passed": 358, "tool": "A3"}
+{"name": "08-0", "passed": 358, "tool": "A4"}
+{"name": "12-0", "passed": 358, "tool": "A3"}
+{"name": "12-0", "passed": 358, "tool": "A4"}
