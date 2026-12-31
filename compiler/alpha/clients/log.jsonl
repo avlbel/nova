@@ -1,0 +1,37 @@
+{"card": "ac73283da6dfb095c3f1da5e2019e7ad216828c9853926ae378f507dad19047c", "end": 400505, "index": 0, "seat": "01", "start": 0}
+{"answer": "Принято. Заверши.\n", "digest": "4d045fcc3ce6ccc19b2e887dd0df4d6fbb06e58457334b1605ae291c60996506", "end": 7439483387, "file": "01-1.nova", "index": 1, "seat": "01", "start": 7418504330}
+{"card": "04310965da070e73d71f5669d1315b41d16d776cad299a281982559954dc711d", "end": 344790, "index": 0, "seat": "02", "start": 0}
+{"answer": "{\"code\":\"E_SYNTAX\",\"reason\":\"left_brace\",\"pos\":\"16:20\",\"span\":[380,382]}\nИсправь и повтори.\n", "digest": "6130bd9a18b0d2a6d36e5e399bb42cff559426ecbbe382171fc14472e96bc45f", "end": 7625299105, "file": "02-1.nova", "index": 1, "seat": "02", "start": 7586421565}
+{"answer": "Принято. Заверши.\n", "digest": "0775d7d421c661e91cc253da9cf4235db32a47e1c4ec4825969da08297fbd817", "end": 15454479350, "file": "02-2.nova", "index": 2, "seat": "02", "start": 15432204256}
+{"card": "f332252ea49e492493cf64b4664892e44a9e5dca3f844faab074d6b4ca6e05c0", "end": 700929, "index": 0, "seat": "03", "start": 0}
+{"answer": "Принято. Заверши.\n", "digest": "0135dff9e329d52df5be94adcf902f94f0e1f015aff085ffae4ee6f8212d1a7b", "end": 6979504314, "file": "03-1.nova", "index": 1, "seat": "03", "start": 6883348744}
+{"card": "13ceaed2d54ff8512f8d77fbcb43c2b33c94ea1616f6201fc938cc4850c4b839", "end": 483541, "index": 0, "seat": "04", "start": 0}
+{"answer": "Принято. Заверши.\n", "digest": "263d7a0df1266f6d9142deba55a3e1d27866c22a4abee5629a2d606af1f85602", "end": 7331151046, "file": "04-1.nova", "index": 1, "seat": "04", "start": 7307569510}
+{"card": "a2a7ecac808d1bfd2c419f54ddceec530cb037fc3ed760940652bbde64be9842", "end": 217436, "index": 0, "seat": "05", "start": 0}
+{"answer": "Принято. Заверши.\n", "digest": "dd8e45f5cd618d38af51735839786287cc8328a2162f3b0726721a0dd44b98d3", "end": 5768764893, "file": "05-1.nova", "index": 1, "seat": "05", "start": 5697024077}
+{"card": "686ba6e72a9c754458f62848f7774a435d15c6c09c80674b88475238f07deba6", "end": 673777, "index": 0, "seat": "06", "start": 0}
+{"answer": "Принято. Заверши.\n", "digest": "bba15504905a7d02c9b02501f8f71e0c416dcfdc4d86956e7e0ae60193e2fe43", "end": 7604626322, "file": "06-1.nova", "index": 1, "seat": "06", "start": 7528555566}
+{"card": "2afa47ae7d958062924a48eab47f7f5f203adfb5f5cc14ccd643be270acd9d97", "end": 172241, "index": 0, "seat": "07", "start": 0}
+{"answer": "Принято. Заверши.\n", "digest": "733e654dab25b78f46af05dd01e4c83ad58cba78821396e7c5dc23feb63df505", "end": 7397351974, "file": "07-1.nova", "index": 1, "seat": "07", "start": 7370379577}
+{"card": "76c30cc3ac1d509a69d170583b6069be9fff4ee949677631ab02cca63bf9e736", "end": 238159, "index": 0, "seat": "08", "start": 0}
+{"answer": "Принято. Заверши.\n", "digest": "b006a7bd5e91420872c21bd8ca031464d163811b04c684ad74bc9c8d1a23393d", "end": 7258450407, "file": "08-1.nova", "index": 1, "seat": "08", "start": 7217138516}
+{"card": "a15e23d06f86693efed734d6c0320f5f673189c7813a1f8b9d7cc52453304191", "end": 296489, "index": 0, "seat": "09", "start": 0}
+{"answer": "Принято. Заверши.\n", "digest": "b63e4ed5ce78bb1d1011d160aa81bb100e24a23c9cee4d04f6e1f5de68a14189", "end": 8978247570, "file": "09-1.nova", "index": 1, "seat": "09", "start": 8955595687}
+{"card": "a68478ddd5b795bfcde7cef4716a45f416d60580d754aff8d8203bdaa726d8f9", "end": 265062, "index": 0, "seat": "10", "start": 0}
+{"answer": "Принято. Заверши.\n", "digest": "80549ecab57751327cfbbf8cb2ff5dc6605acc42acf50b3186d38d42cc0d89ad", "end": 5479691215, "file": "10-1.nova", "index": 1, "seat": "10", "start": 5460669323}
+{"card": "5890c2a8c6df9f9a3f195050ba1502d910a2f0c81782c8ec74eacfe1fc3686f6", "end": 200005, "index": 0, "seat": "11", "start": 0}
+{"answer": "Принято. Заверши.\n", "digest": "1e9b79e16da6406c3f1de752eb3e44f306eca2f6ac623033bed451b964c87bab", "end": 6859541300, "file": "11-1.nova", "index": 1, "seat": "11", "start": 6829720629}
+{"card": "5aa7058dadb727f02d032e59e4d714408e3fc524ea276fe3df07a1945916d964", "end": 717505, "index": 0, "seat": "12", "start": 0}
+{"answer": "Принято. Заверши.\n", "digest": "ed452242e0462df62ae84c79aac6f81458bf61f411bf2a28b28c1a8ef51f726d", "end": 7060004194, "file": "12-1.nova", "index": 1, "seat": "12", "start": 7005107171}
+{"card": "82e066a2bea9877cac7068f1bacf1825be2ba0d930b06c7a7f045130c644a60c", "end": 324472, "index": 0, "seat": "13", "start": 0}
+{"answer": "Принято. Заверши.\n", "digest": "dd8e45f5cd618d38af51735839786287cc8328a2162f3b0726721a0dd44b98d3", "end": 5508196406, "file": "13-1.nova", "index": 1, "seat": "13", "start": 5468081267}
+{"card": "3a975191c3c8c527f9d92c08e9fc0005b5fcd456f8ce77f04a555cecbcef5407", "end": 1064772, "index": 0, "seat": "14", "start": 0}
+{"answer": "Принято. Заверши.\n", "digest": "48fa4ffed034650ac56a65f8e0d3f99ff598b7db8de7d268251e3a28449303cc", "end": 6002917666, "file": "14-1.nova", "index": 1, "seat": "14", "start": 5984619979}
+{"card": "7e6eb6a4b823d720245d52133fcebfab5a6998c7d78d8aae51979b08327db3af", "end": 544683, "index": 0, "seat": "15", "start": 0}
+{"answer": "Принято. Заверши.\n", "digest": "957311815d577adc468f8e7405a801a6b9b4e227050cb38e503e86ee11cc81a5", "end": 6787196081, "file": "15-1.nova", "index": 1, "seat": "15", "start": 6772320818}
+{"card": "00efb17c45b84a74217413a546d55b8a87fad159ea479b14be74b4a337c47c3a", "end": 400845, "index": 0, "seat": "16", "start": 0}
+{"answer": "Принято. Заверши.\n", "digest": "638278f5690bda9b1f792f642fb97d521f2ec958fb63666203ae47ead3f6ffbb", "end": 5917546804, "file": "16-1.nova", "index": 1, "seat": "16", "start": 5901277608}
+{"card": "69b06cf75823e06636086a2f6114a3e2d35104a1de08edd7d8df6df86bfa74e4", "end": 314906, "index": 0, "seat": "17", "start": 0}
+{"answer": "Принято. Заверши.\n", "digest": "dd8e45f5cd618d38af51735839786287cc8328a2162f3b0726721a0dd44b98d3", "end": 5767264049, "file": "17-1.nova", "index": 1, "seat": "17", "start": 5741289071}
+{"card": "03fa36bbec8c6e1a207a5477bfaf80679e508ff4138fa981c4b4dc30dc97ba8a", "end": 1583042, "index": 0, "seat": "18", "start": 0}
+{"answer": "Принято. Заверши.\n", "digest": "238e610d8bee788e4e0f84c3118648b409b187f233ac4e6bfd6a0360c7eed127", "end": 6732219918, "file": "18-1.nova", "index": 1, "seat": "18", "start": 6716229875}

@@ -1,0 +1,27 @@
+struct State {
+    space: bool
+}
+fn start()->State {
+    return State { space: false }
+}
+fn feed(old: State, data: &Array<usize>, out: &mut Array<usize>)->State {
+    var s = old
+    var i: usize = 0
+    while i < data.len {
+        let c = data[i]
+        if c == 9 || c == 32 {
+            if !s.space {
+                out.push(32)
+            }
+            s.space = true
+        } else {
+            out.push(c)
+            s.space = false
+        }
+        i = i + 1
+    }
+    return s
+}
+fn finish(s: State, out: &mut Array<usize>)->usize {
+    return 0
+}

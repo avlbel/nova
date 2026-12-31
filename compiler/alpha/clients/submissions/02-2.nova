@@ -1,0 +1,41 @@
+struct State {
+    pending: bool
+}
+fn start()->State {
+    return State { pending: false }
+}
+fn feed(old: State, data: &Array<usize>, out: &mut Array<usize>)->State {
+    var s = old
+    var i: usize = 0
+    while i < data.len {
+        let c = data[i]
+        if s.pending {
+            s.pending = false
+            if c == 110 {
+                out.push(10)
+            }
+            if c == 116 {
+                out.push(9)
+            }
+            if c != 110 && c != 116 {
+                if c != 92 {
+                    out.push(92)
+                }
+                out.push(c)
+            }
+        } else {
+            s.pending = c == 92
+            if !s.pending {
+                out.push(c)
+            }
+        }
+        i = i + 1
+    }
+    return s
+}
+fn finish(s: State, out: &mut Array<usize>)->usize {
+    if s.pending {
+        out.push(92)
+    }
+    return 0
+}

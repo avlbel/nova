@@ -1,0 +1,32 @@
+struct State {
+    previous: usize
+    count: usize
+}
+fn start()->State {
+    return State { previous: 256, count: 0 }
+}
+fn feed(old: State, data: &Array<usize>, out: &mut Array<usize>)->State {
+    var s = old
+    var i: usize = 0
+    while i < data.len {
+        let c = data[i]
+        if s.previous == c {
+            s.count = s.count + 1
+        }
+        s.previous = c
+        i = i + 1
+    }
+    return s
+}
+fn finish(s: State, out: &mut Array<usize>)->usize {
+    var divisor: usize = 1
+    while s.count / divisor >= 10 {
+        divisor = divisor * 10
+    }
+    while divisor > 0 {
+        out.push((s.count / divisor) % 10 + 48)
+        divisor = divisor / 10
+    }
+    out.push(10)
+    return 0
+}
