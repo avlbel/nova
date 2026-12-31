@@ -6,7 +6,7 @@ HERE = Path(__file__).resolve().parent
 COMPILER = HERE.parents[1]
 sys.path.insert(0, str(COMPILER))
 from compiler01 import Compiler, Error, ctype
-from diagnostics01 import all_nodes
+from diagnostics01 import all_nodes, nodes
 import stream01
 
 MODES = ("plain", "bytes")
@@ -28,7 +28,13 @@ def decision(comp):
 
     allowed = set()
     loads = 0
-    for node in all_nodes(body):
+    # Same preorder as the compiler's liveness queries. A direct callee
+    # belongs to the function namespace. All of its arguments still count.
+    for node in nodes(body):
+        if node.op == "unary" and node.args[0].startswith("&"):
+            place = node.args[1]
+            if place.op == "field" and parameter(place.args[0]):
+                return "use"
         if node.op == "field" and node.args[1] == "len" and parameter(node.args[0]):
             allowed.add(id(node.args[0]))
         if node.op == "let":
@@ -38,7 +44,7 @@ def decision(comp):
                 loads += 1
     # Match the actual node, including when another expression has the same spelling.
     # This is the unshared AST made by the regular source parser.
-    if any(parameter(x) and id(x) not in allowed for x in all_nodes(body)):
+    if any(parameter(x) and id(x) not in allowed for x in nodes(body)):
         return "use"
     return "bytes" if loads else "unused"
 

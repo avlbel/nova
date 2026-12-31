@@ -44,3 +44,25 @@ for seed in SEEDS:
     assert len(direct) == 18 * 2 * 32
     assert all(r[4] == r[3].removesuffix("-plain")+"-bytes" for r in direct)
 """)
+
+    def test_length_address(self):
+        self.execute("-c", """
+from edges import *
+for value in ["&data.len", "&(data.len)"]:
+    src = WC.replace("let c =", "let n = " + value + "\\n        let c =")
+    assert generate(src, "bytes") == ("use", regular(src))
+typed = WC.replace("let c =", "let n = data.len\\n        let c =")
+assert generate(typed, "bytes")[0] == "bytes"
+""")
+
+    def test_direct_callee(self):
+        self.execute("-c", """
+from edges import *
+for statement, args, expected in [("data()", "", "bytes"),
+                                   ("data(data.len)", "n: usize", "bytes"),
+                                   ("data(data)", "xs: &Array<usize>", "use"),
+                                   ("data(&data.len)", "n: &usize", "use")]:
+    src = f"fn data({args}) {{}}\\n" + WC.replace("let c =", statement + "\\n        let c =")
+    mode, code = generate(src, "bytes")
+    assert mode == expected and (code == regular(src)) == (expected == "use"), statement
+""")
