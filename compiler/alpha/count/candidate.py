@@ -1,11 +1,10 @@
 """Isolated scalar lowering for A7. The normal checker still visits both branches."""
 from pathlib import Path
-import subprocess as sp
 import sys
 
 COMPILER = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(COMPILER))
-from compiler01 import Compiler, Error, Function, simple
+from compiler01 import Compiler, Error, Function, Node, simple
 from diagnostics01 import all_nodes
 import stream01
 
@@ -103,6 +102,21 @@ class CountFunction(Function):
             self.comp.effects.append((self.function_name, "increment", site))
 
 
+def shallow(functions):
+    """Bound the extra Python frames before visiting any statement in the candidate."""
+    limit = min(64, sys.getrecursionlimit() // 12)
+    work = [(body, 0) for _, _, _, body in functions.values()]
+    while work:
+        item, depth = work.pop()
+        if isinstance(item, Node):
+            if depth >= limit:
+                return False
+            work.append((item.args, depth + 1))
+        elif isinstance(item, (list, tuple)):
+            work.extend((part, depth) for part in item)
+    return True
+
+
 class Candidate(Compiler):
     def __init__(self, source, mode):
         if mode not in MODES:
@@ -110,10 +124,10 @@ class Candidate(Compiler):
         super().__init__(source)
         self.mode = mode
         self.effects = []
+        if mode != "plain" and shallow(self.fns):
+            self.checked_function = self.with_counts
 
-    def checked_function(self, k, params, ret, body):
-        if self.mode == "plain":
-            return super().checked_function(k, params, ret, body)
+    def with_counts(self, k, params, ret, body):
         f = CountFunction(self, k, params, ret)
         f.lower(body)
         return f
@@ -127,9 +141,12 @@ def generate(source, mode):
 
 
 if __name__ == "__main__":
-    _, name, src, dest = sys.argv
-    _, code = generate(Path(src).read_text(encoding="utf-8"), name)
-    if dest == "-":
-        sys.stdout.buffer.write(code)
-    else:
-        sp.run(["cc", "-std=c11", "-O2", "-x", "c", "-", "-o", dest], input=code, check=True)
+    if len(sys.argv) != 3 or sys.argv[1] not in MODES:
+        raise SystemExit("python3 -BS candidate.py plain|update|logic|both SOURCE")
+    _, name, src = sys.argv
+    try:
+        _, code = generate(Path(src).read_text(encoding="utf-8"), name)
+    except (Error, OSError, UnicodeError) as e:
+        print(f"{src}: {e}", file=sys.stderr)
+        sys.exit(1)
+    sys.stdout.buffer.write(code)

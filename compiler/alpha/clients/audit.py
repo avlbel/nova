@@ -10,7 +10,7 @@ from measure import BASES, HERE, KINDS, N, PAIR, SEEDS, clients, schedule
 from score import joined
 
 
-def summarize(root, keys, seeds=SEEDS):
+def summarize(root, keys, seeds=SEEDS, assign=schedule):
     machine = json.loads((root / "machine.json").read_text())
     assert machine["affinity"] == [0] and machine["machine"] == "x86_64"
     lo, hi = machine["sensor_kib"]
@@ -36,7 +36,7 @@ def summarize(root, keys, seeds=SEEDS):
             with (folder / (name + ".csv")).open() as f:
                 reader = csv.reader(f)
                 assert tuple(next(reader)) == PAIR
-                for expected, line in zip(schedule(keys, control, seed), reader, strict=True):
+                for expected, line in zip(assign(keys, control, seed), reader, strict=True):
                     turn, task, kind, base, tag, order, *vals = line
                     assert (int(turn), task, kind, base, tag, order) == expected
                     a, b, ar, br = map(int, vals)

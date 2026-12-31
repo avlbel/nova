@@ -1,5 +1,5 @@
 """Source-level controls. A different target, unsafe RHS or contract must not match."""
-from candidate import Candidate, Error, MODES
+from candidate import Candidate, Compiler, Error, MODES
 
 
 def loop(body, counter="var n: usize = 0", result="usize", prefix=""):
@@ -84,7 +84,15 @@ def controls():
         for mode in MODES[1:]:
             c = Candidate(src, mode)
             assert c.build(True) == original and c.info == normal.info and not c.effects, src
-    for src in INVALID:
+    for test in (" + ".join(["n"] * 270) + " == 0", " || ".join(["ok"] * 270)):
+        text = loop("if " + test + " { n = n + 1 }")
+        plain = Compiler(text)
+        code = plain.build(True)
+        for mode in MODES:
+            c = Candidate(text, mode)
+            assert c.build(True) == code and c.info == plain.info and not c.effects
+    deep_invalid = loop("if " + " + ".join(["n"] * 270) + " == 0 && missing { n = n + 1 }")
+    for src in (*INVALID, deep_invalid):
         errors = []
         for mode in MODES:
             try:
@@ -98,4 +106,4 @@ if __name__ == "__main__":
     if not __debug__:
         raise SystemExit("keep assertions")
     controls()
-    print(len(POSITIVE), len(NEGATIVE), len(INVALID), "ok")
+    print(len(POSITIVE), len(NEGATIVE), len(INVALID) + 1, "ok")

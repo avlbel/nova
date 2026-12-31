@@ -171,6 +171,12 @@ def schedule(keys, control, seed):
         for base in ([tag] if control else BASES):
             for kind in KINDS:
                 groups.append((task, kind, base, tag))
+    yield from balanced(groups, control, seed)
+
+
+def balanced(groups, control, seed):
+    """Shuffle a private list of groups with equal AB and BA within each group."""
+    groups = list(groups)
     rng = random.Random(seed * 2 + int(control))
     directions = {g: ["AB", "BA"] * (N // 2) for g in groups}
     for v in directions.values():
@@ -181,12 +187,12 @@ def schedule(keys, control, seed):
             yield i, *group, directions[group][i]
 
 
-def pairs(path, programs, streams, control, seed):
+def pairs(path, programs, streams, control, seed, assign=schedule):
     values = {}
     with path.open("x", newline="") as f:
         writer = csv.writer(f, lineterminator="\n")
         writer.writerow(PAIR)
-        for i, task, kind, base, tag, order in schedule(programs, control, seed):
+        for i, task, kind, base, tag, order in assign(programs, control, seed):
             if order == "AB":
                 a, b = [streams.invoke(programs[task, k], task, kind) for k in (base, tag)]
             else:
@@ -205,7 +211,7 @@ def save(path, data):
 
 
 def series(root, out, ids, compile_one, seeds=SEEDS, extra=None, families=None,
-           verified=None):
+           verified=None, assign=schedule):
     out.mkdir()
     machine = system()
     meter, rss = runner(root / "sensor")
@@ -230,7 +236,7 @@ def series(root, out, ids, compile_one, seeds=SEEDS, extra=None, families=None,
                     warm.append(dict(task=task, variant=tag, kind=kind, ns=ns, rss=rss))
             save(folder / "warm.json", warm)
             for control, name in [(True, "self"), (False, "pairs")]:
-                pairs(folder / (name + ".csv"), programs, streams, control, seed)
+                pairs(folder / (name + ".csv"), programs, streams, control, seed, assign)
     finally:
         streams.close()
 
