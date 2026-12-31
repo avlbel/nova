@@ -1,0 +1,338 @@
+[
+  {
+    "kind": "text",
+    "ns": 16843349,
+    "rss": 640,
+    "task": "W",
+    "variant": "7465deaf9378"
+  },
+  {
+    "kind": "binary",
+    "ns": 38335036,
+    "rss": 640,
+    "task": "W",
+    "variant": "7465deaf9378"
+  },
+  {
+    "kind": "text",
+    "ns": 12506682,
+    "rss": 640,
+    "task": "N",
+    "variant": "5f6bdc41fcc1"
+  },
+  {
+    "kind": "binary",
+    "ns": 13350408,
+    "rss": 640,
+    "task": "N",
+    "variant": "5f6bdc41fcc1"
+  },
+  {
+    "kind": "text",
+    "ns": 19412155,
+    "rss": 640,
+    "task": "W",
+    "variant": "574c17f229de"
+  },
+  {
+    "kind": "binary",
+    "ns": 36772194,
+    "rss": 640,
+    "task": "W",
+    "variant": "574c17f229de"
+  },
+  {
+    "kind": "text",
+    "ns": 21344989,
+    "rss": 640,
+    "task": "W",
+    "variant": "a01fad242ba7"
+  },
+  {
+    "kind": "binary",
+    "ns": 41328943,
+    "rss": 640,
+    "task": "W",
+    "variant": "a01fad242ba7"
+  },
+  {
+    "kind": "text",
+    "ns": 11606694,
+    "rss": 640,
+    "task": "N",
+    "variant": "f6082329395c"
+  },
+  {
+    "kind": "binary",
+    "ns": 11900036,
+    "rss": 640,
+    "task": "N",
+    "variant": "f6082329395c"
+  },
+  {
+    "kind": "text",
+    "ns": 16239812,
+    "rss": 512,
+    "task": "W",
+    "variant": "byte"
+  },
+  {
+    "kind": "binary",
+    "ns": 14398722,
+    "rss": 512,
+    "task": "W",
+    "variant": "byte"
+  },
+  {
+    "kind": "text",
+    "ns": 9841437,
+    "rss": 640,
+    "task": "N",
+    "variant": "730b4b718c60"
+  },
+  {
+    "kind": "binary",
+    "ns": 15700468,
+    "rss": 640,
+    "task": "N",
+    "variant": "730b4b718c60"
+  },
+  {
+    "kind": "text",
+    "ns": 21870418,
+    "rss": 640,
+    "task": "W",
+    "variant": "wide"
+  },
+  {
+    "kind": "binary",
+    "ns": 23933524,
+    "rss": 640,
+    "task": "W",
+    "variant": "wide"
+  },
+  {
+    "kind": "text",
+    "ns": 16099410,
+    "rss": 640,
+    "task": "N",
+    "variant": "9e1daa4c83ea"
+  },
+  {
+    "kind": "binary",
+    "ns": 16235515,
+    "rss": 640,
+    "task": "N",
+    "variant": "9e1daa4c83ea"
+  },
+  {
+    "kind": "text",
+    "ns": 9828487,
+    "rss": 640,
+    "task": "N",
+    "variant": "567387828e9d"
+  },
+  {
+    "kind": "binary",
+    "ns": 13245078,
+    "rss": 640,
+    "task": "N",
+    "variant": "567387828e9d"
+  },
+  {
+    "kind": "text",
+    "ns": 17042544,
+    "rss": 640,
+    "task": "N",
+    "variant": "929e6f3948e7"
+  },
+  {
+    "kind": "binary",
+    "ns": 15049254,
+    "rss": 640,
+    "task": "N",
+    "variant": "929e6f3948e7"
+  },
+  {
+    "kind": "text",
+    "ns": 16576230,
+    "rss": 640,
+    "task": "W",
+    "variant": "e676a5df6417"
+  },
+  {
+    "kind": "binary",
+    "ns": 45028822,
+    "rss": 640,
+    "task": "W",
+    "variant": "e676a5df6417"
+  },
+  {
+    "kind": "text",
+    "ns": 18172431,
+    "rss": 640,
+    "task": "W",
+    "variant": "4e692a81d7c4"
+  },
+  {
+    "kind": "binary",
+    "ns": 37078923,
+    "rss": 640,
+    "task": "W",
+    "variant": "4e692a81d7c4"
+  },
+  {
+    "kind": "text",
+    "ns": 17498573,
+    "rss": 640,
+    "task": "W",
+    "variant": "7ac5ff425c14"
+  },
+  {
+    "kind": "binary",
+    "ns": 37247897,
+    "rss": 640,
+    "task": "W",
+    "variant": "7ac5ff425c14"
+  },
+  {
+    "kind": "text",
+    "ns": 20219694,
+    "rss": 640,
+    "task": "W",
+    "variant": "3d0e629ad188"
+  },
+  {
+    "kind": "binary",
+    "ns": 43167550,
+    "rss": 640,
+    "task": "W",
+    "variant": "3d0e629ad188"
+  },
+  {
+    "kind": "text",
+    "ns": 23168118,
+    "rss": 640,
+    "task": "W",
+    "variant": "01106f12802d"
+  },
+  {
+    "kind": "binary",
+    "ns": 39593060,
+    "rss": 640,
+    "task": "W",
+    "variant": "01106f12802d"
+  },
+  {
+    "kind": "text",
+    "ns": 11406070,
+    "rss": 640,
+    "task": "N",
+    "variant": "f3bda82194e5"
+  },
+  {
+    "kind": "binary",
+    "ns": 14568237,
+    "rss": 640,
+    "task": "N",
+    "variant": "f3bda82194e5"
+  },
+  {
+    "kind": "text",
+    "ns": 8841786,
+    "rss": 640,
+    "task": "N",
+    "variant": "e21848e03ace"
+  },
+  {
+    "kind": "binary",
+    "ns": 12254762,
+    "rss": 640,
+    "task": "N",
+    "variant": "e21848e03ace"
+  },
+  {
+    "kind": "text",
+    "ns": 20633109,
+    "rss": 640,
+    "task": "W",
+    "variant": "4fe2ab58b37a"
+  },
+  {
+    "kind": "binary",
+    "ns": 38644167,
+    "rss": 640,
+    "task": "W",
+    "variant": "4fe2ab58b37a"
+  },
+  {
+    "kind": "text",
+    "ns": 11332189,
+    "rss": 640,
+    "task": "N",
+    "variant": "f2dee974b995"
+  },
+  {
+    "kind": "binary",
+    "ns": 13459221,
+    "rss": 640,
+    "task": "N",
+    "variant": "f2dee974b995"
+  },
+  {
+    "kind": "text",
+    "ns": 10700554,
+    "rss": 640,
+    "task": "N",
+    "variant": "d88ab9c83a23"
+  },
+  {
+    "kind": "binary",
+    "ns": 14492843,
+    "rss": 640,
+    "task": "N",
+    "variant": "d88ab9c83a23"
+  },
+  {
+    "kind": "text",
+    "ns": 16446259,
+    "rss": 640,
+    "task": "N",
+    "variant": "1d327eb962c6"
+  },
+  {
+    "kind": "binary",
+    "ns": 15552614,
+    "rss": 640,
+    "task": "N",
+    "variant": "1d327eb962c6"
+  },
+  {
+    "kind": "text",
+    "ns": 13939278,
+    "rss": 640,
+    "task": "N",
+    "variant": "wide"
+  },
+  {
+    "kind": "binary",
+    "ns": 15985658,
+    "rss": 640,
+    "task": "N",
+    "variant": "wide"
+  },
+  {
+    "kind": "text",
+    "ns": 10291807,
+    "rss": 512,
+    "task": "N",
+    "variant": "byte"
+  },
+  {
+    "kind": "binary",
+    "ns": 10492771,
+    "rss": 512,
+    "task": "N",
+    "variant": "byte"
+  }
+]
