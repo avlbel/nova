@@ -23,7 +23,7 @@ def bounds(exe, code, paths, cc, san):
         if n == 0:
             result(exe, paths, 1, stderr=b"example: empty stack\n")
         if n == 5:
-            result(exe, paths, -signal.SIGABRT, stderr=b"77:5: Nova trap: stack capacity\n")
+            result(exe, paths, -signal.SIGABRT, stderr=b"67:5: Nova trap: stack capacity\n")
         if n == 6:
             result(exe, paths, stdout=b"3\n-\n-\n")
     mark = b"S_State state = fn_start();"
