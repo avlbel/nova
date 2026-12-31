@@ -14,6 +14,12 @@ BUILD = LAB / "build.sh"
 
 
 class Advice(unittest.TestCase):
+    def test_pairs(self):
+        p = sp.run([sys.executable, "-EBS", "timing.py", "results"], cwd=LAB,
+                   capture_output=True, timeout=15, check=True)
+        self.assertEqual(p.stdout, (LAB / "report.txt").read_bytes())
+        self.assertEqual(p.stderr, b"")
+
     def test_mask_positions(self):
         p = sp.run([sys.executable, "-EBS", "-c", """
 from masks import module, changed, sha256

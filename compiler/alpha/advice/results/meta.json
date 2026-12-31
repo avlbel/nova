@@ -1,0 +1,181 @@
+{
+  "affinity": [
+    0
+  ],
+  "binutils": "GNU size (GNU Binutils for Debian) 2.44",
+  "cc": "cc (Debian 14.2.0-19) 14.2.0",
+  "clang": "Debian clang version 19.1.7 (3+b1)",
+  "clang_build": {
+    "elapsed": [
+      {
+        "A": 7970155954,
+        "B": 11048044162
+      },
+      {
+        "A": 5959412519,
+        "B": 10226481061
+      }
+    ],
+    "files": {
+      "A": [
+        "8837456e8705c930e79a24c300592eed79a6233049ee2d8c66ebc3a07555fa18",
+        118128,
+        88436
+      ],
+      "B": [
+        "a705c159bca6f96da94c2ae2681d9cd237ef95c974dca00366ecbf8d2927bb0f",
+        130728,
+        95060
+      ]
+    }
+  },
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext cpuid_fault vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr arat npt nrip_save tsc_scale vmcb_clean flushbyasid pausefilter pfthreshold v_vmsave_vmload avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm arch_capabilities",
+  "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+  "gcc_build": {
+    "elapsed": [
+      {
+        "A": 10861886854,
+        "B": 12225213168
+      },
+      {
+        "A": 9882069104,
+        "B": 13054043854
+      }
+    ],
+    "files": {
+      "A": [
+        "d76fd469638f164efea1a92c633d5d187f1adbaa9db157bd2206c4766d4b2dac",
+        122776,
+        86850
+      ],
+      "B": [
+        "9325dd0529db1f6ccb321bfd6067b64ba72c5532edc06ed17e4ed8a066e95bd6",
+        127040,
+        92818
+      ]
+    }
+  },
+  "glibc": "glibc 2.41",
+  "kernel": "6.18.64",
+  "machine": "x86_64",
+  "python": "3.12.14",
+  "rss_control": [
+    1408,
+    16768
+  ],
+  "samples": {
+    "02-1.nova": {
+      "A": [
+        "{\"code\":\"E_SYNTAX\",\"reason\":\"left_brace\",\"pos\":\"16:20\",\"span\":[380,382]}\n",
+        26
+      ],
+      "B": [
+        "{\"code\":\"E_SYNTAX\",\"reason\":\"left_brace\",\"pos\":\"16:20\",\"span\":[380,382]}\n",
+        26
+      ],
+      "input": [
+        826,
+        "6130bd9a18b0d2a6d36e5e399bb42cff559426ecbbe382171fc14472e96bc45f"
+      ]
+    },
+    "08-0": {
+      "A": [
+        "{\"code\":\"B4_PROFILE\",\"reason\":\"body\",\"pos\":\"39:4\",\"span\":[876,882]}\n",
+        23
+      ],
+      "B": [
+        "{\"code\":\"B4_PROFILE\",\"reason\":\"body\",\"pos\":\"39:4\",\"span\":[876,882],\"suggest\":{\"insert\":\"&mut \",\"at\":[947,990,1033],\"checked\":true}}\n",
+        43
+      ],
+      "input": [
+        1070,
+        "898e79817e95a1009d5ec4f0578bbdbbc3487cf5ff9a54cad860401c394389b1"
+      ]
+    },
+    "12-0": {
+      "A": [
+        "{\"code\":\"B4_PROFILE\",\"reason\":\"body\",\"pos\":\"39:4\",\"span\":[844,850]}\n",
+        23
+      ],
+      "B": [
+        "{\"code\":\"B4_PROFILE\",\"reason\":\"body\",\"pos\":\"39:4\",\"span\":[844,850],\"suggest\":{\"insert\":\"&mut \",\"at\":[915,958,1001],\"checked\":true}}\n",
+        43
+      ],
+      "input": [
+        1038,
+        "76bf1b7410ee4f0c8481f96617cdf771973f1dbc8b663af72f66a4834bc1ea2b"
+      ]
+    },
+    "bytes-131032": {
+      "A": [
+        "{\"code\":\"B4_PROFILE\",\"reason\":\"body\",\"pos\":\"9:4\",\"span\":[130787,130793]}\n",
+        25
+      ],
+      "B": [
+        "{\"code\":\"B4_PROFILE\",\"reason\":\"body\",\"pos\":\"9:4\",\"span\":[130787,130793],\"suggest\":{\"insert\":\"&mut \",\"at\":[130846,130869,130892,130915,130938,130961,130984,131007],\"checked\":true}}\n",
+        62
+      ],
+      "input": [
+        131032,
+        "71e61227b524e113b4fb3bd91ff57839d4b33b9ad8baecf156d1671e1e204cf6"
+      ]
+    },
+    "last-use": {
+      "A": [
+        "{\"code\":\"B4_PROFILE\",\"reason\":\"body\",\"pos\":\"9:4\",\"span\":[264,270]}\n",
+        23
+      ],
+      "B": [
+        "{\"code\":\"B4_PROFILE\",\"reason\":\"body\",\"pos\":\"9:4\",\"span\":[264,270]}\n",
+        23
+      ],
+      "input": [
+        337,
+        "a01cb02c781b7b199d97938ead6049189c89e89e41f0723ea47658ea27cf3de2"
+      ]
+    },
+    "later-error": {
+      "A": [
+        "{\"code\":\"B4_PROFILE\",\"reason\":\"body\",\"pos\":\"9:4\",\"span\":[264,270]}\n",
+        23
+      ],
+      "B": [
+        "{\"code\":\"B4_PROFILE\",\"reason\":\"body\",\"pos\":\"9:4\",\"span\":[264,270]}\n",
+        23
+      ],
+      "input": [
+        385,
+        "17e543361ff89d281a2876982d14646664109c98da216e673ca477c175b11e01"
+      ]
+    },
+    "subset-111": {
+      "A": [
+        "",
+        0
+      ],
+      "B": [
+        "",
+        0
+      ],
+      "input": [
+        406,
+        "cfc7d2f588f7af2964b85e9ce43ca3af2f22bdfa4d09b5134a0c310eb9c559c3"
+      ]
+    },
+    "wc": {
+      "A": [
+        "",
+        0
+      ],
+      "B": [
+        "",
+        0
+      ],
+      "input": [
+        1088,
+        "71438c75b3ac1994329ede22d54ee58bf3524060015003f5d7488c9dbc586045"
+      ]
+    }
+  }
+}
