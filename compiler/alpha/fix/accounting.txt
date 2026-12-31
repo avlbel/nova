@@ -1,0 +1,16 @@
+task.py 1576
+prepare.py 884
+truth.py 514
+invitation 85 final 2
+N source 232 repaired 234 card 243
+W source 345 repaired 351 card 238
+group mode total read_cost without_reads_per_success
+N body 3568 1114 409.00
+N move 3694 1114 430.00
+N hint 2484 0 414.00
+W body 4283 1901 397.00
+W move 3394 850 424.00
+W hint 2514 0 419.00
+all body 7851 3015 403.00
+all move 7088 1964 427.00
+all hint 4998 0 416.50

@@ -1,0 +1,9 @@
+{"controls": [["fault", "use"], ["unused", "unused"], ["called", "called"], ["array", "use"], ["loan", "use"], ["element", "use"], ["pass", "use"], ["reborrow", "use"], ["dead", "use"], ["sum", "use"], ["index", "use"], ["push", "use"], ["var", "use"], ["nested", "use"], ["renamed", "bytes"], ["same-field", "bytes"], ["constant", "bytes"], ["typed", "bytes"], ["syntax", ["E_SYNTAX", "EOF: E_SYNTAX: expected name"]], ["signature", ["E_STREAM", "13:1: E_STREAM: expected fn feed(State, &Array<usize>, &mut Array<usize>) -> State"]], ["type", ["E_TYPE", "17:23: E_TYPE: expected bool, got usize"]], ["bad-use", ["E_MUT", "17:9: E_MUT: immutable destination"]], ["competing", ["E_TYPE", "17:23: E_TYPE: expected bool, got usize"]]]}
+{"action": "plain", "builds": 12, "cases": 192, "empty": 0, "label": "normal", "mode": "plain"}
+{"action": "use", "builds": 12, "cases": 192, "empty": 0, "label": "normal", "mode": "bytes"}
+{"action": "plain", "builds": 12, "cases": 192, "empty": 0, "label": "indexed", "mode": "plain"}
+{"action": "bytes", "builds": 12, "cases": 192, "empty": 0, "label": "indexed", "mode": "bytes"}
+{"action": "plain", "builds": 12, "cases": 324, "empty": 8, "label": "W", "mode": "plain"}
+{"action": "bytes", "builds": 12, "cases": 324, "empty": 8, "label": "W", "mode": "bytes"}
+{"action": "plain", "builds": 12, "cases": 316, "empty": 0, "label": "R", "mode": "plain"}
+{"action": "bytes", "builds": 12, "cases": 316, "empty": 0, "label": "R", "mode": "bytes"}

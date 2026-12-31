@@ -1,0 +1,1206 @@
+[
+  {
+    "kind": "text",
+    "ns": 33031650,
+    "rss": 512,
+    "task": "S",
+    "variant": "safe"
+  },
+  {
+    "kind": "binary",
+    "ns": 32403074,
+    "rss": 512,
+    "task": "S",
+    "variant": "safe"
+  },
+  {
+    "kind": "text",
+    "ns": 38691428,
+    "rss": 640,
+    "task": "U",
+    "variant": "957311815d57-plain"
+  },
+  {
+    "kind": "binary",
+    "ns": 59289652,
+    "rss": 640,
+    "task": "U",
+    "variant": "957311815d57-plain"
+  },
+  {
+    "kind": "text",
+    "ns": 45209073,
+    "rss": 640,
+    "task": "U",
+    "variant": "238e610d8bee-plain"
+  },
+  {
+    "kind": "binary",
+    "ns": 38448009,
+    "rss": 640,
+    "task": "U",
+    "variant": "238e610d8bee-plain"
+  },
+  {
+    "kind": "text",
+    "ns": 16353682,
+    "rss": 512,
+    "task": "U",
+    "variant": "goose8"
+  },
+  {
+    "kind": "binary",
+    "ns": 33287818,
+    "rss": 512,
+    "task": "U",
+    "variant": "goose8"
+  },
+  {
+    "kind": "text",
+    "ns": 26709029,
+    "rss": 640,
+    "task": "R",
+    "variant": "goose8"
+  },
+  {
+    "kind": "binary",
+    "ns": 25350545,
+    "rss": 512,
+    "task": "R",
+    "variant": "goose8"
+  },
+  {
+    "kind": "text",
+    "ns": 34197158,
+    "rss": 512,
+    "task": "U",
+    "variant": "safe"
+  },
+  {
+    "kind": "binary",
+    "ns": 38226614,
+    "rss": 512,
+    "task": "U",
+    "variant": "safe"
+  },
+  {
+    "kind": "text",
+    "ns": 44355387,
+    "rss": 640,
+    "task": "S",
+    "variant": "dd8e45f5cd61-plain"
+  },
+  {
+    "kind": "binary",
+    "ns": 85223558,
+    "rss": 640,
+    "task": "S",
+    "variant": "dd8e45f5cd61-plain"
+  },
+  {
+    "kind": "text",
+    "ns": 170107596,
+    "rss": 512,
+    "task": "S",
+    "variant": "byte"
+  },
+  {
+    "kind": "binary",
+    "ns": 31985137,
+    "rss": 640,
+    "task": "S",
+    "variant": "byte"
+  },
+  {
+    "kind": "text",
+    "ns": 33503869,
+    "rss": 640,
+    "task": "S",
+    "variant": "638278f5690b-bytes"
+  },
+  {
+    "kind": "binary",
+    "ns": 62129693,
+    "rss": 640,
+    "task": "S",
+    "variant": "638278f5690b-bytes"
+  },
+  {
+    "kind": "text",
+    "ns": 15716212,
+    "rss": 512,
+    "task": "S",
+    "variant": "cpp"
+  },
+  {
+    "kind": "binary",
+    "ns": 28081325,
+    "rss": 512,
+    "task": "S",
+    "variant": "cpp"
+  },
+  {
+    "kind": "text",
+    "ns": 39016725,
+    "rss": 640,
+    "task": "U",
+    "variant": "ed452242e046-plain"
+  },
+  {
+    "kind": "binary",
+    "ns": 41070297,
+    "rss": 640,
+    "task": "U",
+    "variant": "ed452242e046-plain"
+  },
+  {
+    "kind": "text",
+    "ns": 10516010,
+    "rss": 640,
+    "task": "N",
+    "variant": "b006a7bd5e91-plain"
+  },
+  {
+    "kind": "binary",
+    "ns": 17329890,
+    "rss": 640,
+    "task": "N",
+    "variant": "b006a7bd5e91-plain"
+  },
+  {
+    "kind": "text",
+    "ns": 24723866,
+    "rss": 644,
+    "task": "U",
+    "variant": "blood"
+  },
+  {
+    "kind": "binary",
+    "ns": 35975739,
+    "rss": 640,
+    "task": "U",
+    "variant": "blood"
+  },
+  {
+    "kind": "text",
+    "ns": 28043919,
+    "rss": 640,
+    "task": "W",
+    "variant": "wide"
+  },
+  {
+    "kind": "binary",
+    "ns": 22562124,
+    "rss": 640,
+    "task": "W",
+    "variant": "wide"
+  },
+  {
+    "kind": "text",
+    "ns": 31986163,
+    "rss": 512,
+    "task": "N",
+    "variant": "goose8"
+  },
+  {
+    "kind": "binary",
+    "ns": 16170595,
+    "rss": 512,
+    "task": "N",
+    "variant": "goose8"
+  },
+  {
+    "kind": "text",
+    "ns": 42750809,
+    "rss": 640,
+    "task": "S",
+    "variant": "80549ecab577-plain"
+  },
+  {
+    "kind": "binary",
+    "ns": 56321291,
+    "rss": 640,
+    "task": "S",
+    "variant": "80549ecab577-plain"
+  },
+  {
+    "kind": "text",
+    "ns": 20353433,
+    "rss": 512,
+    "task": "S",
+    "variant": "rust"
+  },
+  {
+    "kind": "binary",
+    "ns": 53326519,
+    "rss": 512,
+    "task": "S",
+    "variant": "rust"
+  },
+  {
+    "kind": "text",
+    "ns": 21976820,
+    "rss": 640,
+    "task": "U",
+    "variant": "goose6"
+  },
+  {
+    "kind": "binary",
+    "ns": 29045810,
+    "rss": 640,
+    "task": "U",
+    "variant": "goose6"
+  },
+  {
+    "kind": "text",
+    "ns": 32493711,
+    "rss": 640,
+    "task": "R",
+    "variant": "crlf-bytes"
+  },
+  {
+    "kind": "binary",
+    "ns": 34482870,
+    "rss": 640,
+    "task": "R",
+    "variant": "crlf-bytes"
+  },
+  {
+    "kind": "text",
+    "ns": 27386234,
+    "rss": 1620,
+    "task": "U",
+    "variant": "go"
+  },
+  {
+    "kind": "binary",
+    "ns": 32467271,
+    "rss": 1620,
+    "task": "U",
+    "variant": "go"
+  },
+  {
+    "kind": "text",
+    "ns": 17043466,
+    "rss": 640,
+    "task": "W",
+    "variant": "wc-plain"
+  },
+  {
+    "kind": "binary",
+    "ns": 42259116,
+    "rss": 640,
+    "task": "W",
+    "variant": "wc-plain"
+  },
+  {
+    "kind": "text",
+    "ns": 13658905,
+    "rss": 512,
+    "task": "N",
+    "variant": "blood"
+  },
+  {
+    "kind": "binary",
+    "ns": 13241894,
+    "rss": 640,
+    "task": "N",
+    "variant": "blood"
+  },
+  {
+    "kind": "text",
+    "ns": 19179397,
+    "rss": 512,
+    "task": "W",
+    "variant": "goose8"
+  },
+  {
+    "kind": "binary",
+    "ns": 47012942,
+    "rss": 512,
+    "task": "W",
+    "variant": "goose8"
+  },
+  {
+    "kind": "text",
+    "ns": 75690614,
+    "rss": 640,
+    "task": "U",
+    "variant": "0775d7d421c6-plain"
+  },
+  {
+    "kind": "binary",
+    "ns": 50094715,
+    "rss": 640,
+    "task": "U",
+    "variant": "0775d7d421c6-plain"
+  },
+  {
+    "kind": "text",
+    "ns": 30700077,
+    "rss": 640,
+    "task": "R",
+    "variant": "crlf-plain"
+  },
+  {
+    "kind": "binary",
+    "ns": 46828920,
+    "rss": 640,
+    "task": "R",
+    "variant": "crlf-plain"
+  },
+  {
+    "kind": "text",
+    "ns": 14304111,
+    "rss": 640,
+    "task": "W",
+    "variant": "blood"
+  },
+  {
+    "kind": "binary",
+    "ns": 58187444,
+    "rss": 640,
+    "task": "W",
+    "variant": "blood"
+  },
+  {
+    "kind": "text",
+    "ns": 9756967,
+    "rss": 512,
+    "task": "N",
+    "variant": "rust"
+  },
+  {
+    "kind": "binary",
+    "ns": 8194327,
+    "rss": 512,
+    "task": "N",
+    "variant": "rust"
+  },
+  {
+    "kind": "text",
+    "ns": 7861504,
+    "rss": 512,
+    "task": "N",
+    "variant": "733e654dab25-bytes"
+  },
+  {
+    "kind": "binary",
+    "ns": 13792197,
+    "rss": 512,
+    "task": "N",
+    "variant": "733e654dab25-bytes"
+  },
+  {
+    "kind": "text",
+    "ns": 23454695,
+    "rss": 512,
+    "task": "S",
+    "variant": "fast"
+  },
+  {
+    "kind": "binary",
+    "ns": 32726993,
+    "rss": 512,
+    "task": "S",
+    "variant": "fast"
+  },
+  {
+    "kind": "text",
+    "ns": 10055654,
+    "rss": 640,
+    "task": "N",
+    "variant": "1e9b79e16da6-plain"
+  },
+  {
+    "kind": "binary",
+    "ns": 14699039,
+    "rss": 640,
+    "task": "N",
+    "variant": "1e9b79e16da6-plain"
+  },
+  {
+    "kind": "text",
+    "ns": 23695419,
+    "rss": 1620,
+    "task": "S",
+    "variant": "go"
+  },
+  {
+    "kind": "binary",
+    "ns": 55604707,
+    "rss": 1620,
+    "task": "S",
+    "variant": "go"
+  },
+  {
+    "kind": "text",
+    "ns": 21012585,
+    "rss": 512,
+    "task": "S",
+    "variant": "goose8"
+  },
+  {
+    "kind": "binary",
+    "ns": 41979422,
+    "rss": 512,
+    "task": "S",
+    "variant": "goose8"
+  },
+  {
+    "kind": "text",
+    "ns": 63078278,
+    "rss": 640,
+    "task": "U",
+    "variant": "4d045fcc3ce6-plain"
+  },
+  {
+    "kind": "binary",
+    "ns": 67070774,
+    "rss": 640,
+    "task": "U",
+    "variant": "4d045fcc3ce6-plain"
+  },
+  {
+    "kind": "text",
+    "ns": 287927471,
+    "rss": 512,
+    "task": "U",
+    "variant": "fast"
+  },
+  {
+    "kind": "binary",
+    "ns": 25095698,
+    "rss": 512,
+    "task": "U",
+    "variant": "fast"
+  },
+  {
+    "kind": "text",
+    "ns": 22679212,
+    "rss": 640,
+    "task": "W",
+    "variant": "wc-bytes"
+  },
+  {
+    "kind": "binary",
+    "ns": 31440788,
+    "rss": 640,
+    "task": "W",
+    "variant": "wc-bytes"
+  },
+  {
+    "kind": "text",
+    "ns": 7335808,
+    "rss": 512,
+    "task": "N",
+    "variant": "fast"
+  },
+  {
+    "kind": "binary",
+    "ns": 5656999,
+    "rss": 512,
+    "task": "N",
+    "variant": "fast"
+  },
+  {
+    "kind": "text",
+    "ns": 30277813,
+    "rss": 640,
+    "task": "U",
+    "variant": "bba15504905a-plain"
+  },
+  {
+    "kind": "binary",
+    "ns": 54009162,
+    "rss": 640,
+    "task": "U",
+    "variant": "bba15504905a-plain"
+  },
+  {
+    "kind": "text",
+    "ns": 27345523,
+    "rss": 640,
+    "task": "R",
+    "variant": "blood"
+  },
+  {
+    "kind": "binary",
+    "ns": 25568083,
+    "rss": 640,
+    "task": "R",
+    "variant": "blood"
+  },
+  {
+    "kind": "text",
+    "ns": 11772131,
+    "rss": 640,
+    "task": "N",
+    "variant": "263d7a0df126-plain"
+  },
+  {
+    "kind": "binary",
+    "ns": 15994368,
+    "rss": 640,
+    "task": "N",
+    "variant": "263d7a0df126-plain"
+  },
+  {
+    "kind": "text",
+    "ns": 28008095,
+    "rss": 1492,
+    "task": "R",
+    "variant": "go"
+  },
+  {
+    "kind": "binary",
+    "ns": 42117296,
+    "rss": 1620,
+    "task": "R",
+    "variant": "go"
+  },
+  {
+    "kind": "text",
+    "ns": 11990351,
+    "rss": 640,
+    "task": "N",
+    "variant": "wide"
+  },
+  {
+    "kind": "binary",
+    "ns": 12677641,
+    "rss": 640,
+    "task": "N",
+    "variant": "wide"
+  },
+  {
+    "kind": "text",
+    "ns": 23909343,
+    "rss": 640,
+    "task": "S",
+    "variant": "wide"
+  },
+  {
+    "kind": "binary",
+    "ns": 40327683,
+    "rss": 640,
+    "task": "S",
+    "variant": "wide"
+  },
+  {
+    "kind": "text",
+    "ns": 20041271,
+    "rss": 512,
+    "task": "R",
+    "variant": "goose6"
+  },
+  {
+    "kind": "binary",
+    "ns": 24190458,
+    "rss": 512,
+    "task": "R",
+    "variant": "goose6"
+  },
+  {
+    "kind": "text",
+    "ns": 20631564,
+    "rss": 640,
+    "task": "U",
+    "variant": "wide"
+  },
+  {
+    "kind": "binary",
+    "ns": 36448705,
+    "rss": 640,
+    "task": "U",
+    "variant": "wide"
+  },
+  {
+    "kind": "text",
+    "ns": 8727444,
+    "rss": 512,
+    "task": "N",
+    "variant": "byte"
+  },
+  {
+    "kind": "binary",
+    "ns": 10204729,
+    "rss": 512,
+    "task": "N",
+    "variant": "byte"
+  },
+  {
+    "kind": "text",
+    "ns": 14198755,
+    "rss": 512,
+    "task": "U",
+    "variant": "byte"
+  },
+  {
+    "kind": "binary",
+    "ns": 27240833,
+    "rss": 640,
+    "task": "U",
+    "variant": "byte"
+  },
+  {
+    "kind": "text",
+    "ns": 25425287,
+    "rss": 640,
+    "task": "U",
+    "variant": "ed452242e046-bytes"
+  },
+  {
+    "kind": "binary",
+    "ns": 34490792,
+    "rss": 640,
+    "task": "U",
+    "variant": "ed452242e046-bytes"
+  },
+  {
+    "kind": "text",
+    "ns": 7152661,
+    "rss": 512,
+    "task": "N",
+    "variant": "cpp"
+  },
+  {
+    "kind": "binary",
+    "ns": 8136991,
+    "rss": 512,
+    "task": "N",
+    "variant": "cpp"
+  },
+  {
+    "kind": "text",
+    "ns": 14767122,
+    "rss": 512,
+    "task": "W",
+    "variant": "byte"
+  },
+  {
+    "kind": "binary",
+    "ns": 25029427,
+    "rss": 512,
+    "task": "W",
+    "variant": "byte"
+  },
+  {
+    "kind": "text",
+    "ns": 13405927,
+    "rss": 640,
+    "task": "N",
+    "variant": "0135dff9e329-plain"
+  },
+  {
+    "kind": "binary",
+    "ns": 20447295,
+    "rss": 640,
+    "task": "N",
+    "variant": "0135dff9e329-plain"
+  },
+  {
+    "kind": "text",
+    "ns": 31209909,
+    "rss": 640,
+    "task": "U",
+    "variant": "4d045fcc3ce6-bytes"
+  },
+  {
+    "kind": "binary",
+    "ns": 35805702,
+    "rss": 640,
+    "task": "U",
+    "variant": "4d045fcc3ce6-bytes"
+  },
+  {
+    "kind": "text",
+    "ns": 28000864,
+    "rss": 640,
+    "task": "S",
+    "variant": "48fa4ffed034-bytes"
+  },
+  {
+    "kind": "binary",
+    "ns": 48288512,
+    "rss": 640,
+    "task": "S",
+    "variant": "48fa4ffed034-bytes"
+  },
+  {
+    "kind": "text",
+    "ns": 14255378,
+    "rss": 512,
+    "task": "S",
+    "variant": "goose6"
+  },
+  {
+    "kind": "binary",
+    "ns": 28148286,
+    "rss": 512,
+    "task": "S",
+    "variant": "goose6"
+  },
+  {
+    "kind": "text",
+    "ns": 20469248,
+    "rss": 644,
+    "task": "S",
+    "variant": "blood"
+  },
+  {
+    "kind": "binary",
+    "ns": 27659947,
+    "rss": 640,
+    "task": "S",
+    "variant": "blood"
+  },
+  {
+    "kind": "text",
+    "ns": 7944660,
+    "rss": 512,
+    "task": "N",
+    "variant": "safe"
+  },
+  {
+    "kind": "binary",
+    "ns": 9366601,
+    "rss": 512,
+    "task": "N",
+    "variant": "safe"
+  },
+  {
+    "kind": "text",
+    "ns": 11278644,
+    "rss": 512,
+    "task": "R",
+    "variant": "cpp"
+  },
+  {
+    "kind": "binary",
+    "ns": 15427851,
+    "rss": 512,
+    "task": "R",
+    "variant": "cpp"
+  },
+  {
+    "kind": "text",
+    "ns": 17656192,
+    "rss": 512,
+    "task": "W",
+    "variant": "fast"
+  },
+  {
+    "kind": "binary",
+    "ns": 15868599,
+    "rss": 512,
+    "task": "W",
+    "variant": "fast"
+  },
+  {
+    "kind": "text",
+    "ns": 6624933,
+    "rss": 512,
+    "task": "N",
+    "variant": "1e9b79e16da6-bytes"
+  },
+  {
+    "kind": "binary",
+    "ns": 13004545,
+    "rss": 512,
+    "task": "N",
+    "variant": "1e9b79e16da6-bytes"
+  },
+  {
+    "kind": "text",
+    "ns": 16918306,
+    "rss": 512,
+    "task": "R",
+    "variant": "safe"
+  },
+  {
+    "kind": "binary",
+    "ns": 21962007,
+    "rss": 512,
+    "task": "R",
+    "variant": "safe"
+  },
+  {
+    "kind": "text",
+    "ns": 31736025,
+    "rss": 640,
+    "task": "U",
+    "variant": "0775d7d421c6-bytes"
+  },
+  {
+    "kind": "binary",
+    "ns": 44250583,
+    "rss": 640,
+    "task": "U",
+    "variant": "0775d7d421c6-bytes"
+  },
+  {
+    "kind": "text",
+    "ns": 21367779,
+    "rss": 512,
+    "task": "U",
+    "variant": "rust"
+  },
+  {
+    "kind": "binary",
+    "ns": 32729587,
+    "rss": 512,
+    "task": "U",
+    "variant": "rust"
+  },
+  {
+    "kind": "text",
+    "ns": 7455709,
+    "rss": 640,
+    "task": "N",
+    "variant": "263d7a0df126-bytes"
+  },
+  {
+    "kind": "binary",
+    "ns": 13747269,
+    "rss": 512,
+    "task": "N",
+    "variant": "263d7a0df126-bytes"
+  },
+  {
+    "kind": "text",
+    "ns": 39986863,
+    "rss": 640,
+    "task": "U",
+    "variant": "957311815d57-bytes"
+  },
+  {
+    "kind": "binary",
+    "ns": 48076336,
+    "rss": 640,
+    "task": "U",
+    "variant": "957311815d57-bytes"
+  },
+  {
+    "kind": "text",
+    "ns": 22835289,
+    "rss": 512,
+    "task": "W",
+    "variant": "goose6"
+  },
+  {
+    "kind": "binary",
+    "ns": 46623939,
+    "rss": 512,
+    "task": "W",
+    "variant": "goose6"
+  },
+  {
+    "kind": "text",
+    "ns": 39752287,
+    "rss": 640,
+    "task": "S",
+    "variant": "638278f5690b-plain"
+  },
+  {
+    "kind": "binary",
+    "ns": 57377709,
+    "rss": 640,
+    "task": "S",
+    "variant": "638278f5690b-plain"
+  },
+  {
+    "kind": "text",
+    "ns": 9743821,
+    "rss": 640,
+    "task": "N",
+    "variant": "b006a7bd5e91-bytes"
+  },
+  {
+    "kind": "binary",
+    "ns": 15872179,
+    "rss": 512,
+    "task": "N",
+    "variant": "b006a7bd5e91-bytes"
+  },
+  {
+    "kind": "text",
+    "ns": 31564005,
+    "rss": 640,
+    "task": "U",
+    "variant": "238e610d8bee-bytes"
+  },
+  {
+    "kind": "binary",
+    "ns": 146587952,
+    "rss": 640,
+    "task": "U",
+    "variant": "238e610d8bee-bytes"
+  },
+  {
+    "kind": "text",
+    "ns": 27390490,
+    "rss": 512,
+    "task": "W",
+    "variant": "rust"
+  },
+  {
+    "kind": "binary",
+    "ns": 45362060,
+    "rss": 512,
+    "task": "W",
+    "variant": "rust"
+  },
+  {
+    "kind": "text",
+    "ns": 57667748,
+    "rss": 640,
+    "task": "U",
+    "variant": "bba15504905a-bytes"
+  },
+  {
+    "kind": "binary",
+    "ns": 77716850,
+    "rss": 640,
+    "task": "U",
+    "variant": "bba15504905a-bytes"
+  },
+  {
+    "kind": "text",
+    "ns": 21228672,
+    "rss": 512,
+    "task": "R",
+    "variant": "byte"
+  },
+  {
+    "kind": "binary",
+    "ns": 30496580,
+    "rss": 512,
+    "task": "R",
+    "variant": "byte"
+  },
+  {
+    "kind": "text",
+    "ns": 12243765,
+    "rss": 512,
+    "task": "N",
+    "variant": "goose6"
+  },
+  {
+    "kind": "binary",
+    "ns": 13457651,
+    "rss": 512,
+    "task": "N",
+    "variant": "goose6"
+  },
+  {
+    "kind": "text",
+    "ns": 8628054,
+    "rss": 640,
+    "task": "N",
+    "variant": "0135dff9e329-bytes"
+  },
+  {
+    "kind": "binary",
+    "ns": 25392848,
+    "rss": 512,
+    "task": "N",
+    "variant": "0135dff9e329-bytes"
+  },
+  {
+    "kind": "text",
+    "ns": 16793383,
+    "rss": 1656,
+    "task": "N",
+    "variant": "go"
+  },
+  {
+    "kind": "binary",
+    "ns": 37871266,
+    "rss": 1656,
+    "task": "N",
+    "variant": "go"
+  },
+  {
+    "kind": "text",
+    "ns": 56306984,
+    "rss": 512,
+    "task": "U",
+    "variant": "cpp"
+  },
+  {
+    "kind": "binary",
+    "ns": 29257785,
+    "rss": 512,
+    "task": "U",
+    "variant": "cpp"
+  },
+  {
+    "kind": "text",
+    "ns": 22256433,
+    "rss": 512,
+    "task": "R",
+    "variant": "rust"
+  },
+  {
+    "kind": "binary",
+    "ns": 25917011,
+    "rss": 640,
+    "task": "R",
+    "variant": "rust"
+  },
+  {
+    "kind": "text",
+    "ns": 27991099,
+    "rss": 640,
+    "task": "S",
+    "variant": "80549ecab577-bytes"
+  },
+  {
+    "kind": "binary",
+    "ns": 43553003,
+    "rss": 640,
+    "task": "S",
+    "variant": "80549ecab577-bytes"
+  },
+  {
+    "kind": "text",
+    "ns": 12055129,
+    "rss": 640,
+    "task": "N",
+    "variant": "b63e4ed5ce78-plain"
+  },
+  {
+    "kind": "binary",
+    "ns": 19099686,
+    "rss": 640,
+    "task": "N",
+    "variant": "b63e4ed5ce78-plain"
+  },
+  {
+    "kind": "text",
+    "ns": 34393394,
+    "rss": 640,
+    "task": "S",
+    "variant": "48fa4ffed034-plain"
+  },
+  {
+    "kind": "binary",
+    "ns": 46815479,
+    "rss": 640,
+    "task": "S",
+    "variant": "48fa4ffed034-plain"
+  },
+  {
+    "kind": "text",
+    "ns": 28355761,
+    "rss": 640,
+    "task": "S",
+    "variant": "dd8e45f5cd61-bytes"
+  },
+  {
+    "kind": "binary",
+    "ns": 43318057,
+    "rss": 640,
+    "task": "S",
+    "variant": "dd8e45f5cd61-bytes"
+  },
+  {
+    "kind": "text",
+    "ns": 23995634,
+    "rss": 1656,
+    "task": "W",
+    "variant": "go"
+  },
+  {
+    "kind": "binary",
+    "ns": 39817301,
+    "rss": 1656,
+    "task": "W",
+    "variant": "go"
+  },
+  {
+    "kind": "text",
+    "ns": 7449831,
+    "rss": 512,
+    "task": "N",
+    "variant": "b63e4ed5ce78-bytes"
+  },
+  {
+    "kind": "binary",
+    "ns": 16033137,
+    "rss": 512,
+    "task": "N",
+    "variant": "b63e4ed5ce78-bytes"
+  },
+  {
+    "kind": "text",
+    "ns": 11729827,
+    "rss": 640,
+    "task": "N",
+    "variant": "733e654dab25-plain"
+  },
+  {
+    "kind": "binary",
+    "ns": 20498944,
+    "rss": 640,
+    "task": "N",
+    "variant": "733e654dab25-plain"
+  },
+  {
+    "kind": "text",
+    "ns": 15442403,
+    "rss": 512,
+    "task": "W",
+    "variant": "cpp"
+  },
+  {
+    "kind": "binary",
+    "ns": 14478695,
+    "rss": 512,
+    "task": "W",
+    "variant": "cpp"
+  },
+  {
+    "kind": "text",
+    "ns": 20293093,
+    "rss": 512,
+    "task": "R",
+    "variant": "fast"
+  },
+  {
+    "kind": "binary",
+    "ns": 21453998,
+    "rss": 512,
+    "task": "R",
+    "variant": "fast"
+  },
+  {
+    "kind": "text",
+    "ns": 25831201,
+    "rss": 640,
+    "task": "R",
+    "variant": "wide"
+  },
+  {
+    "kind": "binary",
+    "ns": 21958291,
+    "rss": 640,
+    "task": "R",
+    "variant": "wide"
+  },
+  {
+    "kind": "text",
+    "ns": 16269895,
+    "rss": 512,
+    "task": "W",
+    "variant": "safe"
+  },
+  {
+    "kind": "binary",
+    "ns": 19352179,
+    "rss": 512,
+    "task": "W",
+    "variant": "safe"
+  }
+]
