@@ -1,0 +1,41 @@
+// Called once, at the first non-scalar member. The parser orders headers
+// by their declaration token. A nominal atom is the name token plus five.
+fn bounded_members(heads: &Array<Header>, types: &Array<Declared>, h: usize) -> bool {
+    let outer = heads[h]
+    var i = outer.first
+    var cells: usize = 0
+    while i < outer.after {
+        let t = types[i]
+        if t.form != 0 || t.atom == 0 || t.atom == 4 { return false }
+        if t.atom < 4 {
+            cells = cells + 1
+        } else {
+            let at = t.atom - 5
+            var lo: usize = 0
+            var hi = h
+            while lo < hi {
+                let mid = lo + (hi - lo) / 2
+                if heads[mid].name < at {
+                    lo = mid + 1
+                } else {
+                    hi = mid
+                }
+            }
+            if lo >= h { return false }
+            let inner = heads[lo]
+            if inner.name != at || inner.body != 0 { return false }
+            var j = inner.first
+            if j == inner.after { cells = cells + 1 }
+            while j < inner.after {
+                let item = types[j]
+                if item.form != 0 || item.atom == 0 || item.atom > 3 { return false }
+                if cells >= 128 { return false }
+                cells = cells + 1
+                j = j + 1
+            }
+        }
+        if cells > 128 { return false }
+        i = i + 1
+    }
+    return true
+}
