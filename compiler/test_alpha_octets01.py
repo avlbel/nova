@@ -9,6 +9,11 @@ LAB = Path(__file__).resolve().parent / "alpha/octets"
 
 
 class ByteStreams(unittest.TestCase):
+    def test_receipts(self):
+        for arg, file in (("--report", "report.txt"), ("--csv", "medians.csv")):
+            actual = self.execute("compare.py", "results", arg)
+            self.assertEqual(actual, (LAB / file).read_bytes())
+
     def execute(self, *args):
         return sp.run([sys.executable, "-EBS", *args], cwd=LAB,
                       capture_output=True, timeout=30, check=True).stdout
