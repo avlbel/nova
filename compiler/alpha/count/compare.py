@@ -4,7 +4,10 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 
-from preflight import C, CONFIG, HERE, SOURCES, TARGETS
+from collections import Counter
+
+from candidate import generate
+from preflight import C, CONFIG, HERE, LAB, SOURCES, TARGETS, NEIGHBORS, edge_cases
 from measure import balanced, digest, KINDS, manual, run, series
 
 SEEDS = (31122, 31123)
@@ -16,7 +19,9 @@ def keys():
              for key, modes in TARGETS.items() for mode in modes])
 
 
-def tested():
+def tested(*, live=False):
+    frozen = {(r["task"], r["variant"]): r["sha256"]
+              for r in map(json.loads, (LAB / "verified.jsonl").read_text().splitlines())}
     rows = (HERE / "tested.jsonl").read_text().splitlines()
     hashes = {}
     for raw in rows:
@@ -25,16 +30,32 @@ def tested():
         assert pair not in hashes
         hashes[pair] = row["sha256"]
         if pair[1] in C:
-            assert row["full"] == 358
+            assert row["full"] == 358 and row["sha256"] == frozen[pair]
             continue
         src, mode = pair[1].split("-")
         assert digest(SOURCES[src].read_bytes()) == row["source"]
+        if src == "wc" and mode == "plain":
+            assert row["sha256"] == frozen["W", "nova"]
+        if live:
+            comp, unit = generate(SOURCES[src].read_text(), mode)
+            assert digest(unit) == row["c11"] and [list(t) for t in comp.effects] == row["effects"]
+        expected = []
+        if src == "wc" and mode in ("logic", "both"):
+            expected.extend([["feed", "&&", "19:33"], ["feed", "||", "19:21"],
+                             ["feed", "&&", "20:12"]])
+        if mode in ("update", "both"):
+            sites = ["18:32", "20:44"] if src == "wc" else [NEIGHBORS[src][2]]
+            expected.extend(["feed", "increment", pos] for pos in sites)
+        assert row["effects"] == expected
+        counts = Counter(reply[2].decode().split(": Nova")[0] or "ok"
+                         for _, _, reply in edge_cases(src))
+        if src == "wc":
+            counts["stack"] += 1
         checks = row["checks"]
         assert [(x["cc"], x["san"]) for x in checks] == CONFIG
         for item in checks:
             assert item["streams"] == (112 if item["san"] else 358)
-            assert sum(item["edges"].values()) == (325 if src == "wc" else 72)
-            assert item["edges"]["ok"] > 0 and len(item["edges"]) == (5 if src == "wc" else 2)
+            assert item["edges"] == dict(counts)
     assert set(hashes) == set(keys())
     return hashes
 
@@ -74,4 +95,4 @@ if __name__ == "__main__":
     ids = keys()
     with TemporaryDirectory() as work:
         series(Path(work), Path(sys.argv[1]), ids, make, seeds=SEEDS,
-               families={v: v for _, v in ids}, verified=tested(), assign=schedule)
+               families={v: v for _, v in ids}, verified=tested(live=True), assign=schedule)

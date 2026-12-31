@@ -55,6 +55,15 @@ fn add(s: &mut Meter, a: bool) {
     "fn inc(a: bool) -> usize {\nvar n: usize = 0\nif a { n = n + 1 }\nreturn n\n}",
 )
 INVALID = (
+    loop("if ok { n = n + 1 }\nreturn take(r)",
+         counter="var n: usize = 0\nlet r = &n",
+         prefix="fn take(r:&usize)->usize { return 0 }\n"),
+    """fn take(r:&mut Array<usize>) {}
+fn run(r:&mut Array<usize>) {
+    take(r)
+    take(r)
+}
+""",
     loop("if ok { n = n + 1 }", "let n: usize = 0"),
     loop("if n { n = n + 1 }"),
     loop("if ok { n = n + 1 }", "var n: bool = true"),
