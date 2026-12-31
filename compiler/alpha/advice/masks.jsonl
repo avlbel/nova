@@ -1,0 +1,3 @@
+{"cases": 512, "cc": "gcc", "check": 122776, "generated": 316660, "nova": 111944, "suggest": 127040}
+{"cases": 512, "cc": "clang", "check": 118128, "generated": 316660, "nova": 111944, "suggest": 130728}
+{"bytes": 3213, "edits": 1024, "proposals": 255, "repaired": "4b3a7437b5a923c344bbc9f0aced4bd3c726058499f52855619cc4e7d14470e2", "unchanged": 257}
