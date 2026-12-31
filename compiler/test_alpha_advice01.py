@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 import shutil
 import subprocess as sp
+import sys
 from tempfile import TemporaryDirectory
 import unittest
 
@@ -13,6 +14,32 @@ BUILD = LAB / "build.sh"
 
 
 class Advice(unittest.TestCase):
+    def test_mask_positions(self):
+        p = sp.run([sys.executable, "-EBS", "-c", """
+from masks import module, changed, sha256
+from samples import fixtures
+import json
+from pathlib import Path
+src, empty = module(255)
+record = json.loads(Path("masks.jsonl").read_text().splitlines()[-1])
+assert not empty and record["repaired"] == sha256(src).hexdigest()
+assert record["bytes"] == len(src)
+edits = 0
+for mask in range(256):
+    text, offsets = module(mask)
+    assert changed(text, offsets) == src
+    assert len(offsets) == 8 - mask.bit_count()
+    edits += len(offsets)
+assert edits == record["edits"] == 1024
+audit = json.loads(Path("audit.jsonl").read_text().splitlines()[0])
+samples = list(fixtures())
+assert len(samples) == audit["modules"] == 291
+assert len({s[1] for s in samples}) == audit["unique"]
+assert sum(bool(s[2]) for s in samples) == audit["advice"]
+assert sum(len(s[2]) for s in samples) == audit["edits"]
+"""], cwd=LAB, capture_output=True, timeout=15)
+        self.assertEqual((p.returncode, p.stdout, p.stderr), (0, b"", b""))
+
     def test_existing(self):
         with TemporaryDirectory() as temp:
             path = Path(temp)
