@@ -1,0 +1,10 @@
+compare.nova 668
+../library/decimal.nova 71
+files.h 890
+example.py 2034
+case hex_bytes hex_tokens answer_bytes answer_tokens
+D 15 10 12 9
+T 15 11 12 9
+tie 15 15 6 4
+large 393223 223832 18 10
+neither 393225 223834 24 15
