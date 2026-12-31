@@ -38,8 +38,7 @@ def bounds(exe, code, paths, cc, san):
     return 5
 
 
-def generated(cli, kits, root):
-    src = source(ROOT)
+def generated(cli, kits, root, src):
     path = root / "input.nova"
     path.write_bytes(src)
     args = [cli, "--library", path]
@@ -58,14 +57,14 @@ def generated(cli, kits, root):
     yield "candidate", codes[0] + host
 
 
-def exercise(cli, stream, kits, root):
+def exercise(cli, stream, kits, root, src=None):
     exe = root / "probe"
     paths = tuple(root / name for name in ("want", "a", "b"))
     records = list(evidence(root, stream))
     assert len(records) == 716
     samples = list(cases())
     large = [(d, d, d[:-1]) for _, d in variants()]
-    for name, code in generated(cli, kits, root):
+    for name, code in generated(cli, kits, root, source(ROOT) if src is None else src):
         for cc in ("gcc", "clang"):
             for san in (False, True):
                 build(exe, code, cc, san)
