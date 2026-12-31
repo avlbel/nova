@@ -1,0 +1,16 @@
+{"task": "D", "kit": "A4", "cc": "gcc", "input": "text", "ns": 28419537, "rss": 640, "sensor": [1408, 16768], "elf": "ed2a08230d181f3c88838da0ff725747bb7e90b34abb41f49380effd72f2dc88"}
+{"task": "D", "kit": "A4", "cc": "gcc", "input": "binary", "ns": 9598707, "rss": 640, "sensor": [1408, 16768], "elf": "ed2a08230d181f3c88838da0ff725747bb7e90b34abb41f49380effd72f2dc88"}
+{"task": "D", "kit": "A4", "cc": "clang", "input": "text", "ns": 15352911, "rss": 640, "sensor": [1408, 16768], "elf": "1e05f56dd3336d4c8e382c199c13af67b00d6ed56f6bc4a8b48845023b25485a"}
+{"task": "D", "kit": "A4", "cc": "clang", "input": "binary", "ns": 21631120, "rss": 640, "sensor": [1408, 16768], "elf": "1e05f56dd3336d4c8e382c199c13af67b00d6ed56f6bc4a8b48845023b25485a"}
+{"task": "D", "kit": "A3", "cc": "gcc", "input": "text", "ns": 15879701, "rss": 640, "sensor": [1408, 16768], "elf": "e39b39ef1a33e6ead32e014d4153656604c58ca5c1fa3a5c851e840349f4f2a7"}
+{"task": "D", "kit": "A3", "cc": "gcc", "input": "binary", "ns": 25368687, "rss": 640, "sensor": [1408, 16768], "elf": "e39b39ef1a33e6ead32e014d4153656604c58ca5c1fa3a5c851e840349f4f2a7"}
+{"task": "D", "kit": "A3", "cc": "clang", "input": "text", "ns": 27454989, "rss": 640, "sensor": [1408, 16768], "elf": "d216a5d98badf72d1c99deb11fd76d0a528c22bd31f14b15e989ff106f28c764"}
+{"task": "D", "kit": "A3", "cc": "clang", "input": "binary", "ns": 14205878, "rss": 640, "sensor": [1408, 16768], "elf": "d216a5d98badf72d1c99deb11fd76d0a528c22bd31f14b15e989ff106f28c764"}
+{"task": "T", "kit": "A4", "cc": "gcc", "input": "text", "ns": 19531478, "rss": 640, "sensor": [1408, 16768], "elf": "c57cb10d745d389c2fccfed4ccfb6b846fec3c948e83d3bb593627f53f9c33a4"}
+{"task": "T", "kit": "A4", "cc": "gcc", "input": "binary", "ns": 14721001, "rss": 640, "sensor": [1408, 16768], "elf": "c57cb10d745d389c2fccfed4ccfb6b846fec3c948e83d3bb593627f53f9c33a4"}
+{"task": "T", "kit": "A4", "cc": "clang", "input": "text", "ns": 15850172, "rss": 640, "sensor": [1408, 16768], "elf": "6afb4faa422dc1d22262b77a8ae20c0dc2aa9964b7d255d6485018d3a53956fb"}
+{"task": "T", "kit": "A4", "cc": "clang", "input": "binary", "ns": 13886526, "rss": 640, "sensor": [1408, 16768], "elf": "6afb4faa422dc1d22262b77a8ae20c0dc2aa9964b7d255d6485018d3a53956fb"}
+{"task": "T", "kit": "A3", "cc": "gcc", "input": "text", "ns": 22069470, "rss": 640, "sensor": [1408, 16768], "elf": "d5ea0605f66e52cd061b58505c1d4f8598a6de75b0b57e09d65b7763b1481a3e"}
+{"task": "T", "kit": "A3", "cc": "gcc", "input": "binary", "ns": 22371741, "rss": 640, "sensor": [1408, 16768], "elf": "d5ea0605f66e52cd061b58505c1d4f8598a6de75b0b57e09d65b7763b1481a3e"}
+{"task": "T", "kit": "A3", "cc": "clang", "input": "text", "ns": 17756337, "rss": 640, "sensor": [1408, 16768], "elf": "ff998130b23d620c98176db6697009e8c900347e04a9282fe257bc38c46cec85"}
+{"task": "T", "kit": "A3", "cc": "clang", "input": "binary", "ns": 17116139, "rss": 640, "sensor": [1408, 16768], "elf": "ff998130b23d620c98176db6697009e8c900347e04a9282fe257bc38c46cec85"}
