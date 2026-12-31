@@ -1,0 +1,22 @@
+N hand seats 6 first 6 last 6 unique 6 attached 0 callers 0 all_calls 0 errors 0
+totals input=3564 output=1516 card=3006 commands=12 extra_in=0 extra_out=0 cost 5080 per_correct 846.6666666666666
+median_ms 23.83 7573.236
+N library seats 6 first 6 last 6 unique 5 attached 6 callers 6 all_calls 6 errors 0
+totals input=3714 output=1232 card=3156 commands=12 extra_in=0 extra_out=0 cost 4946 per_correct 824.3333333333334
+median_ms 28.247 5813.609
+N percent 2.6378 3% False 10% False
+W hand seats 6 first 4 last 6 unique 6 attached 0 callers 0 all_calls 0 errors 2
+totals input=3804 output=3192 card=3186 commands=14 extra_in=0 extra_out=0 cost 6996 per_correct 1166.0
+median_ms 37.938 11680.863
+W library seats 6 first 6 last 6 unique 3 attached 6 callers 6 all_calls 18 errors 0
+totals input=3894 output=1822 card=3336 commands=12 extra_in=0 extra_out=0 cost 5716 per_correct 952.6666666666666
+median_ms 31.712 7969.823
+W percent 18.2962 3% True 10% True
+all hand seats 12 first 10 last 12 unique 12 attached 0 callers 0 all_calls 0 errors 2
+totals input=7368 output=4708 card=6192 commands=26 extra_in=0 extra_out=0 cost 12076 per_correct 1006.3333333333334
+median_ms 27.731 9065.562
+all library seats 12 first 12 last 12 unique 8 attached 12 callers 12 all_calls 24 errors 0
+totals input=7608 output=3054 card=6492 commands=24 extra_in=0 extra_out=0 cost 10662 per_correct 888.5
+median_ms 28.689 7265.102
+all percent 11.7092 3% True 10% True
+cost criterion False
