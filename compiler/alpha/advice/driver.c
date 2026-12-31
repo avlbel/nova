@@ -48,7 +48,7 @@ static int inspect(NString text, Advice *proposal) {
         if (!step.f_status) {
             ARRAY(edits, usize, size_t, MAX_EDITS);
             S_Step result = fn_advice_plan(text, &tokens, &heads, &fields, &types,
-                                            &targets, &stmts, &nodes, &answers, &edits, MAX_EDITS);
+                                            &targets, &stmts, &nodes, &answers, &local, &edits, MAX_EDITS);
             if (result.f_status == 1 && result.f_at < n && edits.len && edits.len <= MAX_EDITS) {
                 proposal->body = tokens.data[result.f_at];
                 proposal->count = edits.len;

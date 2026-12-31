@@ -23,7 +23,7 @@ def verify_a3(nova, path, source, sites):
         err = json.loads(p.stderr)
         assert not p.stdout and p.returncode == 1 and err["code"] == "E_MOVE", err
         start = offset + len(INSERT) * i
-        before = source[:start].decode()
+        before = source[:start].decode().replace(chr(13) + chr(10), chr(10)).replace(chr(13), chr(10))
         pos = f"{1 + before.count(chr(10))}:{1 + len(before.split(chr(10))[-1])}"
         [move] = err["related"]
         assert move["role"] == "move" and move["pos"] == pos, (err, pos)
@@ -106,7 +106,7 @@ def exercise(work, nova, stream):
             exe = work / f"{name}-{tag}"
             assert not run([*tool, "-o", exe, source])
             assert trial(exe, examples, all_inputs=True) == len(examples)
-            print(name, tag, len(examples))
+            print(json.dumps(dict(name=name, tool=tag, passed=len(examples)), sort_keys=True))
 
 
 def main(nova, stream, gcc, clang):
