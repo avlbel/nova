@@ -22,6 +22,15 @@ def identities():
             list(clients()) + [(name, mode) for name in "WR" for mode in ("nova", "owner")])
 
 
+def verified_builds():
+    rows = (HERE / "verified.jsonl").read_text().splitlines()
+    samples = [json.loads(row) for row in rows]
+    assert len(samples) == 70 and all(r["count"] == 358 for r in samples)
+    hashes = {(r["task"], r["variant"]): r["sha256"] for r in samples}
+    assert set(hashes) == set(identities())
+    return hashes
+
+
 def versions():
     result = {}
     for alias in ("GOOSE6", "GOOSE8", "rustc", "g++", "zig", "blood", "go"):
@@ -132,7 +141,8 @@ def main():
         else:
             families = {tag: tag for _, tag in identities()}
             families.update({tag: "client" for _, tag in clients()})
-            series(root, args.time, identities(), make, seeds=SEEDS, extra=tools, families=families)
+            series(root, args.time, identities(), make, seeds=SEEDS, extra=tools,
+                   families=families, verified=verified_builds())
 
 
 if __name__ == "__main__":

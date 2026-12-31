@@ -204,7 +204,8 @@ def save(path, data):
         print(json.dumps(data, sort_keys=True, indent=2), file=f)
 
 
-def series(root, out, ids, compile_one, seeds=SEEDS, extra=None, families=None):
+def series(root, out, ids, compile_one, seeds=SEEDS, extra=None, families=None,
+           verified=None):
     out.mkdir()
     machine = system()
     meter, rss = runner(root / "sensor")
@@ -218,11 +219,16 @@ def series(root, out, ids, compile_one, seeds=SEEDS, extra=None, families=None):
             folder.mkdir()
             assert system().items() <= machine.items()
             programs, facts = compile_all(root / str(index), ids, compile_one, seed, previous, families)
+            if verified is not None:
+                assert {(b["task"], b["variant"]): b["sha256"] for b in facts} == verified
             save(folder / "builds.json", facts)
             previous = programs
+            warm = []
             for (task, tag), path in programs.items():
                 for kind in KINDS:
-                    streams.invoke(path, task, kind)
+                    ns, rss = streams.invoke(path, task, kind)
+                    warm.append(dict(task=task, variant=tag, kind=kind, ns=ns, rss=rss))
+            save(folder / "warm.json", warm)
             for control, name in [(True, "self"), (False, "pairs")]:
                 pairs(folder / (name + ".csv"), programs, streams, control, seed)
     finally:

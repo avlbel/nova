@@ -15,6 +15,6 @@ printf 'package main\nconst task = %d\nconst block = %d\n' "$1" "$block" > "$wor
     cd "$work"
     export CGO_ENABLED=0 GOENV=off GO111MODULE=off GOWORK=off GOTOOLCHAIN=local
     export GOPROXY=off GOSUMDB=off GOFLAGS= TMPDIR="$work"
-    go build -trimpath -buildvcs=false -o program stream.go task.go
+    go build -trimpath -buildvcs=false -ldflags=-buildid= -o program stream.go task.go
 )
 ln -T -- "$work/program" "$out/program"
