@@ -4,7 +4,7 @@ from statistics import median
 import sys
 
 from play import ROOT, seats
-from ledger import read, verified
+from ledger import read, verified, stopped
 from hidden import entries, MATRIX
 
 
@@ -54,17 +54,23 @@ def joined():
     actual = correct()
     sessions = load("observed.jsonl")
     extras = json.loads((ROOT / "extra.json").read_text())
+    interrupted = stopped()
     for item, (seat, rows) in zip(sessions, verified(), strict=True):
         task, rep, mode = seats()[seat]
         assert (item["seat"], item["task"], item["rep"], item["mode"]) == (seat, task, rep, mode)
         assert [item["extra_in"], item["extra_out"]] == extras.get(seat, [0, 0])
         assert item["commands"] == len(rows)
         assert item["errors"] == sum(not row["answer"].startswith("Принято.") for row in rows[1:])
-        assert item["first"] == rows[1]["module"] and item["final"] == rows[-1]["module"]
-        assert item["use"] == rows[-1]["use"]
+        assert item["stopped"] == (seat in interrupted)
+        assert item["first"] == (rows[1]["module"] if len(rows) > 1 else None)
+        assert item["final"] == (rows[-1]["module"] if len(rows) > 1 else None)
+        assert item["use"] == (rows[-1]["use"] if rows else False)
         assert item["command_ns"] == sum(r["end"]-r["start"] for r in rows)
-        assert item["interval_ns"] == rows[-1]["end"]
-        assert item["input"] > item["card"] > 0 and item["output"] > 0
+        assert item["interval_ns"] == (rows[-1]["end"] if rows else 0)
+        assert item["input"] > item["card"] >= 0 and item["output"] >= 0
+        if seat in interrupted:
+            yield dict(item, first_ok=False, final_ok=False, elf=None, calls=0)
+            continue
         target = actual[task, item["final"]]
         yield dict(item, first_ok=actual[task, item["first"]]["correct"],
                    final_ok=target["correct"], elf=target.get("elf"), calls=calls(rows[-1]))
@@ -78,7 +84,7 @@ def price(rows, passed):
 
 def report():
     data = list(joined())
-    passes = True
+    passes = not stopped()
     for task in ("N", "W", "all"):
         costs = []
         for mode in ("hand", "library"):
@@ -87,7 +93,7 @@ def report():
             first = sum(r["first_ok"] for r in rows)
             costs.append((first, n, unit))
             print(task, mode, "seats", len(rows), "first", first, "last", n,
-                  "unique", len({(r["task"], r["final"]) for r in rows}),
+                  "unique", len({(r["task"], r["final"]) for r in rows if r["final"]}),
                   "attached", sum(r["use"] for r in rows),
                   "callers", sum(bool(r["calls"]) for r in rows),
                   "all_calls", sum(r["calls"] for r in rows),

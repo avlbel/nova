@@ -88,6 +88,7 @@ def report(facts, stats):
         print(task, tag, round(a["time_ns"]/1e6, 3), round(b["time_ns"]/1e6, 3),
               a["size"], a["text"], peak, *(round(x, 6) for x in worst))
     data = list(joined())
+    print("interpretation", "descriptive only" if failed or any(r["stopped"] for r in data) else "see gates")
     for limit in (1.10, 1.25, 1.50):
         for both in (False, True):
             def passed(row):
