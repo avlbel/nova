@@ -1,0 +1,86 @@
+[
+  {
+    "kind": "text",
+    "ns": 21297893,
+    "rss": 640,
+    "task": "W",
+    "variant": "wide"
+  },
+  {
+    "kind": "binary",
+    "ns": 19560910,
+    "rss": 640,
+    "task": "W",
+    "variant": "wide"
+  },
+  {
+    "kind": "text",
+    "ns": 16907631,
+    "rss": 640,
+    "task": "W",
+    "variant": "repaired"
+  },
+  {
+    "kind": "binary",
+    "ns": 34198285,
+    "rss": 640,
+    "task": "W",
+    "variant": "repaired"
+  },
+  {
+    "kind": "text",
+    "ns": 9284806,
+    "rss": 512,
+    "task": "N",
+    "variant": "byte"
+  },
+  {
+    "kind": "binary",
+    "ns": 9435303,
+    "rss": 512,
+    "task": "N",
+    "variant": "byte"
+  },
+  {
+    "kind": "text",
+    "ns": 13021931,
+    "rss": 640,
+    "task": "N",
+    "variant": "wide"
+  },
+  {
+    "kind": "binary",
+    "ns": 13232135,
+    "rss": 640,
+    "task": "N",
+    "variant": "wide"
+  },
+  {
+    "kind": "text",
+    "ns": 10196603,
+    "rss": 640,
+    "task": "N",
+    "variant": "repaired"
+  },
+  {
+    "kind": "binary",
+    "ns": 12368715,
+    "rss": 640,
+    "task": "N",
+    "variant": "repaired"
+  },
+  {
+    "kind": "text",
+    "ns": 19372034,
+    "rss": 512,
+    "task": "W",
+    "variant": "byte"
+  },
+  {
+    "kind": "binary",
+    "ns": 18797211,
+    "rss": 512,
+    "task": "W",
+    "variant": "byte"
+  }
+]

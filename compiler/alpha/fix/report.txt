@@ -1,0 +1,29 @@
+pairs 1024 self 512 controls 16 failures 2 peak KiB 640
+control 1 N byte text 1.061673
+control 1 N wide text 1.067937
+task variant build1_ms build2_ms size text peak_kib max_byte max_wide
+N byte 69.152 75.542 16304 745 512
+N repaired 149.164 165.357 16760 2053 640 1.377648 1.082062
+N wide 70.993 73.941 16456 889 640
+W byte 75.46 71.277 16392 873 512
+W repaired 141.549 174.657 16800 2668 640 2.272677 1.989772
+W wide 71.179 81.746 16456 1001 640
+interpretation descriptive only
+1.1 byte body 7851 0 None -
+1.1 byte move 7088 0 None -
+1.1 byte hint 4998 0 None -
+1.1 both body 7851 0 None -
+1.1 both move 7088 0 None -
+1.1 both hint 4998 0 None -
+1.25 byte body 7851 0 None -
+1.25 byte move 7088 0 None -
+1.25 byte hint 4998 0 None -
+1.25 both body 7851 0 None -
+1.25 both move 7088 0 None -
+1.25 both hint 4998 0 None -
+1.5 byte body 7851 6 1308.5 01,02,09,28,29,35
+1.5 byte move 7088 6 1181.3333333333333 04,15,19,25,26,27
+1.5 byte hint 4998 6 833.0 07,08,11,16,33,34
+1.5 both body 7851 6 1308.5 01,02,09,28,29,35
+1.5 both move 7088 6 1181.3333333333333 04,15,19,25,26,27
+1.5 both hint 4998 6 833.0 07,08,11,16,33,34

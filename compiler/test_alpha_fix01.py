@@ -9,6 +9,10 @@ LAB = Path(__file__).resolve().parent / "alpha/fix"
 
 
 class RepairTrial(unittest.TestCase):
+    def test_program_cost(self):
+        for args, file in [([], "report.txt"), (["--csv"], "medians.csv")]:
+            self.assertEqual(self.invoke("runtime.py", "results", *args), (LAB / file).read_bytes())
+
     def invoke(self, *args):
         return sp.run([sys.executable, "-EBS", *args], cwd=LAB, check=True,
                       capture_output=True, timeout=20).stdout
