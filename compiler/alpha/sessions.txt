@@ -1,0 +1,13 @@
+trial mode seats first_ok final_ok visible_tokens per_correct
+A5 card 9 8 9 7714 857.11
+A5 example 9 9 9 10488 1165.33
+A8 hand 12 10 12 12076 1006.33
+A8 library 12 12 12 10662 888.50
+A11 body 12 12 12 7851 654.25
+A11 hint 12 12 12 4998 416.50
+A11 move 12 12 12 7088 590.67
+A11.2 body 12 12 12 8094 674.50
+A11.2 hint 12 12 12 5658 471.50
+A13 body 12 12 12 6948 579.00
+A13 hint 12 12 12 7118 593.17
+total 126 123 126
