@@ -1,0 +1,5 @@
+libraries 75 a3 49 owner 4 candidate 31
+allow 31 valid_a3 31 [('ok', 31)]
+signature 23 valid_a3 11 [('signature', 23)]
+reject 21 valid_a3 7 [('body', 10), ('overlap', 1), ('record', 3), ('type_mismatch', 6), ('unknown_field', 1)]
+limit [5770, 5770]
