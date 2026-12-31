@@ -13,6 +13,8 @@ sys.path[:0] = [str(LAB), str(LAB / "clients"), str(LAB / "library")]
 from play import unit
 from verify import ENV
 from verify_profile import original_failures, profile_cases
+# play adds its clients directory (also containing audit.py) to the front.
+sys.path.insert(0, str(HERE))
 
 INSERT = b"&mut "
 SITES = {"08": (947, 990, 1033), "12": (915, 958, 1001)}

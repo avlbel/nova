@@ -6,7 +6,7 @@ import sys
 from tempfile import TemporaryDirectory
 
 from audit import verify_build, verify_a3
-from samples import INSERT, changed, check, expected
+from samples import changed, check, expected
 
 BEGIN = """struct State { count: usize }
 struct Data { tag: bool }
