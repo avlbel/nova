@@ -52,6 +52,10 @@ def install(work, owner, previous, cc, env):
     run(["sha256sum", "--strict", "--quiet", "-c", "SUGGEST.sha256"], env=env, cwd=new / "lib")
     refusal([*option, new], env)
     assert full == files(new)
+    old_file = work / "existing"
+    old_file.write_bytes(b"keep")
+    refusal([*option, old_file], env)
+    assert old_file.read_bytes() == b"keep"
     link = work / "old-link"
     link.symlink_to("missing")
     refusal([*option, link], env)
@@ -114,6 +118,14 @@ def initial_tests(work, moved, link, env, tiny):
         if name in ("suggest", "SUGGEST.sha256"):
             assert not run([cmd, "--check", "-"], env=env, input=changed(text, (296,)))
         file.write_bytes(contents)
+    for name in EXTRA:
+        file = moved / name
+        saved = work / "offline-file"
+        file.rename(saved)
+        assert not run([cmd, "--check", "-"], env=env, input=changed(text, (296,)))
+        if name.startswith("lib/"):
+            assert b'"suggest":' not in refusal([link, src], tiny)
+        saved.rename(file)
     assert files(moved) == original
     assert refusal([link, src], tiny, code="B4_PROFILE") == answer
     fixed = work / "fixed"
@@ -133,6 +145,7 @@ def responses(work, moved, link, env, tiny):
     for name, src, sites, group in rows:
         err = check(base, src)
         wire = expected(err, sites)
+        assert check(work / "again/lib/suggest", src) == wire, (group, name)
         file.write_bytes(src)
         for args, reply, path, input_bytes in (
                 ([cli, "--check", "-"], err, env, src), ([link, "-"], wire, tiny, src),
@@ -146,7 +159,8 @@ def responses(work, moved, link, env, tiny):
             doc = json.loads(p.stderr)["suggest"]
             assert not run([cli, "--check", "-"], input=changed(src, doc["at"]), env=env)
     assert len(rows) == 547 and hints == 305
-    return dict(cases=len(rows), response_checks=len(rows)*3, verified_hints=hints)
+    return dict(cases=len(rows), response_checks=len(rows)*3,
+                direct_checks=len(rows)*2, verified_hints=hints)
 
 
 def exercise(work, moved, env):
