@@ -62,3 +62,8 @@ for data in [b"1 0 1\\n",b"1 2\\n",b" 1 1 1\\n",b"1 1 1\\nerror"]:
     except (ValueError,AssertionError): pass
     else: raise AssertionError(data)
 """)
+
+    def test_receipts(self):
+        for args, name in (([], "report.txt"), (["--csv"], "medians.csv")):
+            actual = self.invoke("calibrate.py", "timing/results", *args)
+            self.assertEqual(actual, (LAB / "timing" / name).read_bytes())
