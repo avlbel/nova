@@ -1,0 +1,48 @@
+// A15.2. Only total scalar loads from value records. No indexed reads,
+// calls or arithmetic. Keep the whole record temporary before assignment.
+fn wide_loads(text: String, tokens: &Array<Token>, nodes: &Array<Expr>,
+              targets: &Array<usize>, info: &Array<Inference>, start: usize,
+              end: usize, out: &mut Array<usize>, cap: usize) -> bool {
+    let root = end - 1
+    let row = nodes[root]
+    if row.kind != 8 || row.count == 0 || row.count > 256 || end - start > 769 {
+        return false
+    }
+    let ty = info[root].atom
+    if ty < 5 || !declared_c(text, &tokens, ty, &mut out, cap) { return false }
+    if !tmp_c(&mut out, cap, root) || !append_c(&mut out, cap, "=(S_") { return false }
+    if !name_c(text, tokens[row.at], &mut out, cap) || !append_c(&mut out, cap, "){") {
+        return false
+    }
+    var i = start
+    var fields: usize = 0
+    while i < root {
+        if i + 1 >= root || nodes[i].kind != 4 || nodes[i].label != 0 { return false }
+        let link = targets[nodes[i].at]
+        if link == 0 || info[i].atom < 5 || info[i].rank != 0 { return false }
+        var last = i + 1
+        if nodes[last].kind != 9 || info[last].rank != 0 { return false }
+        if nodes[last].label == 0 {
+            if info[last].atom < 5 { return false }
+            last = last + 1
+            if last >= root || nodes[last].kind != 9 || info[last].rank != 5 { return false }
+        }
+        let label = nodes[last].label
+        if label == 0 || info[last].start != i { return false }
+        if info[last].atom == 0 || info[last].atom > 3 { return false }
+        if fields != 0 && !append_c(&mut out, cap, ",") { return false }
+        if !append_c(&mut out, cap, ".f_") { return false }
+        if !name_c(text, tokens[label], &mut out, cap) || !append_c(&mut out, cap, "=") {
+            return false
+        }
+        if !variable_c(&mut out, cap, link - 1) { return false }
+        i = i + 1
+        while i <= last {
+            if !append_c(&mut out, cap, ".f_") { return false }
+            if !name_c(text, tokens[nodes[i].data], &mut out, cap) { return false }
+            i = i + 1
+        }
+        fields = fields + 1
+    }
+    return fields == row.count && append_c(&mut out, cap, "};\n")
+}
