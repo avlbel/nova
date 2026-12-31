@@ -32,7 +32,7 @@ def capture(folder):
             group = [json.loads(s) for s in wire.read_text().splitlines()]
             assert 0 < len(group) <= 4
             if seat not in interrupted:
-                assert len(group) >= 2 and group[-1]["answer"].endswith("Заверши.\\n")
+                assert len(group) >= 2 and group[-1]["answer"].endswith("Заверши.\n")
             origin = group[0]["start"]
             for i, row in enumerate(group):
                 assert row["seat"] == seat and row["index"] == i
@@ -48,7 +48,7 @@ def capture(folder):
                 for name in ("start", "end"):
                     row[name] -= origin
                 lines.append(json.dumps(row, ensure_ascii=False, sort_keys=True))
-        (path / "log.jsonl").write_text("".join(s + "\\n" for s in lines), encoding="utf-8")
+        (path / "log.jsonl").write_text("".join(s + "\n" for s in lines), encoding="utf-8")
         archive.rename(SOURCES)
         (path / "log.jsonl").rename(LOG)
 
