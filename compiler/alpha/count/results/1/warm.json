@@ -1,0 +1,282 @@
+[
+  {
+    "kind": "text",
+    "ns": 23086852,
+    "rss": 512,
+    "task": "W",
+    "variant": "byte"
+  },
+  {
+    "kind": "binary",
+    "ns": 27724701,
+    "rss": 512,
+    "task": "W",
+    "variant": "byte"
+  },
+  {
+    "kind": "text",
+    "ns": 23664779,
+    "rss": 640,
+    "task": "W",
+    "variant": "wc-plain"
+  },
+  {
+    "kind": "binary",
+    "ns": 57290349,
+    "rss": 640,
+    "task": "W",
+    "variant": "wc-plain"
+  },
+  {
+    "kind": "text",
+    "ns": 14961803,
+    "rss": 640,
+    "task": "N",
+    "variant": "11-both"
+  },
+  {
+    "kind": "binary",
+    "ns": 13523797,
+    "rss": 640,
+    "task": "N",
+    "variant": "11-both"
+  },
+  {
+    "kind": "text",
+    "ns": 23522960,
+    "rss": 640,
+    "task": "N",
+    "variant": "07-both"
+  },
+  {
+    "kind": "binary",
+    "ns": 16468666,
+    "rss": 640,
+    "task": "N",
+    "variant": "07-both"
+  },
+  {
+    "kind": "text",
+    "ns": 10661324,
+    "rss": 640,
+    "task": "N",
+    "variant": "09-plain"
+  },
+  {
+    "kind": "binary",
+    "ns": 42042382,
+    "rss": 640,
+    "task": "N",
+    "variant": "09-plain"
+  },
+  {
+    "kind": "text",
+    "ns": 10606501,
+    "rss": 640,
+    "task": "N",
+    "variant": "11-plain"
+  },
+  {
+    "kind": "binary",
+    "ns": 29618968,
+    "rss": 640,
+    "task": "N",
+    "variant": "11-plain"
+  },
+  {
+    "kind": "text",
+    "ns": 23228135,
+    "rss": 640,
+    "task": "N",
+    "variant": "04-both"
+  },
+  {
+    "kind": "binary",
+    "ns": 15129482,
+    "rss": 640,
+    "task": "N",
+    "variant": "04-both"
+  },
+  {
+    "kind": "text",
+    "ns": 18076294,
+    "rss": 640,
+    "task": "N",
+    "variant": "03-both"
+  },
+  {
+    "kind": "binary",
+    "ns": 18071371,
+    "rss": 640,
+    "task": "N",
+    "variant": "03-both"
+  },
+  {
+    "kind": "text",
+    "ns": 12374801,
+    "rss": 640,
+    "task": "N",
+    "variant": "08-plain"
+  },
+  {
+    "kind": "binary",
+    "ns": 19618483,
+    "rss": 640,
+    "task": "N",
+    "variant": "08-plain"
+  },
+  {
+    "kind": "text",
+    "ns": 24163642,
+    "rss": 640,
+    "task": "N",
+    "variant": "wide"
+  },
+  {
+    "kind": "binary",
+    "ns": 13309388,
+    "rss": 640,
+    "task": "N",
+    "variant": "wide"
+  },
+  {
+    "kind": "text",
+    "ns": 23688876,
+    "rss": 640,
+    "task": "N",
+    "variant": "08-both"
+  },
+  {
+    "kind": "binary",
+    "ns": 14706943,
+    "rss": 640,
+    "task": "N",
+    "variant": "08-both"
+  },
+  {
+    "kind": "text",
+    "ns": 9739992,
+    "rss": 512,
+    "task": "N",
+    "variant": "byte"
+  },
+  {
+    "kind": "binary",
+    "ns": 16978450,
+    "rss": 512,
+    "task": "N",
+    "variant": "byte"
+  },
+  {
+    "kind": "text",
+    "ns": 19452592,
+    "rss": 640,
+    "task": "N",
+    "variant": "07-plain"
+  },
+  {
+    "kind": "binary",
+    "ns": 16347482,
+    "rss": 640,
+    "task": "N",
+    "variant": "07-plain"
+  },
+  {
+    "kind": "text",
+    "ns": 18495427,
+    "rss": 640,
+    "task": "W",
+    "variant": "wide"
+  },
+  {
+    "kind": "binary",
+    "ns": 20232309,
+    "rss": 640,
+    "task": "W",
+    "variant": "wide"
+  },
+  {
+    "kind": "text",
+    "ns": 14959911,
+    "rss": 640,
+    "task": "N",
+    "variant": "03-plain"
+  },
+  {
+    "kind": "binary",
+    "ns": 20585923,
+    "rss": 640,
+    "task": "N",
+    "variant": "03-plain"
+  },
+  {
+    "kind": "text",
+    "ns": 19348975,
+    "rss": 640,
+    "task": "W",
+    "variant": "wc-logic"
+  },
+  {
+    "kind": "binary",
+    "ns": 45629010,
+    "rss": 640,
+    "task": "W",
+    "variant": "wc-logic"
+  },
+  {
+    "kind": "text",
+    "ns": 12725602,
+    "rss": 640,
+    "task": "N",
+    "variant": "09-both"
+  },
+  {
+    "kind": "binary",
+    "ns": 14656057,
+    "rss": 640,
+    "task": "N",
+    "variant": "09-both"
+  },
+  {
+    "kind": "text",
+    "ns": 23011236,
+    "rss": 640,
+    "task": "W",
+    "variant": "wc-both"
+  },
+  {
+    "kind": "binary",
+    "ns": 18713676,
+    "rss": 640,
+    "task": "W",
+    "variant": "wc-both"
+  },
+  {
+    "kind": "text",
+    "ns": 10119795,
+    "rss": 640,
+    "task": "N",
+    "variant": "04-plain"
+  },
+  {
+    "kind": "binary",
+    "ns": 17580314,
+    "rss": 640,
+    "task": "N",
+    "variant": "04-plain"
+  },
+  {
+    "kind": "text",
+    "ns": 17560765,
+    "rss": 640,
+    "task": "W",
+    "variant": "wc-update"
+  },
+  {
+    "kind": "binary",
+    "ns": 34650191,
+    "rss": 640,
+    "task": "W",
+    "variant": "wc-update"
+  }
+]
