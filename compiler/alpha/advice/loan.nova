@@ -1,0 +1,11 @@
+struct State { byte: usize }
+fn start() -> State { return State { byte: 65 } }
+fn feed(s: State, data: &Array<usize>, out: &mut Array<usize>) -> State {
+    return s
+}
+fn put(x: usize, dst: &mut Array<usize>) { dst.push(x) }
+fn finish(s: State, out: &mut Array<usize>) -> usize {
+    put(s.byte, out)
+    out.push(10)
+    return 0
+}
