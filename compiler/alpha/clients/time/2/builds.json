@@ -1,0 +1,178 @@
+[
+  {
+    "sha256": "f3343df846f3f9b722dd961994632e9c4599cfec9cbcf6b5ced51534c73fac06",
+    "size": 16728,
+    "task": "U",
+    "text": 2283,
+    "time_ns": 168686835,
+    "variant": "957311815d57"
+  },
+  {
+    "sha256": "db7e96f69e2c57a8e301933da61486942a2210f9b2c1c4068208567a194ec3d6",
+    "size": 16728,
+    "task": "N",
+    "text": 2035,
+    "time_ns": 176615010,
+    "variant": "b63e4ed5ce78"
+  },
+  {
+    "sha256": "48e34df5a2b96cc946d76730d5a5a9a103ade48e80b5e4740acf382723f64512",
+    "size": 16728,
+    "task": "U",
+    "text": 2347,
+    "time_ns": 119182888,
+    "variant": "238e610d8bee"
+  },
+  {
+    "sha256": "855c38557009a8becb1bb3ef9cf7ccee00131f4550b7d4bb5e27ab3a279729d2",
+    "size": 16696,
+    "task": "S",
+    "text": 1763,
+    "time_ns": 108688502,
+    "variant": "638278f5690b"
+  },
+  {
+    "sha256": "2e8adfc51e76b78d2cedf50fe80d51ff98999dedab8d38e8450119cc9d737806",
+    "size": 16728,
+    "task": "U",
+    "text": 2395,
+    "time_ns": 142787973,
+    "variant": "bba15504905a"
+  },
+  {
+    "sha256": "a19e2219af9a8eddf3596346dd06da12af1d4b27373c8e18e9dd298e23dbd4f9",
+    "size": 16760,
+    "task": "N",
+    "text": 2056,
+    "time_ns": 227236424,
+    "variant": "1e9b79e16da6"
+  },
+  {
+    "sha256": "f038ea74a49a8c589ce004123a9832596c8400e98d592b45643ab01aaa19765b",
+    "size": 16728,
+    "task": "U",
+    "text": 2331,
+    "time_ns": 215627258,
+    "variant": "ed452242e046"
+  },
+  {
+    "sha256": "33ae4c6d812c7f237ba0f7df9d012c72a3325bf31f57f06acd5f4775043d59ab",
+    "size": 16696,
+    "task": "S",
+    "text": 1747,
+    "time_ns": 122224604,
+    "variant": "80549ecab577"
+  },
+  {
+    "sha256": "56bdc4fd2ff96dc4255905c94eedb798d4f1d3aaaad3ad699e0d053ee79e6f88",
+    "size": 16456,
+    "task": "S",
+    "text": 713,
+    "time_ns": 61375985,
+    "variant": "wide"
+  },
+  {
+    "sha256": "f7fd7e99d9c8f96735b0289dacf2ec599cdb98806f217ed0669bc47ff77edce4",
+    "size": 16696,
+    "task": "S",
+    "text": 1827,
+    "time_ns": 111497180,
+    "variant": "dd8e45f5cd61"
+  },
+  {
+    "sha256": "9b53836a370987ff7dc5b84cff0c27c2ddc2ecd0d4e3dbacd473c196815959f1",
+    "size": 16392,
+    "task": "U",
+    "text": 777,
+    "time_ns": 92653744,
+    "variant": "byte"
+  },
+  {
+    "sha256": "24fac74b4a147f3f7cab3b8e877e0ba6a779177b4b14031b4973d1a0ac15f8b9",
+    "size": 16392,
+    "task": "S",
+    "text": 569,
+    "time_ns": 74483910,
+    "variant": "byte"
+  },
+  {
+    "sha256": "9c547c74d28a79f48e1d5be3255530e29d9bd4a27544fce13bde402b188abedd",
+    "size": 16728,
+    "task": "N",
+    "text": 2035,
+    "time_ns": 125165177,
+    "variant": "263d7a0df126"
+  },
+  {
+    "sha256": "882fe5e6cc3d0128014c316db0a8a1d52fbdf97ca802c1df36c432d98d2f9433",
+    "size": 16728,
+    "task": "N",
+    "text": 2000,
+    "time_ns": 113477989,
+    "variant": "733e654dab25"
+  },
+  {
+    "sha256": "92afa84c6d78579724447e92316e5bd1a4cb1f3bee007f26c7ad7c3960ad6262",
+    "size": 16456,
+    "task": "U",
+    "text": 889,
+    "time_ns": 59741726,
+    "variant": "wide"
+  },
+  {
+    "sha256": "03a766a3349c64f856ce6212f1902ba4de29912102dfe9c80027dab18059af7b",
+    "size": 16728,
+    "task": "U",
+    "text": 2283,
+    "time_ns": 132358385,
+    "variant": "0775d7d421c6"
+  },
+  {
+    "sha256": "f495579018fd0602e038c0cc1536afe39b632b618c880d5344f173d4425defd1",
+    "size": 16728,
+    "task": "N",
+    "text": 2000,
+    "time_ns": 137511863,
+    "variant": "0135dff9e329"
+  },
+  {
+    "sha256": "22d03cdd87c267a5fa96d4afcefb2526c4b8501753c4e20921b8fd83bc76caca",
+    "size": 16728,
+    "task": "U",
+    "text": 2315,
+    "time_ns": 203576825,
+    "variant": "4d045fcc3ce6"
+  },
+  {
+    "sha256": "855c38557009a8becb1bb3ef9cf7ccee00131f4550b7d4bb5e27ab3a279729d2",
+    "size": 16696,
+    "task": "S",
+    "text": 1763,
+    "time_ns": 265069601,
+    "variant": "48fa4ffed034"
+  },
+  {
+    "sha256": "501fe91b5aeeb0fab0b4fcdced3e8a1eb9b4cfc9c47fbd4504ded0d7970c6620",
+    "size": 16304,
+    "task": "N",
+    "text": 745,
+    "time_ns": 63555117,
+    "variant": "byte"
+  },
+  {
+    "sha256": "97dcd8da14b9c6383a47d2cf6f8d08b9579d844232f3de0909965d831fa4d445",
+    "size": 16760,
+    "task": "N",
+    "text": 2053,
+    "time_ns": 142552704,
+    "variant": "b006a7bd5e91"
+  },
+  {
+    "sha256": "e2f20ccec96be3fd85387c903e23a0a1d6663e206960ac9213295f4b6d3f607f",
+    "size": 16456,
+    "task": "N",
+    "text": 889,
+    "time_ns": 75951865,
+    "variant": "wide"
+  }
+]

@@ -1,0 +1,71 @@
+pairs 4864 self 768 groups 24 min_max 0.9336141704899502 1.086212630255888 failed 2
+self {'series': 1, 'task': 'U', 'kind': 'binary', 'base': 'byte', 'variant': 'byte', 'control': True, 'ratio': 1.086212630255888, 'ab': 1.0655229788427196, 'ba': 1.0867775960813915, 'a_ns': 27775641.5, 'b_ns': 31074925.5, 'a_rss': 640, 'b_rss': 640}
+self {'series': 2, 'task': 'U', 'kind': 'binary', 'base': 'wide', 'variant': 'wide', 'control': True, 'ratio': 0.9336141704899502, 'ab': 0.9853573868178096, 'ba': 0.9080892033761889, 'a_ns': 36503816.0, 'b_ns': 34977957.5, 'a_rss': 640, 'b_rss': 640}
+peak KiB 640
+variant builds median_ms min_text max_text min_size max_size
+byte 6 71.399 569 777 16304 16392
+wide 6 68.664 713 889 16456 16456
+all_clients 32 142.563 1747 2395 16696 16760
+task kind base groups median_A_ms median_B_ms median_ratio min_ratio max_ratio
+S text byte 8 18.7889 32.4775 1.7013 1.6509 1.8187
+S text wide 8 26.5649 33.5474 1.2257 1.1718 1.3481
+S binary byte 8 30.2201 48.3154 1.5455 1.4476 1.6678
+S binary wide 8 40.8379 49.1242 1.2223 1.15 1.3329
+U text byte 12 14.701 36.526 2.4698 2.3813 2.9948
+U text wide 12 22.5888 36.3302 1.5936 1.4946 2.0704
+U binary byte 12 27.8426 46.6228 1.6636 1.5669 1.9105
+U binary wide 12 37.184 46.3153 1.241 1.1664 1.4494
+N text byte 12 10.57 12.2773 1.1508 1.087 1.1855
+N text wide 12 14.8656 12.2133 0.8515 0.7595 0.897
+N binary byte 12 10.6174 14.569 1.3981 1.2835 1.4562
+N binary wide 12 14.762 14.6705 1.0229 0.9635 1.1076
+criteria ('byte',)
+1.1 S example 3306 0 None -
+1.1 S card 2258 0 None -
+1.1 U example 3605 0 None -
+1.1 U card 2840 0 None -
+1.1 N example 3577 0 None -
+1.1 N card 2616 0 None -
+1.1 all example 10488 0 None -
+1.1 all card 7714 0 None -
+1.25 S example 3306 0 None -
+1.25 S card 2258 0 None -
+1.25 U example 3605 0 None -
+1.25 U card 2840 0 None -
+1.25 N example 3577 0 None -
+1.25 N card 2616 0 None -
+1.25 all example 10488 0 None -
+1.25 all card 7714 0 None -
+1.5 S example 3306 0 None -
+1.5 S card 2258 0 None -
+1.5 U example 3605 0 None -
+1.5 U card 2840 0 None -
+1.5 N example 3577 3 1192.3333333333333 03,08,11
+1.5 N card 2616 3 872.0 04,07,09
+1.5 all example 10488 3 3496.0 03,08,11
+1.5 all card 7714 3 2571.3333333333335 04,07,09
+criteria ('byte', 'wide')
+1.1 S example 3306 0 None -
+1.1 S card 2258 0 None -
+1.1 U example 3605 0 None -
+1.1 U card 2840 0 None -
+1.1 N example 3577 0 None -
+1.1 N card 2616 0 None -
+1.1 all example 10488 0 None -
+1.1 all card 7714 0 None -
+1.25 S example 3306 0 None -
+1.25 S card 2258 0 None -
+1.25 U example 3605 0 None -
+1.25 U card 2840 0 None -
+1.25 N example 3577 0 None -
+1.25 N card 2616 0 None -
+1.25 all example 10488 0 None -
+1.25 all card 7714 0 None -
+1.5 S example 3306 0 None -
+1.5 S card 2258 0 None -
+1.5 U example 3605 0 None -
+1.5 U card 2840 0 None -
+1.5 N example 3577 3 1192.3333333333333 03,08,11
+1.5 N card 2616 3 872.0 04,07,09
+1.5 all example 10488 3 3496.0 03,08,11
+1.5 all card 7714 3 2571.3333333333335 04,07,09
