@@ -1,0 +1,32 @@
+struct State {
+    n: usize
+    prev: usize
+}
+fn start()->State {
+    return State { n: 0, prev: 256 }
+}
+fn feed(old: State, data: &Array<usize>, out: &mut Array<usize>)->State {
+    var s = old
+    var i: usize = 0
+    while i < data.len {
+        let c = data[i]
+        if s.prev == c {
+            s.n = s.n + 1
+        }
+        s.prev = c
+        i = i + 1
+    }
+    return s
+}
+fn finish(s: State, out: &mut Array<usize>)->usize {
+    var p: usize = 1
+    while p <= s.n / 10 {
+        p = p * 10
+    }
+    while p > 0 {
+        out.push((s.n / p) % 10 + 48)
+        p = p / 10
+    }
+    out.push(10)
+    return 0
+}

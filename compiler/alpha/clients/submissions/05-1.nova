@@ -1,0 +1,23 @@
+struct State { inside: bool }
+
+fn start() -> State {
+    return State { inside: false }
+}
+
+fn feed(previous: State, data: &Array<usize>, out: &mut Array<usize>) -> State {
+    var inside = previous.inside
+    var i: usize = 0
+    while i < data.len {
+        let c = data[i]
+        let space = c == 9 || c == 32
+        if space && !inside { out.push(32) }
+        if !space { out.push(c) }
+        inside = space
+        i = i + 1
+    }
+    return State { inside: inside }
+}
+
+fn finish(s: State, out: &mut Array<usize>) -> usize {
+    return 0
+}

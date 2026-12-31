@@ -1,0 +1,13 @@
+S example sessions 3 distinct 1 total 3306 per_correct 1102.0 interval_s 5.767 command_ms 40.44 {'input': 2718, 'output': 588, 'commands': 6, 'errors': 0, 'first_ok': 3, 'final_ok': 3, 'extra_in': 0, 'extra_out': 0}
+S card sessions 3 distinct 3 total 2258 per_correct 752.6666666666666 interval_s 5.918 command_ms 19.287 {'input': 1665, 'output': 593, 'commands': 6, 'errors': 0, 'first_ok': 3, 'final_ok': 3, 'extra_in': 0, 'extra_out': 0}
+S reduction_pct 31.7
+U example sessions 3 distinct 3 total 3605 per_correct 1201.6666666666667 interval_s 7.439 command_ms 55.615 {'input': 2832, 'output': 773, 'commands': 6, 'errors': 0, 'first_ok': 3, 'final_ok': 3, 'extra_in': 0, 'extra_out': 0}
+U card sessions 3 distinct 3 total 2840 per_correct 946.6666666666666 interval_s 6.787 command_ms 17.573 {'input': 1812, 'output': 1028, 'commands': 7, 'errors': 1, 'first_ok': 2, 'final_ok': 3, 'extra_in': 0, 'extra_out': 0}
+U reduction_pct 21.221
+N example sessions 3 distinct 3 total 3577 per_correct 1192.3333333333333 interval_s 6.98 command_ms 41.55 {'input': 2793, 'output': 784, 'commands': 6, 'errors': 0, 'first_ok': 3, 'final_ok': 3, 'extra_in': 0, 'extra_out': 0}
+N card sessions 3 distinct 3 total 2616 per_correct 872.0 interval_s 7.397 command_ms 24.065 {'input': 1817, 'output': 799, 'commands': 6, 'errors': 0, 'first_ok': 3, 'final_ok': 3, 'extra_in': 77, 'extra_out': 40}
+N reduction_pct 26.866
+all example sessions 9 distinct 7 total 10488 per_correct 1165.3333333333333 interval_s 6.98 command_ms 41.55 {'input': 8343, 'output': 2145, 'commands': 18, 'errors': 0, 'first_ok': 9, 'final_ok': 9, 'extra_in': 0, 'extra_out': 0}
+all card sessions 9 distinct 9 total 7714 per_correct 857.1111111111111 interval_s 6.787 command_ms 19.362 {'input': 5294, 'output': 2420, 'commands': 19, 'errors': 1, 'first_ok': 8, 'final_ok': 9, 'extra_in': 77, 'extra_out': 40}
+all reduction_pct 26.449
+programs 16 runs 27648
