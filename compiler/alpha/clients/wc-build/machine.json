@@ -1,0 +1,78 @@
+{
+  "affinity": [
+    0
+  ],
+  "binutils": "GNU size (GNU Binutils for Debian) 2.44",
+  "cc": "cc (Debian 14.2.0-19) 14.2.0",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "flags": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext cpuid_fault vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx512_bf16 clzero xsaveerptr arat npt nrip_save tsc_scale vmcb_clean flushbyasid pausefilter pfthreshold v_vmsave_vmload avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm arch_capabilities",
+  "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+  "glibc": "glibc 2.41",
+  "go": "go version go1.24.4 linux/amd64",
+  "go_env": {
+    "CGO_ENABLED": "0",
+    "GO111MODULE": "off",
+    "GOENV": "off",
+    "GOFLAGS": "",
+    "GOMAXPROCS": "2",
+    "GOPROXY": "off",
+    "GOSUMDB": "off",
+    "GOTOOLCHAIN": "local",
+    "GOWORK": "off"
+  },
+  "go_flags": [
+    "build",
+    "-trimpath",
+    "-buildvcs=false",
+    "-ldflags=-buildid=",
+    "-o",
+    "program",
+    "stream.go",
+    "task.go"
+  ],
+  "inputs": {
+    "stream.go": "0f1aed0999acc244cfb61d2c9f79b397df1eb74fce9005da6ffb80fe5ed5aeed",
+    "task.go": "7e6ac8fd3b9bcf2f7fa613a89d27f157a1347efbe03d49d7e15147ebb50c1b1e",
+    "wc.nova": "71438c75b3ac1994329ede22d54ee58bf3524060015003f5d7488c9dbc586045"
+  },
+  "installed_bytes": {
+    "a3": 392363,
+    "b4": 286254,
+    "b4/lib": 279387,
+    "go": 248795155
+  },
+  "kernel": "6.18.64",
+  "machine": "x86_64",
+  "meter": "ae7b32b70e5a446d82c23dff17c2c5a43bd24b5f99e6c723644b8b814d75e381",
+  "preflight": {
+    "b4": {
+      "a1": 27,
+      "a6": 358,
+      "peak_disk": 77824,
+      "sha256": "2873e0717fd6d885ca9ad4a1956b2cb834ce9282678070e12907f123cf5769b0",
+      "size": 16800
+    },
+    "go": {
+      "a1": 27,
+      "a6": 358,
+      "peak_disk": 58429440,
+      "sha256": "21b364e68ae323acbe344c189f8d829bfeeeec848dd484324e1ed89198be2950",
+      "size": 1899967
+    },
+    "nova": {
+      "a1": 27,
+      "a6": 358,
+      "peak_disk": 40960,
+      "sha256": "5e4ae2464f98c8f531798dc77db7e2081488d6c74b7ec630fdd6e6379fff089a",
+      "size": 16768
+    }
+  },
+  "python": "3.12.14",
+  "raw_sha256": "f825d2e356d971892427049006d93fd6b4fd03234a135e61e53f7d9de95e9321",
+  "revision": "d56b3c1c9c55766892d7e56565cecbfdef6661d7",
+  "tools": {
+    "b4": "4996c3b5630c7cbd343920c528070a6b2e2010f18c7b36091cac77c4198ffac3",
+    "go": "8992a5c41a8fefc6bd437117566ecb3f80ac89f78c009ccbb486fa6b9ba85d01",
+    "nova": "8ba63052537e3aa608347c129dacad63eb256007d49c545f1105d64b90953c1a"
+  }
+}
