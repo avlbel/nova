@@ -32,3 +32,31 @@ assert expected("wc", PROBE) == b"1 2 4102\\n"
 assert set(baselines()) == set(NAMES)
 assert SOURCES["task.go"] == b"package main\\nconst task = 4\\nconst block = 4096\\n"
 """)
+
+    def test_receipts(self):
+        self.script("""
+from wc_build import *
+from contextlib import redirect_stdout
+from io import StringIO
+folder = HERE/"wc-build"
+buf = StringIO()
+with redirect_stdout(buf):
+    report(folder)
+assert buf.getvalue() == (folder/"summary.txt").read_text()
+with TemporaryDirectory() as work:
+    root = Path(work)
+    meta = json.loads((folder/"machine.json").read_bytes())
+    original = (folder/"raw.csv").read_bytes()
+    # Recompute the file hash to ensure schedule and ELF checks stand on their own.
+    for bad in (original.replace(b",repeat,", b",control,", 1),
+                original.replace(baselines()["nova"].encode(), b"0"*64, 1),
+                original[:original.rfind(b"\\n", 0, len(original)-1)+1]):
+        (root/"raw.csv").write_bytes(bad)
+        meta["raw_sha256"] = digest(bad)
+        (root/"machine.json").write_text(json.dumps(meta))
+        try:
+            load(root)
+        except (ValueError, AssertionError):
+            continue
+        raise AssertionError("altered results accepted")
+""")
